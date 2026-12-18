@@ -1,0 +1,444 @@
+class_name Player
+extends CharacterBody3D
+## Third-person Riftwalker. WASD move, Shift sprint, Space jump, mouse look,
+## LMB attack/harvest, E interact (talk / feed / ride), Q spell, F ultimate,
+## 1-6 equip tool, X eat, G follow/stay nearest tame, H breeding toggle,
+## B build mode, C crafting, J quest log, F5 save, F9 load.
+
+const WALK := 6.0
+const SPRINT := 10.5
+const JUMP := 8.0
+const GRAVITY := 22.0
+
+var cam_pivot: Node3D
+var spring: SpringArm3D
+var camera: Camera3D
+var model: Node3D
+var builder: Node
+var combat_target: Node3D = null
+var riding: Creature = null
+
+var _yaw := 0.0
+var _pitch := -0.25
+var _attack_cd := 0.0
+var _q_cd := 0.0
+var _f_cd := 0.0
+var _starve_tick := 0.0
+var mouse_captured := true
+var last_district := -2
+
+
+func _ready() -> void:
+	add_to_group("player")
+	collision_layer = 2
+	collision_mask = 1 | 4 | 8
+	var cs := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.4
+	cap.height = 1.8
+	cs.shape = cap
+	cs.position.y = 0.9
+	add_child(cs)
+	_build_model()
+	cam_pivot = Node3D.new()
+	cam_pivot.position.y = 1.6
+	add_child(cam_pivot)
+	spring = SpringArm3D.new()
+	spring.spring_length = 6.0
+	spring.collision_mask = 1
+	spring.margin = 0.3
+	cam_pivot.add_child(spring)
+	camera = Camera3D.new()
+	camera.far = 3000.0
+	camera.fov = 70.0
+	spring.add_child(camera)
+	camera.current = true
+	builder = preload("res://scripts/player/building_system.gd").new()
+	builder.player = self
+	add_child(builder)
+	GameState.max_health = (100.0 + GameState.level * 10.0) * GameState.walker_bonus("health")
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _build_model() -> void:
+	model = Node3D.new()
+	add_child(model)
+	var w := GameState.walker()
+	var c: Array = w.get("color", [0.8, 0.8, 0.8])
+	var cloak := StandardMaterial3D.new()
+	cloak.albedo_color = Color(c[0], c[1], c[2])
+	var skin := StandardMaterial3D.new()
+	skin.albedo_color = Color(0.85, 0.7, 0.58)
+	var bodym := CapsuleMesh.new()
+	bodym.radius = 0.35
+	bodym.height = 1.3
+	var b := MeshInstance3D.new()
+	b.mesh = bodym
+	b.material_override = cloak
+	b.position.y = 0.85
+	model.add_child(b)
+	var headm := SphereMesh.new()
+	headm.radius = 0.22
+	headm.height = 0.44
+	var h := MeshInstance3D.new()
+	h.mesh = headm
+	h.material_override = skin
+	h.position.y = 1.65
+	model.add_child(h)
+	# A glowing spark marks every Riftwalker.
+	var spark := OmniLight3D.new()
+	spark.light_color = Color(c[0], c[1], c[2])
+	spark.light_energy = 1.2
+	spark.omni_range = 4.0
+	spark.position = Vector3(0, 1.2, 0.4)
+	model.add_child(spark)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and mouse_captured:
+		_yaw -= event.relative.x * 0.003
+		_pitch = clampf(_pitch - event.relative.y * 0.003, -1.2, 0.6)
+	if event.is_action_pressed("toggle_mouse"):
+		set_mouse_captured(not mouse_captured)
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP and not builder.active:
+			spring.spring_length = maxf(2.5, spring.spring_length - 0.5)
+		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and not builder.active:
+			spring.spring_length = minf(18.0, spring.spring_length + 0.5)
+
+
+func set_mouse_captured(on: bool) -> void:
+	mouse_captured = on
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if on else Input.MOUSE_MODE_VISIBLE
+
+
+func _physics_process(dt: float) -> void:
+	cam_pivot.rotation = Vector3(_pitch, _yaw, 0)
+	if riding:
+		spring.spring_length = maxf(spring.spring_length, 8.0 + float(riding.def.get("size", 1)) * 2.0)
+	_attack_cd = maxf(0.0, _attack_cd - dt)
+	_q_cd = maxf(0.0, _q_cd - dt)
+	_f_cd = maxf(0.0, _f_cd - dt)
+	_survival(dt)
+	_district_check()
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var dir := (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y)).normalized()
+	if riding:
+		_drive_mount(dir, dt)
+		return
+	var sprinting := Input.is_action_pressed("sprint") and GameState.stamina > 1.0 and dir != Vector3.ZERO
+	var speed := SPRINT if sprinting else WALK
+	if sprinting:
+		GameState.stamina = maxf(0.0, GameState.stamina - dt * 15.0)
+	else:
+		GameState.stamina = minf(100.0, GameState.stamina + dt * 10.0)
+	velocity.x = dir.x * speed
+	velocity.z = dir.z * speed
+	if is_on_floor():
+		if Input.is_action_just_pressed("jump"):
+			velocity.y = JUMP
+	else:
+		velocity.y -= GRAVITY * dt
+	if dir != Vector3.ZERO:
+		model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), dt * 12.0)
+	move_and_slide()
+	var gy := GameData.height(global_position.x, global_position.z)
+	if global_position.y < gy - 3.0:
+		global_position.y = gy + 1.0
+		velocity.y = 0.0
+
+
+func _drive_mount(dir: Vector3, dt: float) -> void:
+	if not is_instance_valid(riding) or riding.state == Creature.State.DEAD:
+		dismount()
+		return
+	var spd := riding.stat("speed") * (1.5 if Input.is_action_pressed("sprint") else 1.0)
+	var flyer: bool = riding.def.get("body", "") == "flyer"
+	riding.velocity.x = lerpf(riding.velocity.x, dir.x * spd, dt * 5.0)
+	riding.velocity.z = lerpf(riding.velocity.z, dir.z * spd, dt * 5.0)
+	if flyer:
+		var up := 0.0
+		if Input.is_action_pressed("jump"): up = spd * 0.6
+		elif Input.is_action_pressed("descend"): up = -spd * 0.6
+		riding.velocity.y = lerpf(riding.velocity.y, up, dt * 4.0)
+	else:
+		if riding.is_on_floor():
+			riding.velocity.y = JUMP if Input.is_action_just_pressed("jump") else -1.0
+		else:
+			riding.velocity.y -= GRAVITY * dt
+	if dir != Vector3.ZERO:
+		riding.rotation.y = lerp_angle(riding.rotation.y, atan2(dir.x, dir.z), dt * 6.0)
+	riding.move_and_slide()
+	var gy := GameData.height(riding.global_position.x, riding.global_position.z)
+	if riding.global_position.y < gy - 2.0:
+		riding.global_position.y = gy + 0.5
+	riding.body.animate(dt, clampf(Vector2(riding.velocity.x, riding.velocity.z).length() / spd, 0, 1), false, flyer and riding.global_position.y > gy + 1.5)
+	var seat := 1.9 * float(riding.def.get("size", 1.0))
+	global_position = riding.global_position + Vector3.UP * seat
+	model.rotation.y = riding.rotation.y
+	velocity = Vector3.ZERO
+
+
+func mount(c: Creature) -> void:
+	riding = c
+	c.rider = self
+	collision_layer = 0
+	collision_mask = 0
+	Events.say("Riding %s (E to dismount)" % c.display_name())
+
+
+func dismount() -> void:
+	if is_instance_valid(riding):
+		riding.rider = null
+		global_position = riding.global_position + riding.global_transform.basis.x * 2.5 + Vector3.UP
+	riding = null
+	collision_layer = 2
+	collision_mask = 1 | 4 | 8
+
+
+func _survival(dt: float) -> void:
+	GameState.food = maxf(0.0, GameState.food - dt * 0.12)
+	if GameState.food <= 0.0:
+		_starve_tick += dt
+		if _starve_tick > 1.0:
+			_starve_tick = 0.0
+			take_damage(2.0, 0.0, null)
+	elif GameState.health < GameState.max_health and GameState.food > 30.0:
+		GameState.health = minf(GameState.max_health, GameState.health + dt * 0.8)
+
+
+func _district_check() -> void:
+	var i := GameData.district_index(global_position.x, global_position.z)
+	if i != last_district:
+		last_district = i
+		var g: Dictionary = {} if i < 0 else GameData.guilds[i]
+		Events.district_entered.emit(g)
+
+
+func _process(_dt: float) -> void:
+	if builder.active:
+		return
+	if Input.is_action_just_pressed("attack") and mouse_captured:
+		attack()
+	if Input.is_action_just_pressed("interact"):
+		interact()
+	if Input.is_action_just_pressed("ability_q"):
+		cast_q()
+	if Input.is_action_just_pressed("ability_f"):
+		cast_f()
+	if Input.is_action_just_pressed("eat"):
+		_eat_best()
+	if Input.is_action_just_pressed("tame_follow"):
+		var t := _nearest_tame(15.0)
+		if t: t.toggle_follow()
+	if Input.is_action_just_pressed("tame_breed"):
+		var t := _nearest_tame(15.0)
+		if t: t.toggle_breeding()
+	for i in 6:
+		if Input.is_action_just_pressed("slot_%d" % (i + 1)):
+			_equip_slot(i)
+
+
+func tools_owned() -> Array:
+	var out: Array = []
+	for id in GameState.inventory:
+		if GameData.items.get(id, {}).get("type", "") == "tool":
+			out.append(id)
+	out.sort()
+	return out
+
+
+func _equip_slot(i: int) -> void:
+	var t := tools_owned()
+	if i == 0 and GameState.equipped != "":
+		GameState.equipped = ""
+		Events.say("Fists")
+	elif i < t.size() + 1 and i > 0:
+		GameState.equipped = t[i - 1]
+		Events.say("Equipped " + GameData.item_name(GameState.equipped))
+	Events.inventory_changed.emit()
+
+
+func _eat_best() -> void:
+	for f in ["cooked_meat", "prime_meat", "berries", "mushroom", "raw_meat", "nectar"]:
+		if GameState.count(f) > 0:
+			GameState.eat(f)
+			Events.say("Ate " + GameData.item_name(f))
+			return
+	Events.say("Nothing to eat")
+
+
+# ------------------------------------------------------------------ actions
+
+func _forward() -> Vector3:
+	return -camera.global_transform.basis.z
+
+
+func _ray(dist: float) -> Dictionary:
+	var from := camera.global_position
+	var to := from + _forward() * dist
+	var q := PhysicsRayQueryParameters3D.create(from, to, 1 | 4 | 8)
+	q.exclude = [get_rid()]
+	if riding:
+		q.exclude.append(riding.get_rid())
+	return get_world_3d().direct_space_state.intersect_ray(q)
+
+
+func attack() -> void:
+	if _attack_cd > 0.0:
+		return
+	_attack_cd = 0.55
+	var tool: Dictionary = GameData.items.get(GameState.equipped, {})
+	var dmg := float(tool.get("damage", 5)) * GameState.walker_bonus("damage") * (1.0 + GameState.level * 0.02)
+	var torp := float(tool.get("torpor", 8 if GameState.equipped == "" else 0))
+	if tool.get("ranged", false):
+		var hit := _ray(80.0)
+		if hit and hit.collider is Creature:
+			_hit_creature(hit.collider, dmg, torp)
+		FX.play("hit", hit.get("position", global_position + _forward() * 20.0), 0.5)
+		return
+	var reach := 3.2 + (2.0 * float(riding.def.get("size", 1)) if riding else 0.0)
+	var origin := global_position + Vector3.UP
+	if riding:
+		dmg = maxf(dmg, riding.stat("damage"))
+		origin = riding.global_position + Vector3.UP
+	var best: Node3D = null
+	var best_d := reach
+	var fwd := _forward()
+	fwd.y = 0
+	fwd = fwd.normalized()
+	for group in ["creature", "harvestable"]:
+		for n in get_tree().get_nodes_in_group(group):
+			var node := n as Node3D
+			if node == riding or node == self:
+				continue
+			var to := node.global_position - origin
+			to.y = 0
+			var d := to.length() - (float(node.def.get("size", 1.0)) * 0.6 if node is Creature else 0.4)
+			if d < best_d and (d < 0.8 or fwd.dot(to.normalized()) > 0.35):
+				best = node
+				best_d = d
+	if best is Creature:
+		_hit_creature(best, dmg, torp)
+	elif best and best.has_method("harvest"):
+		var got: Dictionary = best.harvest(dmg, GameState.equipped)
+		if not got.is_empty():
+			var parts: Array = []
+			for k in got:
+				parts.append("+%d %s" % [got[k], GameData.item_name(k)])
+			Events.say("  ".join(parts))
+
+
+func _hit_creature(c: Creature, dmg: float, torp: float) -> void:
+	if c.tamed:
+		return
+	combat_target = c
+	c.take_damage(dmg, torp, self)
+	FX.play("hit", c.global_position + Vector3.UP, 0.8)
+	var steal := GameState.walker_bonus("lifesteal", 0.0)
+	if steal > 0.0:
+		GameState.health = minf(GameState.max_health, GameState.health + dmg * steal)
+
+
+func interact() -> void:
+	if riding:
+		dismount()
+		return
+	# Priority: NPC / altar, unconscious creature, own tame.
+	var best: Node3D = null
+	var best_d := 4.5
+	for group in ["interactable", "creature"]:
+		for n in get_tree().get_nodes_in_group(group):
+			var node := n as Node3D
+			var d := node.global_position.distance_to(global_position)
+			if node is Creature:
+				d -= float(node.def.get("size", 1.0)) * 0.8
+				if not node.tamed and node.state != Creature.State.UNCONSCIOUS:
+					continue
+			if d < best_d:
+				best = node
+				best_d = d
+	if best == null:
+		return
+	if best is Creature:
+		var c := best as Creature
+		if c.state == Creature.State.UNCONSCIOUS:
+			var food := c.best_food()
+			if food == "":
+				Events.say("You have no food it will eat")
+			else:
+				c.feed(food)
+		elif c.tamed and c.def.get("rideable", false) and c.maturity >= 1.0:
+			mount(c)
+		elif c.tamed:
+			c.toggle_follow()
+	elif best.has_method("interact"):
+		best.interact(self)
+
+
+func _nearest_tame(r: float) -> Creature:
+	var best: Creature = null
+	for t in GameState.tames:
+		if is_instance_valid(t) and t.global_position.distance_to(global_position) < r:
+			if best == null or t.global_position.distance_to(global_position) < best.global_position.distance_to(global_position):
+				best = t
+	return best
+
+
+func cast_q() -> void:
+	var q: Dictionary = GameState.walker().get("q", {})
+	if q.is_empty() or _q_cd > 0.0:
+		return
+	_q_cd = float(q.get("cooldown", 3.0))
+	var hit := _ray(60.0)
+	var pos: Vector3 = hit.get("position", camera.global_position + _forward() * 40.0)
+	FX.play(q.get("fx", "hit"), pos, 1.2)
+	var scale := 1.0 + GameState.level * 0.04
+	for n in get_tree().get_nodes_in_group("creature"):
+		var c := n as Creature
+		if not c.tamed and c.global_position.distance_to(pos) < 3.5:
+			_hit_creature(c, float(q.get("damage", 0)) * scale, float(q.get("torpor", 0)) * scale)
+
+
+func cast_f() -> void:
+	var f: Dictionary = GameState.walker().get("f", {})
+	if f.is_empty() or _f_cd > 0.0:
+		return
+	_f_cd = float(f.get("cooldown", 60.0))
+	FX.play(f.get("fx", "hit"), global_position + Vector3.UP, 4.0)
+	Events.say(f.get("name", "Ultimate") + "!")
+	if f.has("heal"):
+		GameState.health = minf(GameState.max_health, GameState.health + float(f["heal"]))
+	if f.has("buff_tames"):
+		for t in GameState.tames:
+			if is_instance_valid(t):
+				t.hp = minf(t.max_hp, t.hp + t.max_hp * 0.5)
+	var scale := 1.0 + GameState.level * 0.04
+	for n in get_tree().get_nodes_in_group("creature"):
+		var c := n as Creature
+		if not c.tamed and c.global_position.distance_to(global_position) < 14.0:
+			_hit_creature(c, float(f.get("damage", 0)) * scale, float(f.get("torpor", 0)) * scale)
+
+
+func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
+	if riding and is_instance_valid(riding):
+		riding.take_damage(amount, 0.0, attacker)
+		return
+	GameState.health -= amount
+	Events.stats_changed.emit()
+	if attacker is Node3D:
+		combat_target = attacker
+	if GameState.health <= 0.0:
+		_respawn()
+
+
+func cooldowns() -> Vector2:
+	return Vector2(_q_cd, _f_cd)
+
+
+func _respawn() -> void:
+	Events.say("You fell... the Plaza waystone pulls you back.")
+	GameState.health = GameState.max_health * 0.5
+	GameState.food = maxf(GameState.food, 40.0)
+	global_position = Vector3(0, GameData.height(0, 0) + 2.0, 8)
+	velocity = Vector3.ZERO

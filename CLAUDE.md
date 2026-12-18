@@ -1,0 +1,13 @@
+# Shardbound — notes for Claude sessions
+
+**Start every session by reading `PROGRESS.md`.** It is the save point: what is
+done, what is next, and the exact commands to verify the build. Update it and
+commit before a session ends (or tokens run out).
+
+- Engine: Godot **4.7.2** (pinned). Physics = built-in Jolt. Navmesh = built-in Recast.
+- Run tests headless: `godot --headless --path . -- --smoke` → must end `0 failed`.
+- Screenshots: `xvfb-run -a godot --path . --rendering-driver opengl3 -- --shots docs/screenshots`
+- All content is data-driven in `data/*.json`; prefer adding data over code.
+- Names are ORIGINAL (no Magic: The Gathering names, characters or art) — keep it that way.
+- Optional addons (Terrain3D, Effekseer, Voxel Tools) must stay optional: guard with `ClassDB.class_exists`.
+- Keep commits small; one milestone task per commit; push after each.

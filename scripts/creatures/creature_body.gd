@@ -1,0 +1,181 @@
+class_name CreatureBody
+extends Node3D
+## Procedural placeholder body built from primitives (quadruped, biped, flyer,
+## insect) with a code-driven walk cycle. Swap for a rigged glTF later: keep
+## the public API (setup / animate / set_tint) and the rest of the game is unaffected.
+
+var body_type := "quad"
+var legs: Array[Node3D] = []
+var wings: Array[Node3D] = []
+var head: Node3D
+var torso: MeshInstance3D
+var _phase := 0.0
+var _mat: StandardMaterial3D
+var _accent: StandardMaterial3D
+
+
+func setup(kind: String, color: Color, accent: Color, size: float) -> void:
+	body_type = kind
+	_mat = StandardMaterial3D.new()
+	_mat.albedo_color = color
+	_mat.roughness = 0.75
+	_accent = StandardMaterial3D.new()
+	_accent.albedo_color = accent
+	_accent.roughness = 0.5
+	match kind:
+		"quad": _build_quad()
+		"biped": _build_biped()
+		"flyer": _build_flyer()
+		"insect": _build_insect()
+		_: _build_quad()
+	scale = Vector3.ONE * size
+
+
+func set_tint(color: Color) -> void:
+	_mat.albedo_color = color
+
+
+func flash(on: bool) -> void:
+	_mat.emission_enabled = on
+	_mat.emission = Color(1, 0.3, 0.2)
+
+
+func _part(mesh: Mesh, mat: Material, pos: Vector3, parent: Node3D = self) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.position = pos
+	parent.add_child(mi)
+	return mi
+
+
+func _capsule(r: float, h: float) -> CapsuleMesh:
+	var c := CapsuleMesh.new()
+	c.radius = r
+	c.height = h
+	c.radial_segments = 12
+	c.rings = 4
+	return c
+
+
+func _sphere(r: float) -> SphereMesh:
+	var s := SphereMesh.new()
+	s.radius = r
+	s.height = r * 2.0
+	s.radial_segments = 12
+	s.rings = 6
+	return s
+
+
+func _leg(pos: Vector3, length: float, r: float) -> Node3D:
+	var pivot := Node3D.new()
+	pivot.position = pos
+	add_child(pivot)
+	_part(_capsule(r, length), _mat, Vector3(0, -length * 0.5, 0), pivot)
+	_part(_sphere(r * 1.2), _accent, Vector3(0, -length, 0.05), pivot)
+	legs.append(pivot)
+	return pivot
+
+
+func _build_quad() -> void:
+	torso = _part(_capsule(0.45, 1.6), _mat, Vector3(0, 1.0, 0))
+	torso.rotation.x = PI / 2
+	head = Node3D.new()
+	head.position = Vector3(0, 1.3, 0.95)
+	add_child(head)
+	_part(_sphere(0.32), _mat, Vector3.ZERO, head)
+	_part(_capsule(0.14, 0.5), _accent, Vector3(0, -0.05, 0.3), head).rotation.x = PI / 2
+	_part(_sphere(0.06), _accent, Vector3(0.14, 0.1, 0.22), head)
+	_part(_sphere(0.06), _accent, Vector3(-0.14, 0.1, 0.22), head)
+	# Ridge spines along the back.
+	for i in 4:
+		var sp := PrismMesh.new()
+		sp.size = Vector3(0.05, 0.3, 0.25)
+		_part(sp, _accent, Vector3(0, 1.48, 0.5 - i * 0.33))
+	var tail := _part(_capsule(0.12, 0.9), _mat, Vector3(0, 1.0, -1.1))
+	tail.rotation.x = PI / 2.6
+	for x in [-0.3, 0.3]:
+		for z in [0.55, -0.55]:
+			_leg(Vector3(x, 0.85, z), 0.85, 0.12)
+
+
+func _build_biped() -> void:
+	torso = _part(_capsule(0.4, 1.2), _mat, Vector3(0, 1.5, 0))
+	torso.rotation.x = 0.5
+	head = Node3D.new()
+	head.position = Vector3(0, 2.1, 0.45)
+	add_child(head)
+	_part(_sphere(0.28), _mat, Vector3.ZERO, head)
+	_part(_capsule(0.1, 0.45), _accent, Vector3(0, -0.05, 0.25), head).rotation.x = PI / 2
+	var tail := _part(_capsule(0.14, 1.3), _mat, Vector3(0, 1.3, -0.8))
+	tail.rotation.x = PI / 2.4
+	for x in [-0.25, 0.25]:
+		_leg(Vector3(x, 1.1, 0.0), 1.1, 0.14)
+	for x in [-0.35, 0.35]:
+		var arm := _part(_capsule(0.07, 0.5), _accent, Vector3(x, 1.6, 0.4))
+		arm.rotation.x = 0.8
+
+
+func _build_flyer() -> void:
+	torso = _part(_capsule(0.35, 1.2), _mat, Vector3(0, 0.9, 0))
+	torso.rotation.x = PI / 2
+	head = Node3D.new()
+	head.position = Vector3(0, 1.15, 0.75)
+	add_child(head)
+	_part(_sphere(0.26), _mat, Vector3.ZERO, head)
+	var beak := PrismMesh.new()
+	beak.size = Vector3(0.15, 0.35, 0.15)
+	_part(beak, _accent, Vector3(0, -0.05, 0.3), head).rotation.x = PI / 2
+	for side in [-1.0, 1.0]:
+		var pivot := Node3D.new()
+		pivot.position = Vector3(side * 0.3, 1.05, 0.05)
+		add_child(pivot)
+		var wm := BoxMesh.new()
+		wm.size = Vector3(1.6, 0.05, 0.8)
+		_part(wm, _accent, Vector3(side * 0.8, 0, 0), pivot)
+		wings.append(pivot)
+	var tail := BoxMesh.new()
+	tail.size = Vector3(0.5, 0.04, 0.6)
+	_part(tail, _accent, Vector3(0, 0.9, -0.85))
+	for x in [-0.15, 0.15]:
+		_leg(Vector3(x, 0.6, 0.0), 0.55, 0.06)
+
+
+func _build_insect() -> void:
+	torso = _part(_sphere(0.5), _mat, Vector3(0, 0.7, -0.3))
+	torso.scale = Vector3(1.0, 0.7, 1.4)
+	_part(_sphere(0.35), _accent, Vector3(0, 0.65, 0.45))
+	head = Node3D.new()
+	head.position = Vector3(0, 0.7, 0.85)
+	add_child(head)
+	_part(_sphere(0.22), _mat, Vector3.ZERO, head)
+	for x in [-0.12, 0.12]:
+		var ant := _part(_capsule(0.02, 0.5), _accent, Vector3(x, 0.25, 0.15), head)
+		ant.rotation.x = -0.6
+	for x in [-0.4, 0.4]:
+		for z in [0.5, 0.1, -0.3]:
+			var l := _leg(Vector3(x, 0.65, z), 0.7, 0.05)
+			l.rotation.z = signf(x) * 0.6
+
+
+## speed01: 0 idle .. 1 full run; unconscious lays the body on its side.
+func animate(dt: float, speed01: float, unconscious: bool, flying: bool) -> void:
+	if unconscious:
+		rotation.z = lerpf(rotation.z, PI / 2, dt * 3.0)
+		return
+	rotation.z = lerpf(rotation.z, 0.0, dt * 5.0)
+	_phase += dt * (2.0 + speed01 * 10.0)
+	var swing := 0.15 + speed01 * 0.6
+	for i in legs.size():
+		var off := PI if (i % 2) == 1 else 0.0
+		if body_type == "insect":
+			off = PI * (i % 3) * 0.66
+		legs[i].rotation.x = sin(_phase + off) * swing * (0.0 if flying else 1.0)
+	for i in wings.size():
+		var side := -1.0 if i == 0 else 1.0
+		var flap := sin(_phase * (1.6 if flying else 0.4)) * (0.9 if flying else 0.1)
+		wings[i].rotation.z = side * (flap + (0.0 if flying else -0.9))
+	if head:
+		head.rotation.x = sin(_phase * 0.5) * 0.05
+	if torso:
+		torso.position.y += sin(_phase * 2.0) * 0.002 * speed01

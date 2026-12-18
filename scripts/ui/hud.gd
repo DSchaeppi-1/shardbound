@@ -1,0 +1,405 @@
+extends CanvasLayer
+## Code-built HUD: survival bars, district banner, message log, hotbar,
+## quest tracker, boss bar, crafting / inventory panel (C), quest log (J),
+## NPC dialog, help (F1) and the Riftwalker select title screen.
+
+signal start_game(riftwalker_id: String, continue_save: bool)
+
+var bars := {}
+var level_label: Label
+var district_label: Label
+var log_box: VBoxContainer
+var hotbar: Label
+var quest_tracker: Label
+var boss_box: VBoxContainer
+var boss_bar: ProgressBar
+var boss_label: Label
+var boss: Node = null
+var panel: PanelContainer
+var panel_body: VBoxContainer
+var title_screen: Control
+var help_label: Label
+var _district_fade := 0.0
+var _panel_mode := ""
+
+
+func _ready() -> void:
+	add_to_group("hud")
+	layer = 10
+	_build()
+	Events.message.connect(_on_message)
+	Events.inventory_changed.connect(_refresh_hotbar)
+	Events.quest_updated.connect(_refresh_quests)
+	Events.inventory_changed.connect(_refresh_quests)
+	Events.district_entered.connect(_on_district)
+	Events.boss_spawned.connect(func(b): boss = b; boss_box.visible = true)
+	Events.boss_defeated.connect(func(_id): boss_box.visible = false; boss = null)
+
+
+func _label(text: String, size: int = 16, color: Color = Color.WHITE) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 5)
+	return l
+
+
+func _bar(color: Color) -> ProgressBar:
+	var b := ProgressBar.new()
+	b.custom_minimum_size = Vector2(240, 16)
+	b.show_percentage = false
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = color
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0, 0, 0, 0.55)
+	b.add_theme_stylebox_override("fill", fill)
+	b.add_theme_stylebox_override("background", bg)
+	return b
+
+
+func _build() -> void:
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
+	# Stats, top-left.
+	var stats := VBoxContainer.new()
+	stats.position = Vector2(16, 16)
+	root.add_child(stats)
+	level_label = _label("", 18, Color(1, 0.9, 0.5))
+	stats.add_child(level_label)
+	for k in [["health", Color(0.85, 0.2, 0.2)], ["food", Color(0.85, 0.6, 0.2)], ["stamina", Color(0.3, 0.75, 0.35)], ["xp", Color(0.5, 0.5, 1.0)]]:
+		var row := HBoxContainer.new()
+		row.add_child(_label(k[0].capitalize().rpad(8), 14))
+		var b := _bar(k[1])
+		row.add_child(b)
+		stats.add_child(row)
+		bars[k[0]] = b
+	# District banner.
+	district_label = _label("", 34, Color(1, 1, 1))
+	district_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	district_label.position = Vector2(-300, 70)
+	district_label.size = Vector2(600, 90)
+	district_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(district_label)
+	# Boss bar.
+	boss_box = VBoxContainer.new()
+	boss_box.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	boss_box.position = Vector2(-350, 16)
+	boss_box.custom_minimum_size = Vector2(700, 40)
+	boss_box.visible = false
+	boss_label = _label("", 20, Color(1, 0.5, 0.4))
+	boss_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	boss_box.add_child(boss_label)
+	boss_bar = _bar(Color(0.75, 0.1, 0.1))
+	boss_bar.custom_minimum_size = Vector2(700, 22)
+	boss_box.add_child(boss_bar)
+	root.add_child(boss_box)
+	# Message log, bottom-left.
+	log_box = VBoxContainer.new()
+	log_box.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	log_box.position = Vector2(16, -230)
+	log_box.alignment = BoxContainer.ALIGNMENT_END
+	log_box.custom_minimum_size = Vector2(600, 200)
+	root.add_child(log_box)
+	# Hotbar, bottom-centre.
+	hotbar = _label("", 16)
+	hotbar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	hotbar.position = Vector2(-400, -60)
+	hotbar.size = Vector2(800, 50)
+	hotbar.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(hotbar)
+	# Quest tracker, top-right.
+	quest_tracker = _label("", 15, Color(1, 0.95, 0.75))
+	quest_tracker.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	quest_tracker.position = Vector2(-380, 16)
+	quest_tracker.size = Vector2(360, 300)
+	root.add_child(quest_tracker)
+	# Crosshair.
+	var cross := _label("+", 22)
+	cross.set_anchors_preset(Control.PRESET_CENTER)
+	cross.position = Vector2(-6, -16)
+	root.add_child(cross)
+	help_label = _label("F1 help", 13, Color(0.8, 0.8, 0.8))
+	help_label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	help_label.position = Vector2(-560, -330)
+	help_label.size = Vector2(540, 320)
+	root.add_child(help_label)
+	# Modal panel used for crafting, quests and NPC dialog.
+	panel = PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-330, -280)
+	panel.custom_minimum_size = Vector2(660, 560)
+	panel.visible = false
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.08, 0.08, 0.1, 0.92)
+	sb.set_corner_radius_all(8)
+	sb.set_content_margin_all(14)
+	panel.add_theme_stylebox_override("panel", sb)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(630, 530)
+	panel.add_child(scroll)
+	panel_body = VBoxContainer.new()
+	panel_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(panel_body)
+	root.add_child(panel)
+	_refresh_hotbar()
+	_refresh_quests()
+	_set_help(false)
+
+
+func _set_help(full: bool) -> void:
+	if not full:
+		help_label.text = "F1 controls"
+		return
+	help_label.text = """WASD move   Shift sprint   Space jump / fly up   Ctrl fly down
+LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
+1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding
+B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
+C crafting & inventory   J quest log   F5 save   F9 load   Tab mouse
+Taming: club or tranq it until unconscious, then E to feed.
+Breeding: tame a male + female, press H on both, keep them close."""
+
+
+func _process(dt: float) -> void:
+	level_label.text = "%s  -  Level %d" % [GameState.walker().get("name", "?"), GameState.level]
+	bars["health"].max_value = GameState.max_health
+	bars["health"].value = GameState.health
+	bars["food"].value = GameState.food
+	bars["stamina"].value = GameState.stamina
+	bars["xp"].max_value = GameData.xp_for_level(GameState.level)
+	bars["xp"].value = GameState.xp
+	if _district_fade > 0.0:
+		_district_fade -= dt
+		district_label.modulate.a = clampf(_district_fade, 0.0, 1.0)
+	if boss and is_instance_valid(boss):
+		boss_label.text = boss.display_name()
+		boss_bar.max_value = boss.max_hp
+		boss_bar.value = boss.hp
+	var p := get_tree().get_first_node_in_group("player")
+	if p:
+		var cd: Vector2 = p.cooldowns()
+		var w := GameState.walker()
+		var q := "%s %s" % [w.get("q", {}).get("name", "Q"), "READY" if cd.x <= 0 else "%.0fs" % cd.x]
+		var f := "%s %s" % [w.get("f", {}).get("name", "F"), "READY" if cd.y <= 0 else "%.0fs" % cd.y]
+		hotbar.text = _hotbar_text(p) + "\n[Q] " + q + "    [F] " + f
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if title_screen and title_screen.visible:
+		return
+	if event.is_action_pressed("craft_menu"):
+		toggle_panel("craft")
+	elif event.is_action_pressed("quest_log"):
+		toggle_panel("quests")
+	elif event.is_action_pressed("help"):
+		_set_help(help_label.text.length() < 20)
+
+
+func _on_message(text: String) -> void:
+	var l := _label(text, 15)
+	log_box.add_child(l)
+	while log_box.get_child_count() > 8:
+		log_box.get_child(0).free()
+	var tw := create_tween()
+	tw.tween_interval(6.0)
+	tw.tween_property(l, "modulate:a", 0.0, 1.5)
+
+
+func _on_district(g: Dictionary) -> void:
+	if g.is_empty():
+		district_label.text = "The Tenth Plaza\nNeutral ground"
+	else:
+		district_label.text = "%s\n%s" % [g["name"], g["theme"]]
+	_district_fade = 4.0
+
+
+func _hotbar_text(p: Node) -> String:
+	var parts: Array = ["[1] Fists" + (" *" if GameState.equipped == "" else "")]
+	var i := 2
+	for t in p.tools_owned():
+		if i > 6:
+			break
+		parts.append("[%d] %s%s" % [i, GameData.item_name(t), " *" if GameState.equipped == t else ""])
+		i += 1
+	return "   ".join(parts)
+
+
+func _refresh_hotbar() -> void:
+	if _panel_mode == "craft":
+		_fill_craft()
+
+
+func _refresh_quests() -> void:
+	var lines: Array = ["QUESTS (J)"]
+	for key in GameState.active_quests:
+		var a: Dictionary = GameState.active_quests[key]
+		var q := GameState.quest_def(a["id"])
+		var mark := "  [ready]" if GameState.quest_ready(key) else ""
+		lines.append("- %s  %d/%d%s" % [q["title"], GameState.quest_progress(key), int(q["count"]), mark])
+	if lines.size() == 1:
+		lines.append("Find a guild quest giver (yellow !)")
+	quest_tracker.text = "\n".join(lines)
+	if _panel_mode == "quests":
+		_fill_quests()
+
+
+# ------------------------------------------------------------------ panel
+
+func toggle_panel(mode: String) -> void:
+	if panel.visible and _panel_mode == mode:
+		close_panel()
+		return
+	_panel_mode = mode
+	panel.visible = true
+	_set_mouse(false)
+	match mode:
+		"craft": _fill_craft()
+		"quests": _fill_quests()
+
+
+func close_panel() -> void:
+	panel.visible = false
+	_panel_mode = ""
+	_set_mouse(true)
+
+
+func _set_mouse(captured: bool) -> void:
+	var p := get_tree().get_first_node_in_group("player")
+	if p:
+		p.set_mouse_captured(captured)
+
+
+func _clear_panel(title: String) -> void:
+	for c in panel_body.get_children():
+		c.free()
+	var h := HBoxContainer.new()
+	var t := _label(title, 22, Color(1, 0.9, 0.5))
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(t)
+	var x := Button.new()
+	x.text = "Close"
+	x.pressed.connect(close_panel)
+	h.add_child(x)
+	panel_body.add_child(h)
+
+
+func _fill_craft() -> void:
+	_clear_panel("Crafting")
+	for r in GameData.recipes:
+		var row := HBoxContainer.new()
+		var needs: Array = []
+		for k in r["needs"]:
+			needs.append("%s %d/%d" % [GameData.item_name(k), GameState.count(k), int(r["needs"][k])])
+		var l := _label("%s  (Lv%d)\n   %s" % [GameData.item_name(r["out"]), int(r.get("level", 1)), ", ".join(needs)], 14)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(l)
+		var b := Button.new()
+		b.text = "Craft"
+		b.disabled = not GameState.has_all(r["needs"]) or GameState.level < int(r.get("level", 1))
+		var out: String = r["out"]
+		b.pressed.connect(func(): GameState.craft(out); _fill_craft())
+		row.add_child(b)
+		panel_body.add_child(row)
+	panel_body.add_child(_label("\nInventory", 20, Color(1, 0.9, 0.5)))
+	var inv: Array = []
+	for k in GameState.inventory:
+		inv.append("%s x%d" % [GameData.item_name(k), GameState.count(k)])
+	inv.sort()
+	var il := _label(", ".join(inv) if inv.size() > 0 else "(empty)", 14)
+	il.autowrap_mode = TextServer.AUTOWRAP_WORD
+	il.custom_minimum_size = Vector2(600, 0)
+	panel_body.add_child(il)
+	var tames: Array = []
+	for t in GameState.tames:
+		if is_instance_valid(t):
+			tames.append(t.display_name())
+	panel_body.add_child(_label("\nTames: " + (", ".join(tames) if tames.size() > 0 else "none"), 14))
+
+
+func _fill_quests() -> void:
+	_clear_panel("Quest Log")
+	for key in GameState.active_quests:
+		var a: Dictionary = GameState.active_quests[key]
+		var q := GameState.quest_def(a["id"])
+		var l := _label("%s  (%d/%d)\n   %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"]], 14)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(l)
+	if GameState.active_quests.is_empty():
+		panel_body.add_child(_label("No active quests.", 14))
+	panel_body.add_child(_label("\nGuild reputation", 18, Color(1, 0.9, 0.5)))
+	for g in GameData.guilds:
+		panel_body.add_child(_label("%s: %d%s" % [g["name"], int(GameState.reputation.get(g["id"], 0)),
+			"   (sigil earned)" if GameState.sigils.has(g["id"]) else ""], 13))
+
+
+func open_npc(npc: Node) -> void:
+	_panel_mode = "npc"
+	panel.visible = true
+	_set_mouse(false)
+	_fill_npc(npc)
+
+
+func _fill_npc(npc: Node) -> void:
+	var g: Dictionary = npc.guild
+	_clear_panel("%s  -  %s" % [g["npc"], g["name"]])
+	for key in npc.ready_quests():
+		var q := GameState.quest_def(GameState.active_quests[key]["id"])
+		var b := Button.new()
+		b.text = "Turn in: " + q["title"]
+		b.pressed.connect(func(): GameState.turn_in(key); _fill_npc(npc))
+		panel_body.add_child(b)
+	var avail := GameState.available_quests(g["id"])
+	for q in avail:
+		var l := _label("\n%s\n\"%s\"\nGoal: %s %d x %s" % [q["title"], q["text"], q["kind"], int(q["count"]), GameData.item_name(q["target"])], 14)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(l)
+		var b := Button.new()
+		b.text = "Accept"
+		var qq: Dictionary = q
+		b.pressed.connect(func(): GameState.accept_quest(qq, g["id"]); _fill_npc(npc))
+		panel_body.add_child(b)
+	if avail.is_empty() and npc.ready_quests().is_empty():
+		panel_body.add_child(_label("\n\"Return when you have grown stronger, Riftwalker.\"", 15))
+
+
+# ------------------------------------------------------------------ title
+
+func show_title() -> void:
+	title_screen = ColorRect.new()
+	(title_screen as ColorRect).color = Color(0.03, 0.03, 0.06, 0.88)
+	title_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(title_screen)
+	var box := VBoxContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.position = Vector2(-320, -300)
+	box.custom_minimum_size = Vector2(640, 600)
+	title_screen.add_child(box)
+	box.add_child(_label("SHARDBOUND", 56, Color(1, 0.85, 0.4)))
+	box.add_child(_label("The Ten Guilds", 26))
+	box.add_child(_label("\nChoose your Riftwalker", 20, Color(0.8, 0.9, 1)))
+	for id in GameData.riftwalkers:
+		var w: Dictionary = GameData.riftwalkers[id]
+		var b := Button.new()
+		b.text = "%s  (%s)  -  Q: %s, F: %s" % [w["name"], w["element"], w["q"]["name"], w["f"]["name"]]
+		var wid: String = id
+		b.pressed.connect(func(): _begin(wid, false))
+		box.add_child(b)
+	if GameState.has_save():
+		var c := Button.new()
+		c.text = "Continue saved game"
+		c.pressed.connect(func(): _begin(GameState.riftwalker_id, true))
+		box.add_child(c)
+	_set_mouse(false)
+
+
+func _begin(id: String, cont: bool) -> void:
+	title_screen.visible = false
+	title_screen.queue_free()
+	title_screen = null
+	_set_mouse(true)
+	start_game.emit(id, cont)

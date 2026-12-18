@@ -1,0 +1,6 @@
+.godot/
+.addon_cache/
+addons/terrain_3d/
+addons/effekseer/
+export/
+.DS_Store

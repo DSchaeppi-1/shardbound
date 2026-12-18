@@ -1,0 +1,263 @@
+extends Node3D
+## Root of the game scene. Builds the world: sky + day/night, streamed terrain,
+## the central Plaza, one quest giver and one boss altar per guild, creature
+## spawner, HUD and player. Handles save / load and autosave.
+##
+## Run with `-- --smoke` to execute the automated gameplay smoke test headless.
+
+const DAY_LENGTH := 1200.0   # seconds per full day
+
+var env: Environment
+var sun: DirectionalLight3D
+var streamer: Node3D
+var spawner: Node3D
+var hud: CanvasLayer
+var player: Player
+var npcs: Array = []
+var altars: Array = []
+var time_of_day := 0.3        # 0..1, 0.25 = sunrise
+var _autosave := 300.0
+var smoke := false
+
+
+func _ready() -> void:
+	InputSetup.register()
+	smoke = "--smoke" in OS.get_cmdline_user_args()
+	_build_environment()
+	streamer = preload("res://scripts/world/terrain_streamer.gd").new()
+	streamer.name = "Terrain"
+	add_child(streamer)
+	_setup_terrain_addons()
+	_build_plaza()
+	_place_guild_sites()
+	spawner = preload("res://scripts/creatures/creature_spawner.gd").new()
+	spawner.name = "Creatures"
+	spawner.streamer = streamer
+	add_child(spawner)
+	hud = preload("res://scripts/ui/hud.gd").new()
+	add_child(hud)
+	hud.start_game.connect(_start)
+	Events.district_entered.connect(_on_district)
+	var args := OS.get_cmdline_user_args()
+	if "--shots" in args:
+		smoke = true
+		_start("kaelis", false)
+		var shots := preload("res://tests/screenshot_tour.gd").new()
+		add_child(shots)
+		var out: String = args[args.find("--shots") + 1] if args.size() > args.find("--shots") + 1 else "user://shots"
+		shots.run(self, out)
+	elif smoke:
+		_start("thessa", false)
+		var t := preload("res://tests/smoke_test.gd").new()
+		add_child(t)
+		t.run(self)
+	else:
+		hud.show_title()
+
+
+func _start(walker_id: String, cont: bool) -> void:
+	GameState.riftwalker_id = walker_id
+	var save := {}
+	if cont:
+		save = GameState.load_game()
+	player = Player.new()
+	player.name = "Player"
+	add_child(player)
+	var start := Vector3(0, GameData.height(0, 8) + 2.0, 8)
+	if save.has("player_pos"):
+		var pp: Array = save["player_pos"]
+		start = Vector3(pp[0], pp[1] + 1.0, pp[2])
+	streamer.ensure_loaded(start)
+	player.global_position = start
+	streamer.target = player
+	spawner.target = player
+	if cont:
+		_restore_world(save)
+	else:
+		GameState.max_health = (100.0 + GameState.level * 10.0) * GameState.walker_bonus("health")
+		GameState.health = GameState.max_health
+		GameState.add_item("berries", 10, true)
+		Events.say("Welcome, %s. Speak to a guild quest giver (yellow !) to begin." % GameState.walker()["name"])
+
+
+func _restore_world(save: Dictionary) -> void:
+	var BS := preload("res://scripts/player/building_system.gd")
+	BS.clear_all()
+	for s in save.get("structures", []):
+		var o: Array = s["origin"]
+		var b: Array = s["basis"]
+		var xf := Transform3D(Basis(Vector3(b[0], b[1], b[2]), Vector3(b[3], b[4], b[5]), Vector3(b[6], b[7], b[8])), Vector3(o[0], o[1], o[2]))
+		var c: Array = s["cell"]
+		var bp: Node = BS.spawn_piece(self, s["piece"], s["tier"], xf, Vector2i(int(c[0]), int(c[1])), int(s["level"]), s["slot"])
+		bp.hp = float(s.get("hp", bp.max_hp))
+	for t in GameState.tames:
+		if is_instance_valid(t):
+			t.queue_free()
+	GameState.tames.clear()
+	for d in save.get("tames", []):
+		var cr := Creature.new()
+		cr.setup(d["species"], int(d["level"]), d)
+		spawner.add_child(cr)
+		var p: Array = d["pos"]
+		streamer.ensure_loaded(Vector3(p[0], p[1], p[2]))
+		cr.global_position = Vector3(p[0], p[1] + 0.5, p[2])
+		GameState.tames.append(cr)
+
+
+func _process(dt: float) -> void:
+	time_of_day = fposmod(time_of_day + dt / DAY_LENGTH, 1.0)
+	_update_sun()
+	if player and Input.is_action_just_pressed("save"):
+		GameState.save_game()
+	if player and Input.is_action_just_pressed("load") and GameState.has_save():
+		var save := GameState.load_game()
+		var pp: Array = save.get("player_pos", [0, 5, 0])
+		player.global_position = Vector3(pp[0], pp[1] + 1.0, pp[2])
+		_restore_world(save)
+		Events.say("Game loaded")
+	if player and not smoke:
+		_autosave -= dt
+		if _autosave <= 0.0:
+			_autosave = 300.0
+			GameState.save_game("autosave")
+
+
+# ------------------------------------------------------------------ environment
+
+func _build_environment() -> void:
+	var we := WorldEnvironment.new()
+	env = Environment.new()
+	var sky := Sky.new()
+	var sm := ProceduralSkyMaterial.new()
+	sm.sky_top_color = Color(0.25, 0.45, 0.85)
+	sm.sky_horizon_color = Color(0.7, 0.75, 0.85)
+	sm.ground_horizon_color = Color(0.5, 0.5, 0.5)
+	sky.sky_material = sm
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.8
+	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.fog_enabled = true
+	env.fog_density = 0.0009
+	env.fog_light_color = Color(0.7, 0.75, 0.85)
+	env.ssao_enabled = true
+	env.glow_enabled = true
+	we.environment = env
+	add_child(we)
+	sun = DirectionalLight3D.new()
+	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance = 180.0
+	add_child(sun)
+	_update_sun()
+
+
+func _update_sun() -> void:
+	var angle := (time_of_day - 0.25) * TAU          # 0 at sunrise
+	sun.rotation = Vector3(-sin(angle) * PI * 0.5 - 0.05, 0.6, 0)
+	var day := clampf(sin(angle) * 1.5 + 0.2, 0.0, 1.0)
+	sun.light_energy = lerpf(0.05, 1.1, day)
+	sun.light_color = Color(1.0, 0.75, 0.55).lerp(Color(1, 0.97, 0.92), day)
+	env.ambient_light_energy = lerpf(0.12, 0.45, day)
+	env.background_energy_multiplier = lerpf(0.08, 1.0, day)
+
+
+func _on_district(g: Dictionary) -> void:
+	var col := Color(0.7, 0.75, 0.85)
+	if not g.is_empty():
+		var t: Array = g["tint"]
+		col = col.lerp(Color(t[0], t[1], t[2]), 0.5)
+	var tw := create_tween()
+	tw.tween_property(env, "fog_light_color", col, 3.0)
+
+
+# ------------------------------------------------------------------ terrain addons
+
+## Terrain3D / Voxel Tools hooks. Both are optional: without them the built-in
+## streamed heightmap is used. See docs/TECH_STACK.md for installation.
+func _setup_terrain_addons() -> void:
+	if ClassDB.class_exists("Terrain3D") and ResourceLoader.exists("res://assets/terrain/terrain3d_data.res"):
+		push_warning("Terrain3D detected - bridge is PROGRESS.md milestone M2")
+	if ClassDB.class_exists("VoxelLodTerrain"):
+		push_warning("Voxel Tools detected - undercity caves can be enabled (roadmap M5)")
+
+
+# ------------------------------------------------------------------ plaza + guild sites
+
+func _build_plaza() -> void:
+	var stone := StandardMaterial3D.new()
+	stone.albedo_color = Color(0.7, 0.68, 0.62)
+	var water := StandardMaterial3D.new()
+	water.albedo_color = Color(0.2, 0.45, 0.7, 0.8)
+	water.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	water.metallic = 0.3
+	water.roughness = 0.05
+	var y := GameData.height(0, 0)
+	var basin := StaticBody3D.new()
+	var bm := CylinderMesh.new()
+	bm.top_radius = 6.0; bm.bottom_radius = 6.5; bm.height = 1.0
+	var bmi := MeshInstance3D.new()
+	bmi.mesh = bm
+	bmi.material_override = stone
+	basin.add_child(bmi)
+	var wm := CylinderMesh.new()
+	wm.top_radius = 5.5; wm.bottom_radius = 5.5; wm.height = 0.2
+	var wmi := MeshInstance3D.new()
+	wmi.mesh = wm
+	wmi.material_override = water
+	wmi.position.y = 0.45
+	basin.add_child(wmi)
+	var cs := CollisionShape3D.new()
+	var cyl := CylinderShape3D.new()
+	cyl.radius = 6.3; cyl.height = 1.0
+	cs.shape = cyl
+	basin.add_child(cs)
+	basin.position = Vector3(0, y + 0.3, -6)
+	add_child(basin)
+	# Ten waystones around the plaza, each pointing to its guild.
+	for i in GameData.DISTRICT_COUNT:
+		var g: Dictionary = GameData.guilds[i]
+		var dir := GameData.district_center(i, 1.0)
+		dir.y = 0
+		dir = dir.normalized()
+		var p := dir * 60.0
+		var ws := MeshInstance3D.new()
+		var pm := PrismMesh.new()
+		pm.size = Vector3(1.2, 4.5, 1.2)
+		ws.mesh = pm
+		var m := StandardMaterial3D.new()
+		var t: Array = g["tint"]
+		m.albedo_color = Color(t[0], t[1], t[2])
+		m.emission_enabled = true
+		m.emission = Color(t[0], t[1], t[2]) * 0.6
+		ws.material_override = m
+		ws.position = Vector3(p.x, GameData.height(p.x, p.z) + 2.25, p.z)
+		add_child(ws)
+		var l := Label3D.new()
+		l.text = g["name"] + "\n" + g["biome"]
+		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		l.font_size = 48
+		l.pixel_size = 0.006
+		l.outline_size = 10
+		l.position = ws.position + Vector3.UP * 3.4
+		add_child(l)
+
+
+func _place_guild_sites() -> void:
+	for i in GameData.DISTRICT_COUNT:
+		var g: Dictionary = GameData.guilds[i]
+		# Quest giver close to the plaza edge so new players find them quickly.
+		var np := GameData.district_center(i, 150.0)
+		var npc := preload("res://scripts/npc/guild_npc.gd").new()
+		add_child(npc)
+		npc.setup(g)
+		npc.global_position = np
+		npc.look_at(Vector3(0, np.y, 0), Vector3.UP)
+		npcs.append(npc)
+		# Boss altar deep in the district.
+		var ap := GameData.district_center(i, 1050.0)
+		var altar := preload("res://scripts/boss/altar.gd").new()
+		add_child(altar)
+		altar.setup(g)
+		altar.global_position = ap
+		altars.append(altar)

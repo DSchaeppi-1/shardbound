@@ -1,0 +1,53 @@
+extends Node3D
+## Keeps a population of wild creatures around the player, chosen from the
+## species list of whichever guild district they stand in. Wild creatures far
+## from the player are despawned; tames are never touched.
+
+@export var max_wild := 36
+@export var spawn_min := 45.0
+@export var spawn_max := 150.0
+@export var despawn_dist := 230.0
+
+var target: Node3D
+var streamer: Node
+var _tick := 0.0
+
+
+func _process(dt: float) -> void:
+	if target == null:
+		return
+	_tick -= dt
+	if _tick > 0.0:
+		return
+	_tick = 0.5
+	var wild := 0
+	for n in get_children():
+		var c := n as Creature
+		if c == null or c.tamed:
+			continue
+		if c.global_position.distance_to(target.global_position) > despawn_dist:
+			c.queue_free()
+		else:
+			wild += 1
+	if wild < max_wild:
+		spawn_one()
+
+
+func spawn_one() -> Creature:
+	var a := randf() * TAU
+	var d := randf_range(spawn_min, spawn_max)
+	var p := target.global_position + Vector3(cos(a) * d, 0, sin(a) * d)
+	if Vector2(p.x, p.z).length() > GameData.WORLD_RADIUS - GameData.BORDER_WIDTH:
+		return null
+	if streamer and not streamer.is_loaded_at(p):
+		return null
+	var g := GameData.guild_at(p.x, p.z)
+	if g.is_empty():
+		return null   # the plaza is a safe zone
+	var pool: Array = g["creatures"]
+	var id: String = pool[randi() % pool.size()]
+	var c := Creature.new()
+	c.setup(id, Creature.roll_level(p))
+	add_child(c)
+	c.global_position = Vector3(p.x, GameData.height(p.x, p.z) + 1.0, p.z)
+	return c

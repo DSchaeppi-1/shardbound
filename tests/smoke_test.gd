@@ -1,0 +1,181 @@
+extends Node
+## Automated gameplay smoke test. Run headless:
+##   godot --headless --path . -- --smoke
+## Exercises terrain streaming, harvesting, crafting, quests, building,
+## taming, breeding, a boss fight and save/load, then exits 0 on success.
+
+var main: Node
+var failures: Array = []
+var passes := 0
+
+
+func check(cond: bool, what: String) -> void:
+	if cond:
+		passes += 1
+		print("  PASS ", what)
+	else:
+		failures.append(what)
+		print("  FAIL ", what)
+
+
+func frames(n: int) -> void:
+	for i in n:
+		await get_tree().physics_frame
+
+
+func run(m: Node) -> void:
+	main = m
+	print("=== Shardbound smoke test ===")
+	await frames(90)
+	var p: Player = main.player
+	check(main.streamer.get_child_count() > 5, "terrain chunks streamed (%d)" % main.streamer.get_child_count())
+	var gy := GameData.height(p.global_position.x, p.global_position.z)
+	check(absf(p.global_position.y - gy) < 2.5, "player stands on terrain (y=%.1f ground=%.1f)" % [p.global_position.y, gy])
+	check(GameData.guilds.size() == 10, "ten guild districts loaded")
+	var seen := {}
+	for i in 360:
+		var a := deg_to_rad(i)
+		seen[GameData.district_index(cos(a) * 600, sin(a) * 600)] = true
+	check(seen.size() == 10, "all ten districts reachable around the ring")
+
+	# Harvesting
+	var nodes := get_tree().get_nodes_in_group("harvestable")
+	check(nodes.size() > 0, "resource nodes scattered (%d)" % nodes.size())
+	if nodes.size() > 0:
+		var before := GameState.inventory.duplicate()
+		nodes[0].harvest(5.0, "")
+		check(GameState.inventory != before, "harvesting yields items")
+
+	# Crafting
+	GameState.add_item("wood", 20, true); GameState.add_item("stone", 20, true)
+	GameState.add_item("thatch", 40, true); GameState.add_item("flint", 5, true)
+	GameState.add_item("fiber", 40, true)
+	check(GameState.craft("stone_pick") and GameState.count("stone_pick") == 1, "craft stone pick")
+	check(GameState.craft("wooden_club"), "craft wooden club (level gate respected)" if GameState.level >= 2 else "club needs level 2") if GameState.level >= 2 else check(not GameState.craft("wooden_club"), "club locked below level 2")
+
+	# Quests
+	var npc: Node = main.npcs[0]
+	var avail := GameState.available_quests(npc.guild["id"])
+	check(avail.size() > 0, "NPC offers quests (%d)" % avail.size())
+	var first: Dictionary = avail.filter(func(q): return q["id"] == "first_steps")[0]
+	GameState.accept_quest(first, npc.guild["id"])
+	check(GameState.quest_ready("first_steps"), "collect quest tracks inventory")
+	var lvl_before := GameState.level
+	check(GameState.turn_in("first_steps"), "turn in quest")
+	check(GameState.level > lvl_before or GameState.xp > 0, "quest reward XP")
+
+	# Building
+	GameState.accept_quest(GameState.quest_def("first_shelter"), npc.guild["id"])
+	var BS := preload("res://scripts/player/building_system.gd")
+	var b: Node = p.builder
+	b.set_active(true)
+	b.piece_i = b.piece_ids.find("foundation")
+	b.tier_i = 0
+	GameState.add_item("thatch", 100, true); GameState.add_item("fiber", 100, true)
+	p._pitch = -0.9
+	await frames(3)
+	b._update_ghost()
+	var n_before := GameState.structures.size()
+	b.place()
+	check(GameState.structures.size() == n_before + 1, "place foundation through build mode")
+	var cell: Vector2i = b._place_info.get("cell", Vector2i.ZERO)
+	var xf := Transform3D(Basis(), Vector3((cell.x + 1.5) * 4.0, 5, (cell.y + 0.5) * 4.0))
+	BS.spawn_piece(main, "foundation", "thatch", xf, cell + Vector2i(1, 0), 0, "%d,%d,0,floor" % [cell.x + 1, cell.y])
+	GameState.notify("build", "foundation")
+	check(GameState.quest_ready("first_shelter"), "build quest progresses")
+	GameState.turn_in("first_shelter")
+	b.piece_i = b.piece_ids.find("wall")
+	b._update_ghost()
+	b.set_active(false)
+
+	# Taming
+	GameState.accept_quest(GameState.quest_def("first_tame"), npc.guild["id"])
+	var c := Creature.new()
+	c.setup("sporeback", 5)
+	main.spawner.add_child(c)
+	c.global_position = p.global_position + Vector3(4, 1, 0)
+	await frames(5)
+	c.take_damage(1.0, c.max_torpor + 10.0, p)
+	check(c.state == Creature.State.UNCONSCIOUS, "torpor knocks creature out")
+	GameState.add_item("mushroom", 40, true)
+	var guard := 0
+	while not c.tamed and guard < 60:
+		c.feed(c.best_food())
+		guard += 1
+	check(c.tamed and GameState.tames.has(c), "feeding tames creature (%d feeds)" % guard)
+	check(GameState.quest_ready("first_tame"), "tame quest progresses")
+	GameState.turn_in("first_tame")
+
+	# Breeding
+	GameState.accept_quest(GameState.quest_def("first_brood"), npc.guild["id"])
+	var mom := _make_tame("sporeback", false, p.global_position + Vector3(-4, 1, 3))
+	var dad := _make_tame("sporeback", true, p.global_position + Vector3(-5, 1, 3))
+	await frames(5)
+	mom.breeding_enabled = true
+	dad.breeding_enabled = true
+	await frames(5)
+	check(mom.gestation > 0.0, "pair mates when close with breeding on")
+	var tames_before := GameState.tames.size()
+	mom.gestation = 0.01
+	await frames(5)
+	check(GameState.tames.size() == tames_before + 1, "baby is born and auto-tamed")
+	var baby: Creature = GameState.tames[-1]
+	check(baby.maturity < 1.0, "newborn is a baby")
+	check(GameState.quest_ready("first_brood"), "breed quest progresses")
+	var mut_count := 0
+	for i in 2000:
+		if Creature.inherit(mom, dad)["mutated"]:
+			mut_count += 1
+	check(mut_count > 80 and mut_count < 230, "mutation rate ~7.3%% (%d/2000)" % mut_count)
+
+	# Riding
+	var rider_tame := _make_tame("ridgeback_saurid", true, p.global_position + Vector3(0, 1, -5))
+	await frames(3)
+	p.mount(rider_tame)
+	await frames(10)
+	check(p.riding == rider_tame and p.global_position.distance_to(rider_tame.global_position) < 6.0, "mount a rideable tame")
+	p.dismount()
+
+	# Boss
+	var altar: Node = main.altars[0]
+	main.streamer.ensure_loaded(altar.global_position)
+	var boss: Node = altar.summon()
+	await frames(5)
+	check(boss.hp == boss.max_hp and boss.max_hp >= 10000, "boss summoned with raid HP (%d)" % boss.max_hp)
+	var creatures_before := main.get_children().filter(func(n): return n is Creature).size()
+	boss.take_damage(boss.max_hp * 0.5, 0, p)
+	await frames(3)
+	check(boss.phase == 2, "boss enters phase 2")
+	var creatures_after := main.get_children().filter(func(n): return n is Creature).size()
+	check(creatures_after > creatures_before, "phase 2 summons adds")
+	boss.take_damage(boss.max_hp, 0, p)
+	await frames(3)
+	check(GameState.bosses_defeated.has(boss.species_id), "boss defeat recorded")
+
+	# Save / load
+	var s_count := GameState.structures.size()
+	var t_count := 0
+	for t in GameState.tames:
+		if is_instance_valid(t): t_count += 1
+	check(GameState.save_game("smoke"), "save game")
+	var data := GameState.load_game("smoke")
+	main._restore_world(data)
+	await frames(3)
+	check(GameState.structures.size() == s_count, "structures restored (%d)" % s_count)
+	check(GameState.tames.size() == t_count, "tames restored (%d)" % t_count)
+
+	print("=== %d passed, %d failed ===" % [passes, failures.size()])
+	for f in failures:
+		print("FAILED: ", f)
+	get_tree().quit(0 if failures.is_empty() else 1)
+
+
+func _make_tame(id: String, male: bool, at: Vector3) -> Creature:
+	var c := Creature.new()
+	c.setup(id, 10)
+	c.male = male
+	main.spawner.add_child(c)
+	c.global_position = at
+	c._become_tamed()
+	c.male = male
+	return c

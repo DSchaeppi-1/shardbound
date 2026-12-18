@@ -1,0 +1,462 @@
+extends Node3D
+## Streams terrain chunks around a target (the player). Each chunk gets a mesh,
+## a Jolt HeightMapShape3D collider and deterministic scatter: trees, rocks,
+## ore, crystals and - in city districts - procedural buildings.
+##
+## Heavy sampling of GameData.height() runs on the WorkerThreadPool; nodes are
+## created on the main thread a few chunks per frame.
+##
+## If the Terrain3D addon is installed and a baked heightmap exists, the
+## TerrainProvider uses Terrain3D for the ground instead and this node only
+## streams scatter (set `build_ground = false`).
+
+const CHUNK := 64.0
+const RES := 2.0                       # render/sample spacing (m)
+const N := int(CHUNK / RES) + 1        # samples per side (33)
+
+@export var load_radius := 4           # chunks
+@export var build_ground := true
+var target: Node3D
+
+var _chunks: Dictionary = {}           # Vector2i -> Node3D
+var _pending: Dictionary = {}          # Vector2i -> task id
+var _results: Dictionary = {}          # Vector2i -> PackedFloat32Array
+var _mutex := Mutex.new()
+var harvested: Dictionary = {}         # scatter id -> unix time harvested
+
+var _ground_mat: StandardMaterial3D
+var _meshes: Dictionary = {}
+var _mats: Dictionary = {}
+
+const HarvestableScript := preload("res://scripts/world/harvestable.gd")
+
+
+func _ready() -> void:
+	_ground_mat = StandardMaterial3D.new()
+	_ground_mat.vertex_color_use_as_albedo = true
+	_ground_mat.roughness = 0.95
+	var tex := NoiseTexture2D.new()
+	var n := FastNoiseLite.new()
+	n.frequency = 0.08
+	tex.noise = n
+	tex.seamless = true
+	tex.width = 256
+	tex.height = 256
+	tex.color_ramp = Gradient.new()
+	tex.color_ramp.set_color(0, Color(0.6, 0.6, 0.6))
+	tex.color_ramp.set_color(1, Color(0.85, 0.85, 0.85))
+	_ground_mat.albedo_texture = tex
+	_ground_mat.uv1_triplanar = true
+	_ground_mat.uv1_scale = Vector3(0.15, 0.15, 0.15)
+	_build_shared_meshes()
+
+
+func chunk_of(p: Vector3) -> Vector2i:
+	return Vector2i(floori(p.x / CHUNK), floori(p.z / CHUNK))
+
+
+func is_loaded_at(p: Vector3) -> bool:
+	return _chunks.has(chunk_of(p))
+
+
+func _process(_dt: float) -> void:
+	if target == null:
+		return
+	var c := chunk_of(target.global_position)
+	# Request missing chunks, nearest first.
+	var wanted: Array = []
+	for dz in range(-load_radius, load_radius + 1):
+		for dx in range(-load_radius, load_radius + 1):
+			if dx * dx + dz * dz > load_radius * load_radius + 1:
+				continue
+			wanted.append(c + Vector2i(dx, dz))
+	wanted.sort_custom(func(a, b): return (a - c).length_squared() < (b - c).length_squared())
+	var started := 0
+	for k in wanted:
+		if _chunks.has(k) or _pending.has(k):
+			continue
+		if started >= 4:
+			break
+		var key: Vector2i = k
+		_pending[key] = WorkerThreadPool.add_task(_sample_chunk.bind(key))
+		started += 1
+	# Finish completed tasks (max 2 builds per frame to avoid hitches).
+	var built := 0
+	for key in _pending.keys():
+		if built >= 2:
+			break
+		if WorkerThreadPool.is_task_completed(_pending[key]):
+			WorkerThreadPool.wait_for_task_completion(_pending[key])
+			_pending.erase(key)
+			_mutex.lock()
+			var h: PackedFloat32Array = _results.get(key, PackedFloat32Array())
+			_results.erase(key)
+			_mutex.unlock()
+			_build_chunk(key, h)
+			built += 1
+	# Unload far chunks.
+	for key in _chunks.keys():
+		if (key - c).length() > load_radius + 2:
+			_chunks[key].queue_free()
+			_chunks.erase(key)
+
+
+## Synchronously make sure the chunk under a point exists (used at spawn).
+func ensure_loaded(p: Vector3) -> void:
+	var key := chunk_of(p)
+	if _chunks.has(key):
+		return
+	_sample_chunk(key)
+	_mutex.lock()
+	var h: PackedFloat32Array = _results.get(key, PackedFloat32Array())
+	_results.erase(key)
+	_mutex.unlock()
+	_build_chunk(key, h)
+
+
+func _sample_chunk(key: Vector2i) -> void:
+	var h := PackedFloat32Array()
+	h.resize(N * N)
+	var ox := key.x * CHUNK
+	var oz := key.y * CHUNK
+	for j in N:
+		for i in N:
+			h[j * N + i] = GameData.height(ox + i * RES, oz + j * RES)
+	_mutex.lock()
+	_results[key] = h
+	_mutex.unlock()
+
+
+func _build_chunk(key: Vector2i, h: PackedFloat32Array) -> void:
+	var root := Node3D.new()
+	root.name = "Chunk_%d_%d" % [key.x, key.y]
+	root.position = Vector3(key.x * CHUNK, 0, key.y * CHUNK)
+	add_child(root)
+	_chunks[key] = root
+	if build_ground and h.size() == N * N:
+		_build_ground(root, key, h)
+	_scatter(root, key, h)
+
+
+func _build_ground(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var ox := key.x * CHUNK
+	var oz := key.y * CHUNK
+	for j in N:
+		for i in N:
+			var wx := ox + i * RES
+			var wz := oz + j * RES
+			var y := h[j * N + i]
+			var nrm := _grid_normal(h, i, j)
+			var col := GameData.ground_color(wx, wz)
+			var slope := 1.0 - nrm.y
+			col = col.lerp(Color(0.42, 0.40, 0.37), clampf(slope * 2.5, 0.0, 1.0))
+			if y > 120.0:
+				col = col.lerp(Color(0.95, 0.95, 0.98), clampf((y - 120.0) / 30.0, 0, 1))
+			st.set_color(col)
+			st.set_normal(nrm)
+			st.add_vertex(Vector3(i * RES, y, j * RES))
+	for j in N - 1:
+		for i in N - 1:
+			var a := j * N + i
+			st.add_index(a); st.add_index(a + 1); st.add_index(a + N)
+			st.add_index(a + 1); st.add_index(a + N + 1); st.add_index(a + N)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = _ground_mat
+	root.add_child(mi)
+	# Collision: 1 m HeightMapShape3D built by bilinear upsampling (no shape scaling needed).
+	var cn := int(CHUNK) + 1
+	var data := PackedFloat32Array()
+	data.resize(cn * cn)
+	for j in cn:
+		for i in cn:
+			var fx := i / RES
+			var fz := j / RES
+			var i0 := mini(int(fx), N - 2)
+			var j0 := mini(int(fz), N - 2)
+			var tx := fx - i0
+			var tz := fz - j0
+			var a := lerpf(h[j0 * N + i0], h[j0 * N + i0 + 1], tx)
+			var b := lerpf(h[(j0 + 1) * N + i0], h[(j0 + 1) * N + i0 + 1], tx)
+			data[j * cn + i] = lerpf(a, b, tz)
+	var shape := HeightMapShape3D.new()
+	shape.map_width = cn
+	shape.map_depth = cn
+	shape.map_data = data
+	var body := StaticBody3D.new()
+	body.collision_layer = 1
+	var cs := CollisionShape3D.new()
+	cs.shape = shape
+	cs.position = Vector3(CHUNK * 0.5, 0, CHUNK * 0.5)   # heightmap shapes are centred
+	body.add_child(cs)
+	root.add_child(body)
+
+
+func _grid_normal(h: PackedFloat32Array, i: int, j: int) -> Vector3:
+	var l := h[j * N + maxi(i - 1, 0)]
+	var r := h[j * N + mini(i + 1, N - 1)]
+	var d := h[maxi(j - 1, 0) * N + i]
+	var u := h[mini(j + 1, N - 1) * N + i]
+	return Vector3(l - r, 2.0 * RES, d - u).normalized()
+
+
+# ---------------------------------------------------------------- scatter
+
+func _build_shared_meshes() -> void:
+	var trunk := CylinderMesh.new()
+	trunk.top_radius = 0.25; trunk.bottom_radius = 0.4; trunk.height = 6.0
+	_meshes["trunk"] = trunk
+	var canopy := SphereMesh.new()
+	canopy.radius = 2.6; canopy.height = 4.2
+	_meshes["canopy"] = canopy
+	var palm := SphereMesh.new()
+	palm.radius = 3.4; palm.height = 2.0
+	_meshes["palm"] = palm
+	var bush := SphereMesh.new()
+	bush.radius = 0.9; bush.height = 1.2
+	_meshes["bush"] = bush
+	var rock := SphereMesh.new()
+	rock.radius = 1.1; rock.height = 1.4; rock.radial_segments = 7; rock.rings = 4
+	_meshes["rock"] = rock
+	var crystal := PrismMesh.new()
+	crystal.size = Vector3(0.7, 2.2, 0.7)
+	_meshes["crystal"] = crystal
+	var mush := CylinderMesh.new()
+	mush.top_radius = 2.2; mush.bottom_radius = 0.2; mush.height = 1.0
+	_meshes["mushcap"] = mush
+	var cols := {"bark": Color(0.35, 0.25, 0.16), "leaf": Color(0.16, 0.42, 0.12), "jungle_leaf": Color(0.10, 0.36, 0.10),
+			"bush": Color(0.22, 0.45, 0.18), "berry_bush": Color(0.45, 0.25, 0.40), "rock": Color(0.5, 0.5, 0.52),
+			"ore": Color(0.55, 0.40, 0.30), "spore": Color(0.55, 0.35, 0.55), "ash": Color(0.22, 0.18, 0.17)}
+	for k in cols:
+		var m := StandardMaterial3D.new()
+		m.albedo_color = cols[k]
+		m.roughness = 0.9
+		_mats[k] = m
+	var cm := StandardMaterial3D.new()
+	cm.albedo_color = Color(0.4, 0.85, 1.0, 0.85)
+	cm.emission_enabled = true
+	cm.emission = Color(0.2, 0.6, 1.0)
+	cm.emission_energy_multiplier = 1.5
+	cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_mats["crystal"] = cm
+
+
+func _mat(name: String) -> StandardMaterial3D:
+	return _mats[name]
+
+
+func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(Vector3i(key.x, key.y, GameData.world_seed))
+	var ox := key.x * CHUNK
+	var oz := key.y * CHUNK
+	var center := Vector3(ox + CHUNK * 0.5, 0, oz + CHUNK * 0.5)
+	var r := Vector2(center.x, center.z).length()
+	if r > GameData.WORLD_RADIUS - 40.0:
+		return
+	var g := GameData.guild_at(center.x, center.z)
+	if g.is_empty():
+		_scatter_plaza(root, rng)
+		return
+	var biome: String = g["biome"]
+	var tree_n := int(float(g["tree_density"]) * 40.0)
+	var tier_dist := r / GameData.WORLD_RADIUS   # richer resources further out
+	var idx := 0
+	# Buildings first so trees don't grow out of them.
+	var blocked: Array = []
+	if biome == "city":
+		_city_block(root, key, rng, g, blocked)
+	for t in tree_n:
+		var p := _rand_point(rng, ox, oz)
+		if _is_blocked(p, blocked):
+			continue
+		_place_resource(root, key, idx, "tree_" + biome, p, rng)
+		idx += 1
+	for t in 6 + int(rng.randi() % 6):
+		var p := _rand_point(rng, ox, oz)
+		if _is_blocked(p, blocked):
+			continue
+		var kind := "bush"
+		var roll := rng.randf()
+		if roll < 0.35: kind = "berry_bush"
+		elif roll < 0.45 and biome in ["swamp", "jungle"]: kind = "mushroom"
+		elif roll < 0.55: kind = "narco_bush"
+		_place_resource(root, key, idx, kind, p, rng)
+		idx += 1
+	for t in 3 + int(rng.randi() % 4):
+		var p := _rand_point(rng, ox, oz)
+		if _is_blocked(p, blocked):
+			continue
+		var kind := "rock"
+		var roll := rng.randf()
+		if roll < 0.15 + tier_dist * 0.35 or biome == "volcanic" and roll < 0.4:
+			kind = "ore"
+		elif roll > 0.97 - tier_dist * 0.12:
+			kind = "crystal"
+		_place_resource(root, key, idx, kind, p, rng)
+		idx += 1
+
+
+func _scatter_plaza(root: Node3D, rng: RandomNumberGenerator) -> void:
+	pass  # The plaza is decorated once by World (fountain, waystones).
+
+
+func _rand_point(rng: RandomNumberGenerator, ox: float, oz: float) -> Vector3:
+	var x := ox + rng.randf() * CHUNK
+	var z := oz + rng.randf() * CHUNK
+	return Vector3(x, GameData.height(x, z), z)
+
+
+func _is_blocked(p: Vector3, blocked: Array) -> bool:
+	for b in blocked:
+		if (b as Rect2).has_point(Vector2(p.x, p.z)):
+			return true
+	return false
+
+
+const RESOURCE_DEFS := {
+	"tree_jungle":  {"yield": {"wood": 3, "thatch": 4}, "hp": 120, "mesh": ["trunk", "palm"], "mat": ["bark", "jungle_leaf"], "scale": [1.3, 2.2]},
+	"tree_city":    {"yield": {"wood": 2, "thatch": 3}, "hp": 80,  "mesh": ["trunk", "canopy"], "mat": ["bark", "leaf"], "scale": [0.6, 0.9]},
+	"tree_swamp":   {"yield": {"wood": 2, "thatch": 2, "fiber": 2}, "hp": 90, "mesh": ["trunk", "mushcap"], "mat": ["bark", "spore"], "scale": [0.9, 1.5]},
+	"tree_volcanic":{"yield": {"wood": 2}, "hp": 70, "mesh": ["trunk"], "mat": ["ash"], "scale": [0.8, 1.2]},
+	"bush":         {"yield": {"fiber": 3, "thatch": 1}, "hp": 20, "mesh": ["bush"], "mat": ["bush"], "scale": [0.8, 1.3]},
+	"berry_bush":   {"yield": {"berries": 3, "fiber": 1}, "hp": 20, "mesh": ["bush"], "mat": ["berry_bush"], "scale": [0.8, 1.2]},
+	"narco_bush":   {"yield": {"narcoberry": 3, "fiber": 1}, "hp": 20, "mesh": ["bush"], "mat": ["spore"], "scale": [0.7, 1.0]},
+	"mushroom":     {"yield": {"mushroom": 2, "spores": 1}, "hp": 15, "mesh": ["mushcap"], "mat": ["spore"], "scale": [0.4, 0.6]},
+	"rock":         {"yield": {"stone": 3, "flint": 2}, "hp": 150, "mesh": ["rock"], "mat": ["rock"], "scale": [0.8, 1.8]},
+	"ore":          {"yield": {"metal_ore": 2, "stone": 1}, "hp": 220, "mesh": ["rock"], "mat": ["ore"], "scale": [1.0, 1.6]},
+	"crystal":      {"yield": {"aether_shard": 1, "stone": 1}, "hp": 260, "mesh": ["crystal"], "mat": ["crystal"], "scale": [0.8, 1.4]},
+}
+
+
+func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vector3, rng: RandomNumberGenerator) -> void:
+	var id := "%d,%d,%d" % [key.x, key.y, idx]
+	var s := rng.randf_range(RESOURCE_DEFS[kind]["scale"][0], RESOURCE_DEFS[kind]["scale"][1])
+	var rot := rng.randf() * TAU
+	if harvested.has(id) and Time.get_unix_time_from_system() - harvested[id] < 600.0:
+		return   # respawns after 10 minutes
+	var def: Dictionary = RESOURCE_DEFS[kind]
+	var body := StaticBody3D.new()
+	body.set_script(HarvestableScript)
+	body.setup(id, kind, def["yield"], float(def["hp"]) * s, self)
+	body.position = p - root.position
+	body.rotation.y = rot
+	body.scale = Vector3.ONE * s
+	var meshes: Array = def["mesh"]
+	var mats: Array = def["mat"]
+	var top := 0.0
+	for m in meshes.size():
+		var mi := MeshInstance3D.new()
+		mi.mesh = _meshes[meshes[m]]
+		mi.material_override = _mat(mats[m])
+		if meshes[m] == "trunk":
+			mi.position.y = 3.0
+			top = 6.0
+		elif meshes[m] in ["canopy", "palm", "mushcap"] and top > 0.0:
+			mi.position.y = top + 0.5
+		elif meshes[m] == "mushcap":
+			mi.position.y = 0.8
+		elif meshes[m] == "crystal":
+			mi.position.y = 1.0
+		else:
+			mi.position.y = 0.3
+		body.add_child(mi)
+	var cs := CollisionShape3D.new()
+	if top > 0.0:
+		var cap := CylinderShape3D.new()
+		cap.radius = 0.45; cap.height = top
+		cs.shape = cap
+		cs.position.y = top * 0.5
+	else:
+		var sph := SphereShape3D.new()
+		sph.radius = 0.9
+		cs.shape = sph
+		cs.position.y = 0.5
+	body.add_child(cs)
+	root.add_child(body)
+
+
+func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dictionary, blocked: Array) -> void:
+	var density := float(g["building_density"])
+	var tint: Array = g["tint"]
+	var base_col := Color(tint[0], tint[1], tint[2]).lerp(Color(0.85, 0.82, 0.78), 0.55)
+	var roof_col := Color(tint[0], tint[1], tint[2]).darkened(0.35)
+	var ox := key.x * CHUNK
+	var oz := key.y * CHUNK
+	# 4x4 lots of 16 m with 4 m streets (city grid aligned to chunk).
+	for ly in 3:
+		for lx in 3:
+			if rng.randf() > density:
+				continue
+			var w := rng.randf_range(7.0, 14.0)
+			var d := rng.randf_range(7.0, 14.0)
+			var cx := ox + 6.0 + lx * 20.0 + 7.0
+			var cz := oz + 6.0 + ly * 20.0 + 7.0
+			var floors := rng.randi_range(2, 7)
+			if rng.randf() < 0.08:
+				floors = rng.randi_range(10, 18)   # landmark spire
+			var hgt := floors * 3.5
+			var gy := minf(minf(GameData.height(cx - w / 2, cz - d / 2), GameData.height(cx + w / 2, cz + d / 2)),
+				minf(GameData.height(cx - w / 2, cz + d / 2), GameData.height(cx + w / 2, cz - d / 2))) - 1.0
+			blocked.append(Rect2(cx - w / 2 - 1.5, cz - d / 2 - 1.5, w + 3, d + 3))
+			var body := StaticBody3D.new()
+			body.position = Vector3(cx, gy, cz) - root.position
+			var mi := MeshInstance3D.new()
+			var bm := BoxMesh.new()
+			bm.size = Vector3(w, hgt, d)
+			var mat := StandardMaterial3D.new()
+			mat.albedo_color = base_col.darkened(rng.randf() * 0.2)
+			mat.roughness = 0.8
+			bm.material = mat
+			mi.mesh = bm
+			mi.position.y = hgt * 0.5
+			body.add_child(mi)
+			# Roof: pyramid / dome / flat.
+			var roof := MeshInstance3D.new()
+			var rmat := StandardMaterial3D.new()
+			rmat.albedo_color = roof_col
+			var style := rng.randi() % 3
+			if style == 0:
+				var pm := PrismMesh.new()
+				pm.size = Vector3(w + 0.6, 3.0, d + 0.6)
+				pm.material = rmat
+				roof.mesh = pm
+				roof.position.y = hgt + 1.5
+			elif style == 1:
+				var sm := SphereMesh.new()
+				sm.radius = minf(w, d) * 0.45
+				sm.height = minf(w, d) * 0.6
+				sm.material = rmat
+				roof.mesh = sm
+				roof.position.y = hgt
+			else:
+				var cm := CylinderMesh.new()
+				cm.top_radius = 0.0
+				cm.bottom_radius = minf(w, d) * 0.3
+				cm.height = 6.0
+				cm.material = rmat
+				roof.mesh = cm
+				roof.position.y = hgt + 3.0
+			body.add_child(roof)
+			# Windows band (emissive strip) gives night-time life.
+			var win := MeshInstance3D.new()
+			var wm := BoxMesh.new()
+			wm.size = Vector3(w + 0.05, 0.6, d + 0.05)
+			var wmat := StandardMaterial3D.new()
+			wmat.albedo_color = Color(0.1, 0.1, 0.12)
+			wmat.emission_enabled = true
+			wmat.emission = Color(1.0, 0.8, 0.45)
+			wmat.emission_energy_multiplier = 0.6
+			wm.material = wmat
+			win.mesh = wm
+			win.position.y = hgt * 0.6
+			body.add_child(win)
+			var cs := CollisionShape3D.new()
+			var box := BoxShape3D.new()
+			box.size = Vector3(w, hgt, d)
+			cs.shape = box
+			cs.position.y = hgt * 0.5
+			body.add_child(cs)
+			root.add_child(body)
