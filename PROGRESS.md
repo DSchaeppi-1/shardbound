@@ -38,7 +38,8 @@ godot --headless --path . -- --smoke      # expect "33 passed, 0 failed" (watchd
 
 ### M2 — Native addons & navigation (NEXT)
 - [ ] Run `tools/fetch_addons.sh` on a dev machine; confirm Terrain3D + Effekseer load in 4.7.2
-- [ ] `tools/bake_heightmap.gd`: bake GameData.height() to EXR, import into Terrain3D (`scripts/world/terrain3d_bridge.gd`), set streamer `build_ground=false`
+- [x] `tools/bake_heightmap.gd`: bakes GameData.height() to EXR (1400², 6 s) + preview PNG
+- [x] `scripts/world/terrain3d_bridge.gd`: imports the EXR into Terrain3D when installed, disables built-in ground — **UNVERIFIED on a live Terrain3D install; first dev-machine run must confirm**
 - [x] Navmesh: runtime Recast tile (160 m) around the player, threaded geometry + async bake, buildings & structures as obstacles, rebakes on move/build; creatures path via `nav_manager.path()` (`scripts/world/nav_manager.gd`)
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/`
 - [ ] Voxel Tools undercity caves under Rotbloom Circle (VoxelLodTerrain, diggable)

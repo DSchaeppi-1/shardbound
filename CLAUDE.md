@@ -12,3 +12,5 @@ commit before a session ends (or tokens run out).
 - Optional addons (Terrain3D, Effekseer, Voxel Tools) must stay optional: guard with `ClassDB.class_exists`.
 - Keep commits small; one milestone task per commit; push after each.
 - No Godot in a fresh container? `curl -sL -o g.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip && unzip g.zip` (into the scratchpad, never the repo).
+- Added a new `class_name`? Run `godot --headless --path . --import` once, or reference it with `preload()` — otherwise headless runs fail with "Identifier not declared".
+- Heightmap for Terrain3D: `godot --headless --path . --script tools/bake_heightmap.gd` (output is git-ignored, deterministic).
