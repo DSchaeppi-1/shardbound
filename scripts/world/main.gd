@@ -189,8 +189,7 @@ func _on_district(g: Dictionary) -> void:
 ## Terrain3D / Voxel Tools hooks. Both are optional: without them the built-in
 ## streamed heightmap is used. See docs/TECH_STACK.md for installation.
 func _setup_terrain_addons() -> void:
-	if ClassDB.class_exists("Terrain3D") and ResourceLoader.exists("res://assets/terrain/terrain3d_data.res"):
-		push_warning("Terrain3D detected - bridge is PROGRESS.md milestone M2")
+	preload("res://scripts/world/terrain3d_bridge.gd").try_attach(self, streamer)
 	if ClassDB.class_exists("VoxelLodTerrain"):
 		push_warning("Voxel Tools detected - undercity caves can be enabled (roadmap M5)")
 
