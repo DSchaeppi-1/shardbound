@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-18 (session 1)
-**Status:** Milestone 1 complete — playable vertical slice, 30/30 smoke checks passing.
+**Status:** Milestone 1 complete — playable vertical slice, 33/33 smoke checks passing.
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke      # expect "30 passed, 0 failed"
+godot --headless --path . -- --smoke      # expect "33 passed, 0 failed" (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -39,7 +39,7 @@ godot --headless --path . -- --smoke      # expect "30 passed, 0 failed"
 ### M2 — Native addons & navigation (NEXT)
 - [ ] Run `tools/fetch_addons.sh` on a dev machine; confirm Terrain3D + Effekseer load in 4.7.2
 - [ ] `tools/bake_heightmap.gd`: bake GameData.height() to EXR, import into Terrain3D (`scripts/world/terrain3d_bridge.gd`), set streamer `build_ground=false`
-- [ ] Navmesh: NavigationRegion3D per city district, async bake (Recast) incl. player structures; creatures use NavigationAgent3D in cities
+- [x] Navmesh: runtime Recast tile (160 m) around the player, threaded geometry + async bake, buildings & structures as obstacles, rebakes on move/build; creatures path via `nav_manager.path()` (`scripts/world/nav_manager.gd`)
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/`
 - [ ] Voxel Tools undercity caves under Rotbloom Circle (VoxelLodTerrain, diggable)
 

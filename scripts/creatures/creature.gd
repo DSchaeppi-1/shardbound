@@ -264,7 +264,37 @@ func _toward(goal: Vector3, spd: float, stop: float) -> Vector3:
 	dir.y = 0
 	if dir.length() < stop:
 		return Vector3.ZERO
+	var step := _nav_step(goal)
+	if step != Vector3.INF:
+		dir = step - global_position
+		dir.y = 0
+		if dir.length() < 0.05:
+			return Vector3.ZERO
 	return dir.normalized() * spd
+
+
+## Next navmesh waypoint toward goal (Recast via NavigationServer3D), or INF to
+## steer straight. Flyers ignore the navmesh while airborne.
+var nav_path := PackedVector3Array()
+var _nav_i := 0
+var _nav_goal := Vector3.INF
+var _repath := 0.0
+
+func _nav_step(goal: Vector3) -> Vector3:
+	var nav := get_tree().get_first_node_in_group("nav_manager")
+	if nav == null or def.get("body", "") == "flyer" and not is_on_floor():
+		return Vector3.INF
+	_repath -= get_physics_process_delta_time()
+	if _repath <= 0.0 or _nav_goal.distance_to(goal) > 3.0:
+		_repath = randf_range(0.6, 1.0)
+		_nav_goal = goal
+		nav_path = nav.path(global_position, goal)
+		_nav_i = 1
+	if nav_path.size() < 2:
+		return Vector3.INF
+	while _nav_i < nav_path.size() - 1 and Vector2(nav_path[_nav_i].x - global_position.x, nav_path[_nav_i].z - global_position.z).length() < 1.2:
+		_nav_i += 1
+	return nav_path[mini(_nav_i, nav_path.size() - 1)]
 
 
 func _attack_or_chase(spd: float) -> Vector3:

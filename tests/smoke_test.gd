@@ -88,6 +88,40 @@ func run(m: Node) -> void:
 	b._update_ghost()
 	b.set_active(false)
 
+	# Navigation (Recast)
+	var nav: Node = main.nav
+	var waited := 0
+	while not nav.ready_once and waited < 600:
+		await frames(1)
+		waited += 1
+	check(nav.ready_once, "navmesh baked around player (%d frames)" % waited)
+	var a := p.global_position + Vector3(-20, 0, 30)
+	var bpt := p.global_position + Vector3(20, 0, 30)
+	a.y = GameData.height(a.x, a.z)
+	bpt.y = GameData.height(bpt.x, bpt.z)
+	var straight: PackedVector3Array = nav.path(a, bpt)
+	check(straight.size() >= 2 and straight[-1].distance_to(bpt) < 2.0, "path found on open ground (%d pts)" % straight.size())
+	var wall := StaticBody3D.new()
+	wall.add_to_group("nav_obstacle")
+	wall.set_meta("nav_size", Vector3(4, 6, 40))
+	wall.set_meta("nav_offset", Vector3(0, 3, 0))
+	main.add_child(wall)
+	wall.global_position = Vector3(p.global_position.x, GameData.height(p.global_position.x, p.global_position.z + 30) - 1.0, p.global_position.z + 30)
+	var bakes_before: int = nav.bakes
+	nav.mark_dirty()
+	waited = 0
+	while (nav.bakes == bakes_before or nav._dirty or nav._baking or nav._task >= 0) and waited < 600:
+		await frames(1)
+		waited += 1
+	await frames(3)   # navigation map syncs on the next physics frame
+	var around: PackedVector3Array = nav.path(a, bpt)
+	var plen := 0.0
+	for i in range(1, around.size()):
+		plen += around[i - 1].distance_to(around[i])
+	check(around.size() > 2 and plen > a.distance_to(bpt) + 10.0, "path detours around new obstacle (%.0fm vs %.0fm)" % [plen, a.distance_to(bpt)])
+	wall.queue_free()
+	nav.mark_dirty()
+
 	# Taming
 	GameState.accept_quest(GameState.quest_def("first_tame"), npc.guild["id"])
 	var c := Creature.new()

@@ -215,6 +215,9 @@ static func remove_piece(bp: Node3D) -> void:
 		cell_base.erase(bp.cell)
 	GameState.structures.erase(bp)
 	bp.queue_free()
+	var nav := bp.get_tree().get_first_node_in_group("nav_manager")
+	if nav:
+		nav.mark_dirty()
 
 
 static func clear_all() -> void:
