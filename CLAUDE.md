@@ -11,3 +11,4 @@ commit before a session ends (or tokens run out).
 - Names are ORIGINAL (no Magic: The Gathering names, characters or art) — keep it that way.
 - Optional addons (Terrain3D, Effekseer, Voxel Tools) must stay optional: guard with `ClassDB.class_exists`.
 - Keep commits small; one milestone task per commit; push after each.
+- No Godot in a fresh container? `curl -sL -o g.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip && unzip g.zip` (into the scratchpad, never the repo).
