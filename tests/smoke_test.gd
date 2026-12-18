@@ -45,6 +45,16 @@ func run(m: Node) -> void:
 		var before := GameState.inventory.duplicate()
 		nodes[0].harvest(5.0, "")
 		check(GameState.inventory != before, "harvesting yields items")
+		var hv: Node = nodes[1]
+		check(hv.visual_refs.size() > 0, "scatter drawn through MultiMesh")
+		var ref: Array = hv.visual_refs[0]
+		hv.harvest(99999.0, "")
+		check(hv.visuals_hidden and ref[0] is MultiMesh, "depleted node hides its MultiMesh instance")
+	var mmi_count := 0
+	for ch in main.streamer.get_children():
+		for n in ch.get_children():
+			if n is MultiMeshInstance3D: mmi_count += 1
+	check(mmi_count > 0 and mmi_count < nodes.size() / 2, "scatter batched: %d MultiMesh draws for %d nodes" % [mmi_count, nodes.size()])
 
 	# Crafting
 	GameState.add_item("wood", 20, true); GameState.add_item("stone", 20, true)

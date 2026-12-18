@@ -7,6 +7,8 @@ var kind := ""
 var yields: Dictionary = {}
 var hp := 100.0
 var streamer: Node
+var visual_refs: Array = []   # [[MultiMesh, instance index], ...]
+var visuals_hidden := false
 
 
 func setup(id: String, k: String, y: Dictionary, h: float, s: Node) -> void:
@@ -35,5 +37,10 @@ func harvest(damage: float, tool_id: String) -> Dictionary:
 	if hp <= 0.0:
 		if streamer:
 			streamer.harvested[scatter_id] = Time.get_unix_time_from_system()
+		visuals_hidden = true
+		for ref in visual_refs:
+			var mm: MultiMesh = ref[0]
+			if is_instance_valid(mm):
+				mm.set_instance_transform(ref[1], Transform3D(Basis().scaled(Vector3.ZERO), Vector3.ZERO))
 		queue_free()
 	return got
