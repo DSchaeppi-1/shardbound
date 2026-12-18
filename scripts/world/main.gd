@@ -45,7 +45,8 @@ func _ready() -> void:
 		var shots := preload("res://tests/screenshot_tour.gd").new()
 		add_child(shots)
 		var out: String = args[args.find("--shots") + 1] if args.size() > args.find("--shots") + 1 else "user://shots"
-		shots.run(self, out)
+		var only: String = args[args.find("--shots") + 2] if args.size() > args.find("--shots") + 2 else ""
+		shots.run(self, out, only)
 	elif smoke:
 		_start("thessa", false)
 		var t := preload("res://tests/smoke_test.gd").new()
@@ -130,19 +131,23 @@ func _build_environment() -> void:
 	var sky := Sky.new()
 	var sm := ProceduralSkyMaterial.new()
 	sm.sky_top_color = Color(0.25, 0.45, 0.85)
-	sm.sky_horizon_color = Color(0.7, 0.75, 0.85)
+	sm.sky_horizon_color = Color(0.62, 0.70, 0.82)
+	sm.sky_energy_multiplier = 1.0
 	sm.ground_horizon_color = Color(0.5, 0.5, 0.5)
 	sky.sky_material = sm
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.ambient_light_energy = 0.8
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	env.tonemap_exposure = 1.05
 	env.fog_enabled = true
 	env.fog_density = 0.0009
 	env.fog_light_color = Color(0.7, 0.75, 0.85)
 	env.ssao_enabled = true
 	env.glow_enabled = true
+	env.glow_intensity = 0.3
+	env.glow_hdr_threshold = 1.5
 	we.environment = env
 	add_child(we)
 	sun = DirectionalLight3D.new()

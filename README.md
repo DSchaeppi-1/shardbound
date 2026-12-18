@@ -9,7 +9,12 @@ volcanic badlands.
 * **Mid game:** WoW-style quest givers in every guild, reputation, riding and flying mounts.
 * **Late game:** earn each guild's sigil and summon its guardian at the altar for a three-phase boss fight.
 
-![plaza](docs/screenshots/plaza.png)
+| | |
+|---|---|
+| ![jungle](docs/screenshots/jungle_thornwild.png) | ![boss](docs/screenshots/boss_cinder_tyrant.png) |
+| ![city](docs/screenshots/city_azure.png) | ![plaza](docs/screenshots/plaza.png) |
+
+*Placeholder primitives; real assets arrive in milestone M3.*
 
 ## Run it
 1. Install **Godot 4.7.2** (standard build): https://godotengine.org/download/archive/4.7.2-stable/

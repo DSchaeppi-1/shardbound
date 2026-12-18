@@ -381,7 +381,7 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dictionary, blocked: Array) -> void:
 	var density := float(g["building_density"])
 	var tint: Array = g["tint"]
-	var base_col := Color(tint[0], tint[1], tint[2]).lerp(Color(0.85, 0.82, 0.78), 0.55)
+	var base_col := Color(tint[0], tint[1], tint[2]).lerp(Color(0.72, 0.68, 0.62), 0.35)
 	var roof_col := Color(tint[0], tint[1], tint[2]).darkened(0.35)
 	var ox := key.x * CHUNK
 	var oz := key.y * CHUNK

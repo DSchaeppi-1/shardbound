@@ -69,4 +69,5 @@ godot --headless --path . -- --smoke      # expect "30 passed, 0 failed"
 - [ ] Optional co-op (Nakama or Godot high-level multiplayer)
 
 ## Session log
-- **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots.
+- **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots (tour hero invulnerable; tweak lighting in main.gd `_build_environment`).
+- **Next session starts at:** M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
