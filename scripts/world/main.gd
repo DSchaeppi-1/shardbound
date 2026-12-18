@@ -11,6 +11,7 @@ var env: Environment
 var sun: DirectionalLight3D
 var streamer: Node3D
 var spawner: Node3D
+var nav: Node3D
 var hud: CanvasLayer
 var player: Player
 var npcs: Array = []
@@ -30,6 +31,10 @@ func _ready() -> void:
 	_setup_terrain_addons()
 	_build_plaza()
 	_place_guild_sites()
+	nav = preload("res://scripts/world/nav_manager.gd").new()
+	nav.name = "Navigation"
+	nav.add_to_group("nav_manager")
+	add_child(nav)
 	spawner = preload("res://scripts/creatures/creature_spawner.gd").new()
 	spawner.name = "Creatures"
 	spawner.streamer = streamer
@@ -48,6 +53,8 @@ func _ready() -> void:
 		var only: String = args[args.find("--shots") + 2] if args.size() > args.find("--shots") + 2 else ""
 		shots.run(self, out, only)
 	elif smoke:
+		# Watchdog: a broken test must never hang CI or a scheduled run.
+		get_tree().create_timer(240.0).timeout.connect(func(): print("SMOKE TIMEOUT"); get_tree().quit(2))
 		_start("thessa", false)
 		var t := preload("res://tests/smoke_test.gd").new()
 		add_child(t)
@@ -72,6 +79,7 @@ func _start(walker_id: String, cont: bool) -> void:
 	player.global_position = start
 	streamer.target = player
 	spawner.target = player
+	nav.target = player
 	if cont:
 		_restore_world(save)
 	else:

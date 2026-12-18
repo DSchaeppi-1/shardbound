@@ -403,6 +403,9 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			blocked.append(Rect2(cx - w / 2 - 1.5, cz - d / 2 - 1.5, w + 3, d + 3))
 			var body := StaticBody3D.new()
 			body.position = Vector3(cx, gy, cz) - root.position
+			body.add_to_group("nav_obstacle")
+			body.set_meta("nav_size", Vector3(w, hgt, d))
+			body.set_meta("nav_offset", Vector3(0, hgt * 0.5, 0))
 			var mi := MeshInstance3D.new()
 			var bm := BoxMesh.new()
 			bm.size = Vector3(w, hgt, d)
