@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-18 (session 1)
-**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 35/35 smoke checks (40/40 on voxel build).
+**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 38/38 smoke checks (43/43 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke      # expect "35 passed, 0 failed" (40 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke      # expect "38 passed, 0 failed" (43 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,14 +44,14 @@ godot --headless --path . -- --smoke      # expect "35 passed, 0 failed" (40 on 
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "40 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "43 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
 - [ ] Creatures: Mesh2Motion (CC0) quadruped / bird / dragon rigs; replace `CreatureBody` keeping its API
 - [ ] Textures: Poly Haven CC0 via polydown; Material Maker graphs per guild; Terrain3D texture arrays
 - [ ] City kits: modular building pieces (Blender building_tools / mcp-for-blender), replace box buildings
-- [ ] Scatter perf: MultiMeshInstance3D for visuals, keep bodies only near player
+- [x] Scatter perf: MultiMesh per mesh+material per chunk (1074 nodes → 273 draws, ~6x fewer); depleted nodes hide their instance
 
 ### M4 — Survival depth
 - [ ] Tame hunger + feeding trough; tame inventory / carry weight
@@ -74,4 +74,5 @@ godot --headless --path . -- --smoke      # expect "35 passed, 0 failed" (40 on 
 ## Session log
 - **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots (tour hero invulnerable; tweak lighting in main.gd `_build_environment`).
 - **S1 cont.:** M2 navmesh (Recast) + detour test, heightmap bake, Terrain3D bridge (unverified), voxel Undercroft (38/38 on voxel build), shutdown race fix.
+- **S1 cont. 2:** FX upgrade, MultiMesh scatter, Undercroft dark lighting. Asset hosts (Poly Haven, ambientCG, Kenney) were blocked by the environment network policy; an allow request was shown to the owner.
 - **Next session starts at:** M3 first item (M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

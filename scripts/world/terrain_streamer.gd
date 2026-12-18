@@ -264,6 +264,7 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 	var tree_n := int(float(g["tree_density"]) * 40.0)
 	var tier_dist := r / GameData.WORLD_RADIUS   # richer resources further out
 	var idx := 0
+	var batch := {}   # "mesh|mat" -> [Array[Transform3D], Array[[body, slot]]]
 	# Buildings first so trees don't grow out of them.
 	var blocked: Array = []
 	if biome == "city":
@@ -272,7 +273,7 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 		var p := _rand_point(rng, ox, oz)
 		if _is_blocked(p, blocked):
 			continue
-		_place_resource(root, key, idx, "tree_" + biome, p, rng)
+		_place_resource(root, key, idx, "tree_" + biome, p, rng, batch)
 		idx += 1
 	for t in 6 + int(rng.randi() % 6):
 		var p := _rand_point(rng, ox, oz)
@@ -283,7 +284,7 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 		if roll < 0.35: kind = "berry_bush"
 		elif roll < 0.45 and biome in ["swamp", "jungle"]: kind = "mushroom"
 		elif roll < 0.55: kind = "narco_bush"
-		_place_resource(root, key, idx, kind, p, rng)
+		_place_resource(root, key, idx, kind, p, rng, batch)
 		idx += 1
 	for t in 3 + int(rng.randi() % 4):
 		var p := _rand_point(rng, ox, oz)
@@ -295,8 +296,29 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 			kind = "ore"
 		elif roll > 0.97 - tier_dist * 0.12:
 			kind = "crystal"
-		_place_resource(root, key, idx, kind, p, rng)
+		_place_resource(root, key, idx, kind, p, rng, batch)
 		idx += 1
+	_flush_batch(root, batch)
+
+
+## One MultiMeshInstance3D per mesh+material in the chunk (a few draw calls
+## instead of thousands). Harvestables keep [multimesh, index] to hide themselves.
+func _flush_batch(root: Node3D, batch: Dictionary) -> void:
+	for k in batch:
+		var parts: Array = k.split("|")
+		var xfs: Array = batch[k][0]
+		var owners: Array = batch[k][1]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = _meshes[parts[0]]
+		mm.instance_count = xfs.size()
+		for i in xfs.size():
+			mm.set_instance_transform(i, xfs[i])
+			owners[i].visual_refs.append([mm, i])
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		mmi.material_override = _mat(parts[1])
+		root.add_child(mmi)
 
 
 func _scatter_plaza(root: Node3D, rng: RandomNumberGenerator) -> void:
@@ -331,7 +353,7 @@ const RESOURCE_DEFS := {
 }
 
 
-func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vector3, rng: RandomNumberGenerator) -> void:
+func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vector3, rng: RandomNumberGenerator, batch: Dictionary) -> void:
 	var id := "%d,%d,%d" % [key.x, key.y, idx]
 	var s := rng.randf_range(RESOURCE_DEFS[kind]["scale"][0], RESOURCE_DEFS[kind]["scale"][1])
 	var rot := rng.randf() * TAU
@@ -348,9 +370,7 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 	var mats: Array = def["mat"]
 	var top := 0.0
 	for m in meshes.size():
-		var mi := MeshInstance3D.new()
-		mi.mesh = _meshes[meshes[m]]
-		mi.material_override = _mat(mats[m])
+		var mi := Node3D.new()   # placement helper only; drawn via MultiMesh
 		if meshes[m] == "trunk":
 			mi.position.y = 3.0
 			top = 6.0
@@ -362,7 +382,12 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 			mi.position.y = 1.0
 		else:
 			mi.position.y = 0.3
-		body.add_child(mi)
+		var bk: String = meshes[m] + "|" + mats[m]
+		if not batch.has(bk):
+			batch[bk] = [[], []]
+		batch[bk][0].append(body.transform * mi.transform)
+		batch[bk][1].append(body)
+		mi.free()
 	var cs := CollisionShape3D.new()
 	if top > 0.0:
 		var cap := CylinderShape3D.new()

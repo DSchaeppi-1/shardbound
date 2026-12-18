@@ -174,6 +174,11 @@ func _update_sun() -> void:
 	sun.light_color = Color(1.0, 0.75, 0.55).lerp(Color(1, 0.97, 0.92), day)
 	env.ambient_light_energy = lerpf(0.12, 0.45, day)
 	env.background_energy_multiplier = lerpf(0.08, 1.0, day)
+	if player and player.in_undercroft:
+		# Underground: only the glowing fungus lights the Undercroft.
+		sun.light_energy = 0.02
+		env.ambient_light_energy = 0.06
+		env.background_energy_multiplier = 0.02
 
 
 func _on_district(g: Dictionary) -> void:
