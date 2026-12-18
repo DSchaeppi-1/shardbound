@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-18 (session 1)
-**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 33/33 smoke checks passing.
+**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 35/35 smoke checks (40/40 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke      # expect "33 passed, 0 failed" (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke      # expect "35 passed, 0 failed" (40 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -41,9 +41,10 @@ godot --headless --path . -- --smoke      # expect "33 passed, 0 failed" (watchd
 - [x] `tools/bake_heightmap.gd`: bakes GameData.height() to EXR (1400², 6 s) + preview PNG
 - [x] `scripts/world/terrain3d_bridge.gd`: imports the EXR into Terrain3D when installed, disables built-in ground — **UNVERIFIED on a live Terrain3D install; first dev-machine run must confirm**
 - [x] Navmesh: runtime Recast tile (160 m) around the player, threaded geometry + async bake, buildings & structures as obstacles, rebakes on move/build; creatures path via `nav_manager.path()` (`scripts/world/nav_manager.gd`)
-- [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task; meanwhile improve the GPUParticles fallback)
+- [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
+- [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "38 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "40 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -73,4 +74,4 @@ godot --headless --path . -- --smoke      # expect "33 passed, 0 failed" (watchd
 ## Session log
 - **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots (tour hero invulnerable; tweak lighting in main.gd `_build_environment`).
 - **S1 cont.:** M2 navmesh (Recast) + detour test, heightmap bake, Terrain3D bridge (unverified), voxel Undercroft (38/38 on voxel build), shutdown race fix.
-- **Next session starts at:** M2 remaining = improve FX fallback (particles/trails, hit flashes); then M3. Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **Next session starts at:** M3 first item (M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

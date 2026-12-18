@@ -115,6 +115,12 @@ func set_mouse_captured(on: bool) -> void:
 
 func _physics_process(dt: float) -> void:
 	cam_pivot.rotation = Vector3(_pitch, _yaw, 0)
+	if FX.shake > 0.0:
+		camera.h_offset = randf_range(-1, 1) * FX.shake * 0.25
+		camera.v_offset = randf_range(-1, 1) * FX.shake * 0.25
+	else:
+		camera.h_offset = 0.0
+		camera.v_offset = 0.0
 	if riding:
 		spring.spring_length = maxf(spring.spring_length, 8.0 + float(riding.def.get("size", 1)) * 2.0)
 	_attack_cd = maxf(0.0, _attack_cd - dt)
@@ -416,7 +422,7 @@ func cast_q() -> void:
 	_q_cd = float(q.get("cooldown", 3.0))
 	var hit := _ray(60.0)
 	var pos: Vector3 = hit.get("position", camera.global_position + _forward() * 40.0)
-	FX.play(q.get("fx", "hit"), pos, 1.2)
+	FX.projectile(q.get("fx", "hit"), global_position + Vector3.UP * 1.4 + _forward() * 0.8, pos)
 	var scale := 1.0 + GameState.level * 0.04
 	for n in get_tree().get_nodes_in_group("creature"):
 		var c := n as Creature
@@ -449,6 +455,7 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 		riding.take_damage(amount, 0.0, attacker)
 		return
 	GameState.health -= amount
+	FX.add_shake(clampf(amount / 40.0, 0.1, 1.0))
 	Events.stats_changed.emit()
 	if attacker is Node3D:
 		combat_target = attacker

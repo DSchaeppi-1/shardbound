@@ -186,6 +186,16 @@ func run(m: Node) -> void:
 	await frames(3)
 	check(GameState.bosses_defeated.has(boss.species_id), "boss defeat recorded")
 
+	# FX / game feel
+	var nodes_before := main.get_child_count()
+	p._q_cd = 0.0
+	p.cast_q()
+	await frames(2)
+	check(main.get_child_count() > nodes_before, "spell spawns projectile + flash")
+	FX.shake = 0.0
+	FX.play("boss_slam", p.global_position, 2.0)
+	check(FX.shake > 0.3, "heavy impacts shake the camera (%.2f)" % FX.shake)
+
 	# Voxel Undercroft (only with the Voxel Tools build)
 	var uc: Node = main.undercroft
 	if uc == null:
