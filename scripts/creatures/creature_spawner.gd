@@ -29,6 +29,8 @@ func _process(dt: float) -> void:
 			c.queue_free()
 		else:
 			wild += 1
+	if target.get("in_undercroft"):
+		return
 	if wild < max_wild:
 		spawn_one()
 

@@ -12,6 +12,7 @@ var sun: DirectionalLight3D
 var streamer: Node3D
 var spawner: Node3D
 var nav: Node3D
+var undercroft: Node3D = null
 var hud: CanvasLayer
 var player: Player
 var npcs: Array = []
@@ -190,8 +191,16 @@ func _on_district(g: Dictionary) -> void:
 ## streamed heightmap is used. See docs/TECH_STACK.md for installation.
 func _setup_terrain_addons() -> void:
 	preload("res://scripts/world/terrain3d_bridge.gd").try_attach(self, streamer)
-	if ClassDB.class_exists("VoxelLodTerrain"):
-		push_warning("Voxel Tools detected - undercity caves can be enabled (roadmap M5)")
+	var UC := preload("res://scripts/world/undercroft.gd")
+	if UC.available():
+		undercroft = UC.new()
+		undercroft.name = "Undercroft"
+		add_child(undercroft)
+		var idx := 0
+		for i in GameData.guilds.size():
+			if GameData.guilds[i]["id"] == "rotbloom_circle":
+				idx = i
+		undercroft.setup(self, idx)
 
 
 # ------------------------------------------------------------------ plaza + guild sites

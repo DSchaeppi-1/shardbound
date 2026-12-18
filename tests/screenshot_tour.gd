@@ -44,6 +44,17 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(out_dir.path_join(s[0] + ".png"))
 		print("saved ", s[0])
+	# Undercroft (voxel build only)
+	if main.undercroft and (only == "" or only.split(",").has("undercroft")):
+		main.undercroft.enter(p)
+		p._pitch = -0.35
+		p._yaw = 0.8
+		p.spring.spring_length = 8.0
+		for i in 120:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("undercroft.png"))
+		print("saved undercroft")
+		main.undercroft.leave(p)
 	# Boss shot
 	if only != "" and not only.split(",").has("boss"):
 		get_tree().quit(0)

@@ -1,0 +1,156 @@
+extends Node3D
+## The Rotbloom Undercroft: a diggable voxel pocket-realm under the Rotbloom
+## Circle district, built with Zylann's Voxel Tools (VoxelTerrain + Transvoxel).
+## Reached through a rift portal on the surface. Digging (LMB with any tool when
+## nothing else is targeted) carves the terrain and yields stone, ore and
+## aether shards.
+##
+## Optional: only built when the editor/runtime includes the voxel module
+## (custom Godot 4.7.2 build, see docs/TECH_STACK.md).
+
+const DEPTH := -600.0
+const SIZE := Vector3(192, 140, 192)
+const SDF_CHANNEL := 1          # VoxelBuffer.CHANNEL_SDF
+const MODE_REMOVE := 1          # VoxelTool.MODE_REMOVE
+
+var terrain: Node3D
+var tool: Object
+var base := Vector3.ZERO        # centre of the realm floor
+var surface_portal: Node3D
+var exit_portal: Node3D
+var viewer: Node3D
+var main: Node
+var _saved_fog := Color.WHITE
+var _saved_density := 0.0
+
+
+static func available() -> bool:
+	return ClassDB.class_exists("VoxelTerrain") and ClassDB.class_exists("VoxelGeneratorNoise")
+
+
+func setup(m: Node, district: int) -> void:
+	main = m
+	add_to_group("undercroft")
+	var surface := GameData.district_center(district, 420.0)
+	base = Vector3(surface.x, DEPTH, surface.z)
+	terrain = ClassDB.instantiate("VoxelTerrain")
+	var gen: Resource = ClassDB.instantiate("VoxelGeneratorNoise")
+	var n := FastNoiseLite.new()
+	n.noise_type = FastNoiseLite.TYPE_SIMPLEX
+	n.frequency = 0.025
+	n.fractal_octaves = 3
+	n.seed = GameData.world_seed + 99
+	gen.set("channel", SDF_CHANNEL)
+	gen.set("noise", n)
+	gen.set("height_start", DEPTH - 20.0)
+	gen.set("height_range", 45.0)
+	terrain.set("generator", gen)
+	terrain.set("mesher", ClassDB.instantiate("VoxelMesherTransvoxel"))
+	terrain.set("bounds", AABB(base - Vector3(SIZE.x * 0.5, 90, SIZE.z * 0.5), SIZE))
+	terrain.set("generate_collisions", true)
+	terrain.set("collision_layer", 1)
+	terrain.set("max_view_distance", 128)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.28, 0.24, 0.30)
+	mat.uv1_triplanar = true
+	mat.roughness = 0.95
+	var tex := NoiseTexture2D.new()
+	var tn := FastNoiseLite.new()
+	tn.frequency = 0.1
+	tex.noise = tn
+	tex.seamless = true
+	mat.albedo_texture = tex
+	mat.uv1_scale = Vector3(0.2, 0.2, 0.2)
+	terrain.set("material_override", mat)
+	add_child(terrain)
+	tool = terrain.call("get_voxel_tool")
+	tool.set("channel", SDF_CHANNEL)
+	_decorate()
+	surface_portal = _portal(surface + Vector3(0, 0.2, 0), "Rift to the Undercroft", true)
+	exit_portal = _portal(base + Vector3(0, 10, 0), "Rift to the surface", false)
+
+
+## Glowing fungus lights so the realm reads as underground.
+func _decorate() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = GameData.world_seed + 7
+	for i in 18:
+		var l := OmniLight3D.new()
+		l.light_color = Color(0.5, 1.0, 0.6) if i % 2 == 0 else Color(0.8, 0.5, 1.0)
+		l.light_energy = 2.5
+		l.omni_range = 22.0
+		l.position = base + Vector3(rng.randf_range(-80, 80), rng.randf_range(0, 25), rng.randf_range(-80, 80))
+		add_child(l)
+
+
+func _portal(at: Vector3, text: String, down: bool) -> Node3D:
+	var p := StaticBody3D.new()
+	p.set_script(preload("res://scripts/world/rift_portal.gd"))
+	add_child(p)
+	p.global_position = at
+	p.setup(self, text, down)
+	return p
+
+
+func enter(player: Node3D) -> void:
+	player.in_undercroft = true
+	_ensure_viewer(player)
+	player.global_position = exit_portal.global_position + Vector3(3, 1, 0)
+	player.velocity = Vector3.ZERO
+	if main and main.env:
+		_saved_fog = main.env.fog_light_color
+		_saved_density = main.env.fog_density
+		main.env.fog_light_color = Color(0.25, 0.18, 0.3)
+		main.env.fog_density = 0.02
+	Events.say("You descend into the Rotbloom Undercroft. Dig with LMB.")
+
+
+func leave(player: Node3D) -> void:
+	player.in_undercroft = false
+	player.global_position = surface_portal.global_position + Vector3(3, 2, 0)
+	player.velocity = Vector3.ZERO
+	if main and main.env:
+		main.env.fog_light_color = _saved_fog
+		main.env.fog_density = _saved_density
+	Events.say("You return to the surface.")
+
+
+func _ensure_viewer(player: Node3D) -> void:
+	if viewer and is_instance_valid(viewer):
+		return
+	viewer = ClassDB.instantiate("VoxelViewer")
+	viewer.set("view_distance", 128)
+	player.add_child(viewer)
+
+
+func contains(p: Vector3) -> bool:
+	return AABB(base - Vector3(SIZE.x * 0.5, 90, SIZE.z * 0.5), SIZE).has_point(p)
+
+
+## Ray against voxels; returns the hit voxel position or INF.
+func raycast(from: Vector3, dir: Vector3, dist: float) -> Vector3:
+	var hit = tool.call("raycast", from, dir.normalized(), dist)
+	if hit == null:
+		return Vector3.INF
+	return Vector3(hit.get("position"))
+
+
+func sdf_at(p: Vector3) -> float:
+	return float(tool.call("get_voxel_f", Vector3i(p.floor())))
+
+
+func dig(at: Vector3, radius: float = 1.8) -> Dictionary:
+	tool.set("mode", MODE_REMOVE)
+	tool.call("do_sphere", at, radius)
+	var got := {"stone": randi_range(2, 4)}
+	var depth01 := clampf((DEPTH + 20.0 - at.y) / 60.0, 0.0, 1.0)
+	if randf() < 0.35 + depth01 * 0.3:
+		got["metal_ore"] = randi_range(1, 3)
+	if randf() < 0.08 + depth01 * 0.15:
+		got["aether_shard"] = 1
+	if randf() < 0.2:
+		got["spores"] = 1
+	for k in got:
+		GameState.add_item(k, got[k], true)
+	FX.play("hit", at, 1.0)
+	return got
