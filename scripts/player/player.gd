@@ -17,6 +17,7 @@ var model: Node3D
 var builder: Node
 var combat_target: Node3D = null
 var riding: Creature = null
+var in_undercroft := false
 
 var _yaw := 0.0
 var _pitch := -0.25
@@ -142,6 +143,12 @@ func _physics_process(dt: float) -> void:
 	if dir != Vector3.ZERO:
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), dt * 12.0)
 	move_and_slide()
+	if in_undercroft:
+		var uc := get_tree().get_first_node_in_group("undercroft")
+		if uc and global_position.y < uc.base.y - 100.0:
+			global_position = uc.exit_portal.global_position + Vector3(3, 1, 0)
+			velocity = Vector3.ZERO
+		return
 	var gy := GameData.height(global_position.x, global_position.z)
 	if global_position.y < gy - 3.0:
 		global_position.y = gy + 1.0
@@ -318,6 +325,9 @@ func attack() -> void:
 			if d < best_d and (d < 0.8 or fwd.dot(to.normalized()) > 0.35):
 				best = node
 				best_d = d
+	if best == null and in_undercroft:
+		_dig()
+		return
 	if best is Creature:
 		_hit_creature(best, dmg, torp)
 	elif best and best.has_method("harvest"):
@@ -327,6 +337,20 @@ func attack() -> void:
 			for k in got:
 				parts.append("+%d %s" % [got[k], GameData.item_name(k)])
 			Events.say("  ".join(parts))
+
+
+func _dig() -> void:
+	var uc := get_tree().get_first_node_in_group("undercroft")
+	if uc == null:
+		return
+	var hit: Vector3 = uc.raycast(camera.global_position, _forward(), spring.spring_length + 5.0)
+	if hit == Vector3.INF:
+		return
+	var got: Dictionary = uc.dig(hit, 1.8 if GameState.equipped == "" else 2.6)
+	var parts: Array = []
+	for k in got:
+		parts.append("+%d %s" % [got[k], GameData.item_name(k)])
+	Events.say("  ".join(parts))
 
 
 func _hit_creature(c: Creature, dmg: float, torp: float) -> void:

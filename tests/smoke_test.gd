@@ -186,6 +186,32 @@ func run(m: Node) -> void:
 	await frames(3)
 	check(GameState.bosses_defeated.has(boss.species_id), "boss defeat recorded")
 
+	# Voxel Undercroft (only with the Voxel Tools build)
+	var uc: Node = main.undercroft
+	if uc == null:
+		print("  SKIP undercroft (no voxel module in this Godot build)")
+	else:
+		p.dismount()
+		uc.enter(p)
+		check(p.in_undercroft and uc.contains(p.global_position), "enter Undercroft through rift")
+		var floor_hit := Vector3.INF
+		for i in 600:
+			await frames(1)
+			floor_hit = uc.raycast(p.global_position + Vector3.UP * 2.0, Vector3.DOWN, 120.0)
+			if floor_hit != Vector3.INF:
+				break
+		check(floor_hit != Vector3.INF, "voxel terrain generated under the player")
+		if floor_hit != Vector3.INF:
+			var probe := floor_hit + Vector3(0.5, -0.5, 0.5)
+			var before_sdf: float = uc.sdf_at(probe)
+			var stone_before := GameState.count("stone")
+			uc.dig(floor_hit, 2.5)
+			await frames(2)
+			check(uc.sdf_at(probe) > before_sdf, "digging carves voxels (sdf %.2f -> %.2f)" % [before_sdf, uc.sdf_at(probe)])
+			check(GameState.count("stone") > stone_before, "digging yields stone")
+		uc.leave(p)
+		check(not p.in_undercroft, "return to surface")
+
 	# Save / load
 	var s_count := GameState.structures.size()
 	var t_count := 0

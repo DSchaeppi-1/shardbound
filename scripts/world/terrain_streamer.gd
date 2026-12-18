@@ -463,3 +463,10 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			cs.position.y = hgt * 0.5
 			body.add_child(cs)
 			root.add_child(body)
+
+
+func _exit_tree() -> void:
+	# Never let worker tasks outlive the scene (they read GameData).
+	for key in _pending:
+		WorkerThreadPool.wait_for_task_completion(_pending[key])
+	_pending.clear()

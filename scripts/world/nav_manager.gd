@@ -142,3 +142,9 @@ func path(from: Vector3, to: Vector3) -> PackedVector3Array:
 	if not covers(from) or not covers(to):
 		return PackedVector3Array()
 	return NavigationServer3D.map_get_path(_map, from, to, true)
+
+
+func _exit_tree() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
