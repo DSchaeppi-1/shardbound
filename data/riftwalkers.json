@@ -1,0 +1,10 @@
+{
+  "_note": "Playable heroes - original characters who walk between planes. ability: q (primary spell), f (ultimate). Damage scales +4%/level.",
+  "riftwalkers": {
+    "kaelis":  {"name": "Kaelis Emberward", "element": "fire",   "color": [1.0, 0.45, 0.15], "bonus": {"damage": 1.2},                  "q": {"name": "Cinder Lance", "damage": 45, "cooldown": 3.0, "fx": "fire_bolt"},   "f": {"name": "Sunfall",        "damage": 300, "cooldown": 60, "fx": "meteor"}},
+    "seren":   {"name": "Seren Vale",       "element": "mind",   "color": [0.35, 0.55, 1.0], "bonus": {"taming": 1.5},                  "q": {"name": "Lull",          "damage": 5, "torpor": 60, "cooldown": 4.0, "fx": "mind_wave"}, "f": {"name": "Mass Dominion", "torpor": 400, "cooldown": 90, "fx": "mind_nova"}},
+    "morvane": {"name": "Morvane the Pale", "element": "death",  "color": [0.55, 0.25, 0.70], "bonus": {"lifesteal": 0.15},             "q": {"name": "Wither Bolt",  "damage": 38, "cooldown": 2.5, "fx": "shadow_bolt"}, "f": {"name": "Grave Tide",    "damage": 220, "cooldown": 70, "fx": "shadow_nova"}},
+    "thessa":  {"name": "Thessa Wildheart", "element": "nature", "color": [0.40, 0.90, 0.35], "bonus": {"breeding_speed": 2.0, "harvest": 1.3}, "q": {"name": "Thornlash", "damage": 32, "cooldown": 2.0, "fx": "thorn_burst"}, "f": {"name": "Pack Call",     "buff_tames": 1.5, "cooldown": 80, "fx": "nature_nova"}},
+    "auren":   {"name": "Auren Brightshield","element": "light", "color": [1.0, 0.95, 0.65], "bonus": {"health": 1.3},                 "q": {"name": "Radiant Smite", "damage": 40, "cooldown": 3.0, "fx": "light_bolt"}, "f": {"name": "Aegis Dawn",    "heal": 400, "cooldown": 75, "fx": "light_nova"}}
+  }
+}

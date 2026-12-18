@@ -1,0 +1,72 @@
+# PROGRESS — save point
+
+> Resume here. Each session: read this file, pick the first unchecked item of the
+> current milestone, do it, run the smoke test, tick the box, commit, push.
+
+**Last updated:** 2026-12-18 (session 1)
+**Status:** Milestone 1 complete — playable vertical slice, 30/30 smoke checks passing.
+
+## How to verify
+```bash
+godot --headless --path . -- --smoke      # expect "30 passed, 0 failed"
+```
+
+## Milestones
+
+### M0 — Research & engine choice ✅
+- [x] Deep research: 3k★+ repos for textures, animation, models, terrain, engines → `docs/research/`
+- [x] Engine decision: Godot 4.7.2 (only version all five chosen libs ship builds for)
+
+### M1 — Vertical slice (core loops) ✅
+- [x] Data-driven content: 10 guilds, 13 species, 10 bosses, 5 Riftwalkers, items, recipes, quests
+- [x] World: 10 guild wedges around a central Plaza, analytic heightfield, city terraces, mountain rim
+- [x] Streaming terrain chunks (threaded sampling, Jolt HeightMapShape3D colliders)
+- [x] Scatter: trees per biome, bushes, rocks, ore, aether crystals; procedural city blocks
+- [x] Harvesting with tool multipliers + respawn
+- [x] Player: third-person controller, survival stats, Riftwalker Q/F abilities
+- [x] Crafting (level-gated recipes) and inventory UI
+- [x] Grid-snap building: 7 pieces x 5 tiers, storeys, demolish w/ refund
+- [x] Creatures: procedural bodies + walk cycles, 4 temperaments, levels/stat points
+- [x] Taming: torpor knockout → feeding (favourite food / kibble / Seren bonus)
+- [x] Tame commands (follow/stay), defend player, riding (ground + flying)
+- [x] Breeding: male+female, gestation, inheritance (55% best stat), 7.3% mutations, maturation
+- [x] Quest givers per guild with !/? markers, quest chain → guild sigil
+- [x] Boss altars per guild; 3-phase bosses (telegraphed slams, adds, enrage)
+- [x] Save/load (structures + tames), autosave, F5/F9
+- [x] FX layer: Effekseer if installed, GPU particle fallback
+- [x] Headless smoke test + screenshot tour
+
+### M2 — Native addons & navigation (NEXT)
+- [ ] Run `tools/fetch_addons.sh` on a dev machine; confirm Terrain3D + Effekseer load in 4.7.2
+- [ ] `tools/bake_heightmap.gd`: bake GameData.height() to EXR, import into Terrain3D (`scripts/world/terrain3d_bridge.gd`), set streamer `build_ground=false`
+- [ ] Navmesh: NavigationRegion3D per city district, async bake (Recast) incl. player structures; creatures use NavigationAgent3D in cities
+- [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/`
+- [ ] Voxel Tools undercity caves under Rotbloom Circle (VoxelLodTerrain, diggable)
+
+### M3 — Real assets (pipeline in docs/research report)
+- [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
+- [ ] Creatures: Mesh2Motion (CC0) quadruped / bird / dragon rigs; replace `CreatureBody` keeping its API
+- [ ] Textures: Poly Haven CC0 via polydown; Material Maker graphs per guild; Terrain3D texture arrays
+- [ ] City kits: modular building pieces (Blender building_tools / mcp-for-blender), replace box buildings
+- [ ] Scatter perf: MultiMeshInstance3D for visuals, keep bodies only near player
+
+### M4 — Survival depth
+- [ ] Tame hunger + feeding trough; tame inventory / carry weight
+- [ ] Player carry weight; storage chests; crafting stations (campfire, forge, kibble mill)
+- [ ] Doors, gates, structure snapping to terrain slopes (pillars)
+- [ ] Wild raids on bases; structure decay timer
+- [ ] Saddles (craftable) required to ride; stamina on mounts
+- [ ] 3 quests per guild + Dialogue Manager integration
+
+### M5 — Late game
+- [ ] Unique mechanics for each of 10 bosses (data-driven attack list)
+- [ ] Boss arenas (hand-authored), raid loot tables, aethersteel tier unlocks
+- [ ] Phantom Camera boss framing
+
+### M6 — Polish
+- [ ] Audio (ambience per district, creature calls), settings menu, key rebinding
+- [ ] LimboAI behaviour trees for creatures
+- [ ] Optional co-op (Nakama or Godot high-level multiplayer)
+
+## Session log
+- **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots.

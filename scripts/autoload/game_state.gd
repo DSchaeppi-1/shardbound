@@ -1,0 +1,293 @@
+extends Node
+## Mutable player progress: inventory, level, survival stats, reputation and
+## quests, plus save/load of the whole world (structures and tames included).
+
+const SAVE_DIR := "user://saves/"
+
+var riftwalker_id := "thessa"
+var inventory: Dictionary = {}          # item_id -> count
+var equipped := ""                      # tool item id ("" = fists)
+var level := 1
+var xp := 0
+var health := 100.0
+var max_health := 100.0
+var stamina := 100.0
+var food := 100.0
+var reputation: Dictionary = {}         # guild_id -> int
+var sigils: Dictionary = {}             # guild_id -> true
+var active_quests: Dictionary = {}      # quest_id -> {progress, giver_guild}
+var done_quests: Dictionary = {}        # quest_id -> true
+var bosses_defeated: Dictionary = {}
+
+# Registries filled by the world so the save system can serialise them.
+var structures: Array = []              # Array[Node3D] (BuildPiece)
+var tames: Array = []                   # Array[Node3D] (Creature)
+
+
+func walker() -> Dictionary:
+	return GameData.riftwalkers.get(riftwalker_id, {})
+
+
+func walker_bonus(key: String, default_value: float = 1.0) -> float:
+	return float(walker().get("bonus", {}).get(key, default_value))
+
+
+# ---------------------------------------------------------------- inventory
+
+func count(id: String) -> int:
+	return int(inventory.get(id, 0))
+
+
+func add_item(id: String, n: int = 1, quiet: bool = false) -> void:
+	if n <= 0:
+		return
+	inventory[id] = count(id) + n
+	if not quiet:
+		Events.say("+%d %s" % [n, GameData.item_name(id)])
+	Events.inventory_changed.emit()
+	_progress_quests("collect", id, 0)
+
+
+func remove_item(id: String, n: int = 1) -> bool:
+	if count(id) < n:
+		return false
+	inventory[id] = count(id) - n
+	if inventory[id] <= 0:
+		inventory.erase(id)
+		if equipped == id:
+			equipped = ""
+	Events.inventory_changed.emit()
+	return true
+
+
+func has_all(cost: Dictionary) -> bool:
+	for k in cost:
+		if count(k) < int(cost[k]):
+			return false
+	return true
+
+
+func pay(cost: Dictionary) -> bool:
+	if not has_all(cost):
+		return false
+	for k in cost:
+		remove_item(k, int(cost[k]))
+	return true
+
+
+func craft(item_id: String) -> bool:
+	var r := GameData.recipe_for(item_id)
+	if r.is_empty():
+		return false
+	if level < int(r.get("level", 1)):
+		Events.say("Requires level %d" % int(r["level"]))
+		return false
+	if not pay(r["needs"]):
+		Events.say("Missing materials for " + GameData.item_name(item_id))
+		return false
+	add_item(item_id, int(r.get("count", 1)))
+	gain_xp(10)
+	return true
+
+
+func eat(item_id: String) -> bool:
+	var it: Dictionary = GameData.items.get(item_id, {})
+	if it.get("type", "") != "food" or not remove_item(item_id):
+		return false
+	food = minf(100.0, food + float(it.get("food", 0)))
+	Events.stats_changed.emit()
+	return true
+
+
+# ---------------------------------------------------------------- progression
+
+func gain_xp(amount: int) -> void:
+	xp += amount
+	while xp >= GameData.xp_for_level(level):
+		xp -= GameData.xp_for_level(level)
+		level += 1
+		max_health = (100.0 + level * 10.0) * walker_bonus("health")
+		health = max_health
+		Events.level_up.emit(level)
+		Events.say("Level up! You are now level %d" % level)
+	Events.stats_changed.emit()
+
+
+func add_rep(guild_id: String, amount: int) -> void:
+	reputation[guild_id] = int(reputation.get(guild_id, 0)) + amount
+
+
+# ---------------------------------------------------------------- quests
+
+func quest_def(id: String) -> Dictionary:
+	for q in GameData.quests:
+		if q["id"] == id:
+			return q
+	return {}
+
+
+func available_quests(guild_id: String) -> Array:
+	var out: Array = []
+	for q in GameData.quests:
+		if q["guild"] != "*" and q["guild"] != guild_id:
+			continue
+		var key := _quest_key(q, guild_id)
+		if done_quests.has(key) or active_quests.has(key):
+			continue
+		if q.has("requires") and not _quest_done_any(q["requires"]):
+			continue
+		out.append(q)
+	return out
+
+
+func _quest_key(q: Dictionary, guild_id: String) -> String:
+	# Generic sigil quests are repeatable once per guild; other generic quests once overall.
+	return q["id"] + "@" + guild_id if q.get("reward", {}).get("sigil", false) else q["id"]
+
+
+func _quest_done_any(id: String) -> bool:
+	for k in done_quests:
+		if k == id or k.begins_with(id + "@"):
+			return true
+	return false
+
+
+func accept_quest(q: Dictionary, guild_id: String) -> void:
+	var key := _quest_key(q, guild_id)
+	active_quests[key] = {"id": q["id"], "progress": 0, "guild": guild_id}
+	Events.say("Quest accepted: " + q["title"])
+	Events.quest_updated.emit()
+
+
+func quest_progress(key: String) -> int:
+	var a: Dictionary = active_quests.get(key, {})
+	if a.is_empty():
+		return 0
+	var q := quest_def(a["id"])
+	if q["kind"] == "collect":
+		return mini(count(q["target"]), int(q["count"]))
+	return int(a["progress"])
+
+
+func quest_ready(key: String) -> bool:
+	var a: Dictionary = active_quests.get(key, {})
+	return not a.is_empty() and quest_progress(key) >= int(quest_def(a["id"])["count"])
+
+
+func turn_in(key: String) -> bool:
+	if not quest_ready(key):
+		return false
+	var a: Dictionary = active_quests[key]
+	var q := quest_def(a["id"])
+	if q["kind"] == "collect" and not remove_item(q["target"], int(q["count"])):
+		return false
+	var rw: Dictionary = q.get("reward", {})
+	for it in rw.get("items", {}):
+		add_item(it, int(rw["items"][it]))
+	if rw.get("sigil", false):
+		var sigil_item := _sigil_item_for(a["guild"])
+		add_item(sigil_item, 1)
+		sigils[a["guild"]] = true
+	add_rep(a["guild"], int(rw.get("rep", 0)))
+	gain_xp(int(rw.get("xp", 0)))
+	active_quests.erase(key)
+	done_quests[key] = true
+	Events.say("Quest complete: " + q["title"])
+	Events.quest_updated.emit()
+	return true
+
+
+func _sigil_item_for(guild_id: String) -> String:
+	for g in GameData.guilds:
+		if g["id"] == guild_id:
+			return GameData.bosses[g["boss"]]["summon_item"]
+	return ""
+
+
+## Called by gameplay systems; kind = tame | slay | build | breed.
+func _progress_quests(kind: String, target: String, amount: int) -> void:
+	var changed := false
+	for key in active_quests:
+		var a: Dictionary = active_quests[key]
+		var q := quest_def(a["id"])
+		if q["kind"] != kind:
+			continue
+		if q["target"] != "any" and q["target"] != target:
+			continue
+		if amount > 0:
+			a["progress"] = mini(int(a["progress"]) + amount, int(q["count"]))
+		changed = true
+	if changed:
+		Events.quest_updated.emit()
+
+
+func notify(kind: String, target: String) -> void:
+	_progress_quests(kind, target, 1)
+
+
+# ---------------------------------------------------------------- save / load
+
+func save_game(slot: String = "slot1") -> bool:
+	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	var player := get_tree().get_first_node_in_group("player") as Node3D
+	var data := {
+		"version": 1,
+		"seed": GameData.world_seed,
+		"riftwalker": riftwalker_id,
+		"inventory": inventory, "equipped": equipped,
+		"level": level, "xp": xp, "health": health, "food": food,
+		"reputation": reputation, "sigils": sigils,
+		"active_quests": active_quests, "done_quests": done_quests,
+		"bosses_defeated": bosses_defeated,
+		"player_pos": _v3(player.global_position) if player else [0, 5, 0],
+		"structures": [], "tames": [],
+	}
+	for s in structures:
+		if is_instance_valid(s):
+			data["structures"].append(s.to_save())
+	for t in tames:
+		if is_instance_valid(t):
+			data["tames"].append(t.to_save())
+	var f := FileAccess.open(SAVE_DIR + slot + ".json", FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(data, "\t"))
+	Events.say("Game saved")
+	return true
+
+
+func has_save(slot: String = "slot1") -> bool:
+	return FileAccess.file_exists(SAVE_DIR + slot + ".json")
+
+
+## Returns the parsed save so the world can rebuild structures / tames.
+func load_game(slot: String = "slot1") -> Dictionary:
+	var f := FileAccess.open(SAVE_DIR + slot + ".json", FileAccess.READ)
+	if f == null:
+		return {}
+	var d = JSON.parse_string(f.get_as_text())
+	if not d is Dictionary:
+		return {}
+	riftwalker_id = d.get("riftwalker", riftwalker_id)
+	inventory = {}
+	for k in d.get("inventory", {}):
+		inventory[k] = int(d["inventory"][k])
+	equipped = d.get("equipped", "")
+	level = int(d.get("level", 1))
+	xp = int(d.get("xp", 0))
+	max_health = (100.0 + level * 10.0) * walker_bonus("health")
+	health = float(d.get("health", max_health))
+	food = float(d.get("food", 100))
+	reputation = d.get("reputation", {})
+	sigils = d.get("sigils", {})
+	active_quests = d.get("active_quests", {})
+	done_quests = d.get("done_quests", {})
+	bosses_defeated = d.get("bosses_defeated", {})
+	Events.inventory_changed.emit()
+	Events.stats_changed.emit()
+	Events.quest_updated.emit()
+	return d
+
+
+func _v3(v: Vector3) -> Array:
+	return [snappedf(v.x, 0.01), snappedf(v.y, 0.01), snappedf(v.z, 0.01)]

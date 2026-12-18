@@ -1,0 +1,518 @@
+class_name Creature
+extends CharacterBody3D
+## Wild or tamed creature. Survival-style taming loop:
+##   1. Deal torpor (club, tranq crossbow, Seren's Lull) until it falls unconscious.
+##   2. Feed it (E) - favourite food / kibble tame much faster.
+##   3. Keep torpor up with narcoberries; if it wakes before 100 %, it is angry.
+## Tamed creatures follow / stay / defend, can be ridden if rideable, and breed:
+## pairs of opposite sex with breeding enabled (H) produce a baby whose stats
+## inherit from either parent with a chance of mutation.
+
+enum State { WANDER, FLEE, CHASE, UNCONSCIOUS, FOLLOW, STAY, DEAD }
+
+const STATS := ["hp", "damage", "speed", "carry"]
+const MUTATION_CHANCE := 0.073
+const GESTATION := 60.0
+const MATURATION := 300.0
+const MATE_COOLDOWN := 180.0
+
+var species_id := ""
+var def: Dictionary = {}
+var level := 1
+var points: Dictionary = {"hp": 0, "damage": 0, "speed": 0, "carry": 0}
+var mutations := 0
+var male := true
+var color_shift := 0.0
+var nickname := ""
+
+var max_hp := 100.0
+var hp := 100.0
+var torpor := 0.0
+var max_torpor := 100.0
+var taming := 0.0
+var taming_needed := 100.0
+
+var tamed := false
+var owner_name := ""
+var state := State.WANDER
+var maturity := 1.0                  # 0 baby .. 1 adult
+var breeding_enabled := false
+var mate_cooldown := 0.0
+var gestation := -1.0
+var pending_baby: Dictionary = {}
+var rider: Node3D = null
+
+var target: Node3D = null
+var _wander_goal := Vector3.ZERO
+var _think := 0.0
+var _attack_cd := 0.0
+var _hurt_flash := 0.0
+var body: CreatureBody
+var label: Label3D
+var _gravity := 20.0
+
+
+static func roll_level(at: Vector3) -> int:
+	var r := Vector2(at.x, at.z).length() / GameData.WORLD_RADIUS
+	return randi_range(1, int(5 + r * 40.0))
+
+
+func setup(id: String, lvl: int, data: Dictionary = {}) -> void:
+	species_id = id
+	def = GameData.species.get(id, GameData.bosses.get(id, {}))
+	level = lvl
+	male = randf() < 0.5
+	if data.is_empty():
+		for i in level - 1:
+			var s: String = STATS[randi() % STATS.size()]
+			points[s] += 1
+	else:
+		_apply_save(data)
+	_recalc()
+	hp = max_hp if data.is_empty() else float(data.get("hp", max_hp))
+	_build()
+
+
+func _recalc() -> void:
+	max_hp = float(def.get("hp", 100)) * (1.0 + 0.05 * points["hp"])
+	max_torpor = float(def.get("torpor", 100)) * (1.0 + 0.04 * (level - 1))
+	taming_needed = 40.0 + level * 6.0
+
+
+func stat(s: String) -> float:
+	match s:
+		"damage": return float(def.get("damage", 10)) * (1.0 + 0.05 * points["damage"]) * maxf(maturity, 0.3)
+		"speed": return float(def.get("speed", 6)) * (1.0 + 0.02 * points["speed"])
+		"carry": return float(def.get("carry", 100)) * (1.0 + 0.05 * points["carry"])
+	return max_hp
+
+
+func _build() -> void:
+	add_to_group("creature")
+	collision_layer = 4
+	collision_mask = 1 | 2 | 4
+	var size := float(def.get("size", 1.0))
+	var cs := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.55 * size
+	cap.height = maxf(1.6 * size, cap.radius * 2.0 + 0.1)
+	cs.shape = cap
+	cs.position.y = cap.height * 0.5
+	add_child(cs)
+	body = CreatureBody.new()
+	var c: Array = def.get("color", [0.5, 0.5, 0.5])
+	var a: Array = def.get("accent", [0.8, 0.8, 0.8])
+	var col := Color(c[0], c[1], c[2])
+	if color_shift != 0.0:
+		col.h = fposmod(col.h + color_shift, 1.0)
+	body.setup(def.get("body", "quad"), col, Color(a[0], a[1], a[2]), size)
+	add_child(body)
+	label = Label3D.new()
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.font_size = 48
+	label.pixel_size = 0.004
+	label.outline_size = 12
+	label.no_depth_test = true
+	label.position.y = 2.6 * size + 0.4
+	add_child(label)
+	_apply_maturity_scale()
+	_update_label()
+
+
+func _apply_maturity_scale() -> void:
+	var s := lerpf(0.35, 1.0, maturity)
+	body.scale = Vector3.ONE * float(def.get("size", 1.0)) * s
+
+
+func display_name() -> String:
+	var n: String = nickname if nickname != "" else str(def.get("name", species_id))
+	return "%s %s Lv%d" % [n, "M" if male else "F", level]
+
+
+func _update_label() -> void:
+	var t := display_name()
+	if state == State.UNCONSCIOUS:
+		t += "\nUnconscious  Taming %d%%" % int(taming / taming_needed * 100.0)
+	elif tamed:
+		var tags: Array = []
+		tags.append("Following" if state == State.FOLLOW else "Staying")
+		if breeding_enabled: tags.append("Breeding")
+		if maturity < 1.0: tags.append("Baby %d%%" % int(maturity * 100))
+		if gestation >= 0.0: tags.append("Pregnant")
+		t += "\n" + ", ".join(tags)
+	label.text = t
+	label.modulate = Color(0.6, 1.0, 0.6) if tamed else (Color(1, 0.6, 0.5) if def.get("temperament", "") == "aggressive" else Color.WHITE)
+
+
+# ------------------------------------------------------------------ physics
+
+func _physics_process(dt: float) -> void:
+	if state == State.DEAD:
+		return
+	_attack_cd = maxf(0.0, _attack_cd - dt)
+	if _hurt_flash > 0.0:
+		_hurt_flash -= dt
+		if _hurt_flash <= 0.0:
+			body.flash(false)
+	# Torpor decays; unconscious creatures wake when it hits zero.
+	if torpor > 0.0:
+		torpor = maxf(0.0, torpor - dt * max_torpor * 0.008)
+	if state == State.UNCONSCIOUS:
+		if torpor <= 0.0:
+			_wake()
+		_move(Vector3.ZERO, dt)
+		body.animate(dt, 0.0, true, false)
+		return
+	_tick_breeding(dt)
+	if rider != null:
+		return  # the rider drives movement (see player.gd)
+	_think -= dt
+	if _think <= 0.0:
+		_think = randf_range(0.25, 0.5)
+		_decide()
+	var desired := _desired_velocity()
+	_move(desired, dt)
+	var flying: bool = def.get("body", "") == "flyer" and desired.length() > stat("speed") * 0.6
+	body.animate(dt, clampf(Vector2(velocity.x, velocity.z).length() / maxf(stat("speed"), 0.1), 0.0, 1.0), false, flying)
+
+
+func _move(desired: Vector3, dt: float) -> void:
+	velocity.x = lerpf(velocity.x, desired.x, dt * 4.0)
+	velocity.z = lerpf(velocity.z, desired.z, dt * 4.0)
+	if is_on_floor():
+		velocity.y = -1.0
+	else:
+		velocity.y -= _gravity * dt
+	var flat := Vector3(velocity.x, 0, velocity.z)
+	if flat.length() > 0.3:
+		var yaw := atan2(flat.x, flat.z)
+		rotation.y = lerp_angle(rotation.y, yaw, dt * 6.0)
+	move_and_slide()
+	# Safety net: never fall through unloaded terrain.
+	var gy := GameData.height(global_position.x, global_position.z)
+	if global_position.y < gy - 2.0:
+		global_position.y = gy + 0.5
+		velocity.y = 0.0
+
+
+func _player() -> Node3D:
+	return get_tree().get_first_node_in_group("player") as Node3D
+
+
+func _decide() -> void:
+	var p := _player()
+	if tamed:
+		if target and (not is_instance_valid(target) or target.get("state") == State.DEAD or global_position.distance_to(target.global_position) > 40.0):
+			target = null
+		if state == State.FOLLOW and target == null and p:
+			var pt = p.get("combat_target")
+			if pt and is_instance_valid(pt) and pt != self and pt.global_position.distance_to(global_position) < 30.0:
+				target = pt
+		return
+	var temper: String = def.get("temperament", "passive")
+	var d := global_position.distance_to(p.global_position) if p else 9999.0
+	match state:
+		State.WANDER:
+			if temper == "skittish" and d < 14.0:
+				state = State.FLEE
+				target = p
+			elif temper == "aggressive" and d < 24.0 or temper == "territorial" and d < 9.0:
+				state = State.CHASE
+				target = p
+			elif _wander_goal == Vector3.ZERO or global_position.distance_to(_wander_goal) < 2.0 or randf() < 0.03:
+				var off := Vector3(randf_range(-25, 25), 0, randf_range(-25, 25))
+				_wander_goal = global_position + off
+		State.FLEE:
+			if d > 40.0:
+				state = State.WANDER
+		State.CHASE:
+			if target == null or not is_instance_valid(target) or global_position.distance_to(target.global_position) > 45.0:
+				state = State.WANDER
+				target = null
+
+
+func _desired_velocity() -> Vector3:
+	var spd := stat("speed")
+	var p := _player()
+	match state:
+		State.WANDER:
+			return _toward(_wander_goal, spd * 0.3, 1.5)
+		State.FLEE:
+			if target and is_instance_valid(target):
+				var away := (global_position - target.global_position)
+				away.y = 0
+				return away.normalized() * spd
+		State.CHASE:
+			return _attack_or_chase(spd)
+		State.FOLLOW:
+			if target:
+				return _attack_or_chase(spd)
+			if p:
+				var dist := global_position.distance_to(p.global_position)
+				var keep := 3.0 + float(def.get("size", 1.0)) * 2.0
+				if dist > 60.0:
+					global_position = p.global_position + Vector3(randf_range(-3, 3), 1.0, randf_range(-3, 3))
+				return _toward(p.global_position, spd * (1.0 if dist > keep * 3.0 else 0.6), keep)
+		State.STAY:
+			if target:
+				return _attack_or_chase(spd)
+	return Vector3.ZERO
+
+
+func _toward(goal: Vector3, spd: float, stop: float) -> Vector3:
+	var dir := goal - global_position
+	dir.y = 0
+	if dir.length() < stop:
+		return Vector3.ZERO
+	return dir.normalized() * spd
+
+
+func _attack_or_chase(spd: float) -> Vector3:
+	if target == null or not is_instance_valid(target):
+		return Vector3.ZERO
+	var reach := 1.8 + float(def.get("size", 1.0)) * 1.2
+	var d := global_position.distance_to(target.global_position)
+	if d <= reach:
+		if _attack_cd <= 0.0:
+			_attack_cd = 1.4
+			if target.has_method("take_damage"):
+				target.take_damage(stat("damage"), 0.0, self)
+		return Vector3.ZERO
+	return _toward(target.global_position, spd, reach * 0.8)
+
+
+# ------------------------------------------------------------------ combat
+
+func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
+	if state == State.DEAD:
+		return
+	hp -= amount
+	torpor += torpor_amount
+	body.flash(true)
+	_hurt_flash = 0.12
+	if hp <= 0.0:
+		_die(attacker)
+		return
+	if torpor >= max_torpor and state != State.UNCONSCIOUS and not tamed:
+		_knock_out()
+		return
+	if state == State.UNCONSCIOUS:
+		return
+	if tamed:
+		if attacker and attacker != _player() and attacker != self:
+			target = attacker
+		return
+	var temper: String = def.get("temperament", "passive")
+	if temper in ["passive", "skittish"] and float(def.get("damage", 0)) < 15.0:
+		state = State.FLEE
+	else:
+		state = State.CHASE
+	target = attacker as Node3D
+	_update_label()
+
+
+func _knock_out() -> void:
+	state = State.UNCONSCIOUS
+	velocity = Vector3.ZERO
+	Events.say("%s is unconscious - feed it to tame (E)" % display_name())
+	_update_label()
+
+
+func _wake() -> void:
+	state = State.CHASE if def.get("temperament", "") != "passive" else State.FLEE
+	target = _player()
+	taming = 0.0
+	Events.say("%s woke up!" % display_name())
+	_update_label()
+
+
+func _die(attacker: Node) -> void:
+	state = State.DEAD
+	var by_player: bool = attacker != null and (attacker.is_in_group("player") or (attacker is Creature and attacker.tamed))
+	if by_player and not tamed:
+		for item in def.get("harvest", {}):
+			GameState.add_item(item, int(def["harvest"][item]) + level / 10, true)
+		GameState.gain_xp(10 + level * 4)
+		GameState.notify("slay", species_id)
+		Events.say("Defeated %s" % display_name())
+	Events.creature_killed.emit(species_id, by_player)
+	if tamed:
+		GameState.tames.erase(self)
+		Events.say("Your %s has died." % display_name())
+	FX.play("hit", global_position + Vector3.UP, 1.5)
+	var tw := create_tween()
+	tw.tween_property(body, "scale", Vector3.ONE * 0.01, 0.6)
+	tw.tween_callback(queue_free)
+
+
+# ------------------------------------------------------------------ taming
+
+## Player interacts: feed while unconscious, otherwise command a tame.
+func feed(item_id: String) -> bool:
+	if state != State.UNCONSCIOUS:
+		return false
+	var it: Dictionary = GameData.items.get(item_id, {})
+	if it.get("type", "") != "food":
+		return false
+	if not GameState.remove_item(item_id):
+		return false
+	if it.has("torpor"):
+		torpor = minf(max_torpor, torpor + float(it["torpor"]))
+		Events.say("Torpor restored")
+		_update_label()
+		return true
+	var mult := 1.0
+	if item_id == def.get("favorite_food", ""):
+		mult = 2.0
+	mult *= float(it.get("taming_mult", 1.0))
+	mult *= GameState.walker_bonus("taming")
+	var diet: String = def.get("diet", "herbivore")
+	var meat := item_id.contains("meat")
+	if (diet == "carnivore") != meat and item_id != "kibble" and item_id != def.get("favorite_food", ""):
+		mult *= 0.25
+	taming += float(it.get("food", 5)) * mult
+	FX.play("tame", global_position + Vector3.UP * 2.0, 0.6)
+	if taming >= taming_needed:
+		_become_tamed()
+	_update_label()
+	return true
+
+
+func best_food() -> String:
+	var fav: String = def.get("favorite_food", "")
+	for c in ["kibble", fav, "prime_meat", "raw_meat", "cooked_meat", "berries", "mushroom", "nectar"]:
+		if c != "" and GameState.count(c) > 0:
+			return c
+	return ""
+
+
+func _become_tamed() -> void:
+	tamed = true
+	state = State.FOLLOW
+	torpor = 0.0
+	target = null
+	# Taming bonus levels, survival-genre style.
+	var bonus := int(level * 0.3)
+	for i in bonus:
+		points[STATS[randi() % STATS.size()]] += 1
+	level += bonus
+	_recalc()
+	hp = max_hp
+	if not GameState.tames.has(self):
+		GameState.tames.append(self)
+	Events.say("Tamed %s!" % display_name())
+	Events.creature_tamed.emit(self)
+	GameState.gain_xp(50 + level * 10)
+	GameState.notify("tame", species_id)
+	_update_label()
+
+
+func toggle_follow() -> void:
+	if not tamed:
+		return
+	state = State.STAY if state == State.FOLLOW else State.FOLLOW
+	_update_label()
+
+
+func toggle_breeding() -> void:
+	if not tamed:
+		return
+	breeding_enabled = not breeding_enabled
+	Events.say("%s breeding %s" % [display_name(), "ON" if breeding_enabled else "OFF"])
+	_update_label()
+
+
+# ------------------------------------------------------------------ breeding
+
+func _tick_breeding(dt: float) -> void:
+	if not tamed:
+		return
+	if maturity < 1.0:
+		maturity = minf(1.0, maturity + dt / MATURATION * GameState.walker_bonus("breeding_speed"))
+		_apply_maturity_scale()
+		if int(maturity * 100.0) % 5 == 0:
+			_update_label()
+	mate_cooldown = maxf(0.0, mate_cooldown - dt)
+	if gestation >= 0.0:
+		gestation -= dt * GameState.walker_bonus("breeding_speed")
+		if gestation <= 0.0:
+			gestation = -1.0
+			_give_birth()
+		return
+	if male or not breeding_enabled or mate_cooldown > 0.0 or maturity < 1.0:
+		return
+	for other in GameState.tames:
+		if not is_instance_valid(other) or other == self:
+			continue
+		var o := other as Creature
+		if o.species_id == species_id and o.male and o.breeding_enabled and o.maturity >= 1.0 \
+				and o.mate_cooldown <= 0.0 and o.global_position.distance_to(global_position) < 12.0:
+			pending_baby = Creature.inherit(self, o)
+			gestation = GESTATION
+			mate_cooldown = MATE_COOLDOWN
+			o.mate_cooldown = MATE_COOLDOWN
+			FX.play("heart", global_position + Vector3.UP * 2.5, 0.8)
+			Events.say("%s is expecting!" % display_name())
+			_update_label()
+			return
+
+
+static func inherit(mother: Creature, father: Creature) -> Dictionary:
+	var pts := {}
+	for s in STATS:
+		var hi: int = maxi(mother.points[s], father.points[s])
+		var lo: int = mini(mother.points[s], father.points[s])
+		pts[s] = hi if randf() < 0.55 else lo
+	var muts := mother.mutations + father.mutations
+	var shift := mother.color_shift if randf() < 0.5 else father.color_shift
+	var mutated := false
+	if randf() < MUTATION_CHANCE:
+		pts[STATS[randi() % STATS.size()]] += 2
+		muts += 1
+		shift += randf_range(-0.15, 0.15)
+		mutated = true
+	var lvl := 1
+	for s in STATS:
+		lvl += int(pts[s])
+	return {"species": mother.species_id, "points": pts, "mutations": muts, "color_shift": shift,
+		"level": lvl, "mutated": mutated}
+
+
+func _give_birth() -> void:
+	var data := pending_baby
+	pending_baby = {}
+	var baby := Creature.new()
+	baby.setup(data["species"], int(data["level"]), {"points": data["points"], "mutations": data["mutations"],
+		"color_shift": data["color_shift"], "tamed": true, "maturity": 0.0, "male": randf() < 0.5})
+	get_parent().add_child(baby)
+	baby.global_position = global_position + Vector3(1.5, 0.5, 0)
+	GameState.tames.append(baby)
+	FX.play("heart", baby.global_position + Vector3.UP, 1.0)
+	Events.say("A baby %s was born%s!" % [baby.display_name(), " - MUTATION!" if data["mutated"] else ""])
+	Events.creature_born.emit(baby)
+	GameState.notify("breed", species_id)
+	GameState.gain_xp(100)
+	_update_label()
+
+
+# ------------------------------------------------------------------ save
+
+func to_save() -> Dictionary:
+	return {"species": species_id, "level": level, "points": points, "mutations": mutations,
+		"color_shift": color_shift, "male": male, "nickname": nickname, "hp": hp, "tamed": tamed,
+		"maturity": maturity, "state": state, "breeding": breeding_enabled,
+		"pos": [global_position.x, global_position.y, global_position.z]}
+
+
+func _apply_save(d: Dictionary) -> void:
+	for s in STATS:
+		points[s] = int(d.get("points", {}).get(s, 0))
+	mutations = int(d.get("mutations", 0))
+	color_shift = float(d.get("color_shift", 0.0))
+	male = bool(d.get("male", male))
+	nickname = d.get("nickname", "")
+	tamed = bool(d.get("tamed", false))
+	maturity = float(d.get("maturity", 1.0))
+	breeding_enabled = bool(d.get("breeding", false))
+	if tamed:
+		state = State.STAY if int(d.get("state", State.FOLLOW)) == State.STAY else State.FOLLOW
