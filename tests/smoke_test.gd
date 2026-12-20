@@ -31,6 +31,9 @@ func run(m: Node) -> void:
 	check(main.streamer.get_child_count() > 5, "terrain chunks streamed (%d)" % main.streamer.get_child_count())
 	var gy := GameData.height(p.global_position.x, p.global_position.z)
 	check(absf(p.global_position.y - gy) < 2.5, "player stands on terrain (y=%.1f ground=%.1f)" % [p.global_position.y, gy])
+	var gm: Material = main.streamer._ground_mat
+	check(gm is ShaderMaterial and (gm as ShaderMaterial).get_shader_parameter("rock_albedo") is Texture2D,
+		"terrain uses textured splat material (Poly Haven CC0)")
 	check(GameData.guilds.size() == 10, "ten guild districts loaded")
 	var seen := {}
 	for i in 360:
