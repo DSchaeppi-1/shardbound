@@ -34,6 +34,8 @@ func run(m: Node) -> void:
 	var gm: Material = main.streamer._ground_mat
 	check(gm is ShaderMaterial and (gm as ShaderMaterial).get_shader_parameter("rock_albedo") is Texture2D,
 		"terrain uses textured splat material (Poly Haven CC0)")
+	check(main.streamer._mat("bark").albedo_texture != null and main.streamer._mat("rock").albedo_texture != null,
+		"scatter bark/rock use CC0 textures")
 	check(GameData.guilds.size() == 10, "ten guild districts loaded")
 	var seen := {}
 	for i in 360:
