@@ -177,6 +177,29 @@ func run(m: Node) -> void:
 			mut_count += 1
 	check(mut_count > 80 and mut_count < 230, "mutation rate ~7.3%% (%d/2000)" % mut_count)
 
+	# Tame hunger + feeding trough
+	var txf := Transform3D(Basis(), mom.global_position + Vector3(3, 0, 0))
+	var trough: Node = BS.spawn_piece(main, "feeding_trough", "thatch", txf, Vector2i(9999, 9999), 0, "9999,9999,0,trough")
+	GameState.add_item("berries", 20, true)
+	trough.interact(p)
+	var stocked := 0
+	for k in trough.stock: stocked += int(trough.stock[k])
+	check(GameState.count("berries") == 0 and int(trough.stock.get("berries", 0)) >= 20, "trough takes deposited food (%d)" % stocked)
+	mom.food = 10.0
+	mom._eat_check = 0.0
+	await frames(3)
+	var left := 0
+	for k in trough.stock: left += int(trough.stock[k])
+	check(mom.food > 50.0 and left < stocked, "hungry tame eats from trough (food %.0f)" % mom.food)
+	var fhp := mom.hp
+	mom.food = 0.0
+	trough.stock.clear()
+	mom._tick_hunger(5.0)
+	check(mom.hp < fhp, "starving tame loses health")
+	mom.food = mom.max_food
+	mom.hp = mom.max_hp
+	trough.stock["raw_meat"] = 3
+
 	# Riding
 	var rider_tame := _make_tame("ridgeback_saurid", true, p.global_position + Vector3(0, 1, -5))
 	await frames(3)

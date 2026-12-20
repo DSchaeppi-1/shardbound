@@ -9,6 +9,7 @@ var level := 0
 var slot := ""
 var hp := 100.0
 var max_hp := 100.0
+var stock: Dictionary = {}   # feeding trough only: item_id -> count
 
 static var _mats: Dictionary = {}
 
@@ -74,6 +75,47 @@ func init(pid: String, t: String, c: Vector2i, lvl: int, s: String) -> void:
 		b.size = Vector3(sz[0], sz[1], sz[2])
 		cs.shape = b
 	add_child(cs)
+	if p.get("trough", false):
+		add_to_group("feeding_trough")
+		add_to_group("interactable")
+
+
+func is_trough() -> bool:
+	return is_in_group("feeding_trough")
+
+
+## E on a trough: deposit every tame-edible food from the player's inventory.
+func interact(_player: Node) -> void:
+	if not is_trough():
+		return
+	var moved := 0
+	for id: String in GameState.inventory.keys():
+		var it: Dictionary = GameData.items.get(id, {})
+		if it.get("type", "") != "food" or it.has("torpor"):
+			continue
+		var n := GameState.count(id)
+		if n > 0 and GameState.remove_item(id, n):
+			stock[id] = int(stock.get(id, 0)) + n
+			moved += n
+	var total := 0
+	for k in stock:
+		total += int(stock[k])
+	Events.say("Trough: deposited %d food (%d stored)" % [moved, total] if moved > 0 else "Trough holds %d food - bring berries, meat or kibble" % total)
+
+
+## A hungry tame within range takes one item it can eat. Returns food value (0 = none).
+func take_food_for(diet: String, favorite: String) -> float:
+	for id in ["kibble", favorite, "prime_meat", "cooked_meat", "raw_meat", "mushroom", "berries", "nectar"]:
+		if id == "" or int(stock.get(id, 0)) <= 0:
+			continue
+		var meat: bool = id.contains("meat")
+		if id != "kibble" and id != favorite and (diet == "carnivore") != meat:
+			continue
+		stock[id] = int(stock[id]) - 1
+		if int(stock[id]) <= 0:
+			stock.erase(id)
+		return float(GameData.items.get(id, {}).get("food", 5))
+	return 0.0
 
 
 func take_damage(amount: float, _torpor: float, _attacker: Node) -> void:
@@ -85,5 +127,5 @@ func take_damage(amount: float, _torpor: float, _attacker: Node) -> void:
 func to_save() -> Dictionary:
 	var t := global_transform
 	return {"piece": piece_id, "tier": tier_id, "cell": [cell.x, cell.y], "level": level, "slot": slot, "hp": hp,
-		"origin": [t.origin.x, t.origin.y, t.origin.z],
+		"stock": stock, "origin": [t.origin.x, t.origin.y, t.origin.z],
 		"basis": [t.basis.x.x, t.basis.x.y, t.basis.x.z, t.basis.y.x, t.basis.y.y, t.basis.y.z, t.basis.z.x, t.basis.z.y, t.basis.z.z]}

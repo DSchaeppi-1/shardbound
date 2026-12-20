@@ -165,6 +165,7 @@ func _slot_key(pid: String, cell: Vector2i, level: int) -> String:
 		"pillar": slot = "corner%d" % rot
 		"ceiling": slot = "ceiling"
 		"ramp": slot = "ramp"
+		"feeding_trough": slot = "trough"
 	return "%d,%d,%d,%s" % [cell.x, cell.y, level, slot]
 
 

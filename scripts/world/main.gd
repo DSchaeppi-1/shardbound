@@ -100,6 +100,8 @@ func _restore_world(save: Dictionary) -> void:
 		var c: Array = s["cell"]
 		var bp: Node = BS.spawn_piece(self, s["piece"], s["tier"], xf, Vector2i(int(c[0]), int(c[1])), int(s["level"]), s["slot"])
 		bp.hp = float(s.get("hp", bp.max_hp))
+		for k in s.get("stock", {}):
+			bp.stock[k] = int(s["stock"][k])
 	for t in GameState.tames:
 		if is_instance_valid(t):
 			t.queue_free()

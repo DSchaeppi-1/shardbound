@@ -41,6 +41,11 @@ var mate_cooldown := 0.0
 var gestation := -1.0
 var pending_baby: Dictionary = {}
 var rider: Node3D = null
+var food := 100.0                    # tame hunger meter
+var max_food := 100.0
+var _eat_check := 0.0
+const TROUGH_RANGE := 30.0
+const STARVE_DPS := 0.01             # fraction of max hp per second while starving
 
 var target: Node3D = null
 var _wander_goal := Vector3.ZERO
@@ -139,6 +144,8 @@ func _update_label() -> void:
 		if breeding_enabled: tags.append("Breeding")
 		if maturity < 1.0: tags.append("Baby %d%%" % int(maturity * 100))
 		if gestation >= 0.0: tags.append("Pregnant")
+		if food <= 0.0: tags.append("STARVING")
+		elif food < max_food * 0.25: tags.append("Hungry")
 		t += "\n" + ", ".join(tags)
 	label.text = t
 	label.modulate = Color(0.6, 1.0, 0.6) if tamed else (Color(1, 0.6, 0.5) if def.get("temperament", "") == "aggressive" else Color.WHITE)
@@ -164,6 +171,9 @@ func _physics_process(dt: float) -> void:
 		body.animate(dt, 0.0, true, false)
 		return
 	_tick_breeding(dt)
+	_tick_hunger(dt)
+	if state == State.DEAD:
+		return
 	if rider != null:
 		return  # the rider drives movement (see player.gd)
 	_think -= dt
@@ -452,6 +462,44 @@ func toggle_breeding() -> void:
 	_update_label()
 
 
+# ------------------------------------------------------------------ hunger
+
+## Tames get hungry (bigger = faster), eat from a feeding trough in range when
+## below 60 %, and lose health while starving.
+func _tick_hunger(dt: float) -> void:
+	if not tamed:
+		return
+	var drain := float(def.get("food_drain", 0.12)) * float(def.get("size", 1.0))
+	if maturity < 1.0:
+		drain *= 1.5   # growing babies eat more
+	var was := food
+	food = maxf(0.0, food - drain * dt)
+	if (was >= max_food * 0.25) != (food >= max_food * 0.25) or (was > 0.0) != (food > 0.0):
+		_update_label()
+	_eat_check -= dt
+	if _eat_check <= 0.0:
+		_eat_check = 2.0
+		while food < max_food * 0.6 and eat_from_trough():
+			pass
+	if food <= 0.0:
+		hp -= max_hp * STARVE_DPS * dt
+		if hp <= 0.0:
+			Events.say("%s starved!" % display_name())
+			_die(null)
+
+
+func eat_from_trough() -> bool:
+	for t in get_tree().get_nodes_in_group("feeding_trough"):
+		if not is_instance_valid(t) or t.global_position.distance_to(global_position) > TROUGH_RANGE:
+			continue
+		var v: float = t.take_food_for(def.get("diet", "herbivore"), def.get("favorite_food", ""))
+		if v > 0.0:
+			food = minf(max_food, food + v)
+			_update_label()
+			return true
+	return false
+
+
 # ------------------------------------------------------------------ breeding
 
 func _tick_breeding(dt: float) -> void:
@@ -530,7 +578,7 @@ func _give_birth() -> void:
 func to_save() -> Dictionary:
 	return {"species": species_id, "level": level, "points": points, "mutations": mutations,
 		"color_shift": color_shift, "male": male, "nickname": nickname, "hp": hp, "tamed": tamed,
-		"maturity": maturity, "state": state, "breeding": breeding_enabled,
+		"maturity": maturity, "food": food, "state": state, "breeding": breeding_enabled,
 		"pos": [global_position.x, global_position.y, global_position.z]}
 
 
@@ -543,6 +591,7 @@ func _apply_save(d: Dictionary) -> void:
 	nickname = d.get("nickname", "")
 	tamed = bool(d.get("tamed", false))
 	maturity = float(d.get("maturity", 1.0))
+	food = float(d.get("food", max_food))
 	breeding_enabled = bool(d.get("breeding", false))
 	if tamed:
 		state = State.STAY if int(d.get("state", State.FOLLOW)) == State.STAY else State.FOLLOW
