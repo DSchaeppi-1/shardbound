@@ -6,7 +6,7 @@ const KEYS := {
 	"move_left": [KEY_A, KEY_LEFT], "move_right": [KEY_D, KEY_RIGHT],
 	"jump": [KEY_SPACE], "sprint": [KEY_SHIFT], "descend": [KEY_CTRL],
 	"interact": [KEY_E], "ability_q": [KEY_Q], "ability_f": [KEY_F],
-	"eat": [KEY_X], "tame_follow": [KEY_G], "tame_breed": [KEY_H],
+	"eat": [KEY_X], "tame_follow": [KEY_G], "tame_breed": [KEY_H], "tame_load": [KEY_V], "tame_unload": [KEY_U],
 	"build_mode": [KEY_B], "build_next": [KEY_BRACKETRIGHT], "build_prev": [KEY_BRACKETLEFT],
 	"build_rotate": [KEY_R], "build_tier": [KEY_T],
 	"craft_menu": [KEY_C], "quest_log": [KEY_J], "help": [KEY_F1],
