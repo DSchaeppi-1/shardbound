@@ -247,6 +247,12 @@ func _process(_dt: float) -> void:
 	if Input.is_action_just_pressed("tame_breed"):
 		var t := _nearest_tame(15.0)
 		if t: t.toggle_breeding()
+	if Input.is_action_just_pressed("tame_load"):
+		var t := _nearest_tame(8.0)
+		if t: t.load_from_player()
+	if Input.is_action_just_pressed("tame_unload"):
+		var t := _nearest_tame(8.0)
+		if t: t.unload_to_player()
 	for i in 6:
 		if Input.is_action_just_pressed("slot_%d" % (i + 1)):
 			_equip_slot(i)

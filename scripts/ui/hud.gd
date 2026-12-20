@@ -156,7 +156,7 @@ func _set_help(full: bool) -> void:
 		return
 	help_label.text = """WASD move   Shift sprint   Space jump / fly up   Ctrl fly down
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
-1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding
+1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
 C crafting & inventory   J quest log   F5 save   F9 load   Tab mouse
 Taming: club or tranq it until unconscious, then E to feed.

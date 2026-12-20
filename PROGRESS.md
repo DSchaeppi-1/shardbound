@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-20 (session 2)
-**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 43/43 smoke checks (48/48 on voxel build).
+**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 48/48 smoke checks (53/53 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke      # expect "43 passed, 0 failed" (48 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "48 passed, 0 failed" (53 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke      # expect "43 passed, 0 failed" (48 on 
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "48 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "53 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -57,7 +57,7 @@ godot --headless --path . -- --smoke      # expect "43 passed, 0 failed" (48 on 
 
 ### M4 — Survival depth
 - [x] Tame hunger + feeding trough: tames drain food (size-scaled, babies x1.5), eat from a trough within 30 m below 60 %, starve (1 %/s HP) at 0; trough is a build piece, E deposits food; food + trough stock saved
-- [ ] Tame inventory / carry weight
+- [x] Tame inventory / carry weight: V loads the player's resources into the nearest tame up to its carry stat (x maturity), U unloads; load slows the tame (half speed when full); saved with the tame
 - [ ] Player carry weight; storage chests; crafting stations (campfire, forge, kibble mill)
 - [ ] Doors, gates, structure snapping to terrain slopes (pillars)
 - [ ] Wild raids on bases; structure decay timer
@@ -79,5 +79,5 @@ godot --headless --path . -- --smoke      # expect "43 passed, 0 failed" (48 on 
 - **S1 cont.:** M2 navmesh (Recast) + detour test, heightmap bake, Terrain3D bridge (unverified), voxel Undercroft (38/38 on voxel build), shutdown race fix.
 - **S1 cont. 2:** FX upgrade, MultiMesh scatter, Undercroft dark lighting. Asset hosts (Poly Haven, ambientCG, Kenney) were blocked by the environment network policy; an allow request was shown to the owner.
 - **S2 (2026-12-20):** both builds green. M3 items 1-2 (rigged characters/creatures) blocked: quaternius.com not on the network allowlist and kenney.nl refuses automated downloads (403) - needs a human download or an allowlisted host. Did M3 textures part 1 (Poly Haven terrain splat) and part 2 (bark/rock/building/roof materials), screenshots refreshed.
-- **S3 (2026-12-20):** both builds green; M4 tame hunger + feeding trough (3 new smoke checks).
-- **Next session starts at:** M4 "Tame inventory / carry weight" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S3 (2026-12-20):** both builds green; M4 tame hunger + feeding trough, tame inventory / carry weight (8 new smoke checks).
+- **Next session starts at:** M4 "Player carry weight; storage chests; crafting stations" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

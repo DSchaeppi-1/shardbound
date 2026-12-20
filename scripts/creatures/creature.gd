@@ -41,6 +41,7 @@ var mate_cooldown := 0.0
 var gestation := -1.0
 var pending_baby: Dictionary = {}
 var rider: Node3D = null
+var inventory: Dictionary = {}      # tame saddlebags: item_id -> count (resources only)
 var food := 100.0                    # tame hunger meter
 var max_food := 100.0
 var _eat_check := 0.0
@@ -87,7 +88,7 @@ func _recalc() -> void:
 func stat(s: String) -> float:
 	match s:
 		"damage": return float(def.get("damage", 10)) * (1.0 + 0.05 * points["damage"]) * maxf(maturity, 0.3)
-		"speed": return float(def.get("speed", 6)) * (1.0 + 0.02 * points["speed"])
+		"speed": return float(def.get("speed", 6)) * (1.0 + 0.02 * points["speed"]) * (load_speed_mult() if not inventory.is_empty() else 1.0)
 		"carry": return float(def.get("carry", 100)) * (1.0 + 0.05 * points["carry"])
 	return max_hp
 
@@ -144,6 +145,7 @@ func _update_label() -> void:
 		if breeding_enabled: tags.append("Breeding")
 		if maturity < 1.0: tags.append("Baby %d%%" % int(maturity * 100))
 		if gestation >= 0.0: tags.append("Pregnant")
+		if not inventory.is_empty(): tags.append("Load %.0f/%.0f" % [carry_weight(), carry_capacity()])
 		if food <= 0.0: tags.append("STARVING")
 		elif food < max_food * 0.25: tags.append("Hungry")
 		t += "\n" + ", ".join(tags)
@@ -500,6 +502,60 @@ func eat_from_trough() -> bool:
 	return false
 
 
+# ------------------------------------------------------------------ inventory
+
+static func item_weight(id: String) -> float:
+	return float(GameData.items.get(id, {}).get("weight", 0.5))
+
+
+func carry_weight() -> float:
+	var w := 0.0
+	for id in inventory:
+		w += item_weight(id) * int(inventory[id])
+	return w
+
+
+func carry_capacity() -> float:
+	return stat("carry") * maxf(maturity, 0.25)
+
+
+## V: move the player's resources into the tame until its carry weight is full.
+func load_from_player() -> int:
+	if not tamed:
+		return 0
+	var moved := 0
+	for id: String in GameState.inventory.keys():
+		if GameData.items.get(id, {}).get("type", "") != "resource":
+			continue
+		var w := item_weight(id)
+		var room := int(floor((carry_capacity() - carry_weight()) / maxf(w, 0.001)))
+		var n := mini(GameState.count(id), room)
+		if n > 0 and GameState.remove_item(id, n):
+			inventory[id] = int(inventory.get(id, 0)) + n
+			moved += n
+	Events.say("%s carries %.0f / %.0f" % [display_name(), carry_weight(), carry_capacity()] + ("" if moved > 0 else " - nothing loaded"))
+	_update_label()
+	return moved
+
+
+## U: take everything back.
+func unload_to_player() -> int:
+	var moved := 0
+	for id: String in inventory.keys():
+		GameState.add_item(id, int(inventory[id]), true)
+		moved += int(inventory[id])
+	inventory.clear()
+	Events.say("Unloaded %d items from %s" % [moved, display_name()])
+	_update_label()
+	return moved
+
+
+## Overloaded tames slow down (half speed when full).
+func load_speed_mult() -> float:
+	var cap := carry_capacity()
+	return 1.0 if cap <= 0.0 else lerpf(1.0, 0.5, clampf(carry_weight() / cap, 0.0, 1.0))
+
+
 # ------------------------------------------------------------------ breeding
 
 func _tick_breeding(dt: float) -> void:
@@ -578,7 +634,7 @@ func _give_birth() -> void:
 func to_save() -> Dictionary:
 	return {"species": species_id, "level": level, "points": points, "mutations": mutations,
 		"color_shift": color_shift, "male": male, "nickname": nickname, "hp": hp, "tamed": tamed,
-		"maturity": maturity, "food": food, "state": state, "breeding": breeding_enabled,
+		"maturity": maturity, "food": food, "inventory": inventory, "state": state, "breeding": breeding_enabled,
 		"pos": [global_position.x, global_position.y, global_position.z]}
 
 
@@ -592,6 +648,8 @@ func _apply_save(d: Dictionary) -> void:
 	tamed = bool(d.get("tamed", false))
 	maturity = float(d.get("maturity", 1.0))
 	food = float(d.get("food", max_food))
+	for k in d.get("inventory", {}):
+		inventory[k] = int(d["inventory"][k])
 	breeding_enabled = bool(d.get("breeding", false))
 	if tamed:
 		state = State.STAY if int(d.get("state", State.FOLLOW)) == State.STAY else State.FOLLOW

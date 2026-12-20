@@ -200,6 +200,20 @@ func run(m: Node) -> void:
 	mom.hp = mom.max_hp
 	trough.stock["raw_meat"] = 3
 
+	# Tame inventory / carry weight
+	GameState.add_item("stone", 2000, true)
+	var tame_stone0 := GameState.count("stone")
+	var spd_empty := mom.stat("speed")
+	mom.load_from_player()
+	check(mom.carry_weight() > 0.0 and mom.carry_weight() <= mom.carry_capacity() + 0.01, "tame loads resources up to capacity (%.0f/%.0f)" % [mom.carry_weight(), mom.carry_capacity()])
+	check(mom.stat("speed") < spd_empty, "loaded tame is slower")
+	var carried: int = int(mom.inventory.get("stone", 0))
+	check(carried > 0 and GameState.count("stone") == tame_stone0 - carried, "loaded items leave the player")
+	mom.unload_to_player()
+	check(mom.inventory.is_empty() and GameState.count("stone") == tame_stone0, "unload returns items")
+	GameState.remove_item("stone", 2000)
+	mom.inventory["wood"] = 5
+
 	# Riding
 	var rider_tame := _make_tame("ridgeback_saurid", true, p.global_position + Vector3(0, 1, -5))
 	await frames(3)
@@ -271,6 +285,11 @@ func run(m: Node) -> void:
 	await frames(3)
 	check(GameState.structures.size() == s_count, "structures restored (%d)" % s_count)
 	check(GameState.tames.size() == t_count, "tames restored (%d)" % t_count)
+	var bag_ok := false
+	for t2 in GameState.tames:
+		if int(t2.inventory.get("wood", 0)) == 5:
+			bag_ok = true
+	check(bag_ok, "tame inventory survives save/load")
 
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
