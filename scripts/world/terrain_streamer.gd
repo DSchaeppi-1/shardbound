@@ -24,17 +24,45 @@ var _results: Dictionary = {}          # Vector2i -> PackedFloat32Array
 var _mutex := Mutex.new()
 var harvested: Dictionary = {}         # scatter id -> unix time harvested
 
-var _ground_mat: StandardMaterial3D
+var _ground_mat: Material
 var _meshes: Dictionary = {}
 var _mats: Dictionary = {}
 
 const HarvestableScript := preload("res://scripts/world/harvestable.gd")
 
 
+const TERRAIN_TEX := "res://assets/textures/terrain/"
+const TERRAIN_LAYERS := {"ground": "forrest_ground_01", "rock": "rock_face", "snow": "snow_02"}
+
+
 func _ready() -> void:
-	_ground_mat = StandardMaterial3D.new()
-	_ground_mat.vertex_color_use_as_albedo = true
-	_ground_mat.roughness = 0.95
+	_ground_mat = _make_splat_material()
+	if _ground_mat == null:
+		_ground_mat = _make_fallback_material()
+	_build_shared_meshes()
+
+
+## Poly Haven texture splat (ground/rock/snow). Null if any texture is missing.
+func _make_splat_material() -> ShaderMaterial:
+	var sm := ShaderMaterial.new()
+	sm.shader = load("res://assets/shaders/terrain_splat.gdshader")
+	if sm.shader == null:
+		return null
+	for layer: String in TERRAIN_LAYERS:
+		var base: String = TERRAIN_TEX + TERRAIN_LAYERS[layer]
+		var alb := base + "_diff_1k.jpg"
+		var nrm := base + "_nor_gl_1k.jpg"
+		if not ResourceLoader.exists(alb) or not ResourceLoader.exists(nrm):
+			return null
+		sm.set_shader_parameter(layer + "_albedo", load(alb))
+		sm.set_shader_parameter(layer + "_normal", load(nrm))
+	return sm
+
+
+func _make_fallback_material() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.roughness = 0.95
 	var tex := NoiseTexture2D.new()
 	var n := FastNoiseLite.new()
 	n.frequency = 0.08
@@ -45,10 +73,10 @@ func _ready() -> void:
 	tex.color_ramp = Gradient.new()
 	tex.color_ramp.set_color(0, Color(0.6, 0.6, 0.6))
 	tex.color_ramp.set_color(1, Color(0.85, 0.85, 0.85))
-	_ground_mat.albedo_texture = tex
-	_ground_mat.uv1_triplanar = true
-	_ground_mat.uv1_scale = Vector3(0.15, 0.15, 0.15)
-	_build_shared_meshes()
+	m.albedo_texture = tex
+	m.uv1_triplanar = true
+	m.uv1_scale = Vector3(0.15, 0.15, 0.15)
+	return m
 
 
 func chunk_of(p: Vector3) -> Vector2i:
@@ -151,8 +179,9 @@ func _build_ground(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 			var nrm := _grid_normal(h, i, j)
 			var col := GameData.ground_color(wx, wz)
 			var slope := 1.0 - nrm.y
-			col = col.lerp(Color(0.42, 0.40, 0.37), clampf(slope * 2.5, 0.0, 1.0))
-			if y > 120.0:
+			if _ground_mat is StandardMaterial3D:
+				col = col.lerp(Color(0.42, 0.40, 0.37), clampf(slope * 2.5, 0.0, 1.0))
+			if y > 120.0 and _ground_mat is StandardMaterial3D:
 				col = col.lerp(Color(0.95, 0.95, 0.98), clampf((y - 120.0) / 30.0, 0, 1))
 			st.set_color(col)
 			st.set_normal(nrm)
