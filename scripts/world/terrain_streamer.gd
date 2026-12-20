@@ -27,11 +27,13 @@ var harvested: Dictionary = {}         # scatter id -> unix time harvested
 var _ground_mat: Material
 var _meshes: Dictionary = {}
 var _mats: Dictionary = {}
+var _tex_mats: Dictionary = {}
 
 const HarvestableScript := preload("res://scripts/world/harvestable.gd")
 
 
 const TERRAIN_TEX := "res://assets/textures/terrain/"
+const PROPS_TEX := "res://assets/textures/props/"
 const TERRAIN_LAYERS := {"ground": "forrest_ground_01", "rock": "rock_face", "snow": "snow_02"}
 
 
@@ -258,9 +260,17 @@ func _build_shared_meshes() -> void:
 	var cols := {"bark": Color(0.35, 0.25, 0.16), "leaf": Color(0.16, 0.42, 0.12), "jungle_leaf": Color(0.10, 0.36, 0.10),
 			"bush": Color(0.22, 0.45, 0.18), "berry_bush": Color(0.45, 0.25, 0.40), "rock": Color(0.5, 0.5, 0.52),
 			"ore": Color(0.55, 0.40, 0.30), "spore": Color(0.55, 0.35, 0.55), "ash": Color(0.22, 0.18, 0.17)}
+	# CC0 texture sets for scatter (tinted by the flat colour); plain colour if missing.
+	var tex_sets := {"bark": [PROPS_TEX + "bark_brown_02", 0.6], "rock": [TERRAIN_TEX + "rock_face", 0.35],
+			"ore": [TERRAIN_TEX + "rock_face", 0.35], "ash": [TERRAIN_TEX + "rock_face", 0.35]}
 	for k in cols:
-		var m := StandardMaterial3D.new()
-		m.albedo_color = cols[k]
+		var m: StandardMaterial3D = null
+		if tex_sets.has(k):
+			var tint: Color = Color(0.95, 0.9, 0.85) if k == "bark" else (cols[k] as Color).lightened(0.35)
+			m = textured_mat(tex_sets[k][0], tint, tex_sets[k][1])
+		if m == null:
+			m = StandardMaterial3D.new()
+			m.albedo_color = cols[k]
 		m.roughness = 0.9
 		_mats[k] = m
 	var cm := StandardMaterial3D.new()
@@ -270,6 +280,30 @@ func _build_shared_meshes() -> void:
 	cm.emission_energy_multiplier = 1.5
 	cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_mats["crystal"] = cm
+
+
+## Triplanar albedo+normal material from a Poly Haven 1K set ("<base>_diff_1k.jpg"
+## and "<base>_nor_gl_1k.jpg"), cached by base+tint. Null when the files are absent.
+func textured_mat(base: String, tint: Color, scale: float) -> StandardMaterial3D:
+	var key := "%s|%s|%.2f" % [base, tint.to_html(false), scale]
+	if _tex_mats.has(key):
+		return _tex_mats[key]
+	var alb := base + "_diff_1k.jpg"
+	var nrm := base + "_nor_gl_1k.jpg"
+	if not ResourceLoader.exists(alb):
+		return null
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = load(alb)
+	m.albedo_color = tint
+	if ResourceLoader.exists(nrm):
+		m.normal_enabled = true
+		m.normal_texture = load(nrm)
+	m.uv1_triplanar = true
+	m.uv1_world_triplanar = true
+	m.uv1_scale = Vector3.ONE * scale
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	_tex_mats[key] = m
+	return m
 
 
 func _mat(name: String) -> StandardMaterial3D:
@@ -463,8 +497,12 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			var mi := MeshInstance3D.new()
 			var bm := BoxMesh.new()
 			bm.size = Vector3(w, hgt, d)
-			var mat := StandardMaterial3D.new()
-			mat.albedo_color = base_col.darkened(rng.randf() * 0.2)
+			# 4 shade variants per district colour, shared (cached) across buildings.
+			var shade := base_col.darkened(float(rng.randi() % 4) * 0.06)
+			var mat: StandardMaterial3D = textured_mat(PROPS_TEX + "plastered_wall_04", shade.lightened(0.15), 0.25)
+			if mat == null:
+				mat = StandardMaterial3D.new()
+				mat.albedo_color = shade
 			mat.roughness = 0.8
 			bm.material = mat
 			mi.mesh = bm
@@ -472,8 +510,10 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			body.add_child(mi)
 			# Roof: pyramid / dome / flat.
 			var roof := MeshInstance3D.new()
-			var rmat := StandardMaterial3D.new()
-			rmat.albedo_color = roof_col
+			var rmat: StandardMaterial3D = textured_mat(PROPS_TEX + "roof_tiles_14", roof_col.lightened(0.2), 0.4)
+			if rmat == null:
+				rmat = StandardMaterial3D.new()
+				rmat.albedo_color = roof_col
 			var style := rng.randi() % 3
 			if style == 0:
 				var pm := PrismMesh.new()
