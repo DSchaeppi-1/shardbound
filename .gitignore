@@ -5,3 +5,4 @@ addons/effekseer/
 export/
 .DS_Store
 assets/terrain/heightmap.exr
+assets/terrain/heightmap.exr.import
