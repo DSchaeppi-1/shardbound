@@ -376,6 +376,105 @@ func run(m: Node) -> void:
 	await frames(5)
 	check(altar.arena.sealed and boss.global_position.distance_to(ap) < GameData.ARENA_RADIUS, "summon seals the arena with the guardian inside")
 	check(boss.hp == boss.max_hp and boss.max_hp >= 10000, "boss summoned with raid HP (%d)" % boss.max_hp)
+
+	# Boss attacks (data-driven, M5)
+	var atk_types := {}
+	var atk_sets := {}
+	var atk_ok := true
+	for bid in GameData.bosses:
+		var al: Array = GameData.bosses[bid].get("attacks", [])
+		var sig: Array = []
+		for atk: Dictionary in al:
+			atk_types[atk["type"]] = true
+			sig.append(atk["type"] + ("@%d" % int(atk.get("phase", 1))))
+			if not boss.KNOWN_ATTACKS.has(atk["type"]):
+				atk_ok = false
+		if al.size() < 3:
+			atk_ok = false
+		sig.sort()
+		atk_sets[",".join(PackedStringArray(sig))] = true
+	check(atk_ok and atk_types.size() == boss.KNOWN_ATTACKS.size() and atk_sets.size() == 10, "10 bosses, each with its own attack set (%d types)" % atk_types.size())
+	boss.set_physics_process(false)
+	var tame_hp: Array = []
+	for tm in GameState.tames:
+		tame_hp.append(tm.hp)
+		tm.hp = 1.0e7
+	var bh0: float = GameState.health
+	GameState.health = 100000.0
+	var bpos: Vector3 = boss.global_position
+	var fy := func(v: Vector3) -> Vector3: return Vector3(v.x, GameData.height(v.x, v.z) + 0.2, v.z)
+	boss.target = p
+	p.global_position = fy.call(bpos + Vector3(10, 0, 0))
+	await frames(2)
+	var h_a: float = GameState.health
+	boss.perform({"type": "slam", "radius": 5.0, "windup": 0.5})
+	check(boss.strikes.size() == 1, "slam is telegraphed before it lands")
+	boss._tick_strikes(1.0)
+	check(GameState.health < h_a and boss.strikes.is_empty(), "standing in a slam hurts")
+	p.global_position = fy.call(bpos + Vector3(3, 0, 0))
+	await frames(1)
+	h_a = GameState.health
+	boss.perform({"type": "nova", "inner": 7.0, "outer": 20.0, "windup": 0.5})
+	boss._tick_strikes(1.0)
+	var nova_safe: bool = GameState.health == h_a
+	p.global_position = fy.call(bpos + Vector3(12, 0, 0))
+	await frames(1)
+	boss.perform({"type": "nova", "inner": 7.0, "outer": 20.0, "windup": 0.5})
+	boss._tick_strikes(1.0)
+	check(nova_safe and GameState.health < h_a, "nova: safe hugging the boss, hit in the ring")
+	h_a = GameState.health
+	boss.perform({"type": "charge", "length": 25.0, "width": 5.0, "windup": 0.5})
+	boss._tick_strikes(1.0)
+	await frames(30)
+	check(GameState.health < h_a and boss.global_position.distance_to(bpos) > 5.0, "charge hits along its line and moves the boss")
+	boss.global_position = bpos
+	h_a = GameState.health
+	boss.perform({"type": "hazard", "count": 1, "radius": 4.0, "duration": 3.0, "slow": 1.0, "windup": 0.5})
+	boss._tick_strikes(1.0)
+	var h_b: float = GameState.health
+	boss._tick_strikes(0.5)
+	check(h_b < h_a and GameState.health < h_b and p.slowed > 0.0 and boss.strikes.size() == 1, "hazard pools linger, burn and slow")
+	boss._tick_strikes(5.0)
+	check(boss.strikes.is_empty(), "hazard pools expire")
+	p.global_position = fy.call(bpos + Vector3(15, 0, 0))
+	p.shove = Vector3.ZERO
+	await frames(1)
+	boss.perform({"type": "pull", "radius": 30.0, "strength": 14.0, "windup": 0.5, "dmg": 0.0})
+	boss._tick_strikes(1.0)
+	check(p.shove.dot(boss.global_position - p.global_position) > 0.0, "pull drags the player toward the boss")
+	p.shove = Vector3.ZERO
+	p.slowed = 0.0
+	var bhp: float = boss.hp
+	boss.perform({"type": "shield", "amount": 0.05})
+	var sh: float = boss.shield_hp
+	boss.take_damage(sh * 0.5, 0, p)
+	var held: bool = boss.hp == bhp and boss.shield_hp > 0.0
+	boss.take_damage(sh, 0, p)
+	check(held and boss.shield_hp <= 0.0 and boss.hp < bhp, "shield absorbs damage until it breaks")
+	boss.perform({"type": "blink", "radius": 8.0, "windup": 0.5})
+	check(boss.global_position.distance_to(bpos) > 1.0 and boss.global_position.distance_to(altar.global_position) < GameData.ARENA_RADIUS and boss.strikes.size() == 1, "blink teleports inside the arena and telegraphs a landing slam")
+	boss._tick_strikes(1.0)
+	boss.perform({"type": "volley", "count": 5, "windup": 0.5})
+	var n_volley: int = boss.strikes.size()
+	boss.perform({"type": "quake", "count": 6, "windup": 0.5})
+	check(n_volley == 5 and boss.strikes.size() == 11, "volley and quake telegraph one circle per hit")
+	for bid in GameData.bosses:
+		for atk: Dictionary in GameData.bosses[bid].get("attacks", []):
+			boss.perform(atk)
+	boss._tick_strikes(30.0)
+	boss._tick_strikes(30.0)
+	check(boss.strikes.is_empty(), "all 40 boss attacks run and resolve")
+	boss.shield_hp = 0.0
+	boss._show_shield(false)
+	boss.hp = boss.max_hp
+	boss.global_position = bpos
+	boss.set_physics_process(true)
+	for ti in GameState.tames.size():
+		if ti < tame_hp.size() and is_instance_valid(GameState.tames[ti]):
+			GameState.tames[ti].hp = tame_hp[ti]
+	GameState.health = bh0
+	p.slowed = 0.0
+	p.shove = Vector3.ZERO
 	var creatures_before := main.get_children().filter(func(n): return n is Creature).size()
 	boss.take_damage(boss.max_hp * 0.5, 0, p)
 	await frames(3)

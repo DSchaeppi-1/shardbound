@@ -31,6 +31,8 @@ var _f_cd := 0.0
 var _starve_tick := 0.0
 var mouse_captured := true
 var last_district := -2
+var slowed := 0.0              # seconds of boss-hazard slow left
+var shove := Vector3.ZERO      # knockback / pull from boss attacks (decays)
 
 
 func _ready() -> void:
@@ -146,8 +148,12 @@ func _physics_process(dt: float) -> void:
 		GameState.stamina = maxf(0.0, GameState.stamina - dt * 15.0)
 	else:
 		GameState.stamina = minf(100.0, GameState.stamina + dt * 10.0)
-	velocity.x = dir.x * speed
-	velocity.z = dir.z * speed
+	if slowed > 0.0:
+		slowed -= dt
+		speed *= 0.45
+	velocity.x = dir.x * speed + shove.x
+	velocity.z = dir.z * speed + shove.z
+	shove = shove.move_toward(Vector3.ZERO, 28.0 * dt)
 	if is_on_floor():
 		if Input.is_action_just_pressed("jump") and not heavy:
 			velocity.y = JUMP
@@ -494,6 +500,12 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 		combat_target = attacker
 	if GameState.health <= 0.0:
 		_respawn()
+
+
+## Boss attacks: slow for `secs` seconds and/or push by `push` (m/s, decays).
+func apply_status(secs: float, push: Vector3 = Vector3.ZERO) -> void:
+	slowed = maxf(slowed, secs)
+	shove += Vector3(push.x, 0, push.z)
 
 
 func cooldowns() -> Vector2:
