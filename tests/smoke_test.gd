@@ -200,6 +200,14 @@ func run(m: Node) -> void:
 	mom.hp = mom.max_hp
 	trough.stock["raw_meat"] = 3
 
+	# Player carry weight
+	var w0 := GameState.carry_weight()
+	check(w0 >= 0.0 and GameState.max_carry() >= 150.0, "player carry weight tracked (%.0f / %.0f)" % [w0, GameState.max_carry()])
+	GameState.add_item("metal_ore", 1000, true)
+	check(GameState.overloaded(), "heavy inventory overloads the player")
+	GameState.remove_item("metal_ore", 1000)
+	check(not GameState.overloaded(), "dropping weight clears overload")
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

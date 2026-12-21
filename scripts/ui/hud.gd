@@ -70,7 +70,7 @@ func _build() -> void:
 	root.add_child(stats)
 	level_label = _label("", 18, Color(1, 0.9, 0.5))
 	stats.add_child(level_label)
-	for k in [["health", Color(0.85, 0.2, 0.2)], ["food", Color(0.85, 0.6, 0.2)], ["stamina", Color(0.3, 0.75, 0.35)], ["xp", Color(0.5, 0.5, 1.0)]]:
+	for k in [["health", Color(0.85, 0.2, 0.2)], ["food", Color(0.85, 0.6, 0.2)], ["stamina", Color(0.3, 0.75, 0.35)], ["xp", Color(0.5, 0.5, 1.0)], ["weight", Color(0.6, 0.55, 0.45)]]:
 		var row := HBoxContainer.new()
 		row.add_child(_label(k[0].capitalize().rpad(8), 14))
 		var b := _bar(k[1])
@@ -171,6 +171,10 @@ func _process(dt: float) -> void:
 	bars["stamina"].value = GameState.stamina
 	bars["xp"].max_value = GameData.xp_for_level(GameState.level)
 	bars["xp"].value = GameState.xp
+	bars["weight"].max_value = GameState.max_carry()
+	bars["weight"].value = minf(GameState.carry_weight(), GameState.max_carry())
+	bars["weight"].modulate = Color(1.6, 0.4, 0.4) if GameState.overloaded() else Color.WHITE
+	bars["weight"].tooltip_text = "%.0f / %.0f" % [GameState.carry_weight(), GameState.max_carry()]
 	if _district_fade > 0.0:
 		_district_fade -= dt
 		district_label.modulate.a = clampf(_district_fade, 0.0, 1.0)
