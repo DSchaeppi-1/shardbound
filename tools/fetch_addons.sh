@@ -7,6 +7,7 @@
 #   Godot          4.7.2-stable  (Jolt physics + Recast navmesh are built in)
 #   Terrain3D      v1.1.0-stable (GDExtension)
 #   Effekseer      1.80.5.1      (GDExtension, fixes Godot 4.7)
+#   Dialogue Mgr   v4.3.0        (MIT, pure GDScript - NPC greetings from data/dialogue/*.dialogue)
 #   Voxel Tools    v1.7          (custom Godot 4.7.2 editor build - download manually)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -28,6 +29,13 @@ fetch() { # repo tag pattern
 
 fetch TokisanGames/Terrain3D v1.1.0-stable '\.zip$' || true
 fetch effekseer/EffekseerForGodot4 1.80.5.1 '\.zip$' || true
+
+# Dialogue Manager: plain git (no GitHub API needed).
+if [ ! -d addons/dialogue_manager ]; then
+  rm -rf .addon_cache/dm
+  git clone -q --depth 1 --branch v4.3.0 https://github.com/nathanhoad/godot_dialogue_manager .addon_cache/dm \
+    && cp -r .addon_cache/dm/addons/dialogue_manager addons/ || echo "!! Dialogue Manager clone failed"
+fi
 
 cat <<MSG
 

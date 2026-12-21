@@ -303,6 +303,13 @@ func run(m: Node) -> void:
 	GameState.turn_in("skyforge_bellows")
 	GameState.done_quests.erase("skyforge_ore")
 
+	# NPC greeting (Dialogue Manager when installed, built-in fallback otherwise)
+	var DB := preload("res://scripts/npc/dialogue_bridge.gd")
+	var gg: Dictionary = GameData.guilds[2]
+	var greet: String = await DB.greeting(get_tree(), gg["npc"], gg)
+	check(greet.begins_with(gg["npc"] + ":") and greet.contains(gg["name"]) or greet.contains("name here"),
+		"NPC greeting resolves (%s): %s" % ["Dialogue Manager" if DB.available() else "fallback", greet.left(60)])
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

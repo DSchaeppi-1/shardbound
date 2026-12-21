@@ -3,6 +3,8 @@ extends CanvasLayer
 ## quest tracker, boss bar, crafting / inventory panel (C), quest log (J),
 ## NPC dialog, help (F1) and the Riftwalker select title screen.
 
+const DialogueBridge := preload("res://scripts/npc/dialogue_bridge.gd")
+
 signal start_game(riftwalker_id: String, continue_save: bool)
 
 var bars := {}
@@ -357,9 +359,21 @@ func open_npc(npc: Node) -> void:
 	_fill_npc(npc)
 
 
+func _greet_async(label: Label, g: Dictionary) -> void:
+	var txt: String = await DialogueBridge.greeting(get_tree(), g["npc"], g)
+	if is_instance_valid(label):
+		label.text = txt
+
+
 func _fill_npc(npc: Node) -> void:
 	var g: Dictionary = npc.guild
 	_clear_panel("%s  -  %s" % [g["npc"], g["name"]])
+	var greet := _label(DialogueBridge.fallback_greeting(DialogueBridge.greeting_state(g["npc"], g)), 15, Color(0.95, 0.9, 0.75))
+	greet.autowrap_mode = TextServer.AUTOWRAP_WORD
+	greet.custom_minimum_size = Vector2(600, 0)
+	panel_body.add_child(greet)
+	if DialogueBridge.available():
+		_greet_async(greet, g)
 	for key in npc.ready_quests():
 		var q := GameState.quest_def(GameState.active_quests[key]["id"])
 		var b := Button.new()
