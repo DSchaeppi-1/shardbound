@@ -246,6 +246,37 @@ func run(m: Node) -> void:
 	gate.set_open(true, true)
 	check(gate.is_open and gate.is_in_group("interactable"), "pen gate opens")
 
+	# Base raids + structure decay (uses a stand-in "player" inside a guild district)
+	var kp: Node = main.keeper
+	var real_player: Node3D = kp.player
+	var stand := Node3D.new()
+	main.add_child(stand)
+	var g0: Dictionary = GameData.guilds[0]
+	var ang := float(GameData.guilds.find(g0)) * TAU / 10.0
+	var bc := Vector3(0, 0, 0)
+	for rr in [250.0, 350.0, 450.0, 550.0]:
+		bc = Vector3(cos(ang) * rr, 0, sin(ang) * rr)
+		if not GameData.guild_at(bc.x, bc.z).is_empty():
+			break
+	bc.y = GameData.height(bc.x, bc.z)
+	stand.global_position = bc
+	kp.player = stand
+	for i in 6:
+		BS.spawn_piece(main, "pen_fence", "thatch", Transform3D(Basis(), bc + Vector3(i * 4.0, 0.75, 0)), Vector2i(9900 + i, 9900), 0, "%d,9900,0,edge0" % (9900 + i))
+	var raiders: Array = kp.start_raid()
+	check(raiders.size() >= 2 and raiders[0].target is BuildPiece and raiders[0].state == Creature.State.CHASE, "raid spawns creatures that target the base (%d)" % raiders.size())
+	for r in raiders:
+		r.queue_free()
+	var far: Node = BS.spawn_piece(main, "foundation", "thatch", Transform3D(Basis(), bc + Vector3(300, 0, 0)), Vector2i(9950, 9950), 0, "9950,9950,0,floor")
+	far.idle = kp.decay_seconds("thatch") + 1.0
+	var near_one: Node = GameState.structures[-2]
+	near_one.idle = 1e9
+	kp.decay_tick(5.0)
+	check(not GameState.structures.has(far), "unattended structure decays")
+	check(GameState.structures.has(near_one) and near_one.idle == 0.0, "visited structure resets its decay timer")
+	kp.player = real_player
+	stand.queue_free()
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

@@ -2,11 +2,11 @@
   "_note": "Snap grid is 4m. Tier multiplies piece HP. Pieces are placed with B, rotated with R, cycled with mouse wheel / [ and ].",
   "grid": 4.0,
   "tiers": {
-    "thatch":      {"name": "Thatch",      "hp_mult": 1.0,  "color": [0.78, 0.68, 0.40], "unlock_level": 1},
-    "wood":        {"name": "Wood",        "hp_mult": 3.0,  "color": [0.55, 0.38, 0.22], "unlock_level": 3},
-    "stone":       {"name": "Stone",       "hp_mult": 8.0,  "color": [0.58, 0.58, 0.60], "unlock_level": 8},
-    "metal":       {"name": "Metal",       "hp_mult": 20.0, "color": [0.45, 0.50, 0.58], "unlock_level": 16},
-    "aethersteel": {"name": "Aethersteel", "hp_mult": 50.0, "color": [0.45, 0.85, 1.00], "unlock_level": 30}
+    "thatch":      {"name": "Thatch",      "hp_mult": 1.0,  "color": [0.78, 0.68, 0.40], "unlock_level": 1, "decay_hours": 2},
+    "wood":        {"name": "Wood",        "hp_mult": 3.0,  "color": [0.55, 0.38, 0.22], "unlock_level": 3, "decay_hours": 4},
+    "stone":       {"name": "Stone",       "hp_mult": 8.0,  "color": [0.58, 0.58, 0.60], "unlock_level": 8, "decay_hours": 8},
+    "metal":       {"name": "Metal",       "hp_mult": 20.0, "color": [0.45, 0.50, 0.58], "unlock_level": 16, "decay_hours": 16},
+    "aethersteel": {"name": "Aethersteel", "hp_mult": 50.0, "color": [0.45, 0.85, 1.00], "unlock_level": 30, "decay_hours": 32}
   },
   "pieces": {
     "foundation": {"name": "Foundation", "size": [4.0, 0.5, 4.0], "offset": [0, 0.25, 0], "hp": 300, "cost": {"thatch": 6, "wood": 8, "stone": 12, "metal_ingot": 10, "aethersteel": 8}},
@@ -24,5 +24,6 @@
     "gate":        {"name": "Pen Gate",    "size": [3.9, 1.5, 0.18], "offset": [0, 0.75, 2.0], "hp": 180, "cost": {"thatch": 3, "wood": 5, "stone": 6, "metal_ingot": 5, "aethersteel": 3}, "hinge": -1.95},
     "pen_fence":  {"name": "Pen Fence",  "size": [4.0, 1.5, 0.2], "offset": [0, 0.75, 2.0], "hp": 150, "cost": {"thatch": 2, "wood": 3, "stone": 4,  "metal_ingot": 3,  "aethersteel": 2}}
   },
+  "raids": {"interval": 900, "radius": 60, "min_structures": 6, "base_size": 2, "spawn_dist": 45},
   "tier_costs": {"thatch": ["thatch", "fiber"], "wood": ["wood"], "stone": ["stone"], "metal": ["metal_ingot"], "aethersteel": ["aethersteel"]}
 }

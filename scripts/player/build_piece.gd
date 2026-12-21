@@ -10,6 +10,7 @@ var slot := ""
 var hp := 100.0
 var max_hp := 100.0
 var is_open := false
+var idle := 0.0              # seconds the player has been away (decay)
 var _pivot: Node3D = null
 var stock: Dictionary = {}   # feeding trough / storage chest: item_id -> count
 
@@ -245,5 +246,5 @@ func take_damage(amount: float, _torpor: float, _attacker: Node) -> void:
 func to_save() -> Dictionary:
 	var t := global_transform
 	return {"piece": piece_id, "tier": tier_id, "cell": [cell.x, cell.y], "level": level, "slot": slot, "hp": hp,
-		"stock": stock, "open": is_open, "origin": [t.origin.x, t.origin.y, t.origin.z],
+		"stock": stock, "open": is_open, "idle": idle, "origin": [t.origin.x, t.origin.y, t.origin.z],
 		"basis": [t.basis.x.x, t.basis.x.y, t.basis.x.z, t.basis.y.x, t.basis.y.y, t.basis.y.z, t.basis.z.x, t.basis.z.y, t.basis.z.z]}
