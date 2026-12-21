@@ -3,12 +3,12 @@
 > Resume here. Each session: read this file, pick the first unchecked item of the
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
-**Last updated:** 2026-12-21 (session 4)
-**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 67/67 smoke checks (72/72 on voxel build).
+**Last updated:** 2026-12-21 (session 6)
+**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 72/72 smoke checks (77/77 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "67 passed, 0 failed" (72 on the voxel build; "digging carves voxels" is occasionally flaky - rerun once) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "72 passed, 0 failed" (77 on the voxel build; "digging carves voxels" is occasionally flaky - rerun once) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "72 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "77 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -63,7 +63,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Crafting stations: campfire / forge / kibble mill build pieces (fire + forge cast light); recipes with `"station"` need one within 6 m (cooked meat, ingots, kibble, aethersteel, aether blade); craft panel shows the requirement
 - [x] Doors, gates, slope supports: Door leaf fits a doorway edge (`needs_doorway`), Pen Gate replaces a fence edge; both swing on a hinge with E (open state saved); level-0 foundations on slopes grow corner stilts with collision down to the terrain
 - [x] Wild raids + structure decay (`scripts/world/base_keeper.gd`, tuning in building.json `raids` and tier `decay_hours`): every 15 min a pack of local creatures attacks a base of 6+ pieces near the player (not in the Plaza); pieces left >80 m unvisited crumble after 2/4/8/16/32 h by tier; idle time saved
-- [ ] Saddles (craftable) required to ride; stamina on mounts
+- [x] Saddles + mount stamina: one craftable saddle per rideable species (hide/fiber/wood, metal for big ones; Lv6-26), consumed and equipped on first mount, riding refused without; mounts have their own stamina (sprint 12/s, jump 10, flight 3/s, regen 10/s), exhausted flyers glide down; HUD stamina bar shows the mount's while riding; saved
 - [ ] 3 quests per guild + Dialogue Manager integration
 
 ### M5 — Late game
@@ -84,4 +84,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S3 (2026-12-20):** both builds green; M4 tame hunger + feeding trough, tame inventory / carry weight (8 new smoke checks).
 - **S4 (2026-12-21):** both builds green; M4 player carry weight, storage chests, crafting stations (11 new smoke checks).
 - **S5 (2026-12-21):** both builds green; M4 doors, gates, slope supports, raids + decay (9 new smoke checks). Noted flaky voxel dig check.
-- **Next session starts at:** M4 "Saddles (craftable) required to ride; stamina on mounts" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S6 (2026-12-21):** both builds green; M4 saddles + mount stamina (5 new smoke checks).
+- **Next session starts at:** M4 "3 quests per guild + Dialogue Manager integration" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

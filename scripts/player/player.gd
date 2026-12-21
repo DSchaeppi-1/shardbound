@@ -8,6 +8,9 @@ extends CharacterBody3D
 const WALK := 6.0
 const OVERLOAD_SPEED := 0.3   # walk-speed fraction when over max carry weight
 const SPRINT := 10.5
+const MOUNT_SPRINT_COST := 12.0   # mount stamina per second
+const MOUNT_FLY_COST := 3.0
+const MOUNT_JUMP_COST := 10.0
 const JUMP := 8.0
 const GRAVITY := 22.0
 
@@ -169,18 +172,28 @@ func _drive_mount(dir: Vector3, dt: float) -> void:
 	if not is_instance_valid(riding) or riding.state == Creature.State.DEAD:
 		dismount()
 		return
-	var spd := riding.stat("speed") * (1.5 if Input.is_action_pressed("sprint") else 1.0)
 	var flyer: bool = riding.def.get("body", "") == "flyer"
+	var gy0 := GameData.height(riding.global_position.x, riding.global_position.z)
+	var airborne := flyer and riding.global_position.y > gy0 + 1.5
+	var sprint := Input.is_action_pressed("sprint") and dir != Vector3.ZERO and riding.use_mount_stamina(MOUNT_SPRINT_COST * dt)
+	var spent := sprint
+	if airborne:
+		spent = riding.use_mount_stamina(MOUNT_FLY_COST * dt) or spent
+	if not spent:
+		riding.regen_mount_stamina(dt)
+	var spd := riding.stat("speed") * (1.5 if sprint else 1.0)
+	var tired := riding.mount_stamina <= 1.0
 	riding.velocity.x = lerpf(riding.velocity.x, dir.x * spd, dt * 5.0)
 	riding.velocity.z = lerpf(riding.velocity.z, dir.z * spd, dt * 5.0)
 	if flyer:
 		var up := 0.0
-		if Input.is_action_pressed("jump"): up = spd * 0.6
+		if tired: up = -spd * 0.4   # exhausted flyers glide down
+		elif Input.is_action_pressed("jump"): up = spd * 0.6
 		elif Input.is_action_pressed("descend"): up = -spd * 0.6
 		riding.velocity.y = lerpf(riding.velocity.y, up, dt * 4.0)
 	else:
 		if riding.is_on_floor():
-			riding.velocity.y = JUMP if Input.is_action_just_pressed("jump") else -1.0
+			riding.velocity.y = JUMP if Input.is_action_just_pressed("jump") and riding.use_mount_stamina(MOUNT_JUMP_COST) else -1.0
 		else:
 			riding.velocity.y -= GRAVITY * dt
 	if dir != Vector3.ZERO:
@@ -196,12 +209,22 @@ func _drive_mount(dir: Vector3, dt: float) -> void:
 	velocity = Vector3.ZERO
 
 
-func mount(c: Creature) -> void:
+## Riding needs a species saddle: equipped from the inventory on first mount.
+func mount(c: Creature) -> bool:
+	if not c.saddled:
+		if GameState.count(c.saddle_item()) > 0 and GameState.remove_item(c.saddle_item()):
+			c.saddled = true
+			Events.say("Equipped %s" % GameData.item_name(c.saddle_item()))
+			c._update_label()
+		else:
+			Events.say("Needs a %s (craft it, C)" % GameData.item_name(c.saddle_item()))
+			return false
 	riding = c
 	c.rider = self
 	collision_layer = 0
 	collision_mask = 0
 	Events.say("Riding %s (E to dismount)" % c.display_name())
+	return true
 
 
 func dismount() -> void:

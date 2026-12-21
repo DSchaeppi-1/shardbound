@@ -294,7 +294,16 @@ func run(m: Node) -> void:
 	# Riding
 	var rider_tame := _make_tame("ridgeback_saurid", true, p.global_position + Vector3(0, 1, -5))
 	await frames(3)
+	GameState.remove_item(rider_tame.saddle_item(), GameState.count(rider_tame.saddle_item()))
+	check(not p.mount(rider_tame) and p.riding == null, "riding without a saddle is refused")
+	GameState.add_item(rider_tame.saddle_item(), 1, true)
 	p.mount(rider_tame)
+	check(rider_tame.saddled and GameState.count(rider_tame.saddle_item()) == 0, "saddle is equipped on mount")
+	var ms0: float = rider_tame.mount_stamina
+	check(rider_tame.use_mount_stamina(20.0) and rider_tame.mount_stamina < ms0, "mount sprinting spends mount stamina")
+	rider_tame.mount_stamina = 0.0
+	check(not rider_tame.use_mount_stamina(5.0), "exhausted mount cannot sprint")
+	rider_tame.mount_stamina = rider_tame.max_mount_stamina()
 	await frames(10)
 	check(p.riding == rider_tame and p.global_position.distance_to(rider_tame.global_position) < 6.0, "mount a rideable tame")
 	p.dismount()
@@ -377,6 +386,11 @@ func run(m: Node) -> void:
 		if st.piece_id == "gate" and st.is_open and absf(st._pivot.rotation.y) > 1.0:
 			gate_ok = true
 	check(gate_ok, "open gate survives save/load")
+	var sad_ok := false
+	for t3 in GameState.tames:
+		if t3.saddled:
+			sad_ok = true
+	check(sad_ok, "saddle survives save/load")
 
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
