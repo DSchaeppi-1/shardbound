@@ -9,6 +9,8 @@ var level := 0
 var slot := ""
 var hp := 100.0
 var max_hp := 100.0
+var is_open := false
+var _pivot: Node3D = null
 var stock: Dictionary = {}   # feeding trough / storage chest: item_id -> count
 
 static var _mats: Dictionary = {}
@@ -75,6 +77,17 @@ func init(pid: String, t: String, c: Vector2i, lvl: int, s: String) -> void:
 		b.size = Vector3(sz[0], sz[1], sz[2])
 		cs.shape = b
 	add_child(cs)
+	if p.has("hinge"):
+		# Door / gate leaf swings around a vertical hinge at local x = hinge.
+		var hx := float(p["hinge"])
+		_pivot = Node3D.new()
+		_pivot.position.x = hx
+		add_child(_pivot)
+		for n: Node3D in [mi, cs]:
+			remove_child(n)
+			n.position.x = -hx
+			_pivot.add_child(n)
+		add_to_group("interactable")
 	if p.get("trough", false):
 		add_to_group("feeding_trough")
 		add_to_group("interactable")
@@ -137,6 +150,9 @@ func is_trough() -> bool:
 
 ## E on a trough: deposit every tame-edible food from the player's inventory.
 func interact(_player: Node) -> void:
+	if _pivot != null:
+		set_open(not is_open)
+		return
 	if is_storage():
 		storage_interact()
 		return
@@ -172,6 +188,54 @@ func take_food_for(diet: String, favorite: String) -> float:
 	return 0.0
 
 
+func set_open(on: bool, instant: bool = false) -> void:
+	if _pivot == null:
+		return
+	is_open = on
+	var target := deg_to_rad(-100.0) if on else 0.0
+	if instant or not is_inside_tree():
+		_pivot.rotation.y = target
+	else:
+		create_tween().tween_property(_pivot, "rotation:y", target, 0.35).set_trans(Tween.TRANS_SINE)
+
+
+## Level-0 foundations on slopes get stone stilts from each corner down to the terrain.
+func add_supports() -> void:
+	var p: Dictionary = GameData.building["pieces"][piece_id]
+	var s: Array = p["size"]
+	var bottom := global_position.y - float(s[1]) * 0.5
+	for c: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+		var lx := c.x * (float(s[0]) * 0.5 - 0.25)
+		var lz := c.y * (float(s[2]) * 0.5 - 0.25)
+		var wp := global_transform * Vector3(lx, 0, lz)
+		var gap := bottom - GameData.height(wp.x, wp.z)
+		if gap < 0.15:
+			continue
+		var depth := gap + 0.6   # sink into the ground a bit
+		var m := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.45, depth, 0.45)
+		m.mesh = bm
+		m.material_override = tier_material(tier_id)
+		m.position = Vector3(lx, -float(s[1]) * 0.5 - depth * 0.5, lz)
+		m.set_meta("support", true)
+		add_child(m)
+		var col := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = bm.size
+		col.shape = box
+		col.position = m.position
+		add_child(col)
+
+
+func supports() -> int:
+	var n := 0
+	for ch in get_children():
+		if ch.has_meta("support"):
+			n += 1
+	return n
+
+
 func take_damage(amount: float, _torpor: float, _attacker: Node) -> void:
 	hp -= amount
 	if hp <= 0.0:
@@ -181,5 +245,5 @@ func take_damage(amount: float, _torpor: float, _attacker: Node) -> void:
 func to_save() -> Dictionary:
 	var t := global_transform
 	return {"piece": piece_id, "tier": tier_id, "cell": [cell.x, cell.y], "level": level, "slot": slot, "hp": hp,
-		"stock": stock, "origin": [t.origin.x, t.origin.y, t.origin.z],
+		"stock": stock, "open": is_open, "origin": [t.origin.x, t.origin.y, t.origin.z],
 		"basis": [t.basis.x.x, t.basis.x.y, t.basis.x.z, t.basis.y.x, t.basis.y.y, t.basis.y.z, t.basis.z.x, t.basis.z.y, t.basis.z.z]}

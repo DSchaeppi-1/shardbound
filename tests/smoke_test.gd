@@ -231,6 +231,21 @@ func run(m: Node) -> void:
 	check(GameState.craft("cooked_meat") and GameState.count("cooked_meat") == cooked0 + 1, "cook meat at campfire")
 	check(fire.get_child_count() > 2, "campfire has a light")
 
+	# Doors, gates, slope supports
+	var dpos := p.global_position + Vector3(6, 0, 6)
+	var gh := GameData.height(dpos.x, dpos.z)
+	var found: Node = BS.spawn_piece(main, "foundation", "wood", Transform3D(Basis(), Vector3(dpos.x, gh + 2.5, dpos.z)), Vector2i(9990, 9990), 0, "9990,9990,0,floor")
+	check(found.supports() == 4, "raised foundation gets 4 slope supports (%d)" % found.supports())
+	var door: Node = BS.spawn_piece(main, "door", "wood", Transform3D(Basis(), dpos + Vector3(0, 5, 0)), Vector2i(9990, 9990), 0, "9990,9990,0,door0")
+	door.interact(p)
+	await frames(30)
+	check(door.is_open and absf(door._pivot.rotation.y) > 1.0, "door swings open on interact")
+	door.interact(p)
+	check(not door.is_open, "door closes again")
+	var gate: Node = BS.spawn_piece(main, "gate", "wood", Transform3D(Basis(), dpos + Vector3(0, 5, 4)), Vector2i(9991, 9990), 0, "9991,9990,0,edge0")
+	gate.set_open(true, true)
+	check(gate.is_open and gate.is_in_group("interactable"), "pen gate opens")
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
@@ -326,6 +341,11 @@ func run(m: Node) -> void:
 		if st.is_storage() and int(st.stock.get("wood", 0)) > 0:
 			chest_ok = true
 	check(chest_ok, "chest contents survive save/load")
+	var gate_ok := false
+	for st in GameState.structures:
+		if st.piece_id == "gate" and st.is_open and absf(st._pivot.rotation.y) > 1.0:
+			gate_ok = true
+	check(gate_ok, "open gate survives save/load")
 
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:

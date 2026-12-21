@@ -145,6 +145,10 @@ func _update_ghost() -> void:
 		ok = false
 	if pid == "foundation" and level > 0:
 		ok = false
+	if p.get("needs_doorway", false):
+		var dw = occupied.get("%d,%d,%d,edge%d" % [cell.x, cell.y, level, rot])
+		if dw == null or not is_instance_valid(dw) or dw.piece_id != "doorway":
+			ok = false
 	var t: Dictionary = GameData.building["tiers"][tier()]
 	if GameState.level < int(t["unlock_level"]):
 		ok = false
@@ -161,7 +165,8 @@ func _update_ghost() -> void:
 func _slot_key(pid: String, cell: Vector2i, level: int) -> String:
 	var slot := "floor"
 	match pid:
-		"wall", "doorway", "pen_fence": slot = "edge%d" % rot
+		"wall", "doorway", "pen_fence", "gate": slot = "edge%d" % rot
+		"door": slot = "door%d" % rot
 		"pillar": slot = "corner%d" % rot
 		"ceiling": slot = "ceiling"
 		"ramp": slot = "ramp"
@@ -196,6 +201,8 @@ static func spawn_piece(parent: Node, pid: String, tier_id: String, xform: Trans
 		var off: Array = GameData.building["pieces"][pid]["offset"]
 		cell_base[cell] = xform.origin.y - float(off[1]) + 0.5   # top of foundation
 	GameState.structures.append(bp)
+	if pid == "foundation" and level == 0:
+		bp.add_supports()
 	return bp
 
 
