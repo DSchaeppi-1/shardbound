@@ -106,6 +106,7 @@ func craft(item_id: String) -> bool:
 		Events.say("Missing materials for " + GameData.item_name(item_id))
 		return false
 	add_item(item_id, int(r.get("count", 1)))
+	_progress_quests("craft", item_id, int(r.get("count", 1)))
 	gain_xp(10)
 	return true
 

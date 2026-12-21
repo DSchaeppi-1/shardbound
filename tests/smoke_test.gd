@@ -277,6 +277,32 @@ func run(m: Node) -> void:
 	kp.player = real_player
 	stand.queue_free()
 
+	# Guild quest chains (3 per guild) + craft quests
+	var per_guild := {}
+	for q in GameData.quests:
+		if q["guild"] != "*":
+			per_guild[q["guild"]] = int(per_guild.get(q["guild"], 0)) + 1
+	var all3 := per_guild.size() == 10
+	for gid in per_guild:
+		all3 = all3 and int(per_guild[gid]) >= 3
+	check(all3, "every guild has 3+ quests")
+	var avail_ids: Array = GameState.available_quests("skyforge").map(func(q): return q["id"])
+	check(not avail_ids.has("skyforge_bellows") or GameState.done_quests.has("skyforge_ore"), "chained guild quest stays locked until its predecessor")
+	GameState.done_quests["skyforge_ore"] = true
+	GameState.accept_quest(GameState.quest_def("skyforge_bellows"), "skyforge")
+	GameState.add_item("metal_ore", 20, true)
+	GameState.add_item("wood", 10, true)
+	var forge_xf := Transform3D(Basis(), p.global_position + Vector3(-2, 0, 2))
+	BS.spawn_piece(main, "forge", "stone", forge_xf, Vector2i(9980, 9980), 0, "9980,9980,0,forge")
+	var lvl0 := GameState.level
+	GameState.level = maxi(lvl0, 6)   # ingots are level 6
+	for i in 10:
+		GameState.craft("metal_ingot")
+	GameState.level = lvl0
+	check(GameState.quest_ready("skyforge_bellows"), "craft quest progresses (%d/10)" % GameState.quest_progress("skyforge_bellows"))
+	GameState.turn_in("skyforge_bellows")
+	GameState.done_quests.erase("skyforge_ore")
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
