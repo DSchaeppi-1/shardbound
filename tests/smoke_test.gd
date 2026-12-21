@@ -220,6 +220,17 @@ func run(m: Node) -> void:
 	check(chest.stock.is_empty() and GameState.count("wood") == wood0, "chest gives items back")
 	chest.interact(p)   # leave some stored for the save/load check
 
+	# Crafting stations
+	GameState.add_item("raw_meat", 2, true)
+	GameState.add_item("wood", 2, true)
+	var cooked0 := GameState.count("cooked_meat")
+	check(not GameState.craft("cooked_meat"), "cooking needs a campfire nearby")
+	var fxf := Transform3D(Basis(), p.global_position + Vector3(2, 0, 0))
+	var fire: Node = BS.spawn_piece(main, "campfire", "thatch", fxf, Vector2i(9997, 9997), 0, "9997,9997,0,campfire")
+	check(GameState.near_station("campfire") and not GameState.near_station("forge"), "station proximity detected")
+	check(GameState.craft("cooked_meat") and GameState.count("cooked_meat") == cooked0 + 1, "cook meat at campfire")
+	check(fire.get_child_count() > 2, "campfire has a light")
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

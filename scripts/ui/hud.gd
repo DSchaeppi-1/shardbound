@@ -297,12 +297,16 @@ func _fill_craft() -> void:
 		var needs: Array = []
 		for k in r["needs"]:
 			needs.append("%s %d/%d" % [GameData.item_name(k), GameState.count(k), int(r["needs"][k])])
-		var l := _label("%s  (Lv%d)\n   %s" % [GameData.item_name(r["out"]), int(r.get("level", 1)), ", ".join(needs)], 14)
+		var st: String = r.get("station", "")
+		var st_txt := ""
+		if st != "":
+			st_txt = "  [%s%s]" % [GameData.building["pieces"].get(st, {}).get("name", st), "" if GameState.near_station(st) else " - not near"]
+		var l := _label("%s  (Lv%d)%s\n   %s" % [GameData.item_name(r["out"]), int(r.get("level", 1)), st_txt, ", ".join(needs)], 14)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(l)
 		var b := Button.new()
 		b.text = "Craft"
-		b.disabled = not GameState.has_all(r["needs"]) or GameState.level < int(r.get("level", 1))
+		b.disabled = not GameState.has_all(r["needs"]) or GameState.level < int(r.get("level", 1)) or (st != "" and not GameState.near_station(st))
 		var out: String = r["out"]
 		b.pressed.connect(func(): GameState.craft(out); _fill_craft())
 		row.add_child(b)
