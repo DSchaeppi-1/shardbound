@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-21 (session 6)
-**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 76/76 smoke checks (81/81 on voxel build).
+**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 87/87 smoke checks (92/92 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "76 passed, 0 failed" (81 on the voxel build; "digging carves voxels" is occasionally flaky - rerun once) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "87 passed, 0 failed" (92 on the voxel build; "digging carves voxels" is occasionally flaky - rerun once) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -69,7 +69,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 
 ### M5 — Late game
 - [ ] Unique mechanics for each of 10 bosses (data-driven attack list)
-- [ ] Boss arenas (hand-authored), raid loot tables, aethersteel tier unlocks
+- [x] Boss arenas (hand-authored), raid loot tables, aethersteel tier unlocks — `data/arenas.json` (10 layouts, 208 cover props, flattened floors, barrier seals the fight), `data/loot.json` + Guardian Cache (`scripts/boss/loot_cache.gd`, trophies on first kill), aethersteel tier + recipe need 1 guardian kill
 - [ ] Phantom Camera boss framing
 
 ### M6 — Polish
@@ -86,4 +86,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S4 (2026-12-21):** both builds green; M4 player carry weight, storage chests, crafting stations (11 new smoke checks).
 - **S5 (2026-12-21):** both builds green; M4 doors, gates, slope supports, raids + decay (9 new smoke checks). Noted flaky voxel dig check.
 - **S6 (2026-12-21):** both builds green; M4 saddles + mount stamina, 3 quests per guild, Dialogue Manager bridge (9 new smoke checks). M4 complete.
-- **Next session starts at:** M5 "Unique mechanics for each of 10 bosses (data-driven attack list)" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S7 (2026-12-21, parent session):** M5 item 2 done in parallel with the builder (who owns item 1). Fixed a shutdown deadlock: nav_manager built BoxMesh resources on a worker thread; now pure-math `box_faces()`. Spell smoke check made robust (counts added nodes). 87/87 (92/92 voxel), 5 clean runs.
+- **Next session starts at:** M5 "Unique mechanics for each of 10 bosses (data-driven attack list)" if still unchecked, then M5 "Phantom Camera boss framing" (item 2 is done) (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

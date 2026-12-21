@@ -4,6 +4,7 @@ extends StaticBody3D
 
 var guild: Dictionary = {}
 var boss_alive: Node = null
+var arena: Node3D = null
 
 
 func setup(g: Dictionary) -> void:
@@ -60,6 +61,11 @@ func setup(g: Dictionary) -> void:
 	l.outline_size = 10
 	l.position.y = 6.2
 	add_child(l)
+	arena = preload("res://scripts/boss/arena.gd").new()
+	arena.name = "Arena"
+	add_child(arena)
+	arena.setup(g["boss"], Color(t[0], t[1], t[2]))
+	l.text += "\n" + arena.title()
 
 
 func interact(_player: Node) -> void:
@@ -79,8 +85,11 @@ func summon() -> Node:
 	boss.setup(guild["boss"], 60)
 	boss.arena_center = global_position
 	get_parent().add_child(boss)
-	boss.global_position = global_position + Vector3(0, 1, 18)
+	boss.global_position = arena.spawn_point()
 	boss_alive = boss
+	var p := get_tree().get_first_node_in_group("player") as Node3D
+	if p and arena.contains(p.global_position):
+		arena.seal(true)
 	Events.boss_spawned.emit(boss)
 	Events.say("%s has awoken!" % boss.def["name"])
 	return boss

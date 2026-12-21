@@ -76,7 +76,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("build_rotate"): rot = (rot + 1) % 4
 	if event.is_action_pressed("build_tier"):
 		tier_i = (tier_i + 1) % tier_ids.size()
-		Events.say("Tier: " + GameData.building["tiers"][tier()]["name"])
+		var td: Dictionary = GameData.building["tiers"][tier()]
+		var lock := ""
+		if not GameState.tier_unlocked(tier()):
+			lock = "  (locked: level %d%s)" % [int(td["unlock_level"]), ", defeat a guardian" if int(td.get("unlock_bosses", 0)) > 0 else ""]
+		Events.say("Tier: " + td["name"] + lock)
 	if event.is_action_pressed("eat"):
 		demolish()
 
@@ -149,8 +153,7 @@ func _update_ghost() -> void:
 		var dw = occupied.get("%d,%d,%d,edge%d" % [cell.x, cell.y, level, rot])
 		if dw == null or not is_instance_valid(dw) or dw.piece_id != "doorway":
 			ok = false
-	var t: Dictionary = GameData.building["tiers"][tier()]
-	if GameState.level < int(t["unlock_level"]):
+	if not GameState.tier_unlocked(tier()):
 		ok = false
 	if not GameState.has_all(cost_for(pid, tier())):
 		ok = false

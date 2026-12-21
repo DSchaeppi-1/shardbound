@@ -395,6 +395,8 @@ func _rand_point(rng: RandomNumberGenerator, ox: float, oz: float) -> Vector3:
 
 
 func _is_blocked(p: Vector3, blocked: Array) -> bool:
+	if GameData.arena_at(p.x, p.z, 3.0) >= 0:
+		return true   # keep boss arenas clear
 	for b in blocked:
 		if (b as Rect2).has_point(Vector2(p.x, p.z)):
 			return true
@@ -485,6 +487,8 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			var floors := rng.randi_range(2, 7)
 			if rng.randf() < 0.08:
 				floors = rng.randi_range(10, 18)   # landmark spire
+			if GameData.arena_at(cx, cz, maxf(w, d) * 0.75 + 2.0) >= 0:
+				continue
 			var hgt := floors * 3.5
 			var gy := minf(minf(GameData.height(cx - w / 2, cz - d / 2), GameData.height(cx + w / 2, cz + d / 2)),
 				minf(GameData.height(cx - w / 2, cz + d / 2), GameData.height(cx + w / 2, cz - d / 2))) - 1.0
