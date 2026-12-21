@@ -168,7 +168,13 @@ func _process(dt: float) -> void:
 	bars["health"].max_value = GameState.max_health
 	bars["health"].value = GameState.health
 	bars["food"].value = GameState.food
-	bars["stamina"].value = GameState.stamina
+	var mnt = get_tree().get_first_node_in_group("player").get("riding") if get_tree().get_first_node_in_group("player") else null
+	if mnt != null and is_instance_valid(mnt):
+		bars["stamina"].max_value = mnt.max_mount_stamina()
+		bars["stamina"].value = mnt.mount_stamina
+	else:
+		bars["stamina"].max_value = 100.0
+		bars["stamina"].value = GameState.stamina
 	bars["xp"].max_value = GameData.xp_for_level(GameState.level)
 	bars["xp"].value = GameState.xp
 	bars["weight"].max_value = GameState.max_carry()

@@ -9,6 +9,13 @@
     {"out": "cooked_meat",   "count": 1,  "needs": {"raw_meat": 1, "wood": 1},              "level": 1, "station": "campfire"},
     {"out": "kibble",        "count": 1,  "needs": {"cooked_meat": 1, "berries": 5, "fiber": 5}, "level": 12, "station": "kibble_mill"},
     {"out": "aethersteel",   "count": 1,  "needs": {"metal_ingot": 2, "aether_shard": 3},   "level": 25, "station": "forge"},
-    {"out": "aether_blade",  "count": 1,  "needs": {"aethersteel": 10, "storm_crystal": 2, "hide": 10}, "level": 28, "station": "forge"}
+    {"out": "aether_blade",  "count": 1,  "needs": {"aethersteel": 10, "storm_crystal": 2, "hide": 10}, "level": 28, "station": "forge"},
+    {"out": "saddle_sporeback", "count": 1, "needs": {"hide": 16, "fiber": 17, "wood": 6}, "level": 6},
+    {"out": "saddle_ridgeback_saurid", "count": 1, "needs": {"hide": 17, "fiber": 18, "wood": 7}, "level": 8},
+    {"out": "saddle_thunder_strider", "count": 1, "needs": {"hide": 19, "fiber": 19, "wood": 7}, "level": 12},
+    {"out": "saddle_mosshulk", "count": 1, "needs": {"hide": 23, "fiber": 23, "wood": 9}, "level": 14},
+    {"out": "saddle_ash_rhino", "count": 1, "needs": {"hide": 21, "fiber": 21, "wood": 8, "metal_ingot": 6}, "level": 18},
+    {"out": "saddle_spire_griffon", "count": 1, "needs": {"hide": 18, "fiber": 19, "wood": 7, "metal_ingot": 5}, "level": 20},
+    {"out": "saddle_ember_drake", "count": 1, "needs": {"hide": 21, "fiber": 21, "wood": 8, "metal_ingot": 6}, "level": 26}
   ]
 }

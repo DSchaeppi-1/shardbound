@@ -41,6 +41,8 @@ var mate_cooldown := 0.0
 var gestation := -1.0
 var pending_baby: Dictionary = {}
 var rider: Node3D = null
+var saddled := false
+var mount_stamina := 100.0
 var inventory: Dictionary = {}      # tame saddlebags: item_id -> count (resources only)
 var food := 100.0                    # tame hunger meter
 var max_food := 100.0
@@ -145,6 +147,7 @@ func _update_label() -> void:
 		if breeding_enabled: tags.append("Breeding")
 		if maturity < 1.0: tags.append("Baby %d%%" % int(maturity * 100))
 		if gestation >= 0.0: tags.append("Pregnant")
+		if saddled: tags.append("Saddled")
 		if not inventory.is_empty(): tags.append("Load %.0f/%.0f" % [carry_weight(), carry_capacity()])
 		if food <= 0.0: tags.append("STARVING")
 		elif food < max_food * 0.25: tags.append("Hungry")
@@ -174,6 +177,8 @@ func _physics_process(dt: float) -> void:
 		return
 	_tick_breeding(dt)
 	_tick_hunger(dt)
+	if rider == null:
+		regen_mount_stamina(dt)
 	if state == State.DEAD:
 		return
 	if rider != null:
@@ -502,6 +507,28 @@ func eat_from_trough() -> bool:
 	return false
 
 
+# ------------------------------------------------------------------ riding
+
+func saddle_item() -> String:
+	return "saddle_" + species_id
+
+
+func max_mount_stamina() -> float:
+	return float(def.get("stamina", 80.0 + float(def.get("size", 1.0)) * 40.0)) * (1.0 + 0.02 * points["speed"])
+
+
+## Rider input: returns false (and nothing is spent) when the mount is too tired.
+func use_mount_stamina(amount: float) -> bool:
+	if mount_stamina < amount:
+		return false
+	mount_stamina -= amount
+	return true
+
+
+func regen_mount_stamina(dt: float) -> void:
+	mount_stamina = minf(max_mount_stamina(), mount_stamina + dt * 10.0)
+
+
 # ------------------------------------------------------------------ inventory
 
 static func item_weight(id: String) -> float:
@@ -634,7 +661,7 @@ func _give_birth() -> void:
 func to_save() -> Dictionary:
 	return {"species": species_id, "level": level, "points": points, "mutations": mutations,
 		"color_shift": color_shift, "male": male, "nickname": nickname, "hp": hp, "tamed": tamed,
-		"maturity": maturity, "food": food, "inventory": inventory, "state": state, "breeding": breeding_enabled,
+		"maturity": maturity, "food": food, "saddled": saddled, "mount_stamina": mount_stamina, "inventory": inventory, "state": state, "breeding": breeding_enabled,
 		"pos": [global_position.x, global_position.y, global_position.z]}
 
 
@@ -648,6 +675,8 @@ func _apply_save(d: Dictionary) -> void:
 	tamed = bool(d.get("tamed", false))
 	maturity = float(d.get("maturity", 1.0))
 	food = float(d.get("food", max_food))
+	saddled = bool(d.get("saddled", false))
+	mount_stamina = float(d.get("mount_stamina", max_mount_stamina()))
 	for k in d.get("inventory", {}):
 		inventory[k] = int(d["inventory"][k])
 	breeding_enabled = bool(d.get("breeding", false))
