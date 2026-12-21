@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-21 (session 6)
-**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 87/87 smoke checks (92/92 on voxel build).
+**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 99/99 smoke checks (104/104 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "87 passed, 0 failed" (92 on the voxel build; "digging carves voxels" is occasionally flaky - rerun once) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "99 passed, 0 failed" (104 on the voxel build; "digging carves voxels" is occasionally flaky - rerun once) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -68,7 +68,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Dialogue Manager integration: `scripts/npc/dialogue_bridge.gd` runs NPC greetings from `data/dialogue/greetings.dialogue` (reputation-gated lines) when addons/dialogue_manager (v4.3.0, MIT, fetched by `tools/fetch_addons.sh`, git-ignored) is present; identical built-in fallback otherwise. Verified both ways in the cloud
 
 ### M5 — Late game
-- [ ] Unique mechanics for each of 10 bosses (data-driven attack list)
+- [x] Unique mechanics for each of 10 bosses (data-driven attack list) — `bosses.<id>.attacks` in data/creatures.json; 9 telegraphed attack types in boss.gd (slam, charge, volley, nova, hazard, quake, pull/gust, shield, blink), phase-gated, 40 attacks total; player `apply_status()` for slow/knockback
 - [x] Boss arenas (hand-authored), raid loot tables, aethersteel tier unlocks — `data/arenas.json` (10 layouts, 208 cover props, flattened floors, barrier seals the fight), `data/loot.json` + Guardian Cache (`scripts/boss/loot_cache.gd`, trophies on first kill), aethersteel tier + recipe need 1 guardian kill
 - [ ] Phantom Camera boss framing
 
@@ -87,4 +87,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S5 (2026-12-21):** both builds green; M4 doors, gates, slope supports, raids + decay (9 new smoke checks). Noted flaky voxel dig check.
 - **S6 (2026-12-21):** both builds green; M4 saddles + mount stamina, 3 quests per guild, Dialogue Manager bridge (9 new smoke checks). M4 complete.
 - **S7 (2026-12-21, parent session):** M5 item 2 done in parallel with the builder (who owns item 1). Fixed a shutdown deadlock: nav_manager built BoxMesh resources on a worker thread; now pure-math `box_faces()`. Spell smoke check made robust (counts added nodes). 87/87 (92/92 voxel), 5 clean runs.
-- **Next session starts at:** M5 "Unique mechanics for each of 10 bosses (data-driven attack list)" if still unchecked, then M5 "Phantom Camera boss framing" (item 2 is done) (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S7 cont. (owner asked to build boss attacks now):** M5 item 1 done in the parent session: data-driven boss attacks + 12 smoke checks. 99/99 (104/104 voxel), 5 clean runs.
+- **Next session starts at:** M5 "Phantom Camera boss framing" (items 1 and 2 are done) (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
