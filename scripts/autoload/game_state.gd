@@ -34,6 +34,22 @@ func walker_bonus(key: String, default_value: float = 1.0) -> float:
 
 # ---------------------------------------------------------------- inventory
 
+## Total weight of everything carried (items.json "weight", default 0.5).
+func carry_weight() -> float:
+	var w := 0.0
+	for id in inventory:
+		w += float(GameData.items.get(id, {}).get("weight", 0.5)) * int(inventory[id])
+	return w
+
+
+func max_carry() -> float:
+	return (150.0 + level * 5.0) * walker_bonus("carry")
+
+
+func overloaded() -> bool:
+	return carry_weight() > max_carry()
+
+
 func count(id: String) -> int:
 	return int(inventory.get(id, 0))
 

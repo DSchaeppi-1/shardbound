@@ -6,6 +6,7 @@ extends CharacterBody3D
 ## B build mode, C crafting, J quest log, F5 save, F9 load.
 
 const WALK := 6.0
+const OVERLOAD_SPEED := 0.3   # walk-speed fraction when over max carry weight
 const SPRINT := 10.5
 const JUMP := 8.0
 const GRAVITY := 22.0
@@ -133,8 +134,11 @@ func _physics_process(dt: float) -> void:
 	if riding:
 		_drive_mount(dir, dt)
 		return
-	var sprinting := Input.is_action_pressed("sprint") and GameState.stamina > 1.0 and dir != Vector3.ZERO
+	var heavy := GameState.overloaded()
+	var sprinting := not heavy and Input.is_action_pressed("sprint") and GameState.stamina > 1.0 and dir != Vector3.ZERO
 	var speed := SPRINT if sprinting else WALK
+	if heavy:
+		speed = WALK * OVERLOAD_SPEED
 	if sprinting:
 		GameState.stamina = maxf(0.0, GameState.stamina - dt * 15.0)
 	else:
@@ -142,7 +146,7 @@ func _physics_process(dt: float) -> void:
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 	if is_on_floor():
-		if Input.is_action_just_pressed("jump"):
+		if Input.is_action_just_pressed("jump") and not heavy:
 			velocity.y = JUMP
 	else:
 		velocity.y -= GRAVITY * dt
