@@ -5,10 +5,10 @@
     {"out": "wooden_club",   "count": 1,  "needs": {"wood": 4, "fiber": 15},               "level": 2},
     {"out": "spear",         "count": 1,  "needs": {"wood": 3, "thorn": 4, "fiber": 10},  "level": 4},
     {"out": "tranq_bolt",    "count": 1,  "needs": {"wood": 8, "metal_ingot": 4, "narcoberry": 20, "fiber": 20}, "level": 10},
-    {"out": "metal_ingot",   "count": 1,  "needs": {"metal_ore": 2, "wood": 1},             "level": 6},
-    {"out": "cooked_meat",   "count": 1,  "needs": {"raw_meat": 1, "wood": 1},              "level": 1},
-    {"out": "kibble",        "count": 1,  "needs": {"cooked_meat": 1, "berries": 5, "fiber": 5}, "level": 12},
-    {"out": "aethersteel",   "count": 1,  "needs": {"metal_ingot": 2, "aether_shard": 3},   "level": 25},
-    {"out": "aether_blade",  "count": 1,  "needs": {"aethersteel": 10, "storm_crystal": 2, "hide": 10}, "level": 28}
+    {"out": "metal_ingot",   "count": 1,  "needs": {"metal_ore": 2, "wood": 1},             "level": 6, "station": "forge"},
+    {"out": "cooked_meat",   "count": 1,  "needs": {"raw_meat": 1, "wood": 1},              "level": 1, "station": "campfire"},
+    {"out": "kibble",        "count": 1,  "needs": {"cooked_meat": 1, "berries": 5, "fiber": 5}, "level": 12, "station": "kibble_mill"},
+    {"out": "aethersteel",   "count": 1,  "needs": {"metal_ingot": 2, "aether_shard": 3},   "level": 25, "station": "forge"},
+    {"out": "aether_blade",  "count": 1,  "needs": {"aethersteel": 10, "storm_crystal": 2, "hide": 10}, "level": 28, "station": "forge"}
   ]
 }

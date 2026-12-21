@@ -98,12 +98,29 @@ func craft(item_id: String) -> bool:
 	if level < int(r.get("level", 1)):
 		Events.say("Requires level %d" % int(r["level"]))
 		return false
+	var st: String = r.get("station", "")
+	if st != "" and not near_station(st):
+		Events.say("Needs a %s nearby" % GameData.building["pieces"].get(st, {}).get("name", st))
+		return false
 	if not pay(r["needs"]):
 		Events.say("Missing materials for " + GameData.item_name(item_id))
 		return false
 	add_item(item_id, int(r.get("count", 1)))
 	gain_xp(10)
 	return true
+
+
+const STATION_RANGE := 6.0
+
+## True when a placed crafting station of this kind is within reach of the player.
+func near_station(kind: String) -> bool:
+	var p := get_tree().get_first_node_in_group("player") as Node3D
+	if p == null:
+		return false
+	for s in get_tree().get_nodes_in_group("station"):
+		if s.get_meta("station", "") == kind and (s as Node3D).global_position.distance_to(p.global_position) <= STATION_RANGE:
+			return true
+	return false
 
 
 func eat(item_id: String) -> bool:

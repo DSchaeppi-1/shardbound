@@ -78,6 +78,17 @@ func init(pid: String, t: String, c: Vector2i, lvl: int, s: String) -> void:
 	if p.get("trough", false):
 		add_to_group("feeding_trough")
 		add_to_group("interactable")
+	if p.has("station"):
+		add_to_group("station")
+		set_meta("station", p["station"])
+		if p.has("light"):
+			var lc: Array = p["light"]
+			var ol := OmniLight3D.new()
+			ol.light_color = Color(lc[0], lc[1], lc[2])
+			ol.light_energy = 2.5
+			ol.omni_range = 9.0
+			ol.position.y = 0.8
+			add_child(ol)
 	if p.has("storage"):
 		add_to_group("storage")
 		add_to_group("interactable")
