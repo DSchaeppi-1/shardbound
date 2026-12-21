@@ -11,6 +11,7 @@ var env: Environment
 var sun: DirectionalLight3D
 var streamer: Node3D
 var spawner: Node3D
+var keeper: Node
 var nav: Node3D
 var undercroft: Node3D = null
 var hud: CanvasLayer
@@ -40,6 +41,10 @@ func _ready() -> void:
 	spawner.name = "Creatures"
 	spawner.streamer = streamer
 	add_child(spawner)
+	keeper = preload("res://scripts/world/base_keeper.gd").new()
+	keeper.name = "BaseKeeper"
+	keeper.spawner = spawner
+	add_child(keeper)
 	hud = preload("res://scripts/ui/hud.gd").new()
 	add_child(hud)
 	hud.start_game.connect(_start)
@@ -80,6 +85,7 @@ func _start(walker_id: String, cont: bool) -> void:
 	player.global_position = start
 	streamer.target = player
 	spawner.target = player
+	keeper.player = player
 	nav.target = player
 	if cont:
 		_restore_world(save)
@@ -100,6 +106,7 @@ func _restore_world(save: Dictionary) -> void:
 		var c: Array = s["cell"]
 		var bp: Node = BS.spawn_piece(self, s["piece"], s["tier"], xf, Vector2i(int(c[0]), int(c[1])), int(s["level"]), s["slot"])
 		bp.hp = float(s.get("hp", bp.max_hp))
+		bp.idle = float(s.get("idle", 0.0))
 		if s.get("open", false):
 			bp.set_open(true, true)
 		for k in s.get("stock", {}):
