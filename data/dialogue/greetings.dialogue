@@ -1,0 +1,10 @@
+~ greet
+if rep >= 600
+	{{npc}}: {{player}}! The {{guild}} owes you more than it can repay. What do you need?
+elif rep >= 250
+	{{npc}}: Good to see you again, Riftwalker. The {{guild}} remembers its friends.
+elif rep > 0
+	{{npc}}: You are starting to make a name here. Keep at it.
+else
+	{{npc}}: A new face. The {{guild}} judges by deeds, not words.
+=> END
