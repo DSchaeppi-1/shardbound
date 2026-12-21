@@ -1,0 +1,28 @@
+{
+  "_doc": "Boss loot. A defeated guardian leaves a Guardian Cache: 'default' guaranteed items plus the boss's own, then 'rolls' weighted picks from default pool + boss pool. First kill adds the boss trophy and first_kill_xp; later kills give repeat_xp.",
+  "first_kill_xp": 5000,
+  "repeat_xp": 2500,
+  "default": {
+    "guaranteed": {"aether_shard": 30, "aethersteel": 10, "prime_meat": 15},
+    "rolls": 3,
+    "pool": [
+      {"item": "aether_shard", "min": 10, "max": 25, "weight": 5},
+      {"item": "aethersteel", "min": 4, "max": 10, "weight": 3},
+      {"item": "metal_ingot", "min": 10, "max": 30, "weight": 4},
+      {"item": "storm_crystal", "min": 2, "max": 6, "weight": 2},
+      {"item": "kibble", "min": 5, "max": 12, "weight": 3}
+    ]
+  },
+  "bosses": {
+    "the_arbiter":          {"guaranteed": {"feather": 20},      "pool": [{"item": "saddle_spire_griffon", "min": 1, "max": 1, "weight": 1}]},
+    "worldroot_behemoth":   {"guaranteed": {"wood": 80, "thorn": 25}, "pool": [{"item": "saddle_mosshulk", "min": 1, "max": 1, "weight": 1}]},
+    "the_colossus_engine":  {"guaranteed": {"metal_ingot": 40},  "pool": [{"item": "aethersteel", "min": 6, "max": 12, "weight": 3}]},
+    "the_rot_queen":        {"guaranteed": {"spores": 30, "mushroom": 15}, "pool": [{"item": "saddle_sporeback", "min": 1, "max": 1, "weight": 1}]},
+    "the_ledger_wraith":    {"guaranteed": {"aether_shard": 25}, "pool": [{"item": "aether_shard", "min": 20, "max": 40, "weight": 4}]},
+    "the_cinder_tyrant":    {"guaranteed": {"ember_scale": 20},  "pool": [{"item": "saddle_ember_drake", "min": 1, "max": 1, "weight": 1}]},
+    "the_tempest_wyrm":     {"guaranteed": {"storm_crystal": 10}, "pool": [{"item": "saddle_thunder_strider", "min": 1, "max": 1, "weight": 1}]},
+    "the_hollow_mind":      {"guaranteed": {"glowdust": 30},     "pool": [{"item": "glowdust", "min": 10, "max": 30, "weight": 3}]},
+    "the_grove_titan":      {"guaranteed": {"hide": 40, "fiber": 60}, "pool": [{"item": "saddle_ridgeback_saurid", "min": 1, "max": 1, "weight": 1}]},
+    "the_chimera_prime":    {"guaranteed": {"chitin": 30, "kibble": 20}, "pool": [{"item": "saddle_ash_rhino", "min": 1, "max": 1, "weight": 1}]}
+  }
+}

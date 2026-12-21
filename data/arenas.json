@@ -1,0 +1,101 @@
+{
+  "_doc": "Hand-authored boss arenas, centred on each guild's altar (local metres, y=0 is the flat floor). Props: pillar, column, wall, rock, crystal, brazier, tree, obelisk. 'ring' places 'count' copies evenly on a circle (start angle 'offset' degrees); 'at' places one at [x, z]. 'tint': true uses the guild colour. Walls on a ring face the centre. Cover matters: bosses telegraph slams, so break line of sight and keep moving.",
+  "arenas": {
+    "the_arbiter": {
+      "title": "Court of the Final Verdict",
+      "floor": [0.78, 0.80, 0.86], "trim": [0.45, 0.6, 1.0],
+      "props": [
+        {"type": "column", "ring": 34, "count": 12, "size": [1.4, 12, 1.4], "color": [0.9, 0.92, 0.98]},
+        {"type": "wall", "ring": 22, "count": 4, "offset": 45, "size": [8, 3, 1.2], "color": [0.85, 0.87, 0.95]},
+        {"type": "brazier", "ring": 28, "count": 6, "offset": 15, "tint": true},
+        {"type": "obelisk", "at": [0, -26], "size": [2, 10, 2], "tint": true}
+      ]
+    },
+    "worldroot_behemoth": {
+      "title": "The Rootbound Hollow",
+      "floor": [0.30, 0.38, 0.20], "trim": [0.45, 0.85, 0.35],
+      "props": [
+        {"type": "tree", "ring": 33, "count": 9, "size": [2.2, 14, 2.2]},
+        {"type": "rock", "ring": 20, "count": 5, "offset": 20, "size": [5, 3, 4], "color": [0.38, 0.36, 0.30]},
+        {"type": "tree", "at": [12, -14], "size": [1.6, 9, 1.6]},
+        {"type": "tree", "at": [-15, 10], "size": [1.6, 10, 1.6]}
+      ]
+    },
+    "the_colossus_engine": {
+      "title": "Foundry Pit Nine",
+      "floor": [0.38, 0.34, 0.30], "trim": [1.0, 0.6, 0.2],
+      "props": [
+        {"type": "pillar", "ring": 34, "count": 8, "size": [3, 9, 3], "color": [0.42, 0.44, 0.48]},
+        {"type": "wall", "ring": 24, "count": 6, "offset": 30, "size": [6, 2.2, 1.0], "color": [0.5, 0.45, 0.4]},
+        {"type": "brazier", "ring": 16, "count": 4, "offset": 45, "color": [1.0, 0.5, 0.15]},
+        {"type": "column", "at": [20, 20], "size": [2.5, 16, 2.5], "color": [0.35, 0.32, 0.3]},
+        {"type": "column", "at": [-20, -20], "size": [2.5, 16, 2.5], "color": [0.35, 0.32, 0.3]}
+      ]
+    },
+    "the_rot_queen": {
+      "title": "The Mire Throne",
+      "floor": [0.22, 0.25, 0.16], "trim": [0.6, 0.75, 0.3],
+      "props": [
+        {"type": "tree", "ring": 32, "count": 7, "offset": 10, "size": [1.8, 9, 1.8], "color": [0.25, 0.22, 0.15]},
+        {"type": "crystal", "ring": 18, "count": 6, "size": [1.2, 4, 1.2], "color": [0.55, 0.9, 0.3]},
+        {"type": "rock", "ring": 26, "count": 4, "offset": 40, "size": [4, 2.5, 4], "color": [0.28, 0.3, 0.22]}
+      ]
+    },
+    "the_ledger_wraith": {
+      "title": "The Sealed Vault",
+      "floor": [0.55, 0.48, 0.32], "trim": [1.0, 0.85, 0.4],
+      "props": [
+        {"type": "pillar", "ring": 35, "count": 16, "size": [1.6, 8, 1.6], "color": [0.7, 0.6, 0.35]},
+        {"type": "wall", "ring": 20, "count": 8, "offset": 22.5, "size": [5, 3.2, 0.8], "color": [0.62, 0.55, 0.38]},
+        {"type": "brazier", "ring": 27, "count": 8, "tint": true}
+      ]
+    },
+    "the_cinder_tyrant": {
+      "title": "Caldera of Ash",
+      "floor": [0.20, 0.15, 0.13], "trim": [1.0, 0.35, 0.1],
+      "props": [
+        {"type": "rock", "ring": 34, "count": 10, "size": [6, 7, 5], "color": [0.18, 0.15, 0.14]},
+        {"type": "crystal", "ring": 22, "count": 5, "offset": 36, "size": [1.6, 5, 1.6], "color": [1.0, 0.4, 0.1]},
+        {"type": "brazier", "ring": 12, "count": 3, "color": [1.0, 0.45, 0.1]}
+      ]
+    },
+    "the_tempest_wyrm": {
+      "title": "The Stormcrown Glade",
+      "floor": [0.30, 0.40, 0.33], "trim": [0.6, 0.95, 1.0],
+      "props": [
+        {"type": "obelisk", "ring": 33, "count": 6, "size": [2, 13, 2], "color": [0.5, 0.55, 0.6]},
+        {"type": "crystal", "ring": 33, "count": 6, "offset": 30, "size": [1.4, 6, 1.4], "color": [0.6, 0.95, 1.0]},
+        {"type": "tree", "ring": 21, "count": 4, "offset": 45, "size": [1.5, 8, 1.5]}
+      ]
+    },
+    "the_hollow_mind": {
+      "title": "The Unlit Atrium",
+      "floor": [0.18, 0.18, 0.26], "trim": [0.5, 0.45, 1.0],
+      "props": [
+        {"type": "column", "ring": 34, "count": 10, "size": [1.6, 11, 1.6], "color": [0.25, 0.24, 0.35]},
+        {"type": "wall", "ring": 25, "count": 5, "size": [7, 4, 0.8], "color": [0.28, 0.27, 0.38]},
+        {"type": "wall", "ring": 14, "count": 3, "offset": 36, "size": [5, 3, 0.8], "color": [0.28, 0.27, 0.38]},
+        {"type": "crystal", "ring": 30, "count": 5, "offset": 36, "size": [1, 3, 1], "tint": true}
+      ]
+    },
+    "the_grove_titan": {
+      "title": "The Elder Ring",
+      "floor": [0.27, 0.42, 0.22], "trim": [0.7, 1.0, 0.5],
+      "props": [
+        {"type": "tree", "ring": 35, "count": 12, "size": [2.6, 16, 2.6]},
+        {"type": "obelisk", "ring": 24, "count": 4, "offset": 45, "size": [1.6, 6, 1.6], "color": [0.55, 0.6, 0.5]},
+        {"type": "rock", "ring": 16, "count": 3, "offset": 60, "size": [3.5, 2, 3.5], "color": [0.4, 0.42, 0.36]}
+      ]
+    },
+    "the_chimera_prime": {
+      "title": "Containment Bay Omega",
+      "floor": [0.55, 0.62, 0.62], "trim": [0.3, 1.0, 0.85],
+      "props": [
+        {"type": "pillar", "ring": 34, "count": 8, "offset": 22.5, "size": [2, 10, 2], "color": [0.75, 0.8, 0.82]},
+        {"type": "crystal", "ring": 34, "count": 8, "size": [1.2, 7, 1.2], "tint": true},
+        {"type": "wall", "ring": 20, "count": 4, "size": [9, 2.5, 1.0], "color": [0.7, 0.75, 0.78]},
+        {"type": "brazier", "ring": 12, "count": 4, "offset": 45, "tint": true}
+      ]
+    }
+  }
+}

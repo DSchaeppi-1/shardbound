@@ -6,7 +6,7 @@
     "wood":        {"name": "Wood",        "hp_mult": 3.0,  "color": [0.55, 0.38, 0.22], "unlock_level": 3, "decay_hours": 4},
     "stone":       {"name": "Stone",       "hp_mult": 8.0,  "color": [0.58, 0.58, 0.60], "unlock_level": 8, "decay_hours": 8},
     "metal":       {"name": "Metal",       "hp_mult": 20.0, "color": [0.45, 0.50, 0.58], "unlock_level": 16, "decay_hours": 16},
-    "aethersteel": {"name": "Aethersteel", "hp_mult": 50.0, "color": [0.45, 0.85, 1.00], "unlock_level": 30, "decay_hours": 32}
+    "aethersteel": {"name": "Aethersteel", "hp_mult": 50.0, "color": [0.45, 0.85, 1.00], "unlock_level": 30, "unlock_bosses": 1, "decay_hours": 32}
   },
   "pieces": {
     "foundation": {"name": "Foundation", "size": [4.0, 0.5, 4.0], "offset": [0, 0.25, 0], "hp": 300, "cost": {"thatch": 6, "wood": 8, "stone": 12, "metal_ingot": 10, "aethersteel": 8}},

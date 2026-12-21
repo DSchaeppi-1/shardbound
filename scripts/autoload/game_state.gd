@@ -98,6 +98,9 @@ func craft(item_id: String) -> bool:
 	if level < int(r.get("level", 1)):
 		Events.say("Requires level %d" % int(r["level"]))
 		return false
+	if bosses_beaten() < int(r.get("bosses", 0)):
+		Events.say("Defeat a guild guardian to learn how to make " + GameData.item_name(item_id))
+		return false
 	var st: String = r.get("station", "")
 	if st != "" and not near_station(st):
 		Events.say("Needs a %s nearby" % GameData.building["pieces"].get(st, {}).get("name", st))
@@ -112,6 +115,17 @@ func craft(item_id: String) -> bool:
 
 
 const STATION_RANGE := 6.0
+
+
+## Number of different guild guardians defeated (gates aethersteel).
+func bosses_beaten() -> int:
+	return bosses_defeated.size()
+
+
+## Building tier unlocked by level and (for aethersteel) guardian kills.
+func tier_unlocked(tier_id: String) -> bool:
+	var t: Dictionary = GameData.building["tiers"].get(tier_id, {})
+	return level >= int(t.get("unlock_level", 1)) and bosses_beaten() >= int(t.get("unlock_bosses", 0))
 
 ## True when a placed crafting station of this kind is within reach of the player.
 func near_station(kind: String) -> bool:

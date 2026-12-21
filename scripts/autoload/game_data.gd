@@ -8,6 +8,9 @@ const WORLD_RADIUS := 1400.0   # playable radius in metres
 const PLAZA_RADIUS := 110.0    # flat neutral hub in the middle
 const BORDER_WIDTH := 160.0    # mountains ring the world edge
 const DISTRICT_COUNT := 10
+const ARENA_DIST := 1050.0     # boss altars sit this far from the centre
+const ARENA_RADIUS := 40.0     # flat arena floor around each altar
+const ARENA_BLEND := 30.0      # terrain eases back to normal over this width
 
 var guilds: Array = []
 var species: Dictionary = {}
@@ -17,6 +20,9 @@ var recipes: Array = []
 var building: Dictionary = {}
 var riftwalkers: Dictionary = {}
 var quests: Array = []
+var arenas: Dictionary = {}    # boss id -> hand-authored arena layout
+var loot: Dictionary = {}      # boss loot tables
+var _arena_sites: Array = []   # [Vector2 centre, float floor height] per district
 
 var _noise := FastNoiseLite.new()
 var _detail := FastNoiseLite.new()
@@ -34,10 +40,14 @@ func _ready() -> void:
 	building = _load("building.json")
 	riftwalkers = _load("riftwalkers.json").get("riftwalkers", {})
 	quests = _load("quests.json").get("quests", [])
+	arenas = _load("arenas.json").get("arenas", {})
+	loot = _load("loot.json")
 	# Each guild's boss-summoning sigil is a key item.
 	for g in guilds:
 		var sig: String = bosses[g["boss"]]["summon_item"]
 		items[sig] = {"name": g["name"] + " Sigil", "type": "key", "weight": 0.0}
+		# First-kill trophy for every guardian.
+		items[g["boss"] + "_trophy"] = {"name": "Trophy: " + bosses[g["boss"]]["name"], "type": "trophy", "weight": 1.0}
 	set_seed(world_seed)
 
 
@@ -54,6 +64,12 @@ func set_seed(s: int) -> void:
 	_ridge.frequency = 0.004
 	_ridge.fractal_type = FastNoiseLite.FRACTAL_RIDGED
 	_ridge.fractal_octaves = 4
+	# Arena floors: sample the raw terrain once per altar site.
+	_arena_sites.clear()
+	for i in DISTRICT_COUNT:
+		var a := (float(i) + 0.5) / DISTRICT_COUNT * TAU - PI
+		var c := Vector2(cos(a), sin(a)) * ARENA_DIST
+		_arena_sites.append([c, _terrain_height(c.x, c.y)])
 
 
 func _load(file: String) -> Dictionary:
@@ -114,7 +130,30 @@ func is_city(x: float, z: float) -> bool:
 
 # ---------------------------------------------------------------- terrain
 
+## Ground height, with each boss arena flattened to one level.
 func height(x: float, z: float) -> float:
+	var h := _terrain_height(x, z)
+	var r := Vector2(x, z).length()
+	if absf(r - ARENA_DIST) > ARENA_RADIUS + ARENA_BLEND:
+		return h
+	for site: Array in _arena_sites:
+		var d := Vector2(x, z).distance_to(site[0])
+		if d < ARENA_RADIUS + ARENA_BLEND:
+			return lerpf(float(site[1]), h, smoothstep(ARENA_RADIUS, ARENA_RADIUS + ARENA_BLEND, d))
+	return h
+
+
+## Index of the boss arena containing (x, z) (with extra margin), or -1.
+func arena_at(x: float, z: float, margin: float = 0.0) -> int:
+	if absf(Vector2(x, z).length() - ARENA_DIST) > ARENA_RADIUS + margin:
+		return -1
+	for i in _arena_sites.size():
+		if Vector2(x, z).distance_to(_arena_sites[i][0]) < ARENA_RADIUS + margin:
+			return i
+	return -1
+
+
+func _terrain_height(x: float, z: float) -> float:
 	var r := Vector2(x, z).length()
 	var amp := blended(x, z, "height_amp")
 	var base := _noise.get_noise_2d(x, z) * amp

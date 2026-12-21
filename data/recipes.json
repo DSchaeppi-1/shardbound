@@ -8,7 +8,7 @@
     {"out": "metal_ingot",   "count": 1,  "needs": {"metal_ore": 2, "wood": 1},             "level": 6, "station": "forge"},
     {"out": "cooked_meat",   "count": 1,  "needs": {"raw_meat": 1, "wood": 1},              "level": 1, "station": "campfire"},
     {"out": "kibble",        "count": 1,  "needs": {"cooked_meat": 1, "berries": 5, "fiber": 5}, "level": 12, "station": "kibble_mill"},
-    {"out": "aethersteel",   "count": 1,  "needs": {"metal_ingot": 2, "aether_shard": 3},   "level": 25, "station": "forge"},
+    {"out": "aethersteel",   "count": 1,  "needs": {"metal_ingot": 2, "aether_shard": 3},   "level": 25, "station": "forge", "bosses": 1},
     {"out": "aether_blade",  "count": 1,  "needs": {"aethersteel": 10, "storm_crystal": 2, "hide": 10}, "level": 28, "station": "forge"},
     {"out": "saddle_sporeback", "count": 1, "needs": {"hide": 16, "fiber": 17, "wood": 6}, "level": 6},
     {"out": "saddle_ridgeback_saurid", "count": 1, "needs": {"hide": 17, "fiber": 18, "wood": 7}, "level": 8},

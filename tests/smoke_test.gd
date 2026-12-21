@@ -4,6 +4,8 @@ extends Node
 ## Exercises terrain streaming, harvesting, crafting, quests, building,
 ## taming, breeding, a boss fight and save/load, then exits 0 on success.
 
+const LOOT_CACHE := preload("res://scripts/boss/loot_cache.gd")
+
 var main: Node
 var failures: Array = []
 var passes := 0
@@ -341,11 +343,38 @@ func run(m: Node) -> void:
 	check(p.riding == rider_tame and p.global_position.distance_to(rider_tame.global_position) < 6.0, "mount a rideable tame")
 	p.dismount()
 
-	# Boss
+	# Boss arenas
 	var altar: Node = main.altars[0]
 	main.streamer.ensure_loaded(altar.global_position)
+	var ap: Vector3 = altar.global_position
+	var ar_flat := true
+	for k in 16:
+		var arena_ang := k * TAU / 16.0
+		var q := ap + Vector3(cos(arena_ang), 0, sin(arena_ang)) * (GameData.ARENA_RADIUS - 2.0)
+		if absf(GameData.height(q.x, q.z) - ap.y) > 0.05:
+			ar_flat = false
+	check(ar_flat, "boss arena floor is flat")
+	var ar_arena_props := 0
+	var ar_arena_titles := {}
+	for al in main.altars:
+		ar_arena_props += al.arena.prop_spots.size()
+		ar_arena_titles[al.arena.title()] = true
+	check(ar_arena_props >= 150 and ar_arena_titles.size() == 10, "10 hand-authored arenas (%d props)" % ar_arena_props)
+	var ar_stray := 0
+	for n in get_tree().get_nodes_in_group("harvestable"):
+		if n is Node3D and altar.arena.contains(n.global_position, 2.0):
+			ar_stray += 1
+	check(ar_stray == 0, "arena kept clear of scatter (%d stray)" % ar_stray)
+	check(not GameState.tier_unlocked("aethersteel"), "aethersteel locked before any guardian falls")
+	var ar_lvl0: int = GameState.level
+	GameState.level = 30
+	check(not GameState.tier_unlocked("aethersteel") and not GameState.craft("aethersteel"), "aethersteel needs a guardian kill, not just level")
+	GameState.level = ar_lvl0
+	var ar_p_pos0: Vector3 = p.global_position
+	p.global_position = ap + Vector3(6, 1, 0)
 	var boss: Node = altar.summon()
 	await frames(5)
+	check(altar.arena.sealed and boss.global_position.distance_to(ap) < GameData.ARENA_RADIUS, "summon seals the arena with the guardian inside")
 	check(boss.hp == boss.max_hp and boss.max_hp >= 10000, "boss summoned with raid HP (%d)" % boss.max_hp)
 	var creatures_before := main.get_children().filter(func(n): return n is Creature).size()
 	boss.take_damage(boss.max_hp * 0.5, 0, p)
@@ -356,13 +385,33 @@ func run(m: Node) -> void:
 	boss.take_damage(boss.max_hp, 0, p)
 	await frames(3)
 	check(GameState.bosses_defeated.has(boss.species_id), "boss defeat recorded")
+	await frames(3)
+	check(not altar.arena.sealed, "barrier drops when the guardian falls")
+	var ar_caches := get_tree().get_nodes_in_group("loot_cache")
+	check(ar_caches.size() == 1 and ar_caches[0].contents.has(boss.species_id + "_trophy") and int(ar_caches[0].contents.get("aether_shard", 0)) >= 30, "guardian leaves a cache with trophy + guaranteed loot")
+	var ar_shards0 := GameState.count("aether_shard")
+	if ar_caches.size() > 0:
+		ar_caches[0].interact(p)
+	await frames(1)   # let the emptied cache free itself
+	check(GameState.count("aether_shard") >= ar_shards0 + 30 and GameState.count(boss.species_id + "_trophy") == 1, "collect the Guardian Cache")
+	var ar_rng := RandomNumberGenerator.new()
+	ar_rng.seed = 7
+	var ar_again: Dictionary = LOOT_CACHE.roll(boss.species_id, false, ar_rng)
+	check(not ar_again.has(boss.species_id + "_trophy") and ar_again.size() >= 4, "repeat kills roll loot without a trophy")
+	GameState.level = 30
+	check(GameState.tier_unlocked("aethersteel"), "first guardian kill unlocks aethersteel")
+	GameState.level = ar_lvl0
+	p.global_position = ar_p_pos0
 
 	# FX / game feel
-	var nodes_before := main.get_child_count()
+	var spawned: Array = [0]
+	var on_child := func(_n: Node) -> void: spawned[0] += 1
+	main.child_entered_tree.connect(on_child)
 	p._q_cd = 0.0
 	p.cast_q()
 	await frames(2)
-	check(main.get_child_count() > nodes_before, "spell spawns projectile + flash")
+	main.child_entered_tree.disconnect(on_child)
+	check(int(spawned[0]) >= 1, "spell spawns projectile + flash")
 	FX.shake = 0.0
 	FX.play("boss_slam", p.global_position, 2.0)
 	check(FX.shake > 0.3, "heavy impacts shake the camera (%.2f)" % FX.shake)

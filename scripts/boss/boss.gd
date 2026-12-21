@@ -130,11 +130,7 @@ func take_damage(amount: float, _torpor_amount: float, attacker: Node) -> void:
 func _die(attacker: Node) -> void:
 	state = State.DEAD
 	_telegraph.visible = false
-	GameState.bosses_defeated[species_id] = true
-	GameState.add_item("aether_shard", 40)
-	GameState.add_item("aethersteel", 15)
-	GameState.add_item("prime_meat", 20)
-	GameState.gain_xp(5000)
+	_drop_loot()
 	GameState.notify("boss", species_id)
 	Events.boss_defeated.emit(species_id)
 	Events.say("%s has been defeated!" % def["name"])
@@ -142,3 +138,22 @@ func _die(attacker: Node) -> void:
 	var tw := create_tween()
 	tw.tween_property(body, "scale", Vector3.ONE * 0.01, 2.0)
 	tw.tween_callback(queue_free)
+
+
+## Leaves a Guardian Cache rolled from data/loot.json; first kills drop the trophy.
+func _drop_loot() -> void:
+	var first := not GameState.bosses_defeated.has(species_id)
+	GameState.bosses_defeated[species_id] = int(GameState.bosses_defeated.get(species_id, 0)) + 1
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var LootCache := preload("res://scripts/boss/loot_cache.gd")
+	var cache: StaticBody3D = LootCache.new()
+	var acc: Array = def.get("accent", [1.0, 0.85, 0.4])
+	cache.setup(species_id, LootCache.roll(species_id, first, rng), Color(acc[0], acc[1], acc[2]))
+	get_parent().add_child(cache)
+	var at := global_position
+	at.y = GameData.height(at.x, at.z)
+	cache.global_position = at
+	GameState.gain_xp(int(GameData.loot.get("first_kill_xp" if first else "repeat_xp", 2500)))
+	if first and GameState.bosses_defeated.size() == 1:
+		Events.say("Aethersteel unlocked: forge it and build with it!")

@@ -117,9 +117,37 @@ func _build_geometry(c: Vector3, boxes: Array) -> void:
 		var xf: Transform3D = bx[0]
 		var size: Vector3 = bx[1]
 		var off: Vector3 = bx[2]
-		var bm := BoxMesh.new()
-		bm.size = size
-		_data.add_mesh_array(bm.get_mesh_arrays(), xf * Transform3D(Basis(), off))
+		_data.add_faces(box_faces(size), xf * Transform3D(Basis(), off))
+
+
+## Triangles of an axis-aligned box centred on the origin, outward facing in the
+## same winding as the terrain. Pure math: no Mesh resources on worker threads
+## (creating those there can deadlock with the main thread at shutdown).
+static func box_faces(size: Vector3) -> PackedVector3Array:
+	var h := size * 0.5
+	var out := PackedVector3Array()
+	for axis in 3:
+		for sgn: float in [-1.0, 1.0]:
+			var nrm := Vector3.ZERO
+			nrm[axis] = sgn
+			var u := Vector3.ZERO
+			var v := Vector3.ZERO
+			u[(axis + 1) % 3] = 1.0
+			v[(axis + 2) % 3] = 1.0
+			var c := nrm * h
+			var du := u * h
+			var dv := v * h
+			var q := [c - du - dv, c + du - dv, c + du + dv, c - du + dv]
+			for tri: Array in [[q[0], q[1], q[2]], [q[0], q[2], q[3]]]:
+				var a: Vector3 = tri[0]
+				var b: Vector3 = tri[1]
+				var d: Vector3 = tri[2]
+				if (d - a).cross(b - a).dot(nrm) < 0.0:
+					var t := b
+					b = d
+					d = t
+				out.append_array(PackedVector3Array([a, b, d]))
+	return out
 
 
 func _on_baked() -> void:
