@@ -9,7 +9,7 @@ var level := 0
 var slot := ""
 var hp := 100.0
 var max_hp := 100.0
-var stock: Dictionary = {}   # feeding trough only: item_id -> count
+var stock: Dictionary = {}   # feeding trough / storage chest: item_id -> count
 
 static var _mats: Dictionary = {}
 
@@ -78,6 +78,46 @@ func init(pid: String, t: String, c: Vector2i, lvl: int, s: String) -> void:
 	if p.get("trough", false):
 		add_to_group("feeding_trough")
 		add_to_group("interactable")
+	if p.has("storage"):
+		add_to_group("storage")
+		add_to_group("interactable")
+
+
+func is_storage() -> bool:
+	return is_in_group("storage")
+
+
+func storage_capacity() -> float:
+	return float(GameData.building["pieces"][piece_id].get("storage", 0)) * float(GameData.building["tiers"][tier_id]["hp_mult"]) ** 0.5
+
+
+func stock_weight() -> float:
+	var w := 0.0
+	for id in stock:
+		w += float(GameData.items.get(id, {}).get("weight", 0.5)) * int(stock[id])
+	return w
+
+
+## Chest E: deposit all resources that fit; with nothing to deposit, take everything back.
+func storage_interact() -> int:
+	var moved := 0
+	for id: String in GameState.inventory.keys():
+		if GameData.items.get(id, {}).get("type", "") != "resource":
+			continue
+		var w := float(GameData.items.get(id, {}).get("weight", 0.5))
+		var n := mini(GameState.count(id), int(floor((storage_capacity() - stock_weight()) / maxf(w, 0.001))))
+		if n > 0 and GameState.remove_item(id, n):
+			stock[id] = int(stock.get(id, 0)) + n
+			moved += n
+	if moved > 0:
+		Events.say("Chest: stored %d items (%.0f / %.0f)" % [moved, stock_weight(), storage_capacity()])
+		return moved
+	for id: String in stock.keys():
+		GameState.add_item(id, int(stock[id]), true)
+		moved += int(stock[id])
+	stock.clear()
+	Events.say("Chest: took %d items" % moved if moved > 0 else "Chest is empty")
+	return -moved
 
 
 func is_trough() -> bool:
@@ -86,6 +126,9 @@ func is_trough() -> bool:
 
 ## E on a trough: deposit every tame-edible food from the player's inventory.
 func interact(_player: Node) -> void:
+	if is_storage():
+		storage_interact()
+		return
 	if not is_trough():
 		return
 	var moved := 0

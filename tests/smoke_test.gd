@@ -208,6 +208,18 @@ func run(m: Node) -> void:
 	GameState.remove_item("metal_ore", 1000)
 	check(not GameState.overloaded(), "dropping weight clears overload")
 
+	# Storage chest
+	var cxf := Transform3D(Basis(), p.global_position + Vector3(-3, 0, -3))
+	var chest: Node = BS.spawn_piece(main, "storage_chest", "wood", cxf, Vector2i(9998, 9998), 0, "9998,9998,0,chest")
+	GameState.add_item("wood", 30, true)
+	var wood0 := GameState.count("wood")
+	chest.interact(p)
+	check(GameState.count("wood") == 0 and int(chest.stock.get("wood", 0)) == wood0, "chest stores resources (%d wood)" % wood0)
+	check(chest.stock_weight() <= chest.storage_capacity(), "chest respects capacity")
+	chest.interact(p)
+	check(chest.stock.is_empty() and GameState.count("wood") == wood0, "chest gives items back")
+	chest.interact(p)   # leave some stored for the save/load check
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
@@ -298,6 +310,11 @@ func run(m: Node) -> void:
 		if int(t2.inventory.get("wood", 0)) == 5:
 			bag_ok = true
 	check(bag_ok, "tame inventory survives save/load")
+	var chest_ok := false
+	for st in GameState.structures:
+		if st.is_storage() and int(st.stock.get("wood", 0)) > 0:
+			chest_ok = true
+	check(chest_ok, "chest contents survive save/load")
 
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
