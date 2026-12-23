@@ -139,7 +139,19 @@ func sdf_at(p: Vector3) -> float:
 	return float(tool.call("get_voxel_f", Vector3i(p.floor())))
 
 
+## Voxel Tools silently drops edits on blocks that are not loaded/editable yet.
+func can_edit(at: Vector3, radius: float = 1.8) -> bool:
+	if tool == null:
+		return false
+	if not tool.has_method("is_area_editable"):
+		return true
+	var r := Vector3.ONE * (radius + 1.0)
+	return bool(tool.call("is_area_editable", AABB(at - r, r * 2.0)))
+
+
 func dig(at: Vector3, radius: float = 1.8) -> Dictionary:
+	if not can_edit(at, radius):
+		return {}   # not streamed in yet - no free loot for an edit that would be ignored
 	tool.set("mode", MODE_REMOVE)
 	tool.call("do_sphere", at, radius)
 	var got := {"stone": randi_range(2, 4)}

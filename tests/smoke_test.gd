@@ -595,6 +595,11 @@ func run(m: Node) -> void:
 			var probe := floor_hit + Vector3(0.5, -0.5, 0.5)
 			var before_sdf: float = uc.sdf_at(probe)
 			var stone_before := GameState.count("stone")
+			for wi in 300:   # wait until the block is loaded and editable
+				if uc.can_edit(floor_hit, 2.5):
+					break
+				await frames(1)
+			check(uc.can_edit(floor_hit, 2.5), "voxel area becomes editable")
 			uc.dig(floor_hit, 2.5)
 			for wi in 120:   # voxel edits apply asynchronously; wait until the SDF changes
 				await frames(1)
