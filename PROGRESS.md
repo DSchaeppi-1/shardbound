@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4, M5 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 105/105 smoke checks (110/110 on voxel build).
+**Status:** M1, M4, M5 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 114/114 smoke checks (119/119 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "105 passed, 0 failed" (110 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "114 passed, 0 failed" (119 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "110 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "119 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -73,7 +73,8 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Boss camera framing (`scripts/player/boss_camera.gd`): during a guardian fight the camera pulls back with distance + boss size (9-28 m), widens FOV to 78 and eases yaw toward the boss unless the player moved the mouse in the last 0.8 s; restores afterwards. With optional Phantom Camera (v0.12.1.1, MIT, fetched by `tools/fetch_addons.sh`, git-ignored) a group-follow PhantomCamera3D takes the view and is torn down after the fight. Verified both ways in the cloud
 
 ### M6 — Polish
-- [ ] Audio (ambience per district, creature calls), settings menu, key rebinding
+- [x] Settings menu + key rebinding: `Settings` autoload (user://settings.cfg) with Master/Music/SFX/Ambience bus volumes, mouse sensitivity, invert Y, FOV, sun shadows; F2 panel with sliders and click-to-rebind for 23 actions (a key moves off its old action), reset to defaults
+- [ ] Audio: ambience per district, creature calls, UI/impact sounds (procedural - no CC0 audio host is reachable)
 - [ ] LimboAI behaviour trees for creatures
 - [ ] Optional co-op (Nakama or Godot high-level multiplayer)
 
@@ -89,5 +90,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S7 (2026-12-21, parent session):** M5 item 2 done in parallel with the builder (who owns item 1). Fixed a shutdown deadlock: nav_manager built BoxMesh resources on a worker thread; now pure-math `box_faces()`. Spell smoke check made robust (counts added nodes). 87/87 (92/92 voxel), 5 clean runs.
 - **S7 cont. (owner asked to build boss attacks now):** M5 item 1 done in the parent session: data-driven boss attacks + 12 smoke checks. 99/99 (104/104 voxel), 5 clean runs.
 - **S8 (2026-12-23):** both builds green after pulling the parent session's M5 items 1-2; M5 boss camera framing + optional Phantom Camera bridge (6 new smoke checks). M5 complete.
-- **S9 (2026-12-23):** fixed the flaky voxel dig check (waits up to 120 frames for the async edit; 3/3 clean runs).
-- **Next session starts at:** M6 first item "Audio (ambience per district, creature calls), settings menu, key rebinding" - note: no allowed host serves CC0 audio (kenney.nl refuses automated downloads, Poly Haven/ambientCG have none), so either synthesize sounds procedurally (AudioStreamGenerator / baked WAVs from a tools/ script) or do the settings menu + key rebinding part first (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S9 (2026-12-23):** fixed the flaky voxel dig check (waits up to 120 frames for the async edit; 3/3 clean runs). M6 settings menu + key rebinding (9 new smoke checks).
+- **Next session starts at:** M6 "Audio: ambience per district, creature calls, UI/impact sounds" - note: no allowed host serves CC0 audio (kenney.nl refuses automated downloads, Poly Haven/ambientCG have none), so either synthesize sounds procedurally (AudioStreamGenerator / baked WAVs from a tools/ script) or do the settings menu + key rebinding part first (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

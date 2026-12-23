@@ -160,7 +160,7 @@ func _set_help(full: bool) -> void:
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
 1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
-C crafting & inventory   J quest log   F5 save   F9 load   Tab mouse
+C crafting & inventory   J quest log   F2 settings   F5 save   F9 load   Tab mouse
 Taming: club or tranq it until unconscious, then E to feed.
 Breeding: tame a male + female, press H on both, keep them close."""
 
@@ -206,6 +206,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_panel("craft")
 	elif event.is_action_pressed("quest_log"):
 		toggle_panel("quests")
+	elif event.is_action_pressed("settings_menu"):
+		toggle_panel("settings")
 	elif event.is_action_pressed("help"):
 		_set_help(help_label.text.length() < 20)
 
@@ -270,6 +272,73 @@ func toggle_panel(mode: String) -> void:
 	match mode:
 		"craft": _fill_craft()
 		"quests": _fill_quests()
+		"settings": _fill_settings()
+
+
+# ------------------------------------------------------------------ settings
+
+const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "jump", "sprint", "descend",
+	"interact", "ability_q", "ability_f", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload",
+	"build_mode", "build_rotate", "build_tier", "craft_menu", "quest_log", "settings_menu", "save", "load"]
+var rebinding := ""          # action waiting for a key press ("" = none)
+
+
+func _input(event: InputEvent) -> void:
+	if rebinding == "" or not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	get_viewport().set_input_as_handled()
+	if event.physical_keycode != KEY_ESCAPE:
+		Settings.rebind(rebinding, event.physical_keycode)
+		Settings.save_settings()
+	rebinding = ""
+	_fill_settings()
+
+
+func _slider(key: String, lo: float, hi: float, step: float, label: String) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	var l := _label(label.rpad(18), 14)
+	l.custom_minimum_size = Vector2(180, 0)
+	row.add_child(l)
+	var s := HSlider.new()
+	s.min_value = lo
+	s.max_value = hi
+	s.step = step
+	s.value = float(Settings.get_value(key))
+	s.custom_minimum_size = Vector2(260, 0)
+	var val := _label("%.2f" % s.value, 14)
+	s.value_changed.connect(func(v): Settings.set_value(key, v); val.text = "%.2f" % v; Settings.save_settings())
+	row.add_child(s)
+	row.add_child(val)
+	return row
+
+
+func _fill_settings() -> void:
+	_clear_panel("Settings (F2)")
+	for spec in [["master", 0, 1, 0.05, "Master volume"], ["music", 0, 1, 0.05, "Music"], ["sfx", 0, 1, 0.05, "Effects"],
+			["ambience", 0, 1, 0.05, "Ambience"], ["mouse_sens", 0.2, 3, 0.05, "Mouse sensitivity"], ["fov", 55, 100, 1, "Field of view"]]:
+		panel_body.add_child(_slider(spec[0], spec[1], spec[2], spec[3], spec[4]))
+	for spec in [["invert_y", "Invert mouse Y"], ["shadows", "Sun shadows"]]:
+		var cb := CheckBox.new()
+		cb.text = spec[1]
+		cb.button_pressed = bool(Settings.get_value(spec[0]))
+		var key: String = spec[0]
+		cb.toggled.connect(func(on): Settings.set_value(key, on); Settings.save_settings())
+		panel_body.add_child(cb)
+	panel_body.add_child(_label("\nKeys  (click, then press a key; Esc cancels)", 18, Color(1, 0.9, 0.5)))
+	var grid := GridContainer.new()
+	grid.columns = 4
+	for action: String in REBINDABLE:
+		grid.add_child(_label(action.replace("_", " ").capitalize(), 13))
+		var b := Button.new()
+		b.text = "..." if rebinding == action else Settings.key_name(action)
+		b.custom_minimum_size = Vector2(90, 0)
+		b.pressed.connect(func(): rebinding = action; _fill_settings())
+		grid.add_child(b)
+	panel_body.add_child(grid)
+	var reset := Button.new()
+	reset.text = "Reset keys to defaults"
+	reset.pressed.connect(func(): Settings.reset_bindings(); Settings.save_settings(); _fill_settings())
+	panel_body.add_child(reset)
 
 
 func close_panel() -> void:

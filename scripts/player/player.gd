@@ -59,7 +59,7 @@ func _ready() -> void:
 	cam_pivot.add_child(spring)
 	camera = Camera3D.new()
 	camera.far = 3000.0
-	camera.fov = 70.0
+	camera.fov = float(Settings.get_value("fov"))
 	spring.add_child(camera)
 	camera.current = true
 	boss_cam = preload("res://scripts/player/boss_camera.gd").new()
@@ -109,9 +109,10 @@ func _build_model() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and mouse_captured:
-		_yaw -= event.relative.x * 0.003
+		var mf: Vector2 = Settings.mouse_factor()
+		_yaw -= event.relative.x * 0.003 * mf.x
 		last_look_time = Time.get_ticks_msec() / 1000.0
-		_pitch = clampf(_pitch - event.relative.y * 0.003, -1.2, 0.6)
+		_pitch = clampf(_pitch - event.relative.y * 0.003 * mf.y, -1.2, 0.6)
 	if event.is_action_pressed("toggle_mouse"):
 		set_mouse_captured(not mouse_captured)
 	if event is InputEventMouseButton and event.pressed:

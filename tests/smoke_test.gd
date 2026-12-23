@@ -312,6 +312,37 @@ func run(m: Node) -> void:
 	check(greet.begins_with(gg["npc"] + ":") and greet.contains(gg["name"]) or greet.contains("name here"),
 		"NPC greeting resolves (%s): %s" % ["Dialogue Manager" if DB.available() else "fallback", greet.left(60)])
 
+	# Settings + key rebinding
+	Settings.path = "user://settings_smoke.cfg"
+	check(AudioServer.get_bus_index("SFX") > 0 and AudioServer.get_bus_index("Ambience") > 0, "audio buses created")
+	Settings.set_value("sfx", 0.5)
+	check(absf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX")) - linear_to_db(0.5)) < 0.01, "volume slider drives its bus")
+	Settings.set_value("invert_y", true)
+	check(Settings.mouse_factor().y < 0.0, "invert Y flips mouse pitch")
+	Settings.set_value("invert_y", false)
+	Settings.set_value("fov", 85.0)
+	check(is_equal_approx(p.camera.fov, 85.0), "FOV setting applies to the camera")
+	Settings.set_value("fov", 70.0)
+	Settings.rebind("interact", KEY_SPACE)
+	var space_jump := false
+	for ev in InputMap.action_get_events("jump"):
+		if ev is InputEventKey and ev.physical_keycode == KEY_SPACE:
+			space_jump = true
+	check(Settings.key_name("interact") == "Space" and not space_jump, "rebinding moves a key and frees it from the old action")
+	check(Settings.save_settings(), "settings save")
+	Settings.bindings.clear()
+	Settings.values["sfx"] = 1.0
+	Settings.load_settings()
+	check(int(Settings.bindings.get("interact", 0)) == KEY_SPACE and is_equal_approx(float(Settings.values["sfx"]), 0.5), "settings load back")
+	Settings.reset_bindings()
+	check(Settings.key_name("interact") == "E" and Settings.key_name("jump") == "Space", "reset restores default keys")
+	Settings.set_value("sfx", 0.8)
+	main.hud.toggle_panel("settings")
+	check(main.hud.panel.visible and main.hud.panel_body.get_child_count() > 8, "settings panel opens (F2)")
+	main.hud.close_panel()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://settings_smoke.cfg"))
+	Settings.path = Settings.PATH
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

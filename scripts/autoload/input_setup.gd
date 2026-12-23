@@ -9,13 +9,17 @@ const KEYS := {
 	"eat": [KEY_X], "tame_follow": [KEY_G], "tame_breed": [KEY_H], "tame_load": [KEY_V], "tame_unload": [KEY_U],
 	"build_mode": [KEY_B], "build_next": [KEY_BRACKETRIGHT], "build_prev": [KEY_BRACKETLEFT],
 	"build_rotate": [KEY_R], "build_tier": [KEY_T],
-	"craft_menu": [KEY_C], "quest_log": [KEY_J], "help": [KEY_F1],
+	"craft_menu": [KEY_C], "quest_log": [KEY_J], "help": [KEY_F1], "settings_menu": [KEY_F2],
 	"save": [KEY_F5], "load": [KEY_F9], "toggle_mouse": [KEY_TAB, KEY_ESCAPE],
 	"slot_1": [KEY_1], "slot_2": [KEY_2], "slot_3": [KEY_3], "slot_4": [KEY_4], "slot_5": [KEY_5], "slot_6": [KEY_6],
 }
 
 
-static func register() -> void:
+## Idempotent: a second call (main.gd after the Settings autoload) changes nothing,
+## so rebound keys survive. force = re-add the defaults (used by reset).
+static func register(force: bool = false) -> void:
+	if not force and InputMap.has_action("move_forward") and not InputMap.action_get_events("move_forward").is_empty():
+		return
 	for action in KEYS:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action)
