@@ -8,7 +8,7 @@
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "105 passed, 0 failed" (110 on the voxel build; "digging carves voxels" is occasionally flaky - rerun once) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "105 passed, 0 failed" (110 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -89,4 +89,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S7 (2026-12-21, parent session):** M5 item 2 done in parallel with the builder (who owns item 1). Fixed a shutdown deadlock: nav_manager built BoxMesh resources on a worker thread; now pure-math `box_faces()`. Spell smoke check made robust (counts added nodes). 87/87 (92/92 voxel), 5 clean runs.
 - **S7 cont. (owner asked to build boss attacks now):** M5 item 1 done in the parent session: data-driven boss attacks + 12 smoke checks. 99/99 (104/104 voxel), 5 clean runs.
 - **S8 (2026-12-23):** both builds green after pulling the parent session's M5 items 1-2; M5 boss camera framing + optional Phantom Camera bridge (6 new smoke checks). M5 complete.
+- **S9 (2026-12-23):** fixed the flaky voxel dig check (waits up to 120 frames for the async edit; 3/3 clean runs).
 - **Next session starts at:** M6 first item "Audio (ambience per district, creature calls), settings menu, key rebinding" - note: no allowed host serves CC0 audio (kenney.nl refuses automated downloads, Poly Haven/ambientCG have none), so either synthesize sounds procedurally (AudioStreamGenerator / baked WAVs from a tools/ script) or do the settings menu + key rebinding part first (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
