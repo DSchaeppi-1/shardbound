@@ -86,6 +86,7 @@ func _start(walker_id: String, cont: bool) -> void:
 	streamer.target = player
 	spawner.target = player
 	keeper.player = player
+	Settings.apply()
 	nav.target = player
 	if cont:
 		_restore_world(save)
@@ -171,6 +172,7 @@ func _build_environment() -> void:
 	we.environment = env
 	add_child(we)
 	sun = DirectionalLight3D.new()
+	sun.add_to_group("sun")
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 180.0
 	add_child(sun)

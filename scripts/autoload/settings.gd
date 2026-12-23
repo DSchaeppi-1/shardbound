@@ -1,0 +1,125 @@
+extends Node
+## Player options, saved to user://settings.cfg: audio bus volumes, mouse
+## sensitivity / invert Y, field of view, shadow quality and key rebinding.
+## Applied on startup; the HUD settings panel (F2) edits them live.
+
+const PATH := "user://settings.cfg"
+const BUSES := ["Music", "SFX", "Ambience"]
+const DEFAULTS := {"master": 0.8, "music": 0.6, "sfx": 0.8, "ambience": 0.7,
+	"mouse_sens": 1.0, "invert_y": false, "fov": 70.0, "shadows": true}
+
+var values: Dictionary = DEFAULTS.duplicate()
+var bindings: Dictionary = {}     # action -> physical keycode (overrides InputSetup.KEYS)
+var path := PATH                  # tests point this elsewhere
+
+
+func _ready() -> void:
+	_ensure_buses()
+	load_settings()
+	InputSetup.register()
+	apply()
+
+
+func _ensure_buses() -> void:
+	for b: String in BUSES:
+		if AudioServer.get_bus_index(b) == -1:
+			AudioServer.add_bus()
+			var i := AudioServer.bus_count - 1
+			AudioServer.set_bus_name(i, b)
+			AudioServer.set_bus_send(i, "Master")
+
+
+func get_value(key: String):
+	return values.get(key, DEFAULTS.get(key))
+
+
+func set_value(key: String, v) -> void:
+	values[key] = v
+	apply()
+
+
+static func linear_db(v: float) -> float:
+	return linear_to_db(maxf(v, 0.0001))
+
+
+func apply() -> void:
+	AudioServer.set_bus_volume_db(0, linear_db(float(get_value("master"))))
+	for b: String in BUSES:
+		var i := AudioServer.get_bus_index(b)
+		if i >= 0:
+			AudioServer.set_bus_volume_db(i, linear_db(float(get_value(b.to_lower()))))
+	for action: String in bindings:
+		_bind(action, int(bindings[action]))
+	var p := get_tree().get_first_node_in_group("player") if is_inside_tree() else null
+	if p and p.get("camera"):
+		p.camera.fov = float(get_value("fov"))
+	var sun := get_tree().get_first_node_in_group("sun") if is_inside_tree() else null
+	if sun is DirectionalLight3D:
+		sun.shadow_enabled = bool(get_value("shadows"))
+
+
+func mouse_factor() -> Vector2:
+	var s := float(get_value("mouse_sens"))
+	return Vector2(s, -s if bool(get_value("invert_y")) else s)
+
+
+## Rebind an action to one key. The key is taken away from any other action
+## that used it, so two actions never share a key.
+func rebind(action: String, keycode: int) -> void:
+	if not InputMap.has_action(action):
+		return
+	for other: StringName in InputMap.get_actions():
+		if other == action or str(other).begins_with("ui_"):
+			continue
+		for ev in InputMap.action_get_events(other):
+			if ev is InputEventKey and ev.physical_keycode == keycode:
+				InputMap.action_erase_event(other, ev)
+	bindings[action] = keycode
+	_bind(action, keycode)
+
+
+func _bind(action: String, keycode: int) -> void:
+	if not InputMap.has_action(action):
+		return
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventKey:
+			InputMap.action_erase_event(action, ev)
+	var k := InputEventKey.new()
+	k.physical_keycode = keycode
+	InputMap.action_add_event(action, k)
+
+
+func key_name(action: String) -> String:
+	for ev in InputMap.action_get_events(action):
+		if ev is InputEventKey:
+			return OS.get_keycode_string(ev.physical_keycode)
+		if ev is InputEventMouseButton:
+			return "Mouse %d" % ev.button_index
+	return "-"
+
+
+func reset_bindings() -> void:
+	bindings.clear()
+	for action: String in InputSetup.KEYS:
+		if InputMap.has_action(action):
+			InputMap.action_erase_events(action)
+	InputSetup.register(true)
+
+
+func save_settings() -> bool:
+	var cf := ConfigFile.new()
+	for k in values:
+		cf.set_value("options", k, values[k])
+	for a in bindings:
+		cf.set_value("keys", a, bindings[a])
+	return cf.save(path) == OK
+
+
+func load_settings() -> void:
+	var cf := ConfigFile.new()
+	if cf.load(path) != OK:
+		return
+	for k in cf.get_section_keys("options") if cf.has_section("options") else []:
+		values[k] = cf.get_value("options", k)
+	for a in cf.get_section_keys("keys") if cf.has_section("keys") else []:
+		bindings[a] = int(cf.get_value("keys", a))
