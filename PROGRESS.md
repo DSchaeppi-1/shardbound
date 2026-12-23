@@ -3,12 +3,12 @@
 > Resume here. Each session: read this file, pick the first unchecked item of the
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
-**Last updated:** 2026-12-21 (session 6)
-**Status:** M1 complete, M2 mostly complete (navmesh, heightmap bake, Terrain3D bridge, voxel Undercroft) — playable vertical slice, 99/99 smoke checks (104/104 on voxel build).
+**Last updated:** 2026-12-23 (session 8)
+**Status:** M1, M4, M5 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 105/105 smoke checks (110/110 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "99 passed, 0 failed" (104 on the voxel build; "digging carves voxels" is occasionally flaky - rerun once) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "105 passed, 0 failed" (110 on the voxel build; "digging carves voxels" is occasionally flaky - rerun once) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "81 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "110 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -67,10 +67,10 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] 3 quests per guild: 20 new chained guild quests (each requires the guild's previous one), new `craft` quest kind, rewards include saddles
 - [x] Dialogue Manager integration: `scripts/npc/dialogue_bridge.gd` runs NPC greetings from `data/dialogue/greetings.dialogue` (reputation-gated lines) when addons/dialogue_manager (v4.3.0, MIT, fetched by `tools/fetch_addons.sh`, git-ignored) is present; identical built-in fallback otherwise. Verified both ways in the cloud
 
-### M5 — Late game
+### M5 — Late game ✅
 - [x] Unique mechanics for each of 10 bosses (data-driven attack list) — `bosses.<id>.attacks` in data/creatures.json; 9 telegraphed attack types in boss.gd (slam, charge, volley, nova, hazard, quake, pull/gust, shield, blink), phase-gated, 40 attacks total; player `apply_status()` for slow/knockback
 - [x] Boss arenas (hand-authored), raid loot tables, aethersteel tier unlocks — `data/arenas.json` (10 layouts, 208 cover props, flattened floors, barrier seals the fight), `data/loot.json` + Guardian Cache (`scripts/boss/loot_cache.gd`, trophies on first kill), aethersteel tier + recipe need 1 guardian kill
-- [ ] Phantom Camera boss framing
+- [x] Boss camera framing (`scripts/player/boss_camera.gd`): during a guardian fight the camera pulls back with distance + boss size (9-28 m), widens FOV to 78 and eases yaw toward the boss unless the player moved the mouse in the last 0.8 s; restores afterwards. With optional Phantom Camera (v0.12.1.1, MIT, fetched by `tools/fetch_addons.sh`, git-ignored) a group-follow PhantomCamera3D takes the view and is torn down after the fight. Verified both ways in the cloud
 
 ### M6 — Polish
 - [ ] Audio (ambience per district, creature calls), settings menu, key rebinding
@@ -88,4 +88,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S6 (2026-12-21):** both builds green; M4 saddles + mount stamina, 3 quests per guild, Dialogue Manager bridge (9 new smoke checks). M4 complete.
 - **S7 (2026-12-21, parent session):** M5 item 2 done in parallel with the builder (who owns item 1). Fixed a shutdown deadlock: nav_manager built BoxMesh resources on a worker thread; now pure-math `box_faces()`. Spell smoke check made robust (counts added nodes). 87/87 (92/92 voxel), 5 clean runs.
 - **S7 cont. (owner asked to build boss attacks now):** M5 item 1 done in the parent session: data-driven boss attacks + 12 smoke checks. 99/99 (104/104 voxel), 5 clean runs.
-- **Next session starts at:** M5 "Phantom Camera boss framing" (items 1 and 2 are done) (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S8 (2026-12-23):** both builds green after pulling the parent session's M5 items 1-2; M5 boss camera framing + optional Phantom Camera bridge (6 new smoke checks). M5 complete.
+- **Next session starts at:** M6 first item "Audio (ambience per district, creature calls), settings menu, key rebinding" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

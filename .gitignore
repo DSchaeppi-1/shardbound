@@ -7,3 +7,4 @@ export/
 assets/terrain/heightmap.exr
 assets/terrain/heightmap.exr.import
 addons/dialogue_manager/
+addons/phantom_camera/

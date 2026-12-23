@@ -8,6 +8,7 @@
 #   Terrain3D      v1.1.0-stable (GDExtension)
 #   Effekseer      1.80.5.1      (GDExtension, fixes Godot 4.7)
 #   Dialogue Mgr   v4.3.0        (MIT, pure GDScript - NPC greetings from data/dialogue/*.dialogue)
+#   Phantom Camera v0.12.1.1     (MIT, pure GDScript - boss fight framing)
 #   Voxel Tools    v1.7          (custom Godot 4.7.2 editor build - download manually)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -35,6 +36,15 @@ if [ ! -d addons/dialogue_manager ]; then
   rm -rf .addon_cache/dm
   git clone -q --depth 1 --branch v4.3.0 https://github.com/nathanhoad/godot_dialogue_manager .addon_cache/dm \
     && cp -r .addon_cache/dm/addons/dialogue_manager addons/ || echo "!! Dialogue Manager clone failed"
+fi
+
+# Phantom Camera: plain git; GDScript only (C# wrappers dropped).
+if [ ! -d addons/phantom_camera ]; then
+  rm -rf .addon_cache/pcam
+  git clone -q --depth 1 --branch v0.12.1.1 https://github.com/ramokz/phantom-camera .addon_cache/pcam \
+    && cp -r .addon_cache/pcam/addons/phantom_camera addons/ \
+    && find addons/phantom_camera -name '*.cs' -o -name '*.cs.uid' | xargs rm -f \
+    || echo "!! Phantom Camera clone failed"
 fi
 
 cat <<MSG

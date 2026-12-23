@@ -25,6 +25,8 @@ var in_undercroft := false
 
 var _yaw := 0.0
 var _pitch := -0.25
+var last_look_time := -10.0         # seconds; boss camera pauses its yaw assist after mouse look
+var boss_cam: Node
 var _attack_cd := 0.0
 var _q_cd := 0.0
 var _f_cd := 0.0
@@ -60,6 +62,10 @@ func _ready() -> void:
 	camera.fov = 70.0
 	spring.add_child(camera)
 	camera.current = true
+	boss_cam = preload("res://scripts/player/boss_camera.gd").new()
+	boss_cam.name = "BossCamera"
+	boss_cam.player = self
+	add_child(boss_cam)
 	builder = preload("res://scripts/player/building_system.gd").new()
 	builder.player = self
 	add_child(builder)
@@ -104,6 +110,7 @@ func _build_model() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and mouse_captured:
 		_yaw -= event.relative.x * 0.003
+		last_look_time = Time.get_ticks_msec() / 1000.0
 		_pitch = clampf(_pitch - event.relative.y * 0.003, -1.2, 0.6)
 	if event.is_action_pressed("toggle_mouse"):
 		set_mouse_captured(not mouse_captured)

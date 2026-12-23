@@ -376,6 +376,30 @@ func run(m: Node) -> void:
 	await frames(5)
 	check(altar.arena.sealed and boss.global_position.distance_to(ap) < GameData.ARENA_RADIUS, "summon seals the arena with the guardian inside")
 	check(boss.hp == boss.max_hp and boss.max_hp >= 10000, "boss summoned with raid HP (%d)" % boss.max_hp)
+	# Boss camera framing
+	var bcam: Node = p.boss_cam
+	var len0: float = bcam._saved_length
+	check(bcam.boss == boss and bcam.active(), "boss camera engages on summon")
+	if bcam.phantom_available():
+		await frames(2)
+		check(bcam._pcam != null and int(bcam._pcam.get("priority")) == 20 and p.camera.has_node("PhantomCameraHost"),
+			"Phantom Camera group-follow takes over the boss view")
+	else:
+		for i in 8:
+			bcam._physics_process(0.25)
+		check(p.spring.spring_length > len0 + 2.0 and p.camera.fov > 72.0, "camera pulls back + widens for the boss (%.1f m, fov %.0f)" % [p.spring.spring_length, p.camera.fov])
+		var to_b: Vector3 = boss.global_position - p.global_position
+		p._yaw = atan2(-to_b.x, -to_b.z) + PI   # look away from the boss
+		p.last_look_time = -100.0
+		var off0 := absf(wrapf(atan2(-to_b.x, -to_b.z) - p._yaw, -PI, PI))
+		for i in 10:
+			bcam._physics_process(0.2)
+		var off1 := absf(wrapf(atan2(-to_b.x, -to_b.z) - p._yaw, -PI, PI))
+		check(off1 < off0 - 0.5, "yaw assist turns the camera toward the boss (%.2f -> %.2f rad)" % [off0, off1])
+		p.last_look_time = Time.get_ticks_msec() / 1000.0
+		var yaw_hold: float = p._yaw
+		bcam._physics_process(0.2)
+		check(p._yaw == yaw_hold, "mouse look suppresses yaw assist")
 
 	# Boss attacks (data-driven, M5)
 	var atk_types := {}
@@ -484,6 +508,12 @@ func run(m: Node) -> void:
 	boss.take_damage(boss.max_hp, 0, p)
 	await frames(3)
 	check(GameState.bosses_defeated.has(boss.species_id), "boss defeat recorded")
+	for i in 12:
+		p.boss_cam._physics_process(0.25)
+	check(not p.boss_cam.active() and absf(p.spring.spring_length - p.boss_cam._saved_length) < 0.5 and p.boss_cam.framing == 0.0
+		and p.boss_cam._pcam == null, "camera returns to normal after the boss falls")
+	await frames(5)
+	check(p.camera.global_position.distance_to(p.cam_pivot.global_position) < p.spring.spring_length + 1.0, "camera is back on the player's spring arm (%.1f m)" % p.camera.global_position.distance_to(p.cam_pivot.global_position))
 	await frames(3)
 	check(not altar.arena.sealed, "barrier drops when the guardian falls")
 	var ar_caches := get_tree().get_nodes_in_group("loot_cache")
