@@ -565,7 +565,10 @@ func run(m: Node) -> void:
 			var before_sdf: float = uc.sdf_at(probe)
 			var stone_before := GameState.count("stone")
 			uc.dig(floor_hit, 2.5)
-			await frames(2)
+			for wi in 120:   # voxel edits apply asynchronously; wait until the SDF changes
+				await frames(1)
+				if uc.sdf_at(probe) > before_sdf:
+					break
 			check(uc.sdf_at(probe) > before_sdf, "digging carves voxels (sdf %.2f -> %.2f)" % [before_sdf, uc.sdf_at(probe)])
 			check(GameState.count("stone") > stone_before, "digging yields stone")
 		uc.leave(p)
