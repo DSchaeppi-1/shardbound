@@ -400,6 +400,8 @@ func _dig() -> void:
 	if hit == Vector3.INF:
 		return
 	var got: Dictionary = uc.dig(hit, 1.8 if GameState.equipped == "" else 2.6)
+	if got.is_empty():
+		return   # block not streamed in yet
 	var parts: Array = []
 	for k in got:
 		parts.append("+%d %s" % [got[k], GameData.item_name(k)])
