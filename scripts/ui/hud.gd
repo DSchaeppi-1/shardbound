@@ -268,6 +268,7 @@ func toggle_panel(mode: String) -> void:
 		return
 	_panel_mode = mode
 	panel.visible = true
+	Sound.play("ui_open", null, 1.0, -6.0)
 	_set_mouse(false)
 	match mode:
 		"craft": _fill_craft()

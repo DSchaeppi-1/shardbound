@@ -53,6 +53,7 @@ const STARVE_DPS := 0.01             # fraction of max hp per second while starv
 var target: Node3D = null
 var _wander_goal := Vector3.ZERO
 var _think := 0.0
+var _call_cd := randf_range(5.0, 40.0)
 var _attack_cd := 0.0
 var _hurt_flash := 0.0
 var body: CreatureBody
@@ -228,6 +229,11 @@ func _decide() -> void:
 		return
 	var temper: String = def.get("temperament", "passive")
 	var d := global_position.distance_to(p.global_position) if p else 9999.0
+	# Idle calls: wild creatures within earshot vocalise every 8-20 s.
+	_call_cd -= 0.4
+	if _call_cd <= 0.0 and d < 60.0:
+		_call_cd = randf_range(20.0, 50.0)   # in think ticks (~0.4 s)
+		Sound.call_for(self)
 	match state:
 		State.WANDER:
 			if temper == "skittish" and d < 14.0:
@@ -236,6 +242,7 @@ func _decide() -> void:
 			elif temper == "aggressive" and d < 24.0 or temper == "territorial" and d < 9.0:
 				state = State.CHASE
 				target = p
+				Sound.call_for(self, "aggro")
 			elif _wander_goal == Vector3.ZERO or global_position.distance_to(_wander_goal) < 2.0 or randf() < 0.03:
 				var off := Vector3(randf_range(-25, 25), 0, randf_range(-25, 25))
 				_wander_goal = global_position + off

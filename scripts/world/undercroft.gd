@@ -102,6 +102,7 @@ func enter(player: Node3D) -> void:
 		_saved_density = main.env.fog_density
 		main.env.fog_light_color = Color(0.25, 0.18, 0.3)
 		main.env.fog_density = 0.02
+	Sound.set_ambience("undercroft")
 	Events.say("You descend into the Rotbloom Undercroft. Dig with LMB.")
 
 
@@ -112,6 +113,7 @@ func leave(player: Node3D) -> void:
 	if main and main.env:
 		main.env.fog_light_color = _saved_fog
 		main.env.fog_density = _saved_density
+	player.last_district = -99   # re-emit the district so its ambience returns
 	Events.say("You return to the surface.")
 
 

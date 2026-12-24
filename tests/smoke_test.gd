@@ -343,6 +343,30 @@ func run(m: Node) -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://settings_smoke.cfg"))
 	Settings.path = Settings.PATH
 
+	# Procedural audio
+	var need_snd := ["hit", "harvest_wood", "harvest_stone", "build", "ui_click", "tame", "cast", "boom", "call_quad", "call_flyer", "call_biped",
+		"amb_plaza", "amb_city", "amb_jungle", "amb_swamp", "amb_volcanic", "amb_undercroft"]
+	var snd_ok := true
+	for n in need_snd:
+		var st = Sound.streams.get(n)
+		snd_ok = snd_ok and st is AudioStream and st.get_length() > 0.04
+	check(snd_ok, "%d procedural sounds synthesised" % Sound.streams.size())
+	check((Sound.streams["amb_jungle"] as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD and Sound.streams["amb_jungle"].get_length() > 4.0, "ambience loops")
+	var pl3d: Node = Sound.play("hit", p.global_position)
+	check(pl3d is AudioStreamPlayer3D and pl3d.bus == "SFX", "3D one-shot plays on the SFX bus")
+	var big := _make_tame("mosshulk", true, p.global_position + Vector3(8, 1, 0))
+	var small := _make_tame("glidewing", true, p.global_position + Vector3(-8, 1, 0))
+	var vb: Node = Sound.call_for(big)
+	var pb: float = vb.pitch_scale
+	var vs: Node = Sound.call_for(small)
+	check(vs.pitch_scale > pb, "bigger creatures call deeper (%.2f vs %.2f)" % [pb, vs.pitch_scale])
+	GameState.tames.erase(big); GameState.tames.erase(small)
+	big.queue_free(); small.queue_free()
+	Sound.set_ambience("jungle")
+	check(Sound.ambience_name == "amb_jungle", "district change switches ambience")
+	Sound.set_ambience("nowhere")
+	check(Sound.ambience_name == "amb_plaza", "unknown biome falls back to plaza ambience")
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
@@ -645,6 +669,8 @@ func run(m: Node) -> void:
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
 		print("FAILED: ", f)
+	Sound.shutdown()
+	await frames(2)
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
