@@ -28,6 +28,7 @@ func play(fx_name: String, where: Vector3, scale: float = 1.0) -> void:
 	var tree := get_tree()
 	if tree == null or tree.current_scene == null:
 		return
+	Sound.for_fx(fx_name, where, scale)
 	var path := EFFECT_DIR + fx_name + ".efkefc"
 	if _effekseer and ResourceLoader.exists(path):
 		var em: Node3D = ClassDB.instantiate("EffekseerEmitter3D")
@@ -46,6 +47,8 @@ func play(fx_name: String, where: Vector3, scale: float = 1.0) -> void:
 
 
 func add_shake(amount: float) -> void:
+	if amount >= 0.45 and shake < 0.3:
+		Sound.play("boom", null, 1.0, -4.0)
 	shake = minf(1.5, shake + amount)
 
 
@@ -96,6 +99,7 @@ func _ring(fx_name: String, where: Vector3, scale: float) -> void:
 
 ## Glowing projectile that flies from -> to, then bursts. Visual only.
 func projectile(fx_name: String, from: Vector3, to: Vector3, speed: float = 70.0) -> void:
+	Sound.play("cast", from, 1.0, -3.0)
 	var root := Node3D.new()
 	var mi := MeshInstance3D.new()
 	var sm := SphereMesh.new()

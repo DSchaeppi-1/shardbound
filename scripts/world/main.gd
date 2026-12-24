@@ -87,6 +87,7 @@ func _start(walker_id: String, cont: bool) -> void:
 	spawner.target = player
 	keeper.player = player
 	Settings.apply()
+	Sound.set_ambience("plaza")
 	nav.target = player
 	if cont:
 		_restore_world(save)

@@ -33,6 +33,7 @@ func harvest(damage: float, tool_id: String) -> Dictionary:
 			got[item] = n
 			GameState.add_item(item, n, true)
 	hp -= damage
+	Sound.play("harvest_wood" if kind.begins_with("tree") or kind.ends_with("bush") or kind == "mushroom" else "harvest_stone", global_position + Vector3.UP, randf_range(0.9, 1.1))
 	FX.play("hit", global_position + Vector3.UP, 0.6)
 	if hp <= 0.0:
 		if streamer:

@@ -110,6 +110,7 @@ func craft(item_id: String) -> bool:
 		return false
 	add_item(item_id, int(r.get("count", 1)))
 	_progress_quests("craft", item_id, int(r.get("count", 1)))
+	Sound.play("ui_click")
 	gain_xp(10)
 	return true
 
@@ -157,6 +158,7 @@ func gain_xp(amount: int) -> void:
 		max_health = (100.0 + level * 10.0) * walker_bonus("health")
 		health = max_health
 		Events.level_up.emit(level)
+		Sound.play("level_up")
 		Events.say("Level up! You are now level %d" % level)
 	Events.stats_changed.emit()
 
