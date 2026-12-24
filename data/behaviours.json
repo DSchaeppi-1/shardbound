@@ -1,0 +1,27 @@
+{
+  "_note": "Creature behaviour trees. Nodes: sel (first child that succeeds), seq (all children in order), ok (always succeed), not (invert), ref (another tree), cond / act (calls Creature.bt_<name>(arg) -> bool). Wild creatures use wild_<temperament>, tames use tame. Ticked every think step (~0.4 s). Run by LimboAI (BTPlayer) when installed, otherwise by scripts/creatures/creature_bt.gd.",
+  "trees": {
+    "tame": {"seq": [
+      {"ok": {"seq": [{"cond": "target_invalid", "arg": 40}, {"act": "drop_target"}]}},
+      {"ok": {"seq": [{"cond": "in_state", "arg": "FOLLOW"}, {"cond": "no_target"}, {"act": "adopt_owner_foe", "arg": 30}]}}
+    ]},
+    "wild_common": {"sel": [
+      {"seq": [{"cond": "in_state", "arg": "FLEE"}, {"cond": "player_beyond", "arg": 40}, {"act": "set_state", "arg": "WANDER"}]},
+      {"seq": [{"cond": "in_state", "arg": "CHASE"}, {"cond": "target_invalid", "arg": 45}, {"act": "drop_target"}, {"act": "set_state", "arg": "WANDER"}]},
+      {"seq": [{"cond": "in_state", "arg": "WANDER"}, {"act": "wander", "arg": 25}]}
+    ]},
+    "wild_passive": {"seq": [{"ok": {"act": "idle_call", "arg": 60}}, {"ref": "wild_common"}]},
+    "wild_skittish": {"seq": [{"ok": {"act": "idle_call", "arg": 60}}, {"sel": [
+      {"seq": [{"cond": "in_state", "arg": "WANDER"}, {"cond": "player_within", "arg": 14}, {"act": "flee_player"}]},
+      {"ref": "wild_common"}
+    ]}]},
+    "wild_aggressive": {"seq": [{"ok": {"act": "idle_call", "arg": 60}}, {"sel": [
+      {"seq": [{"cond": "in_state", "arg": "WANDER"}, {"cond": "player_within", "arg": 24}, {"act": "chase_player"}]},
+      {"ref": "wild_common"}
+    ]}]},
+    "wild_territorial": {"seq": [{"ok": {"act": "idle_call", "arg": 60}}, {"sel": [
+      {"seq": [{"cond": "in_state", "arg": "WANDER"}, {"cond": "player_within", "arg": 9}, {"act": "chase_player"}]},
+      {"ref": "wild_common"}
+    ]}]}
+  }
+}
