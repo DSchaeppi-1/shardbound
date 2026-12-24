@@ -1,0 +1,66 @@
+// Procedural sky: day / sunset / night gradient, sun disc + halo, drifting fbm
+// clouds and twinkling stars. main.gd drives `day` (0 night .. 1 noon) and
+// `sunset` (0..1 near the horizon crossings); the sun direction is LIGHT0.
+shader_type sky;
+render_mode use_debanding;
+
+uniform float day = 1.0;
+uniform float sunset = 0.0;
+uniform vec3 zenith_day : source_color = vec3(0.22, 0.42, 0.82);
+uniform vec3 horizon_day : source_color = vec3(0.66, 0.76, 0.88);
+uniform vec3 zenith_night : source_color = vec3(0.01, 0.015, 0.05);
+uniform vec3 horizon_night : source_color = vec3(0.05, 0.06, 0.12);
+uniform vec3 sunset_color : source_color = vec3(1.0, 0.45, 0.2);
+uniform vec3 ground_color : source_color = vec3(0.28, 0.27, 0.25);
+uniform float cloud_cover = 0.45;
+uniform float cloud_speed = 0.004;
+
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) {
+	vec2 i = floor(p), f = fract(p);
+	vec2 u = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+}
+float fbm(vec2 p) {
+	float v = 0.0, a = 0.5;
+	for (int k = 0; k < 5; k++) { v += a * noise(p); p *= 2.03; a *= 0.5; }
+	return v;
+}
+
+void sky() {
+	vec3 d = EYEDIR;
+	float h = clamp(d.y, -1.0, 1.0);
+	vec3 sun_dir = LIGHT0_DIRECTION;
+	float sun_dot = max(dot(d, sun_dir), 0.0);
+
+	vec3 zen = mix(zenith_night, zenith_day, day);
+	vec3 hor = mix(horizon_night, horizon_day, day);
+	// Sunset glow hugs the horizon on the sun's side.
+	float side = pow(sun_dot, 3.0) * 0.7 + 0.3;
+	hor = mix(hor, sunset_color, sunset * side * (1.0 - smoothstep(0.0, 0.35, h)));
+	vec3 col = mix(hor, zen, pow(smoothstep(0.0, 1.0, h), 0.55));
+	if (h < 0.0) {
+		col = mix(hor, ground_color * (0.15 + 0.85 * day), smoothstep(0.0, -0.15, h));
+	}
+
+	// Sun disc + halo.
+	if (LIGHT0_ENABLED) {
+		float disc = smoothstep(0.9994, 0.9998, sun_dot);
+		col += LIGHT0_COLOR * (disc * 18.0 + pow(sun_dot, 64.0) * 0.6 + pow(sun_dot, 8.0) * 0.15 * day);
+	}
+
+	// Clouds on a dome projection.
+	if (h > 0.0) {
+		vec2 uv = d.xz / (h + 0.15) * 1.6 + vec2(TIME * cloud_speed, TIME * cloud_speed * 0.6);
+		float c = smoothstep(1.0 - cloud_cover, 1.0 - cloud_cover + 0.35, fbm(uv));
+		vec3 lit = mix(vec3(0.12, 0.13, 0.18), vec3(1.0), day);
+		lit = mix(lit, sunset_color * 1.2, sunset * 0.6);
+		col = mix(col, lit * (0.85 + 0.15 * pow(sun_dot, 4.0)), c * smoothstep(0.0, 0.12, h) * 0.85);
+
+		// Stars fade in at night, hidden by clouds.
+		vec2 sp = d.xz / (h + 0.05) * 90.0;
+		float star = step(0.9975, hash(floor(sp))) * (0.6 + 0.4 * sin(TIME * 3.0 + hash(floor(sp) + 7.0) * 40.0));
+		col += vec3(star) * (1.0 - day) * (1.0 - c) * smoothstep(0.05, 0.3, h);
+	}
+	COLOR = col;
+}

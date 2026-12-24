@@ -477,6 +477,34 @@ func run(m: Node) -> void:
 	check(not hc.online(), "host goes back offline")
 	sim.queue_free()
 
+	# Sky + lighting pass
+	check(main.sky_mat != null and main.sky_mat.shader != null and main.env.sky.sky_material == main.sky_mat, "procedural sky shader in use")
+	check(main.env.ssil_enabled and main.env.volumetric_fog_enabled and main.env.tonemap_mode == Environment.TONE_MAPPER_AGX, "AgX + SSIL + volumetric fog enabled")
+	var tod0: float = main.time_of_day
+	main.time_of_day = 0.5
+	main._update_sun()
+	var day_noon: float = main.sky_mat.get_shader_parameter("day")
+	main.time_of_day = 0.0
+	main._update_sun()
+	var day_night: float = main.sky_mat.get_shader_parameter("day")
+	main.time_of_day = 0.25
+	main._update_sun()
+	var dusk: float = main.sky_mat.get_shader_parameter("sunset")
+	main.time_of_day = tod0
+	main._update_sun()
+	check(day_noon > 0.9 and day_night < 0.1 and dusk > 0.5, "sky follows the day cycle (noon %.2f, night %.2f, sunrise glow %.2f)" % [day_noon, day_night, dusk])
+	var swamp_p: Dictionary = main.lighting_profile("swamp")
+	var city_p: Dictionary = main.lighting_profile("city")
+	check(float(swamp_p["fog_density"]) > float(city_p["fog_density"]) * 2.0 and city_p.has("volumetric"), "biome fog profiles load (swamp denser than city)")
+	var swamp_g: Dictionary = {}
+	for g in GameData.guilds:
+		if g["biome"] == "swamp":
+			swamp_g = g
+	main._on_district(swamp_g)
+	await get_tree().create_timer(3.3).timeout
+	check(absf(main.env.fog_density - float(swamp_p["fog_density"])) < 0.0002 and absf(main.cloud_cover() - float(swamp_p["clouds"])) < 0.02, "entering a district blends its fog + clouds")
+	main._on_district({})
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
