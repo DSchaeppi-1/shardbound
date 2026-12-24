@@ -189,10 +189,14 @@ func take_food_for(diet: String, favorite: String) -> float:
 	return 0.0
 
 
-func set_open(on: bool, instant: bool = false) -> void:
+func set_open(on: bool, instant: bool = false, from_network: bool = false) -> void:
 	if _pivot == null:
 		return
 	is_open = on
+	if not from_network and is_inside_tree():
+		var coop := get_tree().get_first_node_in_group("coop")
+		if coop:
+			coop.send_door(slot, on)
 	var target := deg_to_rad(-100.0) if on else 0.0
 	if instant or not is_inside_tree():
 		_pivot.rotation.y = target

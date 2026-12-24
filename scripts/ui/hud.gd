@@ -160,7 +160,7 @@ func _set_help(full: bool) -> void:
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
 1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
-C crafting & inventory   J quest log   F2 settings   F5 save   F9 load   Tab mouse
+C crafting & inventory   J quest log   F2 settings   F3 co-op   F5 save   F9 load   Tab mouse
 Taming: club or tranq it until unconscious, then E to feed.
 Breeding: tame a male + female, press H on both, keep them close."""
 
@@ -208,6 +208,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_panel("quests")
 	elif event.is_action_pressed("settings_menu"):
 		toggle_panel("settings")
+	elif event.is_action_pressed("coop_menu"):
+		toggle_panel("coop")
 	elif event.is_action_pressed("help"):
 		_set_help(help_label.text.length() < 20)
 
@@ -274,13 +276,14 @@ func toggle_panel(mode: String) -> void:
 		"craft": _fill_craft()
 		"quests": _fill_quests()
 		"settings": _fill_settings()
+		"coop": _fill_coop()
 
 
 # ------------------------------------------------------------------ settings
 
 const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "jump", "sprint", "descend",
 	"interact", "ability_q", "ability_f", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload",
-	"build_mode", "build_rotate", "build_tier", "craft_menu", "quest_log", "settings_menu", "save", "load"]
+	"build_mode", "build_rotate", "build_tier", "craft_menu", "quest_log", "settings_menu", "coop_menu", "save", "load"]
 var rebinding := ""          # action waiting for a key press ("" = none)
 
 
@@ -340,6 +343,51 @@ func _fill_settings() -> void:
 	reset.text = "Reset keys to defaults"
 	reset.pressed.connect(func(): Settings.reset_bindings(); Settings.save_settings(); _fill_settings())
 	panel_body.add_child(reset)
+
+
+# ------------------------------------------------------------------ co-op
+
+var _coop_status := "Offline"
+
+
+func _fill_coop() -> void:
+	_clear_panel("Co-op (F3)")
+	var coop := get_tree().get_first_node_in_group("coop")
+	if coop == null:
+		panel_body.add_child(_label("Co-op is not available.", 15))
+		return
+	if not coop.status_changed.is_connected(_on_coop_status):
+		coop.status_changed.connect(_on_coop_status)
+	var state := "Hosting" if coop.is_host() else ("Connected" if coop.online() else "Offline")
+	panel_body.add_child(_label("%s  -  %d other Riftwalker(s)\n%s" % [state, coop.peer_count(), _coop_status], 15))
+	panel_body.add_child(_label("Builds, demolitions and doors are shared; creatures, loot and quests stay your own.", 13, Color(0.8, 0.8, 0.8)))
+	var row := HBoxContainer.new()
+	var addr := LineEdit.new()
+	addr.placeholder_text = "host address (e.g. 192.168.1.20)"
+	addr.text = "127.0.0.1"
+	addr.custom_minimum_size = Vector2(260, 0)
+	row.add_child(addr)
+	var port := SpinBox.new()
+	port.min_value = 1024
+	port.max_value = 65535
+	port.value = coop.PORT
+	row.add_child(port)
+	panel_body.add_child(row)
+	var buttons := HBoxContainer.new()
+	for spec in [["Host", func(): coop.host(int(port.value)); _fill_coop()],
+			["Join", func(): coop.join(addr.text.strip_edges(), int(port.value)); _fill_coop()],
+			["Leave", func(): coop.leave(); _coop_status = "Offline"; _fill_coop()]]:
+		var b := Button.new()
+		b.text = spec[0]
+		b.pressed.connect(spec[1])
+		buttons.add_child(b)
+	panel_body.add_child(buttons)
+
+
+func _on_coop_status(t: String) -> void:
+	_coop_status = t
+	if _panel_mode == "coop":
+		_fill_coop()
 
 
 func close_panel() -> void:
