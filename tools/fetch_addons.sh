@@ -9,6 +9,7 @@
 #   Effekseer      1.80.5.1      (GDExtension, fixes Godot 4.7)
 #   Dialogue Mgr   v4.3.0        (MIT, pure GDScript - NPC greetings from data/dialogue/*.dialogue)
 #   Phantom Camera v0.12.1.1     (MIT, pure GDScript - boss fight framing)
+#   LimboAI        v1.8.1        (MIT, GDExtension built for 4.6 - loads in 4.7.2; v1.9 needs Godot 4.8)
 #   Voxel Tools    v1.7          (custom Godot 4.7.2 editor build - download manually)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -45,6 +46,15 @@ if [ ! -d addons/phantom_camera ]; then
     && cp -r .addon_cache/pcam/addons/phantom_camera addons/ \
     && find addons/phantom_camera -name '*.cs' -o -name '*.cs.uid' | xargs rm -f \
     || echo "!! Phantom Camera clone failed"
+fi
+
+# LimboAI: direct release URL (no GitHub API needed).
+if [ ! -d addons/limboai ]; then
+  curl -fL -o .addon_cache/limboai.zip \
+    "https://github.com/limbonaut/limboai/releases/download/v1.8.1/limboai+v1.8.1.gdextension-4.6.zip" \
+    && unzip -oq .addon_cache/limboai.zip 'addons/*' -d .addon_cache/limboai \
+    && cp -r .addon_cache/limboai/addons/limboai addons/ \
+    || echo "!! LimboAI download failed"
 fi
 
 cat <<MSG

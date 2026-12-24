@@ -367,6 +367,57 @@ func run(m: Node) -> void:
 	Sound.set_ambience("nowhere")
 	check(Sound.ambience_name == "amb_plaza", "unknown biome falls back to plaza ambience")
 
+	# Behaviour trees (data/behaviours.json; LimboAI when installed)
+	var CBT := preload("res://scripts/creatures/creature_bt.gd")
+	var tr: Dictionary = CBT.trees()
+	check(tr.has("tame") and tr.has("wild_aggressive") and tr.has("wild_skittish") and tr.has("wild_territorial") and tr.has("wild_passive"), "behaviour trees load (%d)" % tr.size())
+	var bt_ids := {}
+	for sid in GameData.species:
+		bt_ids[GameData.species[sid].get("temperament", "passive")] = sid
+	var bt_cases := [["aggressive", 15.0, Creature.State.CHASE], ["skittish", 10.0, Creature.State.FLEE], ["territorial", 5.0, Creature.State.CHASE], ["passive", 5.0, Creature.State.WANDER]]
+	var bt_ok := true
+	var bt_msg := ""
+	var pc0: Node3D = p.combat_target
+	for case in bt_cases:
+		if not bt_ids.has(case[0]):
+			continue
+		var w := Creature.new()
+		w.setup(bt_ids[case[0]], 5)
+		main.spawner.add_child(w)
+		w.global_position = p.global_position + Vector3(case[1], 0.5, 0)
+		w._decide()
+		if w.state != case[2] or (case[2] != Creature.State.WANDER and w.target != p):
+			bt_ok = false
+			bt_msg += " %s->%d" % [case[0], w.state]
+		if case[0] == "skittish":
+			w.global_position = p.global_position + Vector3(80, 0.5, 0)
+			w._decide()
+			if w.state != Creature.State.WANDER:
+				bt_ok = false
+				bt_msg += " flee-not-ended"
+		w.queue_free()
+	check(bt_ok, "wild trees: aggressive/territorial chase, skittish flees then calms, passive wanders%s" % bt_msg)
+	var foe := Creature.new()
+	foe.setup(bt_ids.get("aggressive", "thornmaw"), 5)
+	main.spawner.add_child(foe)
+	foe.global_position = p.global_position + Vector3(0, 0.5, 12)
+	var guard_t := _make_tame("sporeback", true, p.global_position + Vector3(3, 0.5, 0))
+	guard_t.state = Creature.State.FOLLOW
+	p.combat_target = foe
+	guard_t._decide()
+	check(guard_t.target == foe, "tame tree: follower defends against the player's foe")
+	foe.queue_free()
+	await frames(1)
+	guard_t._decide()
+	check(guard_t.target == null, "tame tree: drops a target that is gone")
+	p.combat_target = pc0
+	if CBT.limbo_available():
+		check(guard_t.bt_player != null and guard_t.bt_player.get_meta("tree") == "tame" and guard_t.bt_player.get("behavior_tree") != null, "LimboAI BTPlayer runs the tame tree")
+	else:
+		check(guard_t.bt_player == null, "built-in tree runner used (LimboAI not installed)")
+	GameState.tames.erase(guard_t)
+	guard_t.queue_free()
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
@@ -619,16 +670,21 @@ func run(m: Node) -> void:
 			var probe := floor_hit + Vector3(0.5, -0.5, 0.5)
 			var before_sdf: float = uc.sdf_at(probe)
 			var stone_before := GameState.count("stone")
-			for wi in 300:   # wait until the block is loaded and editable
-				if uc.can_edit(floor_hit, 2.5):
+			var carved := false
+			for attempt in 5:   # wait for an editable block, dig, wait for the async edit
+				for wi in 300:
+					if uc.can_edit(floor_hit, 2.5):
+						break
+					await frames(1)
+				uc.dig(floor_hit, 2.5)
+				for wi in 60:
+					await frames(1)
+					if uc.sdf_at(probe) > before_sdf:
+						carved = true
+						break
+				if carved:
 					break
-				await frames(1)
 			check(uc.can_edit(floor_hit, 2.5), "voxel area becomes editable")
-			uc.dig(floor_hit, 2.5)
-			for wi in 120:   # voxel edits apply asynchronously; wait until the SDF changes
-				await frames(1)
-				if uc.sdf_at(probe) > before_sdf:
-					break
 			check(uc.sdf_at(probe) > before_sdf, "digging carves voxels (sdf %.2f -> %.2f)" % [before_sdf, uc.sdf_at(probe)])
 			check(GameState.count("stone") > stone_before, "digging yields stone")
 		uc.leave(p)

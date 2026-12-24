@@ -147,7 +147,7 @@ func can_edit(at: Vector3, radius: float = 1.8) -> bool:
 		return false
 	if not tool.has_method("is_area_editable"):
 		return true
-	var r := Vector3.ONE * (radius + 1.0)
+	var r := Vector3.ONE * (radius + 4.0)   # do_sphere touches a padded area around the sphere
 	return bool(tool.call("is_area_editable", AABB(at - r, r * 2.0)))
 
 

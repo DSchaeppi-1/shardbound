@@ -8,6 +8,8 @@ extends CharacterBody3D
 ## pairs of opposite sex with breeding enabled (H) produce a baby whose stats
 ## inherit from either parent with a chance of mutation.
 
+const CreatureBT := preload("res://scripts/creatures/creature_bt.gd")
+
 enum State { WANDER, FLEE, CHASE, UNCONSCIOUS, FOLLOW, STAY, DEAD }
 
 const STATS := ["hp", "damage", "speed", "carry"]
@@ -54,6 +56,7 @@ var target: Node3D = null
 var _wander_goal := Vector3.ZERO
 var _think := 0.0
 var _call_cd := randf_range(5.0, 40.0)
+var bt_player: Node = null           # LimboAI BTPlayer when the extension is installed
 var _attack_cd := 0.0
 var _hurt_flash := 0.0
 var body: CreatureBody
@@ -217,42 +220,98 @@ func _player() -> Node3D:
 	return get_tree().get_first_node_in_group("player") as Node3D
 
 
+## One think step: run this creature's behaviour tree (data/behaviours.json).
 func _decide() -> void:
+	if CreatureBT.limbo_available():
+		var want := CreatureBT.tree_for(self)
+		if bt_player == null or bt_player.get_meta("tree") != want:
+			if bt_player:
+				bt_player.queue_free()
+			bt_player = CreatureBT.make_player(want)
+			bt_player.call("set_scene_root_hint", get_tree().current_scene if get_tree().current_scene else self)
+			add_child(bt_player)
+		bt_player.call("update", 0.4)
+	else:
+		CreatureBT.tick(self)
+
+
+# ------------------------------------------------------------------ behaviour-tree leaves
+# Conditions and actions used by data/behaviours.json. All return bool.
+
+func bt_in_state(s) -> bool:
+	return state == State.get(str(s), -1)
+
+
+func bt_set_state(s) -> bool:
+	state = State.get(str(s), State.WANDER)
+	return true
+
+
+func bt_no_target(_a = null) -> bool:
+	return target == null
+
+
+func bt_target_invalid(r) -> bool:
+	return target == null or not is_instance_valid(target) or target.get("state") == State.DEAD \
+		or global_position.distance_to(target.global_position) > float(r)
+
+
+func bt_drop_target(_a = null) -> bool:
+	target = null
+	return true
+
+
+func _player_dist() -> float:
 	var p := _player()
-	if tamed:
-		if target and (not is_instance_valid(target) or target.get("state") == State.DEAD or global_position.distance_to(target.global_position) > 40.0):
-			target = null
-		if state == State.FOLLOW and target == null and p:
-			var pt = p.get("combat_target")
-			if pt and is_instance_valid(pt) and pt != self and pt.global_position.distance_to(global_position) < 30.0:
-				target = pt
-		return
-	var temper: String = def.get("temperament", "passive")
-	var d := global_position.distance_to(p.global_position) if p else 9999.0
-	# Idle calls: wild creatures within earshot vocalise every 8-20 s.
+	return global_position.distance_to(p.global_position) if p else 9999.0
+
+
+func bt_player_within(r) -> bool:
+	return _player_dist() < float(r)
+
+
+func bt_player_beyond(r) -> bool:
+	return _player_dist() > float(r)
+
+
+func bt_flee_player(_a = null) -> bool:
+	state = State.FLEE
+	target = _player()
+	return true
+
+
+func bt_chase_player(_a = null) -> bool:
+	state = State.CHASE
+	target = _player()
+	Sound.call_for(self, "aggro")
+	return true
+
+
+func bt_adopt_owner_foe(r) -> bool:
+	var p := _player()
+	if p == null:
+		return false
+	var pt = p.get("combat_target")
+	if pt and is_instance_valid(pt) and pt != self and pt.global_position.distance_to(global_position) < float(r):
+		target = pt
+		return true
+	return false
+
+
+func bt_wander(r) -> bool:
+	if _wander_goal == Vector3.ZERO or global_position.distance_to(_wander_goal) < 2.0 or randf() < 0.03:
+		var rr := float(r)
+		_wander_goal = global_position + Vector3(randf_range(-rr, rr), 0, randf_range(-rr, rr))
+	return true
+
+
+## Wild creatures within earshot vocalise every 8-20 s.
+func bt_idle_call(r) -> bool:
 	_call_cd -= 0.4
-	if _call_cd <= 0.0 and d < 60.0:
+	if _call_cd <= 0.0 and _player_dist() < float(r):
 		_call_cd = randf_range(20.0, 50.0)   # in think ticks (~0.4 s)
 		Sound.call_for(self)
-	match state:
-		State.WANDER:
-			if temper == "skittish" and d < 14.0:
-				state = State.FLEE
-				target = p
-			elif temper == "aggressive" and d < 24.0 or temper == "territorial" and d < 9.0:
-				state = State.CHASE
-				target = p
-				Sound.call_for(self, "aggro")
-			elif _wander_goal == Vector3.ZERO or global_position.distance_to(_wander_goal) < 2.0 or randf() < 0.03:
-				var off := Vector3(randf_range(-25, 25), 0, randf_range(-25, 25))
-				_wander_goal = global_position + off
-		State.FLEE:
-			if d > 40.0:
-				state = State.WANDER
-		State.CHASE:
-			if target == null or not is_instance_valid(target) or global_position.distance_to(target.global_position) > 45.0:
-				state = State.WANDER
-				target = null
+	return true
 
 
 func _desired_velocity() -> Vector3:
