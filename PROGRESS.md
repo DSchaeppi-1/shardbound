@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4, M5 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 125/125 smoke checks (131/131 on voxel build).
+**Status:** M1, M4, M5, M6 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 133/133 smoke checks (139/139 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "125 passed, 0 failed" (131 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "133 passed, 0 failed" (139 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "131 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "139 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -72,11 +72,21 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Boss arenas (hand-authored), raid loot tables, aethersteel tier unlocks — `data/arenas.json` (10 layouts, 208 cover props, flattened floors, barrier seals the fight), `data/loot.json` + Guardian Cache (`scripts/boss/loot_cache.gd`, trophies on first kill), aethersteel tier + recipe need 1 guardian kill
 - [x] Boss camera framing (`scripts/player/boss_camera.gd`): during a guardian fight the camera pulls back with distance + boss size (9-28 m), widens FOV to 78 and eases yaw toward the boss unless the player moved the mouse in the last 0.8 s; restores afterwards. With optional Phantom Camera (v0.12.1.1, MIT, fetched by `tools/fetch_addons.sh`, git-ignored) a group-follow PhantomCamera3D takes the view and is torn down after the fight. Verified both ways in the cloud
 
-### M6 — Polish
+### M6 — Polish ✅
 - [x] Settings menu + key rebinding: `Settings` autoload (user://settings.cfg) with Master/Music/SFX/Ambience bus volumes, mouse sensitivity, invert Y, FOV, sun shadows; F2 panel with sliders and click-to-rebind for 23 actions (a key moves off its old action), reset to defaults
 - [x] Audio (`scripts/autoload/sound.gd`, all procedural - no CC0 audio host is reachable): 21 sounds synthesised at startup (hits, wood/stone harvest, build, UI, tame/level-up arpeggios, spell cast, nova, boss boom), creature calls by body type (growl / chirp / hoot) pitched by size with idle + aggro calls, 6 looping biome ambiences (wind + birds / frogs / rumble / hum + bells / cave drips) crossfading on district change; pooled 3D players on the SFX bus. Real recordings can replace any sound: drop `assets/audio/<name>.ogg|wav`
 - [x] Behaviour trees for creatures: `data/behaviours.json` (tame + 4 wild temperaments; sel/seq/ok/not/ref + `bt_*` leaf methods on Creature) replaces the hard-coded state switch. Built-in runner (`scripts/creatures/creature_bt.gd`) by default; with LimboAI (v1.8.1 GDExtension, MIT, built for 4.6 and loading in 4.7.2, fetched by `tools/fetch_addons.sh`, git-ignored) the same JSON becomes a LimboAI BehaviorTree in a MANUAL BTPlayer. Verified both ways in the cloud
-- [ ] Optional co-op (Nakama or Godot high-level multiplayer)
+- [x] Optional co-op (`scripts/net/coop.gd`, Godot ENet high-level multiplayer, no addon): host / join from the F3 panel or `-- --host [port]` / `-- --join <addr> [port]`; joiner gets the host's seed, time of day and all structures; builds, demolitions and door states sync both ways; 15 Hz poses drive name-tagged avatars. Creatures, loot and quests stay per-player (see M7). Tested in-process with a second SceneMultiplayer branch over real ENet on localhost
+
+### M7 — AAA look & feel (added S12)
+- [ ] Sky + lighting pass: procedural sky shader with day/night gradient + sun disc + stars, AgX tonemap, SSAO/SSIL, glow, volumetric fog tuned per biome
+- [ ] Water: lakes/rivers at terrain low points with a water shader (depth fade, foam line, normal-map waves, refraction)
+- [ ] Foliage: wind-swaying grass MultiMesh rings around the player; vertex-shader sway for trees/bushes
+- [ ] Creature animation polish: foot planting on slopes, breathing idle, head look-at toward the player/target, landing squash
+- [ ] Combat feel: floating damage numbers, short hit-stop, directional hurt flash, death dissolve shader
+- [ ] UI polish: shared Theme (StyleBoxFlat panels, fonts), item icons, compass bar with quest/boss markers, minimap
+- [ ] Performance pass: visibility ranges / LOD for scatter + buildings, profile a city district, keep 60 fps budget notes
+- [ ] Co-op depth: host-authoritative wild creatures and tames (sync spawn, pose, death)
 
 ## Session log
 - **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots (tour hero invulnerable; tweak lighting in main.gd `_build_environment`).
@@ -93,4 +103,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S9 (2026-12-23):** fixed the flaky voxel dig check (waits up to 120 frames for the async edit; 3/3 clean runs). M6 settings menu + key rebinding (9 new smoke checks). Real dig-flake cause: Voxel Tools drops edits on blocks not yet editable - `undercroft.can_edit()` now gates dig (no loot for ignored edits), test waits for it (4/4 clean).
 - **S10 (2026-12-24):** both builds green; M6 procedural audio (6 new smoke checks). Fixed a 21-AudioStreamWAV leak at exit on the voxel build (Sound.shutdown before quit). One unexplained single failure in 7 voxel runs (not captured; 6 later runs clean) - watch for it.
 - **S11 (2026-12-24):** both builds green; M6 behaviour trees + LimboAI bridge (5 new smoke checks). Dig flake round 3: do_sphere pads its area, so `can_edit` margin is now radius+4 and the test retries the dig (5/5 voxel runs clean, no 'Area not editable').
-- **Next session starts at:** M6 "Optional co-op (Nakama or Godot high-level multiplayer)" - note: no allowed host serves CC0 audio (kenney.nl refuses automated downloads, Poly Haven/ambientCG have none), so either synthesize sounds procedurally (AudioStreamGenerator / baked WAVs from a tools/ script) or do the settings menu + key rebinding part first (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S12 (2026-12-24):** both builds green; M6 co-op (8 new smoke checks). M6 complete; added M7 (AAA look & feel).
+- **Next session starts at:** M7 first item "Sky + lighting pass" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

@@ -9,7 +9,7 @@ const KEYS := {
 	"eat": [KEY_X], "tame_follow": [KEY_G], "tame_breed": [KEY_H], "tame_load": [KEY_V], "tame_unload": [KEY_U],
 	"build_mode": [KEY_B], "build_next": [KEY_BRACKETRIGHT], "build_prev": [KEY_BRACKETLEFT],
 	"build_rotate": [KEY_R], "build_tier": [KEY_T],
-	"craft_menu": [KEY_C], "quest_log": [KEY_J], "help": [KEY_F1], "settings_menu": [KEY_F2],
+	"craft_menu": [KEY_C], "quest_log": [KEY_J], "help": [KEY_F1], "settings_menu": [KEY_F2], "coop_menu": [KEY_F3],
 	"save": [KEY_F5], "load": [KEY_F9], "toggle_mouse": [KEY_TAB, KEY_ESCAPE],
 	"slot_1": [KEY_1], "slot_2": [KEY_2], "slot_3": [KEY_3], "slot_4": [KEY_4], "slot_5": [KEY_5], "slot_6": [KEY_6],
 }

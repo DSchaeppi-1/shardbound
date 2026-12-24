@@ -418,6 +418,65 @@ func run(m: Node) -> void:
 	GameState.tames.erase(guard_t)
 	guard_t.queue_free()
 
+	# Co-op: a second peer in its own multiplayer branch of this process, over real ENet on localhost
+	var hc: Node = main.coop
+	var sim := Node.new()
+	sim.name = "CoopSim"
+	get_tree().root.add_child(sim)
+	get_tree().set_multiplayer(SceneMultiplayer.new(), sim.get_path())
+	var sim_main := Node.new()
+	sim_main.name = main.name   # same relative path as the host's Coop node
+	sim.add_child(sim_main)
+	var cc: Node = preload("res://scripts/net/coop.gd").new()
+	cc.name = "Coop"
+	cc.apply_world = false
+	sim_main.add_child(cc)
+	check(hc.host(24690) == OK and hc.is_host(), "co-op host starts (ENet)")
+	cc.join("127.0.0.1", 24690)
+	for i in 400:
+		if cc.welcomed:
+			break
+		await frames(1)
+	check(cc.welcomed and cc.received_pieces == GameState.structures.size(), "joiner receives the host's world (%d structures)" % cc.received_pieces)
+	cc.send_pose(p.global_position + Vector3(4, 0, 0), 1.0)
+	for i in 120:
+		if hc.avatars.size() > 0:
+			break
+		await frames(1)
+	check(hc.avatars.size() == 1, "remote Riftwalker shows up as an avatar")
+	var cp_slot := "7777,7777,0,floor"
+	var cp: Dictionary = {"piece": "foundation", "tier": "wood", "cell": [7777, 7777], "level": 0, "slot": cp_slot, "hp": 900.0,
+		"origin": [p.global_position.x + 30.0, p.global_position.y, p.global_position.z], "basis": [1, 0, 0, 0, 1, 0, 0, 0, 1]}
+	var n_struct := GameState.structures.size()
+	cc.send_piece(cp)
+	for i in 120:
+		if GameState.structures.size() > n_struct:
+			break
+		await frames(1)
+	check(GameState.structures.size() == n_struct + 1 and BS.occupied.has(cp_slot), "a piece built by the other player appears")
+	cc.send_remove(cp_slot)
+	for i in 120:
+		if not BS.occupied.has(cp_slot):
+			break
+		await frames(1)
+	check(not BS.occupied.has(cp_slot), "a piece demolished by the other player disappears")
+	var got0: int = cc.received_pieces
+	hc.send_piece(GameState.structures[0].to_save())
+	for i in 120:
+		if cc.received_pieces > got0:
+			break
+		await frames(1)
+	check(cc.received_pieces == got0 + 1, "host builds reach the other player")
+	cc.leave()
+	for i in 200:
+		if hc.avatars.is_empty():
+			break
+		await frames(1)
+	check(hc.avatars.is_empty(), "avatar removed when the other player leaves")
+	hc.leave()
+	check(not hc.online(), "host goes back offline")
+	sim.queue_free()
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

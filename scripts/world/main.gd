@@ -12,6 +12,7 @@ var sun: DirectionalLight3D
 var streamer: Node3D
 var spawner: Node3D
 var keeper: Node
+var coop: Node
 var nav: Node3D
 var undercroft: Node3D = null
 var hud: CanvasLayer
@@ -45,6 +46,10 @@ func _ready() -> void:
 	keeper.name = "BaseKeeper"
 	keeper.spawner = spawner
 	add_child(keeper)
+	coop = preload("res://scripts/net/coop.gd").new()
+	coop.name = "Coop"
+	coop.world = self
+	add_child(coop)
 	hud = preload("res://scripts/ui/hud.gd").new()
 	add_child(hud)
 	hud.start_game.connect(_start)
@@ -88,6 +93,15 @@ func _start(walker_id: String, cont: bool) -> void:
 	keeper.player = player
 	Settings.apply()
 	Sound.set_ambience("plaza")
+	coop.local_player = player
+	coop.display_name = GameState.walker().get("name", "Riftwalker")
+	var args := OS.get_cmdline_user_args()
+	if "--host" in args:
+		var i := args.find("--host")
+		coop.host(int(args[i + 1]) if args.size() > i + 1 and args[i + 1].is_valid_int() else coop.PORT)
+	elif "--join" in args and args.size() > args.find("--join") + 1:
+		var j := args.find("--join")
+		coop.join(args[j + 1], int(args[j + 2]) if args.size() > j + 2 and args[j + 2].is_valid_int() else coop.PORT)
 	nav.target = player
 	if cont:
 		_restore_world(save)
@@ -102,17 +116,7 @@ func _restore_world(save: Dictionary) -> void:
 	var BS := preload("res://scripts/player/building_system.gd")
 	BS.clear_all()
 	for s in save.get("structures", []):
-		var o: Array = s["origin"]
-		var b: Array = s["basis"]
-		var xf := Transform3D(Basis(Vector3(b[0], b[1], b[2]), Vector3(b[3], b[4], b[5]), Vector3(b[6], b[7], b[8])), Vector3(o[0], o[1], o[2]))
-		var c: Array = s["cell"]
-		var bp: Node = BS.spawn_piece(self, s["piece"], s["tier"], xf, Vector2i(int(c[0]), int(c[1])), int(s["level"]), s["slot"])
-		bp.hp = float(s.get("hp", bp.max_hp))
-		bp.idle = float(s.get("idle", 0.0))
-		if s.get("open", false):
-			bp.set_open(true, true)
-		for k in s.get("stock", {}):
-			bp.stock[k] = int(s["stock"][k])
+		spawn_saved_piece(s)
 	for t in GameState.tames:
 		if is_instance_valid(t):
 			t.queue_free()
@@ -301,3 +305,20 @@ func _place_guild_sites() -> void:
 		altar.setup(g)
 		altar.global_position = ap
 		altars.append(altar)
+
+
+## Rebuild one structure from its to_save() dictionary (save/load and co-op sync).
+func spawn_saved_piece(s: Dictionary) -> Node:
+	var BS := preload("res://scripts/player/building_system.gd")
+	var o: Array = s["origin"]
+	var b: Array = s["basis"]
+	var xf := Transform3D(Basis(Vector3(b[0], b[1], b[2]), Vector3(b[3], b[4], b[5]), Vector3(b[6], b[7], b[8])), Vector3(o[0], o[1], o[2]))
+	var c: Array = s["cell"]
+	var bp: Node = BS.spawn_piece(self, s["piece"], s["tier"], xf, Vector2i(int(c[0]), int(c[1])), int(s["level"]), s["slot"])
+	bp.hp = float(s.get("hp", bp.max_hp))
+	bp.idle = float(s.get("idle", 0.0))
+	if s.get("open", false):
+		bp.set_open(true, true)
+	for k in s.get("stock", {}):
+		bp.stock[k] = int(s["stock"][k])
+	return bp

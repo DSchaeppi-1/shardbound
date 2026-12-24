@@ -189,6 +189,9 @@ func place() -> void:
 	var bp := spawn_piece(player.get_tree().current_scene, pid, tier(), _place_xform,
 		_place_info["cell"], _place_info["level"], _place_info["slot"])
 	FX.play("build", bp.global_position, 1.0)
+	var coop := player.get_tree().get_first_node_in_group("coop")
+	if coop:
+		coop.send_piece(bp.to_save())
 	GameState.gain_xp(4)
 	GameState.notify("build", pid)
 	Events.structure_built.emit(pid, tier())
@@ -218,6 +221,9 @@ func demolish() -> void:
 		var c := cost_for(bp.piece_id, bp.tier_id)
 		for k in c:
 			GameState.add_item(k, int(c[k]) / 2, true)
+		var coop := player.get_tree().get_first_node_in_group("coop")
+		if coop:
+			coop.send_remove(bp.slot)
 		remove_piece(bp)
 		Events.say("Demolished %s" % bp.piece_id)
 
