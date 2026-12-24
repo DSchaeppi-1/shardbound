@@ -8,6 +8,8 @@ extends Node3D
 const DAY_LENGTH := 1200.0   # seconds per full day
 
 var env: Environment
+var sky_mat: ShaderMaterial
+var lighting: Dictionary = {}
 var sun: DirectionalLight3D
 var streamer: Node3D
 var spawner: Node3D
@@ -155,12 +157,11 @@ func _build_environment() -> void:
 	var we := WorldEnvironment.new()
 	env = Environment.new()
 	var sky := Sky.new()
-	var sm := ProceduralSkyMaterial.new()
-	sm.sky_top_color = Color(0.25, 0.45, 0.85)
-	sm.sky_horizon_color = Color(0.62, 0.70, 0.82)
-	sm.sky_energy_multiplier = 1.0
-	sm.ground_horizon_color = Color(0.5, 0.5, 0.5)
-	sky.sky_material = sm
+	sky_mat = ShaderMaterial.new()
+	sky_mat.shader = load("res://assets/shaders/sky.gdshader")
+	sky_mat.set_shader_parameter("cloud_cover", 0.4)
+	sky.sky_material = sky_mat
+	sky.radiance_size = Sky.RADIANCE_SIZE_128
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
@@ -170,10 +171,22 @@ func _build_environment() -> void:
 	env.fog_enabled = true
 	env.fog_density = 0.0009
 	env.fog_light_color = Color(0.7, 0.75, 0.85)
+	env.fog_sky_affect = 0.25            # keep the sky gradient + clouds readable through fog
 	env.ssao_enabled = true
+	env.ssao_intensity = 1.6
+	env.ssil_enabled = true            # Forward+ only; ignored by Compatibility
 	env.glow_enabled = true
-	env.glow_intensity = 0.3
-	env.glow_hdr_threshold = 1.5
+	env.glow_intensity = 0.35
+	env.glow_bloom = 0.05
+	env.glow_hdr_threshold = 1.2
+	env.volumetric_fog_enabled = true  # Forward+ only
+	env.volumetric_fog_density = 0.004
+	env.volumetric_fog_albedo = Color(0.85, 0.88, 0.95)
+	env.volumetric_fog_anisotropy = 0.6
+	env.volumetric_fog_length = 120.0
+	env.adjustment_enabled = true
+	env.adjustment_saturation = 1.08
+	env.adjustment_contrast = 1.04
 	we.environment = env
 	add_child(we)
 	sun = DirectionalLight3D.new()
@@ -191,7 +204,12 @@ func _update_sun() -> void:
 	sun.light_energy = lerpf(0.05, 1.1, day)
 	sun.light_color = Color(1.0, 0.75, 0.55).lerp(Color(1, 0.97, 0.92), day)
 	env.ambient_light_energy = lerpf(0.12, 0.45, day)
-	env.background_energy_multiplier = lerpf(0.08, 1.0, day)
+	env.background_energy_multiplier = lerpf(0.35, 1.0, day)
+	if sky_mat:
+		sky_mat.set_shader_parameter("day", day)
+		# Sunset peaks while the sun is near the horizon (sin(angle) ~ 0, either side).
+		sky_mat.set_shader_parameter("sunset", clampf(1.0 - absf(sin(angle)) * 4.0, 0.0, 1.0))
+	env.volumetric_fog_albedo = Color(0.85, 0.88, 0.95).lerp(Color(0.25, 0.28, 0.4), 1.0 - day)
 	if player and player.in_undercroft:
 		# Underground: only the glowing fungus lights the Undercroft.
 		sun.light_energy = 0.02
@@ -199,13 +217,38 @@ func _update_sun() -> void:
 		env.background_energy_multiplier = 0.02
 
 
+func cloud_cover() -> float:
+	var v = sky_mat.get_shader_parameter("cloud_cover") if sky_mat else null
+	return float(v) if v != null else 0.4
+
+
+func lighting_profile(biome: String) -> Dictionary:
+	if lighting.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/lighting.json"))
+		lighting = d if d is Dictionary else {}
+	var base: Dictionary = lighting.get("default", {}).duplicate()
+	base.merge(lighting.get(biome, {}), true)
+	return base
+
+
 func _on_district(g: Dictionary) -> void:
 	var col := Color(0.7, 0.75, 0.85)
+	var prof := lighting_profile("plaza" if g.is_empty() else str(g.get("biome", "default")))
 	if not g.is_empty():
 		var t: Array = g["tint"]
 		col = col.lerp(Color(t[0], t[1], t[2]), 0.5)
-	var tw := create_tween()
+	if prof.has("fog_color"):
+		var fc: Array = prof["fog_color"]
+		col = col.lerp(Color(fc[0], fc[1], fc[2]), 0.6)
+	if player and player.in_undercroft:
+		return   # the Undercroft sets its own fog
+	var tw := create_tween().set_parallel(true)
 	tw.tween_property(env, "fog_light_color", col, 3.0)
+	tw.tween_property(env, "fog_density", float(prof.get("fog_density", 0.0009)), 3.0)
+	tw.tween_property(env, "volumetric_fog_density", float(prof.get("volumetric", 0.004)), 3.0)
+	if sky_mat:
+		tw.tween_method(func(v: float): sky_mat.set_shader_parameter("cloud_cover", v),
+			cloud_cover(), float(prof.get("clouds", 0.4)), 3.0)
 
 
 # ------------------------------------------------------------------ terrain addons
