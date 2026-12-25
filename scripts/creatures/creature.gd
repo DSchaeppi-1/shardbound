@@ -425,13 +425,14 @@ func _attack_or_chase(spd: float) -> Vector3:
 func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
 	if state == State.DEAD:
 		return
+	var dealt := minf(amount, maxf(hp, 0.0))   # numbers show real damage, not overkill
 	hp -= amount
 	torpor += torpor_amount
 	body.flash(true)
 	_hurt_flash = 0.12
 	var top := global_position + Vector3.UP * (2.0 * float(def.get("size", 1.0)) + 0.6)
 	if amount >= 0.5:
-		FX.damage_number(top, amount, "crit" if amount >= max_hp * 0.2 else "deal")
+		FX.damage_number(top, dealt, "crit" if amount >= max_hp * 0.2 else "deal")
 	elif torpor_amount >= 0.5:
 		FX.damage_number(top, torpor_amount, "torpor")
 	if attacker and attacker.is_in_group("player") and amount >= 1.0:

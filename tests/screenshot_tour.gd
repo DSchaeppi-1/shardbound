@@ -61,6 +61,41 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("undercroft.png"))
 		print("saved undercroft")
 		main.undercroft.leave(p)
+	# Combat feel shot: damage numbers, a dissolving creature, hurt flash.
+	if only == "" or only.split(",").has("combat"):
+		var cpos := _dry(GameData.district_center(7, 360.0))
+		cpos.y = GameData.height(cpos.x, cpos.z) + 2.0
+		main.streamer.ensure_loaded(cpos)
+		p.global_position = cpos
+		p._yaw = 0.0
+		p._pitch = -0.25
+		p.spring.spring_length = 9.0
+		for i in 20:
+			await get_tree().process_frame
+		var fwd: Vector3 = -p.camera.global_transform.basis.z
+		fwd.y = 0
+		fwd = fwd.normalized()
+		var victims: Array = []
+		for k in 2:
+			var c := Creature.new()
+			c.setup(["mosshulk", "thunder_strider"][k], 12)
+			main.spawner.add_child(c)
+			c.global_position = cpos + fwd * 7.0 + fwd.cross(Vector3.UP) * (k * 5.0 - 2.5)
+			c.set_physics_process(false)
+			victims.append(c)
+		for i in 10:
+			await get_tree().process_frame
+		FX.hit_stop_enabled = false
+		for i in 4:
+			victims[0].take_damage(14.0 + i * 9.0, 0.0, p)
+		victims[1].take_damage(1e6, 0.0, p)   # dissolving
+		p.take_damage(25.0, 0.0, victims[0])
+		GameState.health = GameState.max_health
+		for i in 3:   # software rendering is slow: numbers/dissolve last < 1 s
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("combat.png"))
+		print("saved combat")
+		FX.hit_stop_enabled = true
 	# Boss shot
 	if only != "" and not only.split(",").has("boss"):
 		get_tree().quit(0)
