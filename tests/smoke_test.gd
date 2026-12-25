@@ -891,6 +891,7 @@ func run(m: Node) -> void:
 	for f in failures:
 		print("FAILED: ", f)
 	Sound.shutdown()
+	await get_tree().create_timer(0.25).timeout   # let the audio thread release stopped playbacks
 	await frames(2)
 	get_tree().quit(0 if failures.is_empty() else 1)
 
