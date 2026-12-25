@@ -5,6 +5,9 @@ extends CanvasLayer
 
 const DialogueBridge := preload("res://scripts/npc/dialogue_bridge.gd")
 
+var hurt_rect: ColorRect
+var hurt_strength := 0.0
+
 signal start_game(riftwalker_id: String, continue_save: bool)
 
 var bars := {}
@@ -66,6 +69,14 @@ func _build() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
+	# Directional hurt flash (under everything else).
+	hurt_rect = ColorRect.new()
+	hurt_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hurt_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hm := ShaderMaterial.new()
+	hm.shader = load("res://assets/shaders/hurt_vignette.gdshader")
+	hurt_rect.material = hm
+	root.add_child(hurt_rect)
 	# Stats, top-left.
 	var stats := VBoxContainer.new()
 	stats.position = Vector2(16, 16)
@@ -166,6 +177,9 @@ Breeding: tame a male + female, press H on both, keep them close."""
 
 
 func _process(dt: float) -> void:
+	if hurt_rect:
+		hurt_strength = move_toward(hurt_strength, 0.0, dt * 1.8)
+		(hurt_rect.material as ShaderMaterial).set_shader_parameter("strength", hurt_strength)
 	level_label.text = "%s  -  Level %d" % [GameState.walker().get("name", "?"), GameState.level]
 	bars["health"].max_value = GameState.max_health
 	bars["health"].value = GameState.health
@@ -212,6 +226,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_panel("coop")
 	elif event.is_action_pressed("help"):
 		_set_help(help_label.text.length() < 20)
+
+
+## Flash the screen edge toward `dir` (screen space, y down).
+func hurt_flash(dir: Vector2, amount: float = 1.0) -> void:
+	hurt_strength = clampf(maxf(hurt_strength, amount), 0.0, 1.0)
+	(hurt_rect.material as ShaderMaterial).set_shader_parameter("dir", dir)
 
 
 func _on_message(text: String) -> void:

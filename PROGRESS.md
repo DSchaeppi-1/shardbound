@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4, M5, M6 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 153/153 smoke checks (159/159 on voxel build).
+**Status:** M1, M4, M5, M6 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 160/160 smoke checks (166/166 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "153 passed, 0 failed" (159 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "160 passed, 0 failed" (166 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "159 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "166 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -83,7 +83,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Water + lava: per-biome fluid levels in `data/water.json` (jungle lakes, swamp marsh, volcanic lava pools); a chunk gets a surface plane when its terrain dips below the level; `water.gdshader` (scrolling procedural normal maps, depth-faded shallow→deep colour via the depth texture with per-renderer NDC, thin shore foam, gentle vertex waves) and `lava.gdshader` (flowing emissive cracks over dark crust); wading = 55 % speed, no sprint/jump; lava burns (dps). Screenshot tour gained `lake_jungle` + `lava_cinder` shore shots
 - [x] Foliage: `scripts/world/grass_field.gd` streams a 7x7 ring of 12 m grass patches (MultiMesh of tapered blades, district-tinted, skips water/lava/steep slopes, hidden in the Undercroft; walking queues new patches under a 5 ms/frame budget, ~1 patch per frame) with `grass.gdshader` (wind gusts, root-to-tip gradient, edge fade); canopies/bushes use `foliage_sway.gdshader` (per-instance phase + flutter). Densities and sway in `data/foliage.json`. verified in screenshots (S16), densities tuned + per-biome `grass_tint`
 - [x] Creature animation polish (`creature_body.gd` `_animate_extras`): breathing (torso scale, faster when moving), head look-at toward target / nearby player (clamped yaw/pitch, smoothed), body pitch + roll lean from the terrain slope under the creature (sampled each frame), landing squash on impact, tail sway; fixed the walk bob that slowly drifted the torso upward. Per-leg IK foot planting not done (lean only)
-- [ ] Combat feel: floating damage numbers, short hit-stop, directional hurt flash, death dissolve shader
+- [x] Combat feel: `FX.damage_number()` floating billboard numbers (deal / crit >= 20 % max HP / hurt / torpor / structure), `FX.hit_stop()` freeze-frame on player hits (Engine.time_scale 0.05 for 40-100 ms, 180 ms cooldown, restored in FX._process), directional red hurt vignette (`hurt_vignette.gdshader`, strongest toward the attacker), death dissolve (`dissolve.gdshader` noise cut with glowing edge, replaces the shrink tween). Not yet eyeballed in a screenshot (tour has no combat)
 - [ ] UI polish: shared Theme (StyleBoxFlat panels, fonts), item icons, compass bar with quest/boss markers, minimap
 - [ ] Performance pass: visibility ranges / LOD for scatter + buildings, profile a city district, keep 60 fps budget notes
 - [ ] Co-op depth: host-authoritative wild creatures and tames (sync spawn, pose, death)
@@ -108,4 +108,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S14 (2026-12-25):** both builds green; M7 water + lava (4 new smoke checks), 2 new screenshots. Rivers not done (lakes/marsh/lava only) - could be a later item.
 - **S15 (2026-12-25):** both builds green; M7 foliage (5 new smoke checks). Screenshot tour crashed with `Illegal instruction` inside Mesa llvmpipe on this container (also on the previous commit, so not caused by the change; LP_NATIVE_VECTOR_WIDTH=128 aborts, softpipe too slow) - grass not visually verified yet. One unreproduced exit-time leak warning (20 objects) in 1 of 5 runs.
 - **S16 (2026-12-25):** both builds green; screenshots work again (llvmpipe crash was transient). Grass verified + tuned (jungle 400 / swamp 260 / plaza 70 blades per patch, plaza/city tint), tour spots now step off lakes/lava, all 8 screenshots refreshed. Full tour now exceeds 10 min - shoot in batches (`--shots <dir> a,b`). M7 creature animation polish (6 new smoke checks). Exit-leak warning (20 objects) traced with --verbose to AudioStreamPlaybackWAV/AudioStreamWAV still queued in the audio thread at quit; smoke test now waits 0.25 s after Sound.shutdown() (4/4 clean).
-- **Next session starts at:** M7 "Combat feel: floating damage numbers, hit-stop, hurt flash, death dissolve" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S17 (2026-12-25):** both builds green; M7 combat feel (7 new smoke checks).
+- **Next session starts at:** M7 "UI polish: shared Theme, item icons, compass, minimap" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

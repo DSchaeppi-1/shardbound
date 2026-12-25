@@ -53,6 +53,8 @@ func add_shake(amount: float) -> void:
 
 
 func _process(dt: float) -> void:
+	if Engine.time_scale < 1.0 and Time.get_ticks_msec() >= _hit_stop_until:
+		Engine.time_scale = 1.0
 	shake = maxf(0.0, shake - dt * 2.5)
 
 
@@ -176,3 +178,70 @@ func _fallback(fx_name: String, where: Vector3, scale: float) -> void:
 	p.global_position = where
 	p.emitting = true
 	get_tree().create_timer(p.lifetime + 0.5).timeout.connect(p.queue_free)
+
+
+# ------------------------------------------------------------------ combat feel
+
+const HIT_STOP_COOLDOWN := 0.18
+var hit_stop_enabled := true
+var _hit_stop_until := 0
+var _hit_stop_ready := 0
+var _dissolve_noise: NoiseTexture2D = null
+
+
+## Floating number that rises and fades. kind: "deal" (white), "crit" (gold),
+## "hurt" (red), "heal" (green), "torpor" (purple), "struct" (grey).
+func damage_number(where: Vector3, amount: float, kind: String = "deal") -> Label3D:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null or amount < 0.5:
+		return null
+	var cols := {"deal": Color(1, 1, 1), "crit": Color(1.0, 0.85, 0.25), "hurt": Color(1.0, 0.35, 0.3),
+		"heal": Color(0.45, 1.0, 0.5), "torpor": Color(0.75, 0.5, 1.0), "struct": Color(0.8, 0.8, 0.8)}
+	var l := Label3D.new()
+	l.text = str(int(round(amount)))
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.no_depth_test = true
+	l.fixed_size = true
+	l.pixel_size = 0.0012 if kind != "crit" else 0.0016
+	l.font_size = 40
+	l.outline_size = 10
+	l.modulate = cols.get(kind, Color.WHITE)
+	l.outline_modulate = Color(0, 0, 0, 0.8)
+	l.add_to_group("damage_number")
+	tree.current_scene.add_child(l)
+	l.global_position = where + Vector3(randf_range(-0.4, 0.4), 0.0, randf_range(-0.4, 0.4))
+	var tw := l.create_tween().set_parallel(true)
+	tw.tween_property(l, "global_position", l.global_position + Vector3(0, 1.6, 0), 0.9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tw.tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.35)
+	tw.chain().tween_callback(l.queue_free)
+	return l
+
+
+## Freeze-frame on a solid hit: Engine.time_scale drops for `ms` real milliseconds.
+## Rate-limited so flurries and AoE don't stutter. Returns true if it fired.
+func hit_stop(ms: int = 55, scale: float = 0.05) -> bool:
+	if not hit_stop_enabled:
+		return false
+	var now := Time.get_ticks_msec()
+	if now < _hit_stop_ready:
+		return false
+	_hit_stop_ready = now + int(HIT_STOP_COOLDOWN * 1000.0) + ms
+	_hit_stop_until = now + ms
+	Engine.time_scale = scale
+	return true
+
+
+func hit_stop_active() -> bool:
+	return Time.get_ticks_msec() < _hit_stop_until
+
+
+func dissolve_noise() -> NoiseTexture2D:
+	if _dissolve_noise == null:
+		_dissolve_noise = NoiseTexture2D.new()
+		var n := FastNoiseLite.new()
+		n.frequency = 0.08
+		_dissolve_noise.noise = n
+		_dissolve_noise.seamless = true
+		_dissolve_noise.width = 128
+		_dissolve_noise.height = 128
+	return _dissolve_noise

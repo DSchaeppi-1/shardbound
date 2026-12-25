@@ -623,6 +623,35 @@ func run(m: Node) -> void:
 	check(absf(slope_pitch) > 0.05, "terrain slope drives the body lean (%.2f)" % slope_pitch)
 	an.queue_free()
 
+	# Combat feel
+	var cf := Creature.new()
+	cf.setup("sporeback", 5)
+	main.spawner.add_child(cf)
+	cf.global_position = p.global_position + Vector3(0, 0.5, 25)
+	var dn0 := get_tree().get_nodes_in_group("damage_number").size()
+	FX._hit_stop_ready = 0
+	cf.take_damage(12.0, 0.0, p)
+	check(get_tree().get_nodes_in_group("damage_number").size() > dn0, "hits pop a floating damage number")
+	check(Engine.time_scale < 1.0 and FX.hit_stop_active(), "player hits trigger a hit-stop")
+	check(not FX.hit_stop(), "hit-stop is rate-limited")
+	await get_tree().create_timer(0.25, true, false, true).timeout   # real time
+	await frames(2)
+	check(is_equal_approx(Engine.time_scale, 1.0), "time scale restores after the hit-stop")
+	cf.take_damage(cf.max_hp * 2.0, 0.0, null)
+	var dm_ok := false
+	for mi in cf.body.find_children("*", "MeshInstance3D", true, false):
+		if (mi as MeshInstance3D).material_override is ShaderMaterial:
+			dm_ok = true
+	check(cf.body.has_meta("dissolving") and dm_ok, "dead creatures dissolve")
+	await frames(70)
+	check(not is_instance_valid(cf), "dissolved creature is freed")
+	var hs0: float = main.hud.hurt_strength
+	var cf_hp := GameState.health
+	p.take_damage(10.0, 0.0, null)
+	check(main.hud.hurt_strength > hs0 and main.hud.hurt_strength > 0.2, "taking damage flashes the screen edge")
+	GameState.health = cf_hp
+	p.slowed = 0.0
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

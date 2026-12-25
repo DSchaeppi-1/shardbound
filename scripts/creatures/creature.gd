@@ -429,6 +429,13 @@ func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
 	torpor += torpor_amount
 	body.flash(true)
 	_hurt_flash = 0.12
+	var top := global_position + Vector3.UP * (2.0 * float(def.get("size", 1.0)) + 0.6)
+	if amount >= 0.5:
+		FX.damage_number(top, amount, "crit" if amount >= max_hp * 0.2 else "deal")
+	elif torpor_amount >= 0.5:
+		FX.damage_number(top, torpor_amount, "torpor")
+	if attacker and attacker.is_in_group("player") and amount >= 1.0:
+		FX.hit_stop(40 + int(clampf(amount, 0.0, 60.0)))
 	if hp <= 0.0:
 		_die(attacker)
 		return
@@ -480,7 +487,8 @@ func _die(attacker: Node) -> void:
 		Events.say("Your %s has died." % display_name())
 	FX.play("hit", global_position + Vector3.UP, 1.5)
 	var tw := create_tween()
-	tw.tween_property(body, "scale", Vector3.ONE * 0.01, 0.6)
+	body.dissolve(0.9)
+	tw.tween_interval(0.95)
 	tw.tween_callback(queue_free)
 
 

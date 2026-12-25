@@ -237,3 +237,21 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 	if tail:
 		tail.rotation.y = _tail_base.y + sin(_phase * 0.8 + 1.0) * lerpf(0.12, 0.35, speed01)
 		tail.rotation.x = _tail_base.x + b * 0.04
+
+
+## Death: swap every part to the dissolve shader (keeping its colour) and burn it away.
+func dissolve(duration: float = 0.9) -> ShaderMaterial:
+	var dm := ShaderMaterial.new()
+	dm.shader = preload("res://assets/shaders/dissolve.gdshader")
+	dm.set_shader_parameter("noise_tex", FX.dissolve_noise())
+	dm.set_shader_parameter("albedo", _mat.albedo_color if _mat else Color(0.5, 0.5, 0.5))
+	var accent_dm := dm.duplicate() as ShaderMaterial
+	accent_dm.set_shader_parameter("albedo", _accent.albedo_color if _accent else Color(0.7, 0.7, 0.7))
+	for mi in find_children("*", "MeshInstance3D", true, false):
+		var src: Material = (mi as MeshInstance3D).material_override
+		(mi as MeshInstance3D).material_override = accent_dm if src == _accent else dm
+	var tw := create_tween().set_parallel(true)
+	tw.tween_method(func(v: float): dm.set_shader_parameter("progress", v), 0.0, 1.0, duration)
+	tw.tween_method(func(v: float): accent_dm.set_shader_parameter("progress", v), 0.0, 1.0, duration)
+	set_meta("dissolving", true)
+	return dm
