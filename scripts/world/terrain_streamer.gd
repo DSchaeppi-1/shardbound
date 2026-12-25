@@ -274,6 +274,17 @@ func _build_shared_meshes() -> void:
 			m.albedo_color = cols[k]
 		m.roughness = 0.9
 		_mats[k] = m
+	# Wind sway for canopies and bushes (data/foliage.json "sway").
+	var fd = JSON.parse_string(FileAccess.get_file_as_string("res://data/foliage.json"))
+	var sway: Dictionary = fd.get("sway", {}) if fd is Dictionary else {}
+	for k: String in sway:
+		if not cols.has(k):
+			continue
+		var sm := ShaderMaterial.new()
+		sm.shader = load("res://assets/shaders/foliage_sway.gdshader")
+		sm.set_shader_parameter("albedo", cols[k])
+		sm.set_shader_parameter("sway", float(sway[k]))
+		_mats[k] = sm
 	var cm := StandardMaterial3D.new()
 	cm.albedo_color = Color(0.4, 0.85, 1.0, 0.85)
 	cm.emission_enabled = true
@@ -307,7 +318,7 @@ func textured_mat(base: String, tint: Color, scale: float) -> StandardMaterial3D
 	return m
 
 
-func _mat(name: String) -> StandardMaterial3D:
+func _mat(name: String) -> Material:
 	return _mats[name]
 
 

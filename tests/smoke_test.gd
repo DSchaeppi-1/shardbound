@@ -543,6 +543,46 @@ func run(m: Node) -> void:
 	p._fluid_check(0.1)
 	GameState.health = hp0
 
+	# Foliage: grass ring + leaf sway
+	var gf: Node3D = main.grass
+	await frames(2)
+	check(gf.patches.size() == (2 * gf.RING + 1) * (2 * gf.RING + 1), "grass ring of %d patches around the player" % gf.patches.size())
+	var jg := GameData.district_center(1, 320.0)
+	for rr in [260.0, 300.0, 360.0, 420.0, 480.0, 540.0]:   # a mostly dry jungle spot (lakes have no grass)
+		var cand := GameData.district_center(1, rr)
+		var dry := 0
+		for sx in range(-36, 37, 12):
+			for sz in range(-36, 37, 12):
+				if GameData.fluid_at(cand.x + sx, cand.z + sz).is_empty():
+					dry += 1
+		if dry >= 45:
+			jg = cand
+			break
+	jg.y = GameData.height(jg.x, jg.z) + 1.0
+	var gp0 := p.global_position
+	p.global_position = jg
+	await frames(3)
+	var jungle_blades: int = gf.blade_count()
+	check(jungle_blades > 2000, "jungle grass streams in as the player moves (%d blades)" % jungle_blades)
+	var leaf_m: Material = main.streamer._mat("leaf")
+	check(leaf_m is ShaderMaterial and float((leaf_m as ShaderMaterial).get_shader_parameter("sway")) > 0.0 and main.streamer._mat("bark") is StandardMaterial3D, "canopies sway in the wind, bark stays solid")
+	var wet := 0
+	for k in gf.patches:
+		var mm: MultiMesh = gf.patches[k].multimesh
+		for i in mm.instance_count:
+			var o: Vector3 = mm.get_instance_transform(i).origin
+			if not GameData.fluid_at(o.x, o.z).is_empty():
+				wet += 1
+	check(wet == 0, "no grass grows in water or lava")
+	gf.max_built_per_frame = 0
+	p.global_position += Vector3(gf.PATCH, 0, 0)   # walk one patch: the new row of 7 is queued, not built in one frame
+	for i in 30:
+		await frames(1)
+	check(gf._queue.is_empty() and gf.patches.size() == (2 * gf.RING + 1) * (2 * gf.RING + 1) and gf.max_built_per_frame <= 3,
+		"walking fills the new grass row over several frames (max %d patches in one frame)" % gf.max_built_per_frame)
+	p.global_position = gp0
+	await frames(2)
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

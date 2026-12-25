@@ -14,6 +14,7 @@ var sun: DirectionalLight3D
 var streamer: Node3D
 var spawner: Node3D
 var keeper: Node
+var grass: Node3D
 var coop: Node
 var nav: Node3D
 var undercroft: Node3D = null
@@ -48,6 +49,9 @@ func _ready() -> void:
 	keeper.name = "BaseKeeper"
 	keeper.spawner = spawner
 	add_child(keeper)
+	grass = preload("res://scripts/world/grass_field.gd").new()
+	grass.name = "Grass"
+	add_child(grass)
 	coop = preload("res://scripts/net/coop.gd").new()
 	coop.name = "Coop"
 	coop.world = self
@@ -93,6 +97,7 @@ func _start(walker_id: String, cont: bool) -> void:
 	streamer.target = player
 	spawner.target = player
 	keeper.player = player
+	grass.player = player
 	Settings.apply()
 	Sound.set_ambience("plaza")
 	coop.local_player = player
