@@ -10,6 +10,19 @@ var wings: Array[Node3D] = []
 var head: Node3D
 var torso: MeshInstance3D
 var _phase := 0.0
+var tail: Node3D = null
+var look_at_world := Vector3.INF      # head turns toward this (Vector3.INF = look ahead)
+var ground_pitch := 0.0               # body lean from the terrain slope (radians)
+var ground_roll := 0.0
+var squash := 0.0                     # landing squash, decays to 0
+var _breath := 0.0
+var _torso_base := Vector3.ZERO
+var _torso_scale := Vector3.ONE
+var _head_base := Vector3.ZERO
+var _tail_base := Vector3.ZERO
+var _anim_ready := false
+const HEAD_YAW_MAX := 1.0             # ~57 degrees
+const HEAD_PITCH_MAX := 0.5
 var _mat: StandardMaterial3D
 var _accent: StandardMaterial3D
 
@@ -92,7 +105,7 @@ func _build_quad() -> void:
 		var sp := PrismMesh.new()
 		sp.size = Vector3(0.05, 0.3, 0.25)
 		_part(sp, _accent, Vector3(0, 1.48, 0.5 - i * 0.33))
-	var tail := _part(_capsule(0.12, 0.9), _mat, Vector3(0, 1.0, -1.1))
+	tail = _part(_capsule(0.12, 0.9), _mat, Vector3(0, 1.0, -1.1))
 	tail.rotation.x = PI / 2.6
 	for x in [-0.3, 0.3]:
 		for z in [0.55, -0.55]:
@@ -107,7 +120,7 @@ func _build_biped() -> void:
 	add_child(head)
 	_part(_sphere(0.28), _mat, Vector3.ZERO, head)
 	_part(_capsule(0.1, 0.45), _accent, Vector3(0, -0.05, 0.25), head).rotation.x = PI / 2
-	var tail := _part(_capsule(0.14, 1.3), _mat, Vector3(0, 1.3, -0.8))
+	tail = _part(_capsule(0.14, 1.3), _mat, Vector3(0, 1.3, -0.8))
 	tail.rotation.x = PI / 2.4
 	for x in [-0.25, 0.25]:
 		_leg(Vector3(x, 1.1, 0.0), 1.1, 0.14)
@@ -159,11 +172,29 @@ func _build_insect() -> void:
 
 
 ## speed01: 0 idle .. 1 full run; unconscious lays the body on its side.
+## Called by the creature after landing; impact = downward speed (m/s).
+func land(impact: float) -> void:
+	squash = maxf(squash, clampf(impact / 18.0, 0.0, 0.35))
+
+
+func _capture_rest() -> void:
+	_anim_ready = true
+	if torso:
+		_torso_base = torso.position
+		_torso_scale = torso.scale
+	if head:
+		_head_base = head.position
+	if tail:
+		_tail_base = tail.rotation
+
+
 func animate(dt: float, speed01: float, unconscious: bool, flying: bool) -> void:
+	if not _anim_ready:
+		_capture_rest()
+	_animate_extras(dt, speed01, unconscious, flying)
 	if unconscious:
 		rotation.z = lerpf(rotation.z, PI / 2, dt * 3.0)
 		return
-	rotation.z = lerpf(rotation.z, 0.0, dt * 5.0)
 	_phase += dt * (2.0 + speed01 * 10.0)
 	var swing := 0.15 + speed01 * 0.6
 	for i in legs.size():
@@ -175,7 +206,34 @@ func animate(dt: float, speed01: float, unconscious: bool, flying: bool) -> void
 		var side := -1.0 if i == 0 else 1.0
 		var flap := sin(_phase * (1.6 if flying else 0.4)) * (0.9 if flying else 0.1)
 		wings[i].rotation.z = side * (flap + (0.0 if flying else -0.9))
-	if head:
-		head.rotation.x = sin(_phase * 0.5) * 0.05
 	if torso:
-		torso.position.y += sin(_phase * 2.0) * 0.002 * speed01
+		torso.position.y = _torso_base.y + sin(_phase * 2.0) * 0.04 * speed01
+
+
+## Breathing, head look-at, slope lean, landing squash, tail sway.
+func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool) -> void:
+	_breath += dt * lerpf(1.6, 4.5, speed01)
+	var b := sin(_breath)
+	if torso:
+		var k := 1.0 + b * 0.025
+		var sq := 1.0 - squash
+		torso.scale = Vector3(_torso_scale.x * k * (1.0 + squash * 0.5), _torso_scale.y * k * sq, _torso_scale.z * k)
+	squash = move_toward(squash, 0.0, dt * 1.2)
+	# Lean into the slope (not while flying or knocked out).
+	var lean := 0.0 if (flying or unconscious) else 1.0
+	rotation.x = lerp_angle(rotation.x, ground_pitch * lean, clampf(dt * 6.0, 0.0, 1.0))
+	if not unconscious:
+		rotation.z = lerp_angle(rotation.z, ground_roll * lean, clampf(dt * 6.0, 0.0, 1.0))
+	position.y = lerpf(position.y, -squash * 0.4, clampf(dt * 10.0, 0.0, 1.0))
+	if head:
+		var yaw := 0.0
+		var pitch := sin(_phase * 0.5) * 0.05 + b * 0.02
+		if look_at_world != Vector3.INF and not unconscious:
+			var local: Vector3 = (head.get_parent() as Node3D).to_local(look_at_world) - _head_base
+			yaw = clampf(atan2(local.x, local.z), -HEAD_YAW_MAX, HEAD_YAW_MAX)
+			pitch += clampf(-atan2(local.y, Vector2(local.x, local.z).length()), -HEAD_PITCH_MAX, HEAD_PITCH_MAX)
+		head.rotation.y = lerp_angle(head.rotation.y, yaw, clampf(dt * 5.0, 0.0, 1.0))
+		head.rotation.x = lerp_angle(head.rotation.x, pitch, clampf(dt * 5.0, 0.0, 1.0))
+	if tail:
+		tail.rotation.y = _tail_base.y + sin(_phase * 0.8 + 1.0) * lerpf(0.12, 0.35, speed01)
+		tail.rotation.x = _tail_base.x + b * 0.04
