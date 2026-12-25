@@ -22,6 +22,8 @@ var builder: Node
 var combat_target: Node3D = null
 var riding: Creature = null
 var in_undercroft := false
+var in_fluid := ""                  # "", "water" or "lava" (data/water.json)
+const WADE_SPEED := 0.55
 
 var _yaw := 0.0
 var _pitch := -0.25
@@ -147,11 +149,12 @@ func _physics_process(dt: float) -> void:
 	if riding:
 		_drive_mount(dir, dt)
 		return
-	var heavy := GameState.overloaded()
+	_fluid_check(dt)
+	var heavy := GameState.overloaded() or in_fluid == "water"
 	var sprinting := not heavy and Input.is_action_pressed("sprint") and GameState.stamina > 1.0 and dir != Vector3.ZERO
 	var speed := SPRINT if sprinting else WALK
 	if heavy:
-		speed = WALK * OVERLOAD_SPEED
+		speed = WALK * (OVERLOAD_SPEED if GameState.overloaded() else WADE_SPEED)
 	if sprinting:
 		GameState.stamina = maxf(0.0, GameState.stamina - dt * 15.0)
 	else:
@@ -248,6 +251,24 @@ func dismount() -> void:
 	riding = null
 	collision_layer = 2
 	collision_mask = 1 | 4 | 8
+
+
+## Wading through water slows you (no sprint / jump); lava burns.
+func _fluid_check(dt: float) -> void:
+	var was := in_fluid
+	in_fluid = ""
+	if not in_undercroft:
+		var f := GameData.fluid_at(global_position.x, global_position.z)
+		if not f.is_empty() and global_position.y < float(f["level"]) + 0.3:
+			in_fluid = str(f["kind"])
+			if in_fluid == "lava":
+				GameState.health -= float(f.get("dps", 15.0)) * dt   # direct: no per-frame camera shake
+				Events.stats_changed.emit()
+				if GameState.health <= 0.0:
+					_respawn()
+	if in_fluid != was and in_fluid != "":
+		Events.say("You wade into the water" if in_fluid == "water" else "The lava burns!")
+		Sound.play("hit" if in_fluid == "lava" else "harvest_wood", global_position, 0.6, -6.0)
 
 
 func _survival(dt: float) -> void:

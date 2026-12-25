@@ -21,6 +21,10 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		["jungle_stormroot", GameData.district_center(6, 400.0), -0.15, 2.0],
 		["city_quickgene", GameData.district_center(9, 280.0), -0.12, 0.0],
 	]
+	for fk in [["lake_jungle", "water"], ["lava_cinder", "lava"]]:
+		var shore := _find_shore(fk[1])
+		if shore.size() == 2:
+			spots.append([fk[0], shore[0], -0.3, shore[1]])
 	for s in spots:
 		if only != "" and not only.split(",").has(s[0]):
 			continue
@@ -73,3 +77,23 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	get_viewport().get_texture().get_image().save_png(out_dir.path_join("boss_cinder_tyrant.png"))
 	print("saved boss")
 	get_tree().quit(0)
+
+
+## A dry spot ~12 m from a fluid of this kind, and the camera yaw that faces it.
+func _find_shore(kind: String) -> Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	for i in 30000:
+		var a := rng.randf() * TAU
+		var r := sqrt(rng.randf()) * (GameData.WORLD_RADIUS - GameData.BORDER_WIDTH)
+		var x := cos(a) * r
+		var z := sin(a) * r
+		var f := GameData.fluid_at(x, z)
+		if f.is_empty() or f["kind"] != kind:
+			continue
+		for k in 8:
+			var d := Vector2.from_angle(k * TAU / 8.0) * 14.0
+			if GameData.fluid_at(x + d.x, z + d.y).is_empty():
+				var yaw := atan2(d.x, d.y)   # camera looks down -Z: face back toward the fluid
+				return [Vector3(x + d.x, 0, z + d.y), yaw]
+	return []
