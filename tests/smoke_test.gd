@@ -505,6 +505,44 @@ func run(m: Node) -> void:
 	check(absf(main.env.fog_density - float(swamp_p["fog_density"])) < 0.0002 and absf(main.cloud_cover() - float(swamp_p["clouds"])) < 0.02, "entering a district blends its fog + clouds")
 	main._on_district({})
 
+	# Water + lava
+	var wfound := {}
+	var rngw := RandomNumberGenerator.new()
+	rngw.seed = 11
+	for i in 20000:
+		var aa := rngw.randf() * TAU
+		var rr := sqrt(rngw.randf()) * (GameData.WORLD_RADIUS - GameData.BORDER_WIDTH)
+		var fx := cos(aa) * rr
+		var fz := sin(aa) * rr
+		var fl := GameData.fluid_at(fx, fz)
+		if not fl.is_empty() and not wfound.has(fl["kind"]):
+			wfound[fl["kind"]] = Vector3(fx, GameData.height(fx, fz), fz)
+		if wfound.size() == 2:
+			break
+	check(wfound.has("water") and wfound.has("lava"), "lakes and lava pools exist (%s)" % str(wfound.keys()))
+	var wp0 := p.global_position
+	var hp0 := GameState.health
+	if wfound.has("water"):
+		var wpos: Vector3 = wfound["water"]
+		p.global_position = wpos + Vector3.UP * 0.2   # stand there so the streamer keeps the chunk
+		main.streamer.ensure_loaded(wpos)
+		var surf := 0
+		for fsurf in get_tree().get_nodes_in_group("fluid_surface"):
+			if fsurf.global_position.distance_to(Vector3(wpos.x, fsurf.global_position.y, wpos.z)) < 60.0 and fsurf.get_meta("kind") == "water":
+				surf += 1
+		check(surf > 0, "water surface built in the lake's chunk")
+		p.global_position = wpos + Vector3.UP * 0.2
+		p._fluid_check(0.1)
+		check(p.in_fluid == "water", "player wades in water")
+	if wfound.has("lava"):
+		p.global_position = wfound["lava"] + Vector3.UP * 0.2
+		GameState.health = GameState.max_health
+		p._fluid_check(0.5)
+		check(p.in_fluid == "lava" and GameState.health < GameState.max_health, "lava burns (%.1f hp)" % GameState.health)
+	p.global_position = wp0
+	p._fluid_check(0.1)
+	GameState.health = hp0
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

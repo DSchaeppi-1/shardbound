@@ -166,6 +166,7 @@ func _build_chunk(key: Vector2i, h: PackedFloat32Array) -> void:
 	if build_ground and h.size() == N * N:
 		_build_ground(root, key, h)
 	_scatter(root, key, h)
+	_build_fluid(root, key, h)
 
 
 func _build_ground(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
@@ -568,3 +569,73 @@ func _exit_tree() -> void:
 	for key in _pending:
 		WorkerThreadPool.wait_for_task_completion(_pending[key])
 	_pending.clear()
+
+
+# ------------------------------------------------------------------ water / lava
+
+var _fluid_mats: Dictionary = {}
+
+
+## A water or lava surface plane for the chunk when its terrain dips below the
+## district's fluid level (data/water.json).
+func _build_fluid(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
+	var center := Vector3(key.x * CHUNK + CHUNK * 0.5, 0, key.y * CHUNK + CHUNK * 0.5)
+	var g := GameData.guild_at(center.x, center.z)
+	if g.is_empty():
+		return
+	var w := GameData.water_def(str(g["biome"]))
+	if w.is_empty():
+		return
+	var level := float(w["level"])
+	var lowest := INF
+	for v in h:
+		lowest = minf(lowest, v)
+	if lowest >= level:
+		return
+	var mi := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(CHUNK + 0.5, CHUNK + 0.5)
+	pm.subdivide_width = 8
+	pm.subdivide_depth = 8
+	mi.mesh = pm
+	mi.position = Vector3(CHUNK * 0.5, level, CHUNK * 0.5)
+	mi.material_override = fluid_material(str(w["kind"]), w)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.add_to_group("fluid_surface")
+	mi.set_meta("kind", w["kind"])
+	root.add_child(mi)
+
+
+func fluid_material(kind: String, w: Dictionary) -> ShaderMaterial:
+	var key := kind + str(w.get("color", ""))
+	if _fluid_mats.has(key):
+		return _fluid_mats[key]
+	var m := ShaderMaterial.new()
+	if kind == "lava":
+		m.shader = load("res://assets/shaders/lava.gdshader")
+		m.set_shader_parameter("flow_noise", _noise_tex(0.02, false, 11))
+	else:
+		m.shader = load("res://assets/shaders/water.gdshader")
+		m.set_shader_parameter("wave_a", _noise_tex(0.05, true, 21))
+		m.set_shader_parameter("wave_b", _noise_tex(0.09, true, 37))
+		if w.has("color"):
+			var c: Array = w["color"]
+			m.set_shader_parameter("deep_color", Color(c[0], c[1], c[2]))
+			m.set_shader_parameter("shallow_color", Color(c[0], c[1], c[2]).lightened(0.35))
+	_fluid_mats[key] = m
+	return m
+
+
+static func _noise_tex(freq: float, normal: bool, seed_value: int) -> NoiseTexture2D:
+	var t := NoiseTexture2D.new()
+	var n := FastNoiseLite.new()
+	n.frequency = freq
+	n.seed = seed_value
+	n.fractal_octaves = 4
+	t.noise = n
+	t.seamless = true
+	t.width = 256
+	t.height = 256
+	t.as_normal_map = normal
+	t.bump_strength = 6.0
+	return t

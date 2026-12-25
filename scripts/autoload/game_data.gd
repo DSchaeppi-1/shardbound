@@ -208,3 +208,26 @@ func recipe_for(id: String) -> Dictionary:
 
 func xp_for_level(level: int) -> int:
 	return int(100.0 * pow(level, 1.6))
+
+
+# ------------------------------------------------------------------ water / lava
+
+var _water: Dictionary = {}
+
+
+func water_def(biome: String) -> Dictionary:
+	if _water.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/water.json"))
+		_water = d if d is Dictionary else {"_": {}}
+	return _water.get(biome, {})
+
+
+## Surface fluid at (x, z): {} when none, else {kind, level, ...} (by the district's biome).
+func fluid_at(x: float, z: float) -> Dictionary:
+	var g := guild_at(x, z)
+	if g.is_empty():
+		return {}
+	var w := water_def(str(g["biome"]))
+	if w.is_empty() or height(x, z) >= float(w["level"]):
+		return {}
+	return w
