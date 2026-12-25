@@ -209,7 +209,12 @@ func damage_number(where: Vector3, amount: float, kind: String = "deal") -> Labe
 	l.outline_modulate = Color(0, 0, 0, 0.8)
 	l.add_to_group("damage_number")
 	tree.current_scene.add_child(l)
-	l.global_position = where + Vector3(randf_range(-0.4, 0.4), 0.0, randf_range(-0.4, 0.4))
+	# Spread rapid hits so their numbers don't stack on one spot.
+	var near := 0
+	for o in tree.get_nodes_in_group("damage_number"):
+		if o != l and (o as Node3D).global_position.distance_to(where) < 2.5:
+			near += 1
+	l.global_position = where + Vector3(randf_range(-0.9, 0.9), 0.65 * mini(near, 5), randf_range(-0.9, 0.9))
 	var tw := l.create_tween().set_parallel(true)
 	tw.tween_property(l, "global_position", l.global_position + Vector3(0, 1.6, 0), 0.9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 	tw.tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.35)
