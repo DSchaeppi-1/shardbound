@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4, M5, M6 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 142/142 smoke checks (148/148 on voxel build).
+**Status:** M1, M4, M5, M6 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 147/147 smoke checks (153/153 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "142 passed, 0 failed" (148 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "147 passed, 0 failed" (153 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "148 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "153 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -81,7 +81,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 ### M7 — AAA look & feel (added S12)
 - [x] Sky + lighting pass: `assets/shaders/sky.gdshader` (day/night gradient, sunset glow on the sun side, sun disc + halo, drifting fbm clouds, twinkling stars) driven by the day cycle; AgX + SSAO + SSIL + glow + volumetric fog + light colour grading; per-biome fog / volumetric density / cloud cover in `data/lighting.json`, blended on district change (SSIL + volumetric fog need Forward+; Compatibility ignores them)
 - [x] Water + lava: per-biome fluid levels in `data/water.json` (jungle lakes, swamp marsh, volcanic lava pools); a chunk gets a surface plane when its terrain dips below the level; `water.gdshader` (scrolling procedural normal maps, depth-faded shallow→deep colour via the depth texture with per-renderer NDC, thin shore foam, gentle vertex waves) and `lava.gdshader` (flowing emissive cracks over dark crust); wading = 55 % speed, no sprint/jump; lava burns (dps). Screenshot tour gained `lake_jungle` + `lava_cinder` shore shots
-- [ ] Foliage: wind-swaying grass MultiMesh rings around the player; vertex-shader sway for trees/bushes
+- [x] Foliage: `scripts/world/grass_field.gd` streams a 7x7 ring of 12 m grass patches (MultiMesh of tapered blades, district-tinted, skips water/lava/steep slopes, hidden in the Undercroft; walking queues new patches under a 5 ms/frame budget, ~1 patch per frame) with `grass.gdshader` (wind gusts, root-to-tip gradient, edge fade); canopies/bushes use `foliage_sway.gdshader` (per-instance phase + flutter). Densities and sway in `data/foliage.json`. **Not yet seen in a screenshot** - see S15
 - [ ] Creature animation polish: foot planting on slopes, breathing idle, head look-at toward the player/target, landing squash
 - [ ] Combat feel: floating damage numbers, short hit-stop, directional hurt flash, death dissolve shader
 - [ ] UI polish: shared Theme (StyleBoxFlat panels, fonts), item icons, compass bar with quest/boss markers, minimap
@@ -106,4 +106,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S12 (2026-12-24):** both builds green; M6 co-op (8 new smoke checks). M6 complete; added M7 (AAA look & feel).
 - **S13 (2026-12-24):** both builds green; M7 sky + lighting pass (5 new smoke checks), plaza/volcanic screenshots refreshed.
 - **S14 (2026-12-25):** both builds green; M7 water + lava (4 new smoke checks), 2 new screenshots. Rivers not done (lakes/marsh/lava only) - could be a later item.
-- **Next session starts at:** M7 "Foliage: wind-swaying grass + tree sway" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S15 (2026-12-25):** both builds green; M7 foliage (5 new smoke checks). Screenshot tour crashed with `Illegal instruction` inside Mesa llvmpipe on this container (also on the previous commit, so not caused by the change; LP_NATIVE_VECTOR_WIDTH=128 aborts, softpipe too slow) - grass not visually verified yet. One unreproduced exit-time leak warning (20 objects) in 1 of 5 runs.
+- **Next session starts at:** first try the screenshot tour (`xvfb-run ... --shots`) to eyeball the new grass + sway and tune `data/foliage.json` / grass.gdshader if needed; then M7 "Creature animation polish" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

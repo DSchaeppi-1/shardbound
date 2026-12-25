@@ -1,0 +1,5 @@
+{
+  "_note": "Grass blades per 12 m patch by biome (0 = none). Leaf sway per scatter material: metres of canopy travel.",
+  "grass_per_patch": {"jungle": 260, "swamp": 180, "plaza": 140, "city": 30, "volcanic": 20},
+  "sway": {"leaf": 0.14, "jungle_leaf": 0.18, "bush": 0.07, "berry_bush": 0.07, "spore": 0.05}
+}
