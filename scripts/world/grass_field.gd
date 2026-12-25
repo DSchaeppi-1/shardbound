@@ -10,6 +10,7 @@ const DATA := "res://data/foliage.json"
 
 var player: Node3D
 var density: Dictionary = {}    # biome -> blades per patch
+var tints: Dictionary = {}      # biome -> [r, g, b] blended into the ground colour
 var patches: Dictionary = {}    # Vector2i -> MultiMeshInstance3D
 var _mesh: ArrayMesh
 var _mat: ShaderMaterial
@@ -19,6 +20,7 @@ var _center := Vector2i(1 << 20, 0)
 func _ready() -> void:
 	var d = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 	density = d.get("grass_per_patch", {}) if d is Dictionary else {}
+	tints = d.get("grass_tint", {}) if d is Dictionary else {}
 	_mesh = blade_mesh()
 	_mat = ShaderMaterial.new()
 	_mat.shader = load("res://assets/shaders/grass.gdshader")
@@ -112,6 +114,8 @@ func _build_patch(k: Vector2i) -> MultiMeshInstance3D:
 	var ox := k.x * PATCH
 	var oz := k.y * PATCH
 	var n := blades_for(ox + PATCH * 0.5, oz + PATCH * 0.5)
+	var cg := GameData.guild_at(ox + PATCH * 0.5, oz + PATCH * 0.5)
+	var tint: Array = tints.get("plaza" if cg.is_empty() else str(cg["biome"]), [])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(k) ^ 0x5eed
 	var xforms: Array = []
@@ -128,7 +132,10 @@ func _build_patch(k: Vector2i) -> MultiMeshInstance3D:
 		var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.7, 1.5))
 		b = b.rotated(Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized(), rng.randf_range(0.0, 0.25))
 		xforms.append(Transform3D(b, Vector3(x, y - 0.03, z)))
-		cols.append(GameData.ground_color(x, z).lightened(rng.randf_range(0.0, 0.2)))
+		var gc := GameData.ground_color(x, z)
+		if tint.size() == 3:
+			gc = gc.lerp(Color(tint[0], tint[1], tint[2]), 0.5)
+		cols.append(gc.lightened(rng.randf_range(0.0, 0.2)))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
