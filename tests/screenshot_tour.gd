@@ -31,6 +31,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		var pos: Vector3 = s[1]
 		if s[0].begins_with("city"):
 			pos.x = floorf(pos.x / 64.0) * 64.0 + 3.0   # streets run along chunk edges
+		elif not s[0].begins_with("lake") and not s[0].begins_with("lava"):
+			pos = _dry(pos)   # lakes/lava appeared after these spots were chosen
 		pos.y = GameData.height(pos.x, pos.z) + 2.0
 		main.streamer.ensure_loaded(pos)
 		p.global_position = pos
@@ -97,3 +99,19 @@ func _find_shore(kind: String) -> Array:
 				var yaw := atan2(d.x, d.y)   # camera looks down -Z: face back toward the fluid
 				return [Vector3(x + d.x, 0, z + d.y), yaw]
 	return []
+
+
+## Nearest point (spiral search, 6 m steps) with no water/lava within 10 m.
+func _dry(p: Vector3) -> Vector3:
+	for ring in 25:
+		for k in maxi(1, ring * 6):
+			var a := k * TAU / maxf(1.0, ring * 6.0)
+			var q := p + Vector3(cos(a), 0, sin(a)) * ring * 6.0
+			var ok := true
+			for o: Vector2 in [Vector2.ZERO, Vector2(10, 0), Vector2(-10, 0), Vector2(0, 10), Vector2(0, -10)]:
+				if not GameData.fluid_at(q.x + o.x, q.z + o.y).is_empty():
+					ok = false
+					break
+			if ok:
+				return q
+	return p
