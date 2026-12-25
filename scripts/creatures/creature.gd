@@ -62,6 +62,7 @@ var _hurt_flash := 0.0
 var body: CreatureBody
 var label: Label3D
 var _gravity := 20.0
+var _air_speed := 0.0               # last vertical speed while airborne (landing squash)
 
 
 static func roll_level(at: Vector3) -> int:
@@ -194,12 +195,37 @@ func _physics_process(dt: float) -> void:
 	var desired := _desired_velocity()
 	_move(desired, dt)
 	var flying: bool = def.get("body", "") == "flyer" and desired.length() > stat("speed") * 0.6
+	_update_body_pose()
 	body.animate(dt, clampf(Vector2(velocity.x, velocity.z).length() / maxf(stat("speed"), 0.1), 0.0, 1.0), false, flying)
+
+
+## Feed the body its look target and the terrain slope under it.
+func _update_body_pose() -> void:
+	var p := _player()
+	var look := Vector3.INF
+	if target and is_instance_valid(target) and target.global_position.distance_to(global_position) < 25.0:
+		look = target.global_position + Vector3.UP * 1.2
+	elif p and p.global_position.distance_to(global_position) < 12.0 and not tamed:
+		look = p.global_position + Vector3.UP * 1.4
+	body.look_at_world = look
+	var size := float(def.get("size", 1.0))
+	var reach := 0.9 * size
+	var fwd := global_transform.basis.z.normalized() * reach
+	var side := global_transform.basis.x.normalized() * reach * 0.6
+	var x := global_position.x
+	var z := global_position.z
+	var hf := GameData.height(x + fwd.x, z + fwd.z) - GameData.height(x - fwd.x, z - fwd.z)
+	var hs := GameData.height(x + side.x, z + side.z) - GameData.height(x - side.x, z - side.z)
+	body.ground_pitch = clampf(-atan2(hf, reach * 2.0), -0.45, 0.45)
+	body.ground_roll = clampf(atan2(hs, reach * 1.2), -0.3, 0.3)
 
 
 func _move(desired: Vector3, dt: float) -> void:
 	velocity.x = lerpf(velocity.x, desired.x, dt * 4.0)
 	velocity.z = lerpf(velocity.z, desired.z, dt * 4.0)
+	if is_on_floor() and _air_speed < -4.0:
+		body.land(-_air_speed)
+	_air_speed = 0.0 if is_on_floor() else velocity.y
 	if is_on_floor():
 		velocity.y = -1.0
 	else:

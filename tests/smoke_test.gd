@@ -583,6 +583,46 @@ func run(m: Node) -> void:
 	p.global_position = gp0
 	await frames(2)
 
+	# Creature animation polish
+	var an := Creature.new()
+	an.setup("ridgeback_saurid", 5)
+	main.spawner.add_child(an)
+	an.global_position = p.global_position + Vector3(0, 0.5, 30)
+	an.set_physics_process(false)
+	var bd: Node3D = an.body
+	an.rotation.y = 0.0
+	bd.look_at_world = an.global_position + Vector3(10, 1.3, 0.5)   # off to its +X side
+	for i in 40:
+		bd.animate(0.05, 0.0, false, false)
+	check(bd.head.rotation.y > 0.5, "head turns toward a look target (yaw %.2f)" % bd.head.rotation.y)
+	var ts0: Vector3 = bd.torso.scale
+	var tscale := []
+	for i in 30:
+		bd.animate(0.1, 0.0, false, false)
+		tscale.append(bd.torso.scale.y)
+	check(tscale.max() - tscale.min() > 0.01, "idle breathing moves the torso")
+	var ty0: float = bd.torso.position.y
+	for i in 400:
+		bd.animate(0.05, 1.0, false, false)
+	check(absf(bd.torso.position.y - ty0) < 0.1, "walk bob does not drift the torso (%.3f)" % (bd.torso.position.y - ty0))
+	bd.ground_pitch = -0.3
+	for i in 40:
+		bd.animate(0.05, 0.0, false, false)
+	check(bd.rotation.x < -0.2, "body leans into the slope")
+	bd.land(12.0)
+	bd.animate(0.016, 0.0, false, false)
+	check(bd.squash > 0.3 and bd.torso.scale.y < ts0.y, "landing squashes the body")
+	var slope_pitch := 0.0
+	for tries in 200:   # find a slope and check the creature computes a lean for it
+		var sp := GameData.district_center(1, 200.0 + tries * 3.0) + Vector3(tries * 2.0, 0, 0)
+		an.global_position = Vector3(sp.x, GameData.height(sp.x, sp.z), sp.z)
+		an._update_body_pose()
+		if absf(bd.ground_pitch) > 0.05:
+			slope_pitch = bd.ground_pitch
+			break
+	check(absf(slope_pitch) > 0.05, "terrain slope drives the body lean (%.2f)" % slope_pitch)
+	an.queue_free()
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
