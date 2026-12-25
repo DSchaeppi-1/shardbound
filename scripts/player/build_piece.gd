@@ -243,6 +243,7 @@ func supports() -> int:
 
 func take_damage(amount: float, _torpor: float, _attacker: Node) -> void:
 	hp -= amount
+	FX.damage_number(global_position + Vector3.UP * 1.5, amount, "struct")
 	if hp <= 0.0:
 		preload("res://scripts/player/building_system.gd").remove_piece(self)
 

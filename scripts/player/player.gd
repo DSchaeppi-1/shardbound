@@ -526,11 +526,25 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 		return
 	GameState.health -= amount
 	FX.add_shake(clampf(amount / 40.0, 0.1, 1.0))
+	FX.damage_number(global_position + Vector3.UP * 2.3, amount, "hurt")
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud and hud.has_method("hurt_flash"):
+		var from: Vector3 = (attacker as Node3D).global_position if attacker is Node3D else global_position - _forward()
+		hud.hurt_flash(_screen_dir(from), clampf(amount / 30.0, 0.25, 1.0))
 	Events.stats_changed.emit()
 	if attacker is Node3D:
 		combat_target = attacker
 	if GameState.health <= 0.0:
 		_respawn()
+
+
+## Direction to a world point in screen space (x right, y down), for the hurt flash.
+func _screen_dir(world: Vector3) -> Vector2:
+	var to := world - global_position
+	var right := camera.global_transform.basis.x
+	var fwd := -camera.global_transform.basis.z
+	var v := Vector2(to.dot(right), -to.dot(Vector3(fwd.x, 0, fwd.z).normalized()))
+	return v.normalized() if v.length() > 0.01 else Vector2(0, 1)
 
 
 ## Boss attacks: slow for `secs` seconds and/or push by `push` (m/s, decays).
