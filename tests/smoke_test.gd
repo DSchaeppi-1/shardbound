@@ -545,7 +545,10 @@ func run(m: Node) -> void:
 
 	# Foliage: grass ring + leaf sway
 	var gf: Node3D = main.grass
-	await frames(2)
+	for i in 120:
+		if gf._queue.is_empty():
+			break
+		await frames(1)
 	check(gf.patches.size() == (2 * gf.RING + 1) * (2 * gf.RING + 1), "grass ring of %d patches around the player" % gf.patches.size())
 	var jg := GameData.district_center(1, 320.0)
 	for rr in [260.0, 300.0, 360.0, 420.0, 480.0, 540.0]:   # a mostly dry jungle spot (lakes have no grass)
@@ -561,7 +564,13 @@ func run(m: Node) -> void:
 	jg.y = GameData.height(jg.x, jg.z) + 1.0
 	var gp0 := p.global_position
 	p.global_position = jg
-	await frames(3)
+	await frames(2)
+	var near_built: int = gf.patches.size()
+	for i in 200:
+		if gf._queue.is_empty():
+			break
+		await frames(1)
+	check(near_built >= 9 and near_built < 49, "teleport builds the nearest grass at once and queues the ring (%d now)" % near_built)
 	var jungle_blades: int = gf.blade_count()
 	check(jungle_blades > 2000, "jungle grass streams in as the player moves (%d blades)" % jungle_blades)
 	var leaf_m: Material = main.streamer._mat("leaf")
@@ -698,6 +707,23 @@ func run(m: Node) -> void:
 	var grids := get_tree().get_nodes_in_group("inventory_grid")
 	check(grids.size() == 1 and grids[0].get_child_count() == GameState.inventory.keys().filter(func(k): return GameState.count(k) > 0).size(), "inventory shows an icon grid")
 	main.hud.close_panel()
+
+	# Performance pass: visibility ranges + shadow policy
+	var lod_ok := 0
+	var bush_shadow_off := true
+	for ch in main.streamer.get_children():
+		for mmi in ch.get_children():
+			if mmi is MultiMeshInstance3D and mmi.multimesh and mmi.multimesh.mesh:
+				if mmi.visibility_range_end > 0.0:
+					lod_ok += 1
+				if mmi.multimesh.mesh == main.streamer._meshes.get("bush") and mmi.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+					bush_shadow_off = false
+	check(lod_ok > 10 and bush_shadow_off, "scatter batches get visibility ranges, small props skip shadows (%d batches)" % lod_ok)
+	var lc := Creature.new()
+	lc.setup("sporeback", 3)
+	main.spawner.add_child(lc)
+	check(lc.label.visibility_range_end > 0.0 and lc.label.visibility_range_end <= 60.0, "creature name tags fade out with distance")
+	lc.queue_free()
 
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)

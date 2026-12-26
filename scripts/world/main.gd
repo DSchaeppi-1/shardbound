@@ -69,6 +69,13 @@ func _ready() -> void:
 		var out: String = args[args.find("--shots") + 1] if args.size() > args.find("--shots") + 1 else "user://shots"
 		var only: String = args[args.find("--shots") + 2] if args.size() > args.find("--shots") + 2 else ""
 		shots.run(self, out, only)
+	elif "--bench" in args:
+		smoke = true
+		_start("kaelis", false)
+		var bench := preload("res://tests/bench.gd").new()
+		add_child(bench)
+		var bout: String = args[args.find("--bench") + 1] if args.size() > args.find("--bench") + 1 else "user://bench.json"
+		bench.run(self, bout)
 	elif smoke:
 		# Watchdog: a broken test must never hang CI or a scheduled run.
 		get_tree().create_timer(240.0).timeout.connect(func(): print("SMOKE TIMEOUT"); get_tree().quit(2))

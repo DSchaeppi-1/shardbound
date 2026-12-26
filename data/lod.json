@@ -1,0 +1,9 @@
+{
+  "_note": "Visibility ranges (metres, visibility_range_end with a self fade) per scatter mesh, plus other long-tail visuals. no_shadow = scatter meshes that never cast sun shadows. Measured cost: see docs/perf.md.",
+  "scatter": {"trunk": 320, "canopy": 320, "palm": 320, "bush": 130, "rock": 150, "crystal": 180, "mushcap": 170, "default": 220},
+  "no_shadow": ["bush", "crystal", "rock"],
+  "window_strip": 240,
+  "fluid": 420,
+  "creature_label": 45,
+  "fade_margin": 12
+}

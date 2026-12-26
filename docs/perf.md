@@ -1,0 +1,47 @@
+# Performance notes
+
+Budget: **60 fps = 16.7 ms per frame** on the target PC. GPU cost can't be measured in the
+cloud (headless uses the dummy renderer, and llvmpipe is a software rasteriser), so these numbers
+cover what the game's own code controls: scripts, physics, streaming.
+
+Reproduce: `godot --headless --path . -- --bench /tmp/bench.json` (about 5 minutes).
+
+## Steady state (S19, 2026-12-26, cloud Xeon 2.6 GHz, headless)
+
+Measured after 420 settle frames, averaged over 240 frames:
+
+| Spot | process ms (avg / worst) | physics ms | nodes | creatures | grass blades |
+|---|---|---|---|---|---|
+| Plaza | 1.15 / 2.07 | 1.18 | 4,885 | 4 | 3,430 |
+| Azure Concord (city) | 1.73 / 1.77 | 1.72 | 6,605 | 10 | 1,436 |
+| Thornwild (jungle) | 1.75 / 1.91 | 2.31 | 8,078 | 14 | 19,514 |
+| Cinderhorde (volcanic) | 1.55 / 1.66 | 1.71 | 5,179 | 9 | 944 |
+
+## Walking (hitches)
+
+The walk run sprints 300 m through a city at 10 m/s, in fixed 1/60 s steps (1,800 frames).
+
+| Change | avg ms | worst ms | frames over 16.7 ms |
+|---|---|---|---|
+| Before S19 (max 2 chunk builds per frame) | 6.94 | 25.5 | 7 |
+| Chunk building under a 6 ms time budget | 6.90 | 18.4 | 1 |
+
+What's left is a single city chunk build: its buildings, colliders and nav obstacles take about
+18 ms by themselves. Next step if needed: split a city chunk build across frames (ground first,
+then buildings).
+
+## Teleports
+
+A teleport rebuilds the 49-patch grass ring. Building all of it at once caused a **427 ms** frame
+in the jungle. Now only the 3x3 patches under the player build at once (about 50 ms) and the rest
+streams in over the following frames.
+
+## GPU-side settings (data/lod.json)
+
+These need a real GPU to measure:
+
+- Every scatter batch has a visibility range: trees 320 m, rocks 150 m, bushes 130 m.
+- Bushes, rocks and crystals don't cast sun shadows.
+- Building window strips fade out at 240 m, water and lava at 420 m.
+- Creature name tags fade out at 45 m.
+- Grass already fades out at its ring edge, about 42 m.
