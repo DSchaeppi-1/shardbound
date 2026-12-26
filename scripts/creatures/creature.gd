@@ -124,6 +124,7 @@ func _build() -> void:
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 48
 	label.pixel_size = 0.004
+	label.visibility_range_end = float(preload("res://scripts/world/terrain_streamer.gd").lod().get("creature_label", 45.0))
 	label.outline_size = 12
 	label.no_depth_test = true
 	label.position.y = 2.6 * size + 0.4

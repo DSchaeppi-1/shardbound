@@ -94,13 +94,15 @@ func refresh(immediate: bool = true) -> int:
 				patches[k].queue_free()
 			patches.erase(k)
 	missing.sort_custom(func(a: Vector2i, b: Vector2i): return (a - _center).length_squared() < (b - _center).length_squared())
-	if immediate:
-		for k in missing:
+	# Immediate (first fill / teleport) builds only the 3x3 under the player;
+	# the outer ring is queued so a teleport costs ~50 ms, not ~400 ms.
+	_queue.clear()
+	for k in missing:
+		if immediate and (absi(k.x - _center.x) <= 1 and absi(k.y - _center.y) <= 1):
 			patches[k] = _build_patch(k)
 			built += 1
-		_queue.clear()
-	else:
-		_queue = missing
+		else:
+			_queue.append(k)
 	return built
 
 

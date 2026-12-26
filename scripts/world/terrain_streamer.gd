@@ -11,6 +11,7 @@ extends Node3D
 ## streams scatter (set `build_ground = false`).
 
 const CHUNK := 64.0
+const BUILD_BUDGET_USEC := 6000   # main-thread chunk building per frame
 const RES := 2.0                       # render/sample spacing (m)
 const N := int(CHUNK / RES) + 1        # samples per side (33)
 
@@ -110,10 +111,11 @@ func _process(_dt: float) -> void:
 		var key: Vector2i = k
 		_pending[key] = WorkerThreadPool.add_task(_sample_chunk.bind(key))
 		started += 1
-	# Finish completed tasks (max 2 builds per frame to avoid hitches).
+	# Finish completed tasks under a per-frame time budget (always at least one).
 	var built := 0
+	var t0 := Time.get_ticks_usec()
 	for key in _pending.keys():
-		if built >= 2:
+		if built >= 1 and Time.get_ticks_usec() - t0 > BUILD_BUDGET_USEC:
 			break
 		if WorkerThreadPool.is_task_completed(_pending[key]):
 			WorkerThreadPool.wait_for_task_completion(_pending[key])
@@ -393,7 +395,35 @@ func _flush_batch(root: Node3D, batch: Dictionary) -> void:
 		var mmi := MultiMeshInstance3D.new()
 		mmi.multimesh = mm
 		mmi.material_override = _mat(parts[1])
+		apply_lod(mmi, parts[0])
 		root.add_child(mmi)
+
+
+# ------------------------------------------------------------------ LOD
+
+static var _lod: Dictionary = {}
+
+
+static func lod() -> Dictionary:
+	if _lod.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/lod.json"))
+		_lod = d if d is Dictionary else {"scatter": {}}
+	return _lod
+
+
+## Visibility range (with a self fade) and shadow policy for one scatter batch.
+static func apply_lod(gi: GeometryInstance3D, mesh_name: String) -> void:
+	var l := lod()
+	var sc: Dictionary = l.get("scatter", {})
+	set_range(gi, float(sc.get(mesh_name, sc.get("default", 220.0))))
+	if mesh_name in l.get("no_shadow", []):
+		gi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+static func set_range(gi: GeometryInstance3D, end: float) -> void:
+	gi.visibility_range_end = end
+	gi.visibility_range_end_margin = float(lod().get("fade_margin", 12.0))
+	gi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 
 
 func _scatter_plaza(root: Node3D, rng: RandomNumberGenerator) -> void:
@@ -564,6 +594,7 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			wmat.emission_energy_multiplier = 0.6
 			wm.material = wmat
 			win.mesh = wm
+			set_range(win, float(lod().get("window_strip", 240.0)))
 			win.position.y = hgt * 0.6
 			body.add_child(win)
 			var cs := CollisionShape3D.new()
@@ -612,6 +643,7 @@ func _build_fluid(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 	mi.position = Vector3(CHUNK * 0.5, level, CHUNK * 0.5)
 	mi.material_override = fluid_material(str(w["kind"]), w)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	set_range(mi, float(lod().get("fluid", 420.0)))
 	mi.add_to_group("fluid_surface")
 	mi.set_meta("kind", w["kind"])
 	root.add_child(mi)
