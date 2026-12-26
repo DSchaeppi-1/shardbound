@@ -45,7 +45,16 @@ static func build() -> Theme:
 	t.set_stylebox("slider", "HSlider", box(Color(0, 0, 0, 0.5), Color(0, 0, 0, 0), 0, 3, 3))
 	t.set_stylebox("grabber_area", "HSlider", box(Color(ACCENT, 0.7), Color(0, 0, 0, 0), 0, 3, 3))
 	t.set_stylebox("grabber_area_highlight", "HSlider", box(ACCENT, Color(0, 0, 0, 0), 0, 3, 3))
+	# CheckBoxes inherit Button boxes otherwise - keep them light.
+	var clear := StyleBoxEmpty.new()
+	clear.set_content_margin_all(4)
+	t.set_stylebox("normal", "CheckBox", clear)
+	t.set_stylebox("pressed", "CheckBox", clear)
+	t.set_stylebox("hover", "CheckBox", box(Color(1, 1, 1, 0.05), Color(0, 0, 0, 0), 0, 5, 4))
+	t.set_stylebox("hover_pressed", "CheckBox", box(Color(1, 1, 1, 0.05), Color(0, 0, 0, 0), 0, 5, 4))
+	t.set_stylebox("focus", "CheckBox", StyleBoxEmpty.new())
 	t.set_color("font_color", "CheckBox", TEXT)
+	t.set_color("font_pressed_color", "CheckBox", TEXT)
 	t.set_color("font_hover_color", "CheckBox", ACCENT)
 	# Scrollbars.
 	t.set_stylebox("scroll", "VScrollBar", box(Color(0, 0, 0, 0.25), Color(0, 0, 0, 0), 0, 4, 2))
