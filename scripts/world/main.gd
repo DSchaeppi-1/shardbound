@@ -99,6 +99,7 @@ func _start(walker_id: String, cont: bool) -> void:
 	keeper.player = player
 	grass.player = player
 	hud.compass.player = player
+	hud.minimap.player = player
 	Settings.apply()
 	Sound.set_ambience("plaza")
 	coop.local_player = player
