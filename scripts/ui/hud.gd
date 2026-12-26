@@ -7,6 +7,8 @@ const DialogueBridge := preload("res://scripts/npc/dialogue_bridge.gd")
 const UITheme := preload("res://scripts/ui/ui_theme.gd")
 
 var compass: Control
+var minimap: Control
+const ItemIcons := preload("res://scripts/ui/item_icons.gd")
 
 var hurt_rect: ColorRect
 var hurt_strength := 0.0
@@ -75,6 +77,12 @@ func _build() -> void:
 	compass.position = Vector2(-280, 8)
 	compass.size = Vector2(560, 38)
 	root.add_child(compass)
+	minimap = preload("res://scripts/ui/minimap.gd").new()
+	minimap.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	minimap.position = Vector2(-212, -212)
+	minimap.size = Vector2(196, 196)
+	minimap.compass = compass
+	root.add_child(minimap)
 	# Directional hurt flash (under everything else).
 	hurt_rect = ColorRect.new()
 	hurt_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -460,14 +468,30 @@ func _fill_craft() -> void:
 		row.add_child(b)
 		panel_body.add_child(row)
 	panel_body.add_child(_label("\nInventory", 20, Color(1, 0.9, 0.5)))
-	var inv: Array = []
-	for k in GameState.inventory:
-		inv.append("%s x%d" % [GameData.item_name(k), GameState.count(k)])
-	inv.sort()
-	var il := _label(", ".join(inv) if inv.size() > 0 else "(empty)", 14)
-	il.autowrap_mode = TextServer.AUTOWRAP_WORD
-	il.custom_minimum_size = Vector2(600, 0)
-	panel_body.add_child(il)
+	var ids: Array = GameState.inventory.keys().filter(func(k): return GameState.count(k) > 0)
+	ids.sort_custom(func(a, b): return GameData.item_name(a) < GameData.item_name(b))
+	if ids.is_empty():
+		panel_body.add_child(_label("(empty)", 14))
+	var grid := GridContainer.new()
+	grid.columns = 6
+	grid.add_to_group("inventory_grid")
+	for k: String in ids:
+		var cell := VBoxContainer.new()
+		cell.custom_minimum_size = Vector2(96, 0)
+		cell.tooltip_text = "%s x%d" % [GameData.item_name(k), GameState.count(k)]
+		var ic := TextureRect.new()
+		ic.texture = ItemIcons.icon(k)
+		ic.custom_minimum_size = Vector2(36, 36)
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		cell.add_child(ic)
+		var nl := _label("%s x%d" % [GameData.item_name(k), GameState.count(k)], 11)
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		nl.custom_minimum_size = Vector2(96, 0)
+		cell.add_child(nl)
+		grid.add_child(cell)
+	panel_body.add_child(grid)
 	var tames: Array = []
 	for t in GameState.tames:
 		if is_instance_valid(t):

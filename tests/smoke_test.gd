@@ -667,6 +667,38 @@ func run(m: Node) -> void:
 		has_home = has_home or cmk["text"] == "⌂"
 	check(has_altar and has_home, "compass marks guardian altars and your base (%d markers)" % mk.size())
 
+	# UI polish part 2: item icons, minimap, inventory grid
+	var II := preload("res://scripts/ui/item_icons.gd")
+	var kinds := {}
+	var icons_ok := true
+	for iid in GameData.items:
+		var tex: Texture2D = II.icon(iid)
+		var img := tex.get_image()
+		var opaque := 0
+		for yy in range(0, 32, 2):
+			for xx in range(0, 32, 2):
+				if img.get_pixel(xx, yy).a > 0.5:
+					opaque += 1
+		icons_ok = icons_ok and opaque > 20
+		kinds[II.kind_for(iid)] = true
+	check(icons_ok and kinds.size() >= 4, "every item has a procedural icon (%d kinds)" % kinds.size())
+	var mmap: Control = main.hud.minimap
+	await frames(2)
+	check(mmap.map_tex != null and mmap.builds >= 1 and mmap.to_map(p.global_position).distance_to(mmap.size * 0.5) < 0.5, "minimap renders terrain around the player")
+	var b0: int = mmap.builds
+	var mp0 := p.global_position
+	p.global_position += Vector3(60, 0, 0)
+	for i in 120:
+		await frames(1)
+		if mmap.builds > b0:
+			break
+	check(mmap.builds > b0 and absf(mmap.center.x - p.global_position.x) < 5.0, "minimap rebuilds in the background when you move")
+	p.global_position = mp0
+	main.hud.toggle_panel("craft")
+	var grids := get_tree().get_nodes_in_group("inventory_grid")
+	check(grids.size() == 1 and grids[0].get_child_count() == GameState.inventory.keys().filter(func(k): return GameState.count(k) > 0).size(), "inventory shows an icon grid")
+	main.hud.close_panel()
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
