@@ -14,6 +14,8 @@ var sun: DirectionalLight3D
 var streamer: Node3D
 var spawner: Node3D
 var keeper: Node
+var weather: Node3D
+var fog_base := 0.0009             # district fog; weather adds weather.fog_extra() on top
 var grass: Node3D
 var coop: Node
 var nav: Node3D
@@ -49,6 +51,12 @@ func _ready() -> void:
 	keeper.name = "BaseKeeper"
 	keeper.spawner = spawner
 	add_child(keeper)
+	weather = preload("res://scripts/world/weather.gd").new()
+	weather.name = "Weather"
+	weather.main = self
+	add_child(weather)
+	if smoke or "--shots" in OS.get_cmdline_user_args() or "--bench" in OS.get_cmdline_user_args():
+		weather.locked = true   # deterministic runs start (and stay) clear
 	grass = preload("res://scripts/world/grass_field.gd").new()
 	grass.name = "Grass"
 	add_child(grass)
@@ -150,6 +158,8 @@ func _restore_world(save: Dictionary) -> void:
 func _process(dt: float) -> void:
 	time_of_day = fposmod(time_of_day + dt / DAY_LENGTH, 1.0)
 	_update_sun()
+	if player and not player.in_undercroft:
+		env.fog_density = fog_base + (weather.fog_extra() if weather else 0.0)
 	if player and Input.is_action_just_pressed("save"):
 		GameState.save_game()
 	if player and Input.is_action_just_pressed("load") and GameState.has_save():
@@ -224,6 +234,11 @@ func _update_sun() -> void:
 		# Sunset peaks while the sun is near the horizon (sin(angle) ~ 0, either side).
 		sky_mat.set_shader_parameter("sunset", clampf(1.0 - absf(sin(angle)) * 4.0, 0.0, 1.0))
 	env.volumetric_fog_albedo = Color(0.85, 0.88, 0.95).lerp(Color(0.25, 0.28, 0.4), 1.0 - day)
+	var oc: float = weather.overcast() if weather else 0.0
+	if sky_mat:
+		sky_mat.set_shader_parameter("overcast", oc)
+	sun.light_energy *= 1.0 - oc * 0.65
+	env.ambient_light_energy *= 1.0 - oc * 0.3
 	if player and player.in_undercroft:
 		# Underground: only the glowing fungus lights the Undercroft.
 		sun.light_energy = 0.02
@@ -258,7 +273,7 @@ func _on_district(g: Dictionary) -> void:
 		return   # the Undercroft sets its own fog
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(env, "fog_light_color", col, 3.0)
-	tw.tween_property(env, "fog_density", float(prof.get("fog_density", 0.0009)), 3.0)
+	tw.tween_property(self, "fog_base", float(prof.get("fog_density", 0.0009)), 3.0)
 	tw.tween_property(env, "volumetric_fog_density", float(prof.get("volumetric", 0.004)), 3.0)
 	if sky_mat:
 		tw.tween_method(func(v: float): sky_mat.set_shader_parameter("cloud_cover", v),

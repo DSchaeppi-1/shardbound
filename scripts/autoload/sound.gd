@@ -51,6 +51,9 @@ func _notification(what: int) -> void:
 
 
 func shutdown() -> void:
+	if _rain:
+		_rain.stop()
+		_rain.stream = null
 	for pl in _pool + _amb:
 		if is_instance_valid(pl):
 			pl.stop()
@@ -114,6 +117,29 @@ func call_for(c: Node3D, kind: String = "call") -> Node:
 	return play(voice, c.global_position + Vector3.UP, pitch, -2.0 if kind == "call" else 2.0)
 
 
+var _rain: AudioStreamPlayer = null
+var rain_level := 0.0
+
+
+## Weather rain loop, 0 = off .. 1 = downpour.
+func set_rain(v: float) -> void:
+	rain_level = clampf(v, 0.0, 1.0)
+	if _rain == null:
+		if not streams.has("amb_rain"):
+			return
+		_rain = AudioStreamPlayer.new()
+		_rain.bus = "Ambience"
+		_rain.stream = streams["amb_rain"]
+		add_child(_rain)
+	if rain_level <= 0.01:
+		if _rain.playing:
+			_rain.stop()
+		return
+	if not _rain.playing:
+		_rain.play()
+	_rain.volume_db = linear_to_db(rain_level) - 2.0
+
+
 func set_ambience(biome: String) -> void:
 	var n := "amb_" + biome
 	if not streams.has(n):
@@ -150,6 +176,7 @@ func _build_all() -> void:
 	streams["call_quad"] = _wav(_growl(0.7, 110.0), false)
 	streams["call_flyer"] = _wav(_chirps(0.5, 1800.0, 3), false)
 	streams["call_biped"] = _wav(_hoot(0.6, 330.0), false)
+	streams["amb_rain"] = _wav(_rain_loop(5.0), true)
 	for biome in ["plaza", "city", "jungle", "swamp", "volcanic", "undercroft"]:
 		streams["amb_" + biome] = _wav(_ambience(biome, 6.0), true)
 	_load_overrides()
@@ -322,6 +349,28 @@ func _ambience(biome: String, dur: float) -> PackedFloat32Array:
 	for i in xf:
 		var w := float(i) / xf
 		out[i] = out[i] * w + out[n - xf + i] * (1.0 - w)
+	out.resize(n - xf)
+	return out
+
+
+## Rain: bright filtered noise hiss plus dense random drop ticks; crossfaded loop.
+func _rain_loop(dur: float) -> PackedFloat32Array:
+	var n := int(dur * RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var y := 0.0
+	var y2 := 0.0
+	for i in n:
+		var w := _rng.randf_range(-1.0, 1.0)
+		y += 0.35 * (w - y)          # hiss
+		y2 += 0.05 * (w - y2)        # body
+		out[i] = (y - y2) * 0.55 + y2 * 0.6
+	for k in 260:
+		_stamp(out, _tone(0.02, _rng.randf_range(2500.0, 6000.0), 120.0, "sine"), _rng.randf_range(0.0, dur - 0.05), 0.12)
+	var xf := int(0.25 * RATE)
+	for i in xf:
+		var t := float(i) / xf
+		out[i] = out[i] * t + out[n - xf + i] * (1.0 - t)
 	out.resize(n - xf)
 	return out
 

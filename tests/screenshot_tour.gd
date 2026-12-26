@@ -61,6 +61,23 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("undercroft.png"))
 		print("saved undercroft")
 		main.undercroft.leave(p)
+	# Weather shots.
+	for wk in [["weather_storm", "storm", 6, 400.0], ["weather_ash", "ash", 5, 300.0], ["weather_spores", "spores", 3, 300.0]]:
+		if only != "" and not only.split(",").has(wk[0]):
+			continue
+		var wp := _dry(GameData.district_center(wk[2], wk[3]))
+		wp.y = GameData.height(wp.x, wp.z) + 2.0
+		main.streamer.ensure_loaded(wp)
+		p.global_position = wp
+		p._yaw = 0.6
+		p._pitch = -0.12
+		p.spring.spring_length = 8.0
+		main.weather.force(wk[1])
+		for i in 70:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(wk[0] + ".png"))
+		print("saved ", wk[0])
+		main.weather.force("clear")
 	# UI shot: themed settings panel over the plaza.
 	if only == "" or only.split(",").has("ui"):
 		var upos := Vector3(0, GameData.height(0, 40) + 2.0, 40)

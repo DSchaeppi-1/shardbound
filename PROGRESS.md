@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M7 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 174/174 smoke checks (180/180 on voxel build).
+**Status:** M1, M4-M7 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 182/182 smoke checks (188/188 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "174 passed, 0 failed" (180 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "182 passed, 0 failed" (188 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "180 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "188 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -90,7 +90,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Co-op depth: host-authoritative wild creatures + host tames - host assigns net ids and streams a 10 Hz snapshot (creatures within 220 m of any player, max 64); clients turn their spawner off and show puppets (no AI, glide to the host pose, animate); client hits are forwarded to the host; host deaths make puppets dissolve; stale puppets expire after 2 s. Client taming is blocked with a message (needs per-player ownership - M8)
 
 ### M8 — Living world & depth (added S20)
-- [ ] Weather: per-biome rain / ash fall / spore haze particles following the camera, storm gusts that also drive grass + canopy sway, wet ground darkening; data-driven schedule
+- [x] Weather (`scripts/world/weather.gd`, `data/weather.json`): weighted per-biome kinds (clear / rain / storm / ash / spores / mist), timed spells with 8 s fades, re-rolled on district change; camera-following GPU particles (rain streaks, soft ash flakes, glowing spore motes), wind multiplier on grass + canopy sway, extra fog on top of the district fog (`main.fog_base`), ground wetness in the terrain splat shader, overcast sky (`sky.gdshader` `overcast`: grey sky, heavier clouds) + dimmer sun, lightning flashes with delayed thunder, procedural rain loop on the Ambience bus; off in the Undercroft; locked to clear in smoke/shots/bench runs. Verified in `weather_storm` / `weather_ash` / `weather_spores` shots
 - [ ] Ambient life: fireflies at night in jungle/swamp, drifting embers in volcanic, birds circling city spires, dust motes in the Plaza
 - [ ] Footsteps + dust: per-surface footstep sounds (procedural) and dust/splash puffs for player and creatures; water splash when wading
 - [ ] Co-op ownership: client taming (host-side ownership, per-player tame lists, follow the owner's avatar), tame snapshots carry owner; client feeding sends the food value
@@ -123,4 +123,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S18 (2026-12-26):** both builds green; M7 UI polish part 1 (3 new smoke checks). Screenshot tour crashed again with `Illegal instruction` in llvmpipe (also with LP_NATIVE_VECTOR_WIDTH=256) - looks host-dependent; retried twice. UI polish part 2 (minimap + item icons, 4 new smoke checks).
 - **S19 (2026-12-26):** both builds green; screenshots still crash (llvmpipe Illegal instruction; LP_NATIVE_VECTOR_WIDTH=128 aborts). M7 performance pass (3 new smoke checks), bench mode + docs/perf.md.
 - **S20 (2026-12-26):** both builds green; screenshots work again - theme, compass and minimap verified; checkbox style fixed. Minor: unchecked CheckBox icon is low-contrast on dark panels. M7 co-op depth (4 new smoke checks) - M7 complete; added M8 (living world & depth).
-- **Next session starts at:** M8 first item "Weather" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S21 (2026-12-26):** both builds green; M8 weather (8 new smoke checks), 3 weather screenshots (overcast + soft particles tuned from the first shots).
+- **Next session starts at:** M8 "Ambient life" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
