@@ -9,6 +9,7 @@ var marker: Label3D
 func setup(g: Dictionary) -> void:
 	guild = g
 	add_to_group("interactable")
+	add_to_group("guild_npc")
 	collision_layer = 1
 	var t: Array = g["tint"]
 	var robe := StandardMaterial3D.new()

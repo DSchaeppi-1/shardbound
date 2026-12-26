@@ -652,6 +652,21 @@ func run(m: Node) -> void:
 	GameState.health = cf_hp
 	p.slowed = 0.0
 
+	# UI polish: theme + compass
+	var cmp: Control = main.hud.compass
+	check(main.hud.panel.get_parent().theme != null and main.hud.panel.get_parent().theme.has_stylebox("panel", "PanelContainer"), "HUD uses the shared UI theme")
+	var ahead: Vector3 = p.global_position - p.camera.global_transform.basis.z * 50.0
+	var xa: float = cmp.x_for(cmp.bearing(p.global_position, ahead))
+	var behind_x: float = cmp.x_for(cmp.bearing(p.global_position, p.global_position + p.camera.global_transform.basis.z * 50.0))
+	check(absf(xa - cmp.size.x * 0.5) < 3.0 and behind_x < 0.0, "compass centres what the camera faces and hides what is behind")
+	var mk: Array = cmp.markers()
+	var has_altar := false
+	var has_home := false
+	for cmk in mk:
+		has_altar = has_altar or cmk["text"] == "◆"
+		has_home = has_home or cmk["text"] == "⌂"
+	check(has_altar and has_home, "compass marks guardian altars and your base (%d markers)" % mk.size())
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

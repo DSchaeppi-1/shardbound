@@ -10,6 +10,7 @@ var arena: Node3D = null
 func setup(g: Dictionary) -> void:
 	guild = g
 	add_to_group("interactable")
+	add_to_group("boss_altar")
 	var t: Array = g["tint"]
 	var stone := StandardMaterial3D.new()
 	stone.albedo_color = Color(0.35, 0.33, 0.38)
