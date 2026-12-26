@@ -4,6 +4,9 @@ extends CanvasLayer
 ## NPC dialog, help (F1) and the Riftwalker select title screen.
 
 const DialogueBridge := preload("res://scripts/npc/dialogue_bridge.gd")
+const UITheme := preload("res://scripts/ui/ui_theme.gd")
+
+var compass: Control
 
 var hurt_rect: ColorRect
 var hurt_strength := 0.0
@@ -55,12 +58,9 @@ func _bar(color: Color) -> ProgressBar:
 	var b := ProgressBar.new()
 	b.custom_minimum_size = Vector2(240, 16)
 	b.show_percentage = false
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = color
-	var bg := StyleBoxFlat.new()
-	bg.bg_color = Color(0, 0, 0, 0.55)
-	b.add_theme_stylebox_override("fill", fill)
-	b.add_theme_stylebox_override("background", bg)
+	var st: Array = UITheme.bar_styles(color)
+	b.add_theme_stylebox_override("fill", st[0])
+	b.add_theme_stylebox_override("background", st[1])
 	return b
 
 
@@ -68,7 +68,13 @@ func _build() -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.theme = UITheme.build()
 	add_child(root)
+	compass = preload("res://scripts/ui/compass.gd").new()
+	compass.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	compass.position = Vector2(-280, 8)
+	compass.size = Vector2(560, 38)
+	root.add_child(compass)
 	# Directional hurt flash (under everything else).
 	hurt_rect = ColorRect.new()
 	hurt_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -100,7 +106,7 @@ func _build() -> void:
 	# Boss bar.
 	boss_box = VBoxContainer.new()
 	boss_box.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	boss_box.position = Vector2(-350, 16)
+	boss_box.position = Vector2(-350, 54)   # below the compass
 	boss_box.custom_minimum_size = Vector2(700, 40)
 	boss_box.visible = false
 	boss_label = _label("", 20, Color(1, 0.5, 0.4))
@@ -146,11 +152,7 @@ func _build() -> void:
 	panel.position = Vector2(-330, -280)
 	panel.custom_minimum_size = Vector2(660, 560)
 	panel.visible = false
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.08, 0.08, 0.1, 0.92)
-	sb.set_corner_radius_all(8)
-	sb.set_content_margin_all(14)
-	panel.add_theme_stylebox_override("panel", sb)
+	# Panel look comes from the shared UITheme on the root.
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(630, 530)
 	panel.add_child(scroll)
@@ -539,6 +541,7 @@ func show_title() -> void:
 	title_screen = ColorRect.new()
 	(title_screen as ColorRect).color = Color(0.03, 0.03, 0.06, 0.88)
 	title_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	title_screen.theme = UITheme.build()
 	add_child(title_screen)
 	var box := VBoxContainer.new()
 	box.set_anchors_preset(Control.PRESET_CENTER)

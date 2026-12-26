@@ -61,6 +61,18 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("undercroft.png"))
 		print("saved undercroft")
 		main.undercroft.leave(p)
+	# UI shot: themed settings panel over the plaza.
+	if only == "" or only.split(",").has("ui"):
+		var upos := Vector3(0, GameData.height(0, 40) + 2.0, 40)
+		p.global_position = upos
+		p._yaw = PI
+		p._pitch = -0.2
+		main.hud.toggle_panel("settings")
+		for i in 20:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("ui_settings.png"))
+		print("saved ui")
+		main.hud.close_panel()
 	# Combat feel shot: damage numbers, a dissolving creature, hurt flash.
 	if only == "" or only.split(",").has("combat"):
 		var cpos := _dry(GameData.district_center(7, 360.0))

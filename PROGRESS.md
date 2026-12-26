@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4, M5, M6 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 160/160 smoke checks (166/166 on voxel build).
+**Status:** M1, M4, M5, M6 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 163/163 smoke checks (169/169 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "160 passed, 0 failed" (166 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "163 passed, 0 failed" (169 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "166 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "169 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -84,7 +84,8 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Foliage: `scripts/world/grass_field.gd` streams a 7x7 ring of 12 m grass patches (MultiMesh of tapered blades, district-tinted, skips water/lava/steep slopes, hidden in the Undercroft; walking queues new patches under a 5 ms/frame budget, ~1 patch per frame) with `grass.gdshader` (wind gusts, root-to-tip gradient, edge fade); canopies/bushes use `foliage_sway.gdshader` (per-instance phase + flutter). Densities and sway in `data/foliage.json`. verified in screenshots (S16), densities tuned + per-biome `grass_tint`
 - [x] Creature animation polish (`creature_body.gd` `_animate_extras`): breathing (torso scale, faster when moving), head look-at toward target / nearby player (clamped yaw/pitch, smoothed), body pitch + roll lean from the terrain slope under the creature (sampled each frame), landing squash on impact, tail sway; fixed the walk bob that slowly drifted the torso upward. Per-leg IK foot planting not done (lean only)
 - [x] Combat feel: `FX.damage_number()` floating billboard numbers (deal / crit >= 20 % max HP / hurt / torpor / structure), `FX.hit_stop()` freeze-frame on player hits (Engine.time_scale 0.05 for 40-100 ms, 180 ms cooldown, restored in FX._process), directional red hurt vignette (`hurt_vignette.gdshader`, strongest toward the attacker), death dissolve (`dissolve.gdshader` noise cut with glowing edge, replaces the shrink tween). verified in the new `combat` tour shot (S17); numbers show real damage (no overkill) and spread when stacked
-- [ ] UI polish: shared Theme (StyleBoxFlat panels, fonts), item icons, compass bar with quest/boss markers, minimap
+- [x] UI polish (part 1): shared code-built Theme (`scripts/ui/ui_theme.gd`: gold-rimmed slate panels with shadow, hover/press buttons, inputs, sliders, scrollbars, rounded bars) on the HUD root + title screen; compass strip (`scripts/ui/compass.gd`) with ticks, cardinals and markers for quest givers (!/?), guardian altars, active boss and nearest structure. Not yet screenshotted (llvmpipe crash, S18); tour has a new `ui` shot ready
+- [ ] UI polish (part 2): minimap + procedural item icons in the inventory
 - [ ] Performance pass: visibility ranges / LOD for scatter + buildings, profile a city district, keep 60 fps budget notes
 - [ ] Co-op depth: host-authoritative wild creatures and tames (sync spawn, pose, death)
 
@@ -109,4 +110,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S15 (2026-12-25):** both builds green; M7 foliage (5 new smoke checks). Screenshot tour crashed with `Illegal instruction` inside Mesa llvmpipe on this container (also on the previous commit, so not caused by the change; LP_NATIVE_VECTOR_WIDTH=128 aborts, softpipe too slow) - grass not visually verified yet. One unreproduced exit-time leak warning (20 objects) in 1 of 5 runs.
 - **S16 (2026-12-25):** both builds green; screenshots work again (llvmpipe crash was transient). Grass verified + tuned (jungle 400 / swamp 260 / plaza 70 blades per patch, plaza/city tint), tour spots now step off lakes/lava, all 8 screenshots refreshed. Full tour now exceeds 10 min - shoot in batches (`--shots <dir> a,b`). M7 creature animation polish (6 new smoke checks). Exit-leak warning (20 objects) traced with --verbose to AudioStreamPlaybackWAV/AudioStreamWAV still queued in the audio thread at quit; smoke test now waits 0.25 s after Sound.shutdown() (4/4 clean).
 - **S17 (2026-12-25):** both builds green; M7 combat feel (7 new smoke checks); tour gained a `combat` shot (shaders verified on the GLES3 renderer).
-- **Next session starts at:** M7 "UI polish: shared Theme, item icons, compass, minimap" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S18 (2026-12-26):** both builds green; M7 UI polish part 1 (3 new smoke checks). Screenshot tour crashed again with `Illegal instruction` in llvmpipe (also with LP_NATIVE_VECTOR_WIDTH=256) - looks host-dependent; retried twice.
+- **Next session starts at:** shoot `plaza,ui` to eyeball the theme + compass (if llvmpipe still crashes, skip), then M7 "UI polish (part 2)" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
