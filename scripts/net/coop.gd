@@ -3,7 +3,10 @@ extends Node
 ## The host's world is the truth: on join the host sends its seed, time of day
 ## and every structure; afterwards built / demolished pieces and door states
 ## are broadcast, and each peer streams its pose (15 Hz) so the others see a
-## name-tagged avatar. Creatures, loot and quests stay per-player for now.
+## name-tagged avatar. Wild creatures and the host's tames are host-authoritative:
+## the host streams a 10 Hz snapshot, clients show puppets (their own spawner is
+## off) and forward their hits; deaths are broadcast. Client taming, loot and
+## quests stay per-player for now.
 ##   CLI:  -- --host [port]      -- --join <address> [port]
 ##   HUD:  F3 co-op panel
 
@@ -20,6 +23,15 @@ var avatars: Dictionary = {}      # peer id -> Node3D
 var apply_world := true           # false for in-process test peers that have no world of their own
 var welcomed := false
 var received_pieces := 0
+const SNAP_HZ := 10.0
+const SNAP_RANGE := 220.0          # creatures this close to any player are sent
+const SNAP_MAX := 64
+var puppets: Dictionary = {}       # net id -> Creature (clients)
+var _puppet_seen: Dictionary = {}  # net id -> msec last in a snapshot
+var _next_net_id := 1
+var _snap_t := 0.0
+var snapshots_received := 0
+var hits_received := 0
 var _pose_t := 0.0
 
 
@@ -71,6 +83,12 @@ func leave() -> void:
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	for id in avatars.keys():
 		_drop_avatar(id)
+	for id in puppets.keys():
+		if is_instance_valid(puppets[id]):
+			puppets[id].queue_free()
+	puppets.clear()
+	if world and apply_world and world.get("spawner"):
+		world.spawner.set_process(true)
 	welcomed = false
 
 
@@ -101,6 +119,12 @@ func _on_peer_connected(id: int) -> void:
 @rpc("authority", "call_remote", "reliable")
 func _welcome(seed_value: int, tod: float, pieces: Array) -> void:
 	welcomed = true
+	if world and apply_world and world.get("spawner"):
+		# The host owns the wildlife now: stop spawning and drop our own wild creatures.
+		world.spawner.set_process(false)
+		for n in world.spawner.get_children():
+			if n is Creature and not n.tamed:
+				n.queue_free()
 	if seed_value != GameData.world_seed:
 		_status("World seed differs from the host (%d vs %d) - terrain may not match" % [seed_value, GameData.world_seed])
 	if world and apply_world:
@@ -126,6 +150,13 @@ func _process(dt: float) -> void:
 		_pose_t = 1.0 / POSE_HZ
 		var yaw: float = local_player.get("model").rotation.y if local_player.get("model") else 0.0
 		send_pose(local_player.global_position, yaw)
+	if is_host() and peer_count() > 0:
+		_snap_t -= dt
+		if _snap_t <= 0.0:
+			_snap_t = 1.0 / SNAP_HZ
+			send_snapshot()
+	if not multiplayer.is_server():
+		_expire_puppets()
 	for id in avatars:
 		var a: Node3D = avatars[id]
 		if is_instance_valid(a):
@@ -233,3 +264,121 @@ func _door(slot: String, open: bool) -> void:
 	var bp = BS.occupied.get(slot)
 	if bp != null and is_instance_valid(bp) and bp.has_method("set_open"):
 		bp.set_open(open, false, true)
+
+
+# ------------------------------------------------------------------ creatures (host-authoritative)
+
+func _creature_pool() -> Array:
+	var out: Array = []
+	if world and world.get("spawner"):
+		for n in world.spawner.get_children():
+			if n is Creature and n.state != Creature.State.DEAD:
+				out.append(n)
+	return out
+
+
+## Host: [[id, species, level, pos, yaw, state, hp01, tamed, male], ...] for
+## creatures near any player, at most SNAP_MAX.
+func build_snapshot() -> Array:
+	var near: Array = []
+	if local_player:
+		near.append(local_player.global_position)
+	for id in avatars:
+		if is_instance_valid(avatars[id]):
+			near.append(avatars[id].global_position)
+	var snap: Array = []
+	for c: Creature in _creature_pool():
+		var ok := false
+		for q: Vector3 in near:
+			if c.global_position.distance_to(q) < SNAP_RANGE:
+				ok = true
+				break
+		if not ok:
+			continue
+		if c.net_id == 0:
+			c.net_id = _next_net_id
+			_next_net_id += 1
+		snap.append([c.net_id, c.species_id, c.level, c.global_position, c.rotation.y, c.state,
+			c.hp / maxf(c.max_hp, 1.0), c.tamed, c.male])
+		if snap.size() >= SNAP_MAX:
+			break
+	return snap
+
+
+func send_snapshot() -> void:
+	_snapshot.rpc(build_snapshot())
+
+
+@rpc("authority", "call_remote", "unreliable_ordered")
+func _snapshot(snap: Array) -> void:
+	snapshots_received += 1
+	var now := Time.get_ticks_msec()
+	for e: Array in snap:
+		var id: int = e[0]
+		var c: Creature = puppets.get(id)
+		if c == null or not is_instance_valid(c):
+			c = Creature.new()
+			c.setup(str(e[1]), int(e[2]), {"male": bool(e[8])})
+			c.puppet = true
+			c.net_id = id
+			c.set_meta("coop", self)   # the coop node that owns this puppet
+			var parent: Node = world.spawner if world and world.get("spawner") else self
+			parent.add_child(c)
+			c.global_position = e[3]
+			puppets[id] = c
+		c.net_goal = e[3]
+		c.net_yaw = float(e[4])
+		c.state = int(e[5]) if int(e[5]) != Creature.State.DEAD else c.state
+		c.hp = float(e[6]) * c.max_hp
+		if bool(e[7]) != c.tamed:
+			c.tamed = bool(e[7])
+			c._update_label()
+		_puppet_seen[id] = now
+
+
+## Puppets the host stopped sending (out of range / despawned) fade out.
+func _expire_puppets() -> void:
+	var now := Time.get_ticks_msec()
+	for id in puppets.keys():
+		if now - int(_puppet_seen.get(id, now)) > 2000:
+			if is_instance_valid(puppets[id]):
+				puppets[id].queue_free()
+			puppets.erase(id)
+			_puppet_seen.erase(id)
+
+
+func find_by_net_id(id: int) -> Creature:
+	for c: Creature in _creature_pool():
+		if c.net_id == id:
+			return c
+	return null
+
+
+## Client -> host: apply a hit on the host's creature.
+func send_hit(id: int, amount: float, torpor_amount: float) -> void:
+	if online() and id != 0:
+		_hit.rpc_id(1, id, amount, torpor_amount)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _hit(id: int, amount: float, torpor_amount: float) -> void:
+	if not multiplayer.is_server():
+		return
+	hits_received += 1
+	var c := find_by_net_id(id)
+	if c:
+		c.take_damage(amount, torpor_amount, avatars.get(multiplayer.get_remote_sender_id()))
+
+
+func send_died(id: int) -> void:
+	if is_host() and peer_count() > 0:
+		_died.rpc(id)
+
+
+@rpc("authority", "call_remote", "reliable")
+func _died(id: int) -> void:
+	var c: Creature = puppets.get(id)
+	if c and is_instance_valid(c):
+		c.puppet_die()
+	puppets.erase(id)
+	_puppet_seen.erase(id)

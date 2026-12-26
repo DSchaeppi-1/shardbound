@@ -460,6 +460,33 @@ func run(m: Node) -> void:
 			break
 		await frames(1)
 	check(not BS.occupied.has(cp_slot), "a piece demolished by the other player disappears")
+	# Host-authoritative creatures: snapshot -> puppet, client hit -> host, death -> puppet dissolves
+	var hcre := Creature.new()
+	hcre.setup("sporeback", 8)
+	main.spawner.add_child(hcre)
+	hcre.global_position = p.global_position + Vector3(10, 1, 10)
+	hcre.set_physics_process(false)
+	for i in 120:
+		if hcre.net_id != 0 and cc.puppets.has(hcre.net_id):
+			break
+		await frames(1)
+	var pup: Creature = cc.puppets.get(hcre.net_id)
+	check(pup != null and pup.puppet and pup.species_id == "sporeback" and cc.snapshots_received > 0, "client sees the host's creature as a puppet")
+	var hp_before: float = hcre.hp
+	if pup:
+		pup.take_damage(20.0, 0.0, null)
+	for i in 120:
+		if hcre.hp < hp_before:
+			break
+		await frames(1)
+	check(hcre.hp < hp_before and hc.hits_received > 0, "client hits are applied by the host (%.0f -> %.0f)" % [hp_before, hcre.hp])
+	check(pup != null and not pup.feed("berries"), "client cannot tame a host creature (yet)")
+	hcre.take_damage(hcre.max_hp * 3.0, 0.0, null)
+	for i in 120:
+		if pup == null or not is_instance_valid(pup) or pup.state == Creature.State.DEAD:
+			break
+		await frames(1)
+	check(pup == null or not is_instance_valid(pup) or pup.state == Creature.State.DEAD, "host kill makes the client puppet die")
 	var got0: int = cc.received_pieces
 	hc.send_piece(GameState.structures[0].to_save())
 	for i in 120:

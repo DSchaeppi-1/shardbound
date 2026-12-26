@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4, M5, M6 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 170/170 smoke checks (176/176 on voxel build).
+**Status:** M1, M4-M7 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 174/174 smoke checks (180/180 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "170 passed, 0 failed" (176 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "174 passed, 0 failed" (180 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "176 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "180 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -78,7 +78,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Behaviour trees for creatures: `data/behaviours.json` (tame + 4 wild temperaments; sel/seq/ok/not/ref + `bt_*` leaf methods on Creature) replaces the hard-coded state switch. Built-in runner (`scripts/creatures/creature_bt.gd`) by default; with LimboAI (v1.8.1 GDExtension, MIT, built for 4.6 and loading in 4.7.2, fetched by `tools/fetch_addons.sh`, git-ignored) the same JSON becomes a LimboAI BehaviorTree in a MANUAL BTPlayer. Verified both ways in the cloud
 - [x] Optional co-op (`scripts/net/coop.gd`, Godot ENet high-level multiplayer, no addon): host / join from the F3 panel or `-- --host [port]` / `-- --join <addr> [port]`; joiner gets the host's seed, time of day and all structures; builds, demolitions and door states sync both ways; 15 Hz poses drive name-tagged avatars. Creatures, loot and quests stay per-player (see M7). Tested in-process with a second SceneMultiplayer branch over real ENet on localhost
 
-### M7 — AAA look & feel (added S12)
+### M7 — AAA look & feel (added S12) ✅
 - [x] Sky + lighting pass: `assets/shaders/sky.gdshader` (day/night gradient, sunset glow on the sun side, sun disc + halo, drifting fbm clouds, twinkling stars) driven by the day cycle; AgX + SSAO + SSIL + glow + volumetric fog + light colour grading; per-biome fog / volumetric density / cloud cover in `data/lighting.json`, blended on district change (SSIL + volumetric fog need Forward+; Compatibility ignores them)
 - [x] Water + lava: per-biome fluid levels in `data/water.json` (jungle lakes, swamp marsh, volcanic lava pools); a chunk gets a surface plane when its terrain dips below the level; `water.gdshader` (scrolling procedural normal maps, depth-faded shallow→deep colour via the depth texture with per-renderer NDC, thin shore foam, gentle vertex waves) and `lava.gdshader` (flowing emissive cracks over dark crust); wading = 55 % speed, no sprint/jump; lava burns (dps). Screenshot tour gained `lake_jungle` + `lava_cinder` shore shots
 - [x] Foliage: `scripts/world/grass_field.gd` streams a 7x7 ring of 12 m grass patches (MultiMesh of tapered blades, district-tinted, skips water/lava/steep slopes, hidden in the Undercroft; walking queues new patches under a 5 ms/frame budget, ~1 patch per frame) with `grass.gdshader` (wind gusts, root-to-tip gradient, edge fade); canopies/bushes use `foliage_sway.gdshader` (per-instance phase + flutter). Densities and sway in `data/foliage.json`. verified in screenshots (S16), densities tuned + per-biome `grass_tint`
@@ -87,7 +87,17 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] UI polish (part 1): shared code-built Theme (`scripts/ui/ui_theme.gd`: gold-rimmed slate panels with shadow, hover/press buttons, inputs, sliders, scrollbars, rounded bars) on the HUD root + title screen; compass strip (`scripts/ui/compass.gd`) with ticks, cardinals and markers for quest givers (!/?), guardian altars, active boss and nearest structure. verified in the `ui` / `plaza` shots (S20); checkboxes got light styles (they had inherited the full button box)
 - [x] UI polish (part 2): minimap (`scripts/ui/minimap.gd`, bottom-right, north-up 96 px / 220 m terrain image with water, lava, hill shading and snow, rebuilt on the WorkerThreadPool after 30 m; compass markers, tames, nearby wild creatures, heading arrow) + procedural item icons (`scripts/ui/item_icons.gd`: gem / fruit / tool / saddle / star silhouettes, outlined and shaded) in an inventory icon grid. Icon sheet + minimap image verified as CPU-rendered PNGs (`docs/screenshots/item_icons.png`); in-game layout verified (S20)
 - [x] Performance pass: `data/lod.json` visibility ranges (self-fade) for every scatter batch, window strips, water/lava and creature name tags; no sun shadows for bushes/rocks/crystals; chunk building under a 6 ms/frame budget (walk-through-city frames over 16.7 ms: 7 -> 1); teleports build only the 3x3 grass patches at once (427 ms -> ~50 ms spike); `-- --bench <out.json>` CPU benchmark (4 districts + city walk); numbers and remaining hot spot (one city chunk ~18 ms) in `docs/perf.md`
-- [ ] Co-op depth: host-authoritative wild creatures and tames (sync spawn, pose, death)
+- [x] Co-op depth: host-authoritative wild creatures + host tames - host assigns net ids and streams a 10 Hz snapshot (creatures within 220 m of any player, max 64); clients turn their spawner off and show puppets (no AI, glide to the host pose, animate); client hits are forwarded to the host; host deaths make puppets dissolve; stale puppets expire after 2 s. Client taming is blocked with a message (needs per-player ownership - M8)
+
+### M8 — Living world & depth (added S20)
+- [ ] Weather: per-biome rain / ash fall / spore haze particles following the camera, storm gusts that also drive grass + canopy sway, wet ground darkening; data-driven schedule
+- [ ] Ambient life: fireflies at night in jungle/swamp, drifting embers in volcanic, birds circling city spires, dust motes in the Plaza
+- [ ] Footsteps + dust: per-surface footstep sounds (procedural) and dust/splash puffs for player and creatures; water splash when wading
+- [ ] Co-op ownership: client taming (host-side ownership, per-player tame lists, follow the owner's avatar), tame snapshots carry owner; client feeding sends the food value
+- [ ] Streaming: split a city chunk build across frames (ground -> scatter -> buildings) to remove the last ~18 ms hitch (see docs/perf.md)
+- [ ] Rivers: carved river splines between lakes with flowing water (UV scroll along the spline)
+- [ ] Creature legs: per-leg ground probes so feet plant on slopes (two-bone IK on the procedural legs)
+- [ ] Boss intros: short camera fly-in + title card when a guardian is summoned; music sting
 
 ## Session log
 - **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots (tour hero invulnerable; tweak lighting in main.gd `_build_environment`).
@@ -112,5 +122,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S17 (2026-12-25):** both builds green; M7 combat feel (7 new smoke checks); tour gained a `combat` shot (shaders verified on the GLES3 renderer).
 - **S18 (2026-12-26):** both builds green; M7 UI polish part 1 (3 new smoke checks). Screenshot tour crashed again with `Illegal instruction` in llvmpipe (also with LP_NATIVE_VECTOR_WIDTH=256) - looks host-dependent; retried twice. UI polish part 2 (minimap + item icons, 4 new smoke checks).
 - **S19 (2026-12-26):** both builds green; screenshots still crash (llvmpipe Illegal instruction; LP_NATIVE_VECTOR_WIDTH=128 aborts). M7 performance pass (3 new smoke checks), bench mode + docs/perf.md.
-- **S20 (2026-12-26):** both builds green; screenshots work again - theme, compass and minimap verified; checkbox style fixed. Minor: unchecked CheckBox icon is low-contrast on dark panels.
-- **Next session starts at:** M7 "Co-op depth: host-authoritative wild creatures and tames" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S20 (2026-12-26):** both builds green; screenshots work again - theme, compass and minimap verified; checkbox style fixed. Minor: unchecked CheckBox icon is low-contrast on dark panels. M7 co-op depth (4 new smoke checks) - M7 complete; added M8 (living world & depth).
+- **Next session starts at:** M8 first item "Weather" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
