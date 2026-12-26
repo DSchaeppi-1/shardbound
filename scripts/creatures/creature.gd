@@ -56,7 +56,12 @@ var target: Node3D = null
 var _wander_goal := Vector3.ZERO
 var _think := 0.0
 var _call_cd := randf_range(5.0, 40.0)
-var bt_player: Node = null           # LimboAI BTPlayer when the extension is installed
+var bt_player: Node = null
+# Co-op: on clients, creatures are puppets of the host's (no AI, no hp of their own).
+var puppet := false
+var net_id := 0
+var net_goal := Vector3.INF
+var net_yaw := 0.0           # LimboAI BTPlayer when the extension is installed
 var _attack_cd := 0.0
 var _hurt_flash := 0.0
 var body: CreatureBody
@@ -167,6 +172,9 @@ func _update_label() -> void:
 func _physics_process(dt: float) -> void:
 	if state == State.DEAD:
 		return
+	if puppet:
+		_puppet_tick(dt)
+		return
 	_attack_cd = maxf(0.0, _attack_cd - dt)
 	if _hurt_flash > 0.0:
 		_hurt_flash -= dt
@@ -260,6 +268,30 @@ func _decide() -> void:
 		bt_player.call("update", 0.4)
 	else:
 		CreatureBT.tick(self)
+
+
+## Puppet: glide toward the host's pose and animate; nothing else.
+func _puppet_tick(dt: float) -> void:
+	if _hurt_flash > 0.0:
+		_hurt_flash -= dt
+		if _hurt_flash <= 0.0:
+			body.flash(false)
+	if net_goal == Vector3.INF:
+		return
+	var before := global_position
+	global_position = global_position.lerp(net_goal, clampf(dt * 10.0, 0.0, 1.0))
+	rotation.y = lerp_angle(rotation.y, net_yaw, clampf(dt * 8.0, 0.0, 1.0))
+	var spd := (global_position - before).length() / maxf(dt, 0.001)
+	body.animate(dt, clampf(spd / maxf(stat("speed"), 0.1), 0.0, 1.0), state == State.UNCONSCIOUS, false)
+
+
+## Puppet death (host said so): dissolve and go.
+func puppet_die() -> void:
+	state = State.DEAD
+	body.dissolve(0.9)
+	var tw := create_tween()
+	tw.tween_interval(0.95)
+	tw.tween_callback(queue_free)
 
 
 # ------------------------------------------------------------------ behaviour-tree leaves
@@ -426,6 +458,15 @@ func _attack_or_chase(spd: float) -> Vector3:
 func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
 	if state == State.DEAD:
 		return
+	if puppet:
+		# The host owns this creature: forward the hit, show the number locally.
+		var coop: Node = get_meta("coop") if has_meta("coop") else get_tree().get_first_node_in_group("coop")
+		if coop and is_instance_valid(coop):
+			coop.send_hit(net_id, amount, torpor_amount)
+		body.flash(true)
+		_hurt_flash = 0.12
+		FX.damage_number(global_position + Vector3.UP * (2.0 * float(def.get("size", 1.0)) + 0.6), amount if amount >= 0.5 else torpor_amount, "deal" if amount >= 0.5 else "torpor")
+		return
 	var dealt := minf(amount, maxf(hp, 0.0))   # numbers show real damage, not overkill
 	hp -= amount
 	torpor += torpor_amount
@@ -476,6 +517,9 @@ func _wake() -> void:
 
 func _die(attacker: Node) -> void:
 	state = State.DEAD
+	var coop := get_tree().get_first_node_in_group("coop") if is_inside_tree() else null
+	if coop and net_id != 0 and not puppet:
+		coop.send_died(net_id)
 	var by_player: bool = attacker != null and (attacker.is_in_group("player") or (attacker is Creature and attacker.tamed))
 	if by_player and not tamed:
 		for item in def.get("harvest", {}):
@@ -499,6 +543,9 @@ func _die(attacker: Node) -> void:
 ## Player interacts: feed while unconscious, otherwise command a tame.
 func feed(item_id: String) -> bool:
 	if state != State.UNCONSCIOUS:
+		return false
+	if puppet:
+		Events.say("Co-op: only the host can tame for now")
 		return false
 	var it: Dictionary = GameData.items.get(item_id, {})
 	if it.get("type", "") != "food":
