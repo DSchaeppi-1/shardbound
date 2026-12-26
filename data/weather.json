@@ -1,0 +1,83 @@
+{
+  "_note": "Weather per biome: kinds with weights; each spell lasts dur [min,max] seconds of game time. Kinds: clear, rain, storm (rain + gusts + lightning), ash (falling flakes), spores (drifting glowing motes), mist (fog only). wind = grass/canopy sway multiplier at full intensity; fog = extra depth-fog density; wet = ground wetness. overcast = sky darkening + thicker clouds + dimmer sun (0..1).",
+  "kinds": {
+    "clear": {
+      "wind": 1.0,
+      "fog": 0.0,
+      "wet": 0.0,
+      "overcast": 0.0
+    },
+    "rain": {
+      "wind": 1.6,
+      "fog": 0.0012,
+      "wet": 0.8,
+      "particles": "rain",
+      "sound": 0.7,
+      "overcast": 0.55
+    },
+    "storm": {
+      "wind": 2.8,
+      "fog": 0.002,
+      "wet": 1.0,
+      "particles": "rain",
+      "sound": 1.0,
+      "lightning": true,
+      "overcast": 0.85
+    },
+    "ash": {
+      "wind": 1.2,
+      "fog": 0.0015,
+      "wet": 0.0,
+      "particles": "ash",
+      "overcast": 0.45
+    },
+    "spores": {
+      "wind": 0.8,
+      "fog": 0.001,
+      "wet": 0.2,
+      "particles": "spores",
+      "overcast": 0.2
+    },
+    "mist": {
+      "wind": 0.6,
+      "fog": 0.0035,
+      "wet": 0.3,
+      "overcast": 0.35
+    }
+  },
+  "biomes": {
+    "plaza": {
+      "clear": 6,
+      "rain": 2,
+      "mist": 1
+    },
+    "city": {
+      "clear": 5,
+      "rain": 3,
+      "storm": 1,
+      "mist": 1
+    },
+    "jungle": {
+      "clear": 3,
+      "rain": 4,
+      "storm": 2,
+      "mist": 2
+    },
+    "swamp": {
+      "clear": 2,
+      "rain": 2,
+      "mist": 4,
+      "spores": 3
+    },
+    "volcanic": {
+      "clear": 3,
+      "ash": 5,
+      "storm": 1
+    }
+  },
+  "dur": [
+    90,
+    240
+  ],
+  "ramp": 8.0
+}

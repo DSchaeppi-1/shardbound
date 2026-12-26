@@ -752,6 +752,30 @@ func run(m: Node) -> void:
 	check(lc.label.visibility_range_end > 0.0 and lc.label.visibility_range_end <= 60.0, "creature name tags fade out with distance")
 	lc.queue_free()
 
+	# Weather
+	var wx: Node3D = main.weather
+	check(wx.locked and wx.kind == "clear" and wx.intensity == 0.0, "weather starts clear and locked in test runs")
+	var rolls := {}
+	for i in 300:
+		rolls[wx.roll("volcanic")] = true
+	check(rolls.has("ash") and not rolls.has("spores"), "biome weather tables roll their own kinds (%s)" % str(rolls.keys()))
+	var sway0 = main.grass._mat.get_shader_parameter("sway")
+	wx.force("storm")
+	await frames(2)
+	check(wx.particles_on("rain") and wx.wind_mult() > 2.0 and float(main.grass._mat.get_shader_parameter("sway")) > float(sway0 if sway0 != null else 0.18) * 2.0, "storm: rain particles + strong wind on the grass")
+	check(float(main.streamer._ground_mat.get_shader_parameter("wetness")) > 0.9 and Sound.rain_level > 0.5, "storm wets the ground and plays rain")
+	await frames(2)
+	check(absf(main.env.fog_density - (main.fog_base + wx.fog_extra())) < 1e-4 and wx.fog_extra() > 0.0, "weather adds fog on top of the district fog (%.5f = %.5f + %.5f)" % [main.env.fog_density, main.fog_base, wx.fog_extra()])
+	var fl0: int = wx.flashes
+	wx.flash()
+	check(wx.flashes == fl0 + 1, "lightning flash fires")
+	wx.force("ash")
+	await frames(2)
+	check(wx.particles_on("ash") and not wx.particles_on("rain") and Sound.rain_level == 0.0, "ash fall swaps the particles and stops the rain")
+	wx.force("clear")
+	await frames(2)
+	check(not wx.particles_on("ash") and is_equal_approx(wx.wind_mult(), 1.0) and float(main.streamer._ground_mat.get_shader_parameter("wetness")) == 0.0, "clearing the weather resets wind, wetness and particles")
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

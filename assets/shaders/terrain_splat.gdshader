@@ -20,6 +20,7 @@ uniform float slope_end = 0.42;
 uniform float snow_height = 120.0;
 uniform float snow_fade = 30.0;
 uniform vec3 rock_tint : source_color = vec3(0.62, 0.60, 0.57);
+uniform float wetness : hint_range(0.0, 1.0) = 0.0;   // weather: darker, glossier ground
 
 varying vec3 w_pos;
 varying vec3 w_nrm;
@@ -54,13 +55,14 @@ void fragment() {
 
 	vec3 col = mix(tinted, r, rock_w);
 	col = mix(col, s, snow_w);
-	ALBEDO = col;
+	float wet = wetness * (1.0 - snow_w);
+	ALBEDO = col * mix(1.0, 0.62, wet);
 
 	vec3 gn = texture(ground_normal, guv).rgb;
 	vec3 rn = texture(rock_normal, w_pos.xz * rock_scale).rgb;
 	vec3 sn = texture(snow_normal, w_pos.xz * snow_scale).rgb;
 	NORMAL_MAP = mix(mix(gn, rn, rock_w), sn, snow_w);
 	NORMAL_MAP_DEPTH = 1.0;
-	ROUGHNESS = mix(mix(0.95, 0.85, rock_w), 0.6, snow_w);
+	ROUGHNESS = mix(mix(mix(0.95, 0.85, rock_w), 0.6, snow_w), 0.25, wet);
 	SPECULAR = 0.3;
 }

@@ -14,6 +14,7 @@ uniform vec3 sunset_color : source_color = vec3(1.0, 0.45, 0.2);
 uniform vec3 ground_color : source_color = vec3(0.28, 0.27, 0.25);
 uniform float cloud_cover = 0.45;
 uniform float cloud_speed = 0.004;
+uniform float overcast : hint_range(0.0, 1.0) = 0.0;   // weather: grey sky, heavy clouds
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -39,6 +40,8 @@ void sky() {
 	float side = pow(sun_dot, 3.0) * 0.7 + 0.3;
 	hor = mix(hor, sunset_color, sunset * side * (1.0 - smoothstep(0.0, 0.35, h)));
 	vec3 col = mix(hor, zen, pow(smoothstep(0.0, 1.0, h), 0.55));
+	vec3 grey = vec3(0.42, 0.44, 0.48) * (0.25 + 0.75 * day);
+	col = mix(col, grey, overcast * 0.75);
 	if (h < 0.0) {
 		col = mix(hor, ground_color * (0.15 + 0.85 * day), smoothstep(0.0, -0.15, h));
 	}
@@ -52,8 +55,9 @@ void sky() {
 	// Clouds on a dome projection.
 	if (h > 0.0) {
 		vec2 uv = d.xz / (h + 0.15) * 1.6 + vec2(TIME * cloud_speed, TIME * cloud_speed * 0.6);
-		float c = smoothstep(1.0 - cloud_cover, 1.0 - cloud_cover + 0.35, fbm(uv));
-		vec3 lit = mix(vec3(0.12, 0.13, 0.18), vec3(1.0), day);
+		float cover = clamp(cloud_cover + overcast * 0.45, 0.0, 0.98);
+		float c = smoothstep(1.0 - cover, 1.0 - cover + 0.35, fbm(uv));
+		vec3 lit = mix(vec3(0.12, 0.13, 0.18), vec3(1.0), day) * (1.0 - overcast * 0.55);
 		lit = mix(lit, sunset_color * 1.2, sunset * 0.6);
 		col = mix(col, lit * (0.85 + 0.15 * pow(sun_dot, 4.0)), c * smoothstep(0.0, 0.12, h) * 0.85);
 
