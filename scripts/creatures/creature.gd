@@ -62,6 +62,7 @@ var puppet := false
 var owner_peer := 0                 # co-op: peer id that owns this tame (0 = the local/host player)
 var owner_node: Node3D = null       # host side: that peer's avatar
 var owned_by_me := false            # client side: this puppet is my tame
+var rider_avatar: Node3D = null     # host side: a co-op peer's avatar riding this tame
 var net_id := 0
 var net_goal := Vector3.INF
 var net_yaw := 0.0           # LimboAI BTPlayer when the extension is installed
@@ -178,7 +179,13 @@ func _physics_process(dt: float) -> void:
 	if state == State.DEAD:
 		return
 	if puppet:
-		_puppet_tick(dt)
+		if rider == null:
+			_puppet_tick(dt)
+		return
+	if rider_avatar and is_instance_valid(rider_avatar):
+		# A co-op peer rides this tame: they steer, we follow their avatar.
+		global_position = rider_avatar.global_position - Vector3.UP * 1.9 * float(def.get("size", 1.0))
+		rotation.y = rider_avatar.rotation.y
 		return
 	_attack_cd = maxf(0.0, _attack_cd - dt)
 	if _hurt_flash > 0.0:
@@ -656,6 +663,8 @@ func become_tamed_by_peer(peer: int, avatar: Node3D) -> void:
 	target = null
 	owner_peer = peer
 	owner_node = avatar
+	var cp := _coop()
+	owner_name = str(cp.peer_names.get(peer, "")) if cp else ""
 	var bonus := int(level * 0.3)
 	for i in bonus:
 		points[STATS[randi() % STATS.size()]] += 1
@@ -666,8 +675,16 @@ func become_tamed_by_peer(peer: int, avatar: Node3D) -> void:
 	_update_label()
 
 
+func _coop() -> Node:
+	return get_meta("coop") if has_meta("coop") else get_tree().get_first_node_in_group("coop")
+
+
 func toggle_follow() -> void:
 	if not tamed:
+		return
+	if puppet:
+		if owned_by_me and _coop():
+			_coop().send_command(net_id, "follow")
 		return
 	state = State.STAY if state == State.FOLLOW else State.FOLLOW
 	_update_label()
@@ -873,7 +890,7 @@ func _give_birth() -> void:
 func to_save() -> Dictionary:
 	return {"species": species_id, "level": level, "points": points, "mutations": mutations,
 		"color_shift": color_shift, "male": male, "nickname": nickname, "hp": hp, "tamed": tamed,
-		"maturity": maturity, "food": food, "saddled": saddled, "mount_stamina": mount_stamina, "inventory": inventory, "state": state, "breeding": breeding_enabled,
+		"maturity": maturity, "owner_name": owner_name, "food": food, "saddled": saddled, "mount_stamina": mount_stamina, "inventory": inventory, "state": state, "breeding": breeding_enabled,
 		"pos": [global_position.x, global_position.y, global_position.z]}
 
 
@@ -887,6 +904,7 @@ func _apply_save(d: Dictionary) -> void:
 	tamed = bool(d.get("tamed", false))
 	maturity = float(d.get("maturity", 1.0))
 	food = float(d.get("food", max_food))
+	owner_name = str(d.get("owner_name", ""))
 	saddled = bool(d.get("saddled", false))
 	mount_stamina = float(d.get("mount_stamina", max_mount_stamina()))
 	for k in d.get("inventory", {}):

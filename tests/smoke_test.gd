@@ -511,6 +511,45 @@ func run(m: Node) -> void:
 			break
 		await frames(1)
 	check(tpup != null and tpup.owned_by_me and cc.my_tames.has(tpup), "the client sees the tame as its own")
+	# Part 2: orders, riding, saving, reclaim.
+	var st_before: int = tc.state
+	tpup.toggle_follow()
+	for i in 60:
+		if tc.state != st_before:
+			break
+		await frames(1)
+	check(tc.state != st_before and hc.commands_received >= 1, "the owner's follow/stay order reaches the host")
+	tc.set_physics_process(true)
+	cc.send_ride(tc.net_id, true)
+	for i in 60:
+		if tc.rider_avatar != null:
+			break
+		await frames(1)
+	var ride_to := tc.global_position + Vector3(12, 0, 0)
+	cc.send_pose(ride_to + Vector3.UP * 1.9 * float(tc.def.get("size", 1.0)), 0.0)
+	for i in 60:
+		await frames(1)
+		if tc.global_position.distance_to(ride_to) < 1.0:
+			break
+	check(tc.rider_avatar != null and tc.global_position.distance_to(ride_to) < 1.0, "riding: the host keeps the tame under its rider")
+	cc.send_ride(tc.net_id, false)
+	for i in 60:
+		if tc.rider_avatar == null:
+			break
+		await frames(1)
+	check(tc.rider_avatar == null, "dismount releases the tame")
+	check(tc.owner_name == cc.display_name, "the tame remembers its owner's name (%s)" % tc.owner_name)
+	GameState.save_game("coop_smoke")
+	var sv = JSON.parse_string(FileAccess.get_file_as_string(GameState.SAVE_DIR + "coop_smoke.json"))
+	var saved_ally := false
+	for d in sv.get("tames", []):
+		if str(d.get("owner_name", "")) == cc.display_name:
+			saved_ally = true
+	check(saved_ally, "an ally's tame is saved with the host world")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(GameState.SAVE_DIR + "coop_smoke.json"))
+	tc.owner_peer = 0
+	tc.owner_node = null
+	check(hc.reclaim_tames(cc.multiplayer.get_unique_id(), cc.display_name) == 1 and tc.owner_peer != 0, "a returning ally reclaims their saved tame")
 	tc.queue_free()
 	hcre.take_damage(hcre.max_hp * 3.0, 0.0, null)
 	for i in 120:

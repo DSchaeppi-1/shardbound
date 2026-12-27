@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M7 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 195/195 smoke checks (201/201 on voxel build).
+**Status:** M1, M4-M7 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 201/201 smoke checks (207/207 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "195 passed, 0 failed" (201 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "201 passed, 0 failed" (207 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "201 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "207 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -94,7 +94,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Ambient life (`scripts/world/ambient_life.gd`, `data/ambient.json`): per-biome additive soft particle sets around the player - fireflies on jungle/swamp nights, rising embers in the badlands, daytime dust on the Plaza, night motes in city streets - eased by `main.daylight()`, thinned by rain, off underground; a MultiMesh bird flock (`bird.gdshader` wing flap per instance) circling ~30-45 m up by day, sized per biome, roosting at night. Verified in `ambient_night` (fireflies) and `ambient_birds` shots
 - [x] Footsteps + dust: `GameData.surface_at()` (water / snow / grass / stone / sand by fluid, height and district; own structures = wood via the floor collider); 6 procedural step sounds + landing thud in `sound.gd`; player steps in rhythm with ground speed (~0.55 s walking, ~0.32 s sprinting) with pooled dust/splash puffs (`FX.puff`); creatures of size >= 1.4 thud (pitch by size) within 35 m; landing from a fall = thud + big puff. Not heard / eyeballed yet (sounds are synthesised)
 - [x] Co-op ownership: clients feed host creatures with their own food (`Creature.taming_value()` shared), the host applies torpor/taming and on success `become_tamed_by_peer()` - owner peer + avatar, the tame follows that avatar (`_player()` returns the owner), kept out of the host's own tame list; snapshots carry the owner so the client marks it "Yours" and gets the XP / tame-quest credit locally
-- [ ] Co-op tames (part 2): client commands for owned tames (follow/stay, ride via the host), save peer-owned tames with the host world
+- [x] Co-op tames (part 2): owner-checked orders (G follow/stay -> host `_command`), riding (client steers its puppet locally, host glues the tame under the rider's avatar via `rider_avatar`), others' tames are not interactable, `_nearest_tame` includes the client's own puppets; peer-owned tames are saved in the host world with `owner_name`, load as waiting (STAY) and are reclaimed when a Riftwalker with that name rejoins (`reclaim_tames`)
 - [ ] Streaming: split a city chunk build across frames (ground -> scatter -> buildings) to remove the last ~18 ms hitch (see docs/perf.md)
 - [ ] Rivers: carved river splines between lakes with flowing water (UV scroll along the spline)
 - [ ] Creature legs: per-leg ground probes so feet plant on slopes (two-bone IK on the procedural legs)
@@ -127,4 +127,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S21 (2026-12-26):** both builds green; M8 weather (8 new smoke checks), 3 weather screenshots (overcast + soft particles tuned from the first shots).
 - **S22 (2026-12-27):** both builds green; M8 ambient life (6 new smoke checks), 2 screenshots. One shot showed a district banner reading 'Veilmind Syndicate / city' that did not reproduce (banner text was correct on rerun) - keep an eye on it.
 - **S23 (2026-12-27):** both builds green; M8 footsteps + dust (5 new smoke checks); fixed an exit leak from never-used pooled puff nodes. M8 co-op ownership (3 new smoke checks; follow-up item added for commands + saving).
-- **Next session starts at:** M8 "Co-op tames (part 2)" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S24 (2026-12-27):** both builds green; M8 co-op tames part 2 (6 new smoke checks). Owner matching is by display name (Riftwalker name) - two players with the same Riftwalker would share; a real account id would fix that later.
+- **Next session starts at:** M8 "Streaming: split a city chunk build across frames" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

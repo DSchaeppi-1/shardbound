@@ -157,6 +157,10 @@ func _restore_world(save: Dictionary) -> void:
 		var p: Array = d["pos"]
 		streamer.ensure_loaded(Vector3(p[0], p[1], p[2]))
 		cr.global_position = Vector3(p[0], p[1] + 0.5, p[2])
+		if cr.owner_name != "":
+			cr.state = Creature.State.STAY   # an ally's tame: waits for its owner to rejoin
+			cr._update_label()
+			continue
 		GameState.tames.append(cr)
 
 

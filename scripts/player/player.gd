@@ -241,6 +241,8 @@ func mount(c: Creature) -> bool:
 			return false
 	riding = c
 	c.rider = self
+	if c.puppet and c.has_meta("coop"):
+		c.get_meta("coop").send_ride(c.net_id, true)
 	collision_layer = 0
 	collision_mask = 0
 	Events.say("Riding %s (E to dismount)" % c.display_name())
@@ -250,6 +252,8 @@ func mount(c: Creature) -> bool:
 func dismount() -> void:
 	if is_instance_valid(riding):
 		riding.rider = null
+		if riding.puppet and riding.has_meta("coop"):
+			riding.get_meta("coop").send_ride(riding.net_id, false)
 		global_position = riding.global_position + riding.global_transform.basis.x * 2.5 + Vector3.UP
 	riding = null
 	collision_layer = 2
@@ -498,6 +502,8 @@ func interact() -> void:
 				d -= float(node.def.get("size", 1.0)) * 0.8
 				if not node.tamed and node.state != Creature.State.UNCONSCIOUS:
 					continue
+				if node.tamed and ((node.puppet and not node.owned_by_me) or (not node.puppet and node.owner_peer != 0) or (not node.puppet and node.owner_name != "" and not GameState.tames.has(node))):
+					continue   # someone else's tame
 			if d < best_d:
 				best = node
 				best_d = d
@@ -521,7 +527,11 @@ func interact() -> void:
 
 func _nearest_tame(r: float) -> Creature:
 	var best: Creature = null
-	for t in GameState.tames:
+	var mine: Array = GameState.tames.duplicate()
+	var coop := get_tree().get_first_node_in_group("coop")
+	if coop:
+		mine.append_array(coop.my_tames)
+	for t in mine:
 		if is_instance_valid(t) and t.global_position.distance_to(global_position) < r:
 			if best == null or t.global_position.distance_to(global_position) < best.global_position.distance_to(global_position):
 				best = t

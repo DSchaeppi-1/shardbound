@@ -298,6 +298,10 @@ func save_game(slot: String = "slot1") -> bool:
 	for t in tames:
 		if is_instance_valid(t):
 			data["tames"].append(t.to_save())
+	# Co-op: tames owned by other Riftwalkers stay in the host's world (by owner name).
+	for n in get_tree().get_nodes_in_group("creature"):
+		if n is Creature and n.tamed and not n.puppet and not tames.has(n) and n.owner_name != "":
+			data["tames"].append(n.to_save())
 	var f := FileAccess.open(SAVE_DIR + slot + ".json", FileAccess.WRITE)
 	if f == null:
 		return false
