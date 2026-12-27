@@ -618,12 +618,7 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			var win := MeshInstance3D.new()
 			var wm := BoxMesh.new()
 			wm.size = Vector3(w + 0.05, 0.6, d + 0.05)
-			var wmat := StandardMaterial3D.new()
-			wmat.albedo_color = Color(0.1, 0.1, 0.12)
-			wmat.emission_enabled = true
-			wmat.emission = Color(1.0, 0.8, 0.45)
-			wmat.emission_energy_multiplier = 0.6
-			wm.material = wmat
+			wm.material = window_material()   # shared: NightLights drives its glow
 			win.mesh = wm
 			set_range(win, float(lod().get("window_strip", 240.0)))
 			win.position.y = hgt * 0.6
@@ -635,6 +630,7 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			cs.position.y = hgt * 0.5
 			body.add_child(cs)
 			root.add_child(body)
+	_street_lamps(root, key)
 
 
 func _exit_tree() -> void:
@@ -653,6 +649,79 @@ var _fluid_mats: Dictionary = {}
 ## district's fluid level (data/water.json).
 ## River ribbons: each segment is drawn by the chunk holding its first point
 ## (so no segment is drawn twice). UV.y runs downstream in metres / 8.
+# ------------------------------------------------------------------ night lights
+
+var _window_mat: StandardMaterial3D = null
+var _lamp_mat: StandardMaterial3D = null
+
+
+func window_material() -> StandardMaterial3D:
+	if _window_mat == null:
+		_window_mat = StandardMaterial3D.new()
+		_window_mat.albedo_color = Color(0.1, 0.1, 0.12)
+		_window_mat.emission_enabled = true
+		_window_mat.emission = Color(1.0, 0.8, 0.45)
+		_window_mat.emission_energy_multiplier = 0.6
+	return _window_mat
+
+
+func lamp_material() -> StandardMaterial3D:
+	if _lamp_mat == null:
+		_lamp_mat = StandardMaterial3D.new()
+		_lamp_mat.albedo_color = Color(0.95, 0.85, 0.6)
+		_lamp_mat.emission_enabled = true
+		_lamp_mat.emission = Color(1.0, 0.78, 0.45)
+		_lamp_mat.emission_energy_multiplier = 0.0
+	return _lamp_mat
+
+
+## Three lamp posts along the chunk's edge street; the middle one carries a
+## real light (short range, fades with distance) that only burns at night.
+func _street_lamps(root: Node3D, key: Vector2i) -> void:
+	var ox := key.x * CHUNK
+	var oz := key.y * CHUNK
+	var pole := CylinderMesh.new()
+	pole.top_radius = 0.08
+	pole.bottom_radius = 0.12
+	pole.height = 4.6
+	var head := SphereMesh.new()
+	head.radius = 0.32
+	head.height = 0.5
+	var pole_mat: StandardMaterial3D = _mats.get("ash", StandardMaterial3D.new())
+	for k in 3:
+		var x := ox + 2.0
+		var z := oz + 12.0 + k * 20.0
+		var y := GameData.height(x, z)
+		var lamp := Node3D.new()
+		lamp.position = Vector3(x, y, z) - root.position
+		lamp.add_to_group("street_lamp")
+		var pm := MeshInstance3D.new()
+		pm.mesh = pole
+		pm.material_override = pole_mat
+		pm.position.y = 2.3
+		lamp.add_child(pm)
+		var hm := MeshInstance3D.new()
+		hm.mesh = head
+		hm.material_override = lamp_material()
+		hm.position.y = 4.75
+		hm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		lamp.add_child(hm)
+		set_range(pm, 260.0)
+		set_range(hm, 320.0)
+		if k == 1:
+			var ol := OmniLight3D.new()
+			ol.light_color = Color(1.0, 0.78, 0.5)
+			ol.omni_range = 14.0
+			ol.light_energy = 0.0
+			ol.position.y = 4.5
+			ol.distance_fade_enabled = true
+			ol.distance_fade_begin = 90.0
+			ol.distance_fade_length = 30.0
+			ol.add_to_group("street_lamp_light")
+			lamp.add_child(ol)
+		root.add_child(lamp)
+
+
 func _build_rivers(root: Node3D, key: Vector2i) -> int:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)

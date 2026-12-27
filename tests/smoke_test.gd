@@ -986,6 +986,41 @@ func run(m: Node) -> void:
 	check(absf(lg.body.leg_stretch[0] - 1.0) < 0.05, "far creatures skip the probes and relax to rest length")
 	lg.queue_free()
 
+	# Day/night life: windows, street lamps, station fires, moonlight
+	var cityp := GameData.district_center(0, 300.0)
+	cityp.x = floorf(cityp.x / 64.0) * 64.0 + 3.0
+	cityp.y = GameData.height(cityp.x, cityp.z) + 2.0
+	var dn_p0 := p.global_position
+	p.global_position = cityp
+	main.streamer.ensure_loaded(cityp)
+	var tod_n: float = main.time_of_day
+	main.time_of_day = 0.0
+	main._night_t = -10.0
+	main._update_sun()
+	var lamps := get_tree().get_nodes_in_group("street_lamp_light")
+	var lit := lamps.filter(func(l): return l.visible and l.light_energy > 1.0).size()
+	check(lamps.size() > 0 and lit == lamps.size(), "street lamps light up at night (%d lamps)" % lamps.size())
+	check(main.streamer.window_material().emission_energy_multiplier > 2.0, "city windows glow at night")
+	check(main.sun.light_color.b > main.sun.light_color.r and main.sun.light_energy >= 0.13, "moonlight: cool and dim but readable")
+	var fire_x := Transform3D(Basis(), cityp + Vector3(4, 0, 4))
+	var night_fire: Node = BS.spawn_piece(main, "campfire", "thatch", fire_x, Vector2i(9970, 9970), 0, "9970,9970,0,campfire")
+	main._night_t = -10.0
+	main._update_sun()
+	var fl_light: Light3D = night_fire.get_children().filter(func(n): return n is OmniLight3D)[0]
+	var e_night := fl_light.light_energy
+	main.time_of_day = 0.5
+	main._night_t = -10.0
+	main._update_sun()
+	check(e_night > fl_light.light_energy + 1.0, "campfires burn brighter at night (%.1f vs %.1f)" % [e_night, fl_light.light_energy])
+	lit = get_tree().get_nodes_in_group("street_lamp_light").filter(func(l): return l.visible).size()
+	check(lit == 0 and main.streamer.window_material().emission_energy_multiplier < 0.3, "lamps and windows go dark by day")
+	BS.remove_piece(night_fire)
+	main.time_of_day = tod_n
+	main._night_t = -10.0
+	main._update_sun()
+	p.global_position = dn_p0
+	await frames(2)
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
