@@ -25,10 +25,13 @@ The walk run sprints 300 m through a city at 10 m/s, in fixed 1/60 s steps (1,80
 |---|---|---|---|
 | Before S19 (max 2 chunk builds per frame) | 6.94 | 25.5 | 7 |
 | Chunk building under a 6 ms time budget | 6.90 | 18.4 | 1 |
+| + two-stage chunks (ground, then scatter) + prop-texture warm-up (S25) | 6.91 | 15.7 | **0** |
 
-What's left is a single city chunk build: its buildings, colliders and nav obstacles take about
-18 ms by themselves. Next step if needed: split a city chunk build across frames (ground first,
-then buildings).
+Measured stage costs for a city chunk (S25): ground mesh + collider ~4 ms, scatter + buildings
+~1.7 ms. The first city chunk's scatter took ~107 ms, because the plaster and roof textures were
+decoded the first time they were used. They now load during startup instead. Each chunk's second
+stage (scatter + fluid) runs in a later budget slot, so ground and buildings never land in the same
+frame.
 
 ## Teleports
 

@@ -901,6 +901,22 @@ func run(m: Node) -> void:
 	check(fbig.steps_taken > bs0, "big creatures thud as they walk")
 	fbig.queue_free()
 
+	# Staged chunk builds
+	var sf0: int = main.streamer.stages_finished
+	var spos := p.global_position + Vector3(400, 0, 0)
+	var sp0 := p.global_position
+	p.global_position = Vector3(spos.x, GameData.height(spos.x, spos.z) + 2.0, spos.z)
+	var seen_staged := false
+	for i in 240:
+		await frames(1)
+		if not main.streamer._stage_queue.is_empty():
+			seen_staged = true
+		if main.streamer.stages_finished > sf0 + 4 and main.streamer._stage_queue.is_empty():
+			break
+	check(seen_staged and main.streamer.stages_finished > sf0, "chunks build in two stages (ground, then scatter) across frames")
+	p.global_position = sp0
+	await frames(2)
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

@@ -12,6 +12,9 @@ extends Node3D
 
 const CHUNK := 64.0
 const BUILD_BUDGET_USEC := 6000   # main-thread chunk building per frame
+var _stage_queue: Array = []      # [key, heights, root] waiting for scatter + fluid
+var stages_finished := 0
+var _warm: Array = []
 const RES := 2.0                       # render/sample spacing (m)
 const N := int(CHUNK / RES) + 1        # samples per side (33)
 
@@ -43,6 +46,11 @@ func _ready() -> void:
 	if _ground_mat == null:
 		_ground_mat = _make_fallback_material()
 	_build_shared_meshes()
+	# Warm-up: decode the building / roof textures now instead of on the first city chunk.
+	for base in [PROPS_TEX + "plastered_wall_04", PROPS_TEX + "roof_tiles_14"]:
+		for suffix in ["_diff_1k.jpg", "_nor_gl_1k.jpg"]:
+			if ResourceLoader.exists(base + suffix):
+				_warm.append(load(base + suffix))   # keep a reference so the cache holds it
 
 
 ## Poly Haven texture splat (ground/rock/snow). Null if any texture is missing.
@@ -112,8 +120,8 @@ func _process(_dt: float) -> void:
 		_pending[key] = WorkerThreadPool.add_task(_sample_chunk.bind(key))
 		started += 1
 	# Finish completed tasks under a per-frame time budget (always at least one).
-	var built := 0
 	var t0 := Time.get_ticks_usec()
+	var built := _drain_stages(t0)
 	for key in _pending.keys():
 		if built >= 1 and Time.get_ticks_usec() - t0 > BUILD_BUDGET_USEC:
 			break
@@ -124,7 +132,7 @@ func _process(_dt: float) -> void:
 			var h: PackedFloat32Array = _results.get(key, PackedFloat32Array())
 			_results.erase(key)
 			_mutex.unlock()
-			_build_chunk(key, h)
+			_build_chunk(key, h, true)
 			built += 1
 	# Unload far chunks.
 	for key in _chunks.keys():
@@ -159,7 +167,8 @@ func _sample_chunk(key: Vector2i) -> void:
 	_mutex.unlock()
 
 
-func _build_chunk(key: Vector2i, h: PackedFloat32Array) -> void:
+## staged = ground now, scatter + fluid in a later budget slot (see _process).
+func _build_chunk(key: Vector2i, h: PackedFloat32Array, staged: bool = false) -> void:
 	var root := Node3D.new()
 	root.name = "Chunk_%d_%d" % [key.x, key.y]
 	root.position = Vector3(key.x * CHUNK, 0, key.y * CHUNK)
@@ -167,8 +176,30 @@ func _build_chunk(key: Vector2i, h: PackedFloat32Array) -> void:
 	_chunks[key] = root
 	if build_ground and h.size() == N * N:
 		_build_ground(root, key, h)
+	if staged:
+		_stage_queue.append([key, h, root])
+		return
+	_finish_chunk(root, key, h)
+
+
+func _finish_chunk(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 	_scatter(root, key, h)
 	_build_fluid(root, key, h)
+	stages_finished += 1
+
+
+## Run queued second stages; returns how many ran. Drops chunks unloaded meanwhile.
+func _drain_stages(t0: int) -> int:
+	var n := 0
+	while not _stage_queue.is_empty():
+		if n >= 1 and Time.get_ticks_usec() - t0 > BUILD_BUDGET_USEC:
+			break
+		var e: Array = _stage_queue.pop_front()
+		if not is_instance_valid(e[2]) or _chunks.get(e[0]) != e[2]:
+			continue   # unloaded before its second stage ran
+		_finish_chunk(e[2], e[0], e[1])
+		n += 1
+	return n
 
 
 func _build_ground(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
