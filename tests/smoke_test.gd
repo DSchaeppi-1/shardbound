@@ -1021,6 +1021,26 @@ func run(m: Node) -> void:
 	p.global_position = dn_p0
 	await frames(2)
 
+	# Creature variety: silhouette extras + mutation glow
+	var var_ok := true
+	var var_msg := ""
+	var sets_seen := {}
+	for sid in GameData.species:
+		var want: Array = GameData.species[sid].get("extras", [])
+		var varc := Creature.new()
+		varc.setup(sid, 3)
+		if varc.body.extras_built.size() != want.size():
+			var_ok = false
+			var_msg += " %s:%s/%s" % [sid, str(varc.body.extras_built), str(want)]
+		sets_seen[str(want)] = true
+		varc.free()
+	check(var_ok, "every species builds its listed silhouette extras%s" % var_msg)
+	check(sets_seen.size() >= 9, "species silhouettes differ (%d distinct extra sets)" % sets_seen.size())
+	var mutc := Creature.new()
+	mutc.setup("sporeback", 3, {"mutations": 3})
+	check(mutc.body._accent.emission_enabled and mutc.body._accent.emission_energy_multiplier > 0.5, "mutated creatures glow faintly")
+	mutc.free()
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
