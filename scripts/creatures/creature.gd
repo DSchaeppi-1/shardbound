@@ -59,6 +59,9 @@ var _call_cd := randf_range(5.0, 40.0)
 var bt_player: Node = null
 # Co-op: on clients, creatures are puppets of the host's (no AI, no hp of their own).
 var puppet := false
+var owner_peer := 0                 # co-op: peer id that owns this tame (0 = the local/host player)
+var owner_node: Node3D = null       # host side: that peer's avatar
+var owned_by_me := false            # client side: this puppet is my tame
 var net_id := 0
 var net_goal := Vector3.INF
 var net_yaw := 0.0           # LimboAI BTPlayer when the extension is installed
@@ -159,6 +162,8 @@ func _update_label() -> void:
 		if maturity < 1.0: tags.append("Baby %d%%" % int(maturity * 100))
 		if gestation >= 0.0: tags.append("Pregnant")
 		if saddled: tags.append("Saddled")
+		if owned_by_me: tags.append("Yours")
+		elif owner_peer != 0 and not puppet: tags.append("Ally's")
 		if not inventory.is_empty(): tags.append("Load %.0f/%.0f" % [carry_weight(), carry_capacity()])
 		if food <= 0.0: tags.append("STARVING")
 		elif food < max_food * 0.25: tags.append("Hungry")
@@ -253,6 +258,9 @@ func _move(desired: Vector3, dt: float) -> void:
 
 
 func _player() -> Node3D:
+	# Tames owned by a co-op peer treat that peer's avatar as "their" player.
+	if owner_node and is_instance_valid(owner_node):
+		return owner_node
 	return get_tree().get_first_node_in_group("player") as Node3D
 
 
@@ -567,22 +575,10 @@ func _die(attacker: Node) -> void:
 # ------------------------------------------------------------------ taming
 
 ## Player interacts: feed while unconscious, otherwise command a tame.
-func feed(item_id: String) -> bool:
-	if state != State.UNCONSCIOUS:
-		return false
-	if puppet:
-		Events.say("Co-op: only the host can tame for now")
-		return false
+## Taming points one food item is worth for this creature (favourite x2,
+## kibble x3, wrong diet x0.25, Riftwalker taming bonus).
+func taming_value(item_id: String) -> float:
 	var it: Dictionary = GameData.items.get(item_id, {})
-	if it.get("type", "") != "food":
-		return false
-	if not GameState.remove_item(item_id):
-		return false
-	if it.has("torpor"):
-		torpor = minf(max_torpor, torpor + float(it["torpor"]))
-		Events.say("Torpor restored")
-		_update_label()
-		return true
 	var mult := 1.0
 	if item_id == def.get("favorite_food", ""):
 		mult = 2.0
@@ -592,7 +588,30 @@ func feed(item_id: String) -> bool:
 	var meat := item_id.contains("meat")
 	if (diet == "carnivore") != meat and item_id != "kibble" and item_id != def.get("favorite_food", ""):
 		mult *= 0.25
-	taming += float(it.get("food", 5)) * mult
+	return float(it.get("food", 5)) * mult
+
+
+func feed(item_id: String) -> bool:
+	if state != State.UNCONSCIOUS:
+		return false
+	var it: Dictionary = GameData.items.get(item_id, {})
+	if it.get("type", "") != "food":
+		return false
+	if not GameState.remove_item(item_id):
+		return false
+	if puppet:
+		# Co-op client: our food, the host's creature. The host tames it for us.
+		var coop: Node = get_meta("coop") if has_meta("coop") else get_tree().get_first_node_in_group("coop")
+		if coop and is_instance_valid(coop):
+			coop.send_feed(net_id, float(it["torpor"]) if it.has("torpor") else 0.0, 0.0 if it.has("torpor") else taming_value(item_id))
+		FX.play("tame", global_position + Vector3.UP * 2.0, 0.6)
+		return true
+	if it.has("torpor"):
+		torpor = minf(max_torpor, torpor + float(it["torpor"]))
+		Events.say("Torpor restored")
+		_update_label()
+		return true
+	taming += taming_value(item_id)
 	FX.play("tame", global_position + Vector3.UP * 2.0, 0.6)
 	if taming >= taming_needed:
 		_become_tamed()
@@ -626,6 +645,24 @@ func _become_tamed() -> void:
 	Events.creature_tamed.emit(self)
 	GameState.gain_xp(50 + level * 10)
 	GameState.notify("tame", species_id)
+	_update_label()
+
+
+## Host side: a co-op peer finished taming this creature.
+func become_tamed_by_peer(peer: int, avatar: Node3D) -> void:
+	tamed = true
+	state = State.FOLLOW
+	torpor = 0.0
+	target = null
+	owner_peer = peer
+	owner_node = avatar
+	var bonus := int(level * 0.3)
+	for i in bonus:
+		points[STATS[randi() % STATS.size()]] += 1
+	level += bonus
+	_recalc()
+	hp = max_hp
+	Events.say("A fellow Riftwalker tamed %s" % display_name())
 	_update_label()
 
 
