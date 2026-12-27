@@ -230,6 +230,7 @@ func _update_body_pose() -> void:
 	elif p and p.global_position.distance_to(global_position) < 12.0 and not tamed:
 		look = p.global_position + Vector3.UP * 1.4
 	body.look_at_world = look
+	body.plant_feet = p != null and p.global_position.distance_to(global_position) < 50.0
 	var size := float(def.get("size", 1.0))
 	var reach := 0.9 * size
 	var fwd := global_transform.basis.z.normalized() * reach
