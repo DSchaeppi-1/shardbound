@@ -39,9 +39,13 @@ func engage(b: Node3D) -> void:
 	boss = b
 	if phantom_available() and _pcam == null:
 		_setup_phantom()
+	var scene := get_tree().current_scene
+	if scene == null or not bool(scene.get("smoke")):
+		play_intro(b)
 
 
 func disengage() -> void:
+	end_intro()
 	boss = null
 	_teardown_phantom()
 
@@ -122,3 +126,81 @@ func _setup_phantom() -> void:
 	_pcam.set("look_at_mode", 3)         # GROUP
 	_pcam.set("look_at_targets", [player, boss])
 	_pcam.set("priority", 20)
+
+
+# ------------------------------------------------------------------ intro
+
+const INTRO_TIME := 3.2
+var intro_cam: Camera3D = null
+var intro_active := false
+var _intro_t := 0.0
+var _intro_boss: Node3D = null
+
+
+## Summon cinematic: a fly-in shot circling down onto the guardian, its name
+## card on the HUD and a brass sting. The boss holds still; Jump skips.
+func play_intro(b: Node3D) -> void:
+	if b == null or not is_instance_valid(b):
+		return
+	_intro_boss = b
+	intro_active = true
+	_intro_t = 0.0
+	b.set_physics_process(false)
+	player.set_physics_process(false)
+	if intro_cam == null:
+		intro_cam = Camera3D.new()
+		intro_cam.name = "BossIntroCam"
+		intro_cam.fov = 60.0
+		intro_cam.far = 3000.0
+		get_tree().current_scene.add_child(intro_cam)
+	intro_cam.current = true
+	_place_intro_cam(0.0)
+	var def: Dictionary = b.get("def") if b.get("def") is Dictionary else {}
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud and hud.has_method("boss_title"):
+		hud.boss_title(str(def.get("name", "Guardian")), _guild_title(b))
+	Sound.play("sting_boss", null, 1.0, -2.0)
+
+
+func _guild_title(b: Node3D) -> String:
+	var g := GameData.guild_at(b.global_position.x, b.global_position.z)
+	return "Guardian of the %s" % g["name"] if not g.is_empty() else "Guardian"
+
+
+func _place_intro_cam(t: float) -> void:
+	var b := _intro_boss
+	if b == null or not is_instance_valid(b):
+		return
+	var size := float(b.get("def").get("size", 4.0)) if b.get("def") is Dictionary else 4.0
+	var k := clampf(t / INTRO_TIME, 0.0, 1.0)
+	var e := k * k * (3.0 - 2.0 * k)                       # smoothstep
+	var ang := lerpf(1.2, -0.35, e) + b.rotation.y
+	var dist := lerpf(size * 9.0, size * 3.6, e)
+	var height := lerpf(size * 5.0, size * 1.1, e)
+	var pos := b.global_position + Vector3(sin(ang) * dist, height, cos(ang) * dist)
+	intro_cam.global_position = pos
+	intro_cam.look_at(b.global_position + Vector3.UP * size * 1.2, Vector3.UP)
+
+
+func end_intro() -> void:
+	if not intro_active:
+		return
+	intro_active = false
+	if _intro_boss and is_instance_valid(_intro_boss):
+		_intro_boss.set_physics_process(true)
+	if intro_cam:
+		intro_cam.current = false
+	player.set_physics_process(true)
+	player.camera.current = true
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud and hud.has_method("boss_title_hide"):
+		hud.boss_title_hide()
+
+
+func _process(dt: float) -> void:
+	if not intro_active:
+		return
+	_intro_t += dt
+	_place_intro_cam(_intro_t)
+	if _intro_t >= INTRO_TIME or Input.is_action_just_pressed("jump"):
+		end_intro()

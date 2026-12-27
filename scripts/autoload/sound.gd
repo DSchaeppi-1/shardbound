@@ -183,6 +183,7 @@ func _build_all() -> void:
 	streams["step_wood"] = _wav(_mix(_tone(0.1, 160.0, 40.0, "sine"), _env_noise(0.06, 70.0, 0.25, 1200.0)), false)
 	streams["step_snow"] = _wav(_env_noise(0.16, 22.0, 0.32, 900.0), false)
 	streams["step_water"] = _wav(_mix(_sweep(0.18, 900.0, 300.0, 20.0, "sine", 0.18), _env_noise(0.2, 16.0, 0.4, 2800.0)), false)
+	streams["sting_boss"] = _wav(_sting(2.6), false)
 	streams["land"] = _wav(_mix(_tone(0.2, 70.0, 18.0, "sine"), _env_noise(0.18, 20.0, 0.5, 700.0)), false)
 	for biome in ["plaza", "city", "jungle", "swamp", "volcanic", "undercroft"]:
 		streams["amb_" + biome] = _wav(_ambience(biome, 6.0), true)
@@ -357,6 +358,27 @@ func _ambience(biome: String, dur: float) -> PackedFloat32Array:
 		var w := float(i) / xf
 		out[i] = out[i] * w + out[n - xf + i] * (1.0 - w)
 	out.resize(n - xf)
+	return out
+
+
+## Boss sting: a low minor brass-like chord swelling in with a timpani hit.
+func _sting(dur: float) -> PackedFloat32Array:
+	var n := int(dur * RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var freqs := [73.4, 87.3, 110.0, 146.8]   # D minor-ish stack
+	var ys := [0.0, 0.0, 0.0, 0.0]
+	var ph := [0.0, 0.0, 0.0, 0.0]
+	for i in n:
+		var t := float(i) / RATE
+		var env := smoothstep(0.0, 0.9, t) * (1.0 - smoothstep(dur - 0.8, dur, t))
+		var v := 0.0
+		for k in 4:
+			ph[k] += freqs[k] * (1.0 + 0.003 * sin(TAU * 5.0 * t + k)) / RATE
+			ys[k] += (0.06 + 0.12 * env) * (_osc("saw", ph[k]) - ys[k])   # brighter as it swells
+			v += ys[k]
+		out[i] = v * 0.22 * env
+	_stamp(out, _mix(_sweep(0.6, 90.0, 45.0, 6.0, "sine", 0.9), _env_noise(0.5, 9.0, 0.4, 400.0)), 0.0, 0.8)
 	return out
 
 
