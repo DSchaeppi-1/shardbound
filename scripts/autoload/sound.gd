@@ -177,6 +177,13 @@ func _build_all() -> void:
 	streams["call_flyer"] = _wav(_chirps(0.5, 1800.0, 3), false)
 	streams["call_biped"] = _wav(_hoot(0.6, 330.0), false)
 	streams["amb_rain"] = _wav(_rain_loop(5.0), true)
+	streams["step_grass"] = _wav(_env_noise(0.12, 32.0, 0.35, 1800.0), false)
+	streams["step_stone"] = _wav(_mix(_env_noise(0.07, 60.0, 0.45, 3500.0), _tone(0.06, 420.0, 70.0, "tri")), false)
+	streams["step_sand"] = _wav(_mix(_env_noise(0.14, 28.0, 0.3, 5000.0), _env_noise(0.1, 40.0, 0.2, 600.0)), false)
+	streams["step_wood"] = _wav(_mix(_tone(0.1, 160.0, 40.0, "sine"), _env_noise(0.06, 70.0, 0.25, 1200.0)), false)
+	streams["step_snow"] = _wav(_env_noise(0.16, 22.0, 0.32, 900.0), false)
+	streams["step_water"] = _wav(_mix(_sweep(0.18, 900.0, 300.0, 20.0, "sine", 0.18), _env_noise(0.2, 16.0, 0.4, 2800.0)), false)
+	streams["land"] = _wav(_mix(_tone(0.2, 70.0, 18.0, "sine"), _env_noise(0.18, 20.0, 0.5, 700.0)), false)
 	for biome in ["plaza", "city", "jungle", "swamp", "volcanic", "undercroft"]:
 		streams["amb_" + biome] = _wav(_ambience(biome, 6.0), true)
 	_load_overrides()

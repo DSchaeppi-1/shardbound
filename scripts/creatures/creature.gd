@@ -205,6 +205,7 @@ func _physics_process(dt: float) -> void:
 	_move(desired, dt)
 	var flying: bool = def.get("body", "") == "flyer" and desired.length() > stat("speed") * 0.6
 	_update_body_pose()
+	_creature_steps(dt)
 	body.animate(dt, clampf(Vector2(velocity.x, velocity.z).length() / maxf(stat("speed"), 0.1), 0.0, 1.0), false, flying)
 
 
@@ -268,6 +269,31 @@ func _decide() -> void:
 		bt_player.call("update", 0.4)
 	else:
 		CreatureBT.tick(self)
+
+
+var _step_t := 0.0
+var steps_taken := 0
+
+
+## Heavy footfalls for size >= 1.4 creatures moving within 35 m of the player.
+func _creature_steps(dt: float, on_floor: int = -1) -> void:
+	var size := float(def.get("size", 1.0))
+	var grounded: bool = is_on_floor() if on_floor < 0 else on_floor == 1
+	if size < 1.4 or not grounded or def.get("body", "") == "flyer":
+		return
+	var spd := Vector2(velocity.x, velocity.z).length()
+	if spd < 1.0:
+		return
+	var p := _player()
+	if p == null or p.global_position.distance_to(global_position) > 35.0:
+		return
+	_step_t -= dt
+	if _step_t <= 0.0:
+		_step_t = clampf(4.0 * size / spd, 0.3, 1.2)
+		steps_taken += 1
+		var surf := GameData.surface_at(global_position.x, global_position.z, global_position.y)
+		Sound.play("step_" + surf, global_position, clampf(1.2 / sqrt(size), 0.4, 1.0), -6.0 + size * 1.5)
+		FX.puff(global_position, GameData.ground_color(global_position.x, global_position.z), size * 0.8, surf == "water")
 
 
 ## Puppet: glide toward the host's pose and animate; nothing else.

@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M7 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 188/188 smoke checks (194/194 on voxel build).
+**Status:** M1, M4-M7 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 193/193 smoke checks (199/199 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "188 passed, 0 failed" (194 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "193 passed, 0 failed" (199 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "194 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "199 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -92,7 +92,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 ### M8 — Living world & depth (added S20)
 - [x] Weather (`scripts/world/weather.gd`, `data/weather.json`): weighted per-biome kinds (clear / rain / storm / ash / spores / mist), timed spells with 8 s fades, re-rolled on district change; camera-following GPU particles (rain streaks, soft ash flakes, glowing spore motes), wind multiplier on grass + canopy sway, extra fog on top of the district fog (`main.fog_base`), ground wetness in the terrain splat shader, overcast sky (`sky.gdshader` `overcast`: grey sky, heavier clouds) + dimmer sun, lightning flashes with delayed thunder, procedural rain loop on the Ambience bus; off in the Undercroft; locked to clear in smoke/shots/bench runs. Verified in `weather_storm` / `weather_ash` / `weather_spores` shots
 - [x] Ambient life (`scripts/world/ambient_life.gd`, `data/ambient.json`): per-biome additive soft particle sets around the player - fireflies on jungle/swamp nights, rising embers in the badlands, daytime dust on the Plaza, night motes in city streets - eased by `main.daylight()`, thinned by rain, off underground; a MultiMesh bird flock (`bird.gdshader` wing flap per instance) circling ~30-45 m up by day, sized per biome, roosting at night. Verified in `ambient_night` (fireflies) and `ambient_birds` shots
-- [ ] Footsteps + dust: per-surface footstep sounds (procedural) and dust/splash puffs for player and creatures; water splash when wading
+- [x] Footsteps + dust: `GameData.surface_at()` (water / snow / grass / stone / sand by fluid, height and district; own structures = wood via the floor collider); 6 procedural step sounds + landing thud in `sound.gd`; player steps in rhythm with ground speed (~0.55 s walking, ~0.32 s sprinting) with pooled dust/splash puffs (`FX.puff`); creatures of size >= 1.4 thud (pitch by size) within 35 m; landing from a fall = thud + big puff. Not heard / eyeballed yet (sounds are synthesised)
 - [ ] Co-op ownership: client taming (host-side ownership, per-player tame lists, follow the owner's avatar), tame snapshots carry owner; client feeding sends the food value
 - [ ] Streaming: split a city chunk build across frames (ground -> scatter -> buildings) to remove the last ~18 ms hitch (see docs/perf.md)
 - [ ] Rivers: carved river splines between lakes with flowing water (UV scroll along the spline)
@@ -125,4 +125,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S20 (2026-12-26):** both builds green; screenshots work again - theme, compass and minimap verified; checkbox style fixed. Minor: unchecked CheckBox icon is low-contrast on dark panels. M7 co-op depth (4 new smoke checks) - M7 complete; added M8 (living world & depth).
 - **S21 (2026-12-26):** both builds green; M8 weather (8 new smoke checks), 3 weather screenshots (overcast + soft particles tuned from the first shots).
 - **S22 (2026-12-27):** both builds green; M8 ambient life (6 new smoke checks), 2 screenshots. One shot showed a district banner reading 'Veilmind Syndicate / city' that did not reproduce (banner text was correct on rerun) - keep an eye on it.
-- **Next session starts at:** M8 "Footsteps + dust" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S23 (2026-12-27):** both builds green; M8 footsteps + dust (5 new smoke checks); fixed an exit leak from never-used pooled puff nodes.
+- **Next session starts at:** M8 "Co-op ownership" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

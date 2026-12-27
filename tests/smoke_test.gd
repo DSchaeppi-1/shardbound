@@ -802,6 +802,35 @@ func run(m: Node) -> void:
 	check(amb_l.strength("dust") > rain_dust + 0.5, "rain thins the Plaza dust motes (%.2f vs %.2f)" % [rain_dust, amb_l.strength("dust")])
 	main.time_of_day = tod_a
 
+	# Footsteps + dust
+	var surf_ok := GameData.surface_at(0, 40) == "stone"
+	var jc := GameData.district_center(1, 400.0)
+	var vc := GameData.district_center(5, 300.0)
+	surf_ok = surf_ok and GameData.surface_at(jc.x, jc.z) in ["grass", "water", "snow"] and GameData.surface_at(vc.x, vc.z) in ["sand", "snow"]
+	check(surf_ok, "surfaces by district: plaza stone, jungle grass, badlands sand")
+	for snd in ["step_grass", "step_stone", "step_sand", "step_wood", "step_snow", "step_water", "land"]:
+		surf_ok = surf_ok and Sound.has_sound(snd)
+	check(surf_ok, "procedural footstep sounds exist for every surface")
+	var st0: int = p.steps_played
+	var pf0: int = FX.puffs_fired
+	p.take_step()
+	check(p.steps_played == st0 + 1 and FX.puffs_fired == pf0 + 1 and p.last_surface != "", "a step plays a %s footstep and kicks up a puff" % p.last_surface)
+	p._step_t = 0.0
+	for i in 40:
+		p._footsteps(1.0 / 60.0, 6.0, true, 0.0)   # walking speed on the floor
+	var walk_steps: int = p.steps_played - st0 - 1
+	check(walk_steps >= 0 and p.steps_played - st0 - 1 <= 2, "walking steps keep a rhythm (%d steps in 0.67 s)" % walk_steps)
+	var fbig := Creature.new()
+	fbig.setup("mosshulk", 5)
+	main.spawner.add_child(fbig)
+	fbig.global_position = p.global_position + Vector3(8, 0.5, 0)
+	fbig.velocity = Vector3(5, 0, 0)
+	var bs0: int = fbig.steps_taken
+	fbig._step_t = 0.0
+	fbig._creature_steps(0.016, 1)   # grounded
+	check(fbig.steps_taken > bs0, "big creatures thud as they walk")
+	fbig.queue_free()
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

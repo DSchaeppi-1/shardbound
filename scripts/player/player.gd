@@ -172,7 +172,10 @@ func _physics_process(dt: float) -> void:
 		velocity.y -= GRAVITY * dt
 	if dir != Vector3.ZERO:
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), dt * 12.0)
+	var fall_speed := -velocity.y
+	var was_floor := is_on_floor()
 	move_and_slide()
+	_footsteps(dt, Vector2(velocity.x, velocity.z).length(), was_floor, fall_speed)
 	if in_undercroft:
 		var uc := get_tree().get_first_node_in_group("undercroft")
 		if uc and global_position.y < uc.base.y - 100.0:
@@ -251,6 +254,46 @@ func dismount() -> void:
 	riding = null
 	collision_layer = 2
 	collision_mask = 1 | 4 | 8
+
+
+var _step_t := 0.0
+var steps_played := 0
+var last_surface := ""
+
+
+## What the player is standing on: own structures are wood, else GameData.surface_at.
+func surface_under() -> String:
+	if in_fluid == "water":
+		return "water"
+	for i in get_slide_collision_count():
+		if get_slide_collision(i).get_collider() is BuildPiece:
+			return "wood"
+	return GameData.surface_at(global_position.x, global_position.z, global_position.y)
+
+
+## Step sounds + dust in rhythm with ground speed; a thud + bigger puff on landing.
+func _footsteps(dt: float, ground_speed: float, was_floor: bool, fall_speed: float) -> void:
+	if not is_on_floor() or in_undercroft:
+		_step_t = 0.0
+		return
+	if not was_floor and fall_speed > 6.0:
+		Sound.play("land", global_position, 1.0, -4.0)
+		FX.puff(global_position, GameData.ground_color(global_position.x, global_position.z), 2.0, in_fluid == "water")
+	if ground_speed < 0.8:
+		_step_t = 0.0
+		return
+	_step_t -= dt
+	if _step_t <= 0.0:
+		_step_t = clampf(3.4 / ground_speed, 0.28, 0.7)   # ~0.55 s walking, ~0.32 s sprinting
+		take_step()
+
+
+func take_step() -> void:
+	var surf := surface_under()
+	last_surface = surf
+	steps_played += 1
+	Sound.play("step_" + surf, global_position, randf_range(0.88, 1.12), -9.0 if surf != "water" else -5.0)
+	FX.puff(global_position, GameData.ground_color(global_position.x, global_position.z), 0.8, surf == "water")
 
 
 ## Wading through water slows you (no sprint / jump); lava burns.
