@@ -78,6 +78,25 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join(wk[0] + ".png"))
 		print("saved ", wk[0])
 		main.weather.force("clear")
+	# River shot: on a bank looking across and downstream.
+	if (only == "" or only.split(",").has("river")) and not GameData.rivers.is_empty():
+		var rv: Dictionary = GameData.rivers[0]
+		var pts: PackedVector2Array = rv["points"]
+		var i := pts.size() / 3
+		var dirv := (pts[i + 1] - pts[i]).normalized()
+		var side := Vector2(-dirv.y, dirv.x)
+		var bank := pts[i] + side * float(rv["width"]) * 1.9
+		var rpos := Vector3(bank.x, GameData.height(bank.x, bank.y) + 2.0, bank.y)
+		main.streamer.ensure_loaded(rpos)
+		p.global_position = rpos
+		var look := Vector2(pts[i + 2].x, pts[i + 2].y) - bank   # toward the water, a little downstream
+		p._yaw = atan2(look.x, look.y) + PI
+		p._pitch = -0.32
+		p.spring.spring_length = 8.0
+		for k in 60:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("river.png"))
+		print("saved river")
 	# Ambient life shots: jungle fireflies at night, birds over a city by day.
 	for am in [["ambient_night", 1, 420.0, 0.02, -0.05], ["ambient_birds", 0, 300.0, 0.4, 0.35]]:
 		if only != "" and not only.split(",").has(am[0]):

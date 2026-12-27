@@ -917,6 +917,38 @@ func run(m: Node) -> void:
 	p.global_position = sp0
 	await frames(2)
 
+	# Rivers
+	var wet_biomes := 0
+	for g in GameData.guilds:
+		if g["biome"] in ["jungle", "swamp"]:
+			wet_biomes += 1
+	check(GameData.rivers.size() == wet_biomes, "one river per jungle / swamp district (%d)" % GameData.rivers.size())
+	var mono := true
+	for rv in GameData.rivers:
+		var lv: PackedFloat32Array = rv["levels"]
+		for i in range(1, lv.size()):
+			mono = mono and lv[i] <= lv[i - 1] + 0.001
+	check(mono, "river water only ever flows downhill")
+	var rv0: Dictionary = GameData.rivers[0]
+	var rp: Vector2 = rv0["points"][rv0["points"].size() / 2]
+	var rlevel: float = rv0["levels"][rv0["points"].size() / 2]
+	check(GameData.height(rp.x, rp.y) < rlevel - 1.0, "the river carves a channel below its water (bed %.1f, water %.1f)" % [GameData.height(rp.x, rp.y), rlevel])
+	var rf := GameData.fluid_at(rp.x, rp.y)
+	check(rf.get("river", false) and rf["kind"] == "water", "river water counts as water (wading, grass, minimap)")
+	var bank := rp + Vector2(float(rv0["width"]) * 4.0, 0).rotated(0.3)
+	check(GameData.fluid_at(bank.x, bank.y).get("river", false) == false, "banks beyond the channel are dry")
+	var rp3 := Vector3(rp.x, rlevel + 1.0, rp.y)
+	var rp_old := p.global_position
+	p.global_position = rp3
+	main.streamer.ensure_loaded(rp3)
+	var ribbon := false
+	for rs in get_tree().get_nodes_in_group("river_surface"):
+		if (rs as Node3D).global_position.distance_to(Vector3(floorf(rp.x / 64.0) * 64.0, 0, floorf(rp.y / 64.0) * 64.0)) < 100.0:
+			ribbon = true
+	check(ribbon, "a flowing river ribbon is built in the river's chunk")
+	p.global_position = rp_old
+	await frames(2)
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

@@ -651,7 +651,72 @@ var _fluid_mats: Dictionary = {}
 
 ## A water or lava surface plane for the chunk when its terrain dips below the
 ## district's fluid level (data/water.json).
+## River ribbons: each segment is drawn by the chunk holding its first point
+## (so no segment is drawn twice). UV.y runs downstream in metres / 8.
+func _build_rivers(root: Node3D, key: Vector2i) -> int:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var quads := 0
+	var color: Array = []
+	for rv: Dictionary in GameData.rivers:
+		var pts: PackedVector2Array = rv["points"]
+		var lv: PackedFloat32Array = rv["levels"]
+		var w := float(rv["width"]) * 0.56
+		var along := 0.0
+		for i in pts.size() - 1:
+			var a := pts[i]
+			var b := pts[i + 1]
+			var seg_len := a.distance_to(b)
+			if Vector2i(floori(a.x / CHUNK), floori(a.y / CHUNK)) == key:
+				var dir_a := (pts[mini(i + 1, pts.size() - 1)] - pts[maxi(i - 1, 0)]).normalized()
+				var dir_b := (pts[mini(i + 2, pts.size() - 1)] - pts[i]).normalized()
+				var na := Vector2(-dir_a.y, dir_a.x) * w
+				var nb := Vector2(-dir_b.y, dir_b.x) * w
+				var o := root.position
+				var v0 := Vector3(a.x - na.x, lv[i], a.y - na.y) - o
+				var v1 := Vector3(a.x + na.x, lv[i], a.y + na.y) - o
+				var v2 := Vector3(b.x - nb.x, lv[i + 1], b.y - nb.y) - o
+				var v3 := Vector3(b.x + nb.x, lv[i + 1], b.y + nb.y) - o
+				var u0 := along / 8.0
+				var u1 := (along + seg_len) / 8.0
+				for tri in [[v0, Vector2(0, u0)], [v2, Vector2(0, u1)], [v1, Vector2(1, u0)], [v1, Vector2(1, u0)], [v2, Vector2(0, u1)], [v3, Vector2(1, u1)]]:
+					st.set_normal(Vector3.UP)
+					st.set_uv(tri[1])
+					st.add_vertex(tri[0])
+				quads += 1
+				color = rv["color"]
+			along += seg_len
+	if quads == 0:
+		return 0
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = river_material(color)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	set_range(mi, float(lod().get("fluid", 420.0)))
+	mi.add_to_group("fluid_surface")
+	mi.add_to_group("river_surface")
+	mi.set_meta("kind", "water")
+	root.add_child(mi)
+	return quads
+
+
+func river_material(c: Array) -> ShaderMaterial:
+	var key := "river" + str(c)
+	if _fluid_mats.has(key):
+		return _fluid_mats[key]
+	var m := ShaderMaterial.new()
+	m.shader = load("res://assets/shaders/river.gdshader")
+	m.set_shader_parameter("wave_a", _noise_tex(0.05, true, 21))
+	m.set_shader_parameter("wave_b", _noise_tex(0.09, true, 37))
+	if c.size() == 3:
+		m.set_shader_parameter("deep_color", Color(c[0], c[1], c[2]))
+		m.set_shader_parameter("shallow_color", Color(c[0], c[1], c[2]).lightened(0.35))
+	_fluid_mats[key] = m
+	return m
+
+
 func _build_fluid(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
+	_build_rivers(root, key)
 	var center := Vector3(key.x * CHUNK + CHUNK * 0.5, 0, key.y * CHUNK + CHUNK * 0.5)
 	var g := GameData.guild_at(center.x, center.z)
 	if g.is_empty():
