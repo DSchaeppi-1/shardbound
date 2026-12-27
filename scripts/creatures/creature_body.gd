@@ -286,3 +286,87 @@ func dissolve(duration: float = 0.9) -> ShaderMaterial:
 	tw.tween_method(func(v: float): accent_dm.set_shader_parameter("progress", v), 0.0, 1.0, duration)
 	set_meta("dissolving", true)
 	return dm
+
+
+# ------------------------------------------------------------------ silhouette extras
+
+var extras_built: Array = []
+
+
+## Species-specific parts from creatures.json "extras" (horns, horn, antlers,
+## frill, crest, mane, tail_club, tail_spikes, wing_tips). Accent material.
+func add_extras(list: Array) -> int:
+	for e in list:
+		var ok := true
+		match str(e):
+			"horns":
+				for x in [-0.16, 0.16]:
+					var h := PrismMesh.new()
+					h.size = Vector3(0.1, 0.42, 0.1)
+					var m := _part(h, _accent, Vector3(x, 0.3, 0.05), head) if head else null
+					if m: m.rotation = Vector3(-0.5, 0, -signf(x) * 0.45)
+			"horn":
+				var hm := CylinderMesh.new()
+				hm.top_radius = 0.0
+				hm.bottom_radius = 0.1
+				hm.height = 0.55
+				var m2 := _part(hm, _accent, Vector3(0, 0.12, 0.42), head) if head else null
+				if m2: m2.rotation.x = 1.0
+			"antlers":
+				for x in [-0.14, 0.14]:
+					var a := _part(_capsule(0.025, 0.5), _accent, Vector3(x, 0.38, -0.02), head) if head else null
+					if a:
+						a.rotation.z = -signf(x) * 0.5
+						var tine := _part(_capsule(0.02, 0.26), _accent, Vector3(0, 0.12, 0.06), a)
+						tine.rotation.x = 0.9
+			"frill":
+				var fm := CylinderMesh.new()
+				fm.top_radius = 0.55
+				fm.bottom_radius = 0.55
+				fm.height = 0.04
+				var f := _part(fm, _accent, Vector3(0, 0.12, -0.2), head) if head else null
+				if f: f.rotation.x = PI / 2 - 0.35
+			"crest":
+				var cm := PrismMesh.new()
+				cm.size = Vector3(0.05, 0.32, 0.5)
+				if head: _part(cm, _accent, Vector3(0, 0.3, -0.05), head)
+			"mane":
+				for i in 5:
+					var sm := _sphere(0.14 - i * 0.012)
+					_part(sm, _accent, Vector3(0, (torso.position.y if torso else 1.0) + 0.42 - i * 0.03, 0.55 - i * 0.22))
+			"tail_club":
+				if tail:
+					_part(_sphere(0.24), _accent, Vector3(0, -0.5, 0), tail)
+				else:
+					ok = false
+			"tail_spikes":
+				if tail:
+					for i in 3:
+						var sp := PrismMesh.new()
+						sp.size = Vector3(0.04, 0.2, 0.12)
+						_part(sp, _accent, Vector3(0, -0.15 - i * 0.14, 0.1), tail).rotation.x = -PI / 2
+				else:
+					ok = false
+			"wing_tips":
+				for w in wings:
+					for c in w.get_children():
+						if c is MeshInstance3D and (c as MeshInstance3D).mesh is BoxMesh:
+							var bx := (c as MeshInstance3D).mesh as BoxMesh
+							var tip := BoxMesh.new()
+							tip.size = Vector3(bx.size.x * 0.3, bx.size.y * 1.2, bx.size.z * 0.9)
+							_part(tip, _accent, c.position + Vector3(signf(c.position.x) * bx.size.x * 0.4, 0, -bx.size.z * 0.1), w)
+				ok = not wings.is_empty()
+			_:
+				ok = false
+		if ok:
+			extras_built.append(str(e))
+	return extras_built.size()
+
+
+## Mutated creatures: their accent glows faintly in a hue set by the mutation count.
+func mutation_glow(mutations: int) -> void:
+	if mutations <= 0:
+		return
+	_accent.emission_enabled = true
+	_accent.emission = Color.from_hsv(fposmod(0.08 * mutations, 1.0), 0.8, 1.0)
+	_accent.emission_energy_multiplier = clampf(0.25 + 0.15 * mutations, 0.25, 1.2)

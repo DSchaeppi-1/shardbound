@@ -128,6 +128,8 @@ func _build() -> void:
 	if color_shift != 0.0:
 		col.h = fposmod(col.h + color_shift, 1.0)
 	body.setup(def.get("body", "quad"), col, Color(a[0], a[1], a[2]), size)
+	body.add_extras(def.get("extras", []))
+	body.mutation_glow(mutations)
 	add_child(body)
 	label = Label3D.new()
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
