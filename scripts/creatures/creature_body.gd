@@ -15,6 +15,10 @@ var look_at_world := Vector3.INF      # head turns toward this (Vector3.INF = lo
 var ground_pitch := 0.0               # body lean from the terrain slope (radians)
 var ground_roll := 0.0
 var squash := 0.0                     # landing squash, decays to 0
+var plant_feet := false               # creature sets this when the player is near (cost control)
+var leg_stretch: PackedFloat32Array = PackedFloat32Array()   # last per-leg length factor (tests)
+const LEG_MIN := 0.6
+const LEG_MAX := 1.55
 var _breath := 0.0
 var _torso_base := Vector3.ZERO
 var _torso_scale := Vector3.ONE
@@ -85,7 +89,9 @@ func _leg(pos: Vector3, length: float, r: float) -> Node3D:
 	pivot.position = pos
 	add_child(pivot)
 	_part(_capsule(r, length), _mat, Vector3(0, -length * 0.5, 0), pivot)
-	_part(_sphere(r * 1.2), _accent, Vector3(0, -length, 0.05), pivot)
+	var foot := _part(_sphere(r * 1.2), _accent, Vector3(0, -length, 0.05), pivot)
+	pivot.set_meta("rest_len", length)
+	pivot.set_meta("foot", foot)
 	legs.append(pivot)
 	return pivot
 
@@ -210,8 +216,33 @@ func animate(dt: float, speed01: float, unconscious: bool, flying: bool) -> void
 		torso.position.y = _torso_base.y + sin(_phase * 2.0) * 0.04 * speed01
 
 
-## Breathing, head look-at, slope lean, landing squash, tail sway.
+## Per-leg ground probes: each leg stretches / shortens so its foot reaches
+## the terrain under it (single-segment legs, so a length change instead of
+## two-bone IK). The foot sphere is counter-scaled so it stays round.
+func _plant_feet(dt: float, active: bool) -> void:
+	if leg_stretch.size() != legs.size():
+		leg_stretch.resize(legs.size())
+	for i in legs.size():
+		var leg: Node3D = legs[i]
+		var want := 1.0
+		if active and leg.is_inside_tree():
+			var rest := float(leg.get_meta("rest_len", 1.0))
+			var top := leg.global_position
+			var s := global_transform.basis.get_scale().y
+			var foot_xz := leg.global_transform * Vector3(0, -rest, 0)
+			var ground := GameData.height(foot_xz.x, foot_xz.z)
+			want = clampf((top.y - ground) / maxf(rest * s, 0.01), LEG_MIN, LEG_MAX)
+		var cur := lerpf(leg.scale.y, want, clampf(dt * 12.0, 0.0, 1.0))
+		leg.scale.y = cur
+		leg_stretch[i] = cur
+		var foot = leg.get_meta("foot", null)
+		if foot and is_instance_valid(foot):
+			foot.scale.y = 1.0 / maxf(cur, 0.01)
+
+
+## Breathing, head look-at, slope lean, landing squash, tail sway, feet.
 func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool) -> void:
+	_plant_feet(dt, plant_feet and not flying and not unconscious and body_type != "insect")
 	_breath += dt * lerpf(1.6, 4.5, speed01)
 	var b := sin(_breath)
 	if torso:

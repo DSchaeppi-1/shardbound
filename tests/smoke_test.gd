@@ -949,6 +949,43 @@ func run(m: Node) -> void:
 	p.global_position = rp_old
 	await frames(2)
 
+	# Creature legs: feet planted on the terrain
+	var lg := Creature.new()
+	lg.setup("ridgeback_saurid", 5)
+	main.spawner.add_child(lg)
+	lg.set_physics_process(false)
+	var lgp := p.global_position + Vector3(6, 0, 6)
+	var lgy := GameData.height(lgp.x, lgp.z)
+	lg.global_position = Vector3(lgp.x, lgy, lgp.z)
+	lg.body.plant_feet = true
+	for i in 40:
+		lg.body.animate(0.05, 0.0, false, false)
+	var flat_ok := true
+	for v in lg.body.leg_stretch:
+		flat_ok = flat_ok and absf(v - 1.0) < 0.35
+	check(lg.body.leg_stretch.size() == lg.body.legs.size() and flat_ok, "feet rest on the ground at normal leg length (%s)" % str(lg.body.leg_stretch))
+	lg.global_position.y = lgy + 0.35   # lifted: legs must reach down
+	for i in 40:
+		lg.body.animate(0.05, 0.0, false, false)
+	var reach := 0.0
+	for v in lg.body.leg_stretch:
+		reach += v
+	reach /= maxf(lg.body.leg_stretch.size(), 1)
+	check(reach > 1.15, "legs stretch to keep feet on the ground (%.2f)" % reach)
+	lg.global_position.y = lgy - 0.3    # sunk: legs fold
+	for i in 40:
+		lg.body.animate(0.05, 0.0, false, false)
+	var fold := 0.0
+	for v in lg.body.leg_stretch:
+		fold += v
+	fold /= maxf(lg.body.leg_stretch.size(), 1)
+	check(fold < 0.85, "legs shorten on rising ground (%.2f)" % fold)
+	lg.body.plant_feet = false
+	for i in 40:
+		lg.body.animate(0.05, 0.0, false, false)
+	check(absf(lg.body.leg_stretch[0] - 1.0) < 0.05, "far creatures skip the probes and relax to rest length")
+	lg.queue_free()
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")
