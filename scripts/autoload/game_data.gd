@@ -231,3 +231,20 @@ func fluid_at(x: float, z: float) -> Dictionary:
 	if w.is_empty() or height(x, z) >= float(w["level"]):
 		return {}
 	return w
+
+
+# ------------------------------------------------------------------ surfaces (footsteps)
+
+const SURFACE_BY_BIOME := {"jungle": "grass", "swamp": "grass", "plaza": "stone", "city": "stone", "volcanic": "sand"}
+
+
+## What a foot at (x, y, z) stands on: water | snow | grass | stone | sand.
+## (Structures report "wood" from the caller, which knows its floor collider.)
+func surface_at(x: float, z: float, y: float = INF) -> String:
+	var f := fluid_at(x, z)
+	if not f.is_empty() and (y == INF or y < float(f["level"]) + 0.4):
+		return "water" if f["kind"] == "water" else "sand"
+	if height(x, z) > 118.0:
+		return "snow"
+	var g := guild_at(x, z)
+	return SURFACE_BY_BIOME.get("plaza" if g.is_empty() else str(g["biome"]), "grass")

@@ -250,3 +250,85 @@ func dissolve_noise() -> NoiseTexture2D:
 		_dissolve_noise.width = 128
 		_dissolve_noise.height = 128
 	return _dissolve_noise
+
+
+# ------------------------------------------------------------------ footstep puffs
+
+const PUFF_POOL := 12
+var _puffs: Array = []
+var _puff_i := 0
+var puffs_fired := 0
+
+
+func _make_puff() -> GPUParticles3D:
+	var p := GPUParticles3D.new()
+	p.one_shot = true
+	p.amount = 10
+	p.lifetime = 0.7
+	p.explosiveness = 0.95
+	p.local_coords = false
+	var pm := ParticleProcessMaterial.new()
+	pm.direction = Vector3(0, 1, 0)
+	pm.spread = 70.0
+	pm.initial_velocity_min = 0.6
+	pm.initial_velocity_max = 1.6
+	pm.gravity = Vector3(0, -1.2, 0)
+	pm.damping_min = 2.0
+	pm.damping_max = 3.0
+	pm.scale_min = 0.6
+	pm.scale_max = 1.3
+	var curve := Curve.new()
+	curve.add_point(Vector2(0, 0.8))
+	curve.add_point(Vector2(1, 0))
+	var ct := CurveTexture.new()
+	ct.curve = curve
+	pm.alpha_curve = ct
+	p.process_material = pm
+	var mesh := QuadMesh.new()
+	mesh.size = Vector2(0.28, 0.28)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mat.vertex_color_use_as_albedo = true
+	mat.albedo_texture = preload("res://scripts/world/weather.gd")._soft_dot()
+	mesh.material = mat
+	p.draw_pass_1 = mesh
+	p.emitting = false
+	return p
+
+
+func _exit_tree() -> void:
+	# Pool entries that never entered a scene are not freed by it.
+	for p in _puffs:
+		if is_instance_valid(p) and not p.is_inside_tree():
+			p.free()
+	_puffs.clear()
+
+
+## Small dust (or splash) burst at a foot. scale ~ creature size.
+func puff(where: Vector3, color: Color, scale: float = 1.0, splash: bool = false) -> void:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null:
+		return
+	if _puffs.is_empty():
+		for i in PUFF_POOL:
+			_puffs.append(_make_puff())
+	var p: GPUParticles3D = _puffs[_puff_i]
+	if not is_instance_valid(p):
+		p = _make_puff()
+		_puffs[_puff_i] = p
+	_puff_i = (_puff_i + 1) % PUFF_POOL
+	if p.get_parent() != tree.current_scene:
+		if p.get_parent():
+			p.get_parent().remove_child(p)
+		tree.current_scene.add_child(p)
+	var pm := p.process_material as ParticleProcessMaterial
+	pm.color = Color(0.85, 0.92, 1.0, 0.8) if splash else Color(color.lightened(0.25), 0.55)
+	pm.initial_velocity_max = (3.0 if splash else 1.6) * scale
+	pm.gravity = Vector3(0, -9.0 if splash else -1.2, 0)
+	p.scale = Vector3.ONE * clampf(scale, 0.5, 4.0)
+	p.global_position = where + Vector3.UP * 0.05
+	p.restart()
+	p.emitting = true
+	puffs_fired += 1
