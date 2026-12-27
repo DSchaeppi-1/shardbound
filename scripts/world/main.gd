@@ -15,6 +15,7 @@ var streamer: Node3D
 var spawner: Node3D
 var keeper: Node
 var weather: Node3D
+var ambient: Node3D
 var fog_base := 0.0009             # district fog; weather adds weather.fog_extra() on top
 var grass: Node3D
 var coop: Node
@@ -55,6 +56,10 @@ func _ready() -> void:
 	weather.name = "Weather"
 	weather.main = self
 	add_child(weather)
+	ambient = preload("res://scripts/world/ambient_life.gd").new()
+	ambient.name = "AmbientLife"
+	ambient.main = self
+	add_child(ambient)
 	if smoke or "--shots" in OS.get_cmdline_user_args() or "--bench" in OS.get_cmdline_user_args():
 		weather.locked = true   # deterministic runs start (and stay) clear
 	grass = preload("res://scripts/world/grass_field.gd").new()
@@ -219,6 +224,12 @@ func _build_environment() -> void:
 	sun.directional_shadow_max_distance = 180.0
 	add_child(sun)
 	_update_sun()
+
+
+## 0 at night .. 1 at noon (same curve as the sun energy).
+func daylight() -> float:
+	var angle := (time_of_day - 0.25) * TAU
+	return clampf(sin(angle) * 1.5 + 0.2, 0.0, 1.0)
 
 
 func _update_sun() -> void:

@@ -776,6 +776,32 @@ func run(m: Node) -> void:
 	await frames(2)
 	check(not wx.particles_on("ash") and is_equal_approx(wx.wind_mult(), 1.0) and float(main.streamer._ground_mat.get_shader_parameter("wetness")) == 0.0, "clearing the weather resets wind, wetness and particles")
 
+	# Ambient life
+	var amb_l: Node3D = main.ambient
+	var tod_a: float = main.time_of_day
+	amb_l.set_biome("jungle")
+	main.time_of_day = 0.0   # midnight
+	await frames(2)
+	check(amb_l.strength("fireflies") > 0.8 and amb_l.sets["fireflies"].emitting and not amb_l.sets["embers"].emitting, "fireflies glow on jungle nights")
+	main.time_of_day = 0.5   # noon
+	await frames(2)
+	check(amb_l.strength("fireflies") == 0.0 and not amb_l.sets["fireflies"].emitting, "fireflies vanish by day")
+	check(amb_l.birds.multimesh.visible_instance_count == 14, "a bird flock circles over the jungle by day")
+	var bt0: Vector3 = amb_l.bird_positions[0]
+	await frames(30)
+	check(amb_l.bird_positions[0].distance_to(bt0) > 0.01 and bt0.y > GameData.height(bt0.x, bt0.z) + 20.0, "birds keep flying, high above the ground")
+	amb_l.set_biome("volcanic")
+	await frames(2)
+	check(amb_l.sets["embers"].emitting and amb_l.birds.multimesh.visible_instance_count == 0, "embers drift in the badlands, no birds there")
+	amb_l.set_biome("plaza")
+	main.weather.force("rain")
+	await frames(2)
+	var rain_dust: float = amb_l.strength("dust")
+	main.weather.force("clear")
+	await frames(2)
+	check(amb_l.strength("dust") > rain_dust + 0.5, "rain thins the Plaza dust motes (%.2f vs %.2f)" % [rain_dust, amb_l.strength("dust")])
+	main.time_of_day = tod_a
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

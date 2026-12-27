@@ -78,6 +78,27 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join(wk[0] + ".png"))
 		print("saved ", wk[0])
 		main.weather.force("clear")
+	# Ambient life shots: jungle fireflies at night, birds over a city by day.
+	for am in [["ambient_night", 1, 420.0, 0.02, -0.05], ["ambient_birds", 0, 300.0, 0.4, 0.35]]:
+		if only != "" and not only.split(",").has(am[0]):
+			continue
+		var ap2 := _dry(GameData.district_center(am[1], am[2])) if am[0] != "ambient_birds" else Vector3(0, 0, 60)
+		ap2.y = GameData.height(ap2.x, ap2.z) + 2.0
+		main.streamer.ensure_loaded(ap2)
+		p.global_position = ap2
+		p._yaw = 2.4
+		if am[0] == "ambient_birds":
+			main.ambient.set_biome("plaza")
+			var to_flock := Vector3(25, 0, -30)   # the flock's offset from the player
+			p._yaw = atan2(to_flock.x, to_flock.z) + PI
+		p._pitch = am[4]
+		p.spring.spring_length = 7.0
+		main.time_of_day = am[3]
+		for i in 90:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(am[0] + ".png"))
+		print("saved ", am[0])
+	main.time_of_day = 0.36
 	# UI shot: themed settings panel over the plaza.
 	if only == "" or only.split(",").has("ui"):
 		var upos := Vector3(0, GameData.height(0, 40) + 2.0, 40)
