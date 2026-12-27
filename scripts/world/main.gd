@@ -230,6 +230,28 @@ func _build_environment() -> void:
 	_update_sun()
 
 
+var _night_t := 0.0
+var night_level := 0.0
+
+
+## Windows, street lamps and station fires follow the night (0 day .. 1 night).
+## Group updates run at most twice a second.
+func _night_lights(night: float) -> void:
+	night_level = night
+	if streamer:
+		streamer.window_material().emission_energy_multiplier = lerpf(0.12, 2.4, night)
+		streamer.lamp_material().emission_energy_multiplier = lerpf(0.0, 3.2, night)
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - _night_t < 0.5:
+		return
+	_night_t = now
+	for l in get_tree().get_nodes_in_group("street_lamp_light"):
+		(l as Light3D).light_energy = night * 1.8
+		(l as Light3D).visible = night > 0.05
+	for l in get_tree().get_nodes_in_group("station_light"):
+		(l as Light3D).light_energy = lerpf(1.2, 3.2, night)
+
+
 ## 0 at night .. 1 at noon (same curve as the sun energy).
 func daylight() -> float:
 	var angle := (time_of_day - 0.25) * TAU
@@ -249,6 +271,11 @@ func _update_sun() -> void:
 		# Sunset peaks while the sun is near the horizon (sin(angle) ~ 0, either side).
 		sky_mat.set_shader_parameter("sunset", clampf(1.0 - absf(sin(angle)) * 4.0, 0.0, 1.0))
 	env.volumetric_fog_albedo = Color(0.85, 0.88, 0.95).lerp(Color(0.25, 0.28, 0.4), 1.0 - day)
+	# Moonlight: a cool, dim key light at night instead of a near-black sun.
+	var moon := clampf(1.0 - day * 4.0, 0.0, 1.0)
+	sun.light_color = sun.light_color.lerp(Color(0.55, 0.66, 1.0), moon)
+	sun.light_energy = maxf(sun.light_energy, 0.14 * moon)
+	_night_lights(1.0 - day)
 	var oc: float = weather.overcast() if weather else 0.0
 	if sky_mat:
 		sky_mat.set_shader_parameter("overcast", oc)
