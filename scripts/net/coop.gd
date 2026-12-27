@@ -5,8 +5,8 @@ extends Node
 ## are broadcast, and each peer streams its pose (15 Hz) so the others see a
 ## name-tagged avatar. Wild creatures and the host's tames are host-authoritative:
 ## the host streams a 10 Hz snapshot, clients show puppets (their own spawner is
-## off) and forward their hits; deaths are broadcast. Client taming, loot and
-## quests stay per-player for now.
+## off) and forward their hits and food; the host tames on their behalf and
+## the tame follows that player's avatar. Loot and quests stay per-player.
 ##   CLI:  -- --host [port]      -- --join <address> [port]
 ##   HUD:  F3 co-op panel
 
@@ -299,7 +299,7 @@ func build_snapshot() -> Array:
 			c.net_id = _next_net_id
 			_next_net_id += 1
 		snap.append([c.net_id, c.species_id, c.level, c.global_position, c.rotation.y, c.state,
-			c.hp / maxf(c.max_hp, 1.0), c.tamed, c.male])
+			c.hp / maxf(c.max_hp, 1.0), c.tamed, c.male, c.owner_peer if c.tamed else -1])
 		if snap.size() >= SNAP_MAX:
 			break
 	return snap
@@ -330,8 +330,14 @@ func _snapshot(snap: Array) -> void:
 		c.net_yaw = float(e[4])
 		c.state = int(e[5]) if int(e[5]) != Creature.State.DEAD else c.state
 		c.hp = float(e[6]) * c.max_hp
-		if bool(e[7]) != c.tamed:
+		var owner: int = int(e[9]) if e.size() > 9 else -1
+		var mine: bool = bool(e[7]) and owner == multiplayer.get_unique_id()
+		if bool(e[7]) != c.tamed or mine != c.owned_by_me:
+			if mine and not c.owned_by_me:
+				_on_my_tame(c)
 			c.tamed = bool(e[7])
+			c.owned_by_me = mine
+			c.owner_peer = owner
 			c._update_label()
 		_puppet_seen[id] = now
 
@@ -382,3 +388,41 @@ func _died(id: int) -> void:
 		c.puppet_die()
 	puppets.erase(id)
 	_puppet_seen.erase(id)
+
+
+# ------------------------------------------------------------------ co-op taming
+
+var feeds_received := 0
+var my_tames: Array = []           # client: puppets the host says are ours
+
+
+## Client -> host: torpor and/or taming points from our own food.
+func send_feed(id: int, torpor_amount: float, taming_points: float) -> void:
+	if online() and id != 0:
+		_feed.rpc_id(1, id, torpor_amount, taming_points)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _feed(id: int, torpor_amount: float, taming_points: float) -> void:
+	if not multiplayer.is_server():
+		return
+	feeds_received += 1
+	var c := find_by_net_id(id)
+	if c == null or c.tamed or c.state != Creature.State.UNCONSCIOUS:
+		return
+	var peer := multiplayer.get_remote_sender_id()
+	c.torpor = minf(c.max_torpor, c.torpor + torpor_amount)
+	c.taming += taming_points
+	if c.taming >= c.taming_needed:
+		c.become_tamed_by_peer(peer, avatars.get(peer))
+	c._update_label()
+
+
+## Client: the host confirmed a tame of ours - local XP / quest credit.
+func _on_my_tame(c: Creature) -> void:
+	if not my_tames.has(c):
+		my_tames.append(c)
+	if apply_world:
+		Events.say("Tamed %s! (co-op)" % c.display_name())
+		GameState.gain_xp(50 + c.level * 10)
+		GameState.notify("tame", c.species_id)

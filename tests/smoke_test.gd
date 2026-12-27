@@ -480,7 +480,38 @@ func run(m: Node) -> void:
 			break
 		await frames(1)
 	check(hcre.hp < hp_before and hc.hits_received > 0, "client hits are applied by the host (%.0f -> %.0f)" % [hp_before, hcre.hp])
-	check(pup != null and not pup.feed("berries"), "client cannot tame a host creature (yet)")
+	# Co-op taming: the client feeds its own food, the host tames for that client.
+	var tc := Creature.new()
+	tc.setup("sporeback", 4)
+	main.spawner.add_child(tc)
+	tc.global_position = p.global_position + Vector3(-10, 1, 10)
+	tc.set_physics_process(false)
+	tc.torpor = tc.max_torpor
+	tc._knock_out()
+	for i in 120:
+		if tc.net_id != 0 and cc.puppets.has(tc.net_id):
+			break
+		await frames(1)
+	var tpup: Creature = cc.puppets.get(tc.net_id)
+	GameState.add_item("kibble", 40, true)
+	var tames_host0 := GameState.tames.size()
+	var feeds := 0
+	while tpup and not tc.tamed and feeds < 40:
+		tpup.state = Creature.State.UNCONSCIOUS
+		tpup.feed("kibble")
+		feeds += 1
+		for i in 20:
+			await frames(1)
+			if hc.feeds_received >= feeds:
+				break
+	check(tc.tamed and tc.owner_peer != 0 and GameState.tames.size() == tames_host0, "client feeding tames the host's creature for the client (%d feeds)" % feeds)
+	check(tc.owner_node != null and tc.owner_node == hc.avatars.get(tc.owner_peer), "the new tame follows its owner's avatar")
+	for i in 60:
+		if tpup and tpup.owned_by_me:
+			break
+		await frames(1)
+	check(tpup != null and tpup.owned_by_me and cc.my_tames.has(tpup), "the client sees the tame as its own")
+	tc.queue_free()
 	hcre.take_damage(hcre.max_hp * 3.0, 0.0, null)
 	for i in 120:
 		if pup == null or not is_instance_valid(pup) or pup.state == Creature.State.DEAD:
