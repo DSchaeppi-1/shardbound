@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M7 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 212/212 smoke checks (218/218 on voxel build).
+**Status:** M1, M4-M8 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 216/216 smoke checks (222/222 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "212 passed, 0 failed" (218 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "216 passed, 0 failed" (222 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "218 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "222 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -89,7 +89,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Performance pass: `data/lod.json` visibility ranges (self-fade) for every scatter batch, window strips, water/lava and creature name tags; no sun shadows for bushes/rocks/crystals; chunk building under a 6 ms/frame budget (walk-through-city frames over 16.7 ms: 7 -> 1); teleports build only the 3x3 grass patches at once (427 ms -> ~50 ms spike); `-- --bench <out.json>` CPU benchmark (4 districts + city walk); numbers and remaining hot spot (one city chunk ~18 ms) in `docs/perf.md`
 - [x] Co-op depth: host-authoritative wild creatures + host tames - host assigns net ids and streams a 10 Hz snapshot (creatures within 220 m of any player, max 64); clients turn their spawner off and show puppets (no AI, glide to the host pose, animate); client hits are forwarded to the host; host deaths make puppets dissolve; stale puppets expire after 2 s. Client taming is blocked with a message (needs per-player ownership - M8)
 
-### M8 — Living world & depth (added S20)
+### M8 — Living world & depth (added S20) ✅
 - [x] Weather (`scripts/world/weather.gd`, `data/weather.json`): weighted per-biome kinds (clear / rain / storm / ash / spores / mist), timed spells with 8 s fades, re-rolled on district change; camera-following GPU particles (rain streaks, soft ash flakes, glowing spore motes), wind multiplier on grass + canopy sway, extra fog on top of the district fog (`main.fog_base`), ground wetness in the terrain splat shader, overcast sky (`sky.gdshader` `overcast`: grey sky, heavier clouds) + dimmer sun, lightning flashes with delayed thunder, procedural rain loop on the Ambience bus; off in the Undercroft; locked to clear in smoke/shots/bench runs. Verified in `weather_storm` / `weather_ash` / `weather_spores` shots
 - [x] Ambient life (`scripts/world/ambient_life.gd`, `data/ambient.json`): per-biome additive soft particle sets around the player - fireflies on jungle/swamp nights, rising embers in the badlands, daytime dust on the Plaza, night motes in city streets - eased by `main.daylight()`, thinned by rain, off underground; a MultiMesh bird flock (`bird.gdshader` wing flap per instance) circling ~30-45 m up by day, sized per biome, roosting at night. Verified in `ambient_night` (fireflies) and `ambient_birds` shots
 - [x] Footsteps + dust: `GameData.surface_at()` (water / snow / grass / stone / sand by fluid, height and district; own structures = wood via the floor collider); 6 procedural step sounds + landing thud in `sound.gd`; player steps in rhythm with ground speed (~0.55 s walking, ~0.32 s sprinting) with pooled dust/splash puffs (`FX.puff`); creatures of size >= 1.4 thud (pitch by size) within 35 m; landing from a fall = thud + big puff. Not heard / eyeballed yet (sounds are synthesised)
@@ -98,7 +98,17 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Streaming: chunks build in two budgeted stages (ground first, scatter + buildings + fluid in a later slot; stale stages skipped) and plaster/roof textures warm up at startup (first city chunk was 107 ms of texture decode). City walk: 0 frames over 16.7 ms, worst 15.7 ms (`docs/perf.md`)
 - [x] Rivers (`data/rivers.json`, GameData `_build_rivers` / `river_at` / `_carve_river`): one meandering river per jungle/swamp district from r 240 to 880 m, off the district centre line; water level falls monotonically downstream; the shared height function carves a parabolic channel with eased banks (so colliders, grass, minimap, wading all follow); 40 m spatial grid keeps `height()` ~5 us/call; `river.gdshader` ribbon per chunk with ripples scrolling downstream and bank foam. Course verified on a CPU-rendered map (`docs/screenshots/river_map.png`); in-game `river` tour shot added but not yet rendered (llvmpipe crash)
 - [x] Creature legs: per-leg ground probes in `creature_body._plant_feet()` - each single-segment leg stretches/shortens (0.6-1.55x) so its foot meets the terrain under it, foot sphere counter-scaled, smoothed; only for creatures within 50 m of the player (cost control), off while flying / knocked out / for insects
-- [ ] Boss intros: short camera fly-in + title card when a guardian is summoned; music sting
+- [x] Boss intros (`boss_camera.play_intro`): 3.2 s fly-in camera circling down onto the guardian (boss + player hold still, Jump skips), centred name card (`hud.boss_title`, guild subtitle) and a procedural brass sting (`sound._sting`); auto-skipped in smoke/shots runs. Not yet eyeballed (llvmpipe crash)
+
+### M9 — Feel & finish (added S27)
+- [ ] Visual QA backlog: once screenshots work, shoot `river`, a creature on a slope (feet), the boss intro and the footstep puffs, and tune
+- [ ] Day/night life: street lamps and window lights switch on at dusk in cities; campfires/forges glow brighter at night; moonlight colour
+- [ ] Creature variety: per-species silhouette extras (horns, frills, tails, wing shapes) from data, colour variants by mutation
+- [ ] Player model upgrade: articulated procedural Riftwalker (head, torso, arms, legs) with walk/run/jump/attack animation instead of the capsule
+- [ ] Menus: animated title screen (slow camera over the Plaza), pause menu with resume/settings/save/quit, save slot picker
+- [ ] Hit reactions: creatures stagger / knockback on heavy hits, flinch animation, armour-break sparks on bosses
+- [ ] Audio mix: music layer (procedural ambient pads per district that swell in combat), ducking under stings, reverb in the Undercroft
+- [ ] Performance: re-measure the city walk after rivers (S26 saw one 21.9 ms frame) and cache river lookups per chunk if needed
 
 ## Session log
 - **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots (tour hero invulnerable; tweak lighting in main.gd `_build_environment`).
@@ -129,5 +139,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S23 (2026-12-27):** both builds green; M8 footsteps + dust (5 new smoke checks); fixed an exit leak from never-used pooled puff nodes. M8 co-op ownership (3 new smoke checks; follow-up item added for commands + saving).
 - **S24 (2026-12-27):** both builds green; M8 co-op tames part 2 (6 new smoke checks). Owner matching is by display name (Riftwalker name) - two players with the same Riftwalker would share; a real account id would fix that later. M8 staged streaming (1 new smoke check): city walk now 0 frames over budget.
 - **S26 (2026-12-27):** both builds green; M8 rivers (6 new smoke checks). Screenshots crashed again (llvmpipe Illegal instruction). City walk bench: 1 frame over budget (21.9 ms) vs 0 last run - re-measure; may be noise or the river lookup in height().
-- **S27 (2026-12-27, owner-requested extra run):** both builds green; llvmpipe still crashes. M8 creature legs (4 new smoke checks).
-- **Next session starts at:** shoot `river` (and a creature-on-slope shot) if llvmpipe works, then M8 "Boss intros" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S27 (2026-12-27, owner-requested extra run):** both builds green; llvmpipe still crashes. M8 creature legs + boss intros (8 new smoke checks). M8 complete; added M9 (feel & finish). Hardened the boss hazard check (1 failure in 3 voxel runs: earlier attacks could drain the player to a respawn, which refills health).
+- **Next session starts at:** M9 first item "Visual QA backlog" if screenshots work (`xvfb-run ... --shots <dir> river,combat`), otherwise M9 "Day/night life" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

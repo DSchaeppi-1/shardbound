@@ -238,6 +238,41 @@ func _unhandled_input(event: InputEvent) -> void:
 		_set_help(help_label.text.length() < 20)
 
 
+var title_card: VBoxContainer = null
+
+
+## Boss intro name card (centre screen), faded in; boss_title_hide fades it out.
+func boss_title(name: String, sub: String) -> void:
+	if title_card == null:
+		title_card = VBoxContainer.new()
+		title_card.set_anchors_preset(Control.PRESET_CENTER)
+		title_card.position = Vector2(-400, -160)
+		title_card.custom_minimum_size = Vector2(800, 0)
+		title_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var t := _label("", 54, Color(1.0, 0.82, 0.42))
+		t.name = "Name"
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		t.add_theme_constant_override("outline_size", 10)
+		title_card.add_child(t)
+		var s := _label("", 22, Color(0.9, 0.88, 0.84))
+		s.name = "Sub"
+		s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		title_card.add_child(s)
+		add_child(title_card)
+	(title_card.get_node("Name") as Label).text = name.to_upper()
+	(title_card.get_node("Sub") as Label).text = sub
+	title_card.visible = true
+	title_card.modulate.a = 0.0
+	create_tween().tween_property(title_card, "modulate:a", 1.0, 0.6)
+
+
+func boss_title_hide() -> void:
+	if title_card and title_card.visible:
+		var tw := create_tween()
+		tw.tween_property(title_card, "modulate:a", 0.0, 0.8)
+		tw.tween_callback(func(): title_card.visible = false)
+
+
 ## Flash the screen edge toward `dir` (screen space, y down).
 func hurt_flash(dir: Vector2, amount: float = 1.0) -> void:
 	hurt_strength = clampf(maxf(hurt_strength, amount), 0.0, 1.0)

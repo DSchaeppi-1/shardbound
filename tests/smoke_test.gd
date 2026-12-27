@@ -1050,6 +1050,15 @@ func run(m: Node) -> void:
 	await frames(5)
 	check(altar.arena.sealed and boss.global_position.distance_to(ap) < GameData.ARENA_RADIUS, "summon seals the arena with the guardian inside")
 	check(boss.hp == boss.max_hp and boss.max_hp >= 10000, "boss summoned with raid HP (%d)" % boss.max_hp)
+	# Boss intro cinematic (skipped automatically in smoke runs; played explicitly here)
+	var bic: Node = p.boss_cam
+	bic.play_intro(boss)
+	await frames(2)
+	check(bic.intro_active and bic.intro_cam.current and not boss.is_physics_processing() and not p.is_physics_processing(), "summon intro: fly-in camera takes over, boss and player hold still")
+	check(main.hud.title_card != null and main.hud.title_card.visible and (main.hud.title_card.get_node("Name") as Label).text == str(boss.def["name"]).to_upper(), "intro shows the guardian's name card")
+	check(Sound.has_sound("sting_boss"), "a boss music sting exists")
+	bic._process(bic.INTRO_TIME + 0.1)
+	check(not bic.intro_active and p.camera.current and boss.is_physics_processing() and p.is_physics_processing(), "after the intro the fight starts on the player camera")
 	# Boss camera framing
 	var bcam: Node = p.boss_cam
 	var len0: float = bcam._saved_length
@@ -1126,6 +1135,8 @@ func run(m: Node) -> void:
 	await frames(30)
 	check(GameState.health < h_a and boss.global_position.distance_to(bpos) > 5.0, "charge hits along its line and moves the boss")
 	boss.global_position = bpos
+	GameState.health = GameState.max_health   # earlier attacks can drain to a respawn, which refills health
+	p.slowed = 0.0
 	h_a = GameState.health
 	boss.perform({"type": "hazard", "count": 1, "radius": 4.0, "duration": 3.0, "slow": 1.0, "windup": 0.5})
 	boss._tick_strikes(1.0)
