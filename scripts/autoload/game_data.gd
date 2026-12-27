@@ -70,6 +70,7 @@ func set_seed(s: int) -> void:
 		var a := (float(i) + 0.5) / DISTRICT_COUNT * TAU - PI
 		var c := Vector2(cos(a), sin(a)) * ARENA_DIST
 		_arena_sites.append([c, _terrain_height(c.x, c.y)])
+	_build_rivers()
 
 
 func _load(file: String) -> Dictionary:
@@ -169,6 +170,8 @@ func _terrain_height(x: float, z: float) -> float:
 	# Mountain wall at the edge of the world.
 	var edge := smoothstep(WORLD_RADIUS - BORDER_WIDTH, WORLD_RADIUS, r)
 	base += edge * edge * 180.0
+	if not _rivers.is_empty():
+		base = _carve_river(x, z, base)
 	return base
 
 
@@ -224,6 +227,10 @@ func water_def(biome: String) -> Dictionary:
 
 ## Surface fluid at (x, z): {} when none, else {kind, level, ...} (by the district's biome).
 func fluid_at(x: float, z: float) -> Dictionary:
+	if not _rivers.is_empty():
+		var rv := river_at(x, z)
+		if not rv.is_empty() and float(rv["dist"]) < float(rv["width"]) * 0.5 and height(x, z) < float(rv["level"]):
+			return {"kind": "water", "level": rv["level"], "river": true, "color": rv["color"]}
 	var g := guild_at(x, z)
 	if g.is_empty():
 		return {}
@@ -248,3 +255,96 @@ func surface_at(x: float, z: float, y: float = INF) -> String:
 		return "snow"
 	var g := guild_at(x, z)
 	return SURFACE_BY_BIOME.get("plaza" if g.is_empty() else str(g["biome"]), "grass")
+
+
+# ------------------------------------------------------------------ rivers
+
+const RIVER_CELL := 40.0
+var rivers: Array = []            # [{points: PackedVector2Array, levels: PackedFloat32Array, width, depth, color}]
+var _rivers: Array = []           # non-empty once built (carving switch)
+var _river_grid: Dictionary = {}  # Vector2i -> Array of [river index, segment index]
+
+
+func _build_rivers() -> void:
+	rivers.clear()
+	_rivers.clear()
+	_river_grid.clear()
+	var cfg := _load("rivers.json")
+	if cfg.is_empty() or guilds.is_empty():
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = world_seed * 7 + 3
+	var half := PI / DISTRICT_COUNT
+	for gi in guilds.size():
+		var b: Dictionary = cfg.get("biomes", {}).get(str(guilds[gi]["biome"]), {})
+		for k in int(b.get("count", 0)):
+			var a0 := (float(gi) + 0.5) / DISTRICT_COUNT * TAU - PI + half * float(cfg.get("offset", 0.38)) * (1.0 if k % 2 == 0 else -1.0)
+			var radial := Vector2(cos(a0), sin(a0))
+			var side := Vector2(-radial.y, radial.x)
+			var phase := rng.randf() * TAU
+			var amp := float(b.get("meander", 40.0))
+			var pts := PackedVector2Array()
+			var lv := PackedFloat32Array()
+			var level := INF
+			var r := float(cfg.get("r0", 240.0))
+			while r <= float(cfg.get("r1", 880.0)):
+				var p := radial * r + side * (sin(r * 0.011 + phase) * amp + sin(r * 0.029 + phase * 2.0) * amp * 0.25)
+				# Water falls monotonically downstream, kept below the raw banks.
+				level = minf(level, _terrain_height(p.x, p.y) - 0.9)
+				pts.append(p)
+				lv.append(level)
+				r += float(cfg.get("step", 18.0))
+			var c: Array = b.get("color", [0.12, 0.34, 0.32])
+			rivers.append({"points": pts, "levels": lv, "width": float(b.get("width", 10.0)), "depth": float(b.get("depth", 2.5)), "color": c})
+	for ri in rivers.size():
+		var rv: Dictionary = rivers[ri]
+		var pts: PackedVector2Array = rv["points"]
+		var reach := float(rv["width"]) * 1.7
+		for si in pts.size() - 1:
+			var lo := Vector2(minf(pts[si].x, pts[si + 1].x), minf(pts[si].y, pts[si + 1].y)) - Vector2.ONE * reach
+			var hi := Vector2(maxf(pts[si].x, pts[si + 1].x), maxf(pts[si].y, pts[si + 1].y)) + Vector2.ONE * reach
+			for cx in range(floori(lo.x / RIVER_CELL), floori(hi.x / RIVER_CELL) + 1):
+				for cz in range(floori(lo.y / RIVER_CELL), floori(hi.y / RIVER_CELL) + 1):
+					var key := Vector2i(cx, cz)
+					if not _river_grid.has(key):
+						_river_grid[key] = []
+					_river_grid[key].append([ri, si])
+	_rivers = rivers
+
+
+## Nearest river at (x, z) within its bank reach: {dist, level, width, depth, river, t} or {}.
+func river_at(x: float, z: float) -> Dictionary:
+	var cell: Array = _river_grid.get(Vector2i(floori(x / RIVER_CELL), floori(z / RIVER_CELL)), [])
+	if cell.is_empty():
+		return {}
+	var p := Vector2(x, z)
+	var best := {}
+	var best_d := INF
+	for e: Array in cell:
+		var rv: Dictionary = rivers[e[0]]
+		var pts: PackedVector2Array = rv["points"]
+		var a := pts[e[1]]
+		var b := pts[e[1] + 1]
+		var ab := b - a
+		var t := clampf((p - a).dot(ab) / maxf(ab.length_squared(), 0.001), 0.0, 1.0)
+		var d := p.distance_to(a + ab * t)
+		if d < best_d and d < float(rv["width"]) * 1.7:
+			best_d = d
+			var lv: PackedFloat32Array = rv["levels"]
+			best = {"dist": d, "level": lerpf(lv[e[1]], lv[e[1] + 1], t), "width": rv["width"], "depth": rv["depth"], "river": e[0], "seg": e[1], "color": rv["color"]}
+	return best
+
+
+## Lower the terrain into a river channel: parabolic bed under the water,
+## banks easing back to the raw terrain. Never raises terrain.
+func _carve_river(x: float, z: float, raw: float) -> float:
+	var rv := river_at(x, z)
+	if rv.is_empty():
+		return raw
+	var half := float(rv["width"]) * 0.5
+	var d := float(rv["dist"])
+	var level := float(rv["level"])
+	var bed := level - float(rv["depth"])
+	var channel := bed + float(rv["depth"]) * pow(clampf(d / half, 0.0, 1.0), 2.0) + 0.4 * smoothstep(half, half * 1.2, d)
+	var carved := lerpf(channel, raw, smoothstep(half, half * 3.4, d))
+	return minf(raw, carved)

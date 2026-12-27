@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M7 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 202/202 smoke checks (208/208 on voxel build).
+**Status:** M1, M4-M7 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 208/208 smoke checks (214/214 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "202 passed, 0 failed" (208 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "208 passed, 0 failed" (214 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "208 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "214 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -96,7 +96,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Co-op ownership: clients feed host creatures with their own food (`Creature.taming_value()` shared), the host applies torpor/taming and on success `become_tamed_by_peer()` - owner peer + avatar, the tame follows that avatar (`_player()` returns the owner), kept out of the host's own tame list; snapshots carry the owner so the client marks it "Yours" and gets the XP / tame-quest credit locally
 - [x] Co-op tames (part 2): owner-checked orders (G follow/stay -> host `_command`), riding (client steers its puppet locally, host glues the tame under the rider's avatar via `rider_avatar`), others' tames are not interactable, `_nearest_tame` includes the client's own puppets; peer-owned tames are saved in the host world with `owner_name`, load as waiting (STAY) and are reclaimed when a Riftwalker with that name rejoins (`reclaim_tames`)
 - [x] Streaming: chunks build in two budgeted stages (ground first, scatter + buildings + fluid in a later slot; stale stages skipped) and plaster/roof textures warm up at startup (first city chunk was 107 ms of texture decode). City walk: 0 frames over 16.7 ms, worst 15.7 ms (`docs/perf.md`)
-- [ ] Rivers: carved river splines between lakes with flowing water (UV scroll along the spline)
+- [x] Rivers (`data/rivers.json`, GameData `_build_rivers` / `river_at` / `_carve_river`): one meandering river per jungle/swamp district from r 240 to 880 m, off the district centre line; water level falls monotonically downstream; the shared height function carves a parabolic channel with eased banks (so colliders, grass, minimap, wading all follow); 40 m spatial grid keeps `height()` ~5 us/call; `river.gdshader` ribbon per chunk with ripples scrolling downstream and bank foam. Course verified on a CPU-rendered map (`docs/screenshots/river_map.png`); in-game `river` tour shot added but not yet rendered (llvmpipe crash)
 - [ ] Creature legs: per-leg ground probes so feet plant on slopes (two-bone IK on the procedural legs)
 - [ ] Boss intros: short camera fly-in + title card when a guardian is summoned; music sting
 
@@ -128,4 +128,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S22 (2026-12-27):** both builds green; M8 ambient life (6 new smoke checks), 2 screenshots. One shot showed a district banner reading 'Veilmind Syndicate / city' that did not reproduce (banner text was correct on rerun) - keep an eye on it.
 - **S23 (2026-12-27):** both builds green; M8 footsteps + dust (5 new smoke checks); fixed an exit leak from never-used pooled puff nodes. M8 co-op ownership (3 new smoke checks; follow-up item added for commands + saving).
 - **S24 (2026-12-27):** both builds green; M8 co-op tames part 2 (6 new smoke checks). Owner matching is by display name (Riftwalker name) - two players with the same Riftwalker would share; a real account id would fix that later. M8 staged streaming (1 new smoke check): city walk now 0 frames over budget.
-- **Next session starts at:** M8 "Rivers" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S26 (2026-12-27):** both builds green; M8 rivers (6 new smoke checks). Screenshots crashed again (llvmpipe Illegal instruction). City walk bench: 1 frame over budget (21.9 ms) vs 0 last run - re-measure; may be noise or the river lookup in height().
+- **Next session starts at:** shoot the `river` tour spot if llvmpipe works, then M8 "Creature legs" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

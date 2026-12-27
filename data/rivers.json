@@ -1,0 +1,11 @@
+{
+  "_note": "Procedural rivers per biome: count per district, channel width/depth (m), meander amplitude (m). Each river runs outward from r0 to r1, offset from the district's centre line, its water level falling monotonically downstream.",
+  "biomes": {
+    "jungle": {"count": 1, "width": 12.0, "depth": 2.6, "meander": 45.0, "color": [0.12, 0.34, 0.32]},
+    "swamp":  {"count": 1, "width": 9.0,  "depth": 2.0, "meander": 30.0, "color": [0.20, 0.27, 0.14]}
+  },
+  "r0": 240.0,
+  "r1": 880.0,
+  "step": 18.0,
+  "offset": 0.38
+}
