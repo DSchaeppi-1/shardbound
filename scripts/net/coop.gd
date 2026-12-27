@@ -175,6 +175,9 @@ func _pose(pos: Vector3, yaw: float, who: String) -> void:
 		a = _make_avatar(who)
 		avatars[id] = a
 		a.global_position = pos
+		peer_names[id] = who
+		if multiplayer.is_server():
+			reclaim_tames(id, who)
 	a.set_meta("goal", pos)
 	a.rotation.y = yaw
 
@@ -393,6 +396,8 @@ func _died(id: int) -> void:
 # ------------------------------------------------------------------ co-op taming
 
 var feeds_received := 0
+var commands_received := 0
+var peer_names: Dictionary = {}    # peer id -> display name (from poses)
 var my_tames: Array = []           # client: puppets the host says are ours
 
 
@@ -426,3 +431,53 @@ func _on_my_tame(c: Creature) -> void:
 		Events.say("Tamed %s! (co-op)" % c.display_name())
 		GameState.gain_xp(50 + c.level * 10)
 		GameState.notify("tame", c.species_id)
+
+
+## Host: hand saved tames back to a returning Riftwalker (matched by name).
+func reclaim_tames(peer: int, who: String) -> int:
+	var n := 0
+	for c: Creature in _creature_pool():
+		if c.tamed and c.owner_peer == 0 and c.owner_name == who and who != "" and not GameState.tames.has(c):
+			c.owner_peer = peer
+			c.owner_node = avatars.get(peer)
+			c.state = Creature.State.FOLLOW
+			c._update_label()
+			n += 1
+	return n
+
+
+## Client -> host: an order for one of our tames.
+func send_command(id: int, cmd: String) -> void:
+	if online() and id != 0:
+		_command.rpc_id(1, id, cmd)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _command(id: int, cmd: String) -> void:
+	if not multiplayer.is_server():
+		return
+	var c := find_by_net_id(id)
+	if c == null or c.owner_peer != multiplayer.get_remote_sender_id():
+		return   # not theirs
+	commands_received += 1
+	match cmd:
+		"follow":
+			c.state = Creature.State.STAY if c.state == Creature.State.FOLLOW else Creature.State.FOLLOW
+			c._update_label()
+
+
+func send_ride(id: int, on: bool) -> void:
+	if online() and id != 0:
+		_ride.rpc_id(1, id, on)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _ride(id: int, on: bool) -> void:
+	if not multiplayer.is_server():
+		return
+	var c := find_by_net_id(id)
+	var peer := multiplayer.get_remote_sender_id()
+	if c == null or c.owner_peer != peer:
+		return
+	commands_received += 1
+	c.rider_avatar = avatars.get(peer) if on else null
