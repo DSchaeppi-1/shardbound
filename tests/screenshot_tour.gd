@@ -366,36 +366,53 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("base.png"))
 		print("saved base")
-	# QA: a creature across a slope (planted feet) and footstep dust puffs.
+	# QA: a creature across a gentle slope (planted feet) and footstep dust puffs.
 	if only.split(",").has("slope_qa"):
-		var sq := _dry(GameData.district_center(6, 400.0))
-		# Walk outward until the ground is clearly sloped.
-		for t in 40:
-			var sl := absf(GameData.height(sq.x + 2, sq.z) - GameData.height(sq.x - 2, sq.z)) + absf(GameData.height(sq.x, sq.z + 2) - GameData.height(sq.x, sq.z - 2))
-			if sl > 1.2:
+		var sq := _dry(GameData.district_center(1, 300.0))
+		var found := false
+		for t in 200:
+			var h0 := GameData.height(sq.x, sq.z)
+			var gx := GameData.height(sq.x + 3, sq.z) - GameData.height(sq.x - 3, sq.z)
+			var gz := GameData.height(sq.x, sq.z + 3) - GameData.height(sq.x, sq.z - 3)
+			var sl := Vector2(gx, gz).length() / 6.0              # rise per metre
+			var bump := absf(GameData.height(sq.x + 6, sq.z + 6) - h0) + absf(GameData.height(sq.x - 6, sq.z - 6) - h0)
+			if sl > 0.12 and sl < 0.3 and bump < 4.0 and GameData.fluid_at(sq.x, sq.z).is_empty():
+				found = true
 				break
-			sq += Vector3(7, 0, 3)
+			sq += Vector3(5, 0, 2)
+		print("slope_qa found=", found, " at ", sq)
 		sq.y = GameData.height(sq.x, sq.z)
 		main.streamer.ensure_loaded(sq)
 		var sc := Creature.new()
 		sc.setup("ridgeback_saurid", 10)
 		main.spawner.add_child(sc)
-		sc.global_position = sq + Vector3(0, 0.4, 0)
+		sc.global_position = sq          # origin at the ground (physics is off for the shot)
+		# Walk across the slope (perpendicular to the gradient) so the legs differ in height.
+		var grad := Vector3(GameData.height(sq.x + 1, sq.z) - GameData.height(sq.x - 1, sq.z), 0, GameData.height(sq.x, sq.z + 1) - GameData.height(sq.x, sq.z - 1))
+		var across := grad.cross(Vector3.UP).normalized() if grad.length() > 0.01 else Vector3.RIGHT
+		sc.rotation.y = atan2(across.x, across.z)
 		sc.set_physics_process(false)
-		p.global_position = sq + Vector3(6, 0, 6) + Vector3.UP * (GameData.height(sq.x + 6, sq.z + 6) - sq.y + 1.5)
-		var tos := sq - p.global_position
-		p._yaw = atan2(-tos.x, -tos.z) - 0.5
-		p._pitch = -0.15
-		p.spring.spring_length = 5.0
-		for i in 40:
+		var side := across.cross(Vector3.UP).normalized()
+		var cam_at := sq + side * 6.5
+		cam_at.y = GameData.height(cam_at.x, cam_at.z) + 1.2
+		p.global_position = cam_at
+		p.visible = false
+		var tos := sq - cam_at
+		p._yaw = atan2(-tos.x, -tos.z)
+		p._pitch = -0.12
+		p.spring.spring_length = 1.0
+		for i in 50:
 			sc._update_body_pose()
 			sc.body.plant_feet = true
 			sc.body.animate(1.0 / 60.0, 0.5, false, false)
-			if i % 8 == 0:
-				FX.puff(p.global_position + Vector3(0.3, 0, 0), Color(0.5, 0.45, 0.35), 1.0)
+			if i % 10 == 0:
+				for lg in sc.body.legs:
+					var ft: Node3D = lg.get_meta("foot")
+					FX.puff(ft.global_position, Color(0.55, 0.48, 0.36), 1.2)
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("slope_qa.png"))
-		print("saved slope_qa")
+		print("saved slope_qa stretch=", sc.body.leg_stretch)
+		p.visible = true
 		sc.queue_free()
 	# Night hunters closing in (red eyes) in the jungle at night.
 	if only.split(",").has("night_hunt"):
