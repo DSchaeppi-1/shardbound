@@ -1841,6 +1841,8 @@ func run(m: Node) -> void:
 	GameState.equipped_artifact = rb_save[5]
 	GameState.mana = GameState.max_mana()
 
+	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+
 	# Plaza dressing
 	check(main.plaza != null and main.plaza.stalls == 8 and main.plaza.banners == GameData.DISTRICT_COUNT, "plaza has a market ring and a banner per guild")
 	check(get_tree().get_nodes_in_group("waystone").size() == GameData.DISTRICT_COUNT and main.plaza.shard != null, "ten waystones and the fountain's floating shard")
