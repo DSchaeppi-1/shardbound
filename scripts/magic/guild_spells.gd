@@ -76,6 +76,7 @@ static func cast(p: Node, id: String) -> bool:
 				p.spell_stack_ms = now
 				mult += float(s["stack"]) * p.spell_stack
 			FX.projectile("light_bolt", me + Vector3.UP * 1.4 + fwd * 0.8, aim)
+			FX.spell_ring(aim, col, r)
 			for c in _foes(tree, aim, r):
 				p._hit_creature(c, dmg * mult, 0.0)
 				if s.has("stagger"):
@@ -90,7 +91,11 @@ static func cast(p: Node, id: String) -> bool:
 				var power := dmg * (1.0 + float(s.get("grow", 0.0)) * k)
 				var area := r if str(s["kind"]) == "column" else 2.0
 				tree.create_timer(0.35 + k * 0.4).timeout.connect(func() -> void:
-					FX.play("light_nova", at, 0.8)
+					if area > 2.5:
+						FX.spell_beam(at, col)
+					else:
+						FX.projectile("light_bolt", at + Vector3(0, 14, 0), at, 90.0)
+					FX.spell_ring(at, col, area)
 					FX.scorch(at, col, area * 0.6)
 					for c in _foes(tree, at, area):
 						if is_instance_valid(p):
@@ -103,15 +108,20 @@ static func cast(p: Node, id: String) -> bool:
 					p._hit_creature(c, dmg, 0.0)
 					c.stagger = maxf(c.stagger, 0.5)
 			for k in 5:
-				FX.puff(me + flat * (2.0 + k * 2.8), GameData.ground_color(me.x, me.z), 2.0)
+				var lp: Vector3 = me + flat * (2.0 + k * 2.8)
+				FX.puff(lp, GameData.ground_color(me.x, me.z), 2.0)
+				FX.scorch(lp, col, 1.2)
 		"cone":
 			for c in _foes(tree, me, float(s.get("length", 10.0))):
 				var dir: Vector3 = (c.global_position - me).normalized()
 				if flat.dot(Vector3(dir.x, 0.0, dir.z).normalized()) > cos(float(s.get("angle", 0.6))):
 					p._hit_creature(c, dmg, 0.0)
-			FX.play("fire_nova", me + flat * 4.0 + Vector3.UP, 1.6)
+			FX.sparks(me + Vector3.UP * 1.2 + flat, flat, 2.0)
+			for k in 3:
+				FX.spell_ring(me + flat * (2.5 + k * 3.0), col, 1.5 + k)
 		"nova":
-			FX.play("light_nova", me + Vector3.UP, r * 0.4)
+			FX.spell_ring(me, col, r)
+			FX.spell_ring(me, col.lightened(0.3), r * 0.6, 0.35)
 			for c in _foes(tree, me, r):
 				if dmg > 0.0 or s.has("torpor"):
 					p._hit_creature(c, dmg, float(s.get("torpor", 0.0)) * scale)
@@ -123,17 +133,20 @@ static func cast(p: Node, id: String) -> bool:
 					c.knock = away.normalized() * float(s["knock"])
 					c.stagger = maxf(c.stagger, 0.6)
 		"slow":
-			FX.play("nature_nova", me + Vector3.UP * 0.3, r * 0.4)
+			FX.spell_ring(me, col, r, 1.2)
 			for c in _foes(tree, me, r):
 				c.stagger = maxf(c.stagger, float(s.get("time", 2.0)))
+				FX.puff(c.global_position, col, 1.5)
 		"forget":
-			FX.play("mind_nova", me + Vector3.UP, r * 0.4)
+			FX.spell_ring(me, col, r, 0.8)
 			for c in _foes(tree, me, r):
+				FX.spell_aura(c, col, 1.0, 0.8 * float(c.def.get("size", 1.0)))
 				c.target = null
 				c.state = Creature.State.WANDER
 				c._think = float(s.get("time", 4.0))
 		"pull":
-			FX.play("mind_wave", aim, 1.2)
+			FX.spell_ring(aim, col, r * 2.0, 0.6)
+			FX.spell_ring(aim, col, r, 0.9)
 			for c in _foes(tree, aim, r * 2.0):
 				var to: Vector3 = aim - c.global_position
 				to.y = 0.0
@@ -153,14 +166,15 @@ static func cast(p: Node, id: String) -> bool:
 			for t in GameState.tames:
 				if is_instance_valid(t) and t.global_position.distance_to(me) < r:
 					t.hp = minf(t.max_hp, t.hp + float(s.get("heal", 30.0)) * 2.0)
-			FX.play("heart", me + Vector3.UP, 1.5)
+			FX.spell_ring(me, col, r, 0.9)
+			FX.spell_aura(p, col, 1.4)
 			if s.has("ward"):
 				p.ward_t = float(s["ward"])
 				p.ward_reduce = 0.3
 		"ward":
 			p.ward_t = float(s.get("time", 5.0))
 			p.ward_reduce = float(s.get("reduce", 0.5))
-			FX.play("light_nova", me + Vector3.UP, 0.8)
+			FX.spell_aura(p, col, float(s.get("time", 5.0)), 1.2)
 		"rally":
 			p.rally_t = float(s.get("time", 10.0))
 			p.rally_boost = float(s.get("boost", 1.3))
@@ -171,15 +185,20 @@ static func cast(p: Node, id: String) -> bool:
 						t.target = foe
 						t.state = Creature.State.FOLLOW
 			Sound.play("tame", me)
+			for t in GameState.tames:
+				if is_instance_valid(t):
+					FX.spell_aura(t, col, 1.2, float(t.def.get("size", 1.0)))
 		"buff":
 			p.buff_t = float(s.get("time", 10.0))
 			p.buff_mult = float(s.get("boost", 1.3))
-			FX.play("tame", me + Vector3.UP, 1.0)
+			FX.spell_aura(p, col, 1.5, 1.0)
 		"sacrifice":
 			var cost := GameState.max_health * float(s.get("health_cost", 0.25))
 			GameState.health = maxf(1.0, GameState.health - cost)
 			FX.projectile("light_bolt", me + Vector3.UP * 1.4, aim)
 			for c in _foes(tree, aim, r):
 				p._hit_creature(c, dmg, 0.0)
+			FX.spell_beam(aim, col, 16.0, 0.4)
+			FX.spell_aura(p, Color(0.9, 0.2, 0.15), 0.8)
 			FX.add_shake(0.3)
 	return true

@@ -367,6 +367,30 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# M19 guild spells: Plumbfall's beam, Low Note's ring and Stay of Harm's aura.
+	if only.split(",").has("spells"):
+		var sc0: Vector3 = Vector3(-6, 0, 118)
+		sc0.y = GameData.height(sc0.x, sc0.z) + 1.0
+		main.streamer.ensure_loaded(sc0)
+		p.global_position = sc0
+		p._yaw = 0.0
+		p._pitch = -0.2
+		p.spring.spring_length = 7.0
+		for g in GameData.guilds:
+			GameState.reputation[g["id"]] = 40
+		for i in 20:
+			await get_tree().process_frame
+		Engine.time_scale = 0.05
+		for sid in ["stay_of_harm", "low_note", "plumbfall"]:
+			p.spell_cd.clear()
+			GameState.mana = GameState.max_mana()
+			p.GuildSpells.cast(p, sid)
+		for i in 6:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("spells.png"))
+		print("saved spells")
+		Engine.time_scale = 1.0
+		p.spring.spring_length = 6.0
 	# M19 district props: frame the nearest placed prop in three districts.
 	if only.split(",").has("props"):
 		var pshots: Array = []
