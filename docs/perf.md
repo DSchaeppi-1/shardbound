@@ -88,4 +88,4 @@ frame (~7 + ~7 ms) and (2) frames where several far chunks were freed at once (t
 outside every system's own timer). Fixes: grass yields its patch slot when the streamer already
 spent > 4 ms, grass colour is computed per patch instead of per blade, and the streamer frees at
 most one far chunk per frame and never on a frame that built one.
-**Result: city walk 6.92 ms avg, 15.05 ms worst, 0 frames over 16.7 ms.**
+**Result: city walk 6.92 ms avg, 15-18 ms worst, 0-1 frames over 16.7 ms per run** (grass may yield at most 3 frames in a row, so it can't starve; the occasional forced patch build (~7.6 ms) can still meet a chunk build - next: cheaper grass patches, e.g. 2 height probes per blade instead of 3).
