@@ -367,6 +367,22 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# First-visit fly-over, a third of the way down (Thornwild).
+	if only.split(",").has("flyover"):
+		var foc: Vector3 = _dry(GameData.district_center(1, 260.0))
+		foc.y = GameData.height(foc.x, foc.z) + 1.0
+		main.streamer.ensure_loaded(foc)
+		p.global_position = foc
+		for i in 20:
+			await get_tree().process_frame
+		GameState.districts_seen.clear()
+		main.intro.play(GameData.guilds[1])
+		for i in 30:
+			main.intro._t = 2.0
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("flyover.png"))
+		print("saved flyover")
+		main.intro.finish()
 	# An approaching storm front over the Quickgene district (held at 60 % of the way in).
 	if only.split(",").has("front"):
 		var fc: Vector3 = _dry(GameData.district_center(9, 300.0))

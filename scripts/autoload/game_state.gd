@@ -42,6 +42,7 @@ var artifacts: Array = []          # guardian relics owned (boss species ids)
 var notes_read: Array = []         # explorer note ids read (data/explorer_notes.json)
 var lore_read: Array = []          # memory shard indices read (data/lore.json)
 const EXPLORE_CELL := 80.0
+var districts_seen: Array = []    # guild ids whose first-visit fly-over has played
 var worn_outfit := ""             # guild id whose outfit the walker wears ("" = own colours)
 var explored: Dictionary = {}      # "cx,cz" -> true: world-map cells the walker has seen
 var incursions_cleared := 0        # city incursions repelled (all time)
@@ -410,7 +411,7 @@ func save_game(slot: String = "") -> bool:
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
-		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "explored": explored.keys(), "worn_outfit": worn_outfit, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
+		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
 		"active_quests": active_quests, "done_quests": done_quests,
 		"bosses_defeated": bosses_defeated,
@@ -527,6 +528,7 @@ func load_game(slot: String = "") -> Dictionary:
 			notes_read.append(str(ni))
 	get_tree().call_group("explorer_note", "refresh")
 	worn_outfit = str(d.get("worn_outfit", ""))
+	districts_seen = (d.get("districts_seen", []) as Array).duplicate()
 	explored = {}
 	for ek in d.get("explored", []):
 		explored[str(ek)] = true

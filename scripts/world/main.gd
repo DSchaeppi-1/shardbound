@@ -23,6 +23,7 @@ var nav: Node3D
 var undercroft: Node3D = null
 var hud: CanvasLayer
 var photo: CanvasLayer          # photo mode (P)
+var intro: Node                 # first-visit district fly-over
 var player: Player
 var npcs: Array = []
 var altars: Array = []
@@ -81,6 +82,10 @@ func _ready() -> void:
 	add_child(coop)
 	hud = preload("res://scripts/ui/hud.gd").new()
 	add_child(hud)
+	intro = preload("res://scripts/world/district_intro.gd").new()
+	intro.name = "DistrictIntro"
+	intro.main = self
+	add_child(intro)
 	photo = preload("res://scripts/ui/photo_mode.gd").new()
 	photo.name = "PhotoMode"
 	add_child(photo)
