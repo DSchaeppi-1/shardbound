@@ -256,6 +256,15 @@ func tail_tip() -> Node3D:
 
 
 var _eye_mat: StandardMaterial3D = null
+# Face: blinking eyes + brow ridges. expression: calm / angry (chasing,
+# biting) / pain (just hit) / out (unconscious, eyes shut).
+var eye_pivots: Array[Node3D] = []
+var brow_pivots: Array[Node3D] = []
+var aggressive := false
+var expression := "calm"
+var blink_count := 0
+var _blink_in := randf_range(1.0, 5.0)
+var _blink_t := 0.0
 var _pupil_mat: StandardMaterial3D = null
 
 
@@ -269,9 +278,23 @@ func _eye(parent: Node3D, pos: Vector3, r: float) -> void:
 		_pupil_mat = StandardMaterial3D.new()
 		_pupil_mat.albedo_color = Color(0.03, 0.02, 0.02)
 		_pupil_mat.roughness = 0.05
-	_part(_sphere(r), _eye_mat, pos, parent)
-	var pupil := _part(_sphere(r * 0.55), _pupil_mat, pos + Vector3(signf(pos.x) * r * 0.15, r * 0.05, r * 0.62), parent)
+	# Pivot per eye so it can blink (scale.y) without moving the socket.
+	var piv := Node3D.new()
+	piv.name = "Eye"
+	piv.position = pos
+	parent.add_child(piv)
+	_part(_sphere(r), _eye_mat, Vector3.ZERO, piv)
+	var pupil := _part(_sphere(r * 0.55), _pupil_mat, Vector3(signf(pos.x) * r * 0.15, r * 0.05, r * 0.62), piv)
 	pupil.scale = Vector3(0.8, 1.0, 0.5)
+	eye_pivots.append(piv)
+	# Brow ridge in the body colour; tilts down over the eye when aggressive.
+	var bp := Node3D.new()
+	bp.name = "Brow"
+	bp.position = pos + Vector3(0, r * 0.95, -r * 0.05)
+	parent.add_child(bp)
+	var ridge := _part(_sphere(r * 1.05), _mat, Vector3.ZERO, bp)
+	ridge.scale = Vector3(1.35, 0.32, 0.9)
+	brow_pivots.append(bp)
 
 
 func _build_quad() -> void:
@@ -499,10 +522,40 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 		tail.rotation.x = _tail_base.x + b * 0.04
 		for k in tail_segs.size():
 			(tail_segs[k] as Node3D).rotation.z = sin(_phase * 0.8 + 1.0 - (k + 1) * 0.9) * lerpf(0.18, 0.4, speed01)
+	_animate_face(dt, unconscious)
 	if jaw:
 		bite_t = maxf(0.0, bite_t - dt)
 		var open := (0.55 * sin(clampf(bite_t / 0.35, 0.0, 1.0) * PI)) + maxf(0.0, b) * 0.04
 		jaw.rotation.x = lerpf(jaw.rotation.x, open, clampf(dt * 20.0, 0.0, 1.0))
+
+
+func _animate_face(dt: float, unconscious: bool) -> void:
+	if eye_pivots.is_empty():
+		return
+	if unconscious:
+		expression = "out"
+	elif flinch_amt > 0.25:
+		expression = "pain"
+	elif aggressive or bite_t > 0.0:
+		expression = "angry"
+	else:
+		expression = "calm"
+	_blink_in -= dt
+	if _blink_in <= 0.0 and expression != "out":
+		_blink_t = 0.14
+		blink_count += 1
+		_blink_in = randf_range(2.0, 6.0)
+	_blink_t = maxf(0.0, _blink_t - dt)
+	var lid: float = {"calm": 1.0, "angry": 0.62, "pain": 0.3, "out": 0.08}[expression]
+	if _blink_t > 0.0:
+		lid = 0.1
+	var r := clampf(dt * 18.0, 0.0, 1.0)
+	for e in eye_pivots:
+		e.scale.y = lid if _blink_t > 0.0 else lerpf(e.scale.y, lid, r)
+	var tilt: float = {"calm": 0.0, "angry": 0.45, "pain": -0.3, "out": 0.0}[expression]
+	for bp in brow_pivots:
+		bp.rotation.z = lerpf(bp.rotation.z, tilt * signf(bp.position.x), r)
+		bp.rotation.x = lerpf(bp.rotation.x, 0.25 if expression == "angry" else 0.0, r)
 
 
 ## Death: swap every part to the dissolve shader (keeping its colour) and burn it away.

@@ -60,6 +60,8 @@ func build(cloak_color: Color) -> void:
 
 	var eye := _mat(Color(0.05, 0.04, 0.04), 0.0, 0.1)
 	_mats["eye"] = eye
+	_mats["brow"] = _mat(Color(0.16, 0.1, 0.07))
+	_mats["lip"] = _mat(Color(0.42, 0.2, 0.18), 0.0, 0.6)
 
 	hips = _joint(self, Vector3(0, HIP_Y, 0), "Hips")
 	_part(hips, _box(Vector3(0.34, 0.16, 0.21)), "leather", Vector3(0, 0.02, 0))
@@ -85,8 +87,15 @@ func build(cloak_color: Color) -> void:
 	_part(head, _cyl(0.055, 0.065, 0.1), "skin", Vector3(0, 0.02, 0))                   # neck
 	var face := _part(head, _sphere(0.13), "skin", Vector3(0, 0.17, 0.03))
 	face.scale = Vector3(0.95, 1.08, 1.0)
+	eyes.clear()
+	brows.clear()
 	for ex in [-0.045, 0.045]:
-		_part(head, _sphere(0.018), "eye", Vector3(ex, 0.19, 0.145))
+		var e := _part(head, _sphere(0.018), "eye", Vector3(ex, 0.19, 0.145))
+		eyes.append(e)
+		var b := _joint(head, Vector3(ex, 0.218, 0.142), "Brow")
+		_part(b, _box(Vector3(0.042, 0.009, 0.012)), "brow", Vector3.ZERO)
+		brows.append(b)
+	mouth = _part(head, _box(Vector3(0.05, 0.008, 0.012)), "lip", Vector3(0, 0.115, 0.142))
 	var hood := _part(head, _sphere(0.165), "cloak", Vector3(0, 0.21, -0.05))           # hood shell (open face)
 	hood.scale = Vector3(1.0, 1.05, 1.0)
 	var tip := _part(head, _cone(0.09, 0.22), "cloak", Vector3(0, 0.3, -0.16))         # hood point falling back
@@ -165,6 +174,15 @@ func set_held(item_id: String) -> void:
 
 
 var hurt_t := 0.0
+# Face: eyes blink every few seconds; brows + mouth carry an expression
+# ("calm" / "focus" on attack + cast / "pain" when hurt).
+var eyes: Array = []
+var brows: Array = []
+var mouth: MeshInstance3D
+var expression := "calm"
+var blink_count := 0
+var _blink_in := 2.5
+var _blink_t := 0.0
 var roll_t := 0.0
 const ROLL_TIME := 0.45
 
@@ -307,6 +325,40 @@ func animate(dt: float, ground_speed: float, on_floor: bool, vertical_speed: flo
 	if cl:
 		cl.rotation.x = lerpf(cl.rotation.x, cape_x * 0.6 + sin(_breath * 3.1 + 1.0) * 0.06 * (0.3 + moving), clampf(dt * 4.0, 0.0, 1.0))
 	head.rotation.x = -spine.rotation.x * 0.6     # keep the gaze level
+	_animate_face(dt)
+
+
+func _animate_face(dt: float) -> void:
+	if mouth == null:
+		return
+	expression = "pain" if hurt_t > 0.0 else ("focus" if attack_t > 0.0 or cast_t > 0.0 else "calm")
+	_blink_in -= dt
+	if _blink_in <= 0.0:
+		_blink_t = 0.13
+		blink_count += 1
+		_blink_in = randf_range(2.2, 5.5)
+	var lid := 1.0
+	if _blink_t > 0.0:
+		_blink_t = maxf(0.0, _blink_t - dt)
+		lid = 0.12
+	elif expression == "pain":
+		lid = 0.35          # squeezed shut
+	elif expression == "focus":
+		lid = 0.7
+	var r := clampf(dt * 20.0, 0.0, 1.0)
+	for e in eyes:
+		(e as Node3D).scale.y = lid if _blink_t > 0.0 else lerpf((e as Node3D).scale.y, lid, r)
+	# Brows: tilt inward (z) and drop (y) for focus, raise inner ends for pain.
+	var tilt := {"calm": 0.0, "focus": 0.35, "pain": -0.4}[expression] as float
+	var drop := {"calm": 0.0, "focus": -0.008, "pain": 0.006}[expression] as float
+	for i in brows.size():
+		var b: Node3D = brows[i]
+		var side := -1.0 if i == 0 else 1.0
+		b.rotation.z = lerpf(b.rotation.z, tilt * side, r)   # inner ends down for focus
+		b.position.y = lerpf(b.position.y, 0.218 + drop, r)
+	var open := {"calm": 1.0, "focus": 0.8, "pain": 3.2}[expression] as float
+	var wide := {"calm": 1.0, "focus": 1.25, "pain": 0.85}[expression] as float
+	mouth.scale = mouth.scale.lerp(Vector3(wide, open, 1.0), r)
 
 
 static func _ease(x: float) -> float:
