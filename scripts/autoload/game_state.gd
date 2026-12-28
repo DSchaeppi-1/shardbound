@@ -40,6 +40,8 @@ func walker_bonus(key: String, default_value: float = 1.0) -> float:
 
 var artifacts: Array = []          # guardian relics owned (boss species ids)
 var lore_read: Array = []          # memory shard indices read (data/lore.json)
+var incursions_cleared := 0        # city incursions repelled (all time)
+var accord_rebound := false        # the Rebinding is complete (permanent mana boon)
 var equipped_artifact := ""
 
 
@@ -48,9 +50,10 @@ static func artifact_defs() -> Dictionary:
 
 
 func artifact_bonus(key: String) -> float:
+	var boon := 1.5 if accord_rebound and key in ["mana", "mana_regen"] else 1.0
 	if equipped_artifact == "":
-		return 1.0
-	return float(artifact_defs().get(equipped_artifact, {}).get("bonus", {}).get(key, 1.0))
+		return boon
+	return boon * float(artifact_defs().get(equipped_artifact, {}).get("bonus", {}).get(key, 1.0))
 
 
 func artifact_name(id: String) -> String:
@@ -367,7 +370,7 @@ func save_game(slot: String = "") -> bool:
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
-		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read,
+		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
 		"active_quests": active_quests, "done_quests": done_quests,
 		"bosses_defeated": bosses_defeated,
@@ -438,6 +441,8 @@ func reset_state() -> void:
 	attunement = {}
 	artifacts = []
 	lore_read = []
+	incursions_cleared = 0
+	accord_rebound = false
 	equipped_artifact = ""
 	reputation = {}
 	sigils = {}
@@ -468,6 +473,8 @@ func load_game(slot: String = "") -> Dictionary:
 	max_health = (100.0 + level * 10.0) * walker_bonus("health")
 	health = float(d.get("health", max_health))
 	artifacts = d.get("artifacts", [])
+	incursions_cleared = int(d.get("incursions_cleared", 0))
+	accord_rebound = bool(d.get("accord_rebound", false))
 	lore_read = []
 	for li in d.get("lore_read", []):
 		lore_read.append(int(li))

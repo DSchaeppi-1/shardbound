@@ -584,6 +584,10 @@ func _fill_quests() -> void:
 		panel_body.add_child(l)
 	if GameState.active_quests.is_empty():
 		panel_body.add_child(_label("No active quests.", 14))
+	var RB := preload("res://scripts/magic/rebinding.gd")
+	panel_body.add_child(_label("\nThe Rebinding%s" % ("  - complete: the Accord is whole" if GameState.accord_rebound else "  - then channel the shard above the Plaza fountain"), 18, Color(1.0, 0.85, 0.5)))
+	for rl in RB.lines(get_tree()):
+		panel_body.add_child(_label("   " + str(rl), 14))
 	var shards: Array = GameData.lore_cfg.get("shards", [])
 	panel_body.add_child(_label("\nJournal - memories of the Accord (%d/%d)" % [GameState.lore_read.size(), shards.size()], 18, Color(0.7, 0.85, 1.0)))
 	for li in GameState.lore_read:
