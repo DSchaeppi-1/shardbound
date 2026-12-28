@@ -64,9 +64,12 @@ func flinch(strength: float) -> void:
 	flinch_amt = maxf(flinch_amt, clampf(strength, 0.0, 1.0))
 
 
+var glow_color := Color(0, 0, 0, 0)    # summoned spirits keep glowing after a hit flash
+
+
 func flash(on: bool) -> void:
-	_mat.emission_enabled = on
-	_mat.emission = Color(1, 0.3, 0.2)
+	_mat.emission_enabled = on or glow_color.a > 0.0
+	_mat.emission = Color(1, 0.3, 0.2) if on else glow_color
 
 
 func _part(mesh: Mesh, mat: Material, pos: Vector3, parent: Node3D = self) -> MeshInstance3D:

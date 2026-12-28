@@ -191,6 +191,30 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 				print("saved ley_spring")
 				main.time_of_day = 0.36
 				break
+	# Summoning: a Verdance spirit answers in the jungle.
+	if only.split(",").has("summon"):
+		var sp0 := _dry(GameData.district_center(1, 300.0))
+		sp0.y = GameData.height(sp0.x, sp0.z) + 1.5
+		main.streamer.ensure_loaded(sp0)
+		p.global_position = sp0
+		p._yaw = 0.0
+		p._pitch = -0.15
+		p.spring.spring_length = 7.0
+		for i in 20:
+			await get_tree().physics_frame
+		p.cam_pivot.rotation = Vector3(p._pitch, p._yaw, 0)
+		GameState.mana = GameState.max_mana()
+		var spc: Creature = p.summon()
+		if spc:
+			spc.set_physics_process(false)
+		Engine.time_scale = 0.25
+		for i in 10:
+			await get_tree().process_frame
+		Engine.time_scale = 1.0
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("summon.png"))
+		print("saved summon")
+		if spc:
+			spc.queue_free()
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0

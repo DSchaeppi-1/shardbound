@@ -1,15 +1,79 @@
 {
-	"_note": "Elemental mana: the land itself is the source. Each biome radiates one element; a Riftwalker whose element matches the land regenerates faster there. costs = mana per action; regen = mana/s base.",
-	"elements": {
-		"verdance": {"name": "Verdance", "color": [0.35, 0.95, 0.4],  "biomes": ["jungle"],         "lore": "the green pulse of root and canopy"},
-		"gloom":    {"name": "Gloom",    "color": [0.6, 0.35, 0.85],  "biomes": ["swamp"],          "lore": "the patient hunger of rot and mire"},
-		"ember":    {"name": "Ember",    "color": [1.0, 0.45, 0.15],  "biomes": ["volcanic"],       "lore": "the mountain's buried fire"},
-		"aether":   {"name": "Aether",   "color": [0.55, 0.8, 1.0],   "biomes": ["city", "plaza"],  "lore": "order, law and the ten guilds' wards"}
-	},
-	"affinity": {"fire": "ember", "nature": "verdance", "death": "gloom", "light": "aether", "mind": "aether"},
-	"base_max": 100.0,
-	"max_per_level": 4.0,
-	"regen": 1.6,
-	"affinity_mult": 2.2,
-	"costs": {"q": 12.0, "f": 45.0, "summon": 40.0, "ward": 30.0}
+ "_note": "Elemental mana: the land itself is the source. Each biome radiates one element; a Riftwalker whose element matches the land regenerates faster there. costs = mana per action; regen = mana/s base.",
+ "elements": {
+  "verdance": {
+   "name": "Verdance",
+   "color": [
+    0.35,
+    0.95,
+    0.4
+   ],
+   "biomes": [
+    "jungle"
+   ],
+   "lore": "the green pulse of root and canopy"
+  },
+  "gloom": {
+   "name": "Gloom",
+   "color": [
+    0.6,
+    0.35,
+    0.85
+   ],
+   "biomes": [
+    "swamp"
+   ],
+   "lore": "the patient hunger of rot and mire"
+  },
+  "ember": {
+   "name": "Ember",
+   "color": [
+    1.0,
+    0.45,
+    0.15
+   ],
+   "biomes": [
+    "volcanic"
+   ],
+   "lore": "the mountain's buried fire"
+  },
+  "aether": {
+   "name": "Aether",
+   "color": [
+    0.55,
+    0.8,
+    1.0
+   ],
+   "biomes": [
+    "city",
+    "plaza"
+   ],
+   "lore": "order, law and the ten guilds' wards"
+  }
+ },
+ "affinity": {
+  "fire": "ember",
+  "nature": "verdance",
+  "death": "gloom",
+  "light": "aether",
+  "mind": "aether"
+ },
+ "base_max": 100.0,
+ "max_per_level": 4.0,
+ "regen": 1.6,
+ "affinity_mult": 2.2,
+ "costs": {
+  "q": 12.0,
+  "f": 45.0,
+  "summon": 40.0,
+  "ward": 30.0
+ },
+ "summons": {
+  "verdance": "thornmaw",
+  "gloom": "mire_crawler",
+  "ember": "ash_rhino",
+  "aether": "vault_hound"
+ },
+ "summon_life": 60.0,
+ "summon_level_bonus": 2
 }

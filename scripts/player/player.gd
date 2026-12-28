@@ -341,6 +341,8 @@ func _process(_dt: float) -> void:
 		cast_q()
 	if Input.is_action_just_pressed("ability_f"):
 		cast_f()
+	if Input.is_action_just_pressed("summon"):
+		summon()
 	if Input.is_action_just_pressed("eat"):
 		_eat_best()
 	if Input.is_action_just_pressed("tame_follow"):
@@ -546,6 +548,13 @@ func _nearest_tame(r: float) -> Creature:
 
 
 var no_mana_count := 0
+
+
+## Z: call a spirit of the land's element (scripts/magic/summoning.gd).
+func summon() -> Creature:
+	if body:
+		body.cast()
+	return preload("res://scripts/magic/summoning.gd").summon(self)
 
 
 func _no_mana() -> void:
