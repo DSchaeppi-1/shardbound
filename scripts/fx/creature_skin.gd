@@ -171,5 +171,5 @@ static func apply(m: StandardMaterial3D, spec: Dictionary, base_fallback: Color,
 	var wet := float(spec.get("wet", 0.0))
 	if wet > 0.0:
 		m.roughness = lerpf(m.roughness, 0.18, wet)
-		m.specular = 0.5 + wet * 0.4
+		m.metallic_specular = 0.5 + wet * 0.4
 	return sk["base"]

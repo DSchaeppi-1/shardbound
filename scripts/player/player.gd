@@ -239,6 +239,7 @@ func _physics_process(dt: float) -> void:
 	_attack_cd = maxf(0.0, _attack_cd - dt)
 	_q_cd = maxf(0.0, _q_cd - dt)
 	_f_cd = maxf(0.0, _f_cd - dt)
+	_tick_guild_spells(dt)
 	_survival(dt)
 	_district_check()
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -522,6 +523,10 @@ func _process(_dt: float) -> void:
 		cast_q()
 	if Input.is_action_just_pressed("ability_f"):
 		cast_f()
+	if Input.is_action_just_pressed("guild_spell"):
+		cast_guild_spell()
+	if Input.is_action_just_pressed("spell_cycle"):
+		cycle_guild_spell()
 	if Input.is_action_just_pressed("artifact_cycle"):
 		GameState.cycle_artifact()
 	if Input.is_action_just_pressed("dodge"):
@@ -682,6 +687,8 @@ func _dig() -> void:
 func _hit_creature(c: Creature, dmg: float, torp: float) -> void:
 	if c.tamed:
 		return
+	if buff_t > 0.0:
+		dmg *= buff_mult
 	combat_target = c
 	c.take_damage(dmg, torp, self)
 	FX.play("hit", c.global_position + Vector3.UP, 0.8)
@@ -817,6 +824,55 @@ func _no_mana() -> void:
 		hud.flash_mana()
 
 
+# ------------------------------------------------------------------ guild spells (M19)
+
+const GuildSpells := preload("res://scripts/magic/guild_spells.gd")
+var guild_spell := ""              # equipped guild spell id ("" = first known)
+var spell_cd: Dictionary = {}      # id -> seconds left
+var spells_cast := 0
+var spell_stack := 0               # Compound Interest stacks
+var spell_stack_ms := 0
+var ward_t := 0.0                  # Stay of Harm / Vigil Light: damage taken x (1 - ward_reduce)
+var ward_reduce := 0.0
+var buff_t := 0.0                  # Borrowed Trait: damage dealt x buff_mult
+var buff_mult := 1.0
+var rally_t := 0.0                 # Scent of the Pack: tames hit harder
+var rally_boost := 1.0
+
+
+func equipped_guild_spell() -> String:
+	var k: Array = GuildSpells.known()
+	if k.is_empty():
+		return ""
+	return guild_spell if k.has(guild_spell) else str(k[0])
+
+
+func cast_guild_spell() -> bool:
+	var id := equipped_guild_spell()
+	if id == "":
+		Events.say("No guild spell yet - earn a guild's trust to learn one")
+		return false
+	return GuildSpells.cast(self, id)
+
+
+func cycle_guild_spell() -> void:
+	var k: Array = GuildSpells.known()
+	if k.is_empty():
+		return
+	var i := k.find(equipped_guild_spell())
+	guild_spell = str(k[(i + 1) % k.size()])
+	Events.say("Guild spell: %s" % GuildSpells.all()[guild_spell]["name"])
+	Sound.play("ui_click")
+
+
+func _tick_guild_spells(dt: float) -> void:
+	for id in spell_cd.keys():
+		spell_cd[id] = maxf(0.0, float(spell_cd[id]) - dt)
+	ward_t = maxf(0.0, ward_t - dt)
+	buff_t = maxf(0.0, buff_t - dt)
+	rally_t = maxf(0.0, rally_t - dt)
+
+
 func cast_q() -> void:
 	var q: Dictionary = GameState.walker().get("q", {})
 	if q.is_empty() or _q_cd > 0.0:
@@ -872,6 +928,8 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 	if invuln > 0.0:
 		dodged += 1
 		return    # rolled clear
+	if ward_t > 0.0:
+		amount *= 1.0 - ward_reduce
 	if body:
 		body.hurt(clampf(amount / 30.0, 0.3, 1.0))
 	GameState.health -= amount

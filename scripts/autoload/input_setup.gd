@@ -10,7 +10,7 @@ const KEYS := {
 	"build_mode": [KEY_B], "build_next": [KEY_BRACKETRIGHT], "build_prev": [KEY_BRACKETLEFT],
 	"build_rotate": [KEY_R], "build_tier": [KEY_T],
 	"craft_menu": [KEY_C], "quest_log": [KEY_J], "help": [KEY_F1], "settings_menu": [KEY_F2], "coop_menu": [KEY_F3],
-	"summon": [KEY_Z], "dodge": [KEY_ALT], "artifact_cycle": [KEY_Y], "save": [KEY_F5], "load": [KEY_F9], "toggle_mouse": [KEY_TAB], "pause": [KEY_ESCAPE], "world_map": [KEY_M],
+	"summon": [KEY_Z], "dodge": [KEY_ALT], "artifact_cycle": [KEY_Y], "save": [KEY_F5], "load": [KEY_F9], "toggle_mouse": [KEY_TAB], "pause": [KEY_ESCAPE], "world_map": [KEY_M], "guild_spell": [KEY_R], "spell_cycle": [KEY_K],
 	"slot_1": [KEY_1], "slot_2": [KEY_2], "slot_3": [KEY_3], "slot_4": [KEY_4], "slot_5": [KEY_5], "slot_6": [KEY_6],
 }
 

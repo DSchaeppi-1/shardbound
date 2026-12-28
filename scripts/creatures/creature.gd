@@ -616,7 +616,11 @@ func _attack_or_chase(spd: float) -> Vector3:
 			_attack_cd = 1.4
 			if d <= reach * 1.2 and target.has_method("take_damage"):
 				body.bite()
-				target.take_damage(stat("damage"), 0.0, self)
+				var dmg := stat("damage")
+				var rp := _player()
+				if tamed and rp and float(rp.get("rally_t")) > 0.0:
+					dmg *= float(rp.rally_boost)   # Scent of the Pack
+				target.take_damage(dmg, 0.0, self)
 			else:
 				body.bite()
 				whiffs += 1

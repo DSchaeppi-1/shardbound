@@ -2105,6 +2105,50 @@ func run(m: Node) -> void:
 	p.global_position += Vector3(12, 0, 0)
 	check(tg_wound and tg_missed and tg.windup_time() > 0.3, "creature attacks wind up (rear + eye glint, %.2f s) before landing; stepping away makes them whiff" % tg.windup_time())
 	tg.queue_free()
+	# M19 guild spells
+	var gs_rep: Dictionary = GameState.reputation.duplicate()
+	GameState.reputation = {}
+	var gs_none: bool = p.equipped_guild_spell() == ""
+	GameState.reputation["cinderhorde"] = 10
+	GameState.reputation["azure_concord"] = 30
+	var gs_known: Array = p.GuildSpells.known()
+	var gsc := Creature.new()
+	gsc.setup("thornmaw", 3)
+	main.spawner.add_child(gsc)
+	gsc.global_position = p.global_position + Vector3(3, 0, 0)
+	gsc.set_physics_process(false)
+	var gs_hp0: float = gsc.hp
+	GameState.mana = GameState.max_mana()
+	p.guild_spell = "low_note"
+	var gs_cast: bool = p.cast_guild_spell()
+	var gs_again: bool = p.cast_guild_spell()      # on cooldown
+	var gs_hit: bool = gsc.hp < gs_hp0 and gsc.stagger > 0.5
+	p.guild_spell = "stay_of_harm"
+	GameState.mana = GameState.max_mana()
+	p.cast_guild_spell()
+	var gs_h0: float = GameState.health
+	p.invuln = 0.0
+	p.take_damage(20.0, 0.0, null)
+	var gs_warded: bool = absf((gs_h0 - GameState.health) - 8.0) < 0.6
+	p.cycle_guild_spell()
+	check(gs_none and gs_known.size() == 3 and gs_cast and not gs_again and gs_hit and gs_warded and p.equipped_guild_spell() != "stay_of_harm" and p.GuildSpells.all().size() == 20, "guild spells (R / K): learned from reputation (%s), Low Note hits + staggers, cooldown holds, Stay of Harm blocks 60%%, K cycles; 20 in data" % str(gs_known))
+	var gs_ok := 0
+	for gid in p.GuildSpells.all():
+		p.spell_cd.clear()
+		GameState.mana = GameState.max_mana()
+		GameState.health = GameState.max_health
+		if p.GuildSpells.cast(p, gid):
+			gs_ok += 1
+	await frames(90)    # let delayed columns / barrages land
+	check(gs_ok == 20, "all 20 guild spells cast cleanly (%d)" % gs_ok)
+	p.spell_cd.clear()
+	p.buff_t = 0.0
+	p.rally_t = 0.0
+	GameState.health = gs_h0
+	p.ward_t = 0.0
+	GameState.reputation = gs_rep
+	if is_instance_valid(gsc):
+		gsc.queue_free()
 	# Lock-on
 	var lk := Creature.new()
 	lk.setup("thornmaw", 3)
