@@ -382,6 +382,30 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p.spring.spring_length = 6.0
 		for fcr in furs:
 			fcr.queue_free()
+	# Death topple: an Ash Rhino keeling over (slowed time).
+	if only.split(",").has("death"):
+		var dc: Vector3 = Vector3(-6, 0, 118)
+		dc.y = GameData.height(dc.x, dc.z) + 1.0
+		main.streamer.ensure_loaded(dc)
+		p.global_position = dc
+		p._yaw = 0.0
+		p._pitch = -0.12
+		var dcr := Creature.new()
+		dcr.setup("ash_rhino", 8)
+		main.spawner.add_child(dcr)
+		dcr.global_position = Vector3(dc.x, GameData.height(dc.x, dc.z - 7.0) + 0.2, dc.z - 7.0)
+		dcr.rotation.y = PI * 0.5
+		dcr.set_physics_process(false)
+		for i in 10:
+			dcr.body.animate(1.0 / 30.0, 0.0, false, false)
+			await get_tree().process_frame
+		Engine.time_scale = 0.03
+		dcr.take_damage(dcr.max_hp * 2.0, 0.0, p)
+		for i in 5:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("death.png"))
+		print("saved death")
+		Engine.time_scale = 1.0
 	# Lock-on: the reticle on a Thornmaw, camera framing it.
 	if only.split(",").has("lock_on"):
 		var lc: Vector3 = Vector3(-6, 0, 118)

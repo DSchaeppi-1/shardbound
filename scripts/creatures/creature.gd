@@ -890,10 +890,41 @@ func _die(attacker: Node) -> void:
 		GameState.tames.erase(self)
 		Events.say("Your %s has died." % display_name())
 	FX.play("hit", global_position + Vector3.UP, 1.5)
+	_topple(attacker)
 	var tw := create_tween()
-	body.dissolve(0.9)
-	tw.tween_interval(0.95)
+	tw.tween_interval(0.3)
+	tw.tween_callback(func() -> void: body.dissolve(0.6))
+	tw.tween_interval(0.65)
 	tw.tween_callback(queue_free)
+
+
+var toppled := 0.0                 # roll the body fell with (tests)
+
+
+## Death: keel over onto the side away from the killer, sliding a little with
+## the blow and settling with a small bounce; flyers drop to the ground.
+func _topple(attacker: Node) -> void:
+	var away := Vector3.ZERO
+	if attacker is Node3D and is_instance_valid(attacker):
+		away = global_position - (attacker as Node3D).global_position
+		away.y = 0.0
+	if away.length() < 0.01:
+		away = global_transform.basis.x
+	away = away.normalized()
+	var right := global_transform.basis.x.normalized()
+	var side := -1.0 if away.dot(right) >= 0.0 else 1.0   # +x hit side -> roll that way
+	toppled = side * PI * 0.47
+	var size := float(def.get("size", 1.0))
+	var tw := body.create_tween()
+	tw.tween_property(body, "rotation:z", toppled, 0.28).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	tw.parallel().tween_property(body, "position", body.position + to_local(global_position + away * 0.5 * size) + Vector3.DOWN * 0.15 * size, 0.28)
+	tw.tween_property(body, "rotation:z", toppled * 0.93, 0.08).set_ease(Tween.EASE_OUT)
+	tw.tween_property(body, "rotation:z", toppled, 0.1).set_ease(Tween.EASE_IN)
+	var ground := GameData.height(global_position.x, global_position.z)
+	if global_position.y > ground + 1.0:
+		var fall := create_tween()
+		fall.tween_property(self, "global_position:y", ground, 0.3).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	Sound.play("land", global_position, clampf(1.0 / sqrt(size), 0.4, 1.2), -2.0 + size)
 
 
 # ------------------------------------------------------------------ taming
