@@ -7,7 +7,8 @@ const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
 const DEFAULTS := {"master": 0.8, "music": 0.6, "sfx": 0.8, "ambience": 0.7,
 	"mouse_sens": 1.0, "invert_y": false, "fov": 70.0, "shadows": true, "quality": 3,   # quality 0 low .. 3 ultra
-	"subtitles": false, "colorblind": false, "hud_scale": 1.0}                         # M20 accessibility
+	"subtitles": false, "colorblind": false, "hud_scale": 1.0,
+	"hud_side": "left"}   # minimap + quest cards corner ("right" = as in the reference image)                         # M20 accessibility
 
 
 ## Colour-blind-safe palette (blue / orange instead of green / red) when the
