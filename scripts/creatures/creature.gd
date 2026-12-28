@@ -197,6 +197,7 @@ func _physics_process(dt: float) -> void:
 		return
 	_attack_cd = maxf(0.0, _attack_cd - dt)
 	_tick_spirit(dt)
+	_tick_gift(dt)
 	if state == State.DEAD:
 		return
 	if _hurt_flash > 0.0:
@@ -621,6 +622,58 @@ func touch_element(el: String, from_birth: bool = true) -> void:
 	body._mat.emission = col * 0.5
 	body._mat.emission_energy_multiplier = 0.35
 	_update_label()
+
+
+# ------------------------------------------------------------------ elemental gifts
+
+const GIFT_COOLDOWN := 8.0
+var _gift_cd := 3.0
+var gifts_used := 0
+
+
+## Element-touched tames (and summoned spirits) unleash their element in a fight:
+## Verdance heals the pack, Gloom drains its foe, Ember bursts in flame around
+## it, Aether pulses a stunning shock. Fires every GIFT_COOLDOWN seconds.
+func _tick_gift(dt: float) -> void:
+	var el := element_touch if element_touch != "" else spirit_element
+	if el == "" or not tamed or state == State.DEAD:
+		return
+	_gift_cd -= dt
+	if _gift_cd > 0.0 or target == null or not is_instance_valid(target) or not (target is Creature):
+		return
+	if global_position.distance_to(target.global_position) > 10.0:
+		return
+	use_gift(el)
+
+
+func use_gift(el: String) -> void:
+	_gift_cd = GIFT_COOLDOWN
+	gifts_used += 1
+	var gpow := stat("damage")
+	match el:
+		"verdance":
+			for t in GameState.tames + [self]:
+				if is_instance_valid(t) and t.global_position.distance_to(global_position) < 12.0:
+					t.hp = minf(t.max_hp, t.hp + t.max_hp * 0.15)
+			FX.play("nature_nova", global_position + Vector3.UP, 1.5)
+		"gloom":
+			if target is Creature:
+				target.take_damage(gpow * 1.5, 0.0, self)
+				hp = minf(max_hp, hp + gpow)
+			FX.play("shadow_bolt", target.global_position + Vector3.UP, 1.2)
+		"ember":
+			for n in get_tree().get_nodes_in_group("creature"):
+				if n != self and not n.tamed and n.global_position.distance_to(global_position) < 6.0:
+					n.take_damage(gpow * 2.0, 0.0, self)
+			FX.play("meteor", global_position + Vector3.UP * 0.5, 1.2)
+			FX.scorch(global_position, Color(1, 0.45, 0.15), 3.0)
+		_:
+			for n in get_tree().get_nodes_in_group("creature"):
+				if n != self and not n.tamed and n.global_position.distance_to(global_position) < 8.0:
+					n.take_damage(gpow, 0.0, self)
+					n.stagger = maxf(n.stagger, 1.0)
+			FX.play("mind_nova", global_position + Vector3.UP, 1.4)
+	body.bite()
 
 
 func _tick_spirit(dt: float) -> void:
