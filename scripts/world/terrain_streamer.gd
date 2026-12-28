@@ -284,12 +284,14 @@ func _build_shared_meshes() -> void:
 	var crystal := PrismMesh.new()
 	crystal.size = Vector3(0.7, 2.2, 0.7)
 	_meshes["crystal"] = crystal
+	# Hanging moss: a ragged open skirt of strands under swamp caps.
+	_meshes["moss"] = _moss_mesh(2.0, 1.8)
 	var mush := CylinderMesh.new()
 	mush.top_radius = 2.2; mush.bottom_radius = 0.2; mush.height = 1.0
 	_meshes["mushcap"] = mush
 	var cols := {"bark": Color(0.35, 0.25, 0.16), "leaf": Color(0.16, 0.42, 0.12), "jungle_leaf": Color(0.10, 0.36, 0.10),
 			"bush": Color(0.22, 0.45, 0.18), "berry_bush": Color(0.45, 0.25, 0.40), "rock": Color(0.5, 0.5, 0.52),
-			"ore": Color(0.55, 0.40, 0.30), "spore": Color(0.55, 0.35, 0.55), "ash": Color(0.22, 0.18, 0.17)}
+			"ore": Color(0.55, 0.40, 0.30), "spore": Color(0.55, 0.35, 0.55), "ash": Color(0.22, 0.18, 0.17), "moss": Color(0.2, 0.27, 0.12)}
 	# CC0 texture sets for scatter (tinted by the flat colour); plain colour if missing.
 	var tex_sets := {"bark": [PROPS_TEX + "bark_brown_02", 0.6], "rock": [TERRAIN_TEX + "rock_face", 0.35],
 			"ore": [TERRAIN_TEX + "rock_face", 0.35], "ash": [TERRAIN_TEX + "rock_face", 0.35]}
@@ -321,6 +323,33 @@ func _build_shared_meshes() -> void:
 	cm.emission_energy_multiplier = 1.5
 	cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_mats["crystal"] = cm
+
+
+## Moss curtain: thin hanging strands of varying length around a ring
+## (origin at the top; vertex colour red = 1 at the top so sway reads as hanging).
+static func _moss_mesh(r: float, len: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 314
+	for k in 46:
+		var a := TAU * k / 46.0 + rng.randf_range(-0.05, 0.05)
+		var rr := r * rng.randf_range(0.55, 1.0)
+		var l := len * rng.randf_range(0.35, 1.0)
+		var w := rng.randf_range(0.08, 0.16)
+		var c := Vector3(cos(a) * rr, 0, sin(a) * rr)
+		var side := Vector3(-sin(a), 0, cos(a)) * w
+		var tipv := c + Vector3(0, -l, 0) + Vector3(cos(a), 0, sin(a)) * 0.1
+		var n := Vector3(cos(a), 0.2, sin(a)).normalized()
+		for v in [[c - side, 1.0], [c + side, 1.0], [tipv, 0.3]]:
+			st.set_color(Color(v[1], 0, 0))
+			st.set_normal(n)
+			st.add_vertex(v[0])
+		for v in [[c + side, 1.0], [c - side, 1.0], [tipv, 0.3]]:
+			st.set_color(Color(v[1], 0, 0))
+			st.set_normal(-n)
+			st.add_vertex(v[0])
+	return st.commit()
 
 
 ## A tree crown made of `lumps` noise-displaced, overlapping spheres merged into
@@ -623,7 +652,7 @@ func _is_blocked(p: Vector3, blocked: Array) -> bool:
 const RESOURCE_DEFS := {
 	"tree_jungle":  {"yield": {"wood": 3, "thatch": 4}, "hp": 120, "mesh": ["trunk", "palm"], "mat": ["bark", "jungle_leaf"], "scale": [1.3, 2.2]},
 	"tree_city":    {"yield": {"wood": 2, "thatch": 3}, "hp": 80,  "mesh": ["trunk", "canopy"], "mat": ["bark", "leaf"], "scale": [0.6, 0.9]},
-	"tree_swamp":   {"yield": {"wood": 2, "thatch": 2, "fiber": 2}, "hp": 90, "mesh": ["trunk", "mushcap"], "mat": ["bark", "spore"], "scale": [0.9, 1.5]},
+	"tree_swamp":   {"yield": {"wood": 2, "thatch": 2, "fiber": 2}, "hp": 90, "mesh": ["trunk", "mushcap", "moss"], "mat": ["bark", "spore", "moss"], "scale": [0.9, 1.5]},
 	"tree_volcanic":{"yield": {"wood": 2}, "hp": 70, "mesh": ["trunk"], "mat": ["ash"], "scale": [0.8, 1.2]},
 	"bush":         {"yield": {"fiber": 3, "thatch": 1}, "hp": 20, "mesh": ["bush"], "mat": ["bush"], "scale": [0.8, 1.3]},
 	"berry_bush":   {"yield": {"berries": 3, "fiber": 1}, "hp": 20, "mesh": ["bush"], "mat": ["berry_bush"], "scale": [0.8, 1.2]},
@@ -658,6 +687,8 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 			top = 6.0
 		elif meshes[m] in ["canopy", "palm", "mushcap"] and top > 0.0:
 			mi.position.y = top + 0.5
+		elif meshes[m] == "moss" and top > 0.0:
+			mi.position.y = top + 0.2
 		elif meshes[m] == "mushcap":
 			mi.position.y = 0.8
 		elif meshes[m] == "crystal":

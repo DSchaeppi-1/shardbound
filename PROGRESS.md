@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 326/326 smoke checks (332/332 on voxel build).
+**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 327/327 smoke checks (333/333 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "326 passed, 0 failed" (332 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "327 passed, 0 failed" (333 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "332 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "333 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -154,6 +154,7 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 - [x] Riftwalker model refinement: tapered chest/waist, pointed hood framing a face with eyes, linen tunic vs. coloured hood/cape/mantle, cross-body strap + sigil, buckle, pouch, bracers, gloves, tall boots, two-panel cape
 - [x] Far terrain backdrop (`far_terrain.gd`): coarse whole-world mesh built off-thread, hidden within 230 m of the camera, rising into a snow-capped mountain ring past the world edge, own blue haze via shader FOG; camera far 4500 m
 - [x] Far city skylines: ~3900 MultiMesh towers (one draw call) over every city chunk, simplified facade + night windows, drawn only beyond 240 m
+- [x] Swamp gloom: lighting.json per-biome `sun` multiplier + `volumetric_color` (swamp: 0.55 sun, green volumetrics, denser fog, heavy cloud), olive swamp grass, hanging moss curtains under the mushroom caps (swaying). Tour spot `swamp_rotbloom` (the 3 s biome tween is still running when it snaps)
 - [x] Volcanic vents: cinder cones with glowing craters and lit smoke columns in half the volcanic chunks (tour shot `vent`)
 - [ ] Next ideas: god rays through jungle canopy, swamp dressing (mangrove roots, hanging moss),  water foam/caustics, imported CC0 character models if a host allows them (kenney.nl returns 403 to scripted downloads)
 

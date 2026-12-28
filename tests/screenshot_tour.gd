@@ -20,6 +20,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		["volcanic_cinder", GameData.district_center(5, 300.0), -0.2, 1.0],
 		["jungle_stormroot", GameData.district_center(6, 400.0), -0.15, 2.0],
 		["city_quickgene", GameData.district_center(9, 280.0), -0.12, 0.0],
+		["swamp_rotbloom", GameData.district_center(3, 420.0), -0.12, 1.2],
 	]
 	for fk in [["lake_jungle", "water"], ["lava_cinder", "lava"]]:
 		var shore := _find_shore(fk[1])

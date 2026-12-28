@@ -449,7 +449,7 @@ func _update_sun() -> void:
 		sky_mat.set_shader_parameter("day", day)
 		# Sunset peaks while the sun is near the horizon (sin(angle) ~ 0, either side).
 		sky_mat.set_shader_parameter("sunset", clampf(1.0 - absf(sin(angle)) * 4.0, 0.0, 1.0))
-	env.volumetric_fog_albedo = Color(0.85, 0.88, 0.95).lerp(Color(0.25, 0.28, 0.4), 1.0 - day)
+	env.volumetric_fog_albedo = vol_tint.lerp(Color(0.25, 0.28, 0.4), 1.0 - day)
 	# Moonlight: a cool, dim key light at night instead of a near-black sun.
 	var moon := clampf(1.0 - day * 4.0, 0.0, 1.0)
 	sun.light_color = sun.light_color.lerp(Color(0.5, 0.62, 1.0), moon)
@@ -458,7 +458,7 @@ func _update_sun() -> void:
 	var oc: float = weather.overcast() if weather else 0.0
 	if sky_mat:
 		sky_mat.set_shader_parameter("overcast", oc)
-	sun.light_energy *= 1.0 - oc * 0.65
+	sun.light_energy *= (1.0 - oc * 0.65) * sun_scale
 	env.ambient_light_energy *= 1.0 - oc * 0.3
 	if player and player.in_undercroft:
 		# Underground: only the glowing fungus lights the Undercroft.
@@ -496,6 +496,9 @@ func _on_district(g: Dictionary) -> void:
 	tw.tween_property(env, "fog_light_color", col, 3.0)
 	tw.tween_property(self, "fog_base", float(prof.get("fog_density", 0.0009)), 3.0)
 	tw.tween_property(env, "volumetric_fog_density", float(prof.get("volumetric", 0.004)), 3.0)
+	tw.tween_property(self, "sun_scale", float(prof.get("sun", 1.0)), 3.0)
+	var vc: Array = prof.get("volumetric_color", [0.85, 0.88, 0.95])
+	tw.tween_property(self, "vol_tint", Color(vc[0], vc[1], vc[2]), 3.0)
 	if sky_mat:
 		tw.tween_method(func(v: float): sky_mat.set_shader_parameter("cloud_cover", v),
 			cloud_cover(), float(prof.get("clouds", 0.4)), 3.0)
@@ -522,6 +525,8 @@ func _setup_terrain_addons() -> void:
 # ------------------------------------------------------------------ plaza + guild sites
 
 var plaza: Node3D = null
+var sun_scale := 1.0                 # per-biome sun strength (lighting.json "sun"; the swamp is gloomy)
+var vol_tint := Color(0.85, 0.88, 0.95)
 var citizens: Node3D = null
 var night_hunt: Node = null
 var far_terrain: MeshInstance3D = null

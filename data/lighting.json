@@ -1,5 +1,5 @@
 {
-  "_note": "Per-biome atmosphere, blended in over 3 s on district change. fog_density = depth fog, volumetric = Forward+ volumetric fog density (ignored by the Compatibility renderer), clouds = sky cloud cover 0..1.",
+  "_note": "Per-biome atmosphere, blended in over 3 s on district change. fog_density = depth fog, volumetric = Forward+ volumetric fog density (ignored by the Compatibility renderer), clouds = sky cloud cover 0..1. sun = sun strength multiplier, volumetric_color = volumetric fog albedo.",
   "default": {
     "fog_density": 0.0006,
     "volumetric": 0.0025,
@@ -16,13 +16,19 @@
     "clouds": 0.55
   },
   "swamp": {
-    "fog_density": 0.003,
-    "volumetric": 0.016,
-    "clouds": 0.7,
+    "fog_density": 0.0055,
+    "volumetric": 0.03,
+    "clouds": 0.8,
     "fog_color": [
-      0.45,
+      0.3,
+      0.38,
+      0.24
+    ],
+    "sun": 0.55,
+    "volumetric_color": [
       0.55,
-      0.4
+      0.7,
+      0.45
     ]
   },
   "volcanic": {
