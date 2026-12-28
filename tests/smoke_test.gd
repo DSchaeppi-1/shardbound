@@ -891,11 +891,26 @@ func run(m: Node) -> void:
 	var pf0: int = FX.puffs_fired
 	p.take_step()
 	check(p.steps_played == st0 + 1 and FX.puffs_fired == pf0 + 1 and p.last_surface != "", "a step plays a %s footstep and kicks up a puff" % p.last_surface)
+	var vcp: Vector3 = GameData.district_center(5, 300.0)
+	var fp0: int = FX.prints_placed
+	var fp_keep: Vector3 = p.global_position
+	p.global_position = Vector3(vcp.x, GameData.height(vcp.x, vcp.z) + 0.1, vcp.z)
+	var fp_vel: Vector3 = p.velocity
+	p.velocity = Vector3.ZERO
+	p.move_and_slide()   # drop slide collisions from the old spot (a build piece reads "wood")
+	p.velocity = fp_vel
+	var fp_soft: bool = FX.soft_ground(vcp.x, vcp.z, p.surface_under())
+	p.take_step()
+	p.take_step()
+	var fp_n: int = FX.prints_placed - fp0
+	p.global_position = fp_keep
+	p.take_step()
+	check(fp_soft and fp_n == 2 and not FX.soft_ground(0.0, 30.0, "stone"), "steps press footprints into ash / sand / snow / swamp mud, not plaza stone (%s, %d prints)" % [p.surface_under(), fp_n])
 	p._step_t = 0.0
 	for i in 40:
 		p._footsteps(1.0 / 60.0, 6.0, true, 0.0)   # walking speed on the floor
-	var walk_steps: int = p.steps_played - st0 - 1
-	check(walk_steps >= 0 and p.steps_played - st0 - 1 <= 2, "walking steps keep a rhythm (%d steps in 0.67 s)" % walk_steps)
+	var walk_steps: int = p.steps_played - st0 - 4
+	check(walk_steps >= 0 and walk_steps <= 2, "walking steps keep a rhythm (%d steps in 0.67 s)" % walk_steps)
 	var fbig := Creature.new()
 	fbig.setup("mosshulk", 5)
 	main.spawner.add_child(fbig)

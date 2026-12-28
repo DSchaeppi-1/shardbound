@@ -273,6 +273,7 @@ func dismount() -> void:
 
 
 var _step_t := 0.0
+var _print_side := 1.0
 var steps_played := 0
 var last_surface := ""
 
@@ -310,6 +311,9 @@ func take_step() -> void:
 	steps_played += 1
 	Sound.play("step_" + surf, global_position, randf_range(0.88, 1.12), -9.0 if surf != "water" else -5.0)
 	FX.puff(global_position, GameData.ground_color(global_position.x, global_position.z), 0.8, surf == "water")
+	if FX.soft_ground(global_position.x, global_position.z, surf):
+		_print_side = -_print_side
+		FX.footprint(global_position, model.rotation.y, _print_side)
 
 
 ## Wading through water slows you (no sprint / jump); lava burns.
