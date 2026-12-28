@@ -2118,6 +2118,8 @@ func run(m: Node) -> void:
 			if not dp_cfg["props"].has(dk):
 				dp_parts_ok = false
 	check(main.streamer.props_placed > 0 and dp_cfg["guilds"].size() == 10 and dp_parts_ok, "district props scatter on open ground (%d placed so far), every guild has its own kinds" % main.streamer.props_placed)
+	var rv_code: String = load("res://assets/shaders/river.gdshader").code
+	check(rv_code.contains("rapid") and rv_code.contains("contact") and rv_code.contains("streak"), "rivers: flow streaks, faster white water on drops, foam where the current meets rocks (steepest so far %.2f)" % main.streamer.rapids_max)
 	# First-visit district fly-over
 	var di_seen: Array = GameState.districts_seen.duplicate()
 	GameState.districts_seen.clear()
