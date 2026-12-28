@@ -20,12 +20,16 @@ void vertex() {
 	lp = VERTEX * bsize;
 	ln = NORMAL;
 	w_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	// Cull whole towers (by their centre) inside the streamed radius, so no
+	// box is sliced into floating pieces at the boundary.
+	vec3 origin = MODEL_MATRIX[3].xyz;
+	if (distance(origin.xz, CAMERA_POSITION_WORLD.xz) < near_cut) {
+		VERTEX = vec3(0.0);
+	}
 }
 
 void fragment() {
 	vec3 cam = INV_VIEW_MATRIX[3].xyz;
-	float d = distance(cam.xz, w_pos.xz);
-	if (d < near_cut) discard;
 	vec3 base = COLOR.rgb * 0.48;
 	if (abs(ln.y) > 0.5) {
 		ALBEDO = base * 0.6;
