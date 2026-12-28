@@ -1636,6 +1636,14 @@ func run(m: Node) -> void:
 	ru.interact(p)
 	check(GameState.lore_read.size() == lr0 + 1, "each shard is read once")
 
+	# Mana draughts
+	check(not GameData.recipe_for("mana_draught").is_empty() and str(GameData.recipe_for("mana_draught").get("station", "")) == "campfire", "mana draughts are brewed at a campfire from aether shards")
+	GameState.add_item("mana_draught", 1, true)
+	GameState.mana = 10.0
+	p._eat_best()
+	check(GameState.mana >= 69.0 and GameState.count("mana_draught") == 0, "eating when low on mana drinks a draught (%.0f)" % GameState.mana)
+	GameState.mana = GameState.max_mana()
+
 	# Night hunters
 	var nh: Node = main.night_hunt
 	var nhp := GameData.district_center(1, 400.0)
