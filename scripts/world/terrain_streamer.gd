@@ -138,7 +138,9 @@ func _process_inner(_dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	var built := _drain_stages(t0)
 	for key in _pending.keys():
-		if built >= 1 and Time.get_ticks_usec() - t0 > BUILD_BUDGET_USEC:
+		# Start another chunk only while under half the budget: a ground build is
+		# ~4 ms, and "start if under budget" let a stage + a ground build stack up.
+		if built >= 1 and Time.get_ticks_usec() - t0 > BUILD_BUDGET_USEC / 2:
 			break
 		if WorkerThreadPool.is_task_completed(_pending[key]):
 			WorkerThreadPool.wait_for_task_completion(_pending[key])
@@ -212,13 +214,26 @@ func _build_chunk(key: Vector2i, h: PackedFloat32Array, staged: bool = false) ->
 	if build_ground and h.size() == N * N:
 		_build_ground(root, key, h)
 	if staged:
-		_stage_queue.append([key, h, root])
+		# City chunks get an extra slot: buildings (+ guild architecture) first,
+		# then trees / rocks / props, so no single frame carries all of it.
+		var c := Vector3(key.x * CHUNK + CHUNK * 0.5, 0, key.y * CHUNK + CHUNK * 0.5)
+		var cg := GameData.guild_at(c.x, c.z)
+		var phase := "city" if not cg.is_empty() and str(cg.get("biome", "")) == "city" else "all"
+		_stage_queue.append([key, h, root, phase])
 		return
 	_finish_chunk(root, key, h)
 
 
-func _finish_chunk(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
-	_scatter(root, key, h)
+var city_stages := 0      # chunks whose buildings ran in their own slot (tests)
+
+
+func _finish_chunk(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String = "all") -> void:
+	if phase == "city":
+		_scatter(root, key, h, "city")
+		city_stages += 1
+		_stage_queue.append([key, h, root, "rest"])
+		return
+	_scatter(root, key, h, phase)
 	_build_fluid(root, key, h)
 	stages_finished += 1
 
@@ -232,7 +247,7 @@ func _drain_stages(t0: int) -> int:
 		var e: Array = _stage_queue.pop_front()
 		if not is_instance_valid(e[2]) or _chunks.get(e[0]) != e[2]:
 			continue   # unloaded before its second stage ran
-		_finish_chunk(e[2], e[0], e[1])
+		_finish_chunk(e[2], e[0], e[1], str(e[3]) if e.size() > 3 else "all")
 		n += 1
 	return n
 
@@ -460,7 +475,9 @@ func _mat(name: String) -> Material:
 	return _mats[name]
 
 
-func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
+## phase: "all" (everything), "city" (buildings only, blocked lots kept on the
+## root), "rest" (everything after the buildings).
+func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String = "all") -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(Vector3i(key.x, key.y, GameData.world_seed))
 	var ox := key.x * CHUNK
@@ -480,8 +497,15 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 	var batch := {}   # "mesh|mat" -> [Array[Transform3D], Array[[body, slot]]]
 	# Buildings first so trees don't grow out of them.
 	var blocked: Array = []
-	if biome == "city":
+	if phase == "rest":
+		blocked = root.get_meta("blocked", [])
+		rng.state = int(root.get_meta("rng_state", rng.state))
+	elif biome == "city":
 		_city_block(root, key, rng, g, blocked)
+		if phase == "city":
+			root.set_meta("blocked", blocked)
+			root.set_meta("rng_state", rng.state)
+			return
 	for site: Vector3 in ExplorerNote.sites():
 		if chunk_of(site) == key:
 			blocked.append(Rect2(site.x, site.z, 0, 0).grow(ExplorerNote.CLEAR))
