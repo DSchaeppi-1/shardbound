@@ -1219,7 +1219,8 @@ func run(m: Node) -> void:
 	idc.queue_free()
 	# M19 roster batch 1: one new original creature per guild
 	var nr_ok := 0
-	for nid in ["writ_heron", "snare_stag", "crane_spider", "mourning_toad", "tally_magpie", "slag_tortoise", "canopy_ram", "echo_eel", "bell_ewe", "patchling"]:
+	for nid in ["writ_heron", "snare_stag", "crane_spider", "mourning_toad", "tally_magpie", "slag_tortoise", "canopy_ram", "echo_eel", "bell_ewe", "patchling",
+			"quill_lion", "tuskmaul", "sparkwyrm", "barkrot_troll", "ledger_bat", "brandhorn_brute", "thunderhoof_bull", "hush_wisp", "grove_strider", "puddle_leaper"]:
 		var nrc := Creature.new()
 		nrc.setup(nid, 4)
 		var in_pool := false
@@ -1229,7 +1230,7 @@ func run(m: Node) -> void:
 		if nrc.body.skin_base.r >= 0.0 and in_pool and nrc.max_hp > 0.0:
 			nr_ok += 1
 		nrc.free()
-	check(nr_ok == 10 and GameData.species.size() >= 23, "M19 roster: 10 new guild creatures build, skinned, each in its district's spawn pool (%d/10)" % nr_ok)
+	check(nr_ok == 20 and GameData.species.size() >= 33, "M19 roster: 20 new guild creatures build, skinned, each in its district's spawn pool (%d/20)" % nr_ok)
 	# M19 batch 2 body parts: long legs and a serpent body
 	var bh := Creature.new()
 	bh.setup("writ_heron", 3)
