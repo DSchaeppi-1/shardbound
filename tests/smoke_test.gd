@@ -2118,6 +2118,19 @@ func run(m: Node) -> void:
 			if not dp_cfg["props"].has(dk):
 				dp_parts_ok = false
 	check(main.streamer.props_placed > 0 and dp_cfg["guilds"].size() == 10 and dp_parts_ok, "district props scatter on open ground (%d placed so far), every guild has its own kinds" % main.streamer.props_placed)
+	# First-visit district fly-over
+	var di_seen: Array = GameState.districts_seen.duplicate()
+	GameState.districts_seen.clear()
+	main.intro.play(GameData.guilds[2])
+	await frames(10)
+	var di_on: bool = main.intro.active and get_viewport().get_camera_3d() == main.intro.cam and not p.is_physics_processing()
+	var di_ev := InputEventKey.new()
+	di_ev.pressed = true
+	di_ev.physical_keycode = KEY_SPACE
+	main.intro._unhandled_input(di_ev)
+	await frames(2)
+	check(di_on and not main.intro.active and get_viewport().get_camera_3d() == p.camera and p.is_physics_processing() and GameState.districts_seen.has(GameData.guilds[2]["id"]), "first visit to a district plays a skippable fly-over with its name card; remembered")
+	GameState.districts_seen = di_seen
 	# Weather fronts you can see coming
 	var wf: Node = main.weather
 	wf.force("clear")
