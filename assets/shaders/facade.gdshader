@@ -83,8 +83,8 @@ void fragment() {
 				metal = mix(0.5, 0.0, blind);
 				float lit = step(rnd, 0.45) * night;
 				vec3 warm = mix(vec3(1.0, 0.55, 0.22), vec3(1.0, 0.78, 0.5), hash(vec2(rnd, fl)));
-				emit = warm * lit * (0.35 + 0.45 * hash(vec2(fl, bay))) * (0.6 + 0.4 * wuv.y);
-				if (lit > 0.0) wall = mix(wall, warm * 0.25, 0.6);
+				emit = warm * lit * (0.18 + 0.3 * hash(vec2(fl, bay))) * (0.6 + 0.4 * wuv.y);
+				if (lit > 0.0) wall = mix(wall, warm * 0.12, 0.6);
 				emit += vec3(0.05, 0.045, 0.035) * (1.0 - night) * step(rnd, 0.3);   // daytime interior hint
 			}
 			// Sill shadow just under the top of the window.

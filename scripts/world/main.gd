@@ -405,11 +405,13 @@ func daylight() -> float:
 
 func _update_sun() -> void:
 	var angle := (time_of_day - 0.25) * TAU          # 0 at sunrise
-	sun.rotation = Vector3(-sin(angle) * PI * 0.5 - 0.05, 0.6, 0)
+	# By night the same light is the moon: mirrored above the horizon (abs) so it
+	# lights the ground from the sky instead of from below it.
+	sun.rotation = Vector3(-absf(sin(angle)) * PI * 0.5 * 0.9 - 0.06, 0.6, 0)
 	var day := clampf(sin(angle) * 1.5 + 0.2, 0.0, 1.0)
 	sun.light_energy = lerpf(0.05, 2.1, day)
 	sun.light_color = Color(1.0, 0.62, 0.38).lerp(Color(1.0, 0.94, 0.84), day)
-	env.ambient_light_energy = lerpf(0.12, 0.55, day)
+	env.ambient_light_energy = lerpf(0.3, 0.55, day)
 	env.background_energy_multiplier = lerpf(0.35, 1.0, day)
 	if sky_mat:
 		sky_mat.set_shader_parameter("day", day)
@@ -418,8 +420,8 @@ func _update_sun() -> void:
 	env.volumetric_fog_albedo = Color(0.85, 0.88, 0.95).lerp(Color(0.25, 0.28, 0.4), 1.0 - day)
 	# Moonlight: a cool, dim key light at night instead of a near-black sun.
 	var moon := clampf(1.0 - day * 4.0, 0.0, 1.0)
-	sun.light_color = sun.light_color.lerp(Color(0.55, 0.66, 1.0), moon)
-	sun.light_energy = maxf(sun.light_energy, 0.14 * moon)
+	sun.light_color = sun.light_color.lerp(Color(0.5, 0.62, 1.0), moon)
+	sun.light_energy = maxf(sun.light_energy, 0.32 * moon)
 	_night_lights(1.0 - day)
 	var oc: float = weather.overcast() if weather else 0.0
 	if sky_mat:
