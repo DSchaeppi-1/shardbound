@@ -463,7 +463,7 @@ func _update_sun() -> void:
 	if player and player.in_undercroft:
 		# Underground: only the glowing fungus lights the Undercroft.
 		sun.light_energy = 0.02
-		env.ambient_light_energy = 0.06
+		env.ambient_light_energy = 0.14
 		env.background_energy_multiplier = 0.02
 
 

@@ -74,13 +74,70 @@ func setup(m: Node, district: int) -> void:
 func _decorate() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = GameData.world_seed + 7
-	for i in 18:
+	var cap := CylinderMesh.new()
+	cap.top_radius = 0.05
+	cap.bottom_radius = 0.5
+	cap.height = 0.3
+	cap.radial_segments = 10
+	var stem := CylinderMesh.new()
+	stem.top_radius = 0.07
+	stem.bottom_radius = 0.1
+	stem.height = 0.7
+	stem.radial_segments = 6
+	var stem_mat := StandardMaterial3D.new()
+	stem_mat.albedo_color = Color(0.75, 0.72, 0.65)
+	stem_mat.roughness = 0.8
+	for i in 30:
+		var col := Color(0.5, 1.0, 0.6) if i % 2 == 0 else Color(0.8, 0.5, 1.0)
+		var spread := 30.0 if i < 14 else 80.0          # dense around the arrival point
+		var at := base + Vector3(rng.randf_range(-spread, spread), rng.randf_range(0, 18), rng.randf_range(-spread, spread))
 		var l := OmniLight3D.new()
-		l.light_color = Color(0.5, 1.0, 0.6) if i % 2 == 0 else Color(0.8, 0.5, 1.0)
-		l.light_energy = 2.5
-		l.omni_range = 22.0
-		l.position = base + Vector3(rng.randf_range(-80, 80), rng.randf_range(0, 25), rng.randf_range(-80, 80))
+		l.light_color = col
+		l.light_energy = 2.8
+		l.omni_range = 18.0
+		l.position = at + Vector3.UP * 0.8
+		l.add_to_group("undercroft_glow")
 		add_child(l)
+		# Visible bioluminescent cluster under the light.
+		var cm := StandardMaterial3D.new()
+		cm.albedo_color = col
+		cm.emission_enabled = true
+		cm.emission = col
+		cm.emission_energy_multiplier = 3.0
+		for k in rng.randi_range(4, 7):
+			var off := Vector3(rng.randf_range(-1.2, 1.2), 0, rng.randf_range(-1.2, 1.2))
+			var sc := rng.randf_range(0.5, 1.4)
+			var st := MeshInstance3D.new()
+			st.mesh = stem
+			st.material_override = stem_mat
+			st.position = at + off + Vector3.UP * 0.35 * sc
+			st.scale = Vector3.ONE * sc
+			add_child(st)
+			var cp := MeshInstance3D.new()
+			cp.mesh = cap
+			cp.material_override = cm
+			cp.position = at + off + Vector3.UP * 0.75 * sc
+			cp.scale = Vector3.ONE * sc
+			add_child(cp)
+		var motes := GPUParticles3D.new()
+		motes.amount = 16
+		motes.lifetime = 4.0
+		var pm := ParticleProcessMaterial.new()
+		pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+		pm.emission_sphere_radius = 2.0
+		pm.direction = Vector3.UP
+		pm.initial_velocity_min = 0.1
+		pm.initial_velocity_max = 0.4
+		pm.gravity = Vector3(0, 0.05, 0)
+		pm.color = col
+		motes.process_material = pm
+		var mote := SphereMesh.new()
+		mote.radius = 0.04
+		mote.height = 0.08
+		mote.material = cm
+		motes.draw_pass_1 = mote
+		motes.position = at + Vector3.UP
+		add_child(motes)
 
 
 func _portal(at: Vector3, text: String, down: bool) -> Node3D:
