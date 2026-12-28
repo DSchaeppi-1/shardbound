@@ -1120,6 +1120,26 @@ func run(m: Node) -> void:
 	rig.set_held("")
 	await get_tree().process_frame
 	check(held_n >= 2 and rig.grip.get_child_count() == 0, "equipped tool shows in the hand (spear: %d parts) and clears for fists" % held_n)
+	var blinks0: int = rig.blink_count
+	for i in 400:
+		rig.animate(1.0 / 60.0, 0.0, true)
+	check(rig.eyes.size() == 2 and rig.brows.size() == 2 and rig.mouth != null and rig.blink_count > blinks0, "Riftwalker face has brows + mouth and blinks (%d blinks in 6.7 s)" % (rig.blink_count - blinks0))
+	rig.hurt(1.0)
+	rig.animate(1.0 / 60.0, 0.0, true)
+	for i in 8:
+		rig.animate(1.0 / 60.0, 0.0, true)
+	check(rig.expression == "pain" and rig.mouth.scale.y > 1.5, "a hit twists the face (mouth open %.1fx)" % rig.mouth.scale.y)
+	var fcb := CreatureBody.new()
+	add_child(fcb)
+	fcb.setup("quad", Color(0.4, 0.5, 0.3), Color(0.6, 0.5, 0.3), 1.0)
+	fcb.aggressive = true
+	for i in 30:
+		fcb.animate(1.0 / 60.0, 0.5, false, false)
+	var fang: bool = fcb.expression == "angry" and fcb.brow_pivots.size() == 2 and absf(fcb.brow_pivots[0].rotation.z) > 0.2
+	for i in 30:
+		fcb.animate(1.0 / 60.0, 0.0, true, false)
+	check(fang and fcb.expression == "out" and fcb.eye_pivots[0].scale.y < 0.3, "creatures scowl when hunting and shut their eyes when knocked out")
+	fcb.queue_free()
 	rig.queue_free()
 	var cav: Node3D = main.coop._make_avatar("Ally")
 	check(cav.get_node_or_null("Body") != null, "co-op avatars use the same rig")
