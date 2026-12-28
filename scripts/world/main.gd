@@ -407,6 +407,8 @@ func _night_lights(night: float) -> void:
 	if streamer:
 		streamer.window_material().emission_energy_multiplier = lerpf(0.12, 2.4, night)
 		streamer.facade_material().set_shader_parameter("night", smoothstep(0.35, 0.85, night))
+	if far_terrain and far_terrain.city_mat:
+		far_terrain.city_mat.set_shader_parameter("night", smoothstep(0.35, 0.85, night))
 		streamer.lamp_material().emission_energy_multiplier = lerpf(0.0, 3.2, night)
 	var now := Time.get_ticks_msec() / 1000.0
 	if now - _night_t < 0.5:

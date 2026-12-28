@@ -1491,6 +1491,7 @@ func run(m: Node) -> void:
 		ft_wait += 1
 		await get_tree().process_frame
 	check(main.far_terrain.built and main.far_terrain.mesh.get_faces().size() > 100000, "far terrain backdrop builds off-thread (%d frames)" % ft_wait)
+	check(main.far_terrain.skyline != null and main.far_terrain.skyline.multimesh.instance_count > 200, "distant cities have a skyline (%d towers)" % (main.far_terrain.skyline.multimesh.instance_count if main.far_terrain.skyline else 0))
 	var ft_noise := FastNoiseLite.new()
 	check(main.far_terrain.ring_height(0, 2400, ft_noise) > 120.0 and main.far_terrain.ring_height(0, 600, ft_noise) == 0.0, "mountains rise past the world edge, not inside it")
 

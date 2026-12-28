@@ -12,6 +12,9 @@ const RING_START := 1350.0   # mountains begin rising here
 var built := false
 var _task := -1
 var _arrays: Array = []
+var _towers: Array = []          # [Transform3D, Color] skyline boxes (worker output)
+var skyline: MultiMeshInstance3D = null
+var city_mat: ShaderMaterial = null
 
 
 func start() -> void:
@@ -32,8 +35,57 @@ func _process(_dt: float) -> void:
 	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _arrays)
 	mesh = am
 	_arrays = []
+	_build_skyline()
 	built = true
 	set_process(false)
+
+
+func _build_skyline() -> void:
+	city_mat = ShaderMaterial.new()
+	city_mat.shader = load("res://assets/shaders/far_city.gdshader")
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.mesh = BoxMesh.new()
+	mm.instance_count = _towers.size()
+	for i in _towers.size():
+		mm.set_instance_transform(i, _towers[i][0])
+		mm.set_instance_color(i, _towers[i][1])
+	skyline = MultiMeshInstance3D.new()
+	skyline.name = "Skyline"
+	skyline.multimesh = mm
+	skyline.material_override = city_mat
+	skyline.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(skyline)
+	_towers = []
+
+
+## Skyline boxes for every city chunk: 9 lots like the real blocks, random heights.
+func _plan_towers() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = GameData.world_seed + 4242
+	var c := int(GameData.WORLD_RADIUS / 64.0) + 1
+	for cz in range(-c, c):
+		for cx in range(-c, c):
+			var ox := cx * 64.0
+			var oz := cz * 64.0
+			var g := GameData.guild_at(ox + 32.0, oz + 32.0)
+			if g.is_empty() or str(g["biome"]) != "city" or Vector2(ox + 32.0, oz + 32.0).length() > GameData.WORLD_RADIUS - 40.0:
+				continue
+			var t: Array = g["tint"]
+			var base := Color(t[0], t[1], t[2]).lerp(Color(0.72, 0.68, 0.62), 0.35)
+			for ly in 3:
+				for lx in 3:
+					if rng.randf() > float(g.get("building_density", 0.6)):
+						continue
+					var w := rng.randf_range(7.0, 14.0)
+					var d := rng.randf_range(7.0, 14.0)
+					var floors := rng.randi_range(2, 7) if rng.randf() > 0.08 else rng.randi_range(10, 18)
+					var hgt := floors * 3.5
+					var x := ox + 6.0 + lx * 20.0 + 7.0
+					var z := oz + 6.0 + ly * 20.0 + 7.0
+					var y := GameData.height(x, z) - 1.0 + hgt * 0.5
+					_towers.append([Transform3D(Basis.from_scale(Vector3(w, hgt, d)), Vector3(x, y, z)), base.darkened(rng.randf() * 0.18)])
 
 
 func _exit_tree() -> void:
@@ -50,6 +102,7 @@ static func ring_height(x: float, z: float, noise: FastNoiseLite) -> float:
 
 
 func _build_arrays() -> void:
+	_plan_towers()
 	var noise := FastNoiseLite.new()
 	noise.seed = GameData.world_seed + 77
 	noise.frequency = 0.0016
