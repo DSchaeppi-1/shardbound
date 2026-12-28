@@ -583,6 +583,7 @@ func cast_q() -> void:
 		body.cast()
 	var hit := _ray(60.0)
 	var pos: Vector3 = hit.get("position", camera.global_position + _forward() * 40.0)
+	FX.cast_circle(global_position + Vector3.UP * 1.15 + _forward() * 1.0, _forward(), FX._color(q.get("fx", "hit")), 0.9)
 	FX.projectile(q.get("fx", "hit"), global_position + Vector3.UP * 1.4 + _forward() * 0.8, pos)
 	var scale := 1.0 + GameState.level * 0.04
 	for n in get_tree().get_nodes_in_group("creature"):
@@ -602,6 +603,8 @@ func cast_f() -> void:
 	if body:
 		body.cast()
 	FX.play(f.get("fx", "hit"), global_position + Vector3.UP, 4.0)
+	FX.cast_circle(global_position + Vector3.UP * 0.08, Vector3.ZERO, FX._color(f.get("fx", "hit")), 4.0)
+	FX.scorch(global_position, FX._color(f.get("fx", "hit")), 5.0)
 	Events.say(f.get("name", "Ultimate") + "!")
 	if f.has("heal"):
 		GameState.health = minf(GameState.max_health, GameState.health + float(f["heal"]))

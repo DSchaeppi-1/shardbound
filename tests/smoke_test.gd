@@ -1371,6 +1371,10 @@ func run(m: Node) -> void:
 	await frames(2)
 	main.child_entered_tree.disconnect(on_child)
 	check(int(spawned[0]) >= 1, "spell spawns projectile + flash")
+	check(FX.circles_spawned > 0, "casting draws a glyph circle at the hands")
+	var dec0: int = FX.decals_spawned
+	FX.scorch(p.global_position, Color(1, 0.5, 0.1), 1.5)
+	check(FX.decals_spawned == dec0 + 1, "spells leave scorch marks")
 	FX.shake = 0.0
 	FX.play("boss_slam", p.global_position, 2.0)
 	check(FX.shake > 0.3, "heavy impacts shake the camera (%.2f)" % FX.shake)
