@@ -182,10 +182,23 @@ func normal_at(x: float, z: float) -> Vector3:
 	return Vector3(-hx, 2.0 * e, -hz).normalized()
 
 
+## Terrain texture layer for the splat shader (vertex alpha): 0 volcanic
+## stony ash, 1/3 grass, 2/3 cobbled city / central plaza, 1 swamp mud.
+func ground_layer(x: float, z: float) -> float:
+	var g := guild_at(x, z)
+	if g.is_empty():
+		return 2.0 / 3.0 if x * x + z * z < 70.0 * 70.0 else 1.0 / 3.0
+	match g["biome"]:
+		"city": return 2.0 / 3.0
+		"swamp": return 1.0
+		"volcanic": return 0.0
+	return 1.0 / 3.0
+
+
 func ground_color(x: float, z: float) -> Color:
 	var g := guild_at(x, z)
 	if g.is_empty():
-		return Color(0.42, 0.40, 0.37)
+		return Color(0.42, 0.40, 0.37) if x * x + z * z < 70.0 * 70.0 else Color(0.28, 0.42, 0.18)
 	var t: Array = g["tint"]
 	var base := Color(t[0], t[1], t[2])
 	match g["biome"]:
