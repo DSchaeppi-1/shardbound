@@ -18,6 +18,7 @@ var citizens_lost := 0
 var _incursion_t := 0.0
 var _rng := RandomNumberGenerator.new()
 var radius_override := 0.0          # >0: spawn radius (screenshot tour)
+var _spawn_cd := 0.0
 
 
 func _ready() -> void:
@@ -50,12 +51,14 @@ func tick(dt: float) -> void:
 			if is_instance_valid(c):
 				c.queue_free()
 			citizens.erase(c)
-	if not g.is_empty():
-		var want := int(cfg.get("max", 10))
-		var tries := 0
-		while citizens.size() < want and tries < 4:
-			tries += 1
+	_spawn_cd -= dt
+	if not g.is_empty() and _spawn_cd <= 0.0 and citizens.size() < int(cfg.get("max", 10)):
+		_spawn_cd = 0.15          # one rig per few frames: building one is ~70 nodes
+		for tries in 3:
+			var n0 := citizens.size()
 			_spawn_citizen()
+			if citizens.size() > n0:
+				break
 	for c in citizens:
 		_walk(c, dt)
 	_tick_incursion(dt, g)

@@ -1619,8 +1619,8 @@ func run(m: Node) -> void:
 	main.streamer.ensure_loaded(ccz)
 	var ccit: Node = main.citizens
 	ccit._incursion_t = 9999.0
-	for i in 6:
-		ccit.tick(0.1)
+	for i in 12:
+		ccit.tick(0.2)
 	check(ccit.citizens.size() >= 5, "citizens walk the streets of a city (%d)" % ccit.citizens.size())
 	var cwalk0: Node3D = ccit.citizens[0]
 	var cwpos0: Vector3 = cwalk0.global_position
