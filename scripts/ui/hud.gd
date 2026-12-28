@@ -98,7 +98,7 @@ func _build() -> void:
 	root.add_child(stats)
 	level_label = _label("", 18, Color(1, 0.9, 0.5))
 	stats.add_child(level_label)
-	for k in [["health", Color(0.85, 0.2, 0.2)], ["food", Color(0.85, 0.6, 0.2)], ["stamina", Color(0.3, 0.75, 0.35)], ["xp", Color(0.5, 0.5, 1.0)], ["weight", Color(0.6, 0.55, 0.45)]]:
+	for k in [["health", Color(0.85, 0.2, 0.2)], ["mana", Color(0.3, 0.6, 1.0)], ["food", Color(0.85, 0.6, 0.2)], ["stamina", Color(0.3, 0.75, 0.35)], ["xp", Color(0.5, 0.5, 1.0)], ["weight", Color(0.6, 0.55, 0.45)]]:
 		var row := HBoxContainer.new()
 		row.add_child(_label(k[0].capitalize().rpad(8), 14))
 		var b := _bar(k[1])
@@ -195,6 +195,15 @@ func _process(dt: float) -> void:
 	bars["health"].max_value = GameState.max_health
 	bars["health"].value = GameState.health
 	bars["food"].value = GameState.food
+	bars["mana"].max_value = GameState.max_mana()
+	bars["mana"].value = GameState.mana
+	var pl := get_tree().get_first_node_in_group("player") as Node3D
+	if pl:
+		var el := GameData.element_at(pl.global_position.x, pl.global_position.z)
+		var ec := GameData.element_color(el)
+		var strong := el == GameState.walker_element()
+		bars["mana"].modulate = ec.lightened(0.2) * (1.0 + 0.25 * sin(Time.get_ticks_msec() / 250.0)) if strong else ec
+		bars["mana"].tooltip_text = "%s mana %.0f / %.0f%s" % [GameData.mana_cfg.get("elements", {}).get(el, {}).get("name", el), GameState.mana, GameState.max_mana(), " (your element: faster regen)" if strong else ""]
 	var mnt = get_tree().get_first_node_in_group("player").get("riding") if get_tree().get_first_node_in_group("player") else null
 	if mnt != null and is_instance_valid(mnt):
 		bars["stamina"].max_value = mnt.max_mount_stamina()
@@ -223,6 +232,15 @@ func _process(dt: float) -> void:
 		var q := "%s %s" % [w.get("q", {}).get("name", "Q"), "READY" if cd.x <= 0 else "%.0fs" % cd.x]
 		var f := "%s %s" % [w.get("f", {}).get("name", "F"), "READY" if cd.y <= 0 else "%.0fs" % cd.y]
 		hotbar.text = _hotbar_text(p) + "\n[Q] " + q + "    [F] " + f
+
+
+## Brief red pulse on the mana bar when a spell can't be paid for.
+func flash_mana() -> void:
+	var b: ProgressBar = bars.get("mana")
+	if b:
+		var tw := create_tween()
+		tw.tween_property(b, "self_modulate", Color(2.0, 0.4, 0.4), 0.08)
+		tw.tween_property(b, "self_modulate", Color.WHITE, 0.4)
 
 
 func _unhandled_input(event: InputEvent) -> void:

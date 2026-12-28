@@ -1495,6 +1495,24 @@ func run(m: Node) -> void:
 	var ft_noise := FastNoiseLite.new()
 	check(main.far_terrain.ring_height(0, 2400, ft_noise) > 120.0 and main.far_terrain.ring_height(0, 600, ft_noise) == 0.0, "mountains rise past the world edge, not inside it")
 
+	# Elemental mana
+	var mjc: Vector3 = GameData.district_center(1, 300.0)
+	check(GameData.element_at(mjc.x, mjc.z) == "verdance" and GameData.element_at(0, 0) == "aether", "the land radiates elements (jungle verdance, plaza aether)")
+	check(GameState.walker_element() == "verdance" and GameState.mana_regen_at(mjc.x, mjc.z) > GameState.mana_regen_at(0, 0) * 1.5, "your own element regenerates faster on its land")
+	p._q_cd = 0.0
+	GameState.mana = 5.0
+	var nm0: int = p.no_mana_count
+	p.cast_q()
+	check(p.no_mana_count == nm0 + 1 and p._q_cd == 0.0 and GameState.mana <= 5.1, "spells need mana")
+	GameState.mana = GameState.max_mana()
+	p.cast_q()
+	check(GameState.mana < GameState.max_mana() - 10.0 and p._q_cd > 0.0, "casting spends mana (%.0f left)" % GameState.mana)
+	GameState.mana = 10.0
+	for i in 20:
+		p._survival(0.5)
+	check(GameState.mana > 20.0, "mana regenerates over time (%.1f)" % GameState.mana)
+	GameState.mana = GameState.max_mana()
+
 	# Volcanic vents
 	var vc0: Vector3 = GameData.district_center(5, 420.0)
 	var vtries := 0

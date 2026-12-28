@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 268/268 smoke checks (274/274 on voxel build).
+**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 273/273 smoke checks (279/279 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "268 passed, 0 failed" (274 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "273 passed, 0 failed" (279 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "274 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "279 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -118,6 +118,16 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Footstep / slope QA: screenshot footstep puffs and creature feet on a slope (left over from M9 QA), fix what looks wrong
 - [ ] Title music + menu sounds: a title pad and hover/confirm sounds on all menu buttons; music volume slider affects it
 - [ ] Controller support: gamepad bindings for movement, camera, attack, abilities, interact and the menus (focus navigation)
+
+### M11 — Elemental mana (added S29; the core fantasy: the land's own power fuels magic)
+Danger + building + taming/breeding (the ARK half) meets elemental magic drawn from the world
+itself to summon, cast and protect (the plane-of-guilds half). Original names only.
+- [x] Mana pool: GameState mana (HUD bar), spells cost mana (`data/mana.json`), regen scales with the land: faster in the district whose element matches your Riftwalker (S29: `GameData.element_at`, `GameState.max_mana/mana_regen_at/spend_mana/walker_element`, mana + attunement saved; HUD mana bar takes the land's element colour and pulses on your own element; Q 12 / F 45 mana. 5 smoke checks)
+- [ ] Ley springs: glowing elemental wells per district (Verdance / Gloom / Ember / Aether); channel with E for a surge of mana and attunement to that element
+- [ ] Summoning: spend mana to call a spirit ally of the local element (glowing, temporary, fights for you)
+- [ ] Ward stones: buildable piece that spends stored mana to shield nearby structures from raid damage (dome VFX)
+- [ ] Artifacts: each guardian drops a relic for an artifact slot (mana capacity, regen, cheaper spells, element boosts)
+- [ ] Citizens: city districts get walking citizens; incursions of wild creatures attack a city and the player defends them for guild reputation
 
 ### Graphics pass (S29, owner asked for top-of-the-line visuals)
 Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y mesa-vulkan-drivers`, then

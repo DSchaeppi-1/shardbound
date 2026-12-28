@@ -13,6 +13,8 @@ var health := 100.0
 var max_health := 100.0
 var stamina := 100.0
 var food := 100.0
+var mana := 100.0                       # elemental mana (data/mana.json)
+var attunement: Dictionary = {}         # element -> 0..1 (ley springs)
 var reputation: Dictionary = {}         # guild_id -> int
 var sigils: Dictionary = {}             # guild_id -> true
 var active_quests: Dictionary = {}      # quest_id -> {progress, giver_guild}
@@ -37,6 +39,33 @@ func walker_bonus(key: String, default_value: float = 1.0) -> float:
 # ---------------------------------------------------------------- inventory
 
 ## Total weight of everything carried (items.json "weight", default 0.5).
+## The Riftwalker's own element (mana affinity).
+func walker_element() -> String:
+	return str(GameData.mana_cfg.get("affinity", {}).get(str(walker().get("element", "")), "aether"))
+
+
+func max_mana() -> float:
+	var c := GameData.mana_cfg
+	return (float(c.get("base_max", 100.0)) + float(c.get("max_per_level", 4.0)) * (level - 1)) * walker_bonus("mana")
+
+
+## Mana regen per second at a position: the land answers its own element.
+func mana_regen_at(x: float, z: float) -> float:
+	var c := GameData.mana_cfg
+	var r := float(c.get("regen", 1.6)) * walker_bonus("mana_regen")
+	var el := GameData.element_at(x, z)
+	if el == walker_element():
+		r *= float(c.get("affinity_mult", 2.2))
+	return r * (1.0 + float(attunement.get(el, 0.0)))
+
+
+func spend_mana(cost: float) -> bool:
+	if mana < cost:
+		return false
+	mana -= cost
+	return true
+
+
 func carry_weight() -> float:
 	var w := 0.0
 	for id in inventory:
@@ -290,7 +319,7 @@ func save_game(slot: String = "") -> bool:
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
-		"level": level, "xp": xp, "health": health, "food": food,
+		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement,
 		"reputation": reputation, "sigils": sigils,
 		"active_quests": active_quests, "done_quests": done_quests,
 		"bosses_defeated": bosses_defeated,
@@ -357,6 +386,8 @@ func reset_state() -> void:
 	health = 100.0
 	stamina = 100.0
 	food = 100.0
+	mana = 100.0
+	attunement = {}
 	reputation = {}
 	sigils = {}
 	active_quests = {}
@@ -385,6 +416,8 @@ func load_game(slot: String = "") -> Dictionary:
 	xp = int(d.get("xp", 0))
 	max_health = (100.0 + level * 10.0) * walker_bonus("health")
 	health = float(d.get("health", max_health))
+	mana = float(d.get("mana", max_mana()))
+	attunement = d.get("attunement", {})
 	food = float(d.get("food", 100))
 	reputation = d.get("reputation", {})
 	sigils = d.get("sigils", {})
