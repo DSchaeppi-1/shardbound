@@ -182,6 +182,33 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p.set_physics_process(true)
 		GameState.equipped = ""
 		p.spring.spring_length = 6.0
+	# Menus: the title screen over the orbiting Plaza camera, then the pause menu.
+	if only == "" or only.split(",").has("title"):
+		p.visible = false
+		main.time_of_day = 0.3
+		main.start_title_camera()
+		main._title_t = 20.0
+		main.hud.show_title()
+		var tt0 := Time.get_ticks_msec()
+		for i in 5:
+			await get_tree().process_frame
+		while Time.get_ticks_msec() - tt0 < 60000 and (not main.streamer._pending.is_empty() or not main.streamer._stage_queue.is_empty() or main.hud.title_screen.modulate.a < 0.99):
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("title.png"))
+		print("saved title")
+		main.hud.close_title()
+		main.stop_title_camera()
+		main.streamer.target = p
+		p.camera.current = true
+		p.visible = true
+		main.time_of_day = 0.36
+	if only == "" or only.split(",").has("pause"):
+		main.hud.toggle_pause()
+		for i in 6:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("pause.png"))
+		print("saved pause")
+		main.hud.resume()
 	# Ambient life shots: jungle fireflies at night, birds over a city by day.
 	for am in [["ambient_night", 1, 420.0, 0.02, -0.05], ["ambient_birds", 0, 300.0, 0.4, 0.35]]:
 		if only != "" and not only.split(",").has(am[0]):

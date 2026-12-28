@@ -1397,6 +1397,64 @@ func run(m: Node) -> void:
 			sad_ok = true
 	check(sad_ok, "saddle survives save/load")
 
+	# Menus: save slots, title screen pages + camera, pause menu
+	var hud_m: Node = main.hud
+	GameState.current_slot = "slot3"
+	GameState.save_game()
+	var s3 := GameState.save_info("slot3")
+	check(GameState.has_save("slot3") and int(s3.get("level", 0)) == GameState.level and int(s3.get("saved_at", 0)) > 0, "saves go to the picked slot with a summary (level %d)" % int(s3.get("level", 0)))
+	check(GameState.latest_slot() == "slot3", "latest save is offered as Continue (%s)" % GameState.latest_slot())
+	GameState.delete_save("slot3")
+	GameState.current_slot = "slot1"
+	check(not GameState.has_save("slot3"), "save slots can be deleted")
+	main.start_title_camera()
+	var tc_pos: Vector3 = main.title_cam.global_position
+	for i in 10:
+		await get_tree().process_frame
+	check(main.title_cam.current and main.title_cam.global_position.distance_to(tc_pos) > 0.01 and main.title_cam.global_position.y > GameData.height(0, 0) + 20.0, "title camera orbits slowly over the Plaza")
+	hud_m.show_title()
+	var tbtn := 0
+	for mc in hud_m.title_box.get_children():
+		if mc is Button:
+			tbtn += 1
+	var want_btn := 5 if GameState.latest_slot() != "" else 3     # continue + load only with a save
+	check(tbtn == want_btn, "title screen offers continue / new / load / settings / quit (%d/%d buttons)" % [tbtn, want_btn])
+	hud_m.title_page_new()
+	var slot_btns := 0
+	var walker_btns := 0
+	for mc in hud_m.title_box.get_children():
+		if mc is HBoxContainer:
+			slot_btns = mc.get_child_count()
+		elif mc is Button:
+			walker_btns += 1
+	check(slot_btns == GameState.SLOTS.size() and walker_btns >= GameData.riftwalkers.size(), "new game page picks a save slot and a Riftwalker")
+	hud_m.title_page_load()
+	check(hud_m.title_page == "load", "load page lists the slots")
+	check(not hud_m.hotbar.is_visible_in_tree(), "gameplay HUD hides behind the title")
+	hud_m.close_title()
+	check(hud_m.title_screen == null and hud_m.hotbar.is_visible_in_tree(), "starting a game brings the HUD back")
+	main.stop_title_camera()
+	main.streamer.target = p
+	p.camera.current = true
+	hud_m.toggle_panel("settings")
+	hud_m.toggle_pause()
+	check(not hud_m.paused() and not hud_m.panel.visible, "Esc closes an open panel before pausing")
+	hud_m.toggle_pause()
+	await get_tree().process_frame
+	check(hud_m.paused() and get_tree().paused and not p.can_process() and hud_m.can_process(), "Esc pauses the world; the menu keeps running")
+	hud_m._fill_pause("slots")
+	var pbtn := 0
+	for mc in hud_m.pause_menu.get_node("Box").get_children():
+		if mc is Button:
+			pbtn += 1
+	check(pbtn == GameState.SLOTS.size() + 1, "pause menu can save to any slot")
+	hud_m.toggle_pause()
+	check(not hud_m.paused() and not get_tree().paused, "Esc again resumes")
+	var menu_lvl := GameState.level
+	GameState.add_item("stone", 3, true)
+	GameState.reset_state()
+	check(GameState.inventory.is_empty() and GameState.level == 1 and GameState.tames.is_empty(), "quit to title resets the run state (was level %d)" % menu_lvl)
+
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
 		print("FAILED: ", f)

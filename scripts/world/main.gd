@@ -97,14 +97,66 @@ func _ready() -> void:
 		add_child(t)
 		t.run(self)
 	else:
+		start_title_camera()
 		hud.show_title()
 
 
-func _start(walker_id: String, cont: bool) -> void:
+# ------------------------------------------------------------------ title camera
+
+const TITLE_ORBIT := 95.0      # seconds per lap over the Plaza
+var title_cam: Camera3D = null
+var _title_t := 0.0
+
+
+## Slow orbit over the Tenth Plaza behind the title screen.
+func start_title_camera() -> void:
+	streamer.ensure_loaded(Vector3.ZERO)
+	title_cam = Camera3D.new()
+	title_cam.name = "TitleCam"
+	title_cam.far = 3000.0
+	title_cam.fov = 62.0
+	add_child(title_cam)
+	title_cam.current = true
+	_title_t = 0.0
+	_place_title_cam()
+	streamer.target = title_cam     # stream chunks around the orbit until a game starts
+
+
+func _place_title_cam() -> void:
+	var a := _title_t / TITLE_ORBIT * TAU
+	var r := 120.0
+	var pos := Vector3(sin(a) * r, 0, cos(a) * r)
+	pos.y = maxf(GameData.height(pos.x, pos.z), GameData.height(0, 0)) + 30.0
+	title_cam.global_position = pos
+	title_cam.look_at(Vector3(0, GameData.height(0, 0) + 6.0, 0), Vector3.UP)
+
+
+func stop_title_camera() -> void:
+	if title_cam:
+		title_cam.queue_free()
+		title_cam = null
+
+
+## Pause menu "Quit to title": save, wipe the run state and rebuild the world.
+func quit_to_title(save_first: bool = true) -> void:
+	if save_first and player:
+		GameState.save_game()
+	get_tree().paused = false
+	if coop and coop.online():
+		coop.leave()
+	preload("res://scripts/player/building_system.gd").clear_all()
+	GameState.reset_state()
+	Sound.reclaim_pool()
+	get_tree().reload_current_scene()
+
+
+func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
+	stop_title_camera()
+	GameState.current_slot = slot
 	GameState.riftwalker_id = walker_id
 	var save := {}
 	if cont:
-		save = GameState.load_game()
+		save = GameState.load_game(slot)
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)
@@ -166,6 +218,9 @@ func _restore_world(save: Dictionary) -> void:
 
 func _process(dt: float) -> void:
 	time_of_day = fposmod(time_of_day + dt / DAY_LENGTH, 1.0)
+	if title_cam:
+		_title_t += dt
+		_place_title_cam()
 	_update_sun()
 	if player and not player.in_undercroft:
 		env.fog_density = fog_base + (weather.fog_extra() if weather else 0.0)

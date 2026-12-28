@@ -22,6 +22,8 @@ var bosses_defeated: Dictionary = {}
 # Registries filled by the world so the save system can serialise them.
 var structures: Array = []              # Array[Node3D] (BuildPiece)
 var tames: Array = []                   # Array[Node3D] (Creature)
+const SLOTS := ["slot1", "slot2", "slot3"]
+var current_slot := "slot1"             # F5 / pause-menu save target, picked on the title screen
 
 
 func walker() -> Dictionary:
@@ -277,11 +279,14 @@ func notify(kind: String, target: String) -> void:
 
 # ---------------------------------------------------------------- save / load
 
-func save_game(slot: String = "slot1") -> bool:
+func save_game(slot: String = "") -> bool:
+	if slot == "":
+		slot = current_slot
 	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	var data := {
 		"version": 1,
+		"saved_at": int(Time.get_unix_time_from_system()),
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
@@ -310,12 +315,61 @@ func save_game(slot: String = "slot1") -> bool:
 	return true
 
 
-func has_save(slot: String = "slot1") -> bool:
-	return FileAccess.file_exists(SAVE_DIR + slot + ".json")
+func has_save(slot: String = "") -> bool:
+	return FileAccess.file_exists(SAVE_DIR + (slot if slot != "" else current_slot) + ".json")
+
+
+## Slot summary for the save picker: {riftwalker, level, saved_at, bosses} or {} if empty.
+func save_info(slot: String) -> Dictionary:
+	if not FileAccess.file_exists(SAVE_DIR + slot + ".json"):
+		return {}
+	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_DIR + slot + ".json"))
+	if not d is Dictionary:
+		return {}
+	return {"riftwalker": str(d.get("riftwalker", "")), "level": int(d.get("level", 1)),
+		"saved_at": int(d.get("saved_at", 0)), "bosses": (d.get("bosses_defeated", {}) as Dictionary).size()}
+
+
+## The most recently written slot (autosave included), "" if there are none.
+func latest_slot() -> String:
+	var best := ""
+	var best_t := -1
+	for s in SLOTS + ["autosave"]:
+		var info := save_info(s)
+		if not info.is_empty() and int(info["saved_at"]) > best_t:
+			best_t = int(info["saved_at"])
+			best = s
+	return best
+
+
+func delete_save(slot: String) -> void:
+	if has_save(slot):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_DIR + slot + ".json"))
+
+
+## Fresh-run state (quit to title): the world scene is reloaded afterwards.
+func reset_state() -> void:
+	inventory = {}
+	equipped = ""
+	level = 1
+	xp = 0
+	max_health = 100.0
+	health = 100.0
+	stamina = 100.0
+	food = 100.0
+	reputation = {}
+	sigils = {}
+	active_quests = {}
+	done_quests = {}
+	bosses_defeated = {}
+	structures = []
+	tames = []
 
 
 ## Returns the parsed save so the world can rebuild structures / tames.
-func load_game(slot: String = "slot1") -> Dictionary:
+func load_game(slot: String = "") -> Dictionary:
+	if slot == "":
+		slot = current_slot
 	var f := FileAccess.open(SAVE_DIR + slot + ".json", FileAccess.READ)
 	if f == null:
 		return {}
