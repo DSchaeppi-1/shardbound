@@ -164,7 +164,7 @@ Order is by value; each step = implement, smoke both builds, Vulkan screenshot f
 2. [done] M18 perf fix: city buildings / architecture in their own chunk stage; bench twice, update docs/perf.md - ~40 min
 3. [done] Bespoke VFX for the 20 guild spells (per-kind shapes in each spell's colour) - ~45 min
 4. [done] Wear a guild's outfit: the player can don the outfit of a guild they've earned (reputation 30) - ~20 min
-5. README gallery refresh + "what's new" (S31-S33 shots) - ~20 min
+5. [done] README gallery refresh + "what's new" (S31-S33 shots) - ~20 min
 6. M18 weather you can see coming (rain curtains / dark cloud banks before a front) - ~40 min, if time remains
 If a step overruns by more than 50 %, ship what works (tests green), note the rest in PROGRESS and move on.
 
@@ -207,7 +207,7 @@ Archetypes the library leans on per colour pair (creature types counted from its
 
 ### M18 — Measure, show off, finish (added S31)
 - [x] Re-bench after M13-M17 (`tests/bench.gd`: fur shells, shaft motes, water caustics, pillars, footprints); fix anything over budget; update docs/perf.md (S31: measured and written up in docs/perf.md - city walk 2 frames over (23.1 ms worst), both a single city chunk build of 13-15 ms. **Still to do:** split city buildings / architecture into their own chunk stage, re-run the bench twice, then tick) (S33: city chunks build in three slots (ground / buildings + architecture / the rest), streamer starts a new chunk only under half budget; bench twice: walk 2 -> 0 frames over, the streamer is no longer in any spike; 1 smoke check. Leftover: a 24-27 ms spike outside all timers in one run - profile creature spawns next; lengthen the bench settle after long teleports)
-- [ ] README gallery refresh with the S31 shots (photo, fur, world_map, idle_life, moon, harvest, build_ghost, loading, lock_on) + a short "what's new" list
+- [x] README gallery refresh with the S31 shots (photo, fur, world_map, idle_life, moon, harvest, build_ghost, loading, lock_on) + a short "what's new" list
 - [ ] Weather you can see coming: rain curtains and dark cloud banks on the horizon before a front arrives
 - [ ] First entry into a district: a short camera fly-over with the guild's name card (skippable)
 - [ ] Rivers: flow direction in the water shader, foam where the current meets rocks

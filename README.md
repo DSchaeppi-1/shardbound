@@ -19,6 +19,23 @@ volcanic badlands.
 | ![ley spring](docs/screenshots/ley_spring.png) | ![vent](docs/screenshots/vent.png) |
 | ![citizens and ward](docs/screenshots/citizens.png) | ![creatures](docs/screenshots/creature_closeup.png) |
 
+### What's new (sessions 31-33)
+
+* **Every guild has its own look:** creature skins (stripes, plates, glowing cracks and veins...), guild outfits on the envoys (and on you, once a guild trusts you), district props, and per-district light and fog.
+* **33 creatures**, 20 of them new: tall wading herons, towering crane spiders, a legless eel, shelled tortoises, fungus-capped toads - plus five new mounts.
+* **20 guild spells** learned from reputation (R to cast, K to cycle), each with its own coloured effects.
+* **Feel:** lock-on, attack wind-ups you can dodge, creatures that topple when they fall, footprints, harvest sway and leaf fall, speed lines, blinking faces, fur.
+* **World:** a world map that fills in as you explore, moon phases, sunlit dust in the jungle, murky marshes, sleeping and grazing herds.
+* **Presentation:** photo mode (P), loading screen, framed HUD with a damage trail, interaction prompts.
+
+| | |
+|---|---|
+| ![skins](docs/screenshots/skins.png) | ![new creatures](docs/screenshots/roster.png) |
+| ![guild outfits](docs/screenshots/outfits.png) | ![guild spells](docs/screenshots/spells.png) |
+| ![photo mode](docs/screenshots/photo.png) | ![fur](docs/screenshots/fur.png) |
+| ![world map](docs/screenshots/world_map.png) | ![moon](docs/screenshots/moon.png) |
+| ![grazing and sleeping](docs/screenshots/idle_life.png) | ![build mode](docs/screenshots/build_ghost.png) |
+
 *Everything is procedural geometry + CC0 textures (Poly Haven); screenshots are the Forward+ renderer.* Before / after the S29 graphics pass: [docs/screenshots/s29_before_after.jpg](docs/screenshots/s29_before_after.jpg)
 
 ## Run it
