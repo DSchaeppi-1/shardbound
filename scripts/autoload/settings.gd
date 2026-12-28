@@ -6,7 +6,18 @@ extends Node
 const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
 const DEFAULTS := {"master": 0.8, "music": 0.6, "sfx": 0.8, "ambience": 0.7,
-	"mouse_sens": 1.0, "invert_y": false, "fov": 70.0, "shadows": true, "quality": 3}   # quality 0 low .. 3 ultra
+	"mouse_sens": 1.0, "invert_y": false, "fov": 70.0, "shadows": true, "quality": 3,   # quality 0 low .. 3 ultra
+	"subtitles": false, "colorblind": false, "hud_scale": 1.0}                         # M20 accessibility
+
+
+## Colour-blind-safe palette (blue / orange instead of green / red) when the
+## option is on; every hostile / friendly / bar colour goes through this.
+const SAFE := {"hostile": Color(1.0, 0.6, 0.1), "friendly": Color(0.35, 0.65, 1.0), "health": Color(0.95, 0.55, 0.1), "ok": Color(0.4, 0.75, 1.0), "bad": Color(1.0, 0.6, 0.15)}
+const NORMAL := {"hostile": Color(1, 0.6, 0.5), "friendly": Color(0.6, 1.0, 0.6), "health": Color(0.85, 0.18, 0.15), "ok": Color(0.6, 1.0, 0.6), "bad": Color(1.0, 0.5, 0.45)}
+
+
+func ui_color(role: String) -> Color:
+	return (SAFE if bool(get_value("colorblind")) else NORMAL).get(role, Color.WHITE)
 
 var values: Dictionary = DEFAULTS.duplicate()
 var bindings: Dictionary = {}     # action -> physical keycode (overrides InputSetup.KEYS)
@@ -56,6 +67,9 @@ func apply() -> void:
 	var sun := get_tree().get_first_node_in_group("sun") if is_inside_tree() else null
 	if sun is DirectionalLight3D:
 		sun.shadow_enabled = bool(get_value("shadows"))
+	var hud := get_tree().get_first_node_in_group("hud") if is_inside_tree() else null
+	if hud and hud.has_method("apply_accessibility"):
+		hud.apply_accessibility()
 	var scene := get_tree().current_scene if is_inside_tree() else null
 	if scene and scene.has_method("apply_quality"):
 		scene.apply_quality(int(get_value("quality")))

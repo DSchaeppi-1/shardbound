@@ -165,6 +165,7 @@ func _build() -> void:
 	label.no_depth_test = true
 	label.position.y = 2.6 * size + 0.4
 	add_child(label)
+	_make_hp_bar(size)
 	_apply_maturity_scale()
 	_update_label()
 
@@ -188,6 +189,55 @@ func display_name() -> String:
 	return "%s %s Lv%d" % [n, "M" if male else "F", level]
 
 
+# ------------------------------------------------------------------ combat nameplate (M20)
+
+var hp_bar: MeshInstance3D
+var _bar_mat: ShaderMaterial
+var _bar_t := 0.0                  # seconds the bar stays up after the last combat moment
+var _bar_alpha := 0.0
+
+
+func _make_hp_bar(size: float) -> void:
+	hp_bar = MeshInstance3D.new()
+	hp_bar.name = "HpBar"
+	var q := QuadMesh.new()
+	q.size = Vector2(1.0, 0.13)
+	hp_bar.mesh = q
+	_bar_mat = ShaderMaterial.new()
+	_bar_mat.shader = preload("res://assets/shaders/hp_bar.gdshader")
+	if has_method("perform"):
+		_bar_mat.set_shader_parameter("fill", Color(1.0, 0.72, 0.2))
+	elif bool(Settings.get_value("colorblind")):
+		_bar_mat.set_shader_parameter("fill", Settings.ui_color("health"))
+	hp_bar.material_override = _bar_mat
+	hp_bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hp_bar.position.y = 2.6 * size + 0.15
+	hp_bar.scale = Vector3.ONE * clampf(0.7 + size * 0.25, 0.8, 2.4)
+	hp_bar.visible = false
+	add_child(hp_bar)
+
+
+## In combat with the player (their lock / combat target, or chasing them):
+## show the bar; it fades 4 s after the fighting stops.
+func _tick_hp_bar(dt: float) -> void:
+	if hp_bar == null or tamed:
+		if hp_bar:
+			hp_bar.visible = false
+		return
+	var p := _player()
+	var fighting := false
+	if p:
+		fighting = p.get("lock_target") == self or p.get("combat_target") == self or (state == State.CHASE and target == p)
+	if fighting:
+		_bar_t = 4.0
+	_bar_t = maxf(0.0, _bar_t - dt)
+	_bar_alpha = move_toward(_bar_alpha, 1.0 if _bar_t > 0.0 else 0.0, dt * 3.0)
+	hp_bar.visible = _bar_alpha > 0.01 and state != State.DEAD
+	if hp_bar.visible:
+		_bar_mat.set_shader_parameter("frac", clampf(hp / maxf(max_hp, 1.0), 0.0, 1.0))
+		_bar_mat.set_shader_parameter("alpha", _bar_alpha)
+
+
 func _update_label() -> void:
 	var t := display_name()
 	if state == State.UNCONSCIOUS:
@@ -208,7 +258,7 @@ func _update_label() -> void:
 		elif food < max_food * 0.25: tags.append("Hungry")
 		t += "\n" + ", ".join(tags)
 	label.text = t
-	label.modulate = Color(0.6, 1.0, 0.6) if tamed else (Color(1, 0.6, 0.5) if def.get("temperament", "") == "aggressive" else Color.WHITE)
+	label.modulate = Settings.ui_color("friendly") if tamed else (Settings.ui_color("hostile") if def.get("temperament", "") == "aggressive" else Color.WHITE)
 
 
 # ------------------------------------------------------------------ physics
@@ -261,6 +311,7 @@ func _physics_process(dt: float) -> void:
 	_move(desired, dt)
 	var flying: bool = def.get("body", "") == "flyer" and desired.length() > stat("speed") * 0.6
 	_update_body_pose()
+	_tick_hp_bar(dt)
 	_creature_steps(dt)
 	body.animate(dt, clampf(Vector2(velocity.x, velocity.z).length() / maxf(stat("speed"), 0.1), 0.0, 1.0), false, flying)
 

@@ -1,0 +1,15 @@
+{
+  "_doc": "M20 first-hour guidance: each hint shows once (GameState.hints_shown, saved) when its condition first holds. Conditions are checked about once a second in scripts/ui/hints.gd; add a hint here and a matching case there.",
+  "hints": {
+    "first_night":     "Night is falling. Hunters roam after dark - stay near light, walls or your tames.",
+    "unconscious":     "That creature is out cold. Press E beside it to feed it and start taming.",
+    "ley_spring":      "A ley spring. Press E to drink its mana and attune to its element.",
+    "overloaded":      "You're carrying too much and crawl. Drop, store or load things onto a tame (V).",
+    "hungry":          "You're hungry. Press X to eat the best food you carry.",
+    "low_health":      "You're badly hurt. Roll away (Alt), eat, or fall back to your base.",
+    "rain_front":      "A front is coming - its rain curtains are on the horizon.",
+    "guild_spell":     "You've learned a guild spell. Press R to cast it, K to switch between the ones you know.",
+    "first_tame":      "Your first tame! G makes it follow or stay; a staying tame guards the spot.",
+    "build_mode":      "Building: [ ] pick a piece, R rotates, T changes the material, left click places."
+  }
+}
