@@ -346,11 +346,28 @@ func _build_environment() -> void:
 	sun.shadow_blur = 1.2
 	add_child(sun)
 	_update_sun()
+	_build_post()
 	apply_quality(int(Settings.get_value("quality")))
 
 
 ## Graphics preset: 0 low, 1 medium, 2 high, 3 ultra (SDFGI global illumination).
 var quality := 3
+var post_rect: ColorRect = null
+
+
+## Lens post-process on its own canvas layer under the HUD (layer 10).
+func _build_post() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "PostFX"
+	layer.layer = 1
+	add_child(layer)
+	post_rect = ColorRect.new()
+	post_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	post_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = load("res://assets/shaders/post_lens.gdshader")
+	post_rect.material = m
+	layer.add_child(post_rect)
 
 
 func apply_quality(q: int) -> void:
@@ -366,6 +383,8 @@ func apply_quality(q: int) -> void:
 	if sun:
 		sun.light_angular_distance = 0.7 if quality >= 2 else 0.0
 		sun.directional_shadow_max_distance = [90.0, 140.0, 220.0, 260.0][quality]
+	if post_rect:
+		post_rect.visible = quality >= 1
 	var vp := get_viewport()
 	vp.use_taa = quality >= 2
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if quality == 1 else Viewport.SCREEN_SPACE_AA_DISABLED

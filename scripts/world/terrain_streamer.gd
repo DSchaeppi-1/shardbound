@@ -280,9 +280,7 @@ func _build_shared_meshes() -> void:
 	_meshes["canopy"] = lumpy_crown(2.6, 2.1, 7, 11)
 	_meshes["palm"] = lumpy_crown(3.4, 1.0, 8, 23)
 	_meshes["bush"] = lumpy_crown(0.9, 0.6, 5, 37)
-	var rock := SphereMesh.new()
-	rock.radius = 1.1; rock.height = 1.4; rock.radial_segments = 7; rock.rings = 4
-	_meshes["rock"] = rock
+	_meshes["rock"] = lumpy_crown(1.15, 0.7, 4, 51)     # boulder cluster
 	var crystal := PrismMesh.new()
 	crystal.size = Vector3(0.7, 2.2, 0.7)
 	_meshes["crystal"] = crystal
