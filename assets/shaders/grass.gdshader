@@ -2,13 +2,13 @@
 // colour comes from the MultiMesh instance colour (district ground tint).
 // Blades shrink to nothing toward `fade_radius` so the streamed ring has no edge.
 shader_type spatial;
-render_mode cull_disabled, diffuse_lambert_wrap, specular_disabled;
+render_mode cull_disabled, diffuse_lambert_wrap;
 
 uniform vec3 player_pos;
 uniform float fade_radius = 40.0;
 uniform float sway = 0.18;
 uniform vec2 wind_dir = vec2(0.8, 0.6);
-uniform vec3 tip_tint : source_color = vec3(1.25, 1.2, 0.85);
+uniform vec3 tip_tint : source_color = vec3(1.3, 1.28, 0.8);
 
 varying float tip;
 
@@ -23,10 +23,13 @@ void vertex() {
 }
 
 void fragment() {
-	vec3 base = COLOR.rgb * 0.75;
-	ALBEDO = mix(base, COLOR.rgb * tip_tint, tip);
-	ROUGHNESS = 0.95;
-	// Cheap self-shadow toward the root.
-	AO = mix(0.45, 1.0, tip);
-	AO_LIGHT_AFFECT = 0.6;
+	vec3 base = COLOR.rgb * 0.55;
+	float k = smoothstep(0.0, 1.0, tip);
+	ALBEDO = mix(base, COLOR.rgb * tip_tint, k);
+	ROUGHNESS = 0.85;
+	SPECULAR = 0.2;
+	// Self-shadow toward the root; sunlight glows through the thin tips.
+	AO = mix(0.35, 1.0, k);
+	AO_LIGHT_AFFECT = 0.7;
+	BACKLIGHT = COLOR.rgb * vec3(0.6, 0.75, 0.3) * k;
 }

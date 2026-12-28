@@ -27,21 +27,31 @@ func _ready() -> void:
 	_mat.set_shader_parameter("fade_radius", PATCH * (RING + 0.5))
 
 
-## One blade: 3 segments, tapered, slightly curved. UV.y runs root -> tip.
+## One clump: three tapered, curved blades fanned around the root (UV.y runs
+## root -> tip). Normals point up so the blades shade like the ground they grow
+## from instead of flickering card-like with the view.
 static func blade_mesh() -> ArrayMesh:
 	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-	var h := 0.55
-	var w := 0.07
-	for i in 4:
-		var t := float(i) / 3.0
-		var half := w * (1.0 - t) * 0.5 + 0.004
-		var bend := t * t * 0.12
-		st.set_normal(Vector3(0, 0.4, 1).normalized())
-		st.set_uv(Vector2(0, t))
-		st.add_vertex(Vector3(-half, t * h, bend))
-		st.set_uv(Vector2(1, t))
-		st.add_vertex(Vector3(half, t * h, bend))
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var specs := [[0.0, 0.55, 0.0], [2.1, 0.42, 0.06], [4.2, 0.48, -0.05]]   # yaw, height, offset
+	for sp in specs:
+		var b := Basis(Vector3.UP, float(sp[0]))
+		var h: float = sp[1]
+		var off := b * Vector3(float(sp[2]), 0, 0.04)
+		var w := 0.075
+		var rows: Array = []
+		for i in 5:
+			var t := float(i) / 4.0
+			var half := w * (1.0 - t) * 0.5 + 0.003
+			var bend := t * t * 0.16
+			rows.append([b * Vector3(-half, t * h, bend) + off, b * Vector3(half, t * h, bend) + off, t])
+		for i in 4:
+			var a: Array = rows[i]
+			var c: Array = rows[i + 1]
+			for v in [[a[0], 0.0, a[2]], [a[1], 1.0, a[2]], [c[0], 0.0, c[2]], [a[1], 1.0, a[2]], [c[1], 1.0, c[2]], [c[0], 0.0, c[2]]]:
+				st.set_normal(Vector3.UP)
+				st.set_uv(Vector2(v[1], v[2]))
+				st.add_vertex(v[0])
 	return st.commit()
 
 
@@ -122,6 +132,10 @@ func _build_patch(k: Vector2i) -> MultiMeshInstance3D:
 	rng.seed = hash(k) ^ 0x5eed
 	var xforms: Array = []
 	var cols: Array = []
+	var pl := GameData.ground_layer(ox + PATCH * 0.5, oz + PATCH * 0.5)
+	var paved := pl > 0.6 and pl < 0.7
+	if paved:
+		n = int(n * 0.12) + 1
 	for i in n:
 		var x := ox + rng.randf() * PATCH
 		var z := oz + rng.randf() * PATCH
@@ -131,13 +145,14 @@ func _build_patch(k: Vector2i) -> MultiMeshInstance3D:
 		var slope := absf(GameData.height(x + 0.8, z) - y) + absf(GameData.height(x, z + 0.8) - y)
 		if slope > 0.9:
 			continue
+
 		var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.7, 1.5))
 		b = b.rotated(Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized(), rng.randf_range(0.0, 0.25))
 		xforms.append(Transform3D(b, Vector3(x, y - 0.03, z)))
 		var gc := GameData.ground_color(x, z)
 		if tint.size() == 3:
 			gc = gc.lerp(Color(tint[0], tint[1], tint[2]), 0.5)
-		cols.append(gc.lightened(rng.randf_range(0.0, 0.2)))
+		cols.append(gc.lightened(rng.randf_range(0.0, 0.15)).darkened(rng.randf_range(0.0, 0.12)))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true

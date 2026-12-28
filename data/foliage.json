@@ -1,11 +1,11 @@
 {
   "_note": "Grass blades per 12 m patch by biome (0 = none); grass_tint blends 50 % into the district ground colour for blades; sway = metres of canopy travel per scatter material.",
   "grass_per_patch": {
-    "jungle": 400,
-    "swamp": 260,
-    "plaza": 70,
-    "city": 30,
-    "volcanic": 20
+    "jungle": 560,
+    "swamp": 360,
+    "plaza": 220,
+    "city": 60,
+    "volcanic": 30
   },
   "sway": {
     "leaf": 0.14,

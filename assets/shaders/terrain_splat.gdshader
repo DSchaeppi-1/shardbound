@@ -82,7 +82,7 @@ void fragment() {
 		float clum = max(dot(COLOR.rgb, vec3(0.333)), 0.05);
 		vec3 hue = COLOR.rgb / clum;
 		hue = mix(vec3(1.0), hue, 1.25);                   // push the district hue
-		gr = mix(gr, vec3(gl) * hue * 0.8, 0.7 * (1.0 - patches * 0.5)) * 0.82;   // lush, district-tinted grass
+		gr = mix(gr, vec3(gl) * hue * 0.8, 0.7 * (1.0 - patches * 0.5)) * 0.66;   // lush, district-tinted grass
 		col += gr * w_grass;
 		nm += texture(grass_normal, guv).rgb * w_grass;
 		rough += 0.92 * w_grass;

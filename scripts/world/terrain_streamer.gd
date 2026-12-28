@@ -277,15 +277,9 @@ func _build_shared_meshes() -> void:
 	var trunk := CylinderMesh.new()
 	trunk.top_radius = 0.25; trunk.bottom_radius = 0.4; trunk.height = 6.0
 	_meshes["trunk"] = trunk
-	var canopy := SphereMesh.new()
-	canopy.radius = 2.6; canopy.height = 4.2
-	_meshes["canopy"] = canopy
-	var palm := SphereMesh.new()
-	palm.radius = 3.4; palm.height = 2.0
-	_meshes["palm"] = palm
-	var bush := SphereMesh.new()
-	bush.radius = 0.9; bush.height = 1.2
-	_meshes["bush"] = bush
+	_meshes["canopy"] = lumpy_crown(2.6, 2.1, 7, 11)
+	_meshes["palm"] = lumpy_crown(3.4, 1.0, 8, 23)
+	_meshes["bush"] = lumpy_crown(0.9, 0.6, 5, 37)
 	var rock := SphereMesh.new()
 	rock.radius = 1.1; rock.height = 1.4; rock.radial_segments = 7; rock.rings = 4
 	_meshes["rock"] = rock
@@ -329,6 +323,54 @@ func _build_shared_meshes() -> void:
 	cm.emission_energy_multiplier = 1.5
 	cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_mats["crystal"] = cm
+
+
+## A tree crown made of `lumps` noise-displaced, overlapping spheres merged into
+## one mesh (fits roughly inside radius r, half-height hh). Vertex colour red
+## bakes crown occlusion: dark underneath and in the core, bright on top.
+static func lumpy_crown(r: float, hh: float, lumps: int, seed_v: int) -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	var noise := FastNoiseLite.new()
+	noise.seed = seed_v
+	noise.frequency = 1.6 / r
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var sph := SphereMesh.new()
+	sph.radial_segments = 14
+	sph.rings = 7
+	var base: Array = sph.get_mesh_arrays()
+	var bv: PackedVector3Array = base[Mesh.ARRAY_VERTEX]
+	var bi: PackedInt32Array = base[Mesh.ARRAY_INDEX]
+	for l in lumps:
+		var centre := Vector3.ZERO
+		var lr := r * 0.62
+		if l > 0:
+			var a := TAU * float(l) / float(lumps - 1) + rng.randf_range(-0.3, 0.3)
+			var rad := r * rng.randf_range(0.38, 0.55)
+			centre = Vector3(cos(a) * rad, rng.randf_range(-0.35, 0.25) * hh, sin(a) * rad)
+			lr = r * rng.randf_range(0.42, 0.55)
+		else:
+			centre.y = hh * 0.25
+		var squash := hh / r * 1.25
+		var verts := PackedVector3Array()
+		for v in bv:
+			var dir := v.normalized()
+			var p := centre + Vector3(dir.x * lr, dir.y * lr * squash, dir.z * lr)
+			p += dir * noise.get_noise_3dv(p) * lr * 0.35
+			verts.append(p)
+		for k in range(0, bi.size(), 3):
+			for t in 3:
+				var p: Vector3 = verts[bi[k + t]]
+				var n := (p - centre).normalized()
+				var up := clampf((p.y + hh) / (2.0 * hh), 0.0, 1.0)
+				var outer := clampf(Vector2(p.x, p.z).length() / r, 0.0, 1.0)
+				var occl := clampf(0.25 + up * 0.55 + outer * 0.35, 0.0, 1.0)
+				st.set_color(Color(occl, 0, 0))
+				st.set_normal(n)
+				st.add_vertex(p)
+	st.index()
+	return st.commit()
 
 
 ## Triplanar albedo+normal material from a Poly Haven 1K set ("<base>_diff_1k.jpg"
