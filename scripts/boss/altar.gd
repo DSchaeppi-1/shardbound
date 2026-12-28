@@ -69,6 +69,10 @@ func setup(g: Dictionary) -> void:
 	l.text += "\n" + arena.title()
 
 
+func interact_label() -> String:
+	return "Guardian altar: offer a sigil"
+
+
 func interact(_player: Node) -> void:
 	var bdef: Dictionary = GameData.bosses[guild["boss"]]
 	var sigil: String = bdef["summon_item"]

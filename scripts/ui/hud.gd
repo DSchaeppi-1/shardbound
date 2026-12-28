@@ -24,6 +24,9 @@ var quest_tracker: Label
 var boss_box: VBoxContainer
 var boss_bar: ProgressBar
 var status_panel: PanelContainer
+var prompt_box: PanelContainer
+var prompt_label: Label
+var _prompt_t := 0.0
 var icons: Dictionary = {}
 var value_labels: Dictionary = {}
 var health_trail: ProgressBar
@@ -152,6 +155,32 @@ func _build() -> void:
 		row.add_child(holder)
 		stats.add_child(row)
 		bars[k[0]] = b
+	# Interaction prompt: "[E] <verb>" pill just under the crosshair.
+	prompt_box = PanelContainer.new()
+	prompt_box.name = "InteractPrompt"
+	prompt_box.set_anchors_preset(Control.PRESET_CENTER)
+	prompt_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	prompt_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	prompt_box.add_theme_stylebox_override("panel", UITheme.box(Color(0.04, 0.05, 0.07, 0.78), Color(UITheme.ACCENT, 0.5), 1, 14, 6))
+	prompt_box.visible = false
+	var prow := HBoxContainer.new()
+	prow.add_theme_constant_override("separation", 8)
+	prompt_box.add_child(prow)
+	var key := Label.new()
+	key.text = "E"
+	key.add_theme_font_size_override("font_size", 13)
+	key.add_theme_color_override("font_color", Color(0.05, 0.05, 0.07))
+	key.add_theme_constant_override("outline_size", 0)
+	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	key.custom_minimum_size = Vector2(22, 20)
+	var ks := UITheme.box(UITheme.ACCENT, Color(1, 1, 1, 0.6), 1, 4, 2)
+	key.add_theme_stylebox_override("normal", ks)
+	prow.add_child(key)
+	prompt_label = _label("", 15, Color(1, 1, 1))
+	prow.add_child(prompt_label)
+	root.add_child(prompt_box)
+	prompt_box.offset_top = 40.0
+	prompt_box.offset_bottom = 70.0
 	# District banner.
 	district_label = _label("", 34, Color(1, 1, 1))
 	district_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
@@ -253,6 +282,24 @@ func _update_trail(dt: float) -> void:
 	health_trail.value = maxf(hp, health_trail.value - maxf(GameState.max_health * 0.6, (health_trail.value - hp) * 4.0) * dt)
 
 
+## Refresh the E prompt ~8x a second (the target scan walks two groups).
+func _update_prompt(dt: float) -> void:
+	if prompt_box == null:
+		return
+	_prompt_t -= dt
+	if _prompt_t > 0.0:
+		return
+	_prompt_t = 0.12
+	var pl := get_tree().get_first_node_in_group("player")
+	var txt: String = pl.interact_prompt() if pl and pl.has_method("interact_prompt") and not (panel and panel.visible) else ""
+	prompt_box.visible = txt != ""
+	if txt != "" and prompt_label.text != txt:
+		prompt_label.text = txt
+		var w := prompt_box.get_combined_minimum_size().x
+		prompt_box.offset_left = -w * 0.5
+		prompt_box.offset_right = w * 0.5
+
+
 func _process(dt: float) -> void:
 	if hurt_rect:
 		hurt_strength = move_toward(hurt_strength, 0.0, dt * 1.8)
@@ -261,6 +308,7 @@ func _process(dt: float) -> void:
 	bars["health"].max_value = GameState.max_health
 	bars["health"].value = GameState.health
 	_update_trail(dt)
+	_update_prompt(dt)
 	bars["food"].value = GameState.food
 	bars["mana"].max_value = GameState.max_mana()
 	bars["mana"].value = GameState.mana

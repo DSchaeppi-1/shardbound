@@ -112,6 +112,10 @@ func refresh() -> void:
 		marker.text = ""
 
 
+func interact_label() -> String:
+	return "Talk to %s" % guild.get("npc", "the envoy")
+
+
 func interact(_player: Node) -> void:
 	var hud := get_tree().get_first_node_in_group("hud")
 	if hud:

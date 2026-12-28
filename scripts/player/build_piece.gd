@@ -256,6 +256,19 @@ func is_trough() -> bool:
 
 
 ## E on a trough: deposit every tame-edible food from the player's inventory.
+## Prompt text for E ("" = nothing to do here).
+func interact_label() -> String:
+	if is_ward():
+		return "Charge the ward stone"
+	if _pivot != null:
+		return "Close" if is_open else "Open"
+	if is_storage():
+		return "Open storage"
+	if is_trough():
+		return "Stock the trough"
+	return ""
+
+
 func interact(_player: Node) -> void:
 	if is_ward():
 		ward_charge_from_player()

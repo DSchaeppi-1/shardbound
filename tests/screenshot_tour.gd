@@ -307,7 +307,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	if only.split(",").has("npc"):
 		var npc: Node3D = main.npcs[1]
 		var nfwd: Vector3 = npc.global_transform.basis.z
-		var nfrom: Vector3 = npc.global_position - nfwd * 5.0
+		var nfrom: Vector3 = npc.global_position - nfwd * 3.5   # inside E reach so the "Talk to" prompt shows
 		nfrom.y = GameData.height(nfrom.x, nfrom.z) + 1.0
 		main.streamer.ensure_loaded(nfrom)
 		p.global_position = nfrom

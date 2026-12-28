@@ -1562,6 +1562,16 @@ func run(m: Node) -> void:
 		if lsn.element == "verdance":
 			spring = lsn
 			break
+	var ip_keep: Vector3 = p.global_position
+	p.global_position = spring.global_position + Vector3(1.5, 0.5, 0)
+	var ip_txt: String = p.interact_prompt()
+	main.hud._prompt_t = 0.0
+	await frames(3)
+	var ip_vis: bool = main.hud.prompt_box.visible and main.hud.prompt_label.text == ip_txt
+	p.global_position = ip_keep
+	main.hud._prompt_t = 0.0
+	await frames(3)
+	check(ip_txt.begins_with("Channel the") and ip_vis and (p.interact_prompt() == "" or p.interact_prompt() != ip_txt), "E prompt names the action in reach (\"%s\") and hides out of reach" % ip_txt)
 	GameState.mana = 3.0
 	var att0 := float(GameState.attunement.get("verdance", 0.0))
 	spring.interact(p)

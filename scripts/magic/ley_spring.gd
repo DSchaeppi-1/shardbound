@@ -131,6 +131,11 @@ func display_name() -> String:
 
 
 ## Channel the spring: full mana and a step of attunement, then it recharges.
+## Text for the HUD interaction prompt.
+func interact_label() -> String:
+	return ("Channel the " + display_name()) if charge >= 1.0 else (display_name() + " (gathering power)")
+
+
 func interact(_player: Node) -> void:
 	if charge < 1.0:
 		Events.say("The %s is spent; its power gathers again (%d s)" % [display_name(), int((1.0 - charge) * RECHARGE)])

@@ -80,6 +80,10 @@ func setup(bid: String, items: Dictionary, tint: Color) -> void:
 	add_child(cs)
 
 
+func interact_label() -> String:
+	return "Open the Guardian Cache"
+
+
 func interact(_player: Node) -> void:
 	var n := 0
 	for id in contents:
