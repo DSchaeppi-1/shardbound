@@ -2145,13 +2145,13 @@ func run(m: Node) -> void:
 	GameState.districts_seen.clear()
 	main.intro.play(GameData.guilds[2])
 	await frames(10)
-	var di_on: bool = main.intro.active and get_viewport().get_camera_3d() == main.intro.cam and not p.is_physics_processing()
+	var di_on: bool = main.intro.active and get_viewport().get_camera_3d() == main.intro.cam and not p.is_physics_processing() and main.intro.bars.visible and not main.hud.status_panel.visible
 	var di_ev := InputEventKey.new()
 	di_ev.pressed = true
 	di_ev.physical_keycode = KEY_SPACE
 	main.intro._unhandled_input(di_ev)
 	await frames(2)
-	check(di_on and not main.intro.active and get_viewport().get_camera_3d() == p.camera and p.is_physics_processing() and GameState.districts_seen.has(GameData.guilds[2]["id"]), "first visit to a district plays a skippable fly-over with its name card; remembered")
+	check(di_on and not main.intro.active and main.hud.status_panel.visible and get_viewport().get_camera_3d() == p.camera and p.is_physics_processing() and GameState.districts_seen.has(GameData.guilds[2]["id"]), "first visit to a district plays a skippable fly-over with its name card; remembered")
 	GameState.districts_seen = di_seen
 	# Weather fronts you can see coming
 	var wf: Node = main.weather
