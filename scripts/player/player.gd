@@ -615,6 +615,8 @@ func interact() -> void:
 				Events.say("You have no food it will eat")
 			else:
 				c.feed(food)
+		elif c.tamed and c.wants_care:
+			c.give_care()
 		elif c.tamed and c.def.get("rideable", false) and c.maturity >= 1.0:
 			mount(c)
 		elif c.tamed:

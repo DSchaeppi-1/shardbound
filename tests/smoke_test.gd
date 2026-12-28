@@ -1677,6 +1677,13 @@ func run(m: Node) -> void:
 	et_copy.setup("ridgeback_saurid", 5, etb.to_save())
 	check(et_copy.element_touch == etb.element_touch and et_copy.body._mat.emission_enabled, "element touch survives save/load")
 	et_copy.free()
+	etb.maturity = 0.2
+	etb._care_t = 0.01
+	etb._tick_breeding(0.1)
+	var im_hp: float = etb.max_hp
+	var im_dmg: float = etb.stat("damage")
+	check(etb.wants_care and etb.give_care() and etb.imprint > 0.19 and etb.max_hp > im_hp and etb.stat("damage") > im_dmg, "babies want attention; caring imprints them (+hp, +damage)")
+	check(not etb.give_care(), "one cuddle per request")
 	var gf_foe := Creature.new()
 	gf_foe.setup("thornmaw", 5)
 	main.spawner.add_child(gf_foe)

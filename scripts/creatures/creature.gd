@@ -98,14 +98,14 @@ func setup(id: String, lvl: int, data: Dictionary = {}) -> void:
 
 
 func _recalc() -> void:
-	max_hp = float(def.get("hp", 100)) * (1.0 + 0.05 * points["hp"])
+	max_hp = float(def.get("hp", 100)) * (1.0 + 0.05 * points["hp"]) * (1.0 + IMPRINT_BONUS * imprint)
 	max_torpor = float(def.get("torpor", 100)) * (1.0 + 0.04 * (level - 1))
 	taming_needed = 40.0 + level * 6.0
 
 
 func stat(s: String) -> float:
 	match s:
-		"damage": return float(def.get("damage", 10)) * (1.0 + 0.05 * points["damage"]) * maxf(maturity, 0.3)
+		"damage": return float(def.get("damage", 10)) * (1.0 + 0.05 * points["damage"]) * maxf(maturity, 0.3) * (1.0 + IMPRINT_BONUS * imprint)
 		"speed": return float(def.get("speed", 6)) * (1.0 + 0.02 * points["speed"]) * (load_speed_mult() if not inventory.is_empty() else 1.0)
 		"carry": return float(def.get("carry", 100)) * (1.0 + 0.05 * points["carry"])
 	return max_hp
@@ -169,6 +169,8 @@ func _update_label() -> void:
 		tags.append("Following" if state == State.FOLLOW else "Staying")
 		if breeding_enabled: tags.append("Breeding")
 		if maturity < 1.0: tags.append("Baby %d%%" % int(maturity * 100))
+		if imprint > 0.0: tags.append("Imprint %d%%" % int(imprint * 100))
+		if wants_care: tags.append("WANTS ATTENTION (E)")
 		if gestation >= 0.0: tags.append("Pregnant")
 		if saddled: tags.append("Saddled")
 		if owned_by_me: tags.append("Yours")
@@ -1060,9 +1062,40 @@ func load_speed_mult() -> float:
 
 # ------------------------------------------------------------------ breeding
 
+# ------------------------------------------------------------------ imprinting
+
+const IMPRINT_BONUS := 0.3          # +30 % hp and damage at full imprint
+const IMPRINT_STEP := 0.2
+const CARE_INTERVAL := 90.0         # seconds between a baby's requests for attention
+var imprint := 0.0                  # 0..1, raised by caring for the baby
+var wants_care := false
+var _care_t := CARE_INTERVAL
+
+
+## E on a baby that wants attention: cuddle it - imprint +20 %.
+func give_care() -> bool:
+	if not wants_care or maturity >= 1.0:
+		return false
+	wants_care = false
+	_care_t = CARE_INTERVAL
+	imprint = minf(1.0, imprint + IMPRINT_STEP)
+	var old := max_hp
+	_recalc()
+	hp = minf(max_hp, hp + (max_hp - old))
+	FX.play("heart", global_position + Vector3.UP * 1.5, 0.8)
+	Events.say("You care for %s - imprint %d%%" % [display_name(), int(imprint * 100.0)])
+	_update_label()
+	return true
+
+
 func _tick_breeding(dt: float) -> void:
 	if not tamed:
 		return
+	if maturity < 1.0 and not wants_care and imprint < 1.0:
+		_care_t -= dt
+		if _care_t <= 0.0:
+			wants_care = true
+			_update_label()
 	if maturity < 1.0:
 		maturity = minf(1.0, maturity + dt / MATURATION * GameState.walker_bonus("breeding_speed"))
 		_apply_maturity_scale()
@@ -1143,7 +1176,7 @@ func to_save() -> Dictionary:
 	return {"species": species_id, "level": level, "points": points, "mutations": mutations,
 		"color_shift": color_shift, "male": male, "nickname": nickname, "hp": hp, "tamed": tamed,
 		"maturity": maturity, "owner_name": owner_name, "food": food, "saddled": saddled, "mount_stamina": mount_stamina, "inventory": inventory, "state": state, "breeding": breeding_enabled,
-		"element_touch": element_touch, "guard_post": [guard_post.x, guard_post.y, guard_post.z] if guard_post != Vector3.INF else [], "pos": [global_position.x, global_position.y, global_position.z]}
+		"element_touch": element_touch, "imprint": imprint, "guard_post": [guard_post.x, guard_post.y, guard_post.z] if guard_post != Vector3.INF else [], "pos": [global_position.x, global_position.y, global_position.z]}
 
 
 func _apply_save(d: Dictionary) -> void:
@@ -1163,6 +1196,7 @@ func _apply_save(d: Dictionary) -> void:
 		inventory[k] = int(d["inventory"][k])
 	breeding_enabled = bool(d.get("breeding", false))
 	element_touch = str(d.get("element_touch", ""))
+	imprint = float(d.get("imprint", 0.0))
 	var gp: Array = d.get("guard_post", [])
 	if gp.size() == 3:
 		guard_post = Vector3(gp[0], gp[1], gp[2])
