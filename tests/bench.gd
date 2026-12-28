@@ -24,7 +24,8 @@ func run(m: Node, out_path: String) -> void:
 		pos.y = GameData.height(pos.x, pos.z) + 2.0
 		main.streamer.ensure_loaded(pos)
 		p.global_position = pos
-		for i in SETTLE:
+		# The first spot also absorbs start-up streaming: settle it longer.
+		for i in (SETTLE * 2 if s == spots[0] else SETTLE):
 			await get_tree().process_frame
 		var proc := 0.0
 		var phys := 0.0

@@ -7,9 +7,16 @@ var marker: Label3D
 var body: Node3D = null
 
 
+var _anim_skip := 0.0
+
+
 func _process(dt: float) -> void:
-	if body:
-		body.animate(dt, 0.0, true)
+	if body == null:
+		return
+	var cam := get_viewport().get_camera_3d()
+	if cam and cam.global_position.distance_to(global_position) > 70.0:
+		return      # nobody close enough to see it breathe
+	body.animate(dt, 0.0, true)
 
 
 func setup(g: Dictionary) -> void:

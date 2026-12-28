@@ -69,3 +69,16 @@ A frame-by-frame trace at the plaza shows the heavy frames (15-48 ms) are all in
 ~3.5 s (initial chunk + denser grass streaming, behind the title screen in a real start); after
 that process time is 1-3 ms. The far terrain + skyline worker finishes in under a second. The
 bench's 420-frame settle is now too short for the plaza spot - raise it before comparing again.
+
+### S29 end of session (plaza settle doubled in tests/bench.gd; NPC rigs animate only within 70 m, far ley springs skip their pulse)
+
+| Spot | process ms avg (worst) |
+|---|---|
+| plaza | 2.29 (3.18) |
+| city_azure | 3.29 (3.61) |
+| jungle_thornwild | 2.84 (2.87) |
+| volcanic_cinder | 2.46 (2.48) |
+| city walk | 6.94 avg, 20.4 worst, **2** frames over 16.7 ms (chunk streaming; was 0-1) |
+
+Next perf work: the city-walk spikes are new chunk stages (facade buildings + citizens near the
+player); split the city block build into its own stage if they persist.
