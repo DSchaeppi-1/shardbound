@@ -13,7 +13,8 @@ uniform sampler2D wave_b : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform float wave_scale = 0.06;
 uniform float wave_speed = 0.02;
 uniform float depth_fade = 3.5;
-uniform float foam_width = 0.55;
+uniform float foam_width = 0.3;
+uniform float murk = 0.0;            // 0 clear lake .. 1 opaque marsh (rough, dull, no caustics)
 uniform float caustic_light = 1.0;
 uniform float caustic_scale = 0.55;
 uniform float caustic_depth = 3.0;
@@ -72,7 +73,7 @@ void fragment() {
 	vec3 bed_w = (INV_VIEW_MATRIX * vec4(view_pos.xyz / view_pos.w, 1.0)).xyz;
 
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
-	vec3 col = mix(shallow_color, deep_color, deep);
+	vec3 col = mix(shallow_color, deep_color, max(deep, murk));
 	// Contact foam right at the bank plus bands that roll in from ~1.6 m of
 	// water thickness, broken up by the wave normals so they never look ruled.
 	float brk = na.r * 0.6 + nb.g * 0.4;
@@ -80,16 +81,19 @@ void fragment() {
 	float band_zone = 1.0 - smoothstep(0.3, 2.2, thickness);
 	float band = sin(thickness * 7.0 - TIME * 1.6 + brk * 4.0);
 	band = smoothstep(0.72, 0.95, band) * band_zone * smoothstep(0.35, 0.6, brk + 0.15);
-	float foam = clamp(contact * (0.55 + 0.3 * brk) + band * 0.55, 0.0, 1.0);
+	// Capped so a marsh that is shallow everywhere doesn't turn white.
+	float foam = clamp(contact * (0.45 + 0.25 * brk) + band * 0.45, 0.0, 0.7);
 	// Caustics on the bed, strongest in shallow water, refracted by the waves.
 	vec2 cp = bed_w.xz * caustic_scale + (na.rg - 0.5) * 0.6;
 	float cau = caustic(cp, TIME * 0.9) * 0.65 + caustic(cp * 1.7 + 3.1, TIME * 1.3) * 0.35;
-	float shallow = 1.0 - smoothstep(0.05, caustic_depth, thickness);
+	// Peak between ~0.4 m and caustic_depth: in a marsh that is a few cm deep
+	// everywhere they would just wash the surface out.
+	float shallow = (1.0 - murk) * smoothstep(0.1, 0.5, thickness) * (1.0 - smoothstep(0.6, caustic_depth, thickness));
 	vec3 cau_col = vec3(0.85, 0.97, 0.9) * cau * shallow * caustic_light * (1.0 - foam);
-	ALBEDO = mix(col, vec3(0.92), foam) + fres * 0.08 + cau_col * 0.5;
-	EMISSION = cau_col * 0.35;
-	ALPHA = clamp(mix(0.5, 0.92, deep) + foam * 0.35, 0.0, 1.0);
-	ROUGHNESS = 0.06;
+	ALBEDO = mix(col, vec3(0.92), foam) + fres * 0.08 + cau_col * 0.4;
+	EMISSION = cau_col * 0.2;
+	ALPHA = clamp(mix(mix(0.5, 0.97, murk), 0.95, deep) + foam * 0.35, 0.0, 1.0);   // murk hides the pale bed
+	ROUGHNESS = mix(0.06, 0.45, murk);
 	METALLIC = 0.0;
-	SPECULAR = 0.6;
+	SPECULAR = mix(0.6, 0.15, murk);
 }

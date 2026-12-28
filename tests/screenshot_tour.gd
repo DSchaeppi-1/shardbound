@@ -367,6 +367,40 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# M19 district props: frame the nearest placed prop in three districts.
+	if only.split(",").has("props"):
+		var pshots: Array = []
+		for pg in [5, 3, 4]:     # Cinderhorde, Rotbloom, Gilded Tally
+			var pc0: Vector3 = _dry(GameData.district_center(pg, 330.0))
+			pc0.y = GameData.height(pc0.x, pc0.z) + 1.0
+			main.streamer.ensure_loaded(pc0)
+			p.global_position = pc0
+			for i in 60:
+				await get_tree().process_frame
+			var best := Vector3.INF
+			for mmi in main.streamer.find_children("Props", "MultiMeshInstance3D", true, false):
+				var mm: MultiMesh = (mmi as MultiMeshInstance3D).multimesh
+				for j in mm.instance_count:
+					var wp: Vector3 = (mmi as Node3D).global_transform * mm.get_instance_transform(j).origin
+					if best == Vector3.INF or wp.distance_to(pc0) < best.distance_to(pc0):
+						best = wp
+			if best == Vector3.INF:
+				continue
+			var stand := best + Vector3(4.5, 0, 4.5)
+			stand.y = GameData.height(stand.x, stand.z) + 1.0
+			main.streamer.ensure_loaded(stand)
+			p.global_position = stand
+			var to := best - stand
+			p._yaw = atan2(-to.x, -to.z) + 0.25
+			p._pitch = -0.12
+			p.spring.spring_length = 3.0
+			for i in 40:
+				await get_tree().process_frame
+			var f := out_dir.path_join("props_%d.png" % pg)
+			get_viewport().get_texture().get_image().save_png(f)
+			pshots.append(f)
+		print("saved props ", pshots.size())
+		p.spring.spring_length = 6.0
 	# M19 guild outfits: all ten in two rows.
 	if only.split(",").has("outfits"):
 		var oc: Vector3 = Vector3(-14, 0, 112)

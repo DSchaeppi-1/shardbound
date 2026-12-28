@@ -1,6 +1,6 @@
 {
-  "_note": "Per-biome surface fluid. level = world Y of the surface; a chunk gets a surface when its terrain dips below it. kind water: wading slows the player; kind lava: burns (dps).",
+  "_note": "Per-biome surface fluid. level = world Y of the surface; a chunk gets a surface when its terrain dips below it. kind water: wading slows the player; kind lava: burns (dps). murk 0..1: dull, rough, opaque marsh water.",
   "jungle":   {"kind": "water", "level": -6.0, "color": [0.10, 0.32, 0.30]},
-  "swamp":    {"kind": "water", "level": -0.5, "color": [0.20, 0.26, 0.12]},
+  "swamp":    {"kind": "water", "level": -0.5, "color": [0.20, 0.26, 0.12], "murk": 0.7},
   "volcanic": {"kind": "lava",  "level": -5.0, "dps": 18.0}
 }
