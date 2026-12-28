@@ -40,13 +40,15 @@ var _mats: Dictionary = {}
 ## Build the rig in the given cloak colour.
 func build(cloak_color: Color) -> void:
 	_mats["cloak"] = _mat(cloak_color.darkened(0.18))
-	_mats["trim"] = _mat(cloak_color.darkened(0.45))
+	_mats["trim"] = _mat(cloak_color.darkened(0.55).lerp(Color(0.2, 0.18, 0.16), 0.35))
+	_mats["tunic"] = _mat(Color(0.68, 0.62, 0.52).lerp(cloak_color, 0.15))
 	_mats["skin"] = _mat(Color(0.85, 0.7, 0.58))
 	_mats["leather"] = _mat(Color(0.28, 0.2, 0.14))
 	_mats["metal"] = _mat(Color(0.62, 0.64, 0.68), 0.7, 0.35)
 	var SD := preload("res://scripts/fx/surface_detail.gd")
 	SD.apply(_mats["cloak"], "fabric", 6.0)
 	SD.apply(_mats["trim"], "fabric", 6.0)
+	SD.apply(_mats["tunic"], "fabric", 7.0)
 	SD.apply(_mats["skin"], "skin", 4.0)
 	SD.apply(_mats["leather"], "leather", 4.0)
 	_mats["wood"] = _mat(Color(0.45, 0.31, 0.18))
@@ -56,38 +58,69 @@ func build(cloak_color: Color) -> void:
 	glow.emission_energy_multiplier = 2.0
 	_mats["glow"] = glow
 
+	var eye := _mat(Color(0.05, 0.04, 0.04), 0.0, 0.1)
+	_mats["eye"] = eye
+
 	hips = _joint(self, Vector3(0, HIP_Y, 0), "Hips")
-	_part(hips, _box(Vector3(0.36, 0.16, 0.22)), "leather", Vector3(0, 0.02, 0))
-	# Tunic skirt around the hips.
-	_part(hips, _cyl(0.2, 0.27, 0.34), "cloak", Vector3(0, -0.1, 0))
+	_part(hips, _box(Vector3(0.34, 0.16, 0.21)), "leather", Vector3(0, 0.02, 0))
+	# Tunic skirt around the hips (flared) with a darker hem.
+	_part(hips, _cyl(0.19, 0.28, 0.38), "tunic", Vector3(0, -0.12, 0))
+	_part(hips, _cyl(0.28, 0.29, 0.05), "trim", Vector3(0, -0.3, 0))
 
 	spine = _joint(hips, Vector3(0, 0.08, 0), "Spine")
-	_part(spine, _capsule(0.19, 0.62), "cloak", Vector3(0, 0.3, 0))
-	_part(spine, _box(Vector3(0.4, 0.07, 0.24)), "leather", Vector3(0, 0.05, 0))      # belt
-	_part(spine, _sphere(0.055), "glow", Vector3(0, 0.36, 0.17))                       # rift spark sigil
-	_part(spine, _box(Vector3(0.5, 0.1, 0.26)), "trim", Vector3(0, 0.55, 0))            # shoulder mantle
+	_part(spine, _cyl(0.2, 0.17, 0.28), "tunic", Vector3(0, 0.14, 0))                  # waist
+	var chest := _part(spine, _capsule(0.2, 0.42), "tunic", Vector3(0, 0.4, 0.0))       # chest, broader at the shoulders
+	chest.scale = Vector3(1.25, 1.0, 0.92)
+	_part(spine, _box(Vector3(0.42, 0.075, 0.27)), "leather", Vector3(0, 0.03, 0))      # belt
+	_part(spine, _box(Vector3(0.09, 0.07, 0.03)), "metal", Vector3(0, 0.03, 0.14))      # buckle
+	_part(spine, _box(Vector3(0.12, 0.13, 0.08)), "leather", Vector3(0.17, -0.02, 0.1)) # pouch
+	var strap := _part(spine, _box(Vector3(0.06, 0.62, 0.02)), "leather", Vector3(0, 0.34, 0.185))
+	strap.rotation.z = 0.62                                                             # cross-body strap
+	var strap_b := _part(spine, _box(Vector3(0.06, 0.62, 0.02)), "leather", Vector3(0, 0.34, -0.17))
+	strap_b.rotation.z = -0.62
+	_part(spine, _sphere(0.05), "glow", Vector3(-0.08, 0.44, 0.2))                     # rift spark sigil on the strap
+	_part(spine, _box(Vector3(0.52, 0.09, 0.28)), "cloak", Vector3(0, 0.6, 0))           # mantle
 
 	head = _joint(spine, Vector3(0, 0.68, 0), "Head")
-	_part(head, _cyl(0.055, 0.06, 0.1), "skin", Vector3(0, 0.02, 0))                    # neck
-	_part(head, _sphere(0.14), "skin", Vector3(0, 0.17, 0.03))
-	_part(head, _sphere(0.155), "cloak", Vector3(0, 0.21, -0.065))                      # hood (behind the face)
-	_part(head, _box(Vector3(0.18, 0.035, 0.05)), "trim", Vector3(0, 0.27, 0.12))        # hood brim
+	_part(head, _cyl(0.055, 0.065, 0.1), "skin", Vector3(0, 0.02, 0))                   # neck
+	var face := _part(head, _sphere(0.13), "skin", Vector3(0, 0.17, 0.03))
+	face.scale = Vector3(0.95, 1.08, 1.0)
+	for ex in [-0.045, 0.045]:
+		_part(head, _sphere(0.018), "eye", Vector3(ex, 0.19, 0.145))
+	var hood := _part(head, _sphere(0.165), "cloak", Vector3(0, 0.21, -0.05))           # hood shell (open face)
+	hood.scale = Vector3(1.0, 1.05, 1.0)
+	var tip := _part(head, _cone(0.09, 0.22), "cloak", Vector3(0, 0.3, -0.16))         # hood point falling back
+	tip.rotation.x = -2.2
+	_part(head, _box(Vector3(0.24, 0.04, 0.06)), "trim", Vector3(0, 0.3, 0.1))          # hood brim
+	for hx in [-0.13, 0.13]:
+		_part(head, _box(Vector3(0.04, 0.22, 0.1)), "cloak", Vector3(hx, 0.17, 0.06))   # hood sides frame the face
 
-	cape = _joint(spine, Vector3(0, 0.58, -0.13), "Cape")
-	_part(cape, _box(Vector3(0.46, 0.9, 0.03)), "trim", Vector3(0, -0.45, 0))
+	cape = _joint(spine, Vector3(0, 0.6, -0.15), "Cape")
+	_part(cape, _box(Vector3(0.5, 0.55, 0.03)), "cloak", Vector3(0, -0.27, 0))
+	var cape_low := _joint(cape, Vector3(0, -0.53, 0), "CapeLow")
+	_part(cape_low, _box(Vector3(0.54, 0.5, 0.03)), "cloak", Vector3(0, -0.24, 0))
+	_part(cape_low, _box(Vector3(0.55, 0.05, 0.035)), "trim", Vector3(0, -0.48, 0))     # hem
+	cape.set_meta("low", cape_low)
 
 	for side in [-1, 1]:
 		var hip := _joint(hips, Vector3(0.11 * side, -0.04, 0), "Leg")
-		_part(hip, _capsule(0.075, 0.46), "leather", Vector3(0, -0.22, 0))
+		_part(hip, _capsule(0.08, 0.46), "leather", Vector3(0, -0.22, 0))
 		var knee := _joint(hip, Vector3(0, -0.44, 0), "Knee")
-		_part(knee, _capsule(0.065, 0.44), "leather", Vector3(0, -0.21, 0))
-		_part(knee, _box(Vector3(0.12, 0.09, 0.22)), "trim", Vector3(0, -0.43, 0.04))   # boot
+		_part(knee, _sphere(0.072), "trim", Vector3(0, 0.0, 0.03))                      # knee pad
+		_part(knee, _cyl(0.075, 0.068, 0.3), "leather", Vector3(0, -0.28, 0))              # tall boot shaft
+		_part(knee, _cyl(0.085, 0.085, 0.05), "leather", Vector3(0, -0.12, 0))          # boot cuff
+		_part(knee, _capsule(0.06, 0.2), "leather", Vector3(0, -0.08, 0))
+		var boot := _part(knee, _box(Vector3(0.12, 0.09, 0.24)), "leather", Vector3(0, -0.43, 0.05))
+		boot.rotation.x = 0.05
 		var sh := _joint(spine, Vector3(0.27 * side, 0.52, 0), "Arm")
-		_part(sh, _sphere(0.08), "trim", Vector3.ZERO)                                   # pauldron
-		_part(sh, _capsule(0.06, 0.32), "cloak", Vector3(0, -0.15, 0))
+		var pd := _part(sh, _sphere(0.095), "cloak", Vector3(0.01 * side, 0.02, 0))       # shoulder plate
+		pd.scale = Vector3(1.1, 0.75, 1.1)
+		_part(sh, _capsule(0.058, 0.32), "tunic", Vector3(0, -0.15, 0))
 		var el := _joint(sh, Vector3(0, -0.3, 0), "Elbow")
-		_part(el, _capsule(0.052, 0.28), "skin", Vector3(0, -0.13, 0))
-		_part(el, _sphere(0.055), "leather", Vector3(0, -0.29, 0))                      # glove
+		_part(el, _capsule(0.05, 0.26), "skin", Vector3(0, -0.12, 0))
+		_part(el, _cyl(0.062, 0.056, 0.13), "leather", Vector3(0, -0.16, 0))            # bracer
+		var hand := _part(el, _box(Vector3(0.075, 0.1, 0.085)), "leather", Vector3(0, -0.3, 0.01))   # glove
+		hand.rotation.x = 0.15
 		if side < 0:
 			leg_l = hip
 			knee_l = knee
@@ -234,6 +267,9 @@ func animate(dt: float, ground_speed: float, on_floor: bool, vertical_speed: flo
 	spine.scale = Vector3.ONE * (1.0 + sin(_breath) * 0.01)
 	hips.position.y = lerpf(hips.position.y, hip_y, k_rate)
 	cape.rotation.x = lerpf(cape.rotation.x, cape_x + sin(_breath * 2.3) * 0.03, clampf(dt * 6.0, 0.0, 1.0))
+	var cl: Node3D = cape.get_meta("low", null)
+	if cl:
+		cl.rotation.x = lerpf(cl.rotation.x, cape_x * 0.6 + sin(_breath * 3.1 + 1.0) * 0.06 * (0.3 + moving), clampf(dt * 4.0, 0.0, 1.0))
 	head.rotation.x = -spine.rotation.x * 0.6     # keep the gaze level
 
 

@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 262/262 smoke checks (268/268 on voxel build).
+**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 264/264 smoke checks (270/270 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "262 passed, 0 failed" (268 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "264 passed, 0 failed" (270 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "268 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "270 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -118,6 +118,20 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Footstep / slope QA: screenshot footstep puffs and creature feet on a slope (left over from M9 QA), fix what looks wrong
 - [ ] Title music + menu sounds: a title pad and hover/confirm sounds on all menu buttons; music volume slider affects it
 - [ ] Controller support: gamepad bindings for movement, camera, attack, abilities, interact and the menus (focus navigation)
+
+### Graphics pass (S29, owner asked for top-of-the-line visuals)
+Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y mesa-vulkan-drivers`, then
+`VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json xvfb-run -a godot --path . --rendering-driver vulkan -- --shots <dir> <spots>`
+(~1 min per shot; the OpenGL path hides SSAO/SSIL/SDFGI/volumetrics, so judge looks on Vulkan).
+- [x] Lighting: richer sky (horizon band, Mie glow, self-shadowed clouds, cirrus), warm 2.1 sun, soft PCSS shadows, 4 cascades, SSAO/SSIL/SSR/glow/fog tuning, AgX grading; Settings `quality` 0-3 (ultra = SDFGI + TAA)
+- [x] City facades shader (window bays, ledges, pilasters, shopfronts, glossy glass, random night windows)
+- [x] Terrain: 4 CC0 ground layers per biome (grass, mud, stony ash, cobbles) + macro variation
+- [x] Foliage: lumpy procedural crowns + leaf shading/backlight; 3-blade grass clumps; lumpy boulders
+- [x] Character surface detail (scales / chitin / feathers / fabric / leather normal maps, rim, SSS)
+- [x] Moonlight from the sky at night (was lighting from below the horizon), moon disc, calmer windows
+- [x] Lens post (vignette, edge fringing, sharpen, split-tone); plaza dressing (fountain + shard, waystones with banners, market, lamps, benches)
+- [x] Riftwalker model refinement: tapered chest/waist, pointed hood framing a face with eyes, linen tunic vs. coloured hood/cape/mantle, cross-body strap + sigil, buckle, pouch, bracers, gloves, tall boots, two-panel cape
+- [ ] Next ideas: distant mountain ring / world-edge vista, god rays through jungle canopy, swamp & volcanic dressing, water foam/caustics, imported CC0 character models if a host allows them (kenney.nl returns 403 to scripted downloads)
 
 ## Session log
 - **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots (tour hero invulnerable; tweak lighting in main.gd `_build_environment`).
