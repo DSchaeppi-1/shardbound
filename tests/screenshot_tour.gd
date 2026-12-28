@@ -785,6 +785,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	# Guild architecture: a street view, the first public hall and sundial court, a night view.
 	if only.contains("arch_azure"):          # or one view: arch_azure_hall, ..._night
 		await _arch_shots("arch_azure", 0, out_dir, only)
+	if only.contains("arch_skyforge"):
+		await _arch_shots("arch_skyforge", 2, out_dir, only)
 	# Story: a guardian's last words on screen, then the journal page.
 	if only.split(",").has("guardian_truth"):
 		var gt_saved := GameState.bosses_defeated.duplicate()
@@ -1021,10 +1023,12 @@ func _arch_shots(name: String, district: int, out_dir: String, only: String) -> 
 			continue
 		var sz: Vector3 = b.get_meta("nav_size")
 		var f: Transform3D = b.global_transform
-		var eye := f * Vector3(sz.x * 0.2, 0, sz.z * 0.5 + (22.0 if kind == "spire" else 8.5))
+		var eye := f * Vector3(sz.x * 0.2, 0, sz.z * 0.5 + (22.0 if sz.y > 20.0 else 8.5))
+		if kind == "crane":          # three-quarter view: beam, load and weight all show
+			eye = f * Vector3(sz.x * 0.5 + 15.0, 0, sz.z * 0.5 + 17.0)
 		eye.y = GameData.height(eye.x, eye.z) + 3.0
 		var look := f * Vector3(0, 0, sz.z * 0.5)
-		look.y = GameData.height(look.x, look.z) + (14.0 if kind == "spire" else 3.4)
+		look.y = GameData.height(look.x, look.z) + (14.0 if sz.y > 20.0 else 3.4)
 		# Only from open ground with a clear view (nothing overhead, nothing between).
 		var up := PhysicsRayQueryParameters3D.create(eye + Vector3.UP * 80.0, eye)
 		var ahead := PhysicsRayQueryParameters3D.create(eye, look.lerp(eye, 0.1))

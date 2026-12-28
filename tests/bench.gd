@@ -16,7 +16,7 @@ func run(m: Node, out_path: String) -> void:
 	var p: Node3D = main.player
 	GameState.max_health = 1e9
 	GameState.health = 1e9
-	var spots := [["plaza", Vector3(0, 0, 40)], ["city_azure", GameData.district_center(0, 300.0)],
+	var spots := [["plaza", Vector3(0, 0, 40)], ["city_azure", GameData.district_center(0, 300.0)], ["city_skyforge", GameData.district_center(2, 300.0)],
 		["jungle_thornwild", GameData.district_center(1, 420.0)], ["volcanic_cinder", GameData.district_center(5, 300.0)]]
 	var results := {}
 	for s in spots:

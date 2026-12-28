@@ -117,3 +117,12 @@ builds at least one. Next step: give city buildings (incl. the new architecture 
 own stage after scatter, so a chunk spreads over three budget slots. Steady-state process time is
 ~0.5-1.5 ms higher than S29's end; fur shells, motes, caustics and pillars are GPU-side and not
 measured here.
+
+### Skyforge architecture (2026-12-28, headless, old and new versions run alternately, 2 runs each)
+
+| | city_skyforge process avg | nodes | city walk avg | frames over 16.7 ms |
+|---|---|---|---|---|
+| before | 3.84 / 4.67 ms | ~10620 | 6.96 / 6.99 ms | 6 / 8 |
+| after | 4.30 / 3.77 ms | ~10890 | 6.91 / 6.93 ms | 1 / 2 |
+
+No difference beyond run-to-run noise (the city walk does not cross Skyforge). GPU cost is not measured.
