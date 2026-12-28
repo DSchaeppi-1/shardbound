@@ -535,6 +535,26 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		al.boss_alive = null
 		if al.arena:
 			al.arena.seal(false)
+	# Story: a guardian's last words on screen, then the journal page.
+	if only.split(",").has("guardian_truth"):
+		var gt_saved := GameState.bosses_defeated.duplicate()
+		GameState.bosses_defeated = {"the_arbiter": 1, "the_ledger_wraith": 1}
+		p.global_position = Vector3(6, GameData.height(6, 46) + 0.5, 46)
+		main.hud.show_guardian_truth("the_ledger_wraith")
+		var gt_t := Time.get_ticks_msec()
+		while main.hud.truth_card.modulate.a < 0.99 and Time.get_ticks_msec() - gt_t < 60000:
+			await get_tree().process_frame
+		for i in 3:          # let the fully faded-in frame reach the screen
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("guardian_truth.png"))
+		main.hud.truth_card.visible = false
+		main.hud.toggle_panel("quests")
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("guardian_journal.png"))
+		main.hud.close_panel()
+		GameState.bosses_defeated = gt_saved
+		print("saved guardian_truth")
 	# Player model close-up: the articulated Riftwalker mid-stride with a spear.
 	if only == "" or only.split(",").has("player_model"):
 		var pm := Vector3(6, 0, 46)

@@ -53,7 +53,7 @@ func _ready() -> void:
 	Events.inventory_changed.connect(_refresh_quests)
 	Events.district_entered.connect(_on_district)
 	Events.boss_spawned.connect(func(b): boss = b; boss_box.visible = true)
-	Events.boss_defeated.connect(func(_id): boss_box.visible = false; boss = null)
+	Events.boss_defeated.connect(_on_boss_defeated)
 
 
 func _label(text: String, size: int = 16, color: Color = Color.WHITE) -> Label:
@@ -430,6 +430,61 @@ func boss_title_hide() -> void:
 		tw.tween_callback(func(): title_card.visible = false)
 
 
+const TRUTH_TIME := 8.0
+var truth_card: PanelContainer = null
+var truth_text: Label = null
+var truth_speaker: Label = null
+var _truth_tween: Tween = null
+
+
+func _on_boss_defeated(id: String) -> void:
+	boss_box.visible = false
+	boss = null
+	show_guardian_truth(id)
+
+
+## The one true sentence a guardian speaks as it falls (data/lore.json),
+## centred for a few seconds; the journal keeps it (see _fill_quests).
+func show_guardian_truth(id: String) -> void:
+	var truth := str(GameData.lore_cfg.get("guardian_truths", {}).get(id, ""))
+	if truth == "":
+		return
+	if truth_card == null:
+		truth_card = PanelContainer.new()
+		truth_card.anchor_left = 0.2
+		truth_card.anchor_right = 0.8
+		truth_card.anchor_top = 0.26
+		truth_card.anchor_bottom = 0.26
+		truth_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# Dark backing: the arena behind can be any brightness.
+		var back := StyleBoxFlat.new()
+		back.bg_color = Color(0.03, 0.03, 0.05, 0.72)
+		back.set_corner_radius_all(6)
+		back.set_content_margin_all(18)
+		truth_card.add_theme_stylebox_override("panel", back)
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 8)
+		truth_text = _label("", 28, Color(0.96, 0.93, 0.85))
+		truth_text.autowrap_mode = TextServer.AUTOWRAP_WORD
+		truth_speaker = _label("", 18, Color(1.0, 0.82, 0.42))
+		for l: Label in [truth_text, truth_speaker]:
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			box.add_child(l)
+		truth_card.add_child(box)
+		add_child(truth_card)
+	truth_text.text = "\"%s\"" % truth
+	truth_speaker.text = str(GameData.bosses.get(id, {}).get("name", "Guardian"))
+	truth_card.visible = true
+	truth_card.modulate.a = 0.0
+	if _truth_tween:
+		_truth_tween.kill()
+	_truth_tween = create_tween()
+	_truth_tween.tween_property(truth_card, "modulate:a", 1.0, 0.8)
+	_truth_tween.tween_interval(TRUTH_TIME)
+	_truth_tween.tween_property(truth_card, "modulate:a", 0.0, 1.2)
+	_truth_tween.tween_callback(func(): truth_card.visible = false)
+
+
 ## Flash the screen edge toward `dir` (screen space, y down).
 func hurt_flash(dir: Vector2, amount: float = 1.0) -> void:
 	hurt_strength = clampf(maxf(hurt_strength, amount), 0.0, 1.0)
@@ -716,6 +771,15 @@ func _fill_quests() -> void:
 			ll.autowrap_mode = TextServer.AUTOWRAP_WORD
 			ll.custom_minimum_size = Vector2(600, 0)
 			panel_body.add_child(ll)
+	# Derived from the guardians beaten, so older saves get their pages too.
+	var truths: Dictionary = GameData.lore_cfg.get("guardian_truths", {})
+	var heard: Array = truths.keys().filter(func(id): return GameState.bosses_defeated.has(id))
+	panel_body.add_child(_label("\nLast words of the guardians (%d/%d)" % [heard.size(), truths.size()], 18, Color(1.0, 0.82, 0.42)))
+	for id in heard:
+		var tl := _label("%s\n   \"%s\"" % [GameData.bosses[id]["name"], truths[id]], 13, Color(0.96, 0.93, 0.85))
+		tl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		tl.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(tl)
 	panel_body.add_child(_label("\nGuild reputation", 18, Color(1, 0.9, 0.5)))
 	for g in GameData.guilds:
 		panel_body.add_child(_label("%s: %d%s" % [g["name"], int(GameState.reputation.get(g["id"], 0)),
