@@ -1752,6 +1752,7 @@ func run(m: Node) -> void:
 	GameState.current_slot = "slot1"
 	check(not GameState.has_save("slot3"), "save slots can be deleted")
 	main.start_title_camera()
+	check(Sound.music_name == "plaza", "the title plays the plaza music")
 	var tc_pos: Vector3 = main.title_cam.global_position
 	for i in 10:
 		await get_tree().process_frame
@@ -1762,6 +1763,7 @@ func run(m: Node) -> void:
 		if mc is Button:
 			tbtn += 1
 	var want_btn := 5 if GameState.latest_slot() != "" else 3     # continue + load only with a save
+	check(hud_m.menu_buttons_wired >= tbtn and Sound.has_sound("ui_hover") and Sound.has_sound("ui_confirm"), "menu buttons tick on hover and chime on confirm")
 	check(tbtn == want_btn, "title screen offers continue / new / load / settings / quit (%d/%d buttons)" % [tbtn, want_btn])
 	hud_m.title_page_new()
 	var slot_btns := 0

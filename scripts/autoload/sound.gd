@@ -397,6 +397,8 @@ func _build_all() -> void:
 	streams["build"] = _wav(_mix(_tone(0.22, 120.0, 18.0, "sine"), _env_noise(0.2, 22.0, 0.4, 700.0)), false)
 	streams["ui_click"] = _wav(_tone(0.05, 1400.0, 60.0, "sine"), false)
 	streams["ui_open"] = _wav(_sweep(0.14, 500.0, 900.0, 18.0, "sine", 0.35), false)
+	streams["ui_hover"] = _wav(_tone(0.04, 1900.0, 80.0, "sine"), false)
+	streams["ui_confirm"] = _wav(_mix(_tone(0.25, 660.0, 12.0, "sine"), _tone(0.25, 990.0, 14.0, "sine")), false)
 	streams["chime"] = _wav(_mix(_tone(0.6, 880.0, 5.0, "sine"), _tone(0.6, 1320.0, 6.0, "sine")), false)
 	streams["tame"] = _wav(_arp([523.0, 659.0, 784.0, 1046.0], 0.11, "tri"), false)
 	streams["level_up"] = _wav(_arp([392.0, 523.0, 659.0, 784.0, 1046.0], 0.1, "sine"), false)

@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 319/319 smoke checks (325/325 on voxel build).
+**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 321/321 smoke checks (327/327 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "319 passed, 0 failed" (325 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "321 passed, 0 failed" (327 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "325 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "327 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -116,7 +116,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Player hit feedback: Riftwalker flinch / stagger pose when hurt, a dodge-roll on a key (stamina, short i-frames) with its own animation (S29: Alt = roll, 20 stamina, 13 m/s for 0.42 s, 0.3 s i-frames, tuck-and-tumble pose; hits snap the torso back and fling the arms. 5 smoke checks)
 - [~] Weather VFX polish: rain streaks that follow the camera, puddle sheen on wet ground, snow accumulation tint, lightning flashes with delayed thunder (S29: lightning now draws a jagged emissive bolt + branch striking 80-260 m away with a 140 m strike light; thunder delayed by distance / 343 m/s and quieter with distance. 1 smoke check; the storm tour shot's cliff hides the bolt - not yet seen. Puddles / snow tint still open)
 - [ ] Footstep / slope QA: screenshot footstep puffs and creature feet on a slope (left over from M9 QA), fix what looks wrong
-- [ ] Title music + menu sounds: a title pad and hover/confirm sounds on all menu buttons; music volume slider affects it
+- [x] Title music + menu sounds: a title pad and hover/confirm sounds on all menu buttons; music volume slider affects it (S29: title plays the plaza pad on the Music bus; synthesised `ui_hover` tick + `ui_confirm` chime on every title / pause button (mouse hover and gamepad focus). 2 smoke checks. Not listened to)
 - [x] Controller support: gamepad bindings for movement, camera, attack, abilities, interact and the menus (focus navigation) (S29: `InputSetup.PAD_BUTTONS/PAD_AXES`: left stick move, right stick look (2.6 rad/s, sensitivity + invert apply), A jump, B dodge, X interact, Y summon, LB/RB spells, RT attack, LT sprint, D-pad eat / follow / artifact / build, Start pause, Back journal; title and pause menus focus their first button. 2 smoke checks. Not tested with a physical pad)
 
 ### M11 — Elemental mana (added S29; the core fantasy: the land's own power fuels magic)
