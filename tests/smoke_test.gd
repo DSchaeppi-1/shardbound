@@ -1573,6 +1573,8 @@ func run(m: Node) -> void:
 	GameState.grant_artifact("the_colossus_engine")
 	GameState.cycle_artifact()
 	check(GameState.equipped_artifact == "the_colossus_engine" and is_equal_approx(GameData.mana_cost("summon"), sum0 * 0.8), "cycling relics; the Cog makes spells cheaper")
+	p._update_relic(0.1)
+	check(p.relic != null and p.relic.mesh is TorusMesh, "the worn relic floats at your shoulder (the Cog is a ring)")
 	GameState.artifacts = art_saved
 	GameState.equipped_artifact = art_eq0
 
@@ -1707,6 +1709,30 @@ func run(m: Node) -> void:
 	p._pad_look(0.5)
 	Input.action_release("look_right")
 	check(p._yaw < yaw_pad - 0.3, "the right stick turns the camera")
+
+	# Guarding: a Stay tame defends its post
+	var gpost := p.global_position + Vector3(25, 0, 0)
+	gpost.y = GameData.height(gpost.x, gpost.z) + 0.5
+	var gtame := Creature.new()
+	gtame.setup("ridgeback_saurid", 10, {"tamed": true})
+	main.spawner.add_child(gtame)
+	gtame.global_position = gpost
+	gtame.state = Creature.State.FOLLOW
+	gtame.toggle_follow()
+	var gintr := Creature.new()
+	gintr.setup("thornmaw", 3)
+	main.spawner.add_child(gintr)
+	gintr.global_position = gpost + Vector3(8, 0, 0)
+	gintr.set_meta("raider", true)
+	gtame.bt_guard_post(18)
+	check(gtame.state == Creature.State.STAY and gtame.target == gintr, "a tame on Stay engages raiders near its post")
+	gintr.global_position = gpost + Vector3(60, 0, 0)
+	gtame.bt_guard_post(18)
+	check(gtame.target == null, "guards don't chase far from their post")
+	gtame.global_position = gpost + Vector3(10, 0, 0)
+	check(gtame._desired_velocity().dot(gpost - gtame.global_position) > 0.0, "then walk back to the post")
+	gintr.queue_free()
+	gtame.queue_free()
 
 	# Mana draughts
 	check(not GameData.recipe_for("mana_draught").is_empty() and str(GameData.recipe_for("mana_draught").get("station", "")) == "campfire", "mana draughts are brewed at a campfire from aether shards")
