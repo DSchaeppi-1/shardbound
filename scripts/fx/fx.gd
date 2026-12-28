@@ -684,6 +684,59 @@ func debris(where: Vector3, kind: String, scale: float = 1.0, radius: float = 0.
 	tree.create_timer(p.lifetime + 0.5).timeout.connect(p.queue_free)
 
 
+var pillars_made := 0
+
+
+static func rarity_color(rarity: String) -> Color:
+	var c: Array = GameData.loot.get("rarity_colors", {}).get(rarity, [1.0, 1.0, 1.0])
+	return Color(c[0], c[1], c[2])
+
+
+## A rarity-coloured column of light over a reward (parented to it, so it goes
+## when the reward does), with a glowing ground ring. Returns the pillar node.
+func loot_pillar(parent: Node3D, rarity: String, height: float = 36.0) -> Node3D:
+	pillars_made += 1
+	var col := rarity_color(rarity)
+	var root := Node3D.new()
+	root.name = "LootPillar"
+	root.set_meta("rarity", rarity)
+	parent.add_child(root)
+	var mi := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.22
+	cm.bottom_radius = 0.42
+	cm.height = height
+	cm.cap_top = false
+	cm.cap_bottom = false
+	cm.radial_segments = 16
+	mi.mesh = cm
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://assets/shaders/light_pillar.gdshader")
+	m.set_shader_parameter("tint", col)
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.position.y = height * 0.5
+	root.add_child(mi)
+	var ring := MeshInstance3D.new()
+	var rm := TorusMesh.new()
+	rm.inner_radius = 0.9
+	rm.outer_radius = 1.15
+	ring.mesh = rm
+	var rmat := StandardMaterial3D.new()
+	rmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rmat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	rmat.albedo_color = col * 0.9
+	ring.material_override = rmat
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ring.scale = Vector3(1.0, 0.15, 1.0)
+	ring.position.y = 0.06
+	root.add_child(ring)
+	var tw := ring.create_tween().set_loops()
+	tw.tween_property(ring, "scale", Vector3(1.25, 0.15, 1.25), 1.1).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(ring, "scale", Vector3(1.0, 0.15, 1.0), 1.1).set_trans(Tween.TRANS_SINE)
+	return root
+
+
 ## Small dust (or splash) burst at a foot. scale ~ creature size.
 func puff(where: Vector3, color: Color, scale: float = 1.0, splash: bool = false) -> void:
 	var tree := get_tree()

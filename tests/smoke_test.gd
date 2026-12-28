@@ -2001,6 +2001,17 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	# Loot pillars
+	var rs_un: Node3D = null
+	for rsn in main.ruins:
+		if not rsn.read:
+			rs_un = rsn
+			break
+	var lp_host := Node3D.new()
+	main.add_child(lp_host)
+	var lp: Node3D = FX.loot_pillar(lp_host, "legendary")
+	check(lp.get_meta("rarity") == "legendary" and FX.rarity_color("epic").b > 0.8 and (rs_un == null or (is_instance_valid(rs_un.pillar) and rs_un.pillar.get_meta("rarity") == "rare")), "rarity-coloured light pillars over guardian caches and unread memory stones")
+	lp_host.queue_free()
 	# Moon phases
 	var mp_keep: Array = [main.day_count, main.time_of_day]
 	main.day_count = 0
