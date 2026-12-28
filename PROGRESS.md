@@ -144,6 +144,7 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 - [x] City facades shader (window bays, ledges, pilasters, shopfronts, glossy glass, random night windows)
 - [x] Terrain: 4 CC0 ground layers per biome (grass, mud, stony ash, cobbles) + macro variation
 - [x] Foliage: lumpy procedural crowns + leaf shading/backlight; 3-blade grass clumps; lumpy boulders
+- [x] Guild quest-givers use the Riftwalker rig in guild colours (idle breathing) with a cloth banner on a pole (tour shot `npc`)
 - [x] Creature detail: hinged jaws with teeth that open on every bite (quads, bipeds), three-segment tapering tails whose sway ripples to the tip (club extras move to the tip), claws on every foot. 1 smoke check
 - [x] Character surface detail (scales / chitin / feathers / fabric / leather normal maps, rim, SSS)
 - [x] Moonlight from the sky at night (was lighting from below the horizon), moon disc, calmer windows

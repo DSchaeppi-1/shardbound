@@ -302,6 +302,23 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		print("saved spell")
 		Engine.time_scale = 1.0
 		main.time_of_day = 0.36
+	# Guild quest-giver with its banner.
+	if only.split(",").has("npc"):
+		var npc: Node3D = main.npcs[1]
+		var nfwd: Vector3 = npc.global_transform.basis.z
+		var nfrom: Vector3 = npc.global_position - nfwd * 5.0
+		nfrom.y = GameData.height(nfrom.x, nfrom.z) + 1.0
+		main.streamer.ensure_loaded(nfrom)
+		p.global_position = nfrom
+		var ton := npc.global_position - nfrom
+		p._yaw = atan2(-ton.x, -ton.z) + 0.5
+		p._pitch = -0.05
+		p.spring.spring_length = 2.5
+		for i in 40:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
+		print("saved npc")
+		p.spring.spring_length = 6.0
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0

@@ -4,6 +4,12 @@ extends StaticBody3D
 
 var guild: Dictionary = {}
 var marker: Label3D
+var body: Node3D = null
+
+
+func _process(dt: float) -> void:
+	if body:
+		body.animate(dt, 0.0, true)
 
 
 func setup(g: Dictionary) -> void:
@@ -12,43 +18,46 @@ func setup(g: Dictionary) -> void:
 	add_to_group("guild_npc")
 	collision_layer = 1
 	var t: Array = g["tint"]
-	var robe := StandardMaterial3D.new()
-	robe.albedo_color = Color(t[0], t[1], t[2]).darkened(0.2)
-	var bm := CapsuleMesh.new()
-	bm.radius = 0.42
-	bm.height = 1.9
-	var b := MeshInstance3D.new()
-	b.mesh = bm
-	b.material_override = robe
-	b.position.y = 0.95
-	add_child(b)
-	var hm := SphereMesh.new()
-	hm.radius = 0.24
-	hm.height = 0.48
-	var h := MeshInstance3D.new()
-	h.mesh = hm
-	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color(0.8, 0.66, 0.55)
-	h.material_override = skin
-	h.position.y = 2.05
-	add_child(h)
-	# Guild banner.
+	var col := Color(t[0], t[1], t[2])
+	# A Riftwalker-style rig in the guild's colours (idle, breathing).
+	body = preload("res://scripts/player/riftwalker_body.gd").new()
+	body.name = "Body"
+	add_child(body)
+	body.build(col.darkened(0.1))
+	body.scale = Vector3.ONE * 1.08
+	# Guild banner: a cloth banner on a pole (same shader as the plaza banners).
+	var metal := StandardMaterial3D.new()
+	metal.albedo_color = Color(0.2, 0.2, 0.22)
+	metal.metallic = 0.8
+	metal.roughness = 0.4
 	var pole := MeshInstance3D.new()
 	var pm := CylinderMesh.new()
-	pm.top_radius = 0.05; pm.bottom_radius = 0.05; pm.height = 4.0
+	pm.top_radius = 0.05; pm.bottom_radius = 0.07; pm.height = 4.2
 	pole.mesh = pm
-	pole.position = Vector3(1.2, 2.0, 0)
+	pole.material_override = metal
+	pole.position = Vector3(1.2, 2.1, 0)
 	add_child(pole)
+	var bar := MeshInstance3D.new()
+	var barm := CylinderMesh.new()
+	barm.top_radius = 0.035; barm.bottom_radius = 0.035; barm.height = 1.1
+	bar.mesh = barm
+	bar.material_override = metal
+	bar.position = Vector3(1.2, 4.1, 0.55)
+	bar.rotation.x = PI / 2
+	add_child(bar)
+	var q := QuadMesh.new()
+	q.size = Vector2(0.95, 1.9)
+	q.subdivide_width = 5
+	q.subdivide_depth = 10
+	var bmat := ShaderMaterial.new()
+	bmat.shader = load("res://assets/shaders/banner.gdshader")
+	bmat.set_shader_parameter("albedo", col)
+	bmat.set_shader_parameter("trim", col.lightened(0.55))
 	var flag := MeshInstance3D.new()
-	var fm := BoxMesh.new()
-	fm.size = Vector3(0.05, 1.4, 0.9)
-	flag.mesh = fm
-	var fmat := StandardMaterial3D.new()
-	fmat.albedo_color = Color(t[0], t[1], t[2])
-	fmat.emission_enabled = true
-	fmat.emission = Color(t[0], t[1], t[2]) * 0.4
-	flag.material_override = fmat
-	flag.position = Vector3(1.2, 3.2, 0.48)
+	flag.mesh = q
+	flag.material_override = bmat
+	flag.position = Vector3(1.22, 3.15, 0.55)
+	flag.rotation.y = PI / 2
 	add_child(flag)
 	var cs := CollisionShape3D.new()
 	var cap := CapsuleShape3D.new()
