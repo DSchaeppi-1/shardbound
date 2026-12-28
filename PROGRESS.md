@@ -162,7 +162,7 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 - [x] Undercroft glow: 30 bioluminescent mushroom clusters (emissive caps, pale stems, drifting spore motes, coloured lights), 14 of them packed around the arrival rift; underground ambient 0.06 -> 0.14 (voxel build, tour shot `undercroft`)
 - [x] Building tiers textured (CC0, world-triplanar): thatch roof, weathered planks, castle brick, metal plate, blue metal plate for aethersteel (building.json `texture` / `tex_scale`); tour shot `base` (framing could be better)
 - [x] Volcanic vents: cinder cones with glowing craters and lit smoke columns in half the volcanic chunks (tour shot `vent`)
-- [ ] Perf: city walk shows 1-3 frames over 16.7 ms per run since S29 (was 0) - profile frame by frame and split the culprit (docs/perf.md)
+- [x] Perf: city walk spikes fixed (grass yields to the streamer, per-patch grass colour, one chunk unload per frame) -> 0 frames over 16.7 ms, worst 15.05 ms (docs/perf.md)
 - [ ] Next ideas: god rays through jungle canopy, swamp dressing (mangrove roots, hanging moss),  water foam/caustics, imported CC0 character models if a host allows them (kenney.nl returns 403 to scripted downloads)
 
 ## Session log

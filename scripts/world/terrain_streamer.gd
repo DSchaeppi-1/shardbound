@@ -101,7 +101,16 @@ func is_loaded_at(p: Vector3) -> bool:
 	return _chunks.has(chunk_of(p))
 
 
+var last_usec := 0      # cost of the last frame's update (bench)
+
+
 func _process(_dt: float) -> void:
+	var t0 := Time.get_ticks_usec()
+	_process_inner(_dt)
+	last_usec = Time.get_ticks_usec() - t0
+
+
+func _process_inner(_dt: float) -> void:
 	if target == null:
 		return
 	var c := chunk_of(target.global_position)
@@ -137,11 +146,14 @@ func _process(_dt: float) -> void:
 			_mutex.unlock()
 			_build_chunk(key, h, true)
 			built += 1
-	# Unload far chunks.
-	for key in _chunks.keys():
-		if (key - c).length() > load_radius + 2:
-			_chunks[key].queue_free()
-			_chunks.erase(key)
+	# Unload far chunks - one per frame, and not on a frame that already built:
+	# freeing a city chunk's thousands of nodes is a frame spike of its own.
+	if built == 0:
+		for key in _chunks.keys():
+			if (key - c).length() > load_radius + 2:
+				_chunks[key].queue_free()
+				_chunks.erase(key)
+				break
 
 
 ## Synchronously make sure the chunk under a point exists (used at spawn).

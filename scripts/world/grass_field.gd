@@ -9,6 +9,9 @@ const RING := 3                 # patches each side of the player's patch
 const DATA := "res://data/foliage.json"
 
 var player: Node3D
+var streamer: Node = null          # terrain streamer (frame budget sharing)
+const STREAM_YIELD_USEC := 4000
+var yields := 0
 var density: Dictionary = {}    # biome -> blades per patch
 var tints: Dictionary = {}      # biome -> [r, g, b] blended into the ground colour
 var patches: Dictionary = {}    # Vector2i -> MultiMeshInstance3D
@@ -61,7 +64,16 @@ var _queue: Array = []            # Vector2i keys still to build, nearest first
 var max_built_per_frame := 0      # stat for the smoke test (queued builds only)
 
 
+var last_usec := 0      # cost of the last frame's update (bench)
+
+
 func _process(_dt: float) -> void:
+	var t0 := Time.get_ticks_usec()
+	_process_inner(_dt)
+	last_usec = Time.get_ticks_usec() - t0
+
+
+func _process_inner(_dt: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
 	visible = not bool(player.get("in_undercroft"))
@@ -74,6 +86,11 @@ func _process(_dt: float) -> void:
 		var jump := patches.is_empty() or absi(c.x - _center.x) > RING or absi(c.y - _center.y) > RING
 		_center = c
 		refresh(jump)
+	# Share the frame with terrain streaming: skip queued (non-urgent) patches on
+	# frames where the streamer already spent most of the budget.
+	if streamer and int(streamer.get("last_usec")) > STREAM_YIELD_USEC:
+		yields += 1
+		return
 	var t0 := Time.get_ticks_usec()
 	var n := 0
 	while not _queue.is_empty() and Time.get_ticks_usec() - t0 < FRAME_BUDGET_USEC:
@@ -132,6 +149,9 @@ func _build_patch(k: Vector2i) -> MultiMeshInstance3D:
 	rng.seed = hash(k) ^ 0x5eed
 	var xforms: Array = []
 	var cols: Array = []
+	var patch_col := GameData.ground_color(ox + PATCH * 0.5, oz + PATCH * 0.5)    # once per patch, not per blade
+	if tint.size() == 3:
+		patch_col = patch_col.lerp(Color(tint[0], tint[1], tint[2]), 0.5)
 	var pl := GameData.ground_layer(ox + PATCH * 0.5, oz + PATCH * 0.5)
 	var paved := pl > 0.6 and pl < 0.7
 	if paved:
@@ -149,9 +169,7 @@ func _build_patch(k: Vector2i) -> MultiMeshInstance3D:
 		var b := Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.7, 1.5))
 		b = b.rotated(Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized(), rng.randf_range(0.0, 0.25))
 		xforms.append(Transform3D(b, Vector3(x, y - 0.03, z)))
-		var gc := GameData.ground_color(x, z)
-		if tint.size() == 3:
-			gc = gc.lerp(Color(tint[0], tint[1], tint[2]), 0.5)
+		var gc := patch_col
 		cols.append(gc.lightened(rng.randf_range(0.0, 0.15)).darkened(rng.randf_range(0.0, 0.12)))
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D

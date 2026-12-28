@@ -70,6 +70,8 @@ func run(m: Node, out_path: String) -> void:
 		wworst = maxf(wworst, ft)
 		if ft > 16.7:
 			over += 1
+			print("BENCH spike %.1f ms: streamer %.1f grass %.1f citizens %.1f physics %.1f" % [ft, main.streamer.last_usec / 1000.0,
+				main.grass.last_usec / 1000.0, main.citizens.last_usec / 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0])
 	results["walk_city"] = {"frames": frames_n, "frame_ms_avg": snappedf(wsum / frames_n, 0.01), "frame_ms_worst": snappedf(wworst, 0.01), "frames_over_16ms": over}
 	print("BENCH walk_city ", JSON.stringify(results["walk_city"]))
 	var f := FileAccess.open(out_path, FileAccess.WRITE)
