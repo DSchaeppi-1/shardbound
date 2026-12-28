@@ -19,7 +19,7 @@ volcanic badlands.
 | ![ley spring](docs/screenshots/ley_spring.png) | ![vent](docs/screenshots/vent.png) |
 | ![citizens and ward](docs/screenshots/citizens.png) | ![creatures](docs/screenshots/creature_closeup.png) |
 
-*Everything is procedural geometry + CC0 textures (Poly Haven); screenshots are the Forward+ renderer.*
+*Everything is procedural geometry + CC0 textures (Poly Haven); screenshots are the Forward+ renderer.* Before / after the S29 graphics pass: [docs/screenshots/s29_before_after.jpg](docs/screenshots/s29_before_after.jpg)
 
 ## Run it
 1. Install **Godot 4.7.2** (standard build): https://godotengine.org/download/archive/4.7.2-stable/
