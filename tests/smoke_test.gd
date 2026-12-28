@@ -29,6 +29,12 @@ func run(m: Node) -> void:
 	main = m
 	print("=== Shardbound smoke test ===")
 	await frames(90)
+	# Physics frames can elapse in a burst on a slow start (the main thread waits
+	# for the audio loops), so also wait on real streaming progress (max 10 s).
+	var st_t0 := Time.get_ticks_msec()
+	while main.streamer.get_child_count() <= 5 and Time.get_ticks_msec() - st_t0 < 10000:
+		await get_tree().process_frame
+	await frames(30)
 	var p: Player = main.player
 	check(main.streamer.get_child_count() > 5, "terrain chunks streamed (%d)" % main.streamer.get_child_count())
 	var gy := GameData.height(p.global_position.x, p.global_position.z)
@@ -1211,6 +1217,19 @@ func run(m: Node) -> void:
 	idc.take_damage(1.0, 0.0, null)
 	check(grazed and night_ok and slept and idc.idle_action == "", "idle life: grazing lowers the head, sleepers lie down with eyes shut at night, a hit wakes them")
 	idc.queue_free()
+	# M19 roster batch 1: one new original creature per guild
+	var nr_ok := 0
+	for nid in ["writ_heron", "snare_stag", "crane_spider", "mourning_toad", "tally_magpie", "slag_tortoise", "canopy_ram", "echo_eel", "bell_ewe", "patchling"]:
+		var nrc := Creature.new()
+		nrc.setup(nid, 4)
+		var in_pool := false
+		for nrg in GameData.guilds:
+			if (nrg["creatures"] as Array).has(nid):
+				in_pool = true
+		if nrc.body.skin_base.r >= 0.0 and in_pool and nrc.max_hp > 0.0:
+			nr_ok += 1
+		nrc.free()
+	check(nr_ok == 10 and GameData.species.size() >= 23, "M19 roster: 10 new guild creatures build, skinned, each in its district's spawn pool (%d/10)" % nr_ok)
 	# M19 guild outfits on the envoys
 	var of_min := 999
 	var of_cols := {}
