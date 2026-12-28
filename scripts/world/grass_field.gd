@@ -5,6 +5,7 @@ extends Node3D
 ## blades skip water/lava, steep slopes, the Undercroft and arenas' edges.
 
 const PATCH := 12.0
+const GRID := 2.0                 # matches the terrain's vertex spacing
 const RING := 3                 # patches each side of the player's patch
 const DATA := "res://data/foliage.json"
 
@@ -159,13 +160,38 @@ func _build_patch(k: Vector2i) -> MultiMeshInstance3D:
 	var paved := pl > 0.6 and pl < 0.7
 	if paved:
 		n = int(n * 0.12) + 1
+	# Sample the patch once on the terrain's own 2 m vertex grid (7 x 7) and
+	# interpolate per blade - ~100 lookups instead of ~4 per blade. Cells with
+	# any wet corner still get the exact per-blade water check (shores).
+	var gn := int(PATCH / GRID) + 1
+	var hg := PackedFloat32Array()
+	hg.resize(gn * gn)
+	var wetg := PackedByteArray()
+	wetg.resize(gn * gn)
+	for gj in gn:
+		for gi in gn:
+			var gx := ox + gi * GRID
+			var gz := oz + gj * GRID
+			hg[gj * gn + gi] = GameData.height(gx, gz)
+			wetg[gj * gn + gi] = 0 if GameData.fluid_at(gx, gz).is_empty() else 1
 	for i in n:
-		var x := ox + rng.randf() * PATCH
-		var z := oz + rng.randf() * PATCH
-		if not GameData.fluid_at(x, z).is_empty():
+		var fx := rng.randf() * PATCH
+		var fz := rng.randf() * PATCH
+		var x := ox + fx
+		var z := oz + fz
+		var ci := mini(int(fx / GRID), gn - 2)
+		var cj := mini(int(fz / GRID), gn - 2)
+		var a := cj * gn + ci
+		if wetg[a] + wetg[a + 1] + wetg[a + gn] + wetg[a + gn + 1] > 0 and not GameData.fluid_at(x, z).is_empty():
 			continue
-		var y := GameData.height(x, z)
-		var slope := absf(GameData.height(x + 0.8, z) - y) + absf(GameData.height(x, z + 0.8) - y)
+		var u := fx / GRID - ci
+		var v := fz / GRID - cj
+		var h00 := hg[a]
+		var h10 := hg[a + 1]
+		var h01 := hg[a + gn]
+		var h11 := hg[a + gn + 1]
+		var y := lerpf(lerpf(h00, h10, u), lerpf(h01, h11, u), v)
+		var slope := (absf(h10 - h00) + absf(h01 - h00)) * 0.4      # per 0.8 m, as before
 		if slope > 0.9:
 			continue
 
