@@ -783,6 +783,16 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 	root.add_child(body)
 
 
+var _arch: RefCounted = null
+
+
+## Guild building styles, created on first use.
+func architecture() -> RefCounted:
+	if _arch == null:
+		_arch = load("res://scripts/world/architecture.gd").new(self)
+	return _arch
+
+
 func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dictionary, blocked: Array) -> void:
 	var density := float(g["building_density"])
 	var tint: Array = g["tint"]
@@ -790,6 +800,7 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 	var roof_col := Color(tint[0], tint[1], tint[2]).darkened(0.35)
 	var ox := key.x * CHUNK
 	var oz := key.y * CHUNK
+	var arch: Dictionary = GameData.architecture.get("styles", {}).get(g["id"], {})
 	# 4x4 lots of 16 m with 4 m streets (city grid aligned to chunk).
 	for ly in 3:
 		for lx in 3:
@@ -808,6 +819,11 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			var gy := minf(minf(GameData.height(cx - w / 2, cz - d / 2), GameData.height(cx + w / 2, cz + d / 2)),
 				minf(GameData.height(cx - w / 2, cz + d / 2), GameData.height(cx + w / 2, cz - d / 2))) - 1.0
 			blocked.append(Rect2(cx - w / 2 - 1.5, cz - d / 2 - 1.5, w + 3, d + 3))
+			if not arch.is_empty():
+				# Same rng draws as the generic building below, so the chunk's scatter stays put.
+				rng.randi(); rng.randf(); rng.randi()
+				architecture().build(root, arch, cx, cz, w, d, floors, gy, hash([key, lx, ly, GameData.world_seed]))
+				continue
 			var body := StaticBody3D.new()
 			body.position = Vector3(cx, gy, cz) - root.position
 			body.add_to_group("nav_obstacle")
@@ -861,6 +877,8 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			cs.position.y = hgt * 0.5
 			body.add_child(cs)
 			root.add_child(body)
+	if not arch.is_empty():
+		architecture().flush(root, arch)
 	_street_lamps(root, key)
 
 

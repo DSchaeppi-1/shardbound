@@ -599,6 +599,9 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		al.boss_alive = null
 		if al.arena:
 			al.arena.seal(false)
+	# Guild architecture: a street view, the first public hall and sundial court, a night view.
+	if only.contains("arch_azure"):          # or one view: arch_azure_hall, ..._night
+		await _arch_shots("arch_azure", 0, out_dir, only)
 	# Story: a guardian's last words on screen, then the journal page.
 	if only.split(",").has("guardian_truth"):
 		var gt_saved := GameState.bosses_defeated.duplicate()
@@ -808,3 +811,58 @@ func _dry(p: Vector3) -> Vector3:
 			if ok:
 				return q
 	return p
+
+
+func _arch_shots(name: String, district: int, out_dir: String, only: String) -> void:
+	var at := GameData.district_center(district, 330.0)
+	var ck: Vector2i = main.streamer.chunk_of(at)
+	at = Vector3(ck.x * 64.0 + 3.0, 0, ck.y * 64.0 + 32.0)
+	at.y = GameData.height(at.x, at.z)
+	main.player.global_position = at + Vector3.UP * 2.0
+	for dz in range(-2, 3):
+		for dx in range(-2, 3):
+			main.streamer.ensure_loaded(at + Vector3(dx, 0, dz) * 64.0)
+	var cam := Camera3D.new()
+	cam.fov = 65.0
+	cam.far = 4500.0
+	main.add_child(cam)
+	cam.current = true
+	main.hud.visible = false
+	for i in 2:
+		await get_tree().physics_frame
+	var views := {}
+	var space: PhysicsDirectSpaceState3D = main.player.get_world_3d().direct_space_state
+	for b: Node in get_tree().get_nodes_in_group("nav_obstacle"):
+		var kind := str(b.get_meta("arch", ""))
+		if kind == "" or views.has(kind):
+			continue
+		var sz: Vector3 = b.get_meta("nav_size")
+		var f: Transform3D = b.global_transform
+		var eye := f * Vector3(sz.x * 0.2, 0, sz.z * 0.5 + (22.0 if kind == "spire" else 8.5))
+		eye.y = GameData.height(eye.x, eye.z) + 3.0
+		var look := f * Vector3(0, 0, sz.z * 0.5)
+		look.y = GameData.height(look.x, look.z) + (14.0 if kind == "spire" else 3.4)
+		# Only from open ground with a clear view (nothing overhead, nothing between).
+		var up := PhysicsRayQueryParameters3D.create(eye + Vector3.UP * 80.0, eye)
+		var ahead := PhysicsRayQueryParameters3D.create(eye, look.lerp(eye, 0.1))
+		var level := absf(GameData.height(eye.x, eye.z) - GameData.height(look.x, look.z)) < 1.5
+		if level and space.intersect_ray(up).is_empty() and space.intersect_ray(ahead).is_empty():
+			views[kind] = [eye, look]
+	views["street"] = [at + Vector3(0, 3.0, 24), at + Vector3(0, 11.0, -40)]
+	views["over"] = [at + Vector3(-60, 70, 100), at + Vector3(30, 10, -30)]
+	views["night"] = views["street"]
+	for v: String in views:
+		if not only.split(",").has(name) and not only.split(",").has("%s_%s" % [name, v]):
+			continue
+		if v == "night":
+			main.time_of_day = 0.0
+		cam.global_position = views[v][0]
+		cam.look_at(views[v][1])
+		for i in 10:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("%s_%s.png" % [name, v]))
+		print("saved %s_%s" % [name, v])
+	main.time_of_day = 0.36
+	main.hud.visible = true
+	cam.queue_free()
+	main.player.camera.current = true

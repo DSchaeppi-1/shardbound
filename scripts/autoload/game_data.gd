@@ -33,6 +33,7 @@ var world_seed := 1337
 var mana_cfg: Dictionary = {}
 var artifacts_cfg: Dictionary = {}
 var lore_cfg: Dictionary = {}
+var architecture: Dictionary = {}   # per-guild city building styles
 
 
 func _ready() -> void:
@@ -46,6 +47,7 @@ func _ready() -> void:
 	items = _load("items.json").get("items", {})
 	recipes = _load("recipes.json").get("recipes", [])
 	building = _load("building.json")
+	architecture = _load("architecture.json")
 	riftwalkers = _load("riftwalkers.json").get("riftwalkers", {})
 	quests = _load("quests.json").get("quests", [])
 	arenas = _load("arenas.json").get("arenas", {})
