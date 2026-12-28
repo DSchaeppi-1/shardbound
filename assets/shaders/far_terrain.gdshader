@@ -26,7 +26,7 @@ void fragment() {
 	vec3 cam = INV_VIEW_MATRIX[3].xyz;
 	if (distance(cam.xz, w_pos.xz) < near_cut) discard;
 	float slope = 1.0 - w_nrm.y;
-	vec3 col = mix(COLOR.rgb, vec3(dot(COLOR.rgb, vec3(0.333))), 0.35) * 0.7;
+	vec3 col = mix(COLOR.rgb, vec3(dot(COLOR.rgb, vec3(0.333))), 0.5) * 0.55;
 	col = mix(col, rock, smoothstep(0.25, 0.5, slope));
 	float sn = smoothstep(snow_line - 40.0, snow_line + 40.0, w_pos.y + (hash(floor(w_pos.xz / 30.0)) - 0.5) * 40.0);
 	col = mix(col, snow, sn * (1.0 - smoothstep(0.55, 0.8, slope) * 0.6));

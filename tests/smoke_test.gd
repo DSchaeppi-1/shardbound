@@ -1494,6 +1494,14 @@ func run(m: Node) -> void:
 	var ft_noise := FastNoiseLite.new()
 	check(main.far_terrain.ring_height(0, 2400, ft_noise) > 120.0 and main.far_terrain.ring_height(0, 600, ft_noise) == 0.0, "mountains rise past the world edge, not inside it")
 
+	# Volcanic vents
+	var vc0: Vector3 = GameData.district_center(5, 420.0)
+	var vtries := 0
+	while main.streamer.vents_built == 0 and vtries < 16:
+		main.streamer.ensure_loaded(vc0 + Vector3((vtries % 4) * 64.0, 0, (vtries / 4) * 64.0))
+		vtries += 1
+	check(str(GameData.guild_at(vc0.x, vc0.z).get("biome", "")) != "volcanic" or main.streamer.vents_built > 0, "volcanic chunks get smoking vents (%d)" % main.streamer.vents_built)
+
 	# Plaza dressing
 	check(main.plaza != null and main.plaza.stalls == 8 and main.plaza.banners == GameData.DISTRICT_COUNT, "plaza has a market ring and a banner per guild")
 	check(get_tree().get_nodes_in_group("waystone").size() == GameData.DISTRICT_COUNT and main.plaza.shard != null, "ten waystones and the fountain's floating shard")

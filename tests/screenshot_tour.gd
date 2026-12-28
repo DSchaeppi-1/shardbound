@@ -151,6 +151,26 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		print("saved creature_closeup")
 		for c in crow:
 			c.queue_free()
+	# Volcanic vent close-up (cinder cone, glowing crater, smoke column).
+	if only.split(",").has("vent"):
+		var vcen: Vector3 = GameData.district_center(5, 420.0)
+		for vt in 16:
+			main.streamer.ensure_loaded(vcen + Vector3((vt % 4) * 64.0, 0, (vt / 4) * 64.0))
+		var vents := get_tree().get_nodes_in_group("volcanic_vent")
+		if not vents.is_empty():
+			var vpos: Vector3 = (vents[0] as Node3D).global_position
+			var from := vpos + Vector3(10, 0, 10)
+			from.y = GameData.height(from.x, from.z) + 2.0
+			main.streamer.ensure_loaded(from)
+			p.global_position = from
+			var tov := vpos - from
+			p._yaw = atan2(-tov.x, -tov.z) + 0.35
+			p._pitch = -0.02
+			p.spring.spring_length = 6.0
+			for i in 50:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("vent.png"))
+			print("saved vent")
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0

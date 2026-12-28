@@ -74,7 +74,7 @@ func _build_arrays() -> void:
 				var ex := x / r * (GameData.WORLD_RADIUS - 5.0)
 				var ez := z / r * (GameData.WORLD_RADIUS - 5.0)
 				h = GameData.height(ex, ez)
-				c = GameData.ground_color(ex, ez).lerp(Color(0.36, 0.38, 0.32), clampf((r - GameData.WORLD_RADIUS) / 400.0, 0.0, 1.0))
+				c = GameData.ground_color(ex, ez).lerp(Color(0.34, 0.31, 0.28), clampf((r - GameData.WORLD_RADIUS) / 120.0, 0.0, 1.0))
 			h += ring_height(x, z, noise)
 			hs[j * n + i] = h - 1.5          # sit just under the real chunks
 			cols[j * n + i] = c
