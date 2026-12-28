@@ -285,6 +285,8 @@ var _eye_mat: StandardMaterial3D = null
 var eye_pivots: Array[Node3D] = []
 var brow_pivots: Array[Node3D] = []
 var aggressive := false
+var idle_pose := ""                   # "" / "graze" / "sniff" / "sleep" (creature decides)
+var _idle_k := 0.0                    # blend 0..1 into the pose
 var expression := "calm"
 var blink_count := 0
 var _blink_in := randf_range(1.0, 5.0)
@@ -488,6 +490,25 @@ func animate(dt: float, speed01: float, unconscious: bool, flying: bool) -> void
 			oj.rotation.y = lerp_angle(oj.rotation.y, side * 2.4 * fk, clampf(dt * 6.0, 0.0, 1.0))
 	if torso:
 		torso.position.y = _torso_base.y + sin(_phase * 2.0) * 0.04 * speed01
+	_idle_k = move_toward(_idle_k, 1.0 if idle_pose != "" else 0.0, dt * (0.8 if idle_pose == "sleep" else 2.5))
+	if idle_pose == "sleep" or (_idle_k > 0.0 and _last_pose == "sleep"):
+		# Lie down: legs fold under the body, which sinks onto them.
+		for i in legs.size():
+			var fold := (1.1 if i < 2 else -1.0) if body_type != "insect" else 0.5
+			legs[i].rotation.x = lerpf(legs[i].rotation.x, fold, _idle_k)
+			var kn2: Node3D = legs[i].get_meta("knee", null)
+			if kn2:
+				kn2.rotation.x = lerpf(kn2.rotation.x, -fold * 1.6 if i < 2 else 1.9, _idle_k)
+	if idle_pose != "":
+		_last_pose = idle_pose
+
+
+var _last_pose := ""
+
+
+## How far the body sinks when lying down (0 = standing).
+func sleep_drop() -> float:
+	return _idle_k * 0.42 * scale.y if _last_pose == "sleep" else 0.0
 
 
 ## Per-leg ground probes: each leg stretches / shortens so its foot reaches
@@ -516,8 +537,8 @@ func _plant_feet(dt: float, active: bool) -> void:
 
 ## Breathing, head look-at, slope lean, landing squash, tail sway, feet.
 func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool) -> void:
-	_plant_feet(dt, plant_feet and not flying and not unconscious and body_type != "insect")
-	_breath += dt * lerpf(1.6, 4.5, speed01)
+	_plant_feet(dt, plant_feet and not flying and not unconscious and body_type != "insect" and idle_pose != "sleep")
+	_breath += dt * lerpf(1.6, 4.5, speed01) * (0.55 if idle_pose == "sleep" else 1.0)
 	var b := sin(_breath)
 	if torso:
 		var k := 1.0 + b * 0.025
@@ -531,14 +552,23 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 	rotation.x = lerp_angle(rotation.x, ground_pitch * lean + recoil, clampf(dt * (22.0 if flinch_amt > 0.05 else 6.0), 0.0, 1.0))
 	if not unconscious:
 		rotation.z = lerp_angle(rotation.z, ground_roll * lean, clampf(dt * 6.0, 0.0, 1.0))
-	position.y = lerpf(position.y, -squash * 0.4, clampf(dt * 10.0, 0.0, 1.0))
+	position.y = lerpf(position.y, -squash * 0.4 - sleep_drop(), clampf(dt * 10.0, 0.0, 1.0))
 	if head:
 		var yaw := 0.0
 		var pitch := sin(_phase * 0.5) * 0.05 + b * 0.02 - flinch_amt * 0.5
+		match _last_pose if _idle_k > 0.0 else "":
+			"graze":   # nose to the ground, chewing bob
+				pitch += _idle_k * (0.75 + sin(_breath * 3.0) * 0.06)
+			"sniff":   # quick dips and a sweep from side to side
+				pitch += _idle_k * (0.45 + maxf(0.0, sin(_breath * 9.0)) * 0.12)
+			"sleep":
+				pitch += _idle_k * 0.3
 		if look_at_world != Vector3.INF and not unconscious:
 			var local: Vector3 = (head.get_parent() as Node3D).to_local(look_at_world) - _head_base
 			yaw = clampf(atan2(local.x, local.z), -HEAD_YAW_MAX, HEAD_YAW_MAX)
 			pitch += clampf(-atan2(local.y, Vector2(local.x, local.z).length()), -HEAD_PITCH_MAX, HEAD_PITCH_MAX)
+		if _last_pose == "sniff" and _idle_k > 0.0:
+			yaw += sin(_breath * 0.9) * 0.5 * _idle_k
 		head.rotation.y = lerp_angle(head.rotation.y, yaw, clampf(dt * 5.0, 0.0, 1.0))
 		head.rotation.x = lerp_angle(head.rotation.x, pitch, clampf(dt * 5.0, 0.0, 1.0))
 	if tail:
@@ -556,7 +586,7 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 func _animate_face(dt: float, unconscious: bool) -> void:
 	if eye_pivots.is_empty():
 		return
-	if unconscious:
+	if unconscious or (idle_pose == "sleep" and _idle_k > 0.6):
 		expression = "out"
 	elif flinch_amt > 0.25:
 		expression = "pain"

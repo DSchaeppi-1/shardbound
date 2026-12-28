@@ -254,6 +254,19 @@ func _update_body_pose() -> void:
 		look = p.global_position + Vector3.UP * 1.4
 	body.look_at_world = look
 	body.aggressive = state == State.CHASE
+	if idle_action != "" and not (state == State.WANDER or state == State.STAY):
+		stop_idle_action()
+	if idle_action == "sleep" and p and p.global_position.distance_to(global_position) < 3.0 and p.get("sprinting"):
+		stop_idle_action()   # a running walker startles sleepers
+	if tamed and state == State.STAY and not puppet:
+		if idle_action == "":
+			if randf() < (0.004 if is_night() else 0.0015):
+				start_idle_action()
+		else:
+			_idle_left -= get_physics_process_delta_time()
+			if _idle_left <= 0.0 or (idle_action == "sleep" and not is_night()):
+				stop_idle_action()
+	body.idle_pose = idle_action
 	body.plant_feet = p != null and p.global_position.distance_to(global_position) < 50.0
 	var size := float(def.get("size", 1.0))
 	var reach := 0.9 * size
@@ -428,10 +441,61 @@ func bt_adopt_owner_foe(r) -> bool:
 
 
 func bt_wander(r) -> bool:
+	if _idle_left > 0.0:
+		_idle_left -= 0.4                      # think ticks are ~0.4 s
+		if idle_action == "sleep" and not is_night():
+			_idle_left = 0.0                   # dawn wakes them
+		if _idle_left > 0.0:
+			_wander_goal = global_position     # stand (or lie) still
+			return true
+		idle_action = ""
 	if _wander_goal == Vector3.ZERO or global_position.distance_to(_wander_goal) < 2.0 or randf() < 0.03:
+		if _wander_goal != Vector3.ZERO and randf() < 0.55 and start_idle_action():
+			return true
 		var rr := float(r)
 		_wander_goal = global_position + Vector3(randf_range(-rr, rr), 0, randf_range(-rr, rr))
 	return true
+
+
+# ------------------------------------------------------------------ idle life
+
+var idle_action := ""        # graze / sniff / sleep while wandering or staying
+var _idle_left := 0.0
+
+
+static func is_night() -> bool:
+	var ml := Engine.get_main_loop() as SceneTree
+	var main: Node = ml.current_scene if ml else null
+	if main == null or main.get("time_of_day") == null:
+		return false
+	var t: float = main.time_of_day
+	return t < 0.2 or t > 0.8
+
+
+## Pick something to do while standing: herbivores graze, everyone sniffs
+## the ground; at night the calmer creatures lie down until dawn.
+func start_idle_action(force: String = "") -> bool:
+	if def.get("body", "") == "flyer" and not is_on_floor():
+		return false
+	var a := force
+	if a == "":
+		var calm: bool = str(def.get("temperament", "")) != "aggressive" or tamed
+		if is_night() and calm and randf() < 0.7:
+			a = "sleep"
+		elif str(def.get("diet", "")) == "herbivore" and randf() < 0.65:
+			a = "graze"
+		else:
+			a = "sniff"
+	idle_action = a
+	_idle_left = randf_range(60.0, 140.0) if a == "sleep" else randf_range(3.0, 8.0)
+	_wander_goal = global_position
+	return true
+
+
+## Woken by a hit, a chase, a command: back on its feet.
+func stop_idle_action() -> void:
+	idle_action = ""
+	_idle_left = 0.0
 
 
 ## Wild creatures within earshot vocalise every 8-20 s.
@@ -718,6 +782,7 @@ func _tick_reactions(dt: float) -> bool:
 func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
 	if state == State.DEAD:
 		return
+	stop_idle_action()
 	if puppet:
 		# The host owns this creature: forward the hit, show the number locally.
 		var coop: Node = get_meta("coop") if has_meta("coop") else get_tree().get_first_node_in_group("coop")
