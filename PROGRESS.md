@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 347/347 smoke checks (353/353 on voxel build).
+**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 348/348 smoke checks (354/354 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "347 passed, 0 failed" (353 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "348 passed, 0 failed" (354 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "353 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "354 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -151,7 +151,7 @@ itself to summon, cast and protect (the plane-of-guilds half). Original names on
 
 ### M14 — Game feel & presentation (added S31)
 - [x] Interaction prompt: contextual "[E] Feed / Harvest / Channel / Talk / Pick up" pill under the crosshair for whatever E would act on (S31: `player.interact_target()` shared by E and the HUD; every interactable has `interact_label()` (springs, Tenth Shard, memory stones, rift, envoys, altars, caches, wards / doors / storage / troughs; plain walls give none); creatures: Feed / Tend / Ride / follow-stay; Dismount while riding. HUD pill with a gold key cap, refreshed 8x/s, hidden behind panels. 1 smoke check; tour shot `npc` now stands in reach and shows "Talk to Chieftain Grask". Harvesting is a swing, not E, so it has no prompt)
-- [ ] Footfall FX: dust / mud / snow puffs under the sprinting player and big creatures; fading footprint decals on mud, sand and snow
+- [x] Footfall FX: dust / mud / snow puffs under the sprinting player and big creatures; fading footprint decals on mud, sand and snow (S31: puffs already existed (FX.puff per step); new `FX.footprint` - pool of 48 decals with a code-drawn sole + heel mask and matching normal map of the hollow, alternating left / right, fading after 9 s; `FX.soft_ground` = ash / sand, snow, swamp mud. Player every step, big creatures (size >= 1.4) too. 1 smoke check; tour shot `footprints` (volcanic ash). Note: dark-on-dark prints only read with the normal map)
 - [ ] Harvest feedback: trees shake and shed leaves, rocks spit chips, the gathered resource icon flies to the HUD
 - [ ] Photo mode (P): free camera, HUD hidden, depth-of-field / exposure / time-of-day sliders, save PNG
 - [ ] Loading screen: lore tip + district card + progress bar while the first chunks stream in
@@ -215,5 +215,5 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 - **S29 (2026-12-28, owner-requested 6 h run):** both builds green throughout (now 338 / 344). Installed lavapipe Vulkan so screenshots show the real Forward+ renderer (see Graphics pass). Graphics pass: sky, lighting, soft shadows, quality presets, city facade shader, 4-layer CC0 terrain, lumpy tree crowns, grass clumps, character surface detail, moonlight fix, lens post, plaza dressing, far terrain + mountain ring, city skylines, volcanic vents, swamp gloom + moss, Undercroft fungus, rain puddles, textured building tiers, Riftwalker refinement, creature rigs (knees, necks, eyes, jaws, teeth, claws, segmented tails, membrane wings), rigged quest-givers. Gameplay (owner brief: ARK-style danger / building / taming meets elemental land-magic): M11 elemental mana complete (mana pool, ley springs, summoning, ward stones, artifacts, citizens + incursions), M12 danger & mystery complete (ruins + 20-page lore, night hunters, mana draughts, element-touched breeding, spell VFX), plus dodge roll, controller support, menu sounds, guarding tames, worn relic, elemental gifts, imprinting, magic quests and the Rebinding long goal. Perf: city walk back to 0 frames over budget after fixing grass/stream/unload spikes.
 - **S30 (2026-12-28, scheduled):** both builds green (338 / 344). M10 Footstep / slope QA: fixed the `slope_qa` tour spot (gentle-slope search, side-on, creature at ground height) - feet plant correctly, nothing to fix. M10 complete. (One Vulkan render hung after adding a physics-settle step; reverted.)
 - **S30 cont.:** added M13 (atmosphere & finish). Light shafts started: per-biome volumetric anisotropy / sun scatter, `shafts` tour spot; not yet visible on lavapipe, item left open.
-- **S31 (2026-12-28, scheduled):** both builds green (339 / 345). M13 light shafts done with fake shaft cards (the additive blend first rendered them invisible: colour was pre-multiplied by alpha). Water foam bands + caustics; fixed the empty depth texture under 3D MSAA (MSAA off, TAA kept) - shore foam and depth colour now actually render (340 / 346). Faces: blinking, brows, mouths, expressions on rig + creatures (343 / 349). HUD status panel with icons, readouts, health damage trail (345 / 351). Night ambience layers per district (346 / 352). M13 done; M14 added; interaction prompt (347 / 353).
+- **S31 (2026-12-28, scheduled):** both builds green (339 / 345). M13 light shafts done with fake shaft cards (the additive blend first rendered them invisible: colour was pre-multiplied by alpha). Water foam bands + caustics; fixed the empty depth texture under 3D MSAA (MSAA off, TAA kept) - shore foam and depth colour now actually render (340 / 346). Faces: blinking, brows, mouths, expressions on rig + creatures (343 / 349). HUD status panel with icons, readouts, health damage trail (345 / 351). Night ambience layers per district (346 / 352). M13 done; M14 added; interaction prompt (347 / 353). Footprint decals in soft ground (348 / 354).
 - **Next session starts at:** M14 first unchecked item (M13 done S31); verify looks with Vulkan screenshots (`mesa-vulkan-drivers` must be installed in a fresh container). Still blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

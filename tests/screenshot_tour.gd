@@ -320,6 +320,25 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# Footprints: a trail pressed into the volcanic ash.
+	if only.split(",").has("footprints"):
+		var fpc: Vector3 = _dry(GameData.district_center(5, 300.0))
+		fpc.y = GameData.height(fpc.x, fpc.z) + 0.1
+		main.streamer.ensure_loaded(fpc)
+		for i in 10:
+			var fpp := fpc + Vector3(0, 0, -float(i) * 0.55)
+			fpp.y = GameData.height(fpp.x, fpp.z) + 0.05
+			p.global_position = fpp
+			p.model.rotation.y = PI
+			p.take_step()
+		p._yaw = 0.0
+		p._pitch = -0.55
+		p.spring.spring_length = 3.5
+		for i in 40:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("footprints.png"))
+		print("saved footprints")
+		p.spring.spring_length = 6.0
 	# Rain on the plaza: puddles on the cobbles reflecting the sky.
 	if only.split(",").has("rain_plaza"):
 		var rp := Vector3(6, 0, 30)

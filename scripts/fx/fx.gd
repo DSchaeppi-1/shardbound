@@ -479,10 +479,106 @@ func _make_puff() -> GPUParticles3D:
 
 func _exit_tree() -> void:
 	# Pool entries that never entered a scene are not freed by it.
+	for d in _prints:
+		if is_instance_valid(d) and not d.is_inside_tree():
+			d.free()
+	_prints.clear()
 	for p in _puffs:
 		if is_instance_valid(p) and not p.is_inside_tree():
 			p.free()
 	_puffs.clear()
+
+
+# ------------------------------------------------------------------ footprints
+
+const PRINT_POOL := 48
+var _prints: Array = []
+var _print_i := 0
+var prints_placed := 0
+var _print_tex: ImageTexture = null
+
+
+## Does this ground keep footprints? Ash / sand, snow and swamp mud do.
+static func soft_ground(x: float, z: float, surf: String) -> bool:
+	if surf == "sand" or surf == "snow":
+		return true
+	if surf == "water" or surf == "stone" or surf == "wood":
+		return false
+	return str(GameData.guild_at(x, z).get("biome", "")) == "swamp"
+
+
+## Foot-shaped soft dark mask (sole + heel) and a matching normal map of the
+## hollow, drawn once.
+var _print_nrm: ImageTexture = null
+
+
+static func _foot_depth(u: float, v: float) -> float:
+	var sole := Vector2(u / 0.62, (v - 0.25) / 0.7).length()   # toes toward +Z (facing)
+	var heel := Vector2(u / 0.48, (v + 0.55) / 0.36).length()
+	var d := minf(sole, heel)
+	return clampf((1.0 - d) * 2.5, 0.0, 1.0) - clampf(1.0 - absf(d - 1.05) * 7.0, 0.0, 1.0) * 0.3
+
+
+func _footprint_texture() -> ImageTexture:
+	if _print_tex:
+		return _print_tex
+	var n := 64
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	var nimg := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	var e := 2.0 / n
+	for y in n:
+		for x in n:
+			var u := (float(x) + 0.5) / n * 2.0 - 1.0
+			var v := (float(y) + 0.5) / n * 2.0 - 1.0
+			var h := _foot_depth(u, v)
+			img.set_pixel(x, y, Color(0.0, 0.0, 0.0, clampf(absf(h) * 1.3, 0.0, 0.9)))
+			var dx := (_foot_depth(u + e, v) - _foot_depth(u - e, v)) * 1.6
+			var dy := (_foot_depth(u, v + e) - _foot_depth(u, v - e)) * 1.6
+			var nv := Vector3(dx, dy, 1.0).normalized()   # a hollow: walls face inward
+			nimg.set_pixel(x, y, Color(nv.x * 0.5 + 0.5, nv.y * 0.5 + 0.5, nv.z * 0.5 + 0.5, clampf(absf(h) * 2.0, 0.0, 1.0)))
+	_print_tex = ImageTexture.create_from_image(img)
+	_print_nrm = ImageTexture.create_from_image(nimg)
+	return _print_tex
+
+
+## Press a fading footprint into soft ground. yaw = facing, side = -1 / 1.
+func footprint(at: Vector3, yaw: float, side: float, size: float = 1.0) -> void:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null:
+		return
+	var d: Decal
+	if _prints.size() < PRINT_POOL:
+		d = Decal.new()
+		d.texture_albedo = _footprint_texture()
+		d.texture_normal = _print_nrm
+		d.normal_fade = 0.5
+		d.upper_fade = 0.3
+		d.lower_fade = 0.3
+		_prints.append(d)
+	else:
+		d = _prints[_print_i]
+		_print_i = (_print_i + 1) % PRINT_POOL
+	if not is_instance_valid(d):
+		return
+	if d.get_parent() != tree.current_scene:
+		if d.get_parent():
+			d.get_parent().remove_child(d)
+		tree.current_scene.add_child(d)
+	var s := clampf(size, 0.6, 4.0)
+	d.size = Vector3(0.24 * s, 0.6, 0.36 * s)
+	d.modulate = Color(0.06, 0.05, 0.045)   # pressed, damp ground reads darker
+	d.albedo_mix = 0.9
+	var off := Vector3(cos(yaw), 0, -sin(yaw)) * side * 0.11 * s
+	d.global_transform = Transform3D(Basis(Vector3.UP, yaw), at + off + Vector3.UP * 0.15)
+	if d.has_meta("tw"):
+		var old: Tween = d.get_meta("tw")
+		if old and old.is_valid():
+			old.kill()
+	var tw := d.create_tween()
+	tw.tween_interval(9.0)
+	tw.tween_property(d, "albedo_mix", 0.0, 3.0)
+	d.set_meta("tw", tw)
+	prints_placed += 1
 
 
 ## Small dust (or splash) burst at a foot. scale ~ creature size.

@@ -305,6 +305,7 @@ func _decide() -> void:
 
 
 var _step_t := 0.0
+var _print_side := 1.0
 var steps_taken := 0
 
 
@@ -327,6 +328,9 @@ func _creature_steps(dt: float, on_floor: int = -1) -> void:
 		var surf := GameData.surface_at(global_position.x, global_position.z, global_position.y)
 		Sound.play("step_" + surf, global_position, clampf(1.2 / sqrt(size), 0.4, 1.0), -6.0 + size * 1.5)
 		FX.puff(global_position, GameData.ground_color(global_position.x, global_position.z), size * 0.8, surf == "water")
+		if FX.soft_ground(global_position.x, global_position.z, surf):
+			_print_side = -_print_side
+			FX.footprint(global_position, rotation.y, _print_side, size * 0.9)
 
 
 ## Puppet: glide toward the host's pose and animate; nothing else.
