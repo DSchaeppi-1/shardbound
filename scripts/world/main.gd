@@ -243,6 +243,9 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 
 
 func _restore_world(save: Dictionary) -> void:
+	if save.has("time_of_day"):
+		time_of_day = float(save["time_of_day"])   # S33: the clock and the moon phase survive a save
+		day_count = int(save.get("day_count", 0))
 	var BS := preload("res://scripts/player/building_system.gd")
 	BS.clear_all()
 	for s in save.get("structures", []):
