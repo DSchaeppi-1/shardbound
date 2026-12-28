@@ -92,7 +92,9 @@ func _ready() -> void:
 	hud.start_game.connect(_start)
 	Events.district_entered.connect(_on_district)
 	var args := OS.get_cmdline_user_args()
-	preload("res://scripts/fx/creature_skin.gd").warm_all(GameData.species)   # skins off-thread
+	var skin_defs: Dictionary = GameData.species.duplicate()
+	skin_defs.merge(GameData.bosses)
+	preload("res://scripts/fx/creature_skin.gd").warm_all(skin_defs)   # skins off-thread (species + guardians)
 	if "--shots" in args or "--bench" in args or smoke:
 		Sound.wait_loops()   # tests check / record the ambience loops straight away
 	if "--shots" in args:

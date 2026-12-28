@@ -1276,7 +1276,11 @@ func run(m: Node) -> void:
 	for sid in GameData.species:
 		if GameData.species[sid].has("skin"):
 			sk_all += 1
-	check(sk_ok and sk_flash and sk_back and sk_all == GameData.species.size(), "M19 skins: every species has one (%d); ember drake's cracks glow in their own pass, untouched by the hit flash" % sk_all)
+	var sk_boss := 0
+	for bsid in GameData.bosses:
+		if GameData.bosses[bsid].has("skin"):
+			sk_boss += 1
+	check(sk_ok and sk_flash and sk_back and sk_all == GameData.species.size() and sk_boss == GameData.bosses.size(), "M19 skins: every species has one (%d); ember drake's cracks glow in their own pass, untouched by the hit flash" % sk_all)
 	skc.free()
 	var furc := Creature.new()
 	furc.setup("vault_hound", 3)
