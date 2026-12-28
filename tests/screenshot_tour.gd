@@ -366,6 +366,37 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("base.png"))
 		print("saved base")
+	# QA: a creature across a slope (planted feet) and footstep dust puffs.
+	if only.split(",").has("slope_qa"):
+		var sq := _dry(GameData.district_center(6, 400.0))
+		# Walk outward until the ground is clearly sloped.
+		for t in 40:
+			var sl := absf(GameData.height(sq.x + 2, sq.z) - GameData.height(sq.x - 2, sq.z)) + absf(GameData.height(sq.x, sq.z + 2) - GameData.height(sq.x, sq.z - 2))
+			if sl > 1.2:
+				break
+			sq += Vector3(7, 0, 3)
+		sq.y = GameData.height(sq.x, sq.z)
+		main.streamer.ensure_loaded(sq)
+		var sc := Creature.new()
+		sc.setup("ridgeback_saurid", 10)
+		main.spawner.add_child(sc)
+		sc.global_position = sq + Vector3(0, 0.4, 0)
+		sc.set_physics_process(false)
+		p.global_position = sq + Vector3(6, 0, 6) + Vector3.UP * (GameData.height(sq.x + 6, sq.z + 6) - sq.y + 1.5)
+		var tos := sq - p.global_position
+		p._yaw = atan2(-tos.x, -tos.z) - 0.5
+		p._pitch = -0.15
+		p.spring.spring_length = 5.0
+		for i in 40:
+			sc._update_body_pose()
+			sc.body.plant_feet = true
+			sc.body.animate(1.0 / 60.0, 0.5, false, false)
+			if i % 8 == 0:
+				FX.puff(p.global_position + Vector3(0.3, 0, 0), Color(0.5, 0.45, 0.35), 1.0)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("slope_qa.png"))
+		print("saved slope_qa")
+		sc.queue_free()
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0
