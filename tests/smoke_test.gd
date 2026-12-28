@@ -1849,6 +1849,7 @@ func run(m: Node) -> void:
 
 	# Dodge roll + hurt recoil
 	GameState.stamina = 100.0
+	p.model.rotation.y = -PI / 2.0       # sideways: the wall built earlier stands 2 m ahead
 	var dg_pos: Vector3 = p.global_position
 	var dg_h := GameState.health
 	check(p.dodge() and GameState.stamina <= 80.1 and p.body.pose != "" , "dodge spends stamina and starts a roll")
@@ -1856,7 +1857,7 @@ func run(m: Node) -> void:
 	check(is_equal_approx(GameState.health, dg_h) and p.dodged >= 1, "the roll's i-frames avoid a hit")
 	for i in 30:
 		await get_tree().physics_frame
-	check(Vector2(p.global_position.x - dg_pos.x, p.global_position.z - dg_pos.z).length() > 2.0, "the roll carries you (%.1f m)" % Vector2(p.global_position.x - dg_pos.x, p.global_position.z - dg_pos.z).length())
+	check(Vector2(p.global_position.x - dg_pos.x, p.global_position.z - dg_pos.z).length() > 3.0, "the roll carries you (%.1f m)" % Vector2(p.global_position.x - dg_pos.x, p.global_position.z - dg_pos.z).length())
 	GameState.stamina = 5.0
 	check(not p.dodge(), "no stamina, no roll")
 	GameState.stamina = 100.0
