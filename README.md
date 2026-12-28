@@ -8,13 +8,18 @@ volcanic badlands.
 * **Early game:** gather, craft, build a base (thatch → wood → stone → metal → aethersteel), knock out and tame creatures, breed them for better stats and mutations.
 * **Mid game:** WoW-style quest givers in every guild, reputation, riding and flying mounts.
 * **Late game:** earn each guild's sigil and summon its guardian at the altar for a three-phase boss fight.
+* **Elemental mana:** the land itself radiates power - Verdance in the jungles, Gloom in the mire, Ember under the mountains, Aether in the guild cities. Mana fuels your spells, summons spirit allies of the local element, charges **ward stones** that shield your base, and is deepened at glowing **ley springs**. Guardians guard **relics** that bend your magic.
+* **Danger & mystery:** red-eyed night hunters stalk the wilds after dark, wild incursions storm the cities and their citizens need defending, and ancient ruins hold the memories of the broken Accord. Gather all ten relics, every element and every memory to perform **the Rebinding**.
 
 | | |
 |---|---|
-| ![jungle](docs/screenshots/jungle_thornwild.png) | ![boss](docs/screenshots/boss_cinder_tyrant.png) |
-| ![city](docs/screenshots/city_azure.png) | ![plaza](docs/screenshots/plaza.png) |
+| ![title](docs/screenshots/title.png) | ![plaza](docs/screenshots/plaza.png) |
+| ![jungle](docs/screenshots/jungle_thornwild.png) | ![river](docs/screenshots/river.png) |
+| ![city](docs/screenshots/city_quickgene.png) | ![night](docs/screenshots/city_night.png) |
+| ![ley spring](docs/screenshots/ley_spring.png) | ![vent](docs/screenshots/vent.png) |
+| ![citizens and ward](docs/screenshots/citizens.png) | ![creatures](docs/screenshots/creature_closeup.png) |
 
-*Placeholder primitives; real assets arrive in milestone M3.*
+*Everything is procedural geometry + CC0 textures (Poly Haven); screenshots are the Forward+ renderer.*
 
 ## Run it
 1. Install **Godot 4.7.2** (standard build): https://godotengine.org/download/archive/4.7.2-stable/
@@ -30,12 +35,14 @@ Headless test: `godot --headless --path . -- --smoke`
 | WASD / Shift / Space | move / sprint / jump (fly up when riding a flyer, Ctrl down) |
 | Mouse, LMB | look, attack / harvest |
 | E | talk to NPC, feed unconscious creature, ride / dismount tame |
-| Q / F | Riftwalker spell / ultimate |
-| 1–6, X | equip tool, eat |
+| Q / F | Riftwalker spell / ultimate (cost mana) |
+| Z / Y / Alt | summon an elemental spirit / swap relic / dodge roll |
+| 1–6, X | equip tool, eat (drinks a Mana Draught when mana is low) |
 | G / H | nearest tame: follow↔stay / breeding on↔off |
 | B | build mode — `[` `]` piece, T tier, R rotate, LMB place, X demolish |
 | C / J / F1 | crafting & inventory / quest log / controls |
-| F5 / F9 / Tab | save / load / free the mouse |
+| F5 / F9 / Tab / Esc | save / load / free the mouse / pause menu |
+| Gamepad | sticks move + look, A jump, B dodge, X interact, Y summon, LB/RB spells, RT attack, LT sprint, Start pause |
 
 ## Taming & breeding
 1. Hit a creature with fists, a **Wooden Club** or **Tranq Crossbow** (torpor) — or Seren's *Lull* — until it is unconscious.
