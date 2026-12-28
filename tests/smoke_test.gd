@@ -1485,6 +1485,15 @@ func run(m: Node) -> void:
 	check(rv_on and not AudioServer.is_bus_effect_enabled(sfx_bus, Sound._reverb_idx), "Undercroft reverb toggles on the SFX bus")
 	Sound.set_music("plaza")
 
+	# Far terrain backdrop + mountain ring
+	var ft_wait := 0
+	while not main.far_terrain.built and ft_wait < 600:
+		ft_wait += 1
+		await get_tree().process_frame
+	check(main.far_terrain.built and main.far_terrain.mesh.get_faces().size() > 100000, "far terrain backdrop builds off-thread (%d frames)" % ft_wait)
+	var ft_noise := FastNoiseLite.new()
+	check(main.far_terrain.ring_height(0, 2400, ft_noise) > 120.0 and main.far_terrain.ring_height(0, 600, ft_noise) == 0.0, "mountains rise past the world edge, not inside it")
+
 	# Plaza dressing
 	check(main.plaza != null and main.plaza.stalls == 8 and main.plaza.banners == GameData.DISTRICT_COUNT, "plaza has a market ring and a banner per guild")
 	check(get_tree().get_nodes_in_group("waystone").size() == GameData.DISTRICT_COUNT and main.plaza.shard != null, "ten waystones and the fountain's floating shard")

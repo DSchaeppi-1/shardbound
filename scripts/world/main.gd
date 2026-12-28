@@ -38,6 +38,9 @@ func _ready() -> void:
 	streamer.name = "Terrain"
 	add_child(streamer)
 	_setup_terrain_addons()
+	far_terrain = preload("res://scripts/world/far_terrain.gd").new()
+	add_child(far_terrain)
+	far_terrain.start()
 	_build_plaza()
 	_place_guild_sites()
 	nav = preload("res://scripts/world/nav_manager.gd").new()
@@ -509,6 +512,7 @@ func _setup_terrain_addons() -> void:
 # ------------------------------------------------------------------ plaza + guild sites
 
 var plaza: Node3D = null
+var far_terrain: MeshInstance3D = null
 
 
 func _build_plaza() -> void:

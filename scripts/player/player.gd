@@ -62,7 +62,7 @@ func _ready() -> void:
 	spring.margin = 0.3
 	cam_pivot.add_child(spring)
 	camera = Camera3D.new()
-	camera.far = 3000.0
+	camera.far = 4500.0
 	camera.fov = float(Settings.get_value("fov"))
 	spring.add_child(camera)
 	camera.current = true
