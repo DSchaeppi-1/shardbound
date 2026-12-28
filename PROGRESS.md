@@ -110,6 +110,15 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Audio mix: music layer (procedural ambient pads per district that swell in combat), ducking under stings, reverb in the Undercroft (S28: `data/music.json` chord loops per biome, synthesised at 11 kHz on a WorkerThreadPool task the first time a biome is heard and crossfaded over 4 s on the Music bus; combat pulse layer (kick + saw bass + ticks) eased in by `main.combat_intensity()` - 1 in a guardian fight, 0.6 while a wild creature hunts the player within 40 m; `sting*` sounds duck Music + Ambience by 12 dB via AudioEffectAmplify; AudioEffectReverb on SFX enabled in the Undercroft. 7 smoke checks. Not listened to (no audio device in the cloud) - a human should check the levels)
 - [x] Performance: re-measure the city walk after rivers (S26 saw one 21.9 ms frame) and cache river lookups per chunk if needed (S28: two bench runs, avg 6.9 ms, worst 16.5 / 15.6 ms, 0 frames over budget; no caching needed - see docs/perf.md)
 
+### M10 — Living creatures & polish (added S28)
+- [ ] Creature rigs: two-segment (knee) legs and a neck joint for quads/bipeds in `creature_body.gd`, so gaits read like the Riftwalker's (stride from speed, run lean); keep `_plant_feet` working on the lower segment
+- [ ] Wing membranes: replace flat wing boxes (ember drake, glidewing, spire griffon - the "plank" seen in the S28 boss shot) with tapered multi-bone wings and a membrane mesh that folds on the ground
+- [ ] Player hit feedback: Riftwalker flinch / stagger pose when hurt, a dodge-roll on a key (stamina, short i-frames) with its own animation
+- [ ] Weather VFX polish: rain streaks that follow the camera, puddle sheen on wet ground, snow accumulation tint, lightning flashes with delayed thunder
+- [ ] Footstep / slope QA: screenshot footstep puffs and creature feet on a slope (left over from M9 QA), fix what looks wrong
+- [ ] Title music + menu sounds: a title pad and hover/confirm sounds on all menu buttons; music volume slider affects it
+- [ ] Controller support: gamepad bindings for movement, camera, attack, abilities, interact and the menus (focus navigation)
+
 ## Session log
 - **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots (tour hero invulnerable; tweak lighting in main.gd `_build_environment`).
 - **S1 cont.:** M2 navmesh (Recast) + detour test, heightmap bake, Terrain3D bridge (unverified), voxel Undercroft (38/38 on voxel build), shutdown race fix.
