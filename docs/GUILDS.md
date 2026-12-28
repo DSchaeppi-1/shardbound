@@ -1,0 +1,261 @@
+# Shardbound: guild briefs and main story
+
+One brief per guild, for modeling, skins, spells and quests, plus the story that ties them together. Everything here builds on what is already in `data/`. New ideas are marked **new**; nothing in the game files has changed.
+
+## The story in one page
+
+**The mystery is already in the game.** The first memory shard says *ten* guilds kept the Accord. "The Tenth Seat" says there were ten seats but *nine* guild banners, and that the last seat belonged to the citizens. Both cannot be true. That contradiction is the main questline.
+
+**What really happened** (new)
+
+1. Nine guilds and the citizens shared the Accord. Each gave a tenth of its mana to keep the city whole.
+2. The Veilmind were not yet a guild. They were healers who took away unbearable memories. In the lean years the nine guilds could not pay their debts, and the citizens' seat was the one voice demanding that they did.
+3. The guilds asked the Veilmind to make the city forget that the tenth seat had ever been the citizens'. The Veilmind did it, and took the empty chair as payment.
+4. A tenth of the Accord now belonged to nobody. The Gilded ledger-keeper could not write an account with no name, and stopped. The debt had nowhere to go, and the sky cracked.
+5. The people who were most completely forgotten fell through the cracks. **They are the Riftwalkers.** The land knows the player because the player used to live here.
+
+**Why this fits the game as built**
+
+- Beasts attack citizens because the wards only protect parties to the Accord, and the citizens were erased from it. Every "Hold the Streets" quest is evidence.
+- "Missing pieces of the Accord, returning" (the Riftwalkers shard) becomes literally true.
+- The Rebinding's closing line, "the tenth seat is yours", becomes the answer to the mystery.
+- "Ten guilds kept it" stays as written. It is the false memory, and it is the first thing the player reads.
+
+**How it plays**
+
+| Act | The player | What they learn |
+|---|---|---|
+| 1. Arrival | Builds, tames, meets the quest givers | Everyone says ten guilds. No one agrees on what the tenth did. |
+| 2. Ten versions | Does each guild's quests, in any order | Each guild admits one small thing it did wrong, and blames another for the rest. |
+| 3. Ten guardians | Defeats guardians and claims relics | Each guardian speaks one true sentence as it falls. Alone they are riddles; together they are the confession. |
+| 4. The tenth seat | Defends citizens, finds every memory, channels the shard | The player sits down as a citizen, not as a guild champion. |
+
+Each guardian's sentence stands on its own, so the guilds can still be done in any order.
+
+| Guardian | Its one true sentence |
+|---|---|
+| The Arbiter | "I was asked to rule on an empty chair, and I ruled that it had always been empty." |
+| Worldroot Behemoth | "We stopped paying first. We told the others the forest was hungry." |
+| The Colossus Engine | "I was built to drink a storm. They pointed me at the sky." |
+| The Rot Queen | "They sent me ten thousand names to bury, and not one body." |
+| The Ledger Wraith | "There was one account I could not write. It had no owner, and it was owed everything." |
+| The Cinder Tyrant | "I sang the falling sky to ash, and I could not find the end of the song." |
+| The Tempest Wyrm | "I told them the day and the hour. They voted on it until it came." |
+| The Hollow Mind | "I kept every memory they gave me. I am so full, and none of it is mine." |
+| The Grove Titan | "They planted me on the table so that no one would find the chairs." |
+| The Chimera Prime | "They made me to sit in the seat. I have every voice but one." |
+
+## How to use the briefs
+
+- **Shape rule:** one silhouette idea per guild. If a building, a creature's armor and a spell all follow it, the guild reads at a distance, before color.
+- **Colors:** *main* covers most of a model, *second* supports it, and *glow* is for magic and windows only.
+- **Avoid** lists the look that would make the guild read as Ravnica. The two-color pairs already match Ravnica's ten guilds one for one, so shape, material and culture have to do the separating.
+- **Mood board** gives searches for the Ravnica Art Library. They deliberately cut across its guilds. Study lighting, material and pose; don't copy a design, symbol or character.
+
+---
+
+## 1. Azure Concord
+*White and blue · city · Magistrate Oriel*
+
+**Belief.** A thing that has been measured can be trusted. Law is just measuring people.
+**Their part in it.** Their court ruled that the tenth seat had always been empty. The case file is still on the shelf. Every page is blank, and they are too honest to throw it away.
+**Shape rule: the plumb line.** Tall, thin and perfectly vertical, ending in a hanging weight.
+
+- **Buildings:** pale spires with sundials, water clocks and hanging weights. Every public hall has ten niches and nine statues.
+- **Materials:** chalk-white marble, blue slate, brass instruments
+- **Colors:** main `#E4E8F2`, second `#3E5F9E`, glow `#9CC4FF`
+- **People:** long straight coats, a brass weight on a cord at the chest, ink-stained fingers
+- **Creatures:** Spire Griffons wear numbered leg bands. Glidewings carry messages. Lantern Moths light the night courts. **New: Writ Heron**, a tall wading bird that stands in the court pools and never blinks.
+- **Spells (new):** *Plumbfall*, a column of light that drops dead straight. *Stay of Harm*, a flat pane that holds one blow. *Bring to Order*, where everything nearby slows to the same pace.
+- **Guardian and relic:** The Arbiter weighs intruders before it strikes. The Gavel of the Unbroken Accord is cracked down the middle.
+- **Questline:** Unruly Griffons → Lanterns for the Court → Writ of Flight. The griffons are nesting on the one spire nobody will name: the citizens' court.
+- **Voice:** *"State your name, your weight, and your purpose. In that order."*
+- **Avoid:** glowing rune circles, triangle emblems, armored law-mage police
+- **Mood board:** `tower`, `court`, card type Land
+
+## 2. Thornwild Pact
+*Red and green · jungle · Chieftain Grask*
+
+**Belief.** A promise you can break was never a promise. They write nothing down, because a scar cannot be lost.
+**Their part in it.** They were the first to stop paying their tenth. They said the forest needed it. The forest has never forgiven the lie.
+**Shape rule: the closing jaw.** Paired curves that almost meet.
+
+- **Buildings:** nothing cut, everything grown. Halls are living thorn arches trained over generations around the ribs of old beasts.
+- **Materials:** blackthorn, horn, rawhide, red clay
+- **Colors:** main `#4E6B35`, second `#8C3B24`, glow `#D9F06A`
+- **People:** one deliberate scar for each promise kept. Beast and rider wear matching marks.
+- **Creatures:** Ridgeback Saurids are partners, never livestock. Thornmaws are the pact's enforcers. Mosshulks are elders. **New: Snare Stag**, whose antlers grow into loops that catch prey.
+- **Spells (new):** *Briar Tithe*, where thorns rise wherever blood falls. *Scent of the Pack*, where tames share one target. *Rootbreak*, a crack in the ground that runs like an animal.
+- **Guardian and relic:** the Worldroot Behemoth is the forest's anger at the lie. The Heartwood Seed is the tenth they never paid.
+- **Questline:** Thin the Pack → Ride the Ridge → Topple the Mossback. The two old mosshulks trample the snares because they remember what the snares are hiding.
+- **Voice:** *"Words blow away. Show me where it hurt."*
+- **Avoid:** smash-everything barbarians, tusked war paint, ruined-city rubble camps
+- **Mood board:** `beast` with card type Creature, `bone`
+
+## 3. Skyforge Collective
+*Blue and red · city · Artificer Vell*
+
+**Belief.** Whoever starts a machine is responsible for it forever. They are not mad inventors. They are tired maintenance crews who cannot find the off switch.
+**Their part in it.** Their great engine drank storms. When the storms ran short, they pointed it higher, and the sky cracked first above their yard.
+**Shape rule: the counterweight.** Everything hangs, and something heavy hangs opposite.
+
+- **Buildings:** foundries slung from cranes, sailcloth roofs, streets that rise and fall by a floor each hour
+- **Materials:** riveted copper, tarred rope, patched canvas, blue heat-stained steel
+- **Colors:** main `#A8683C`, second `#2F5D73`, glow `#FFB25A`
+- **People:** leather harnesses, rope calluses, a tag for every machine they answer for
+- **Creatures:** Cogbeetles eat scrap and grow plated in it. Ember Drakes light the furnaces. Glidewings ride the exhaust. **New: Crane Spider**, long-legged and slow, used as living scaffolding.
+- **Spells (new):** *Counterweight*, where you rise and the enemy sinks. *Rivet Rain*. *Bottled Thunder*, a thrown jar with a second of storm in it.
+- **Guardian and relic:** the Colossus Engine is the maintenance rig that climbed up to stop the great engine and never came down. The Cog of Perpetual Motion is the part that should have been the brake.
+- **Questline:** Feed the Furnace → Feed the Bellows → Clockwork Pests. The cogbeetles are chewing the cables that keep the engine aimed at the sky. They are right to.
+- **Voice:** *"Don't touch that. Don't touch that either. Fine, hold this."*
+- **Avoid:** goggled goblins, brass gauntlets full of lightning, dragon patrons
+- **Mood board:** `forge`, `storm`
+
+## 4. Rotbloom Circle
+*Black and green · swamp · Mother Lisk*
+
+**Belief.** To be buried is to be remembered. Each person who dies gets a ring of mushrooms, and no two rings are alike.
+**Their part in it.** They were sent ten thousand names and no bodies. They planted the names anyway, and told no one. They have the only full list of who was forgotten.
+**Shape rule: the gill.** Thin blades fanned from one point, and rings within rings.
+
+- **Buildings:** shelf-fungus terraces round drowned trees, paths that follow burial rings, soft light from below
+- **Materials:** bog oak, bone-pale fungus, wet slate, woven reed
+- **Colors:** main `#4A4A38`, second `#B9A98C`, glow `#B07BE0`
+- **People:** gardeners, not necromancers. Broad reed hats, clean hands, unhurried.
+- **Creatures:** Sporebacks carry seedlings of the dead. Mire Crawlers turn the soil. Thornmaws come to them old and leave as flowers. **New: Mourning Toad**, which repeats the last sound it heard.
+- **Spells (new):** *Remembrance Bloom*, which flowers where an ally fell and heals those nearby. *Slow Burial*, where the ground gently takes hold. *Spore Veil*.
+- **Guardian and relic:** the Rot Queen carries every name and cannot put one down. The Mire Crown is the first flower that grew from them.
+- **Questline:** Spore Harvest → Mire Harvest → A Grove of Our Own. The spores are for ten thousand new rings.
+- **Voice:** *"Sit. You are standing on someone's grandmother. She doesn't mind."*
+- **Avoid:** zombies, insect swarms as an army, snake-haired or elven rot queens
+- **Mood board:** `fung`, `spore`, `garden`
+
+## 5. Gilded Accord
+*White and black · city · Cardinal Dremm*
+
+**Belief.** A promise is the only thing two people can own together. Money is a promise you can carry.
+**Their part in it.** Everyone owed them, so they had the most to lose if the citizens called the debts in. They paid the Veilmind's fee.
+**Shape rule: the knot.** Cords, seals and loops, with nothing left untied.
+
+- **Buildings:** honeycomb counting-halls of small locked cells, each holding one promise and hung with thousands of knotted cords
+- **Materials:** beeswax, black lacquer, gold wire, cream stone
+- **Colors:** main `#E9DDB8`, second `#23222A`, glow `#FFD36B`
+- **People:** cord belts knotted once for each open debt. The richest have the plainest.
+- **Creatures:** Vault Hounds smell a broken promise. Lantern Moths live on the wax. Spire Griffons are held as collateral. **New: Tally Magpie**, which steals only what is owed.
+- **Spells (new):** *Called Promise*, a gold figure in the shape of what was sworn. *Compound Interest*, where each hit adds to the next. *Paid in Full*, which spends health to end a fight.
+- **Guardian and relic:** the Ledger Wraith is the ledger-keeper, still hunting for the missing name. In the Ledger of Debts Owed, one page is gold and blank.
+- **Questline:** Collect the Debt → The Tithe of Hides → A Vault Worth Guarding. The escaped hounds carry the blank page, and the trail runs to the Veilmind canals.
+- **Voice:** *"I don't want your coin. I want your word. It's worth more, and it's harder to spend."*
+- **Avoid:** cathedrals, priests, ghosts of dead debtors, coins as decoration. **This is the guild closest to its Ravnica counterpart**, so see the suggested changes below.
+- **Mood board:** `seal`, `bell`, `debt`
+
+## 6. Cinderhorde
+*Black and red · volcanic · Warlord Kesh*
+
+**Belief.** Strength is what you hold back. They are the loudest people in the world, and the whole culture exists to keep one thing asleep.
+**Their part in it.** On the Night of Falling Glass their best singer burned the falling sky out of the air. It saved the districts, and it broke the lullaby. They let the city call it an attack.
+**Shape rule: the bell mouth.** Flared openings and stepped rings, like a horn or a crater.
+
+- **Buildings:** camps in rings round the vents, horn towers, black glass wind-harps
+- **Materials:** obsidian, slag iron, drumhide, ash-grey felt
+- **Colors:** main `#3A302E`, second `#A33A22`, glow `#FF7A2E`
+- **People:** throat wraps, ash-marked chests, a drum or horn always in reach
+- **Creatures:** Ember Drakes hum in tune. Ash Rhinos carry the great drums. Vault Hounds desert to them from the Gilded. **New: Slag Tortoise**, which cools lava by sleeping on it.
+- **Spells (new):** *Low Note*, felt before it is heard, which staggers. *Ember Chorus*, which grows with each ally nearby. *Breath of the Caldera*.
+- **Guardian and relic:** the Cinder Tyrant is that singer, still going. The Ember Sigil of the Caldera is warm because the song is in it.
+- **Questline:** Trial by Ember → Horns of the Horde → War Forge. You ride a drake to the councils because the councils are choir practice.
+- **Voice:** *"Quietly! ...No. Quieter than that. Look at the mountain."*
+- **Avoid:** demon worship, spiked circus performers, chains and cruelty as fun
+- **Mood board:** `fire`, `song`, `dragon` with card type Creature
+
+## 7. Stormroot Assembly
+*Red and white · jungle highlands · Storm-Singer Aru*
+
+**Belief.** Everyone is heard. Every member speaks before anything is decided, which is fair, and very slow.
+**Their part in it.** Their tree told them the day and hour of the Sundering. They were still debating when it came.
+**Shape rule: the fork.** Every line splits in two, then in two again.
+
+- **Buildings:** open platforms in the branches of one lightning-struck tree, rope bridges, no walls, so nobody can say they weren't told
+- **Materials:** scorched pale wood, copper leaf, white rope, glass made by lightning
+- **Colors:** main `#D8CDB4`, second `#9A3F35`, glow `#CFEBFF`
+- **People:** branching burn scars worn with pride, copper rods in the hair, short sentences
+- **Creatures:** Thunder Striders outrun the strike. Ridgeback Saurids anchor the ropes. Glidewings are the weather warning. **New: Canopy Ram**, whose horns ground lightning.
+- **Spells (new):** *Third Strike*, which hits the same spot three times, harder each time. *Held Thunder*, which delays a blow. *Falling Wind*, which pushes everything down and out.
+- **Guardian and relic:** the Tempest Wyrm is the warning itself, repeating. The Stormglass Lens shows the sky one second ahead.
+- **Questline:** Ride the Storm → Catch the Lightning → Thinning the Flock. "The songs come back" once the wells are clear, and the first one is the old warning.
+- **Voice:** *"Eleven for, eleven against. We go again after rain."*
+- **Avoid:** legions, angels, military ranks, sun and fist emblems
+- **Mood board:** `lightning`, `tree`, `bird` with card type Creature
+
+## 8. Veilmind Syndicate
+*Blue and black · canal city · The Whisper*
+
+**Belief.** Forgetting is a mercy, and mercy has a price. People come to them willingly, and many leave happier.
+**Their part in it.** They did it. They made a whole city forget its own seat, and then took the chair. Only the Whisper still knows, and the Whisper wants to be caught.
+**Shape rule: the missing piece.** Every object lacks one part you expect.
+
+- **Buildings:** doors with no handles, stairs that stop, mask stalls with one hook empty, reflections in the canals that show a building no longer there
+- **Materials:** black water, indigo cloth, unsilvered mirror, pewter
+- **Colors:** main `#2B2D4A`, second `#7C86A8`, glow `#9A7BFF`
+- **People:** warm, attentive market traders. Half-masks, and sleeves sewn shut over a hand they no longer remember losing.
+- **Creatures:** Lantern Moths hold memories as dust. Mire Crawlers dredge the canals for lost ones. Vault Hounds come looking for the page. **New: Echo Eel**, which wears the face it last saw.
+- **Spells (new):** *Small Forgetting*, where an enemy loses its target. *Borrowed Face*. *Canal Pull*, a drag toward still water.
+- **Guardian and relic:** the Hollow Mind is where the city's stolen memory is kept. The Quiet Mask lets you hear the land think, and it is thinking your name.
+- **Questline:** Glowing Secrets → Hounds in the Canals → A Quiet Messenger. The moth's dust holds one memory: a citizen, sitting at the table. It could be the player.
+- **Voice:** *"We've met. You were very polite about it."*
+- **Avoid:** hooded assassins, vampires, spider or eye emblems, evil for its own sake
+- **Mood board:** `mask`, `memory`, `mist`
+
+## 9. Verdant Wardens
+*Green and white · jungle · Elder Thalen*
+
+**Belief.** Someone has to stay awake. They are shepherds on a night watch that has lasted generations.
+**Their part in it.** They planted their grove on the Accord's ashes and called it a memorial. It hides the table and all ten chairs.
+**Shape rule: the sheltering arch.** Low curves that lean over something and protect it.
+
+- **Buildings:** tents and rope-woven domes under huge trees, bells on every line, no straight road to the center (they will tell you it is an accident)
+- **Materials:** undyed wool, pale bark, braided grass, small silver bells
+- **Colors:** main `#7F9B62`, second `#EDE8D5`, glow `#E8FFB8`
+- **People:** kind, exhausted, dark-eyed. Blanket cloaks and crooks hung with bells.
+- **Creatures:** Mosshulks are walking shelter. Thunder Striders guard the edges. Sporebacks are gifts from the Rotbloom that no one explains. **New: Bell Ewe**, whose bell stops when danger is close.
+- **Spells (new):** *Vigil Light*, a lantern that heals while you stand still. *Herdwall*, where tames close ranks. *Hushfall*, which sends beasts to sleep.
+- **Guardian and relic:** the Grove Titan grew from the ashes and half remembers being a table. The Living Bark Bracer has the grain of worked timber.
+- **Questline:** Shepherd of Giants → Seeds of the Grove → The Herd Grows. The grove-ropes hold the Titan down.
+- **Their link to the Cinderhorde:** both guilds sing something to sleep. It is the *same song*. The Horde kept the low half and the Wardens the high half. Neither has heard it whole since the Sundering.
+- **Voice:** *"Speak softly. Not for me. For him."*
+- **Avoid:** a hive-minded tree cult, unity slogans, elves on wolves or elephants
+- **Mood board:** `grove`, `herd`, `elemental` with card type Creature
+
+## 10. Quickgene Laboratory
+*Green and blue · city · Dr. Ilsa Venn*
+
+**Belief.** Everything alive is a first draft, and every draft deserves a home. It is as much a nursery as a laboratory.
+**Their part in it.** They knew the seat was empty, and tried to breed something to fill it. They took the mana for it from everyone's springs without asking.
+**Shape rule: the egg.** Smooth closed curves with one window.
+
+- **Buildings:** glasshouses, round wards with warm lamps, mutation gardens with name plates on every plant
+- **Materials:** green glass, white enamel, coral ceramic, damp moss
+- **Colors:** main `#D5EDE6`, second `#2E7F78`, glow `#FF7CC0`
+- **People:** quilted coats with bottle pockets, bite marks, photographs of their specimens
+- **Creatures:** Cogbeetles, Sporebacks and Ash Rhinos, each with one feature that belongs to another species. **New: Patchling**, a small, hopeful mixture of all thirteen.
+- **Spells (new):** *Second Draft*, which rerolls a tame's bonus for one fight. *Borrowed Trait*, where you gain your tame's best stat. *Clean Split*, where one projectile becomes two.
+- **Guardian and relic:** the Chimera Prime was raised to sit in the tenth seat. It is not a failed weapon but a child given an impossible job. The Chimera Vial holds what was left over.
+- **Questline:** Mutation Study → Tissue Samples → Nutrient Synthesis. "Do not ask what it is for" has an answer: a second attempt.
+- **Voice:** *"She bites because she likes you. That one bites because of a filing error."*
+- **Avoid:** merfolk, crab and fish hybrids, cold body-horror surgery
+- **Mood board:** `glass`, `experiment`, `mutant` with card type Creature
+
+---
+
+## Suggested changes to the game
+
+None of these have been made.
+
+1. **Rename the Gilded Accord.** It clashes with "the Accord", the treaty at the center of the story. *Gilded Tally* works, with the id left as `gilded_accord`.
+2. **Move that guild off "Cathedral-banks and debt spirits"** in `guilds.json`. A suggestion: "Honeycomb counting-halls and living promises". *Cardinal* Dremm could become *Comptroller* Dremm.
+3. **Rename three spells and one creature.** *Sunfall*, *Lull* and *Radiant Smite* are exact Magic card names, and *Sporeback* is close to the Ravnica card *Sporeback Troll*. The spell names are ordinary words, but changing them is cheap.
+4. **Add the guardian sentences** as a line shown when each guardian falls, then as journal pages.
+5. **Add the bridging quests.** The strongest three are the blank page (Gilded to Veilmind), the shared song (Cinderhorde and Wardens) and the ten thousand names (Rotbloom to the citizens).
+6. **Give each guild its own building shape first.** In the current screenshots the city districts share box towers and differ mostly by tint, so this is likely the biggest visual gain.
+
+Names were checked on 2026-12-28 for exact matches with Magic card names, using Scryfall. That isn't a trademark search or legal advice.
