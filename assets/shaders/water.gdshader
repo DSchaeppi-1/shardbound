@@ -57,7 +57,7 @@ void fragment() {
 	vec3 na = texture(wave_a, uv + vec2(TIME * wave_speed, TIME * wave_speed * 0.4)).rgb;
 	vec3 nb = texture(wave_b, uv * 1.7 - vec2(TIME * wave_speed * 0.6, -TIME * wave_speed)).rgb;
 	NORMAL_MAP = normalize(na + nb - 1.0) * 0.5 + 0.5;
-	NORMAL_MAP_DEPTH = 0.6;
+	NORMAL_MAP_DEPTH = mix(0.6, 0.25, murk);
 
 	// Water thickness from the scene depth behind the surface.
 	float scene_z = texture(depth_tex, SCREEN_UV).r;
@@ -82,7 +82,7 @@ void fragment() {
 	float band = sin(thickness * 7.0 - TIME * 1.6 + brk * 4.0);
 	band = smoothstep(0.72, 0.95, band) * band_zone * smoothstep(0.35, 0.6, brk + 0.15);
 	// Capped so a marsh that is shallow everywhere doesn't turn white.
-	float foam = clamp(contact * (0.45 + 0.25 * brk) + band * 0.45, 0.0, 0.7);
+	float foam = clamp(contact * (0.45 + 0.25 * brk) + band * 0.45, 0.0, 0.7) * (1.0 - murk * 0.75);   // still marsh water barely foams
 	// Caustics on the bed, strongest in shallow water, refracted by the waves.
 	vec2 cp = bed_w.xz * caustic_scale + (na.rg - 0.5) * 0.6;
 	float cau = caustic(cp, TIME * 0.9) * 0.65 + caustic(cp * 1.7 + 3.1, TIME * 1.3) * 0.35;
@@ -93,7 +93,7 @@ void fragment() {
 	ALBEDO = mix(col, vec3(0.92), foam) + fres * 0.08 + cau_col * 0.4;
 	EMISSION = cau_col * 0.2;
 	ALPHA = clamp(mix(mix(0.5, 0.97, murk), 0.95, deep) + foam * 0.35, 0.0, 1.0);   // murk hides the pale bed
-	ROUGHNESS = mix(0.06, 0.45, murk);
+	ROUGHNESS = mix(0.06, 0.75, murk);   // murky water: the bright sky was mirrored white at grazing angles
 	METALLIC = 0.0;
-	SPECULAR = mix(0.6, 0.15, murk);
+	SPECULAR = mix(0.6, 0.04, murk);
 }
