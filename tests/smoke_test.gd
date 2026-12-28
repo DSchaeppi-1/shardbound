@@ -1231,6 +1231,19 @@ func run(m: Node) -> void:
 			nr_ok += 1
 		nrc.free()
 	check(nr_ok == 20 and GameData.species.size() >= 33, "M19 roster: 20 new guild creatures build, skinned, each in its district's spawn pool (%d/20)" % nr_ok)
+	var CSk := preload("res://scripts/fx/creature_skin.gd")
+	CSk.wait_warm()
+	check(CSk.warmed + 0 >= 30, "creature skins pre-built on a worker thread at startup (%d), so first spawns don't stall" % CSk.warmed)
+	var sd_missing: Array = []
+	for sdid in GameData.species:
+		if GameData.species[sdid].get("rideable", false):
+			var has_rec := false
+			for rc in GameData.recipes:
+				if rc.get("out", "") == "saddle_" + sdid:
+					has_rec = true
+			if not GameData.items.has("saddle_" + sdid) or not has_rec:
+				sd_missing.append(sdid)
+	check(sd_missing.is_empty() and GameData.species["tuskmaul"]["rideable"], "every rideable species (new big M19 mounts included) has a saddle item + recipe %s" % str(sd_missing))
 	# M19 batch 2 body parts: long legs and a serpent body
 	var bh := Creature.new()
 	bh.setup("writ_heron", 3)
