@@ -42,6 +42,7 @@ var artifacts: Array = []          # guardian relics owned (boss species ids)
 var notes_read: Array = []         # explorer note ids read (data/explorer_notes.json)
 var lore_read: Array = []          # memory shard indices read (data/lore.json)
 const EXPLORE_CELL := 80.0
+var worn_outfit := ""             # guild id whose outfit the walker wears ("" = own colours)
 var explored: Dictionary = {}      # "cx,cz" -> true: world-map cells the walker has seen
 var incursions_cleared := 0        # city incursions repelled (all time)
 var accord_rebound := false        # the Rebinding is complete (permanent mana boon)
@@ -409,7 +410,7 @@ func save_game(slot: String = "") -> bool:
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
-		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "explored": explored.keys(), "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
+		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "explored": explored.keys(), "worn_outfit": worn_outfit, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
 		"active_quests": active_quests, "done_quests": done_quests,
 		"bosses_defeated": bosses_defeated,
@@ -525,6 +526,7 @@ func load_game(slot: String = "") -> Dictionary:
 		if not GameData.explorer_note(str(ni)).is_empty() and not notes_read.has(str(ni)):
 			notes_read.append(str(ni))
 	get_tree().call_group("explorer_note", "refresh")
+	worn_outfit = str(d.get("worn_outfit", ""))
 	explored = {}
 	for ek in d.get("explored", []):
 		explored[str(ek)] = true
