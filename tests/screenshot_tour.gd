@@ -320,6 +320,35 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# Fur shells close up: a Vault Hound and a Mosshulk.
+	if only.split(",").has("fur"):
+		var fc: Vector3 = Vector3(10, 0, 110)
+		fc.y = GameData.height(fc.x, fc.z) + 1.0
+		main.streamer.ensure_loaded(fc)
+		p.global_position = fc
+		p._yaw = 0.0
+		p._pitch = -0.12
+		p.spring.spring_length = 3.0
+		var furs: Array = []
+		for fk in [["vault_hound", -1.6, -3.6], ["mosshulk", 2.4, -6.5]]:
+			var fcr := Creature.new()
+			fcr.setup(fk[0], 6)
+			main.spawner.add_child(fcr)
+			var fx: float = fc.x + float(fk[1])
+			var fz: float = fc.z + float(fk[2])
+			fcr.global_position = Vector3(fx, GameData.height(fx, fz) + 0.2, fz)
+			fcr.rotation.y = 0.9 if fk[0] == "vault_hound" else -0.6
+			fcr.set_physics_process(false)
+			furs.append(fcr)
+		p.visible = false
+		for i in 30:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("fur.png"))
+		print("saved fur")
+		p.visible = true
+		p.spring.spring_length = 6.0
+		for fcr in furs:
+			fcr.queue_free()
 	# Loading card (held with a tiny time scale: it fades once chunks exist).
 	if only.split(",").has("loading"):
 		Engine.time_scale = 0.01

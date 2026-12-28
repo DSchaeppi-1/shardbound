@@ -54,6 +54,30 @@ func setup(kind: String, color: Color, accent: Color, size: float) -> void:
 
 func set_tint(color: Color) -> void:
 	_mat.albedo_color = color
+	for sh in fur_shells:
+		(sh as ShaderMaterial).set_shader_parameter("fur_color", color.lightened(0.05))
+
+
+const FUR_SHELLS := 5
+var fur_shells: Array = []
+
+
+## Fur: FUR_SHELLS offset shells chained as next_pass on the body material
+## (every part in the body colour gets them). `length` is in metres at size 1.
+func add_fur(length: float) -> void:
+	if length <= 0.0 or not fur_shells.is_empty():
+		return
+	var sh := preload("res://assets/shaders/fur_shell.gdshader")
+	var prev: Material = _mat
+	for i in FUR_SHELLS:
+		var m := ShaderMaterial.new()
+		m.shader = sh
+		m.set_shader_parameter("shell_t", float(i + 1) / float(FUR_SHELLS))
+		m.set_shader_parameter("fur_len", length)
+		m.set_shader_parameter("fur_color", _mat.albedo_color.lightened(0.05))
+		prev.next_pass = m
+		prev = m
+		fur_shells.append(m)
 
 
 var flinch_amt := 0.0                 # hit recoil, decays to 0
