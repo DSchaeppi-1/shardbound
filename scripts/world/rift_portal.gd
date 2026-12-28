@@ -49,6 +49,10 @@ func _process(dt: float) -> void:
 	get_child(0).rotation.z += dt * 1.5
 
 
+func interact_label() -> String:
+	return "Descend into the Undercroft" if down else "Return to the surface"
+
+
 func interact(player: Node) -> void:
 	if down:
 		realm.enter(player)

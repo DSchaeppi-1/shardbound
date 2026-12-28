@@ -16,5 +16,9 @@ func _ready() -> void:
 	add_child(l)
 
 
+func interact_label() -> String:
+	return "Channel the Tenth Shard"
+
+
 func interact(_player: Node) -> void:
 	preload("res://scripts/magic/rebinding.gd").attempt(get_tree(), get_parent().global_position)

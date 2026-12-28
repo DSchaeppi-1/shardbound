@@ -102,6 +102,10 @@ func _cyl(r: float, h: float, at: Vector3, mat: Material) -> MeshInstance3D:
 	return mi
 
 
+func interact_label() -> String:
+	return "Recall the memory" if read else "Touch the memory stone"
+
+
 func interact(_player: Node) -> void:
 	var shards: Array = GameData.lore_cfg.get("shards", [])
 	if shard_index >= shards.size():

@@ -585,10 +585,9 @@ func _hit_creature(c: Creature, dmg: float, torp: float) -> void:
 		GameState.health = minf(GameState.max_health, GameState.health + dmg * steal)
 
 
-func interact() -> void:
-	if riding:
-		dismount()
-		return
+## What E would act on right now (null = nothing), shared by interact()
+## and the HUD prompt.
+func interact_target() -> Node3D:
 	# Priority: NPC / altar, unconscious creature, own tame.
 	var best: Node3D = null
 	var best_d := 4.5
@@ -603,8 +602,40 @@ func interact() -> void:
 				if node.tamed and ((node.puppet and not node.owned_by_me) or (not node.puppet and node.owner_peer != 0) or (not node.puppet and node.owner_name != "" and not GameState.tames.has(node))):
 					continue   # someone else's tame
 			if d < best_d:
+				if not (node is Creature) and node.has_method("interact_label") and node.interact_label() == "":
+					continue   # e.g. a plain wall
 				best = node
 				best_d = d
+	return best
+
+
+## Prompt text for the current interact target ("" = no prompt).
+func interact_prompt() -> String:
+	if riding:
+		return "Dismount"
+	var best := interact_target()
+	if best == null:
+		return ""
+	if best is Creature:
+		var c := best as Creature
+		var cn: String = c.nickname if c.nickname != "" else str(c.def.get("name", c.species_id))
+		if c.state == Creature.State.UNCONSCIOUS:
+			return ("Feed the " + cn) if c.best_food() != "" else ("No food the %s will eat" % cn)
+		if c.wants_care:
+			return "Tend to " + cn
+		if c.def.get("rideable", false) and c.maturity >= 1.0:
+			return "Ride " + cn
+		return (cn + ": stay here") if c.state == Creature.State.FOLLOW else (cn + ": follow me")
+	if best.has_method("interact_label"):
+		return best.interact_label()
+	return "Use"
+
+
+func interact() -> void:
+	if riding:
+		dismount()
+		return
+	var best := interact_target()
 	if best == null:
 		return
 	if best is Creature:
