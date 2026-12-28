@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 311/311 smoke checks (317/317 on voxel build).
+**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 316/316 smoke checks (322/322 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "311 passed, 0 failed" (317 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "316 passed, 0 failed" (322 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "317 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "322 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -113,7 +113,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 ### M10 — Living creatures & polish (added S28)
 - [x] Creature rigs: two-segment (knee) legs and a neck joint for quads/bipeds in `creature_body.gd`, so gaits read like the Riftwalker's (stride from speed, run lean); keep `_plant_feet` working on the lower segment (S29: thigh + knee + shin + foot, knees fold on the swing; necks, chest and haunch volumes on quads, glossy eyes with pupils on every body plan; `_plant_feet` still stretches the whole leg. 2 smoke checks, tour shot `creature_closeup`)
 - [~] Wing membranes (S29: two-segment flat triangular panels, outer panel lags the stroke and folds back over the body at rest - still no true membrane mesh): replace flat wing boxes (ember drake, glidewing, spire griffon - the "plank" seen in the S28 boss shot) with tapered multi-bone wings and a membrane mesh that folds on the ground
-- [ ] Player hit feedback: Riftwalker flinch / stagger pose when hurt, a dodge-roll on a key (stamina, short i-frames) with its own animation
+- [x] Player hit feedback: Riftwalker flinch / stagger pose when hurt, a dodge-roll on a key (stamina, short i-frames) with its own animation (S29: Alt = roll, 20 stamina, 13 m/s for 0.42 s, 0.3 s i-frames, tuck-and-tumble pose; hits snap the torso back and fling the arms. 5 smoke checks)
 - [ ] Weather VFX polish: rain streaks that follow the camera, puddle sheen on wet ground, snow accumulation tint, lightning flashes with delayed thunder
 - [ ] Footstep / slope QA: screenshot footstep puffs and creature feet on a slope (left over from M9 QA), fix what looks wrong
 - [ ] Title music + menu sounds: a title pad and hover/confirm sounds on all menu buttons; music volume slider affects it

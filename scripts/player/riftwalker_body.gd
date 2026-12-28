@@ -164,6 +164,21 @@ func set_held(item_id: String) -> void:
 			_part(grip, _cyl(0.03, 0.06, 0.65), "wood", Vector3(0, 0, 0.28), Vector3(PI / 2, 0, 0))
 
 
+var hurt_t := 0.0
+var roll_t := 0.0
+const ROLL_TIME := 0.45
+
+
+## Hit recoil: torso snaps back, arms fly out. strength 0..1.
+func hurt(strength: float) -> void:
+	hurt_t = clampf(strength, 0.3, 1.0) * 0.35
+
+
+## Forward roll (dodge).
+func roll() -> void:
+	roll_t = ROLL_TIME
+
+
 func swing() -> void:
 	attack_t = ATTACK_TIME
 
@@ -252,6 +267,27 @@ func animate(dt: float, ground_speed: float, on_floor: bool, vertical_speed: flo
 			t["elbow_r"] = 0.0
 			spine_x = -0.08
 	hip_y -= land_t * 0.14
+	if roll_t > 0.0:
+		roll_t = maxf(0.0, roll_t - dt)
+		var rk := 1.0 - roll_t / ROLL_TIME
+		pose = "roll"
+		t["leg_l"] = Vector3(-1.6, 0, 0)
+		t["leg_r"] = Vector3(-1.5, 0, 0)
+		t["knee_l"] = 2.0
+		t["knee_r"] = 2.0
+		t["arm_l"] = Vector3(-1.2, 0, -0.2)
+		t["arm_r"] = Vector3(-1.2, 0, 0.2)
+		spine_x = 0.9
+		hip_y = HIP_Y - 0.45 * sin(rk * PI)
+		hips.rotation.x = rk * TAU            # tuck and tumble forward
+	elif hips.rotation.x != 0.0:
+		hips.rotation.x = 0.0
+	if hurt_t > 0.0:
+		hurt_t = maxf(0.0, hurt_t - dt)
+		var hk := hurt_t / 0.35
+		spine_x -= 0.5 * hk
+		t["arm_l"] = (t["arm_l"] as Vector3) + Vector3(-0.6, 0, -0.7) * hk
+		t["arm_r"] = (t["arm_r"] as Vector3) + Vector3(-0.6, 0, 0.7) * hk
 	var k_rate := clampf(dt * 18.0, 0.0, 1.0)
 	leg_l.rotation = leg_l.rotation.lerp(t["leg_l"], k_rate)
 	leg_r.rotation = leg_r.rotation.lerp(t["leg_r"], k_rate)

@@ -1660,6 +1660,23 @@ func run(m: Node) -> void:
 	etb.queue_free()
 	etp.queue_free()
 
+	# Dodge roll + hurt recoil
+	GameState.stamina = 100.0
+	var dg_pos: Vector3 = p.global_position
+	var dg_h := GameState.health
+	check(p.dodge() and GameState.stamina <= 80.1 and p.body.pose != "" , "dodge spends stamina and starts a roll")
+	p.take_damage(25.0, 0.0, null)
+	check(is_equal_approx(GameState.health, dg_h) and p.dodged >= 1, "the roll's i-frames avoid a hit")
+	for i in 30:
+		await get_tree().physics_frame
+	check(Vector2(p.global_position.x - dg_pos.x, p.global_position.z - dg_pos.z).length() > 2.0, "the roll carries you (%.1f m)" % Vector2(p.global_position.x - dg_pos.x, p.global_position.z - dg_pos.z).length())
+	GameState.stamina = 5.0
+	check(not p.dodge(), "no stamina, no roll")
+	GameState.stamina = 100.0
+	p.take_damage(10.0, 0.0, null)
+	check(p.body.hurt_t > 0.0, "taking a hit makes the Riftwalker recoil")
+	GameState.health = GameState.max_health
+
 	# Mana draughts
 	check(not GameData.recipe_for("mana_draught").is_empty() and str(GameData.recipe_for("mana_draught").get("station", "")) == "campfire", "mana draughts are brewed at a campfire from aether shards")
 	GameState.add_item("mana_draught", 1, true)
