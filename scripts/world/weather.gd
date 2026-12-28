@@ -70,7 +70,90 @@ func start(k: String, immediate: bool = false) -> void:
 	_target = k   # fade the current kind out first
 
 
+# ------------------------------------------------------------------ approaching fronts
+
+const WET := ["rain", "storm"]
+const CURTAINS := 7
+var incoming := ""               # wet kind on its way ("" = none)
+var front_t := 0.0               # seconds until it arrives
+var front_len := 45.0
+var front_dir := Vector3.RIGHT   # where it comes from (flat, unit)
+var fronts := 0                  # tests
+var _curtains: Array = []
+var _curtain_mat: ShaderMaterial
+var _rumble_t := 0.0
+
+
+## A front of `k` starts approaching from a random bearing; it arrives (the
+## weather actually starts) after `approach` seconds (weather.json, 45 s).
+func begin_front(k: String, secs: float = -1.0) -> void:
+	incoming = k
+	front_len = secs if secs > 0.0 else float(cfg.get("approach", 45.0))
+	front_t = front_len
+	var a := _rng.randf() * TAU
+	front_dir = Vector3(cos(a), 0.0, sin(a))
+	fronts += 1
+	remaining = front_len + 5.0
+	if _curtains.is_empty():
+		_curtain_mat = ShaderMaterial.new()
+		_curtain_mat.shader = preload("res://assets/shaders/rain_curtain.gdshader")
+		for i in CURTAINS:
+			var mi := MeshInstance3D.new()
+			var q := QuadMesh.new()
+			q.size = Vector2(1.0, 1.0)
+			q.center_offset = Vector3(0, 0.5, 0)
+			mi.mesh = q
+			mi.material_override = _curtain_mat
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			mi.extra_cull_margin = 400.0
+			main.add_child(mi)
+			_curtains.append(mi)
+	var names := {0: "east", 1: "south-east", 2: "south", 3: "south-west", 4: "west", 5: "north-west", 6: "north", 7: "north-east"}
+	var oct := int(round(fposmod(atan2(front_dir.z, front_dir.x), TAU) / (TAU / 8.0))) % 8
+	Events.say("%s is coming from the %s" % ["A storm" if k == "storm" else "Rain", names[oct]])
+
+
+func front_amount() -> float:
+	return 0.0 if incoming == "" else 1.0 - front_t / maxf(front_len, 0.01)
+
+
+func _tick_front(dt: float) -> void:
+	if incoming == "":
+		for c in _curtains:
+			(c as Node3D).visible = false
+		if main.get("sky_mat") and main.sky_mat:
+			main.sky_mat.set_shader_parameter("front", 0.0)
+		return
+	front_t -= dt
+	var k := front_amount()
+	var cam_pos: Vector3 = main.player.camera.global_position
+	var dist := lerpf(220.0, 90.0, k)
+	var side := Vector3(-front_dir.z, 0.0, front_dir.x)
+	for i in _curtains.size():
+		var mi: MeshInstance3D = _curtains[i]
+		var off := (float(i) - float(CURTAINS - 1) * 0.5) * 55.0
+		var p := cam_pos + front_dir * (dist + absf(off) * 0.25) + side * off
+		p.y = GameData.height(p.x, p.z) - 5.0
+		mi.global_position = p
+		mi.scale = Vector3(70.0, 140.0, 1.0)
+		mi.visible = true
+	_curtain_mat.set_shader_parameter("amount", smoothstep(0.0, 0.3, k) * (1.0 if incoming == "storm" else 0.75))
+	if main.get("sky_mat") and main.sky_mat:
+		main.sky_mat.set_shader_parameter("front_dir", front_dir)
+		main.sky_mat.set_shader_parameter("front", k)
+	if incoming == "storm":
+		_rumble_t -= dt
+		if _rumble_t <= 0.0:
+			_rumble_t = _rng.randf_range(6.0, 12.0)
+			Sound.play("boom", null, 0.45, -20.0 + k * 8.0)   # distant thunder
+	if front_t <= 0.0:
+		var arrived := incoming
+		incoming = ""
+		start(arrived)
+
+
 func force(k: String) -> void:
+	incoming = ""
 	locked = true
 	start(k, true)
 	_apply(0.0)
@@ -108,8 +191,13 @@ func _process(dt: float) -> void:
 		intensity = move_toward(intensity, 1.0 if kind != "clear" else 0.0, dt / ramp)
 		if not locked:
 			remaining -= dt
-			if remaining <= 0.0:
-				start(roll(biome))
+			if remaining <= 0.0 and incoming == "":
+				var nxt := roll(biome)
+				if nxt in WET and nxt != kind and not main.player.in_undercroft:
+					begin_front(nxt)     # rain you can see coming
+				else:
+					start(nxt)
+	_tick_front(dt)
 	_apply(dt)
 
 

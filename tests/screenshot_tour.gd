@@ -367,6 +367,23 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# An approaching storm front over the Quickgene district (held at 60 % of the way in).
+	if only.split(",").has("front"):
+		var fc: Vector3 = _dry(GameData.district_center(9, 300.0))
+		fc.y = GameData.height(fc.x, fc.z) + 1.5
+		main.streamer.ensure_loaded(fc)
+		p.global_position = fc
+		main.weather.force("clear")
+		main.weather.begin_front("storm", 1000.0)
+		var fd: Vector3 = main.weather.front_dir
+		p._yaw = atan2(-fd.x, -fd.z)
+		p._pitch = 0.05
+		for i in 40:
+			main.weather.front_t = 400.0
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("front.png"))
+		print("saved front")
+		main.weather.force("clear")
 	# M19 guild spells: Plumbfall's beam, Low Note's ring and Stay of Harm's aura.
 	if only.split(",").has("spells"):
 		var sc0: Vector3 = Vector3(-6, 0, 118)

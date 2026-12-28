@@ -18,6 +18,9 @@ uniform float overcast : hint_range(0.0, 1.0) = 0.0;   // weather: grey sky, hea
 // Night: LIGHT0 is the moon (main.gd mirrors it above the horizon). moon = how
 // much of the night it is (0 day .. 1), moon_phase 0 new .. 0.5 full .. 1.
 uniform float moon = 0.0;
+// Approaching weather front: the sky darkens low on that side first.
+uniform vec3 front_dir = vec3(1.0, 0.0, 0.0);
+uniform float front = 0.0;
 uniform float moon_phase = 0.5;
 uniform float moon_size = 0.028;     // angular radius (rad)
 
@@ -105,6 +108,13 @@ void sky() {
 		vec2 sp = d.xz / (h + 0.05) * 90.0;
 		float star = step(0.9975, hash(floor(sp))) * (0.6 + 0.4 * sin(TIME * 3.0 + hash(floor(sp) + 7.0) * 40.0));
 		col += vec3(star) * (1.0 - day) * (1.0 - c) * smoothstep(0.05, 0.3, h);
+	}
+	if (front > 0.0) {
+		vec2 fd = normalize(front_dir.xz + vec2(1e-4));
+		float toward = max(dot(normalize(d.xz + vec2(1e-4)), fd), 0.0);
+		float band = (1.0 - smoothstep(0.1, 0.85, h)) * smoothstep(-0.08, 0.04, h);
+		float k = pow(toward, 2.0) * band * front;
+		col = mix(col, vec3(0.16, 0.17, 0.21) * (0.35 + 0.65 * day), clamp(k * 1.1, 0.0, 0.9));
 	}
 	COLOR = col;
 }
