@@ -1930,6 +1930,7 @@ func run(m: Node) -> void:
 	await frames(2)
 	check(pm_ok and pm_frozen and pm_dof and pm_moved and not get_tree().paused and main.hud.visible and get_viewport().get_camera_3d() == pm_cam0 and absf(main.time_of_day - pm_tod) < 0.01, "photo mode (P): frozen world, free camera, DOF / time sliders, restores everything on exit")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	check(Sound.loops_ready and Sound._synth_task == -1 and Sound.streams.has("amb_volcanic") and Sound.streams.has("night_swamp"), "ambience + night loops synthesised on a worker thread, adopted after boot")
 	var amb_keep: String = Sound.ambience_name
 	Sound.set_ambience("swamp")
 	Sound.set_night(1.0)
