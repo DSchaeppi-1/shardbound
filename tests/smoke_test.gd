@@ -1668,6 +1668,17 @@ func run(m: Node) -> void:
 	et_copy.setup("ridgeback_saurid", 5, etb.to_save())
 	check(et_copy.element_touch == etb.element_touch and et_copy.body._mat.emission_enabled, "element touch survives save/load")
 	et_copy.free()
+	var gf_foe := Creature.new()
+	gf_foe.setup("thornmaw", 5)
+	main.spawner.add_child(gf_foe)
+	gf_foe.global_position = etb.global_position + Vector3(3, 0, 0)
+	etb.element_touch = "ember"
+	etb.target = gf_foe
+	var gf_hp: float = gf_foe.hp
+	etb._gift_cd = 0.0
+	etb._tick_gift(0.1)
+	check(etb.gifts_used == 1 and gf_foe.hp < gf_hp, "element-touched tames unleash their element in a fight (ember burst)")
+	gf_foe.queue_free()
 	GameState.tames.erase(etb)
 	etb.queue_free()
 	etp.queue_free()
