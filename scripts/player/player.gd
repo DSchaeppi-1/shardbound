@@ -106,6 +106,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_pitch = clampf(_pitch - event.relative.y * 0.003 * mf.y, -1.2, 0.6)
 	if event.is_action_pressed("toggle_mouse"):
 		set_mouse_captured(not mouse_captured)
+	if event.is_action_pressed("lock_on"):
+		toggle_lock()
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP and not builder.active:
 			spring.spring_length = maxf(2.5, spring.spring_length - 0.5)
@@ -119,6 +121,74 @@ func set_mouse_captured(on: bool) -> void:
 
 
 const PAD_LOOK_SPEED := 2.6      # rad/s at full stick
+
+# ------------------------------------------------------------------ lock-on
+
+const LOCK_RANGE := 30.0
+const LOCK_BREAK := 40.0
+var lock_target: Creature = null
+
+
+## Middle mouse / right-stick click: lock onto the best hostile in front of
+## the camera (angle first, then distance), or release the lock.
+func toggle_lock() -> bool:
+	if lock_target:
+		lock_target = null
+		return false
+	lock_target = find_lock_target()
+	if lock_target:
+		Sound.play("ui_click", null, 0.7, -8.0)
+	return lock_target != null
+
+
+func find_lock_target() -> Creature:
+	var fwd := -camera.global_transform.basis.z
+	fwd.y = 0.0
+	fwd = fwd.normalized()
+	var best: Creature = null
+	var best_s := -INF
+	for n in get_tree().get_nodes_in_group("creature"):
+		var c := n as Creature
+		if c == null or not lockable(c):
+			continue
+		var to := c.global_position - global_position
+		to.y = 0.0
+		var d := to.length()
+		if d > LOCK_RANGE or d < 0.5:
+			continue
+		var facing := fwd.dot(to / d)
+		if facing < 0.35:
+			continue
+		var sc := facing * 2.0 - d / LOCK_RANGE
+		if sc > best_s:
+			best_s = sc
+			best = c
+	return best
+
+
+func lockable(c: Creature) -> bool:
+	return is_instance_valid(c) and not c.tamed and c.state != Creature.State.DEAD and c.state != Creature.State.UNCONSCIOUS
+
+
+## While locked: ease the camera to frame the target; drop the lock when it
+## dies, is knocked out, tamed, or gets too far.
+func _lock_camera(dt: float) -> void:
+	if lock_target == null:
+		return
+	if not is_instance_valid(lock_target):
+		lock_target = null
+		return
+	if not lockable(lock_target) or lock_target.global_position.distance_to(global_position) > LOCK_BREAK:
+		lock_target = null
+		return
+	var aim := lock_target.global_position + Vector3.UP * float(lock_target.def.get("size", 1.0)) * 0.6
+	var to := aim - (global_position + Vector3.UP * 1.4)
+	var want_yaw := atan2(-to.x, -to.z)
+	var flat := Vector2(to.x, to.z).length()
+	var want_pitch := clampf(atan2(to.y, flat) - 0.22, -0.9, 0.35)
+	var k := clampf(dt * 8.0, 0.0, 1.0)
+	_yaw = lerp_angle(_yaw, want_yaw, k)
+	_pitch = lerpf(_pitch, want_pitch, k * 0.6)
 
 
 func _pad_look(dt: float) -> void:
@@ -134,6 +204,7 @@ func _pad_look(dt: float) -> void:
 
 func _physics_process(dt: float) -> void:
 	_pad_look(dt)
+	_lock_camera(dt)
 	cam_pivot.rotation = Vector3(_pitch, _yaw, 0)
 	if FX.shake > 0.0:
 		camera.h_offset = randf_range(-1, 1) * FX.shake * 0.25
@@ -179,7 +250,10 @@ func _physics_process(dt: float) -> void:
 			velocity.y = JUMP
 	else:
 		velocity.y -= GRAVITY * dt
-	if dir != Vector3.ZERO and _dodge_t <= 0.0:
+	if lock_target != null and is_instance_valid(lock_target) and _dodge_t <= 0.0:
+		var tl := lock_target.global_position - global_position
+		model.rotation.y = lerp_angle(model.rotation.y, atan2(tl.x, tl.z), dt * 12.0)   # strafe, facing it
+	elif dir != Vector3.ZERO and _dodge_t <= 0.0:
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), dt * 12.0)
 	var fall_speed := -velocity.y
 	var was_floor := is_on_floor()

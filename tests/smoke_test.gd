@@ -2001,6 +2001,23 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	# Lock-on
+	var lk := Creature.new()
+	lk.setup("thornmaw", 3)
+	main.spawner.add_child(lk)
+	var lk_fwd: Vector3 = -p.camera.global_transform.basis.z
+	lk_fwd.y = 0.0
+	lk.global_position = p.global_position + lk_fwd.normalized() * 8.0 + Vector3.RIGHT * 2.0
+	lk.set_physics_process(false)
+	var lk_on: bool = p.toggle_lock() and p.lock_target == lk
+	await frames(40)
+	var lk_to: Vector3 = lk.global_position - p.global_position
+	var lk_yaw_ok: bool = absf(angle_difference(p._yaw, atan2(-lk_to.x, -lk_to.z))) < 0.15
+	var lk_ret: bool = main.hud.lock_reticle != null and main.hud.lock_reticle.visible
+	lk.state = Creature.State.DEAD
+	await frames(2)
+	check(lk_on and lk_yaw_ok and lk_ret and p.lock_target == null, "lock-on (MMB): picks the creature ahead, camera frames it, reticle shows, released when it dies")
+	lk.queue_free()
 	# Loot pillars
 	var rs_un: Node3D = null
 	for rsn in main.ruins:

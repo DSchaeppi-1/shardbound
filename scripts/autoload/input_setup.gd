@@ -23,6 +23,7 @@ const PAD_BUTTONS := {
 	"ability_q": JOY_BUTTON_LEFT_SHOULDER, "ability_f": JOY_BUTTON_RIGHT_SHOULDER,
 	"eat": JOY_BUTTON_DPAD_DOWN, "tame_follow": JOY_BUTTON_DPAD_LEFT, "artifact_cycle": JOY_BUTTON_DPAD_RIGHT,
 	"build_mode": JOY_BUTTON_DPAD_UP, "pause": JOY_BUTTON_START, "quest_log": JOY_BUTTON_BACK,
+	"lock_on": JOY_BUTTON_RIGHT_STICK,
 }
 const PAD_AXES := {
 	"move_left": [JOY_AXIS_LEFT_X, -1.0], "move_right": [JOY_AXIS_LEFT_X, 1.0],
@@ -66,4 +67,9 @@ static func register(force: bool = false) -> void:
 		var mb := InputEventMouseButton.new()
 		mb.button_index = MOUSE_BUTTON_LEFT
 		InputMap.action_add_event("attack", mb)
+	if not InputMap.has_action("lock_on"):
+		InputMap.add_action("lock_on")
+		var mm := InputEventMouseButton.new()
+		mm.button_index = MOUSE_BUTTON_MIDDLE
+		InputMap.action_add_event("lock_on", mm)
 	register_pad()
