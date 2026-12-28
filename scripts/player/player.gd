@@ -90,9 +90,10 @@ func _build_model() -> void:
 	# A glowing spark marks every Riftwalker.
 	var spark := OmniLight3D.new()
 	spark.light_color = Color(c[0], c[1], c[2])
-	spark.light_energy = 1.2
-	spark.omni_range = 4.0
-	spark.position = Vector3(0, 1.2, 0.4)
+	spark.light_energy = 0.45
+	spark.omni_range = 3.0
+	spark.omni_attenuation = 2.0
+	spark.position = Vector3(0, 1.3, 0.7)
 	model.add_child(spark)
 
 

@@ -6,7 +6,7 @@ extends Node
 const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
 const DEFAULTS := {"master": 0.8, "music": 0.6, "sfx": 0.8, "ambience": 0.7,
-	"mouse_sens": 1.0, "invert_y": false, "fov": 70.0, "shadows": true}
+	"mouse_sens": 1.0, "invert_y": false, "fov": 70.0, "shadows": true, "quality": 3}   # quality 0 low .. 3 ultra
 
 var values: Dictionary = DEFAULTS.duplicate()
 var bindings: Dictionary = {}     # action -> physical keycode (overrides InputSetup.KEYS)
@@ -56,6 +56,9 @@ func apply() -> void:
 	var sun := get_tree().get_first_node_in_group("sun") if is_inside_tree() else null
 	if sun is DirectionalLight3D:
 		sun.shadow_enabled = bool(get_value("shadows"))
+	var scene := get_tree().current_scene if is_inside_tree() else null
+	if scene and scene.has_method("apply_quality"):
+		scene.apply_quality(int(get_value("quality")))
 
 
 func mouse_factor() -> Vector2:
