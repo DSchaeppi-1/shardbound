@@ -755,6 +755,12 @@ func run(m: Node) -> void:
 	var cf_hp := GameState.health
 	p.take_damage(10.0, 0.0, null)
 	check(main.hud.hurt_strength > hs0 and main.hud.hurt_strength > 0.2, "taking damage flashes the screen edge")
+	await frames(3)
+	var trail_gap: float = main.hud.health_trail.value - main.hud.bars["health"].value
+	await frames(90)
+	var trail_after: float = main.hud.health_trail.value - main.hud.bars["health"].value
+	check(trail_gap > 5.0 and trail_after < 1.0, "health bar leaves a damage trail that drains after the hit (gap %.1f -> %.1f)" % [trail_gap, trail_after])
+	check(main.hud.status_panel != null and main.hud.icons.size() == 6 and (main.hud.value_labels["health"] as Label).text.contains("/"), "framed status panel with stat icons and value readouts")
 	GameState.health = cf_hp
 	p.slowed = 0.0
 

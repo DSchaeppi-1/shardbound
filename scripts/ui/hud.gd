@@ -23,6 +23,12 @@ var hotbar: Label
 var quest_tracker: Label
 var boss_box: VBoxContainer
 var boss_bar: ProgressBar
+var status_panel: PanelContainer
+var icons: Dictionary = {}
+var value_labels: Dictionary = {}
+var health_trail: ProgressBar
+var _trail_hold := 0.0
+var _last_health := -1.0
 var boss_label: Label
 var boss: Node = null
 var panel: PanelContainer
@@ -92,17 +98,58 @@ func _build() -> void:
 	hm.shader = load("res://assets/shaders/hurt_vignette.gdshader")
 	hurt_rect.material = hm
 	root.add_child(hurt_rect)
-	# Stats, top-left.
+	# Stats, top-left: a framed panel, one row per stat (icon + bar + value).
+	var frame := PanelContainer.new()
+	frame.name = "StatusPanel"
+	frame.position = Vector2(12, 12)
+	var fs := UITheme.box(Color(0.05, 0.06, 0.08, 0.72), Color(UITheme.ACCENT, 0.6), 1, 8, 10)
+	fs.border_width_top = 2
+	fs.shadow_color = Color(0, 0, 0, 0.4)
+	fs.shadow_size = 8
+	frame.add_theme_stylebox_override("panel", fs)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(frame)
+	status_panel = frame
 	var stats := VBoxContainer.new()
-	stats.position = Vector2(16, 16)
-	root.add_child(stats)
+	stats.add_theme_constant_override("separation", 5)
+	frame.add_child(stats)
 	level_label = _label("", 18, Color(1, 0.9, 0.5))
 	stats.add_child(level_label)
+	var rule := ColorRect.new()
+	rule.color = Color(UITheme.ACCENT, 0.35)
+	rule.custom_minimum_size = Vector2(0, 1)
+	stats.add_child(rule)
+	var Icon := preload("res://scripts/ui/stat_icon.gd")
 	for k in [["health", Color(0.85, 0.2, 0.2)], ["mana", Color(0.3, 0.6, 1.0)], ["food", Color(0.85, 0.6, 0.2)], ["stamina", Color(0.3, 0.75, 0.35)], ["xp", Color(0.5, 0.5, 1.0)], ["weight", Color(0.6, 0.55, 0.45)]]:
 		var row := HBoxContainer.new()
-		row.add_child(_label(k[0].capitalize().rpad(8), 14))
+		row.add_theme_constant_override("separation", 8)
+		var ic: Control = Icon.new(k[0], k[1])
+		ic.tooltip_text = k[0].capitalize()
+		row.add_child(ic)
+		icons[k[0]] = ic
 		var b := _bar(k[1])
-		row.add_child(b)
+		b.tooltip_text = k[0].capitalize()
+		var holder: Control = b
+		if k[0] == "health":
+			# Damage trail: a pale bar behind the fill that holds for a moment
+			# after a hit, then drains down to the new value.
+			holder = Control.new()
+			holder.custom_minimum_size = b.custom_minimum_size
+			health_trail = _bar(Color(1.0, 0.85, 0.6))
+			health_trail.set_anchors_preset(Control.PRESET_FULL_RECT)
+			holder.add_child(health_trail)
+			b.set_anchors_preset(Control.PRESET_FULL_RECT)
+			b.add_theme_stylebox_override("background", StyleBoxEmpty.new())
+			holder.add_child(b)
+		var vl := _label("", 11, Color(1, 1, 1, 0.9))
+		vl.set_anchors_preset(Control.PRESET_FULL_RECT)
+		vl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		vl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		vl.offset_right = -6
+		vl.add_theme_constant_override("outline_size", 4)
+		holder.add_child(vl)
+		value_labels[k[0]] = vl
+		row.add_child(holder)
 		stats.add_child(row)
 		bars[k[0]] = b
 	# District banner.
@@ -187,6 +234,25 @@ Taming: club or tranq it until unconscious, then E to feed.
 Breeding: tame a male + female, press H on both, keep them close."""
 
 
+## Health damage trail: on a drop it holds 0.45 s, then drains (fast at
+## first, easing in). Healing snaps the trail up with the bar.
+func _update_trail(dt: float) -> void:
+	if health_trail == null:
+		return
+	var hp: float = GameState.health
+	health_trail.max_value = GameState.max_health
+	if _last_health >= 0.0 and hp < _last_health - 0.01:
+		_trail_hold = 0.45
+	_last_health = hp
+	if hp >= health_trail.value:
+		health_trail.value = hp
+		return
+	if _trail_hold > 0.0:
+		_trail_hold -= dt
+		return
+	health_trail.value = maxf(hp, health_trail.value - maxf(GameState.max_health * 0.6, (health_trail.value - hp) * 4.0) * dt)
+
+
 func _process(dt: float) -> void:
 	if hurt_rect:
 		hurt_strength = move_toward(hurt_strength, 0.0, dt * 1.8)
@@ -194,6 +260,7 @@ func _process(dt: float) -> void:
 	level_label.text = "%s  -  Level %d" % [GameState.walker().get("name", "?"), GameState.level]
 	bars["health"].max_value = GameState.max_health
 	bars["health"].value = GameState.health
+	_update_trail(dt)
 	bars["food"].value = GameState.food
 	bars["mana"].max_value = GameState.max_mana()
 	bars["mana"].value = GameState.mana
@@ -217,6 +284,10 @@ func _process(dt: float) -> void:
 	bars["weight"].value = minf(GameState.carry_weight(), GameState.max_carry())
 	bars["weight"].modulate = Color(1.6, 0.4, 0.4) if GameState.overloaded() else Color.WHITE
 	bars["weight"].tooltip_text = "%.0f / %.0f" % [GameState.carry_weight(), GameState.max_carry()]
+	for vk in value_labels:
+		var vb: ProgressBar = bars[vk]
+		var vtxt := "%d / %d" % [roundi(vb.value), roundi(vb.max_value)] if vk != "xp" else "%d%%" % roundi(100.0 * vb.value / maxf(vb.max_value, 1.0))
+		(value_labels[vk] as Label).text = "" if vb.max_value > 99999.0 else vtxt   # tour god-mode
 	if _district_fade > 0.0:
 		_district_fade -= dt
 		district_label.modulate.a = clampf(_district_fade, 0.0, 1.0)
