@@ -1045,6 +1045,16 @@ func run(m: Node) -> void:
 			knee_max = maxf(knee_max, (lg2.get_meta("knee") as Node3D).rotation.x)
 	check(rigc.body.legs.size() == 4 and knee_max > 0.6, "creature legs have knees that fold on the swing (%.2f rad)" % knee_max)
 	rigc.queue_free()
+	var jawc := Creature.new()
+	jawc.setup("ridgeback_saurid", 3)
+	add_child(jawc)
+	jawc.body.bite()
+	var jaw_max := 0.0
+	for i in 12:
+		jawc.body.animate(1.0 / 60.0, 0.2, false, false)
+		jaw_max = maxf(jaw_max, jawc.body.jaw.rotation.x)
+	check(jawc.body.jaw != null and jaw_max > 0.25 and jawc.body.tail_segs.size() == 2, "creatures have hinged jaws that open to bite and segmented tails (%.2f)" % jaw_max)
+	jawc.queue_free()
 	var wingc := Creature.new()
 	wingc.setup("spire_griffon", 3)
 	check(wingc.body.wings.size() == 2 and wingc.body.wings[0].get_meta("outer", null) != null, "flyers have two-segment wings")

@@ -503,6 +503,7 @@ func _attack_or_chase(spd: float) -> Vector3:
 		if _attack_cd <= 0.0:
 			_attack_cd = 1.4
 			if target.has_method("take_damage"):
+				body.bite()
 				target.take_damage(stat("damage"), 0.0, self)
 		return Vector3.ZERO
 	return _toward(target.global_position, spd, reach * 0.8)

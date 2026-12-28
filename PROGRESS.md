@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 321/321 smoke checks (327/327 on voxel build).
+**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 322/322 smoke checks (328/328 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "321 passed, 0 failed" (327 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "322 passed, 0 failed" (328 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "327 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "328 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -144,6 +144,7 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 - [x] City facades shader (window bays, ledges, pilasters, shopfronts, glossy glass, random night windows)
 - [x] Terrain: 4 CC0 ground layers per biome (grass, mud, stony ash, cobbles) + macro variation
 - [x] Foliage: lumpy procedural crowns + leaf shading/backlight; 3-blade grass clumps; lumpy boulders
+- [x] Creature detail: hinged jaws with teeth that open on every bite (quads, bipeds), three-segment tapering tails whose sway ripples to the tip (club extras move to the tip), claws on every foot. 1 smoke check
 - [x] Character surface detail (scales / chitin / feathers / fabric / leather normal maps, rim, SSS)
 - [x] Moonlight from the sky at night (was lighting from below the horizon), moon disc, calmer windows
 - [x] Lens post (vignette, edge fringing, sharpen, split-tone); plaza dressing (fountain + shard, waystones with banners, market, lamps, benches)
