@@ -115,6 +115,10 @@ func _process(dt: float) -> void:
 	_t += dt
 	if charge < 1.0:
 		charge = minf(1.0, charge + dt / RECHARGE)
+	var cam := get_viewport().get_camera_3d()
+	if cam and cam.global_position.distance_to(global_position) > 400.0:
+		_motes.emitting = false
+		return       # far: skip the per-frame material pulse
 	var k := 0.25 + 0.75 * charge
 	_pool_mat.emission_energy_multiplier = (2.0 + 0.6 * sin(_t * 2.0)) * k
 	_beam_mat.albedo_color.a = 0.22 * k * k
