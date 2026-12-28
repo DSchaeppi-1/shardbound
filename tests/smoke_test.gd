@@ -100,6 +100,16 @@ func run(m: Node) -> void:
 	var n_before := GameState.structures.size()
 	b.place()
 	check(GameState.structures.size() == n_before + 1, "place foundation through build mode")
+	var placed_bp: Node3D = GameState.structures[GameState.structures.size() - 1]
+	var drop_mi: MeshInstance3D = null
+	for ch in placed_bp.get_children():
+		if ch is MeshInstance3D:
+			drop_mi = ch
+			break
+	var dropping: bool = drop_mi != null and drop_mi.position.y > 0.3
+	var pf_b: int = FX.puffs_fired
+	await frames(30)
+	check(b.landed >= 1 and b.snaps >= 1 and dropping and drop_mi.position.y < 0.05 and FX.puffs_fired >= pf_b + 6 and b._ghost_mat.shader != null, "placing drops the piece in with a squash, a dust ring and a thud; the hologram ghost pops on each new slot")
 	var cell: Vector2i = b._place_info.get("cell", Vector2i.ZERO)
 	var xf := Transform3D(Basis(), Vector3((cell.x + 1.5) * 4.0, 5, (cell.y + 0.5) * 4.0))
 	BS.spawn_piece(main, "foundation", "thatch", xf, cell + Vector2i(1, 0), 0, "%d,%d,0,floor" % [cell.x + 1, cell.y])

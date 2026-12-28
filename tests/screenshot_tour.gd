@@ -382,6 +382,32 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p.spring.spring_length = 6.0
 		for fcr in furs:
 			fcr.queue_free()
+	# Build mode: the hologram ghost of a wall on a fresh foundation.
+	if only.split(",").has("build_ghost"):
+		var bgc: Vector3 = _dry(GameData.district_center(1, 300.0))
+		bgc.y = GameData.height(bgc.x, bgc.z) + 1.0
+		main.streamer.ensure_loaded(bgc)
+		p.global_position = bgc
+		p._yaw = 0.3
+		p._pitch = -0.45
+		GameState.add_item("thatch", 200, true)
+		GameState.add_item("fiber", 200, true)
+		GameState.add_item("wood", 200, true)
+		var bsys: Node = p.builder
+		bsys.set_active(true)
+		bsys.piece_i = bsys.piece_ids.find("foundation")
+		bsys.tier_i = 0
+		for i in 10:
+			await get_tree().process_frame
+		bsys._update_ghost()
+		bsys.place()
+		bsys.piece_i = bsys.piece_ids.find("wall")
+		bsys._refresh_ghost_mesh()
+		for i in 40:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("build_ghost.png"))
+		print("saved build_ghost")
+		bsys.set_active(false)
 	# Moon: a waning crescent over the Plaza in the evening.
 	if only.split(",").has("moon"):
 		var mc: Vector3 = Vector3(20, 0, 60)

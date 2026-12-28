@@ -15,7 +15,10 @@ var piece_i := 0
 var tier_i := 0
 var rot := 0
 var ghost: MeshInstance3D
-var _ghost_mat: StandardMaterial3D
+var _ghost_mat: ShaderMaterial
+var _last_slot := ""
+var _pop := 0.0
+var snaps := 0                 # slot changes (tests)
 var _valid := false
 var _place_xform := Transform3D.IDENTITY
 var _place_info := {}
@@ -27,9 +30,8 @@ static var occupied: Dictionary = {}     # slot key -> BuildPiece
 func _ready() -> void:
 	piece_ids = GameData.building.get("pieces", {}).keys()
 	tier_ids = GameData.building.get("tiers", {}).keys()
-	_ghost_mat = StandardMaterial3D.new()
-	_ghost_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_ghost_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_ghost_mat = ShaderMaterial.new()
+	_ghost_mat.shader = preload("res://assets/shaders/build_ghost.gdshader")
 	ghost = MeshInstance3D.new()
 	ghost.visible = false
 	ghost.material_override = _ghost_mat
@@ -103,10 +105,13 @@ func _refresh_ghost_mesh() -> void:
 	ghost.mesh = BuildPiece.make_mesh(piece_ids[piece_i])
 
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
 	if not active:
 		return
 	_update_ghost()
+	_pop = move_toward(_pop, 0.0, dt * 4.0)
+	_ghost_mat.set_shader_parameter("pop", _pop)
+	ghost.scale = Vector3.ONE * (1.0 + _pop * 0.05)
 
 
 func _update_ghost() -> void:
@@ -162,7 +167,13 @@ func _update_ghost() -> void:
 	_valid = ok
 	_place_info = {"cell": cell, "level": level, "slot": slot}
 	ghost.global_transform = _place_xform
-	_ghost_mat.albedo_color = Color(0.3, 1.0, 0.4, 0.45) if ok else Color(1.0, 0.3, 0.3, 0.45)
+	_ghost_mat.set_shader_parameter("tint", Color(0.3, 1.0, 0.45) if ok else Color(1.0, 0.25, 0.2))
+	if slot != _last_slot:
+		# Snapped to a new slot: a little pop and a soft tick.
+		_last_slot = slot
+		_pop = 1.0
+		snaps += 1
+		Sound.play("ui_hover", null, 0.8 if ok else 0.6, -14.0)
 
 
 func _slot_key(pid: String, cell: Vector2i, level: int) -> String:
@@ -192,9 +203,44 @@ func place() -> void:
 	var coop := player.get_tree().get_first_node_in_group("coop")
 	if coop:
 		coop.send_piece(bp.to_save())
+	land_juice(bp)
 	GameState.gain_xp(4)
 	GameState.notify("build", pid)
 	Events.structure_built.emit(pid, tier())
+
+
+var landed := 0                # placement animations played (tests)
+
+
+## The piece drops into place (meshes only - the body is already where it
+## belongs), squashes on contact, kicks up a ring of dust and thuds.
+func land_juice(bp: Node3D) -> void:
+	landed += 1
+	var meshes: Array = []
+	for ch in bp.get_children():
+		if ch is MeshInstance3D:
+			meshes.append(ch)
+	for m in meshes:
+		var mi: MeshInstance3D = m
+		var rest := mi.position
+		var rest_s := mi.scale
+		mi.position = rest + Vector3.UP * 0.7
+		var tw := mi.create_tween()
+		tw.tween_property(mi, "position", rest, 0.16).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+		tw.tween_property(mi, "scale", rest_s * Vector3(1.05, 0.92, 1.05), 0.05)
+		tw.tween_property(mi, "scale", rest_s, 0.12).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	var tree := bp.get_tree()
+	if tree:
+		tree.create_timer(0.16).timeout.connect(func() -> void:
+			if not is_instance_valid(bp):
+				return
+			var base := bp.global_position
+			var col: Color = GameData.ground_color(base.x, base.z)
+			for k in 6:
+				var a := float(k) / 6.0 * TAU
+				FX.puff(base + Vector3(cos(a), 0.0, sin(a)) * grid() * 0.45, col, 0.9)
+			Sound.play("land", base, 0.75, -3.0)
+			FX.add_shake(0.12))
 
 
 static func spawn_piece(parent: Node, pid: String, tier_id: String, xform: Transform3D, cell: Vector2i, level: int, slot: String) -> Node3D:
