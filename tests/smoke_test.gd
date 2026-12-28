@@ -2118,6 +2118,17 @@ func run(m: Node) -> void:
 			if not dp_cfg["props"].has(dk):
 				dp_parts_ok = false
 	check(main.streamer.props_placed > 0 and dp_cfg["guilds"].size() == 10 and dp_parts_ok, "district props scatter on open ground (%d placed so far), every guild has its own kinds" % main.streamer.props_placed)
+	# Weather fronts you can see coming
+	var wf: Node = main.weather
+	wf.force("clear")
+	wf.begin_front("storm", 2.0)
+	await get_tree().create_timer(1.2).timeout
+	var wf_vis: bool = not wf._curtains.is_empty() and (wf._curtains[0] as Node3D).visible
+	var wf_sky: float = float(main.sky_mat.get_shader_parameter("front"))
+	await get_tree().create_timer(1.3).timeout
+	check(wf.fronts >= 1 and wf_vis and wf_sky > 0.3 and wf.incoming == "" and wf._target == "storm", "a storm front approaches first: rain curtains on the horizon, the sky darkens that way (%.2f), then it arrives" % wf_sky)
+	wf.force("clear")
+	await frames(2)
 	# M19 district looks
 	var dl_g: Dictionary = GameData.guilds[7]     # Veilmind
 	main._on_district(dl_g)
