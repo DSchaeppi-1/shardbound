@@ -832,6 +832,10 @@ func run(m: Node) -> void:
 	main.hud.toggle_panel("craft")
 	var grids := get_tree().get_nodes_in_group("inventory_grid")
 	check(grids.size() == 1 and grids[0].get_child_count() == GameState.inventory.keys().filter(func(k): return GameState.count(k) > 0).size(), "inventory shows an icon grid")
+	var rcards := get_tree().get_nodes_in_group("recipe_cards")
+	var rc_ready := GameData.recipes.filter(func(r): return main.hud._can_craft(r)).size()
+	var rc_first_ok: bool = rc_ready == 0 or not (rcards[0].get_child(0).get_child(0).get_child(2).get_child(-1) as Button).disabled
+	check(rcards.size() == 1 and rcards[0].get_child_count() == GameData.recipes.size() and rc_first_ok, "crafting shows recipe cards (%d), craftable ones (%d) first" % [GameData.recipes.size(), rc_ready])
 	main.hud.close_panel()
 
 	# Performance pass: visibility ranges + shadow policy
@@ -2111,6 +2115,62 @@ func run(m: Node) -> void:
 	hv._creature_steps(0.016, 1)
 	check(sf_fov > float(Settings.get_value("fov")) + 4.0 and sf_param > 0.6 and p.speed_fx < 0.05 and absf(p.camera.fov - float(Settings.get_value("fov"))) < 0.5 and hv.heavy_steps == 1 and FX.shake > sh0, "speed feel: sprint widens the FOV + wind streaks, eases back; heavy footfalls shake the camera")
 	hv.queue_free()
+	# M20 bestiary
+	var bs_keep: Array = GameState.species_seen.duplicate()
+	if not GameState.species_seen.has("mosshulk"):
+		GameState.species_seen.append("mosshulk")
+	main.hud.bestiary_sel = "mosshulk"
+	main.hud.toggle_panel("bestiary")
+	await frames(3)
+	var bs_port: Node = main.hud.panel_body.find_child("Portrait", true, false)
+	var bs_text := ""
+	for bl in main.hud.panel_body.find_children("*", "Label", true, false):
+		bs_text += (bl as Label).text + "|"
+	check(bs_port != null and bs_port.find_child("Turntable", true, false) != null and bs_text.contains("Mosshulk") and bs_text.contains("favourite"), "bestiary (J): page per species met with a live 3D portrait and its facts")
+	main.hud.close_panel()
+	GameState.species_seen = bs_keep
+	# M20 accessibility
+	var ac_keep: Array = [Settings.get_value("subtitles"), Settings.get_value("colorblind"), Settings.get_value("hud_scale")]
+	Settings.set_value("subtitles", true)
+	var ac_c0: int = Sound.captions_sent
+	Sound._caption_ms.clear()
+	Sound.play("boom")
+	var ac_cap: bool = Sound.captions_sent == ac_c0 + 1 and main.hud.caption_label.visible and main.hud.caption_label.text.contains("thunder")
+	Settings.set_value("colorblind", true)
+	Settings.set_value("hud_scale", 1.25)
+	main.hud.apply_accessibility()
+	var ac_ok: bool = Settings.ui_color("hostile") != Settings.NORMAL["hostile"] and absf(main.hud.status_panel.scale.x - 1.25) < 0.01
+	Settings.set_value("subtitles", ac_keep[0])
+	Settings.set_value("colorblind", ac_keep[1])
+	Settings.set_value("hud_scale", ac_keep[2])
+	main.hud.apply_accessibility()
+	check(ac_cap and ac_ok and absf(main.hud.status_panel.scale.x - float(ac_keep[2])) < 0.01, "accessibility: subtitles for key sounds, colour-blind palette, HUD scale")
+	# M20 first-hour hints
+	var hn_keep: Array = GameState.hints_shown.duplicate()
+	GameState.hints_shown.clear()
+	var hn_first: bool = main.hints.show("ley_spring")
+	var hn_again: bool = main.hints.show("ley_spring")
+	check(hn_first and not hn_again and main.hints.box.visible and main.hints.label.text.contains("ley spring") and GameState.hints_shown.has("ley_spring"), "first-hour hints show once each (pill above the hotbar), remembered per save")
+	main.hints.box.visible = false
+	GameState.hints_shown = hn_keep
+	# M20 combat nameplate
+	var nb := Creature.new()
+	nb.setup("thornmaw", 3)
+	main.spawner.add_child(nb)
+	nb.global_position = p.global_position + Vector3(6, 0, 0)
+	nb.set_physics_process(false)
+	var nb_hidden: bool = not nb.hp_bar.visible
+	p.combat_target = nb
+	nb.hp = nb.max_hp * 0.4
+	for i in 30:
+		nb._tick_hp_bar(1.0 / 30.0)
+	var nb_frac: float = float(nb._bar_mat.get_shader_parameter("frac"))
+	var nb_up: bool = nb.hp_bar.visible
+	p.combat_target = null
+	for i in 200:
+		nb._tick_hp_bar(1.0 / 30.0)
+	check(nb_hidden and nb_up and absf(nb_frac - 0.4) < 0.01 and not nb.hp_bar.visible, "combat nameplate: health bar shows while fighting (%.0f%%) and fades after" % (nb_frac * 100.0))
+	nb.queue_free()
 	# Attack telegraphs
 	var tg := Creature.new()
 	tg.setup("thornmaw", 3)

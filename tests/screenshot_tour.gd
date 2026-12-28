@@ -367,6 +367,28 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# M20 panels: bestiary page and crafting cards.
+	if only.split(",").has("bestiary") or only.split(",").has("craft"):
+		for sid in GameData.species:
+			if not GameState.species_seen.has(sid):
+				GameState.species_seen.append(sid)
+		for it in ["wood", "stone", "fiber", "thatch", "hide", "flint", "metal_ore", "berries"]:
+			GameState.add_item(it, 30, true)
+		if only.split(",").has("bestiary"):
+			main.hud.bestiary_sel = "crane_spider"
+			main.hud.toggle_panel("bestiary")
+			for i in 25:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("bestiary.png"))
+			print("saved bestiary")
+			main.hud.close_panel()
+		if only.split(",").has("craft"):
+			main.hud.toggle_panel("craft")
+			for i in 10:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("craft.png"))
+			print("saved craft")
+			main.hud.close_panel()
 	# First-visit fly-over, a third of the way down (Thornwild).
 	if only.split(",").has("flyover"):
 		var foc: Vector3 = _dry(GameData.district_center(1, 260.0))

@@ -466,6 +466,55 @@ func _update_reticle() -> void:
 		lock_reticle.rotation = Time.get_ticks_msec() / 1000.0 * 0.6
 
 
+# ------------------------------------------------------------------ accessibility (M20)
+
+var caption_label: Label = null
+var _caption_t := 0.0
+
+
+## HUD scale (status panel, prompt, hotbar region) and the colour-blind palette.
+func apply_accessibility() -> void:
+	var sc := float(Settings.get_value("hud_scale"))
+	if status_panel:
+		status_panel.pivot_offset = Vector2.ZERO
+		status_panel.scale = Vector2.ONE * sc
+	if minimap:
+		minimap.pivot_offset = minimap.size
+		minimap.scale = Vector2.ONE * sc
+	if hotbar:
+		hotbar.pivot_offset = Vector2(hotbar.size.x * 0.5, hotbar.size.y)
+		hotbar.scale = Vector2.ONE * sc
+	if bars.has("health"):
+		var st: Array = UITheme.bar_styles(Settings.ui_color("health"))
+		(bars["health"] as ProgressBar).add_theme_stylebox_override("fill", st[0])
+	if icons.has("health"):
+		icons["health"].color = Settings.ui_color("health")
+		(icons["health"] as Control).queue_redraw()
+
+
+## A subtitle line (lower third), with a direction hint when the sound has a position.
+func caption(text: String, pos = null) -> void:
+	if caption_label == null:
+		caption_label = _label("", 17, Color(1, 1, 1))
+		caption_label.name = "Caption"
+		caption_label.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+		caption_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		caption_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		add_child(caption_label)
+		caption_label.offset_top = -190.0
+		caption_label.offset_bottom = -164.0
+		caption_label.offset_left = -400.0
+		caption_label.offset_right = 400.0
+	var dir := ""
+	var cam := get_viewport().get_camera_3d()
+	if pos is Vector3 and cam:
+		var local: Vector3 = cam.global_transform.affine_inverse() * pos
+		dir = "  >" if local.x > 4.0 else ("<  " if local.x < -4.0 else "")
+	caption_label.text = (dir if dir.begins_with("<") else "") + text + (dir if dir.ends_with(">") else "")
+	caption_label.visible = true
+	_caption_t = 3.0
+
+
 ## Refresh the E prompt ~8x a second (the target scan walks two groups).
 func _update_prompt(dt: float) -> void:
 	if prompt_box == null:
@@ -495,12 +544,22 @@ func _process(dt: float) -> void:
 	_update_prompt(dt)
 	_update_loading(dt)
 	_update_reticle()
+	if caption_label and caption_label.visible:
+		_caption_t -= dt
+		if _caption_t <= 0.0:
+			caption_label.visible = false
 	_explore_t -= dt
 	if _explore_t <= 0.0:
 		_explore_t = 0.5
 		var epl := get_tree().get_first_node_in_group("player") as Node3D
 		if epl and not epl.get("in_undercroft"):
 			GameState.mark_explored(epl.global_position)
+		if epl:
+			for cn in get_tree().get_nodes_in_group("creature"):
+				var cc := cn as Creature
+				if cc and not GameState.species_seen.has(cc.species_id) and GameData.species.has(cc.species_id) and cc.global_position.distance_to(epl.global_position) < 25.0:
+					GameState.species_seen.append(cc.species_id)   # M20 bestiary
+					Events.say("New in your bestiary: %s (J)" % str(GameData.species[cc.species_id].get("name", cc.species_id)))
 	bars["food"].value = GameState.food
 	bars["mana"].max_value = GameState.max_mana()
 	bars["mana"].value = GameState.mana
@@ -787,6 +846,7 @@ func toggle_panel(mode: String) -> void:
 		"quests": _fill_quests()
 		"settings": _fill_settings()
 		"coop": _fill_coop()
+		"bestiary": _fill_bestiary()
 
 
 # ------------------------------------------------------------------ settings
@@ -820,7 +880,7 @@ func _slider(key: String, lo: float, hi: float, step: float, label: String) -> H
 	s.value = float(Settings.get_value(key))
 	s.custom_minimum_size = Vector2(260, 0)
 	var val := _label("%.2f" % s.value, 14)
-	s.value_changed.connect(func(v): Settings.set_value(key, v); val.text = "%.2f" % v; Settings.save_settings())
+	s.value_changed.connect(func(v): Settings.set_value(key, v); val.text = "%.2f" % v; Settings.save_settings(); if key == "hud_scale": apply_accessibility())
 	row.add_child(s)
 	row.add_child(val)
 	return row
@@ -831,12 +891,13 @@ func _fill_settings() -> void:
 	for spec in [["master", 0, 1, 0.05, "Master volume"], ["music", 0, 1, 0.05, "Music"], ["sfx", 0, 1, 0.05, "Effects"],
 			["ambience", 0, 1, 0.05, "Ambience"], ["mouse_sens", 0.2, 3, 0.05, "Mouse sensitivity"], ["fov", 55, 100, 1, "Field of view"]]:
 		panel_body.add_child(_slider(spec[0], spec[1], spec[2], spec[3], spec[4]))
-	for spec in [["invert_y", "Invert mouse Y"], ["shadows", "Sun shadows"]]:
+	panel_body.add_child(_slider("hud_scale", 0.75, 1.5, 0.05, "HUD scale"))
+	for spec in [["invert_y", "Invert mouse Y"], ["shadows", "Sun shadows"], ["subtitles", "Subtitles for sounds"], ["colorblind", "Colour-blind-safe colours"]]:
 		var cb := CheckBox.new()
 		cb.text = spec[1]
 		cb.button_pressed = bool(Settings.get_value(spec[0]))
 		var key: String = spec[0]
-		cb.toggled.connect(func(on): Settings.set_value(key, on); Settings.save_settings())
+		cb.toggled.connect(func(on): Settings.set_value(key, on); Settings.save_settings(); apply_accessibility())
 		panel_body.add_child(cb)
 	panel_body.add_child(_label("\nKeys  (click, then press a key; Esc cancels)", 18, Color(1, 0.9, 0.5)))
 	var grid := GridContainer.new()
@@ -926,27 +987,89 @@ func _clear_panel(title: String) -> void:
 	panel_body.add_child(h)
 
 
+func _can_craft(r: Dictionary) -> bool:
+	var st: String = r.get("station", "")
+	return GameState.has_all(r["needs"]) and GameState.level >= int(r.get("level", 1)) and (st == "" or GameState.near_station(st))
+
+
+## M20: recipe cards - output icon, name, level badge, ingredient chips with
+## have / need counts (green when you have enough), station, Craft button.
+## Craftable recipes come first.
 func _fill_craft() -> void:
 	_clear_panel("Crafting")
-	for r in GameData.recipes:
-		var row := HBoxContainer.new()
-		var needs: Array = []
-		for k in r["needs"]:
-			needs.append("%s %d/%d" % [GameData.item_name(k), GameState.count(k), int(r["needs"][k])])
-		var st: String = r.get("station", "")
-		var st_txt := ""
-		if st != "":
-			st_txt = "  [%s%s]" % [GameData.building["pieces"].get(st, {}).get("name", st), "" if GameState.near_station(st) else " - not near"]
-		var l := _label("%s  (Lv%d)%s\n   %s" % [GameData.item_name(r["out"]), int(r.get("level", 1)), st_txt, ", ".join(needs)], 14)
-		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_child(l)
-		var b := Button.new()
-		b.text = "Craft"
-		b.disabled = not GameState.has_all(r["needs"]) or GameState.level < int(r.get("level", 1)) or (st != "" and not GameState.near_station(st))
-		var out: String = r["out"]
-		b.pressed.connect(func(): GameState.craft(out); _fill_craft())
-		row.add_child(b)
-		panel_body.add_child(row)
+	var recs: Array = GameData.recipes.duplicate()
+	var ready: Array = recs.filter(func(r): return _can_craft(r))
+	var rest: Array = recs.filter(func(r): return not _can_craft(r))
+	panel_body.add_child(_label("Can craft now: %d" % ready.size(), 16, Color(0.6, 1.0, 0.6) if ready.size() > 0 else Color(0.7, 0.7, 0.7)))
+	var cards := GridContainer.new()
+	cards.columns = 2
+	cards.add_theme_constant_override("h_separation", 8)
+	cards.add_theme_constant_override("v_separation", 8)
+	cards.add_to_group("recipe_cards")
+	for r in ready + rest:
+		cards.add_child(_recipe_card(r))
+	panel_body.add_child(cards)
+	_fill_craft_inventory()
+
+
+func _recipe_card(r: Dictionary) -> Control:
+	var ok := _can_craft(r)
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(292, 0)
+	var edge := Color(0.55, 0.95, 0.55, 0.8) if ok else Color(UITheme.ACCENT, 0.25)
+	card.add_theme_stylebox_override("panel", UITheme.box(Color(0.08, 0.09, 0.12, 0.9) if ok else Color(0.06, 0.06, 0.08, 0.75), edge, 1, 6, 6))
+	var col := VBoxContainer.new()
+	card.add_child(col)
+	var head := HBoxContainer.new()
+	var ic := TextureRect.new()
+	ic.texture = ItemIcons.icon(r["out"])
+	ic.custom_minimum_size = Vector2(30, 30)
+	ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	head.add_child(ic)
+	var nm := _label(GameData.item_name(r["out"]) + ("  x%d" % int(r.get("count", 1)) if int(r.get("count", 1)) > 1 else ""), 15, Color(1, 1, 1) if ok else Color(0.75, 0.75, 0.72))
+	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(nm)
+	var lv := int(r.get("level", 1))
+	head.add_child(_label("Lv%d" % lv, 12, Color(1, 0.85, 0.4) if GameState.level >= lv else Color(1, 0.45, 0.4)))
+	col.add_child(head)
+	var chips := HFlowContainer.new()
+	for k in r["needs"]:
+		var have := GameState.count(k)
+		var need := int(r["needs"][k])
+		var chip := HBoxContainer.new()
+		chip.tooltip_text = GameData.item_name(k)
+		var ci := TextureRect.new()
+		ci.texture = ItemIcons.icon(k)
+		ci.custom_minimum_size = Vector2(18, 18)
+		ci.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ci.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		chip.add_child(ci)
+		chip.add_child(_label("%d/%d" % [have, need], 12, Color(0.6, 1.0, 0.6) if have >= need else Color(1.0, 0.5, 0.45)))
+		chips.add_child(chip)
+	col.add_child(chips)
+	var st: String = r.get("station", "")
+	var foot := HBoxContainer.new()
+	if st != "":
+		var near := GameState.near_station(st)
+		var sl := _label("at a %s%s" % [GameData.building["pieces"].get(st, {}).get("name", st), "" if near else " (not near)"], 11, Color(0.7, 0.85, 1.0) if near else Color(1.0, 0.5, 0.45))
+		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		foot.add_child(sl)
+	else:
+		var sp := Control.new()
+		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		foot.add_child(sp)
+	var b := Button.new()
+	b.text = "Craft"
+	b.disabled = not ok
+	var out: String = r["out"]
+	b.pressed.connect(func(): GameState.craft(out); _fill_craft())
+	foot.add_child(b)
+	col.add_child(foot)
+	return card
+
+
+func _fill_craft_inventory() -> void:
 	panel_body.add_child(_label("\nInventory", 20, Color(1, 0.9, 0.5)))
 	var ids: Array = GameState.inventory.keys().filter(func(k): return GameState.count(k) > 0)
 	ids.sort_custom(func(a, b): return GameData.item_name(a) < GameData.item_name(b))
@@ -979,8 +1102,22 @@ func _fill_craft() -> void:
 	panel_body.add_child(_label("\nTames: " + (", ".join(tames) if tames.size() > 0 else "none"), 14))
 
 
+var bestiary_sel := ""
+
+
+func _fill_bestiary() -> void:
+	_clear_panel("Bestiary")
+	preload("res://scripts/ui/bestiary.gd").fill(self, panel_body, bestiary_sel)
+
+
 func _fill_quests() -> void:
 	_clear_panel("Quest Log")
+	var bbox := HBoxContainer.new()     # wrapped: the journal's page list counts direct buttons
+	var bb := Button.new()
+	bb.text = "Open the Bestiary (%d species met)" % GameState.species_seen.size()
+	bb.pressed.connect(func(): toggle_panel("bestiary"))
+	bbox.add_child(bb)
+	panel_body.add_child(bbox)
 	for key in GameState.active_quests:
 		var a: Dictionary = GameState.active_quests[key]
 		var q := GameState.quest_def(a["id"])

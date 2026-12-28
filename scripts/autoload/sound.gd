@@ -306,10 +306,26 @@ func has_sound(n: String) -> bool:
 	return streams.has(n)
 
 
+## M20 subtitles: what a sound means, shown by the HUD when the option is on.
+const CAPTIONS := {"boom": "[thunder]", "sting_boss": "[ominous horns - a guardian rises]", "call_quad": "[a beast growls]",
+	"call_flyer": "[shrill calls overhead]", "call_biped": "[a deep hoot]", "tame": "[a creature settles - tamed]",
+	"level_up": "[level up]", "chime": "[a soft chime]", "nova": "[a burst of power]", "land": "[heavy thud]"}
+var _caption_ms: Dictionary = {}
+var captions_sent := 0
+
+
 func play(n: String, pos = null, pitch: float = 1.0, vol_db: float = 0.0) -> Node:
 	var st: AudioStream = streams.get(n)
 	if st == null:
 		return null
+	if CAPTIONS.has(n) and bool(Settings.get_value("subtitles")):
+		var now := Time.get_ticks_msec()
+		if now - int(_caption_ms.get(n, -10000)) > 2500:     # don't spam the same caption
+			_caption_ms[n] = now
+			captions_sent += 1
+			var hud := get_tree().get_first_node_in_group("hud")
+			if hud and hud.has_method("caption"):
+				hud.caption(str(CAPTIONS[n]), pos)
 	if n.begins_with("sting"):
 		duck(st.get_length())
 	if pos is Vector3 and get_tree().current_scene is Node3D:
