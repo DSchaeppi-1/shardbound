@@ -1622,9 +1622,25 @@ func run(m: Node) -> void:
 	var t_count := 0
 	for t in GameState.tames:
 		if is_instance_valid(t): t_count += 1
+	var rt_keep: Array = [GameState.worn_outfit, GameState.districts_seen.duplicate(), main.time_of_day, main.day_count]
+	GameState.worn_outfit = "stormroot"
+	GameState.districts_seen = ["veilmind"]
+	GameState.mark_explored(Vector3(900, 0, -900), 0)
+	main.time_of_day = 0.61
+	main.day_count = 5
 	check(GameState.save_game("smoke"), "save game")
+	GameState.worn_outfit = ""
+	GameState.districts_seen = []
+	GameState.explored.clear()
+	main.time_of_day = 0.1
+	main.day_count = 0
 	var data := GameState.load_game("smoke")
 	main._restore_world(data)
+	check(GameState.worn_outfit == "stormroot" and GameState.districts_seen == ["veilmind"] and GameState.is_explored(Vector3(900, 0, -900)) and absf(main.time_of_day - 0.61) < 0.01 and main.day_count == 5, "save / load keeps the S31-S33 fields: worn outfit, districts seen, explored map, clock + moon phase")
+	GameState.worn_outfit = rt_keep[0]
+	GameState.districts_seen = rt_keep[1]
+	main.time_of_day = rt_keep[2]
+	main.day_count = rt_keep[3]
 	await frames(3)
 	check(GameState.structures.size() == s_count, "structures restored (%d)" % s_count)
 	check(GameState.tames.size() == t_count, "tames restored (%d)" % t_count)
