@@ -4,7 +4,7 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 338/338 smoke checks (344/344 on voxel build).
+**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 338/338 smoke checks (344/344 on voxel build).
 
 ## How to verify
 ```bash
@@ -131,7 +131,7 @@ itself to summon, cast and protect (the plane-of-guilds half). Original names on
 
 ### M12 — Danger & mystery (added S29)
 - [x] Ruins & memory shards: 2 overgrown colonnade ruins per district (`ruin_site.gd`), each with a floating shard; E reads one page of an original 20-page story of the Accord (`data/lore.json`) into the journal (J), +150 XP +30 mana; compass "?" within 300 m; saved. 3 smoke checks, tour shot `ruin`
-- [x] Night hunters: after dark, predator packs roam outside cities and the plaza and hunt the player (more aggressive, glowing eyes) (S29: `scripts/creatures/night_hunt.gd`: night_level > 0.6, every 150 s one pack of 2+ local carnivores at +3 levels with burning red eyes spawns 48 m out and chases you; dissolves at dawn; cities, plaza and Undercroft are safe. 4 smoke checks. Eyes not eyeballed)
+- [x] Night hunters: after dark, predator packs roam outside cities and the plaza and hunt the player (more aggressive, glowing eyes) (S29: `scripts/creatures/night_hunt.gd`: night_level > 0.6, every 150 s one pack of 2+ local carnivores at +3 levels with burning red eyes spawns 48 m out and chases you; dissolves at dawn; cities, plaza and Undercroft are safe. 4 smoke checks; red eye glow light at the head, tour shot `night_hunt`)
 - [x] Mana crystals & draughts: harvestable mana crystal nodes; brew Mana Draughts at the campfire (X drinks when low) (S29: the existing glowing crystals yield Aether Shards; recipe 1 shard + 3 berries at a campfire; item `mana` field restores 60 mana; X drinks first under 35 % mana. 2 smoke checks)
 - [x] Imprinting: babies ask for attention every 90 s (label "WANTS ATTENTION (E)"); E cuddles them for +20 % imprint, up to +30 % hp and damage at 100 %; saved. 2 smoke checks
 - [x] Elemental gifts: element-touched tames and summoned spirits unleash their element every 8 s in a fight (Verdance heals the pack 15 %, Gloom drains its foe, Ember burns everything within 6 m + scorch, Aether shocks and staggers within 8 m). 1 smoke check

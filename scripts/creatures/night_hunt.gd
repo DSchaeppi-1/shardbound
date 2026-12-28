@@ -84,8 +84,15 @@ func _burning_eyes(c: Creature) -> void:
 	em.albedo_color = Color(1.0, 0.25, 0.1)
 	em.emission_enabled = true
 	em.emission = Color(1.0, 0.2, 0.05)
-	em.emission_energy_multiplier = 5.0
+	em.emission_energy_multiplier = 9.0
 	c.body._eye_mat = em
+	if c.body.head:
+		var glow := OmniLight3D.new()
+		glow.light_color = Color(1.0, 0.15, 0.05)
+		glow.light_energy = 1.6
+		glow.omni_range = 1.4
+		glow.position = Vector3(0, 0.1, 0.3)
+		c.body.head.add_child(glow)
 	for mi in c.body.find_children("*", "MeshInstance3D", true, false):
 		var m := (mi as MeshInstance3D)
 		if m.mesh is SphereMesh and (m.mesh as SphereMesh).radius < 0.1 and m.material_override and (m.material_override as StandardMaterial3D).roughness <= 0.1 and (m.material_override as StandardMaterial3D).albedo_color.r > 0.9:
