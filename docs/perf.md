@@ -26,6 +26,12 @@ The walk run sprints 300 m through a city at 10 m/s, in fixed 1/60 s steps (1,80
 | Before S19 (max 2 chunk builds per frame) | 6.94 | 25.5 | 7 |
 | Chunk building under a 6 ms time budget | 6.90 | 18.4 | 1 |
 | + two-stage chunks (ground, then scatter) + prop-texture warm-up (S25) | 6.91 | 15.7 | **0** |
+| Re-measured after rivers, the Riftwalker rig, hit reactions, menus (S28, two runs) | 6.92 / 6.91 | 16.5 / 15.6 | **0** / **0** |
+
+S26 saw a single 21.9 ms frame right after rivers landed; two S28 runs show none, so river
+lookups are not cached per chunk (the 40 m `_river_grid` already limits each query to a few
+segments). Worst frame is within 0.2 ms of budget: the next heavy feature added to chunk
+building should get its own stage.
 
 Measured stage costs for a city chunk (S25): ground mesh + collider ~4 ms, scatter + buildings
 ~1.7 ms. The first city chunk's scatter took ~107 ms, because the plaster and roof textures were
