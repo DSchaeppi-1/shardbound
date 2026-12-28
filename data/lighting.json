@@ -1,5 +1,5 @@
 {
-  "_note": "Per-biome atmosphere, blended in over 3 s on district change. fog_density = depth fog, volumetric = Forward+ volumetric fog density (ignored by the Compatibility renderer), clouds = sky cloud cover 0..1. sun = sun strength multiplier, volumetric_color = volumetric fog albedo.",
+  "_note": "Per-biome atmosphere, blended in over 3 s on district change. fog_density = depth fog, volumetric = Forward+ volumetric fog density (ignored by the Compatibility renderer), clouds = sky cloud cover 0..1. sun = sun strength multiplier, volumetric_color = volumetric fog albedo. anisotropy = volumetric forward scattering (shafts), sun_scatter = depth-fog glow toward the sun.",
   "default": {
     "fog_density": 0.0006,
     "volumetric": 0.0025,
@@ -12,8 +12,10 @@
   },
   "jungle": {
     "fog_density": 0.0011,
-    "volumetric": 0.007,
-    "clouds": 0.55
+    "volumetric": 0.014,
+    "clouds": 0.55,
+    "anisotropy": 0.85,
+    "sun_scatter": 0.4
   },
   "swamp": {
     "fog_density": 0.0055,
