@@ -14,7 +14,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	GameState.max_health = 1e9
 	GameState.health = 1e9
 	var spots := [
-		["plaza", Vector3(0, 0, 40), -0.25, PI],
+		["plaza", Vector3(0, 0, 26), -0.12, 0.25],
 		["city_azure", GameData.district_center(0, 300.0), -0.12, PI],
 		["jungle_thornwild", GameData.district_center(1, 320.0), -0.25, 0.5],
 		["volcanic_cinder", GameData.district_center(5, 300.0), -0.2, 1.0],

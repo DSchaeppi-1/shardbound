@@ -14,3 +14,4 @@ All third-party assets are CC0 (public domain). Source and licence recorded per 
 | `assets/textures/props/bark_brown_02_*_1k.jpg` | Poly Haven — https://polyhaven.com/a/bark_brown_02 | CC0 |
 | `assets/textures/props/plastered_wall_04_*_1k.jpg` | Poly Haven — https://polyhaven.com/a/plastered_wall_04 | CC0 |
 | `assets/textures/props/roof_tiles_14_*_1k.jpg` | Poly Haven — https://polyhaven.com/a/roof_tiles_14 | CC0 |
+| `assets/textures/props/weathered_brown_planks_*_1k.jpg` | Poly Haven — https://polyhaven.com/a/weathered_brown_planks | CC0 |

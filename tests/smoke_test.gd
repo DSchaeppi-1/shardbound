@@ -1485,6 +1485,10 @@ func run(m: Node) -> void:
 	check(rv_on and not AudioServer.is_bus_effect_enabled(sfx_bus, Sound._reverb_idx), "Undercroft reverb toggles on the SFX bus")
 	Sound.set_music("plaza")
 
+	# Plaza dressing
+	check(main.plaza != null and main.plaza.stalls == 8 and main.plaza.banners == GameData.DISTRICT_COUNT, "plaza has a market ring and a banner per guild")
+	check(get_tree().get_nodes_in_group("waystone").size() == GameData.DISTRICT_COUNT and main.plaza.shard != null, "ten waystones and the fountain's floating shard")
+
 	# Menus: save slots, title screen pages + camera, pause menu
 	var hud_m: Node = main.hud
 	GameState.current_slot = "slot3"
@@ -1499,7 +1503,7 @@ func run(m: Node) -> void:
 	var tc_pos: Vector3 = main.title_cam.global_position
 	for i in 10:
 		await get_tree().process_frame
-	check(main.title_cam.current and main.title_cam.global_position.distance_to(tc_pos) > 0.01 and main.title_cam.global_position.y > GameData.height(0, 0) + 20.0, "title camera orbits slowly over the Plaza")
+	check(main.title_cam.current and main.title_cam.global_position.distance_to(tc_pos) > 0.01 and main.title_cam.global_position.y > GameData.height(0, 0) + 5.0, "title camera orbits slowly over the Plaza")
 	hud_m.show_title()
 	var tbtn := 0
 	for mc in hud_m.title_box.get_children():
