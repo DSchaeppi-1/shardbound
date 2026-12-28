@@ -153,6 +153,27 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("boss_intro.png"))
 		print("saved boss_intro")
 		p.boss_cam.end_intro()
+		# Armour break: enough damage at once shatters the guard in a spark spray.
+		var to_b: Vector3 = ib.global_position - p.global_position
+		p._yaw = atan2(-to_b.x, -to_b.z)
+		p._pitch = -0.08
+		p.global_position = ib.global_position - to_b.normalized() * 14.0 + to_b.normalized().cross(Vector3.UP) * 5.0 + Vector3.UP * 1.0
+		p.spring.spring_length = 4.0
+		p.boss_cam.set_physics_process(false)     # hold the shot: no boss framing pull-back
+		for i in 4:
+			await get_tree().physics_frame
+		ib.take_damage(ib.max_hp * 0.07, 0.0, p)
+		while FX.hit_stop_active():          # sparks freeze during hit-stop
+			await get_tree().process_frame
+		# Software GL frames are slow: crawl game time so the 0.9 s spray is still airborne.
+		Engine.time_scale = 0.06
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("armour_break.png"))
+		Engine.time_scale = 1.0
+		print("saved armour_break")
+		p.boss_cam.set_physics_process(true)
+		p.spring.spring_length = 6.0
 		ib.queue_free()
 		al.boss_alive = null
 		if al.arena:
@@ -209,6 +230,21 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("pause.png"))
 		print("saved pause")
 		main.hud.resume()
+	# FX check: armour-break sparks in open ground in front of the camera.
+	if only.split(",").has("sparks"):
+		var spp := Vector3(0, GameData.height(0, 40) + 1.5, 40)
+		p.global_position = spp
+		p._yaw = 0.0
+		p._pitch = -0.1
+		await get_tree().physics_frame
+		var cam_fwd: Vector3 = -p.camera.global_transform.basis.z
+		FX.sparks(p.global_position + Vector3(cam_fwd.x, 0, cam_fwd.z).normalized() * 4.0 + Vector3.UP * 1.0, Vector3.UP, 1.5)
+		Engine.time_scale = 0.06
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("sparks.png"))
+		print("saved sparks")
+		Engine.time_scale = 1.0
 	# Ambient life shots: jungle fireflies at night, birds over a city by day.
 	for am in [["ambient_night", 1, 420.0, 0.02, -0.05], ["ambient_birds", 0, 300.0, 0.4, 0.35]]:
 		if only != "" and not only.split(",").has(am[0]):

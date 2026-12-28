@@ -182,6 +182,51 @@ func _fallback(fx_name: String, where: Vector3, scale: float) -> void:
 
 # ------------------------------------------------------------------ combat feel
 
+var sparks_fired := 0
+
+
+## Armour-break sparks: a hot, fast, gravity-bent spray of streaks along `dir`.
+func sparks(where: Vector3, dir: Vector3, scale: float = 1.0) -> void:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null:
+		return
+	sparks_fired += 1
+	var p := GPUParticles3D.new()
+	p.one_shot = true
+	p.amount = int(48 * clampf(scale, 0.5, 3.0))
+	p.lifetime = 0.9
+	p.explosiveness = 1.0
+	var m := ParticleProcessMaterial.new()
+	var d := (dir.normalized() * 0.6 + Vector3.UP) if dir.length() > 0.01 else Vector3.UP
+	m.direction = d.normalized()
+	m.spread = 70.0
+	var vk := sqrt(clampf(scale, 0.5, 4.0))     # big bosses spray wider, not absurdly faster
+	m.initial_velocity_min = 4.0 * vk
+	m.initial_velocity_max = 10.0 * vk
+	m.gravity = Vector3(0, -14, 0)
+	m.damping_min = 2.0
+	m.damping_max = 5.0
+	m.particle_flag_align_y = true            # streaks point along their velocity
+	m.scale_min = 0.6
+	m.scale_max = 1.3
+	m.color = Color(1.0, 0.75, 0.3)
+	p.process_material = m
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(0.03, 0.35, 0.03) * clampf(scale, 0.5, 3.0)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.vertex_color_use_as_albedo = true
+	mat.emission_enabled = true
+	mat.emission = Color(1.0, 0.6, 0.2)
+	mesh.material = mat
+	p.draw_pass_1 = mesh
+	p.visibility_aabb = AABB(Vector3(-12, -12, -12), Vector3(24, 24, 24))
+	tree.current_scene.add_child(p)
+	p.global_position = where
+	p.emitting = true
+	_flash("hit", where, scale * 1.6)
+	tree.create_timer(p.lifetime + 0.5).timeout.connect(p.queue_free)
+
 const HIT_STOP_COOLDOWN := 0.18
 var hit_stop_enabled := true
 var _hit_stop_until := 0

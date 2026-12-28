@@ -52,6 +52,14 @@ func set_tint(color: Color) -> void:
 	_mat.albedo_color = color
 
 
+var flinch_amt := 0.0                 # hit recoil, decays to 0
+
+
+## Hit recoil: the body rocks back and the head snaps up. strength 0..1.
+func flinch(strength: float) -> void:
+	flinch_amt = maxf(flinch_amt, clampf(strength, 0.0, 1.0))
+
+
 func flash(on: bool) -> void:
 	_mat.emission_enabled = on
 	_mat.emission = Color(1, 0.3, 0.2)
@@ -252,13 +260,15 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 	squash = move_toward(squash, 0.0, dt * 1.2)
 	# Lean into the slope (not while flying or knocked out).
 	var lean := 0.0 if (flying or unconscious) else 1.0
-	rotation.x = lerp_angle(rotation.x, ground_pitch * lean, clampf(dt * 6.0, 0.0, 1.0))
+	flinch_amt = move_toward(flinch_amt, 0.0, dt * 3.5)
+	var recoil := -flinch_amt * 0.32           # rock back (nose up)
+	rotation.x = lerp_angle(rotation.x, ground_pitch * lean + recoil, clampf(dt * (22.0 if flinch_amt > 0.05 else 6.0), 0.0, 1.0))
 	if not unconscious:
 		rotation.z = lerp_angle(rotation.z, ground_roll * lean, clampf(dt * 6.0, 0.0, 1.0))
 	position.y = lerpf(position.y, -squash * 0.4, clampf(dt * 10.0, 0.0, 1.0))
 	if head:
 		var yaw := 0.0
-		var pitch := sin(_phase * 0.5) * 0.05 + b * 0.02
+		var pitch := sin(_phase * 0.5) * 0.05 + b * 0.02 - flinch_amt * 0.5
 		if look_at_world != Vector3.INF and not unconscious:
 			var local: Vector3 = (head.get_parent() as Node3D).to_local(look_at_world) - _head_base
 			yaw = clampf(atan2(local.x, local.z), -HEAD_YAW_MAX, HEAD_YAW_MAX)
