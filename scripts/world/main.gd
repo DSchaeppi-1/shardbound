@@ -279,36 +279,99 @@ func _build_environment() -> void:
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_sky_contribution = 0.85
 	env.ambient_light_energy = 0.8
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
-	env.tonemap_exposure = 1.05
+	env.tonemap_exposure = 1.15
+	env.tonemap_white = 6.0
 	env.fog_enabled = true
 	env.fog_density = 0.0009
-	env.fog_light_color = Color(0.7, 0.75, 0.85)
-	env.fog_sky_affect = 0.25            # keep the sky gradient + clouds readable through fog
+	env.fog_light_color = Color(0.68, 0.76, 0.9)
+	env.fog_sun_scatter = 0.25                 # warm glow in the haze toward the sun
+	env.fog_aerial_perspective = 0.55          # distant terrain takes the sky's colour
+	env.fog_sky_affect = 0.2                   # keep the sky gradient + clouds readable through fog
 	env.ssao_enabled = true
-	env.ssao_intensity = 1.6
+	env.ssao_radius = 1.6
+	env.ssao_intensity = 2.2
+	env.ssao_power = 1.6
+	env.ssao_detail = 0.6
+	env.ssao_light_affect = 0.15
 	env.ssil_enabled = true            # Forward+ only; ignored by Compatibility
+	env.ssil_radius = 6.0
+	env.ssil_intensity = 0.9
+	env.ssr_enabled = true             # water and wet stone
+	env.ssr_max_steps = 48
+	env.ssr_fade_in = 0.15
+	env.ssr_fade_out = 2.0
 	env.glow_enabled = true
-	env.glow_intensity = 0.35
-	env.glow_bloom = 0.05
-	env.glow_hdr_threshold = 1.2
+	env.glow_intensity = 0.55
+	env.glow_strength = 0.9
+	env.glow_bloom = 0.06
+	env.glow_hdr_threshold = 1.05
+	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SOFTLIGHT
+	env.set_glow_level(1, 0.6)
+	env.set_glow_level(3, 1.0)
+	env.set_glow_level(5, 0.8)
 	env.volumetric_fog_enabled = true  # Forward+ only
-	env.volumetric_fog_density = 0.004
+	env.volumetric_fog_density = 0.0025
 	env.volumetric_fog_albedo = Color(0.85, 0.88, 0.95)
-	env.volumetric_fog_anisotropy = 0.6
-	env.volumetric_fog_length = 120.0
+	env.volumetric_fog_anisotropy = 0.7
+	env.volumetric_fog_length = 160.0
+	env.volumetric_fog_sky_affect = 0.0
+	env.volumetric_fog_ambient_inject = 0.3
+	env.sdfgi_use_occlusion = true
+	env.sdfgi_cascades = 4
+	env.sdfgi_min_cell_size = 0.4
+	env.sdfgi_energy = 1.0
+	env.sdfgi_bounce_feedback = 0.4
 	env.adjustment_enabled = true
-	env.adjustment_saturation = 1.08
-	env.adjustment_contrast = 1.04
+	env.adjustment_saturation = 1.16
+	env.adjustment_contrast = 1.1
+	env.adjustment_brightness = 1.0
 	we.environment = env
 	add_child(we)
 	sun = DirectionalLight3D.new()
 	sun.add_to_group("sun")
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 180.0
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_blend_splits = true
+	sun.directional_shadow_max_distance = 220.0
+	sun.directional_shadow_split_1 = 0.06
+	sun.directional_shadow_split_2 = 0.18
+	sun.directional_shadow_split_3 = 0.45
+	sun.shadow_bias = 0.04
+	sun.shadow_normal_bias = 1.2
+	sun.light_angular_distance = 0.7          # soft PCSS penumbrae
+	sun.shadow_blur = 1.2
 	add_child(sun)
 	_update_sun()
+	apply_quality(int(Settings.get_value("quality")))
+
+
+## Graphics preset: 0 low, 1 medium, 2 high, 3 ultra (SDFGI global illumination).
+var quality := 3
+
+
+func apply_quality(q: int) -> void:
+	quality = clampi(q, 0, 3)
+	if env == null:
+		return
+	env.ssao_enabled = quality >= 1
+	env.volumetric_fog_enabled = quality >= 1
+	env.ssil_enabled = quality >= 2
+	env.ssr_enabled = quality >= 2
+	env.sdfgi_enabled = quality >= 3
+	env.glow_enabled = true
+	if sun:
+		sun.light_angular_distance = 0.7 if quality >= 2 else 0.0
+		sun.directional_shadow_max_distance = [90.0, 140.0, 220.0, 260.0][quality]
+	var vp := get_viewport()
+	vp.use_taa = quality >= 2
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if quality == 1 else Viewport.SCREEN_SPACE_AA_DISABLED
+	vp.msaa_3d = Viewport.MSAA_2X if quality >= 2 else Viewport.MSAA_DISABLED
+	RenderingServer.directional_soft_shadow_filter_set_quality(
+		[RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, RenderingServer.SHADOW_QUALITY_SOFT_HIGH][quality])
 
 
 var _night_t := 0.0
@@ -343,9 +406,9 @@ func _update_sun() -> void:
 	var angle := (time_of_day - 0.25) * TAU          # 0 at sunrise
 	sun.rotation = Vector3(-sin(angle) * PI * 0.5 - 0.05, 0.6, 0)
 	var day := clampf(sin(angle) * 1.5 + 0.2, 0.0, 1.0)
-	sun.light_energy = lerpf(0.05, 1.1, day)
-	sun.light_color = Color(1.0, 0.75, 0.55).lerp(Color(1, 0.97, 0.92), day)
-	env.ambient_light_energy = lerpf(0.12, 0.45, day)
+	sun.light_energy = lerpf(0.05, 2.1, day)
+	sun.light_color = Color(1.0, 0.62, 0.38).lerp(Color(1.0, 0.94, 0.84), day)
+	env.ambient_light_energy = lerpf(0.12, 0.55, day)
 	env.background_energy_multiplier = lerpf(0.35, 1.0, day)
 	if sky_mat:
 		sky_mat.set_shader_parameter("day", day)

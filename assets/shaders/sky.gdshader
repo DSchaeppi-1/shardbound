@@ -6,8 +6,8 @@ render_mode use_debanding;
 
 uniform float day = 1.0;
 uniform float sunset = 0.0;
-uniform vec3 zenith_day : source_color = vec3(0.22, 0.42, 0.82);
-uniform vec3 horizon_day : source_color = vec3(0.66, 0.76, 0.88);
+uniform vec3 zenith_day : source_color = vec3(0.09, 0.27, 0.72);
+uniform vec3 horizon_day : source_color = vec3(0.62, 0.76, 0.93);
 uniform vec3 zenith_night : source_color = vec3(0.01, 0.015, 0.05);
 uniform vec3 horizon_night : source_color = vec3(0.05, 0.06, 0.12);
 uniform vec3 sunset_color : source_color = vec3(1.0, 0.45, 0.2);
@@ -39,27 +39,42 @@ void sky() {
 	// Sunset glow hugs the horizon on the sun's side.
 	float side = pow(sun_dot, 3.0) * 0.7 + 0.3;
 	hor = mix(hor, sunset_color, sunset * side * (1.0 - smoothstep(0.0, 0.35, h)));
-	vec3 col = mix(hor, zen, pow(smoothstep(0.0, 1.0, h), 0.55));
+	// Rayleigh-ish falloff: bright milky band at the horizon, deep blue overhead.
+	vec3 col = mix(hor, zen, pow(smoothstep(0.0, 1.0, h), 0.42));
+	col += hor * 0.25 * exp(-max(h, 0.0) * 14.0) * day;            // horizon haze band
 	vec3 grey = vec3(0.42, 0.44, 0.48) * (0.25 + 0.75 * day);
 	col = mix(col, grey, overcast * 0.75);
 	if (h < 0.0) {
 		col = mix(hor, ground_color * (0.15 + 0.85 * day), smoothstep(0.0, -0.15, h));
 	}
 
-	// Sun disc + halo.
+	// Sun disc, tight corona and wide Mie glow (warmer near the horizon).
 	if (LIGHT0_ENABLED) {
-		float disc = smoothstep(0.9994, 0.9998, sun_dot);
-		col += LIGHT0_COLOR * (disc * 18.0 + pow(sun_dot, 64.0) * 0.6 + pow(sun_dot, 8.0) * 0.15 * day);
+		float disc = smoothstep(0.99955, 0.99985, sun_dot);
+		vec3 sc = LIGHT0_COLOR;
+		col += sc * disc * 30.0;
+		col += sc * (pow(sun_dot, 300.0) * 1.6 + pow(sun_dot, 24.0) * 0.35 + pow(sun_dot, 4.0) * 0.12 * day) * (1.0 - overcast * 0.7);
 	}
 
-	// Clouds on a dome projection.
+	// Clouds on a dome projection, lit toward the sun, darker bellies.
 	if (h > 0.0) {
 		vec2 uv = d.xz / (h + 0.15) * 1.6 + vec2(TIME * cloud_speed, TIME * cloud_speed * 0.6);
 		float cover = clamp(cloud_cover + overcast * 0.45, 0.0, 0.98);
-		float c = smoothstep(1.0 - cover, 1.0 - cover + 0.35, fbm(uv));
-		vec3 lit = mix(vec3(0.12, 0.13, 0.18), vec3(1.0), day) * (1.0 - overcast * 0.55);
-		lit = mix(lit, sunset_color * 1.2, sunset * 0.6);
-		col = mix(col, lit * (0.85 + 0.15 * pow(sun_dot, 4.0)), c * smoothstep(0.0, 0.12, h) * 0.85);
+		float dens = fbm(uv);
+		float c = smoothstep(1.0 - cover, 1.0 - cover + 0.35, dens);
+		// Self-shadow: sample again a step toward the sun.
+		vec2 to_sun = normalize(sun_dir.xz + vec2(1e-4)) * 0.12;
+		float dens2 = fbm(uv + to_sun);
+		float shade = clamp(1.0 - (dens2 - dens) * 3.5, 0.45, 1.25);
+		vec3 lit = mix(vec3(0.12, 0.13, 0.18), vec3(1.05, 1.02, 0.98), day) * (1.0 - overcast * 0.55);
+		vec3 belly = mix(lit * 0.55, vec3(0.55, 0.6, 0.72) * day + 0.05, 0.5);
+		vec3 cc = mix(belly, lit, clamp(shade - 0.45, 0.0, 1.0));
+		cc = mix(cc, sunset_color * 1.3, sunset * 0.6);
+		cc += LIGHT0_COLOR * pow(sun_dot, 12.0) * 0.6 * (1.0 - c) * day;   // silver lining
+		// High wispy cirrus.
+		float ci = smoothstep(0.55, 0.85, fbm(uv * vec2(0.35, 2.2) * 0.6 + 11.0)) * 0.35 * (1.0 - overcast);
+		col = mix(col, lit * 0.95, ci * smoothstep(0.05, 0.4, h) * day);
+		col = mix(col, cc, c * smoothstep(0.0, 0.12, h) * 0.9);
 
 		// Stars fade in at night, hidden by clouds.
 		vec2 sp = d.xz / (h + 0.05) * 90.0;
