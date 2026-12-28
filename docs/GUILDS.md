@@ -1,6 +1,6 @@
 # Shardbound: guild briefs and main story
 
-One brief per guild, for modeling, skins, spells and quests, plus the story that ties them together. Everything here builds on what is already in `data/`. New ideas are marked **new**; nothing in the game files has changed.
+One brief per guild, for modeling, skins, spells and quests, plus the story that ties them together. Everything here builds on what is already in `data/`. New ideas are marked **new**. What is already in the game is listed at the end.
 
 ## The story in one page
 
@@ -122,7 +122,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Materials:** bog oak, bone-pale fungus, wet slate, woven reed
 - **Colors:** main `#4A4A38`, second `#B9A98C`, glow `#B07BE0`
 - **People:** gardeners, not necromancers. Broad reed hats, clean hands, unhurried.
-- **Creatures:** Sporebacks carry seedlings of the dead. Mire Crawlers turn the soil. Thornmaws come to them old and leave as flowers. **New: Mourning Toad**, which repeats the last sound it heard.
+- **Creatures:** Gillbacks carry seedlings of the dead. Mire Crawlers turn the soil. Thornmaws come to them old and leave as flowers. **New: Mourning Toad**, which repeats the last sound it heard.
 - **Spells (new):** *Remembrance Bloom*, which flowers where an ally fell and heals those nearby. *Slow Burial*, where the ground gently takes hold. *Spore Veil*.
 - **Guardian and relic:** the Rot Queen carries every name and cannot put one down. The Mire Crown is the first flower that grew from them.
 - **Questline:** Spore Harvest → Mire Harvest → A Grove of Our Own. The spores are for ten thousand new rings.
@@ -130,7 +130,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Avoid:** zombies, insect swarms as an army, snake-haired or elven rot queens
 - **Mood board:** `fung`, `spore`, `garden`
 
-## 5. Gilded Accord
+## 5. Gilded Tally
 *White and black · city · Cardinal Dremm*
 
 **Belief.** A promise is the only thing two people can own together. Money is a promise you can carry.
@@ -217,7 +217,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Materials:** undyed wool, pale bark, braided grass, small silver bells
 - **Colors:** main `#7F9B62`, second `#EDE8D5`, glow `#E8FFB8`
 - **People:** kind, exhausted, dark-eyed. Blanket cloaks and crooks hung with bells.
-- **Creatures:** Mosshulks are walking shelter. Thunder Striders guard the edges. Sporebacks are gifts from the Rotbloom that no one explains. **New: Bell Ewe**, whose bell stops when danger is close.
+- **Creatures:** Mosshulks are walking shelter. Thunder Striders guard the edges. Gillbacks are gifts from the Rotbloom that no one explains. **New: Bell Ewe**, whose bell stops when danger is close.
 - **Spells (new):** *Vigil Light*, a lantern that heals while you stand still. *Herdwall*, where tames close ranks. *Hushfall*, which sends beasts to sleep.
 - **Guardian and relic:** the Grove Titan grew from the ashes and half remembers being a table. The Living Bark Bracer has the grain of worked timber.
 - **Questline:** Shepherd of Giants → Seeds of the Grove → The Herd Grows. The grove-ropes hold the Titan down.
@@ -237,7 +237,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Materials:** green glass, white enamel, coral ceramic, damp moss
 - **Colors:** main `#D5EDE6`, second `#2E7F78`, glow `#FF7CC0`
 - **People:** quilted coats with bottle pockets, bite marks, photographs of their specimens
-- **Creatures:** Cogbeetles, Sporebacks and Ash Rhinos, each with one feature that belongs to another species. **New: Patchling**, a small, hopeful mixture of all thirteen.
+- **Creatures:** Cogbeetles, Gillbacks and Ash Rhinos, each with one feature that belongs to another species. **New: Patchling**, a small, hopeful mixture of all thirteen.
 - **Spells (new):** *Second Draft*, which rerolls a tame's bonus for one fight. *Borrowed Trait*, where you gain your tame's best stat. *Clean Split*, where one projectile becomes two.
 - **Guardian and relic:** the Chimera Prime was raised to sit in the tenth seat. It is not a failed weapon but a child given an impossible job. The Chimera Vial holds what was left over.
 - **Questline:** Mutation Study → Tissue Samples → Nutrient Synthesis. "Do not ask what it is for" has an answer: a second attempt.
@@ -247,15 +247,18 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 
 ---
 
-## Suggested changes to the game
+## Status in the game
 
-None of these have been made.
+**Done**
 
-1. **Rename the Gilded Accord.** It clashes with "the Accord", the treaty at the center of the story. *Gilded Tally* works, with the id left as `gilded_accord`.
-2. **Move that guild off "Cathedral-banks and debt spirits"** in `guilds.json`. A suggestion: "Honeycomb counting-halls and living promises". *Cardinal* Dremm could become *Comptroller* Dremm.
-3. **Rename three spells and one creature.** *Sunfall*, *Lull* and *Radiant Smite* are exact Magic card names, and *Sporeback* is close to the Ravnica card *Sporeback Troll*. The spell names are ordinary words, but changing them is cheap.
-4. **Add the guardian sentences** as a line shown when each guardian falls, then as journal pages.
-5. **Add the bridging quests.** The strongest three are the blank page (Gilded to Veilmind), the shared song (Cinderhorde and Wardens) and the ten thousand names (Rotbloom to the citizens).
-6. **Give each guild its own building shape first.** In the current screenshots the city districts share box towers and differ mostly by tint, so this is likely the biggest visual gain.
+- The Gilded Accord is now the **Gilded Tally** (id still `gilded_accord`), so it no longer clashes with the Accord itself.
+- Names that matched or resembled Magic cards were replaced: Sunfall is **Noonfall**, Lull is **Slumber Wave**, Radiant Smite is **Dawnstroke**, and the Sporeback is the **Gillback** (id still `sporeback`).
+- Each guardian speaks its true sentence as it falls, and the journal keeps it (`guardian_truths` in `data/lore.json`).
+
+**Still to do**
+
+1. **Move the Gilded Tally off "Cathedral-banks and debt spirits"** in `guilds.json`. A suggestion: "Honeycomb counting-halls and living promises". *Cardinal* Dremm could become *Comptroller* Dremm.
+2. **Add the bridging quests.** The strongest three are the blank page (Gilded to Veilmind), the shared song (Cinderhorde and Wardens) and the ten thousand names (Rotbloom to the citizens).
+3. **Give each guild its own building shape.** The city districts share box towers and differ mostly by tint, so this is likely the biggest visual gain.
 
 Names were checked on 2026-12-28 for exact matches with Magic card names, using Scryfall. That isn't a trademark search or legal advice.

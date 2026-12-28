@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 348/348 smoke checks (354/354 on voxel build).
+**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 351/351 smoke checks (voxel build adds 6; not re-run since 354).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "348 passed, 0 failed" (354 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "351 passed, 0 failed" (6 more on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -158,6 +158,13 @@ itself to summon, cast and protect (the plane-of-guilds half). Original names on
 - [ ] Boot time: move procedural audio synthesis (ambience, night layers, creature calls) onto worker threads
 - [ ] Fur shells for furry creatures (shell texturing in a shader, quality >= 2)
 
+### M15 — Story & guild identity (follow `docs/GUILDS.md`)
+Read `docs/GUILDS.md` before adding any guild, creature, spell, building or quest content: it holds the main story, one shape rule per guild and what to avoid.
+- [x] Guardians' last words: `guardian_truths` in lore.json, shown by `hud.show_guardian_truth` on `boss_defeated`; journal section derived from `bosses_defeated` (no new save field). 3 smoke checks, tour shot `guardian_truth`
+- [x] Renames (display names only, ids unchanged so saves load): Gilded Tally, Gillback, Noonfall, Slumber Wave, Dawnstroke
+- [ ] Bridging quests: the blank page (Gilded Tally -> Veilmind), the shared song (Cinderhorde + Verdant Wardens), the ten thousand names (Rotbloom -> citizens)
+- [ ] Guild building shapes, one district at a time, starting with the Azure Concord
+
 ### Graphics pass (S29, owner asked for top-of-the-line visuals)
 Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y mesa-vulkan-drivers`, then
 `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json xvfb-run -a godot --path . --rendering-driver vulkan -- --shots <dir> <spots>`
@@ -216,4 +223,5 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 - **S30 (2026-12-28, scheduled):** both builds green (338 / 344). M10 Footstep / slope QA: fixed the `slope_qa` tour spot (gentle-slope search, side-on, creature at ground height) - feet plant correctly, nothing to fix. M10 complete. (One Vulkan render hung after adding a physics-settle step; reverted.)
 - **S30 cont.:** added M13 (atmosphere & finish). Light shafts started: per-biome volumetric anisotropy / sun scatter, `shafts` tour spot; not yet visible on lavapipe, item left open.
 - **S31 (2026-12-28, scheduled):** both builds green (339 / 345). M13 light shafts done with fake shaft cards (the additive blend first rendered them invisible: colour was pre-multiplied by alpha). Water foam bands + caustics; fixed the empty depth texture under 3D MSAA (MSAA off, TAA kept) - shore foam and depth colour now actually render (340 / 346). Faces: blinking, brows, mouths, expressions on rig + creatures (343 / 349). HUD status panel with icons, readouts, health damage trail (345 / 351). Night ambience layers per district (346 / 352). M13 done; M14 added; interaction prompt (347 / 353). Footprint decals in soft ground (348 / 354).
+- **2026-12-28 (owner-requested):** guild briefs + main story in `docs/GUILDS.md`; M15 added, last words and renames done (351; voxel build not re-run). Run the smoke test on its own: next to a Vulkan screenshot render, 3 frame-timing checks (grass streaming, knockback) failed, then 2 of 2 solo runs were clean. Known and older than this change: `hud.toggle_panel` logs "Child is not a child of this node" (`move_child` on a panel that sits under the HUD root).
 - **Next session starts at:** M14 first unchecked item (M13 done S31); verify looks with Vulkan screenshots (`mesa-vulkan-drivers` must be installed in a fresh container). Still blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

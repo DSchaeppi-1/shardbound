@@ -1389,6 +1389,17 @@ func run(m: Node) -> void:
 	boss.take_damage(boss.max_hp, 0, p)
 	await frames(3)
 	check(GameState.bosses_defeated.has(boss.species_id), "boss defeat recorded")
+	var gt: Dictionary = GameData.lore_cfg.get("guardian_truths", {})
+	var gt_texts := {}
+	for gid in GameData.bosses:
+		gt_texts[str(gt.get(gid, ""))] = true
+	check(gt.size() == GameData.bosses.size() and gt_texts.size() == gt.size() and not gt_texts.has(""), "every guardian has its own last words")
+	check(main.hud.truth_card != null and main.hud.truth_card.visible and main.hud.truth_text.text.contains(gt[boss.species_id]), "a falling guardian speaks its true sentence")
+	main.hud.toggle_panel("quests")
+	var gt_pages: Array = main.hud.panel_body.get_children().filter(func(n): return n is Label and not n.is_queued_for_deletion()).map(func(n): return n.text)
+	var gt_shown: Array = gt.values().filter(func(t): return gt_pages.any(func(x): return x.contains(t)))
+	check(gt_shown.size() == GameState.bosses_defeated.size() and gt_shown.has(gt[boss.species_id]), "the journal keeps the last words of beaten guardians only")
+	main.hud.close_panel()
 	for i in 12:
 		p.boss_cam._physics_process(0.25)
 	check(not p.boss_cam.active() and absf(p.spring.spring_length - p.boss_cam._saved_length) < 0.5 and p.boss_cam.framing == 0.0
