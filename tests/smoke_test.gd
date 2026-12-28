@@ -2003,6 +2003,25 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	# Hit material FX
+	var hm_q := Creature.new()
+	hm_q.setup("thornmaw", 3)
+	var hm_f := Creature.new()
+	hm_f.setup("glidewing", 3)
+	var hm_i := Creature.new()
+	hm_i.setup("cogbeetle", 3)
+	var hm_r := Creature.new()
+	hm_r.setup("ash_rhino", 3)
+	var hm_kinds: Array = [hm_q.hit_material(), hm_f.hit_material(), hm_i.hit_material(), hm_r.hit_material()]
+	main.spawner.add_child(hm_f)
+	hm_f.global_position = p.global_position + Vector3(5, 1, 0)
+	hm_f.set_physics_process(false)
+	var hm_d0: int = FX.debris_fired
+	hm_f._react(5.0, p)
+	check(hm_kinds == ["scales", "feathers", "sparks", "dust"] and FX.debris_fired == hm_d0 + 1 and FX.last_debris == "feathers", "hits knock off material by body: scale chips, feather puffs, chitin sparks, stone dust (%s)" % str(hm_kinds))
+	hm_f.queue_free()
+	for hmc in [hm_q, hm_i, hm_r]:
+		hmc.free()
 	# Speed feel
 	var sf_vel: Vector3 = p.velocity
 	p._dodge_t = 0.0
