@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 331/331 smoke checks (337/337 on voxel build).
+**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 333/333 smoke checks (339/339 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "331 passed, 0 failed" (337 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "333 passed, 0 failed" (339 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "337 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "339 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -135,6 +135,7 @@ itself to summon, cast and protect (the plane-of-guilds half). Original names on
 - [x] Mana crystals & draughts: harvestable mana crystal nodes; brew Mana Draughts at the campfire (X drinks when low) (S29: the existing glowing crystals yield Aether Shards; recipe 1 shard + 3 berries at a campfire; item `mana` field restores 60 mana; X drinks first under 35 % mana. 2 smoke checks)
 - [x] Elemental gifts: element-touched tames and summoned spirits unleash their element every 8 s in a fight (Verdance heals the pack 15 %, Gloom drains its foe, Ember burns everything within 6 m + scorch, Aether shocks and staggers within 8 m). 1 smoke check
 - [x] Element-touched breeding: babies bred next to a full ley spring inherit that element (glow, stat bonus) (S29: birth within 30 m of a charged spring drains it; baby gets +3 damage / +3 hp points, a faint element glow and a "Verdance-touched" name; saved. 2 smoke checks)
+- [x] Magic quests: new quest kinds channel / defend / remember / summon / ward (notified by springs, incursions, ruins, summons and ward charging); 4 generic quests (Drink of the Land, Memories in Stone, Call of the Land, A Promise Against Harm), Hold the Streets for the 5 city guilds, element communion quests for the jungle / swamp / volcanic guilds. 2 smoke checks
 - [x] The Rebinding (long goal, `scripts/magic/rebinding.gd`): claim all 10 relics, attune 30 %+ to all four elements, repel 3 city incursions, read all 20 memories, then channel the Tenth Shard at the Plaza fountain rim (E) -> finale name card + FX, permanent x1.5 mana and regen; progress listed in the journal (J); saved. 3 smoke checks
 - [x] Guarding: tames set to Stay (G) guard that spot - they engage raiders, incursion beasts, night hunters and anything chasing within 18 m of the post, never pursue beyond 29 m, then walk back (`bt_guard_post`, behaviours.json tame tree); post saved. 3 smoke checks
 - [x] Worn relic: the equipped artifact floats and circles at your shoulder (shape + colour per relic in artifacts.json, glow light). 1 smoke check

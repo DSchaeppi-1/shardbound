@@ -1541,6 +1541,15 @@ func run(m: Node) -> void:
 	spring.interact(p)
 	check(is_equal_approx(GameState.mana, GameState.max_mana()) and float(GameState.attunement.get("verdance", 0.0)) > att0, "channelling a ley spring refills mana and attunes you")
 	var uses0: int = spring.uses
+	var dq := GameState.quest_def("drink_of_the_land")
+	GameState.accept_quest(dq, "azure_concord")
+	var dq_key := GameState._quest_key(dq, "azure_concord")
+	var sp2: Node3D = main.ley_springs[1]
+	sp2.charge = 1.0
+	sp2.interact(p)
+	check(GameState.quest_progress(dq_key) == 1, "channelling a spring advances a guild quest")
+	GameState.active_quests.erase(dq_key)
+	check(not GameState.quest_def("drink_of_the_land").is_empty() and not GameState.quest_def("attune_rotbloom_circle").is_empty(), "guilds give quests for the new magic (channel / defend / remember / summon / ward)")
 	spring.interact(p)
 	check(spring.uses == uses0 and spring.charge < 0.1, "a spent spring must recharge")
 	check(GameState.mana_regen_at(mjc.x, mjc.z) > GameState.mana_regen_at(mjc.x, mjc.z) / (1.0 + float(GameState.attunement["verdance"])) + 0.01, "attunement speeds regen on that element's land")

@@ -182,6 +182,7 @@ func ward_charge_from_player() -> float:
 		return 0.0
 	GameState.mana -= give
 	ward_mana += give
+	GameState.notify("ward", "stone")
 	_ward_glow()
 	flare(0.6)
 	Events.say("You pour %.0f mana into the Ward Stone (%.0f / %.0f): your structures are shielded" % [give, ward_mana, cap])
