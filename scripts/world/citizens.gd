@@ -66,6 +66,7 @@ func tick(dt: float) -> void:
 				break
 	for c in citizens:
 		_walk(c, dt)
+	_tick_wardens(dt, g)
 	_tick_incursion(dt, g)
 
 
@@ -132,12 +133,93 @@ func _nearest_threat(p: Vector3, r: float) -> Node3D:
 
 
 func citizen_fell(c: Node3D) -> void:
+	if wardens.has(c):
+		wardens.erase(c)
+		return
 	citizens.erase(c)
 	citizens_lost += 1
 	var g := GameData.guild_at(c.global_position.x, c.global_position.z)
 	if not g.is_empty():
 		GameState.add_rep(str(g["id"]), -int(cfg.get("incursion", {}).get("penalty", 10)))
 		Events.say("A citizen of the %s has fallen!" % g["name"])
+
+
+# ------------------------------------------------------------------ wardens
+
+const WARDENS := 2
+const WARDEN_RANGE := 30.0
+const WARDEN_BOLT_CD := 2.5
+const WARDEN_BOLT_DMG := 25.0
+var wardens: Array = []
+var warden_bolts := 0
+
+
+## Guild Wardens: armed citizens in guild colours who patrol near the player in
+## a city and, during an incursion, close in and hurl Aether bolts at the beasts.
+func _tick_wardens(dt: float, g: Dictionary) -> void:
+	for w in wardens.duplicate():
+		if not is_instance_valid(w) or w.global_position.distance_to(player.global_position) > float(cfg.get("radius", 90.0)) * 1.3:
+			if is_instance_valid(w):
+				w.queue_free()
+			wardens.erase(w)
+	if not g.is_empty() and wardens.size() < WARDENS and _spawn_cd <= 0.0:
+		_spawn_cd = 0.15
+		_spawn_warden(g)
+	for w in wardens:
+		w.set_meta("cd", float(w.get_meta("cd", 0.0)) - dt)
+		var foe: Node3D = null
+		var bd := WARDEN_RANGE
+		for r in incursion:
+			if is_instance_valid(r) and r.state != Creature.State.DEAD:
+				var d: float = r.global_position.distance_to(w.global_position)
+				if d < bd:
+					bd = d
+					foe = r
+		var v := Vector3.ZERO
+		if foe:
+			var to: Vector3 = foe.global_position - w.global_position
+			to.y = 0.0
+			if to.length() > 14.0:
+				v = to.normalized() * 3.5
+			w.rotation.y = atan2(to.x, to.z)
+			if float(w.get_meta("cd")) <= 0.0:
+				w.set_meta("cd", WARDEN_BOLT_CD)
+				warden_bolt(w, foe)
+		else:
+			v = w.dir * w.speed * 0.6
+		var np: Vector3 = w.global_position + v * dt
+		np.y = GameData.height(np.x, np.z)
+		if GameData.fluid_at(np.x, np.z).is_empty():
+			w.global_position = np
+		if v.length() > 0.05 and foe == null:
+			w.rotation.y = atan2(v.x, v.z)
+		w.body.animate(dt, v.length(), true)
+
+
+func _spawn_warden(g: Dictionary) -> void:
+	var n0 := citizens.size()
+	_spawn_citizen()
+	if citizens.size() == n0:
+		return
+	var w: Node3D = citizens.pop_back()     # reuse the street placement, then dress as a warden
+	w.remove_from_group("citizen")
+	w.add_to_group("guild_warden")
+	var t: Array = g["tint"]
+	w.body.queue_free()
+	w.body = RIG.new()
+	w.add_child(w.body)
+	w.body.build(Color(t[0], t[1], t[2]))
+	w.body.scale = Vector3.ONE * 1.05
+	w.body.set_held("aether_blade")
+	w.hp = 200.0
+	wardens.append(w)
+
+
+func warden_bolt(w: Node3D, foe: Node3D) -> void:
+	warden_bolts += 1
+	w.body.cast()
+	FX.projectile("mind_wave", w.global_position + Vector3.UP * 1.5, foe.global_position + Vector3.UP, 60.0)
+	foe.take_damage(WARDEN_BOLT_DMG + GameState.level * 2.0, 0.0, null)
 
 
 # ------------------------------------------------------------------ incursions

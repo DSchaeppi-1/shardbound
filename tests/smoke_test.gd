@@ -1635,6 +1635,15 @@ func run(m: Node) -> void:
 	for ccn in ccit.citizens:
 		if ccn.fleeing:
 			cfled = true
+	for i in 6:
+		ccit.tick(0.2)
+	check(ccit.wardens.size() == ccit.WARDENS, "guild wardens patrol the city")
+	var wd: Node3D = ccit.wardens[0]
+	wd.global_position = craid[0].global_position + Vector3(8, 0, 0)
+	wd.set_meta("cd", 0.0)
+	var wdhp0: float = craid[0].hp
+	ccit.tick(0.1)
+	check(ccit.warden_bolts >= 1 and craid[0].hp < wdhp0, "wardens hurl Aether bolts at the incursion")
 	var cvictim: Node3D = craid[0].target
 	cvictim.global_position = craid[0].global_position + Vector3(2, 0, 0)
 	ccit.tick(0.1)
