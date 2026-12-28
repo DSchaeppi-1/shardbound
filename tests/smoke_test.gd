@@ -759,6 +759,8 @@ func run(m: Node) -> void:
 	await frames(2)
 	check(is_equal_approx(Engine.time_scale, 1.0), "time scale restores after the hit-stop")
 	cf.take_damage(cf.max_hp * 2.0, 0.0, null)
+	await get_tree().create_timer(0.4).timeout     # topples first, dissolves from 0.3 s
+	check(absf(cf.toppled) > 1.2 and absf(cf.body.rotation.z) > 1.0, "a killed creature keels over onto its side (%.2f rad)" % cf.body.rotation.z)
 	var dm_ok := false
 	for mi in cf.body.find_children("*", "MeshInstance3D", true, false):
 		if (mi as MeshInstance3D).material_override is ShaderMaterial:
