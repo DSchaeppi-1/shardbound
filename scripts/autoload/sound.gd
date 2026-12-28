@@ -38,11 +38,220 @@ func _ready() -> void:
 		add_child(a)
 		_amb.append(a)
 	Events.district_entered.connect(func(g: Dictionary): set_ambience(g.get("biome", "plaza") if not g.is_empty() else "plaza"))
+	Events.district_entered.connect(func(g: Dictionary): set_music(g.get("biome", "plaza") if not g.is_empty() else "plaza"))
+	_setup_mix()
 
 
 ## Release every stream at shutdown so no AudioStreamWAV outlives the engine.
 func _exit_tree() -> void:
 	shutdown()
+
+
+# ------------------------------------------------------------------ music / mix
+
+## Music layer: a procedural pad per biome (data/music.json) crossfaded on
+## district change, plus a combat pulse that swells in with `set_combat()`.
+## Pads are synthesised on a worker thread the first time a biome is heard.
+## Stings duck the Music and Ambience buses; the Undercroft turns on reverb.
+var music_cfg: Dictionary = {}
+var music_name := ""             # biome whose pad is (or is about to be) playing
+var combat_level := 0.0          # 0..1 target, eased
+var _combat_now := 0.0
+var _mus: Array = []             # two pad players (crossfade)
+var _mus_i := 0
+var _combat_player: AudioStreamPlayer = null
+var _pads: Dictionary = {}       # biome -> AudioStreamWAV
+var _pad_jobs: Dictionary = {}   # biome -> WorkerThreadPool task id
+var _pad_out: Dictionary = {}    # biome -> PackedFloat32Array (filled by the worker)
+var _pad_mutex := Mutex.new()
+var _duck_amp: Array = []        # AudioEffectAmplify on Music / Ambience
+var _reverb_idx := -1
+var reverb_on := false
+var ducked_until := 0
+
+
+func _setup_mix() -> void:
+	var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/music.json"))
+	music_cfg = d if d is Dictionary else {"rate": 11025, "biomes": {}, "combat": {}, "music_db": -14.0, "combat_db": -10.0, "duck_db": -12.0}
+	for i in 2:
+		var m := AudioStreamPlayer.new()
+		m.bus = "Music"
+		m.volume_db = -80.0
+		add_child(m)
+		_mus.append(m)
+	_combat_player = AudioStreamPlayer.new()
+	_combat_player.bus = "Music"
+	_combat_player.volume_db = -80.0
+	add_child(_combat_player)
+	for b in ["Music", "Ambience"]:
+		var bi := AudioServer.get_bus_index(b)
+		if bi < 0:
+			continue
+		var amp := AudioEffectAmplify.new()
+		AudioServer.add_bus_effect(bi, amp, 0)
+		_duck_amp.append(amp)
+	var si := AudioServer.get_bus_index("SFX")
+	if si >= 0:
+		var rv := AudioEffectReverb.new()
+		rv.room_size = 0.85
+		rv.damping = 0.35
+		rv.wet = 0.38
+		rv.dry = 0.9
+		rv.predelay_msec = 60.0
+		AudioServer.add_bus_effect(si, rv)
+		_reverb_idx = AudioServer.get_bus_effect_count(si) - 1
+		AudioServer.set_bus_effect_enabled(si, _reverb_idx, false)
+
+
+## Crossfade the music pad to `biome` (synthesised in the background if new).
+func set_music(biome: String) -> void:
+	if not (music_cfg.get("biomes", {}) as Dictionary).has(biome):
+		biome = "plaza"
+	if biome == music_name:
+		return
+	music_name = biome
+	if _pads.has(biome):
+		_start_pad(biome)
+	elif not _pad_jobs.has(biome):
+		var spec: Dictionary = music_cfg["biomes"][biome]
+		_pad_jobs[biome] = WorkerThreadPool.add_task(_pad_job.bind(biome, spec, int(music_cfg.get("rate", 11025))))
+
+
+func _pad_job(biome: String, spec: Dictionary, rate: int) -> void:
+	var out := pad_samples(spec, rate, hash(biome))
+	_pad_mutex.lock()
+	_pad_out[biome] = out
+	_pad_mutex.unlock()
+
+
+func _start_pad(biome: String) -> void:
+	var old: AudioStreamPlayer = _mus[_mus_i]
+	_mus_i = 1 - _mus_i
+	var nw: AudioStreamPlayer = _mus[_mus_i]
+	nw.stream = _pads[biome]
+	nw.volume_db = -40.0
+	nw.play()
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(nw, "volume_db", float(music_cfg.get("music_db", -14.0)), 4.0)
+	tw.tween_property(old, "volume_db", -80.0, 4.0)
+
+
+## 0 = calm, 1 = boss fight. Eased in _process.
+func set_combat(level: float) -> void:
+	combat_level = clampf(level, 0.0, 1.0)
+	if combat_level > 0.0 and _combat_player.stream == null:
+		_combat_player.stream = _wav_rate(combat_samples(music_cfg.get("combat", {}), int(music_cfg.get("rate", 11025))), true, int(music_cfg.get("rate", 11025)))
+		_combat_player.play()
+
+
+## Duck Music + Ambience by duck_db for `secs` (stings, big moments).
+func duck(secs: float) -> void:
+	ducked_until = Time.get_ticks_msec() + int(secs * 1000.0)
+
+
+func set_reverb(on: bool) -> void:
+	reverb_on = on
+	var si := AudioServer.get_bus_index("SFX")
+	if si >= 0 and _reverb_idx >= 0:
+		AudioServer.set_bus_effect_enabled(si, _reverb_idx, on)
+
+
+func duck_db() -> float:
+	return _duck_amp[0].volume_db if not _duck_amp.is_empty() else 0.0
+
+
+func _process(dt: float) -> void:
+	if not _pad_jobs.is_empty():
+		for b in _pad_jobs.keys():
+			if WorkerThreadPool.is_task_completed(_pad_jobs[b]):
+				WorkerThreadPool.wait_for_task_completion(_pad_jobs[b])
+				_pad_jobs.erase(b)
+				_pad_mutex.lock()
+				var smp: PackedFloat32Array = _pad_out.get(b, PackedFloat32Array())
+				_pad_out.erase(b)
+				_pad_mutex.unlock()
+				_pads[b] = _wav_rate(smp, true, int(music_cfg.get("rate", 11025)))
+				if b == music_name:
+					_start_pad(b)
+	_combat_now = move_toward(_combat_now, combat_level, dt * (0.5 if combat_level > _combat_now else 0.25))
+	if _combat_player:
+		_combat_player.volume_db = -80.0 if _combat_now <= 0.01 else float(music_cfg.get("combat_db", -10.0)) + linear_to_db(_combat_now)
+	var want := float(music_cfg.get("duck_db", -12.0)) if Time.get_ticks_msec() < ducked_until else 0.0
+	for amp: AudioEffectAmplify in _duck_amp:
+		amp.volume_db = move_toward(amp.volume_db, want, dt * (60.0 if want < amp.volume_db else 8.0))
+
+
+## Pad: each bar's chord swells in and out (overlapping), detuned voice pairs,
+## slow tremolo and a little breathy noise. Loops seamlessly (bars wrap).
+static func pad_samples(spec: Dictionary, rate: int, seed_v: int) -> PackedFloat32Array:
+	var chords: Array = spec.get("chords", [[0, 4, 7]])
+	var bar := float(spec.get("bar", 3.0))
+	var root := float(spec.get("root", 220.0))
+	var wave := str(spec.get("wave", "sine"))
+	var air := float(spec.get("air", 0.04))
+	var nb := chords.size()
+	var dur := bar * nb
+	var n := int(dur * rate)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	for c in nb:
+		var notes: Array = chords[c]
+		var freqs: Array = []
+		for st in notes:
+			freqs.append(root * pow(2.0, float(st) / 12.0))
+		var start := (float(c) - 0.35) * bar       # swell starts before the bar line
+		var length := bar * 1.7
+		var i0 := int(start * rate)
+		var len_n := int(length * rate)
+		for j in len_n:
+			var t := float(j) / rate
+			var env := sin(PI * t / length)
+			env *= env
+			var v := 0.0
+			for k in freqs.size():
+				var f: float = freqs[k]
+				v += _osc(wave, f * t) + _osc(wave, f * 1.004 * t + 0.3)
+			var idx := posmod(i0 + j, n)
+			out[idx] += v * env * 0.045 / maxf(1.0, freqs.size() * 0.5)
+	var y := 0.0
+	for i in n:
+		var t := float(i) / rate
+		y += 0.05 * (rng.randf_range(-1.0, 1.0) - y)
+		out[i] = out[i] * (0.85 + 0.15 * sin(TAU * t / dur * 4.0)) + y * air
+	return out
+
+
+## Combat layer: a low pulsing bass on the beat with off-beat ticks.
+static func combat_samples(spec: Dictionary, rate: int) -> PackedFloat32Array:
+	var bpm := float(spec.get("bpm", 120))
+	var bars := int(spec.get("bars", 4))
+	var root := float(spec.get("root", 55.0))
+	var beat := 60.0 / bpm
+	var n := int(beat * 4.0 * bars * rate)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var notes := [0, 0, 3, -2]
+	for i in n:
+		var t := float(i) / rate
+		var b := int(t / beat)
+		var tb := t - b * beat
+		var f := root * pow(2.0, float(notes[(b / 4) % notes.size()]) / 12.0)
+		var kick := sin(TAU * (50.0 + 60.0 * exp(-tb * 30.0)) * tb) * exp(-tb * 9.0) * 0.6
+		var bass := _osc("saw", f * t) * exp(-tb * 4.0) * 0.18
+		var tick := 0.0
+		var th := fposmod(t - beat * 0.5, beat)
+		if th < 0.03:
+			tick = sin(TAU * 3000.0 * th) * (1.0 - th / 0.03) * 0.08
+		out[i] = kick + bass + tick
+	return out
+
+
+func _wav_rate(samples: PackedFloat32Array, loop: bool, rate: int) -> AudioStreamWAV:
+	var w := _wav(samples, loop)
+	w.mix_rate = rate
+	return w
 
 
 func _notification(what: int) -> void:
@@ -54,7 +263,14 @@ func shutdown() -> void:
 	if _rain:
 		_rain.stop()
 		_rain.stream = null
-	for pl in _pool + _amb:
+	for jb in _pad_jobs.values():
+		WorkerThreadPool.wait_for_task_completion(jb)
+	_pad_jobs.clear()
+	_pads.clear()
+	if _combat_player:
+		_combat_player.stop()
+		_combat_player.stream = null
+	for pl in _pool + _amb + _mus:
 		if is_instance_valid(pl):
 			pl.stop()
 			pl.stream = null
@@ -85,6 +301,8 @@ func play(n: String, pos = null, pitch: float = 1.0, vol_db: float = 0.0) -> Nod
 	var st: AudioStream = streams.get(n)
 	if st == null:
 		return null
+	if n.begins_with("sting"):
+		duck(st.get_length())
 	if pos is Vector3 and get_tree().current_scene is Node3D:
 		var p: AudioStreamPlayer3D = _pool[_pool_i]
 		_pool_i = (_pool_i + 1) % POOL

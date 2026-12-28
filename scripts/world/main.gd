@@ -101,6 +101,26 @@ func _ready() -> void:
 		hud.show_title()
 
 
+# ------------------------------------------------------------------ music intensity
+
+var _combat_t := 0.0
+
+
+## 1 during a guardian fight, 0.6 while a wild creature hunts the player
+## nearby, else 0. Drives the music's combat layer.
+func combat_intensity() -> float:
+	if player == null:
+		return 0.0
+	if player.boss_cam and player.boss_cam.active():
+		return 1.0
+	for n in get_tree().get_nodes_in_group("creature"):
+		var c := n as Creature
+		if c and not c.tamed and c.state == Creature.State.CHASE and c.target == player \
+				and c.global_position.distance_to(player.global_position) < 40.0:
+			return 0.6
+	return 0.0
+
+
 # ------------------------------------------------------------------ title camera
 
 const TITLE_ORBIT := 95.0      # seconds per lap over the Plaza
@@ -117,6 +137,7 @@ func start_title_camera() -> void:
 	title_cam.fov = 62.0
 	add_child(title_cam)
 	title_cam.current = true
+	Sound.set_music("plaza")
 	_title_t = 0.0
 	_place_title_cam()
 	streamer.target = title_cam     # stream chunks around the orbit until a game starts
@@ -174,6 +195,7 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	hud.minimap.player = player
 	Settings.apply()
 	Sound.set_ambience("plaza")
+	Sound.set_music("plaza")
 	coop.local_player = player
 	coop.display_name = GameState.walker().get("name", "Riftwalker")
 	var args := OS.get_cmdline_user_args()
@@ -221,6 +243,10 @@ func _process(dt: float) -> void:
 	if title_cam:
 		_title_t += dt
 		_place_title_cam()
+	_combat_t -= dt
+	if player and _combat_t <= 0.0:
+		_combat_t = 0.5
+		Sound.set_combat(combat_intensity())
 	_update_sun()
 	if player and not player.in_undercroft:
 		env.fog_density = fog_base + (weather.fog_extra() if weather else 0.0)

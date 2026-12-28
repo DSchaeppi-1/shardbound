@@ -1,0 +1,16 @@
+{
+	"_doc": "Procedural ambient pads per biome (scripts/autoload/sound.gd music section). root = Hz of the chord root; chords = semitone stacks, one per bar; bar = seconds per chord; wave = sine/tri; air = breathy noise amount. combat = the pulse layer that swells in during fights.",
+	"rate": 11025,
+	"biomes": {
+		"plaza":      {"root": 196.0, "chords": [[0, 4, 7, 11], [5, 9, 12, 16], [9, 12, 16, 19], [7, 11, 14, 17]], "bar": 3.0, "wave": "tri", "air": 0.04},
+		"city":       {"root": 220.0, "chords": [[0, 4, 7, 14], [-3, 0, 4, 7], [5, 9, 12, 16], [7, 11, 14, 19]], "bar": 2.5, "wave": "tri", "air": 0.03},
+		"jungle":     {"root": 174.6, "chords": [[0, 3, 7, 10], [5, 9, 12, 15], [3, 7, 10, 14], [5, 9, 12, 17]], "bar": 3.0, "wave": "sine", "air": 0.06},
+		"swamp":      {"root": 146.8, "chords": [[0, 3, 7, 10], [-2, 2, 5, 8], [-4, 0, 3, 7], [-2, 2, 5, 10]], "bar": 3.5, "wave": "sine", "air": 0.08},
+		"volcanic":   {"root": 110.0, "chords": [[0, 3, 7, 12], [1, 5, 8, 13], [0, 3, 7, 10], [-2, 1, 5, 10]], "bar": 3.0, "wave": "tri", "air": 0.05},
+		"undercroft": {"root": 98.0,  "chords": [[0, 3, 6, 10], [-1, 3, 6, 9], [0, 3, 7, 10], [1, 4, 8, 11]], "bar": 4.0, "wave": "sine", "air": 0.1}
+	},
+	"combat": {"root": 55.0, "bpm": 120, "bars": 4},
+	"music_db": -14.0,
+	"combat_db": -10.0,
+	"duck_db": -12.0
+}

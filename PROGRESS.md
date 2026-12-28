@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M8 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 253/253 smoke checks (259/259 on voxel build).
+**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 260/260 smoke checks (266/266 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "253 passed, 0 failed" (259 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "260 passed, 0 failed" (266 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "259 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "266 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -100,14 +100,14 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Creature legs: per-leg ground probes in `creature_body._plant_feet()` - each single-segment leg stretches/shortens (0.6-1.55x) so its foot meets the terrain under it, foot sphere counter-scaled, smoothed; only for creatures within 50 m of the player (cost control), off while flying / knocked out / for insects
 - [x] Boss intros (`boss_camera.play_intro`): 3.2 s fly-in camera circling down onto the guardian (boss + player hold still, Jump skips), centred name card (`hud.boss_title`, guild subtitle) and a procedural brass sting (`sound._sting`); auto-skipped in smoke/shots runs. Not yet eyeballed (llvmpipe crash)
 
-### M9 — Feel & finish (added S27)
+### M9 — Feel & finish (added S27) ✅
 - [x] Visual QA backlog: once screenshots work, shoot `river`, a creature on a slope (feet), the boss intro and the footstep puffs, and tune (S28: new tour shots `creatures_lineup`, `city_night`, `boss_intro`; river looks right; boss intro card moved below the boss bar and the tour now waits on intro time, not frames. Not yet eyeballed: footstep puffs, feet on a slope; ember drake wings read as a flat plank — revisit in Player/creature model work)
 - [x] Day/night life: shared city window material glows 0.12 -> 2.4 with the night; 3 street lamps per city chunk on the edge street (emissive heads, one short-range distance-faded OmniLight each, on only at night); campfire/forge lights 1.2 by day -> 3.2 at night (`station_light` group); moonlight replaces the near-black night sun (cool blue, energy >= 0.14). Driven by `main._night_lights()` (group updates 2x/s). Not yet eyeballed (llvmpipe crash)
 - [x] Creature variety: `extras` per species in creatures.json (horns, horn, antlers, frill, crest, mane, tail_club, tail_spikes, wing_tips) built by `creature_body.add_extras()` in the accent material - 12 distinct silhouettes over 13 species; mutated creatures' accents glow faintly (hue by mutation count, `mutation_glow`) on top of the existing hue shift. Not yet eyeballed (llvmpipe crash) - add to the visual QA backlog
 - [x] Player model upgrade: articulated procedural Riftwalker (head, torso, arms, legs) with walk/run/jump/attack animation instead of the capsule (S28: `scripts/player/riftwalker_body.gd` - hips/spine/hooded head, two-segment arms and legs, cape, belt, boots, chest sigil; gait from ground speed, run lean, jump tuck, landing squash, overhead attack slash, two-hand cast, riding seat; equipped tool in the hand from items.json `held`; co-op avatars use the same rig in blue. 7 smoke checks, tour shot `player_model`)
 - [x] Menus: animated title screen (slow camera over the Plaza), pause menu with resume/settings/save/quit, save slot picker (S28: title column over the live world - `main.start_title_camera()` orbits the Plaza and streams chunks around it; Continue (latest slot incl. autosave) / New game (slot picker + Riftwalker) / Load game (slot summaries: walker, level, guardians, date) / Settings / Quit; gameplay HUD hidden behind it. Esc = pause menu (`pause` action; Tab still frees the mouse): Resume / Save / Save to slot / Settings / Quit to title (save, `GameState.reset_state()`, `Sound.reclaim_pool()`, scene reload) / Quit game; tree pauses in single player only; Esc closes an open panel first. `GameState.current_slot`, `save_info`, `latest_slot`, `delete_save`. 14 smoke checks, tour shots `title`, `pause`. Quit to title not exercised in a test (scene reload ends the run))
 - [x] Hit reactions: creatures stagger / knockback on heavy hits, flinch animation, armour-break sparks on bosses (S28: tuning in `data/hit_reactions.json`; `Creature._react()`: every hit flinches the body (rock back + head snap, `creature_body.flinch`), heavy hits (>= 12% max HP or >= 25) stagger 0.45 s with knockback away from the attacker (no AI/attacks meanwhile); guardians ignore single hits but 6% of max HP inside 4 s breaks their guard: 1.1 s stagger, no new attacks, `FX.sparks()` spray + shake + "guard breaks!", 8 s cooldown. Co-op puppets flinch locally, the host staggers. District banner moves below the boss bar. 8 smoke checks, tour shots `armour_break`, `sparks` (sparks verified in open ground; at the boss they are partly hidden by its wings))
-- [ ] Audio mix: music layer (procedural ambient pads per district that swell in combat), ducking under stings, reverb in the Undercroft
+- [x] Audio mix: music layer (procedural ambient pads per district that swell in combat), ducking under stings, reverb in the Undercroft (S28: `data/music.json` chord loops per biome, synthesised at 11 kHz on a WorkerThreadPool task the first time a biome is heard and crossfaded over 4 s on the Music bus; combat pulse layer (kick + saw bass + ticks) eased in by `main.combat_intensity()` - 1 in a guardian fight, 0.6 while a wild creature hunts the player within 40 m; `sting*` sounds duck Music + Ambience by 12 dB via AudioEffectAmplify; AudioEffectReverb on SFX enabled in the Undercroft. 7 smoke checks. Not listened to (no audio device in the cloud) - a human should check the levels)
 - [x] Performance: re-measure the city walk after rivers (S26 saw one 21.9 ms frame) and cache river lookups per chunk if needed (S28: two bench runs, avg 6.9 ms, worst 16.5 / 15.6 ms, 0 frames over budget; no caching needed - see docs/perf.md)
 
 ## Session log

@@ -103,11 +103,14 @@ func enter(player: Node3D) -> void:
 		main.env.fog_light_color = Color(0.25, 0.18, 0.3)
 		main.env.fog_density = 0.02
 	Sound.set_ambience("undercroft")
+	Sound.set_music("undercroft")
+	Sound.set_reverb(true)
 	Events.say("You descend into the Rotbloom Undercroft. Dig with LMB.")
 
 
 func leave(player: Node3D) -> void:
 	player.in_undercroft = false
+	Sound.set_reverb(false)
 	player.global_position = surface_portal.global_position + Vector3(3, 2, 0)
 	player.velocity = Vector3.ZERO
 	if main and main.env:

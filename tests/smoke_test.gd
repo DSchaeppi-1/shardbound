@@ -1432,6 +1432,45 @@ func run(m: Node) -> void:
 			sad_ok = true
 	check(sad_ok, "saddle survives save/load")
 
+	# Audio mix: district pads, combat layer, ducking, Undercroft reverb
+	check((Sound.music_cfg.get("biomes", {}) as Dictionary).size() >= 6, "music pads defined for every biome")
+	var pad: PackedFloat32Array = Sound.pad_samples(Sound.music_cfg["biomes"]["plaza"], 11025, 1)
+	var pad_peak := 0.0
+	for pi in range(0, pad.size(), 7):
+		pad_peak = maxf(pad_peak, absf(pad[pi]))
+	var pad_len: float = float(pad.size()) / 11025.0
+	check(pad_len > 8.0 and pad_peak > 0.05 and pad_peak < 1.0, "plaza pad loop is %.1f s, audible and not clipping (peak %.2f)" % [pad_len, pad_peak])
+	Sound.set_music("jungle")
+	var pad_wait := 0
+	while not Sound._pads.has("jungle") and pad_wait < 600:
+		pad_wait += 1
+		await get_tree().process_frame
+	check(Sound._pads.has("jungle") and Sound._mus[Sound._mus_i].stream == Sound._pads["jungle"], "district pads synthesise off-thread and crossfade in (%d frames)" % pad_wait)
+	var cmb := Creature.new()
+	cmb.setup("ridgeback", 5)
+	main.spawner.add_child(cmb)
+	cmb.global_position = p.global_position + Vector3(8, 0.5, 0)
+	await frames(2)
+	cmb.state = Creature.State.CHASE
+	cmb.target = p
+	check(is_equal_approx(main.combat_intensity(), 0.6), "a creature hunting the player raises music intensity")
+	cmb.queue_free()
+	Sound.set_combat(1.0)
+	for i in 30:
+		await get_tree().process_frame
+	check(Sound._combat_player.stream != null and Sound._combat_player.volume_db > -60.0, "combat layer swells in (%.1f dB)" % Sound._combat_player.volume_db)
+	Sound.set_combat(0.0)
+	Sound.play("sting_boss")
+	for i in 10:
+		await get_tree().process_frame
+	check(Sound.duck_db() < -3.0, "stings duck music and ambience (%.1f dB)" % Sound.duck_db())
+	Sound.set_reverb(true)
+	var sfx_bus := AudioServer.get_bus_index("SFX")
+	var rv_on := AudioServer.is_bus_effect_enabled(sfx_bus, Sound._reverb_idx)
+	Sound.set_reverb(false)
+	check(rv_on and not AudioServer.is_bus_effect_enabled(sfx_bus, Sound._reverb_idx), "Undercroft reverb toggles on the SFX bus")
+	Sound.set_music("plaza")
+
 	# Menus: save slots, title screen pages + camera, pause menu
 	var hud_m: Node = main.hud
 	GameState.current_slot = "slot3"
