@@ -38,7 +38,9 @@ const HarvestableScript := preload("res://scripts/world/harvestable.gd")
 
 const TERRAIN_TEX := "res://assets/textures/terrain/"
 const PROPS_TEX := "res://assets/textures/props/"
-const TERRAIN_LAYERS := {"ground": "forrest_ground_01", "rock": "rock_face", "snow": "snow_02"}
+const TERRAIN_LAYERS := {"ground": "forrest_ground_01", "grass": "leafy_grass", "mud": "brown_mud_leaves_01",
+	"ash": "red_mud_stones", "paving": "cobblestone_floor_08", "rock": "rock_face", "snow": "snow_02"}
+const NO_NORMAL := ["ground", "snow"]     # stay under 16 samplers (Compatibility)
 
 
 func _ready() -> void:
@@ -66,7 +68,8 @@ func _make_splat_material() -> ShaderMaterial:
 		if not ResourceLoader.exists(alb) or not ResourceLoader.exists(nrm):
 			return null
 		sm.set_shader_parameter(layer + "_albedo", load(alb))
-		sm.set_shader_parameter(layer + "_normal", load(nrm))
+		if not NO_NORMAL.has(layer):
+			sm.set_shader_parameter(layer + "_normal", load(nrm))
 	return sm
 
 
@@ -214,6 +217,7 @@ func _build_ground(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 			var y := h[j * N + i]
 			var nrm := _grid_normal(h, i, j)
 			var col := GameData.ground_color(wx, wz)
+			col.a = GameData.ground_layer(wx, wz)
 			var slope := 1.0 - nrm.y
 			if _ground_mat is StandardMaterial3D:
 				col = col.lerp(Color(0.42, 0.40, 0.37), clampf(slope * 2.5, 0.0, 1.0))
@@ -574,15 +578,13 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			var mi := MeshInstance3D.new()
 			var bm := BoxMesh.new()
 			bm.size = Vector3(w, hgt, d)
-			# 4 shade variants per district colour, shared (cached) across buildings.
-			var shade := base_col.darkened(float(rng.randi() % 4) * 0.06)
-			var mat: StandardMaterial3D = textured_mat(PROPS_TEX + "plastered_wall_04", shade.lightened(0.15), 0.25)
-			if mat == null:
-				mat = StandardMaterial3D.new()
-				mat.albedo_color = shade
-			mat.roughness = 0.8
-			bm.material = mat
 			mi.mesh = bm
+			# Shared procedural facade (windows, ledges, night glow); per-building look via instance uniforms.
+			var shade := base_col.darkened(float(rng.randi() % 4) * 0.06)
+			mi.material_override = facade_material()
+			mi.set_instance_shader_parameter("size", Vector3(w, hgt, d))
+			mi.set_instance_shader_parameter("tint", Vector3(shade.r, shade.g, shade.b) * 1.1)
+			mi.set_instance_shader_parameter("seed", rng.randf() * 100.0)
 			mi.position.y = hgt * 0.5
 			body.add_child(mi)
 			# Roof: pyramid / dome / flat.
@@ -614,15 +616,6 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 				roof.mesh = cm
 				roof.position.y = hgt + 3.0
 			body.add_child(roof)
-			# Windows band (emissive strip) gives night-time life.
-			var win := MeshInstance3D.new()
-			var wm := BoxMesh.new()
-			wm.size = Vector3(w + 0.05, 0.6, d + 0.05)
-			wm.material = window_material()   # shared: NightLights drives its glow
-			win.mesh = wm
-			set_range(win, float(lod().get("window_strip", 240.0)))
-			win.position.y = hgt * 0.6
-			body.add_child(win)
 			var cs := CollisionShape3D.new()
 			var box := BoxShape3D.new()
 			box.size = Vector3(w, hgt, d)
@@ -655,6 +648,22 @@ var _window_mat: StandardMaterial3D = null
 var _lamp_mat: StandardMaterial3D = null
 
 
+var _facade_mat: ShaderMaterial = null
+
+
+## The one facade material every city building shares (assets/shaders/facade.gdshader).
+func facade_material() -> ShaderMaterial:
+	if _facade_mat == null:
+		_facade_mat = ShaderMaterial.new()
+		_facade_mat.shader = load("res://assets/shaders/facade.gdshader")
+		if ResourceLoader.exists(PROPS_TEX + "plastered_wall_04_diff_1k.jpg"):
+			_facade_mat.set_shader_parameter("wall_albedo", load(PROPS_TEX + "plastered_wall_04_diff_1k.jpg"))
+			_facade_mat.set_shader_parameter("wall_normal", load(PROPS_TEX + "plastered_wall_04_nor_gl_1k.jpg"))
+	return _facade_mat
+
+
+## Emissive material for small lit details (and the night-light tests); the
+## facade shader carries the building windows themselves.
 func window_material() -> StandardMaterial3D:
 	if _window_mat == null:
 		_window_mat = StandardMaterial3D.new()
