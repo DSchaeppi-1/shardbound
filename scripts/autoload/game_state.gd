@@ -221,6 +221,8 @@ func eat(item_id: String) -> bool:
 	if it.get("type", "") != "food" or not remove_item(item_id):
 		return false
 	food = minf(100.0, food + float(it.get("food", 0)))
+	if it.has("mana"):
+		mana = minf(max_mana(), mana + float(it["mana"]))
 	Events.stats_changed.emit()
 	return true
 

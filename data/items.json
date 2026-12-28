@@ -19,6 +19,7 @@
     "ember_scale": {"name": "Ember Scale",   "type": "resource", "weight": 0.3},
     "storm_crystal":{"name": "Storm Crystal","type": "resource", "weight": 0.3},
     "berries":     {"name": "Berries",       "type": "food", "food": 8,  "weight": 0.1},
+    "mana_draught":{"name": "Mana Draught",  "type": "food", "food": 2, "mana": 60, "weight": 0.3},
     "mushroom":    {"name": "Mushroom",      "type": "food", "food": 10, "weight": 0.1},
     "nectar":      {"name": "Nectar",        "type": "food", "food": 6,  "weight": 0.1},
     "raw_meat":    {"name": "Raw Meat",      "type": "food", "food": 12, "weight": 0.2},

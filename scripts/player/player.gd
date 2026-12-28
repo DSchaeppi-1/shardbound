@@ -385,6 +385,10 @@ func _equip_slot(i: int) -> void:
 
 
 func _eat_best() -> void:
+	if GameState.mana < GameState.max_mana() * 0.35 and GameState.count("mana_draught") > 0:
+		GameState.eat("mana_draught")
+		Events.say("Drank a Mana Draught")
+		return
 	for f in ["cooked_meat", "prime_meat", "berries", "mushroom", "raw_meat", "nectar"]:
 		if GameState.count(f) > 0:
 			GameState.eat(f)
