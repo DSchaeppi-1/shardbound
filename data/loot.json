@@ -1,5 +1,7 @@
 {
   "_doc": "Boss loot. A defeated guardian leaves a Guardian Cache: 'default' guaranteed items plus the boss's own, then 'rolls' weighted picks from default pool + boss pool. First kill adds the boss trophy and first_kill_xp; later kills give repeat_xp.",
+  "rarity_colors": {"common": [0.9, 0.9, 0.88], "uncommon": [0.35, 1.0, 0.4], "rare": [0.3, 0.65, 1.0], "epic": [0.75, 0.35, 1.0], "legendary": [1.0, 0.72, 0.2]},
+  "_rarity_doc": "Light pillar colours: guardian caches are epic (legendary with a first-kill trophy), unread memory stones rare.",
   "first_kill_xp": 5000,
   "repeat_xp": 2500,
   "default": {

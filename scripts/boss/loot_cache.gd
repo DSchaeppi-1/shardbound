@@ -78,6 +78,7 @@ func setup(bid: String, items: Dictionary, tint: Color) -> void:
 	cs.shape = shape
 	cs.position.y = 0.5
 	add_child(cs)
+	FX.loot_pillar(self, "legendary" if contents.has(bid + "_trophy") else "epic")
 
 
 func interact_label() -> String:

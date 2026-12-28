@@ -6,6 +6,7 @@ extends Node3D
 var shard_index := 0
 var read := false
 var _shard: MeshInstance3D
+var pillar: Node3D = null         # rare-loot light while the memory is unread
 var _t := 0.0
 
 
@@ -57,6 +58,8 @@ func setup(index: int, streamer: Node) -> void:
 	_shard.material_override = cm
 	_shard.position = Vector3(0, 1.8, 0)
 	add_child(_shard)
+	if not read:
+		pillar = FX.loot_pillar(self, "rare", 28.0)
 	var l := OmniLight3D.new()
 	l.light_color = Color(0.65, 0.8, 1.0)
 	l.light_energy = 1.0
@@ -118,6 +121,8 @@ func interact(_player: Node) -> void:
 	GameState.lore_read.append(shard_index)
 	GameState.notify("remember", "shard")
 	_shard.visible = false
+	if is_instance_valid(pillar):
+		pillar.queue_free()
 	GameState.gain_xp(150)
 	GameState.mana = minf(GameState.max_mana(), GameState.mana + 30.0)
 	FX.play("mind_nova", global_position + Vector3.UP * 1.8, 1.0)
