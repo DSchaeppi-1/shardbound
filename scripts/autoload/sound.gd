@@ -67,6 +67,16 @@ func shutdown() -> void:
 
 # ------------------------------------------------------------------ playback
 
+## Before the world scene is reloaded (quit to title): take the pooled 3D
+## players back so they are not freed with the old scene.
+func reclaim_pool() -> void:
+	for p in _pool:
+		if is_instance_valid(p) and p.get_parent() != self:
+			p.stop()
+			p.get_parent().remove_child(p)
+			add_child(p)
+
+
 func has_sound(n: String) -> bool:
 	return streams.has(n)
 
@@ -78,6 +88,8 @@ func play(n: String, pos = null, pitch: float = 1.0, vol_db: float = 0.0) -> Nod
 	if pos is Vector3 and get_tree().current_scene is Node3D:
 		var p: AudioStreamPlayer3D = _pool[_pool_i]
 		_pool_i = (_pool_i + 1) % POOL
+		if p.get_parent() == null:
+			add_child(p)
 		if p.get_parent() != get_tree().current_scene:
 			p.get_parent().remove_child(p)
 			get_tree().current_scene.add_child(p)

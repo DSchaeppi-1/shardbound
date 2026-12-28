@@ -13,7 +13,7 @@ const ItemIcons := preload("res://scripts/ui/item_icons.gd")
 var hurt_rect: ColorRect
 var hurt_strength := 0.0
 
-signal start_game(riftwalker_id: String, continue_save: bool)
+signal start_game(riftwalker_id: String, continue_save: bool, slot: String)
 
 var bars := {}
 var level_label: Label
@@ -35,6 +35,7 @@ var _panel_mode := ""
 
 func _ready() -> void:
 	add_to_group("hud")
+	process_mode = Node.PROCESS_MODE_ALWAYS     # menus work while the tree is paused
 	layer = 10
 	_build()
 	Events.message.connect(_on_message)
@@ -224,7 +225,19 @@ func _process(dt: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		if title_screen and title_screen.visible:
+			if panel.visible:
+				close_panel()
+			elif title_page != "main":
+				title_page_main()
+		else:
+			toggle_pause()
+		get_viewport().set_input_as_handled()
+		return
 	if title_screen and title_screen.visible:
+		return
+	if paused():
 		return
 	if event.is_action_pressed("craft_menu"):
 		toggle_panel("craft")
@@ -341,6 +354,7 @@ func toggle_panel(mode: String) -> void:
 		return
 	_panel_mode = mode
 	panel.visible = true
+	move_child(panel, get_child_count() - 1)     # above the title / pause menus
 	Sound.play("ui_open", null, 1.0, -6.0)
 	_set_mouse(false)
 	match mode:
@@ -464,7 +478,7 @@ func _on_coop_status(t: String) -> void:
 func close_panel() -> void:
 	panel.visible = false
 	_panel_mode = ""
-	_set_mouse(true)
+	_set_mouse(title_screen == null and not paused())
 
 
 func _set_mouse(captured: bool) -> void:
@@ -602,38 +616,240 @@ func _fill_npc(npc: Node) -> void:
 
 # ------------------------------------------------------------------ title
 
+var title_box: VBoxContainer = null
+var _hidden_for_title: Array = []
+var title_page := ""            # main / new / load
+var new_slot := "slot1"
+
+
+## Title screen over the live world (main.gd orbits a camera over the Plaza):
+## a translucent side column with Continue / New game / Load game / Settings / Quit.
 func show_title() -> void:
-	title_screen = ColorRect.new()
-	(title_screen as ColorRect).color = Color(0.03, 0.03, 0.06, 0.88)
+	_hidden_for_title.clear()
+	for c in get_children():          # no gameplay HUD behind the title
+		if c is CanvasItem and c.visible and c != panel:
+			c.visible = false
+			_hidden_for_title.append(c)
+	title_screen = Control.new()
+	title_screen.name = "TitleScreen"
 	title_screen.set_anchors_preset(Control.PRESET_FULL_RECT)
 	title_screen.theme = UITheme.build()
 	add_child(title_screen)
-	var box := VBoxContainer.new()
-	box.set_anchors_preset(Control.PRESET_CENTER)
-	box.position = Vector2(-320, -300)
-	box.custom_minimum_size = Vector2(640, 600)
-	title_screen.add_child(box)
-	box.add_child(_label("SHARDBOUND", 56, Color(1, 0.85, 0.4)))
-	box.add_child(_label("The Ten Guilds", 26))
-	box.add_child(_label("\nChoose your Riftwalker", 20, Color(0.8, 0.9, 1)))
-	for id in GameData.riftwalkers:
-		var w: Dictionary = GameData.riftwalkers[id]
-		var b := Button.new()
-		b.text = "%s  (%s)  -  Q: %s, F: %s" % [w["name"], w["element"], w["q"]["name"], w["f"]["name"]]
-		var wid: String = id
-		b.pressed.connect(func(): _begin(wid, false))
-		box.add_child(b)
-	if GameState.has_save():
-		var c := Button.new()
-		c.text = "Continue saved game"
-		c.pressed.connect(func(): _begin(GameState.riftwalker_id, true))
-		box.add_child(c)
+	var shade := ColorRect.new()
+	shade.color = Color(0.02, 0.02, 0.05, 0.72)
+	shade.anchor_bottom = 1.0
+	shade.anchor_right = 0.0
+	shade.offset_right = 560.0
+	title_screen.add_child(shade)
+	var fade := ColorRect.new()     # soft edge between the column and the world
+	fade.color = Color(0.02, 0.02, 0.05, 0.32)
+	fade.anchor_bottom = 1.0
+	fade.offset_left = 560.0
+	fade.offset_right = 600.0
+	title_screen.add_child(fade)
+	title_box = VBoxContainer.new()
+	title_box.position = Vector2(56, 90)
+	title_box.custom_minimum_size = Vector2(450, 0)
+	title_box.add_theme_constant_override("separation", 10)
+	title_screen.add_child(title_box)
+	title_screen.modulate.a = 0.0
+	create_tween().tween_property(title_screen, "modulate:a", 1.0, 1.2)
+	title_page_main()
 	_set_mouse(false)
 
 
-func _begin(id: String, cont: bool) -> void:
-	title_screen.visible = false
-	title_screen.queue_free()
-	title_screen = null
+func _title_header() -> void:
+	for c in title_box.get_children():
+		c.free()
+	title_box.add_child(_label("SHARDBOUND", 64, Color(1, 0.85, 0.4)))
+	title_box.add_child(_label("The Ten Guilds", 26, Color(0.85, 0.88, 0.95)))
+	var sp := Control.new()
+	sp.custom_minimum_size = Vector2(0, 30)
+	title_box.add_child(sp)
+
+
+func _title_button(text: String, cb: Callable, size: int = 22) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_size_override("font_size", size)
+	b.pressed.connect(func(): Sound.play("ui_open", null, 1.0, -8.0); cb.call())
+	title_box.add_child(b)
+	return b
+
+
+func title_page_main() -> void:
+	title_page = "main"
+	_title_header()
+	var last := GameState.latest_slot()
+	if last != "":
+		var info := GameState.save_info(last)
+		var wname := str(GameData.riftwalkers.get(info["riftwalker"], {}).get("name", info["riftwalker"]))
+		_title_button("Continue  -  %s, level %d" % [wname, int(info["level"])],
+			func(): _begin(str(info["riftwalker"]), true, last if last != "autosave" else GameState.SLOTS[0], last))
+	_title_button("New game", title_page_new)
+	if last != "":
+		_title_button("Load game", title_page_load)
+	_title_button("Settings", func(): toggle_panel("settings"))
+	_title_button("Quit", func(): get_tree().quit())
+	title_box.add_child(_label("\nTen guilds, one shattered city. Tame, build, survive.", 15, Color(0.75, 0.78, 0.85)))
+
+
+func title_page_new() -> void:
+	title_page = "new"
+	_title_header()
+	title_box.add_child(_label("Save slot", 18, Color(0.8, 0.9, 1)))
+	var row := HBoxContainer.new()
+	title_box.add_child(row)
+	var group := ButtonGroup.new()
+	for s in GameState.SLOTS:
+		var b := Button.new()
+		b.toggle_mode = true
+		b.button_group = group
+		b.text = "%s%s" % [s.replace("slot", "Slot "), "" if GameState.save_info(s).is_empty() else " (overwrite)"]
+		b.button_pressed = s == new_slot
+		var ss: String = s
+		b.pressed.connect(func(): new_slot = ss)
+		row.add_child(b)
+	title_box.add_child(_label("\nChoose your Riftwalker", 18, Color(0.8, 0.9, 1)))
+	for id in GameData.riftwalkers:
+		var w: Dictionary = GameData.riftwalkers[id]
+		var wid: String = id
+		_title_button("%s  (%s)  -  Q: %s, F: %s" % [w["name"], w["element"], w["q"]["name"], w["f"]["name"]],
+			func(): _begin(wid, false, new_slot), 16)
+	_title_button("Back", title_page_main, 18)
+
+
+func title_page_load() -> void:
+	title_page = "load"
+	_title_header()
+	title_box.add_child(_label("Load game", 18, Color(0.8, 0.9, 1)))
+	for s in GameState.SLOTS + ["autosave"]:
+		var info := GameState.save_info(s)
+		var label: String = s.replace("slot", "Slot ").capitalize() + "  -  "
+		if info.is_empty():
+			label += "empty"
+		else:
+			var wname := str(GameData.riftwalkers.get(info["riftwalker"], {}).get("name", info["riftwalker"]))
+			var when := Time.get_datetime_string_from_unix_time(int(info["saved_at"]), true) if int(info["saved_at"]) > 0 else "?"
+			label += "%s, level %d, %d guardians  (%s)" % [wname, int(info["level"]), int(info["bosses"]), when]
+		var ss: String = s
+		var b := _title_button(label, func(): _begin(str(info.get("riftwalker", "")), true, ss if ss != "autosave" else GameState.SLOTS[0], ss), 16)
+		b.disabled = info.is_empty()
+	_title_button("Back", title_page_main, 18)
+
+
+## Start a run. `slot` is where it saves; `from` is the file it loads (autosave
+## continues into slot 1).
+func _begin(id: String, cont: bool, slot: String = "slot1", from: String = "") -> void:
+	if cont and from != "" and from != slot:
+		_copy_save(from, slot)
+	close_title()
 	_set_mouse(true)
-	start_game.emit(id, cont)
+	start_game.emit(id, cont, slot)
+
+
+## Remove the title screen and bring the gameplay HUD back.
+func close_title() -> void:
+	if title_screen:
+		title_screen.queue_free()
+	title_screen = null
+	title_box = null
+	for c in _hidden_for_title:
+		if is_instance_valid(c):
+			c.visible = true
+	_hidden_for_title.clear()
+	close_panel()
+
+
+func _copy_save(from: String, to: String) -> void:
+	var txt := FileAccess.get_file_as_string(GameState.SAVE_DIR + from + ".json")
+	var f := FileAccess.open(GameState.SAVE_DIR + to + ".json", FileAccess.WRITE)
+	if f and txt != "":
+		f.store_string(txt)
+
+
+# ------------------------------------------------------------------ pause menu
+
+var pause_menu: Control = null
+
+
+func paused() -> bool:
+	return pause_menu != null and pause_menu.visible
+
+
+## Esc: close an open panel first, otherwise toggle the pause menu. Single
+## player pauses the tree; in co-op the world keeps running behind the menu.
+func toggle_pause() -> void:
+	if title_screen:
+		return
+	if panel.visible:
+		close_panel()
+		return
+	if paused():
+		resume()
+		return
+	if pause_menu == null:
+		pause_menu = Control.new()
+		pause_menu.name = "PauseMenu"
+		pause_menu.set_anchors_preset(Control.PRESET_FULL_RECT)
+		pause_menu.theme = UITheme.build()
+		add_child(pause_menu)
+		var dim := ColorRect.new()
+		dim.color = Color(0.0, 0.0, 0.03, 0.55)
+		dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+		pause_menu.add_child(dim)
+	_fill_pause()
+	pause_menu.visible = true
+	move_child(pause_menu, get_child_count() - 1)
+	var main := get_tree().current_scene
+	var online: bool = main != null and main.get("coop") != null and main.coop.online()
+	get_tree().paused = not online
+	Sound.play("ui_open", null, 1.0, -6.0)
+	_set_mouse(false)
+
+
+func resume() -> void:
+	if pause_menu:
+		pause_menu.visible = false
+	close_panel()
+	get_tree().paused = false
+	_set_mouse(true)
+
+
+func _fill_pause(page: String = "main") -> void:
+	var old := pause_menu.get_node_or_null("Box")
+	if old:
+		old.free()
+	var box := VBoxContainer.new()
+	box.name = "Box"
+	box.set_anchors_preset(Control.PRESET_CENTER)
+	box.position = Vector2(-190, -230)
+	box.custom_minimum_size = Vector2(380, 0)
+	box.add_theme_constant_override("separation", 10)
+	pause_menu.add_child(box)
+	var head := _label("PAUSED", 44, Color(1, 0.85, 0.4))
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(head)
+	var specs: Array = []
+	if page == "main":
+		specs = [["Resume", resume],
+			["Save  (%s)" % GameState.current_slot.replace("slot", "Slot "), func(): GameState.save_game(); _fill_pause()],
+			["Save to slot...", func(): _fill_pause("slots")],
+			["Settings", func(): toggle_panel("settings")],
+			["Quit to title", func(): resume(); get_tree().current_scene.quit_to_title()],
+			["Quit game", func(): GameState.save_game(); get_tree().quit()]]
+	else:
+		for s in GameState.SLOTS:
+			var info := GameState.save_info(s)
+			var ss: String = s
+			var txt: String = s.replace("slot", "Slot ") + ("  -  empty" if info.is_empty() else "  -  level %d" % int(info["level"]))
+			specs.append([txt, func(): GameState.current_slot = ss; GameState.save_game(); _fill_pause()])
+		specs.append(["Back", func(): _fill_pause()])
+	for sp in specs:
+		var b := Button.new()
+		b.text = sp[0]
+		b.add_theme_font_size_override("font_size", 20)
+		var cb: Callable = sp[1]
+		b.pressed.connect(cb)
+		box.add_child(b)
