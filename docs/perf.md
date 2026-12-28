@@ -54,3 +54,18 @@ These need a real GPU to measure:
 - Building window strips fade out at 240 m, water and lava at 420 m.
 - Creature name tags fade out at 45 m.
 - Grass already fades out at its ring edge, about 42 m.
+
+## S29 re-measure (after the graphics pass, mana, citizens, far terrain, skyline)
+
+| Spot | process ms avg (worst) | physics ms | nodes |
+|---|---|---|---|
+| plaza (first spot: includes start-up streaming) | 9.63 (26.2) | 0.91 | 6398 |
+| city_azure | 2.38 | 1.39 | 8882 |
+| jungle_thornwild | 2.29 | 1.69 | 9733 |
+| volcanic_cinder | 1.83 | 1.32 | 6769 |
+| city walk (1800 frames) | 6.92 avg, 20.8 worst, **1** frame over 16.7 ms | | |
+
+A frame-by-frame trace at the plaza shows the heavy frames (15-48 ms) are all in the first
+~3.5 s (initial chunk + denser grass streaming, behind the title screen in a real start); after
+that process time is 1-3 ms. The far terrain + skyline worker finishes in under a second. The
+bench's 420-frame settle is now too short for the plaza spot - raise it before comparing again.
