@@ -2001,6 +2001,24 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	# Attack telegraphs
+	var tg := Creature.new()
+	tg.setup("thornmaw", 3)
+	main.spawner.add_child(tg)
+	tg.global_position = p.global_position + Vector3(1.5, 0, 0)
+	tg.set_physics_process(false)
+	tg.target = p
+	tg._attack_cd = 0.0
+	var tg_hp: float = GameState.health
+	tg._attack_or_chase(5.0)
+	var tg_wound: bool = tg.windups == 1 and tg._windup_end > 0 and is_equal_approx(GameState.health, tg_hp) and FX.glints >= 1
+	p.global_position += Vector3(-12, 0, 0)          # step out of reach during the tell
+	await get_tree().create_timer(tg.windup_time() + 0.1).timeout
+	tg._attack_or_chase(5.0)
+	var tg_missed: bool = tg.whiffs == 1 and is_equal_approx(GameState.health, tg_hp)
+	p.global_position += Vector3(12, 0, 0)
+	check(tg_wound and tg_missed and tg.windup_time() > 0.3, "creature attacks wind up (rear + eye glint, %.2f s) before landing; stepping away makes them whiff" % tg.windup_time())
+	tg.queue_free()
 	# Lock-on
 	var lk := Creature.new()
 	lk.setup("thornmaw", 3)
