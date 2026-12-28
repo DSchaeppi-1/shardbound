@@ -320,6 +320,30 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# Photo mode: free camera low beside the walker, shallow depth of field.
+	if only.split(",").has("photo"):
+		var phc: Vector3 = _dry(GameData.district_center(1, 320.0))
+		phc.y = GameData.height(phc.x, phc.z) + 1.0
+		main.streamer.ensure_loaded(phc)
+		p.global_position = phc
+		p._yaw = 0.6
+		p._pitch = -0.05
+		for i in 30:
+			await get_tree().process_frame
+		main.photo.enter()
+		var pfw: Vector3 = -p.global_transform.basis.z
+		main.photo.cam.global_position = p.global_position + Vector3(1.6, 0.4, 1.6)
+		main.photo.cam.look_at(p.global_position + Vector3.UP * 0.9)
+		var pe: Vector3 = main.photo.cam.global_transform.basis.get_euler()
+		main.photo._pitch = pe.x
+		main.photo._yaw = pe.y
+		main.photo._sliders["focus"].value = 3.0
+		main.photo._sliders["blur"].value = 0.12
+		for i in 20:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("photo.png"))
+		print("saved photo")
+		main.photo.exit()
 	# Harvest feedback: a jungle tree mid-sway shedding leaves, wood flying to the HUD.
 	if only.split(",").has("harvest"):
 		var hc: Vector3 = _dry(GameData.district_center(1, 380.0))

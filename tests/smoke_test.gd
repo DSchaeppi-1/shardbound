@@ -1909,6 +1909,19 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	# Photo mode
+	var pm_cam0: Camera3D = get_viewport().get_camera_3d()
+	var pm_tod: float = main.time_of_day
+	var pm_ok: bool = main.photo.enter()
+	var pm_frozen: bool = get_tree().paused and not main.hud.visible and get_viewport().get_camera_3d() == main.photo.cam
+	main.photo._sliders["focus"].value = 15.0
+	main.photo._sliders["time"].value = fposmod(pm_tod + 0.5, 1.0)
+	var pm_dof: bool = (main.photo.cam.attributes as CameraAttributesPractical).dof_blur_far_enabled
+	var pm_moved: bool = absf(main.time_of_day - pm_tod) > 0.1
+	main.photo.exit()
+	await frames(2)
+	check(pm_ok and pm_frozen and pm_dof and pm_moved and not get_tree().paused and main.hud.visible and get_viewport().get_camera_3d() == pm_cam0 and absf(main.time_of_day - pm_tod) < 0.01, "photo mode (P): frozen world, free camera, DOF / time sliders, restores everything on exit")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var amb_keep: String = Sound.ambience_name
 	Sound.set_ambience("swamp")
 	Sound.set_night(1.0)
