@@ -39,6 +39,10 @@ func setup(kind: String, color: Color, accent: Color, size: float) -> void:
 	_accent = StandardMaterial3D.new()
 	_accent.albedo_color = accent
 	_accent.roughness = 0.5
+	var SD := preload("res://scripts/fx/surface_detail.gd")
+	var skin: String = {"quad": "scales", "biped": "skin", "flyer": "feathers", "insect": "chitin"}.get(kind, "scales")
+	SD.apply(_mat, skin, 1.6 / maxf(size, 0.5))
+	SD.apply(_accent, "chitin" if kind == "insect" else "leather", 2.0 / maxf(size, 0.5))
 	match kind:
 		"quad": _build_quad()
 		"biped": _build_biped()
