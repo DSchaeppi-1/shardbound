@@ -1636,6 +1636,26 @@ func run(m: Node) -> void:
 	ru.interact(p)
 	check(GameState.lore_read.size() == lr0 + 1, "each shard is read once")
 
+	# Element-touched breeding: a newborn beside a full ley spring carries its element
+	var ets: Node3D = main.ley_springs[0]
+	ets.charge = 1.0
+	var etp := Creature.new()
+	etp.setup("ridgeback_saurid", 10, {"tamed": true})
+	main.spawner.add_child(etp)
+	etp.global_position = ets.global_position + Vector3(4, 1, 0)
+	etp.pending_baby = {"species": "ridgeback_saurid", "level": 5, "points": {"hp": 1, "damage": 1, "speed": 1, "carry": 1}, "mutations": 0, "color_shift": 0.0, "mutated": false}
+	var et_t0 := GameState.tames.size()
+	etp._give_birth()
+	var etb: Creature = GameState.tames[GameState.tames.size() - 1]
+	check(GameState.tames.size() == et_t0 + 1 and etb.element_touch == ets.element and ets.charge < 0.1 and etb.points["damage"] >= 4, "a baby born beside a full ley spring is %s-touched (and drains it)" % etb.element_touch)
+	var et_copy := Creature.new()
+	et_copy.setup("ridgeback_saurid", 5, etb.to_save())
+	check(et_copy.element_touch == etb.element_touch and et_copy.body._mat.emission_enabled, "element touch survives save/load")
+	et_copy.free()
+	GameState.tames.erase(etb)
+	etb.queue_free()
+	etp.queue_free()
+
 	# Mana draughts
 	check(not GameData.recipe_for("mana_draught").is_empty() and str(GameData.recipe_for("mana_draught").get("station", "")) == "campfire", "mana draughts are brewed at a campfire from aether shards")
 	GameState.add_item("mana_draught", 1, true)
