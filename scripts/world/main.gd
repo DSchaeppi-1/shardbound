@@ -68,6 +68,8 @@ func _ready() -> void:
 	grass = preload("res://scripts/world/grass_field.gd").new()
 	grass.name = "Grass"
 	add_child(grass)
+	citizens = preload("res://scripts/world/citizens.gd").new()
+	add_child(citizens)
 	coop = preload("res://scripts/net/coop.gd").new()
 	coop.name = "Coop"
 	coop.world = self
@@ -193,6 +195,8 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	streamer.target = player
 	spawner.target = player
 	keeper.player = player
+	citizens.player = player
+	citizens.spawner = spawner
 	grass.player = player
 	hud.compass.player = player
 	hud.minimap.player = player
@@ -514,6 +518,7 @@ func _setup_terrain_addons() -> void:
 # ------------------------------------------------------------------ plaza + guild sites
 
 var plaza: Node3D = null
+var citizens: Node3D = null
 var far_terrain: MeshInstance3D = null
 
 
