@@ -166,6 +166,12 @@ Order is by value; each step = implement, smoke both builds, Vulkan screenshot f
 4. [done] Wear a guild's outfit: the player can don the outfit of a guild they've earned (reputation 30) - ~20 min
 5. [done] README gallery refresh + "what's new" (S31-S33 shots) - ~20 min
 6. [done] M18 weather you can see coming (rain curtains / dark cloud banks before a front) - ~40 min, if time remains
+Steps 1-6 done by 20:40; extended:
+7. Profile the remaining walk spike (24-27 ms outside every timer, probably a creature spawn building its rig) and fix it - ~30 min
+8. M18 first entry into a district: short skippable camera fly-over with the guild name card - ~35 min
+9. M18 rivers: flow direction in the water shader + foam where the current meets rocks - ~35 min
+10. Swamp pond reads pale grey in daylight: find the cause - ~20 min
+11. Ground materials per guild (terrain splat tint per district) - ~30 min
 If a step overruns by more than 50 %, ship what works (tests green), note the rest in PROGRESS and move on.
 
 ### M15 — Story & guild identity (follow `docs/GUILDS.md`)
