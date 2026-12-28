@@ -118,7 +118,22 @@ func set_mouse_captured(on: bool) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if on else Input.MOUSE_MODE_VISIBLE
 
 
+const PAD_LOOK_SPEED := 2.6      # rad/s at full stick
+
+
+func _pad_look(dt: float) -> void:
+	if not InputMap.has_action("look_left"):
+		return
+	var look := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	if look.length() > 0.01:
+		var mf: Vector2 = Settings.mouse_factor()
+		_yaw -= look.x * PAD_LOOK_SPEED * dt * mf.x
+		_pitch = clampf(_pitch - look.y * PAD_LOOK_SPEED * 0.7 * dt * mf.y, -1.2, 0.6)
+		last_look_time = Time.get_ticks_msec() / 1000.0
+
+
 func _physics_process(dt: float) -> void:
+	_pad_look(dt)
 	cam_pivot.rotation = Vector3(_pitch, _yaw, 0)
 	if FX.shake > 0.0:
 		camera.h_offset = randf_range(-1, 1) * FX.shake * 0.25

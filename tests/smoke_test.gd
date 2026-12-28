@@ -1682,6 +1682,22 @@ func run(m: Node) -> void:
 	var lb: Node3D = main.weather.strike(p.global_position + Vector3(40, 0, 40))
 	check(main.weather.bolts == wb0 + 1 and lb.get_child_count() >= 15, "lightning draws a jagged bolt with a branch and a strike light (%d parts)" % lb.get_child_count())
 
+	# Controller support
+	var pad_ok := true
+	for pa in ["jump", "dodge", "interact", "summon", "ability_q", "ability_f", "pause", "attack", "move_forward", "look_left"]:
+		var has_pad := false
+		for ev in InputMap.action_get_events(pa):
+			if ev is InputEventJoypadButton or ev is InputEventJoypadMotion:
+				has_pad = true
+		if not has_pad:
+			pad_ok = false
+	check(pad_ok, "every core action has a gamepad binding")
+	var yaw_pad: float = p._yaw
+	Input.action_press("look_right", 1.0)
+	p._pad_look(0.5)
+	Input.action_release("look_right")
+	check(p._yaw < yaw_pad - 0.3, "the right stick turns the camera")
+
 	# Mana draughts
 	check(not GameData.recipe_for("mana_draught").is_empty() and str(GameData.recipe_for("mana_draught").get("station", "")) == "campfire", "mana draughts are brewed at a campfire from aether shards")
 	GameState.add_item("mana_draught", 1, true)

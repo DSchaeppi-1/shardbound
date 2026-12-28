@@ -720,6 +720,7 @@ func title_page_main() -> void:
 		_title_button("Load game", title_page_load)
 	_title_button("Settings", func(): toggle_panel("settings"))
 	_title_button("Quit", func(): get_tree().quit())
+	_focus_first(title_box)
 	title_box.add_child(_label("\nTen guilds, one shattered city. Tame, build, survive.", 15, Color(0.75, 0.78, 0.85)))
 
 
@@ -746,6 +747,7 @@ func title_page_new() -> void:
 		_title_button("%s  (%s)  -  Q: %s, F: %s" % [w["name"], w["element"], w["q"]["name"], w["f"]["name"]],
 			func(): _begin(wid, false, new_slot), 16)
 	_title_button("Back", title_page_main, 18)
+	_focus_first(title_box)
 
 
 func title_page_load() -> void:
@@ -788,6 +790,14 @@ func close_title() -> void:
 			c.visible = true
 	_hidden_for_title.clear()
 	close_panel()
+
+
+## Gamepad / keyboard navigation: give the first enabled button focus.
+func _focus_first(box: Control) -> void:
+	for c in box.get_children():
+		if c is Button and not (c as Button).disabled:
+			(c as Button).call_deferred("grab_focus")
+			return
 
 
 func _copy_save(from: String, to: String) -> void:
@@ -881,3 +891,4 @@ func _fill_pause(page: String = "main") -> void:
 		var cb: Callable = sp[1]
 		b.pressed.connect(cb)
 		box.add_child(b)
+	_focus_first(box)
