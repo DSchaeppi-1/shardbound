@@ -149,6 +149,8 @@ func _build() -> void:
 		col.h = fposmod(col.h + color_shift, 1.0)
 	body.setup(def.get("body", "quad"), col, Color(a[0], a[1], a[2]), size)
 	body.add_extras(def.get("extras", []))
+	if color_shift == 0.0:
+		body.apply_skin(def.get("skin", {}), size)   # bred colour mutations keep a plain coat
 	if Settings.get_value("quality") >= 2:
 		body.add_fur(fur_length())
 	body.mutation_glow(mutations)
@@ -713,7 +715,7 @@ func _impact_fx(away: Vector3, size: float) -> void:
 		return
 	_impact_ms = now
 	var at := global_position + Vector3.UP * size * 0.8 - away * size * 0.4
-	var col: Color = body._mat.albedo_color if body and body._mat else Color(0.5, 0.5, 0.5)
+	var col: Color = body.skin_color() if body else Color(0.5, 0.5, 0.5)
 	match hit_material():
 		"sparks":
 			FX.sparks(at, -away if away != Vector3.ZERO else Vector3.UP, clampf(size * 0.35, 0.3, 1.0))
