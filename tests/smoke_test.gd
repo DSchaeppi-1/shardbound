@@ -1545,6 +1545,30 @@ func run(m: Node) -> void:
 	check(not is_instance_valid(sp_c) or sp_c.state == Creature.State.DEAD, "spirits return to the land when their time runs out")
 	GameState.mana = GameState.max_mana()
 
+	# Ward stones: mana shields nearby structures
+	var WBS := preload("res://scripts/player/building_system.gd")
+	var wpos := p.global_position + Vector3(30, 0, 30)
+	wpos.y = GameData.height(wpos.x, wpos.z)
+	var ward: Node = WBS.spawn_piece(main, "ward_stone", "stone", Transform3D(Basis(), wpos), Vector2i(9990, 9990), 0, "9990,9990,0,ward")
+	var wwall: Node = WBS.spawn_piece(main, "storage_chest", "stone", Transform3D(Basis(), wpos + Vector3(5, 0, 0)), Vector2i(9991, 9991), 0, "9991,9991,0,wtest")
+	var whp0: float = wwall.hp
+	wwall.take_damage(40.0, 0.0, null)
+	check(is_equal_approx(wwall.hp, whp0 - 40.0), "an uncharged ward stone gives no protection")
+	GameState.mana = 80.0
+	ward.interact(p)
+	check(ward.ward_mana > 79.0 and GameState.mana < 1.0, "pouring mana into a ward stone charges it (%.0f)" % ward.ward_mana)
+	var whp1: float = wwall.hp
+	wwall.take_damage(40.0, 0.0, null)
+	check(whp1 - wwall.hp < 10.0 and ward.ward_mana < 79.0 and ward.ward_absorbed > 30.0, "a charged ward absorbs most damage to nearby structures (%.1f taken)" % (whp1 - wwall.hp))
+	var far_piece: Node = WBS.spawn_piece(main, "storage_chest", "stone", Transform3D(Basis(), wpos + Vector3(40, 0, 0)), Vector2i(9992, 9992), 0, "9992,9992,0,wfar")
+	var wfhp: float = far_piece.hp
+	far_piece.take_damage(40.0, 0.0, null)
+	check(is_equal_approx(far_piece.hp, wfhp - 40.0), "structures outside the ward's radius are not shielded")
+	check(float(ward.to_save().get("ward_mana", 0.0)) > 0.0, "ward charge is saved")
+	for wp in [ward, wwall, far_piece]:
+		WBS.remove_piece(wp)
+	GameState.mana = GameState.max_mana()
+
 	# Volcanic vents
 	var vc0: Vector3 = GameData.district_center(5, 420.0)
 	var vtries := 0

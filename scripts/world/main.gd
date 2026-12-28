@@ -582,4 +582,7 @@ func spawn_saved_piece(s: Dictionary) -> Node:
 		bp.set_open(true, true)
 	for k in s.get("stock", {}):
 		bp.stock[k] = int(s["stock"][k])
+	bp.ward_mana = float(s.get("ward_mana", 0.0))
+	if bp.is_ward():
+		bp._ward_glow()
 	return bp

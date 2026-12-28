@@ -13,6 +13,10 @@ var is_open := false
 var idle := 0.0              # seconds the player has been away (decay)
 var _pivot: Node3D = null
 var stock: Dictionary = {}   # feeding trough / storage chest: item_id -> count
+var ward_mana := 0.0         # ward stone: stored mana that shields nearby structures
+var ward_absorbed := 0.0     # stat (tests)
+var _ward_dome: MeshInstance3D = null
+var _ward_gem_mat: StandardMaterial3D = null
 
 static var _mats: Dictionary = {}
 
@@ -107,6 +111,94 @@ func init(pid: String, t: String, c: Vector2i, lvl: int, s: String) -> void:
 	if p.has("storage"):
 		add_to_group("storage")
 		add_to_group("interactable")
+	if p.has("ward"):
+		add_to_group("ward_stone")
+		add_to_group("interactable")
+		_build_ward_visuals(float(p["ward"].get("radius", 16.0)))
+
+
+func ward_cfg() -> Dictionary:
+	return GameData.building["pieces"][piece_id].get("ward", {})
+
+
+func _build_ward_visuals(radius: float) -> void:
+	var col := GameData.element_color("aether")
+	_ward_gem_mat = StandardMaterial3D.new()
+	_ward_gem_mat.albedo_color = col
+	_ward_gem_mat.emission_enabled = true
+	_ward_gem_mat.emission = col
+	_ward_gem_mat.emission_energy_multiplier = 0.2
+	var gem := MeshInstance3D.new()
+	var pm := PrismMesh.new()
+	pm.size = Vector3(0.5, 0.8, 0.5)
+	gem.mesh = pm
+	gem.material_override = _ward_gem_mat
+	gem.position.y = 1.55
+	add_child(gem)
+	_ward_dome = MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = radius
+	sm.height = radius
+	sm.is_hemisphere = true
+	sm.radial_segments = 48
+	sm.rings = 16
+	_ward_dome.mesh = sm
+	var dm := StandardMaterial3D.new()
+	dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	dm.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	dm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	dm.albedo_color = Color(col.r, col.g, col.b, 0.0)
+	dm.rim_enabled = true
+	_ward_dome.material_override = dm
+	_ward_dome.position.y = -1.1
+	_ward_dome.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_ward_dome.visible = false
+	add_child(_ward_dome)
+
+
+func is_ward() -> bool:
+	return is_in_group("ward_stone")
+
+
+## E on a ward stone: pour your mana into it (up to its capacity).
+func ward_charge_from_player() -> float:
+	var cap := float(ward_cfg().get("capacity", 200.0))
+	var give := minf(GameState.mana, cap - ward_mana)
+	if give <= 0.5:
+		Events.say("Ward Stone: %.0f / %.0f mana%s" % [ward_mana, cap, " (full)" if ward_mana >= cap - 0.5 else " - you have no mana to give"])
+		return 0.0
+	GameState.mana -= give
+	ward_mana += give
+	_ward_glow()
+	flare(0.6)
+	Events.say("You pour %.0f mana into the Ward Stone (%.0f / %.0f): your structures are shielded" % [give, ward_mana, cap])
+	return give
+
+
+func _ward_glow() -> void:
+	if _ward_gem_mat:
+		_ward_gem_mat.emission_energy_multiplier = 0.2 + 3.0 * ward_mana / maxf(float(ward_cfg().get("capacity", 200.0)), 1.0)
+
+
+## Briefly show the shield dome.
+func flare(strength: float = 1.0) -> void:
+	if _ward_dome == null:
+		return
+	_ward_dome.visible = true
+	var m := _ward_dome.material_override as StandardMaterial3D
+	m.albedo_color.a = 0.28 * strength
+	var tw := create_tween()
+	tw.tween_property(m, "albedo_color:a", 0.0, 0.7)
+	tw.tween_callback(func(): _ward_dome.visible = false)
+
+
+## The charged ward stone covering `pos`, or null.
+static func ward_for(tree: SceneTree, pos: Vector3) -> Node:
+	for w in tree.get_nodes_in_group("ward_stone"):
+		if is_instance_valid(w) and w.ward_mana > 0.0 and w.global_position.distance_to(pos) <= float(w.ward_cfg().get("radius", 16.0)):
+			return w
+	return null
 
 
 func is_storage() -> bool:
@@ -152,6 +244,9 @@ func is_trough() -> bool:
 
 ## E on a trough: deposit every tame-edible food from the player's inventory.
 func interact(_player: Node) -> void:
+	if is_ward():
+		ward_charge_from_player()
+		return
 	if _pivot != null:
 		set_open(not is_open)
 		return
@@ -243,6 +338,20 @@ func supports() -> int:
 
 
 func take_damage(amount: float, _torpor: float, _attacker: Node) -> void:
+	if is_inside_tree():
+		var w = ward_for(get_tree(), global_position)
+		if w:
+			var cfg: Dictionary = w.ward_cfg()
+			var absorbed: float = amount * float(cfg.get("absorb", 0.85))
+			var cost: float = absorbed * float(cfg.get("mana_per_damage", 0.5))
+			if cost > w.ward_mana:
+				absorbed *= w.ward_mana / maxf(cost, 0.001)
+				cost = w.ward_mana
+			w.ward_mana -= cost
+			w.ward_absorbed += absorbed
+			w._ward_glow()
+			w.flare(clampf(absorbed / 30.0, 0.3, 1.0))
+			amount -= absorbed
 	hp -= amount
 	FX.damage_number(global_position + Vector3.UP * 1.5, amount, "struct")
 	if hp <= 0.0:
@@ -252,5 +361,5 @@ func take_damage(amount: float, _torpor: float, _attacker: Node) -> void:
 func to_save() -> Dictionary:
 	var t := global_transform
 	return {"piece": piece_id, "tier": tier_id, "cell": [cell.x, cell.y], "level": level, "slot": slot, "hp": hp,
-		"stock": stock, "open": is_open, "idle": idle, "origin": [t.origin.x, t.origin.y, t.origin.z],
+		"stock": stock, "ward_mana": ward_mana, "open": is_open, "idle": idle, "origin": [t.origin.x, t.origin.y, t.origin.z],
 		"basis": [t.basis.x.x, t.basis.x.y, t.basis.x.z, t.basis.y.x, t.basis.y.y, t.basis.y.z, t.basis.z.x, t.basis.z.y, t.basis.z.z]}

@@ -22,7 +22,8 @@
     "kibble_mill": {"name": "Kibble Mill", "size": [1.4, 1.6, 1.4], "offset": [0, 0.8, 0], "hp": 300, "cost": {"thatch": 8, "wood": 10, "stone": 14, "metal_ingot": 8, "aethersteel": 5}, "station": "kibble_mill"},
     "door":        {"name": "Door",        "size": [1.55, 2.35, 0.12], "offset": [0, 1.18, 2.0], "hp": 160, "cost": {"thatch": 3, "wood": 4, "stone": 6, "metal_ingot": 4, "aethersteel": 3}, "hinge": -0.775, "needs_doorway": true},
     "gate":        {"name": "Pen Gate",    "size": [3.9, 1.5, 0.18], "offset": [0, 0.75, 2.0], "hp": 180, "cost": {"thatch": 3, "wood": 5, "stone": 6, "metal_ingot": 5, "aethersteel": 3}, "hinge": -1.95},
-    "pen_fence":  {"name": "Pen Fence",  "size": [4.0, 1.5, 0.2], "offset": [0, 0.75, 2.0], "hp": 150, "cost": {"thatch": 2, "wood": 3, "stone": 4,  "metal_ingot": 3,  "aethersteel": 2}}
+    "pen_fence":  {"name": "Pen Fence",  "size": [4.0, 1.5, 0.2], "offset": [0, 0.75, 2.0], "hp": 150, "cost": {"thatch": 2, "wood": 3, "stone": 4,  "metal_ingot": 3,  "aethersteel": 2}},
+    "ward_stone": {"name": "Ward Stone", "size": [1.0, 2.2, 1.0], "offset": [0, 1.1, 0], "hp": 500, "cost": {"thatch": 4, "wood": 6, "stone": 14, "metal_ingot": 8, "aethersteel": 6}, "ward": {"radius": 16.0, "capacity": 200.0, "absorb": 0.85, "mana_per_damage": 0.5}}
   },
   "raids": {"interval": 900, "radius": 60, "min_structures": 6, "base_size": 2, "spawn_dist": 45},
   "tier_costs": {"thatch": ["thatch", "fiber"], "wood": ["wood"], "stone": ["stone"], "metal": ["metal_ingot"], "aethersteel": ["aethersteel"]}
