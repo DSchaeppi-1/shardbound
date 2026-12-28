@@ -15,6 +15,40 @@ const KEYS := {
 }
 
 
+## Gamepad layout (Xbox naming): sticks move / look, A jump, B dodge, X interact,
+## Y summon, LB spell, RB ultimate, RT attack, LT sprint, D-pad eat / follow /
+## artifact / build, Start pause, Back quest log.
+const PAD_BUTTONS := {
+	"jump": JOY_BUTTON_A, "dodge": JOY_BUTTON_B, "interact": JOY_BUTTON_X, "summon": JOY_BUTTON_Y,
+	"ability_q": JOY_BUTTON_LEFT_SHOULDER, "ability_f": JOY_BUTTON_RIGHT_SHOULDER,
+	"eat": JOY_BUTTON_DPAD_DOWN, "tame_follow": JOY_BUTTON_DPAD_LEFT, "artifact_cycle": JOY_BUTTON_DPAD_RIGHT,
+	"build_mode": JOY_BUTTON_DPAD_UP, "pause": JOY_BUTTON_START, "quest_log": JOY_BUTTON_BACK,
+}
+const PAD_AXES := {
+	"move_left": [JOY_AXIS_LEFT_X, -1.0], "move_right": [JOY_AXIS_LEFT_X, 1.0],
+	"move_forward": [JOY_AXIS_LEFT_Y, -1.0], "move_back": [JOY_AXIS_LEFT_Y, 1.0],
+	"look_left": [JOY_AXIS_RIGHT_X, -1.0], "look_right": [JOY_AXIS_RIGHT_X, 1.0],
+	"look_up": [JOY_AXIS_RIGHT_Y, -1.0], "look_down": [JOY_AXIS_RIGHT_Y, 1.0],
+	"attack": [JOY_AXIS_TRIGGER_RIGHT, 1.0], "sprint": [JOY_AXIS_TRIGGER_LEFT, 1.0],
+}
+
+
+static func register_pad() -> void:
+	for action in PAD_BUTTONS:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		var jb := InputEventJoypadButton.new()
+		jb.button_index = PAD_BUTTONS[action]
+		InputMap.action_add_event(action, jb)
+	for action in PAD_AXES:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action, 0.2)
+		var jm := InputEventJoypadMotion.new()
+		jm.axis = PAD_AXES[action][0]
+		jm.axis_value = PAD_AXES[action][1]
+		InputMap.action_add_event(action, jm)
+
+
 ## Idempotent: a second call (main.gd after the Settings autoload) changes nothing,
 ## so rebound keys survive. force = re-add the defaults (used by reset).
 static func register(force: bool = false) -> void:
@@ -32,3 +66,4 @@ static func register(force: bool = false) -> void:
 		var mb := InputEventMouseButton.new()
 		mb.button_index = MOUSE_BUTTON_LEFT
 		InputMap.action_add_event("attack", mb)
+	register_pad()
