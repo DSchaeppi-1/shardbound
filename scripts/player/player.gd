@@ -557,8 +557,13 @@ func attack() -> void:
 		var got: Dictionary = best.harvest(dmg, GameState.equipped)
 		if not got.is_empty():
 			var parts: Array = []
+			var hud := get_tree().get_first_node_in_group("hud")
+			var fly_i := 0
 			for k in got:
 				parts.append("+%d %s" % [got[k], GameData.item_name(k)])
+				if hud and hud.has_method("fly_pickup"):
+					hud.fly_pickup(k, int(got[k]), best.global_position + Vector3.UP * 1.2, fly_i * 0.08)
+				fly_i += 1
 			Events.say("  ".join(parts))
 
 

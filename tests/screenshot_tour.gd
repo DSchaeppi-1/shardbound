@@ -320,6 +320,36 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# Harvest feedback: a jungle tree mid-sway shedding leaves, wood flying to the HUD.
+	if only.split(",").has("harvest"):
+		var hc: Vector3 = _dry(GameData.district_center(1, 380.0))
+		hc.y = GameData.height(hc.x, hc.z) + 1.0
+		main.streamer.ensure_loaded(hc)
+		await get_tree().process_frame
+		var tree_n: Node3D = null
+		for hn in get_tree().get_nodes_in_group("harvestable"):
+			if hn.kind.begins_with("tree") and GameData.fluid_at(hn.global_position.x, hn.global_position.z).is_empty() and (tree_n == null or hn.global_position.distance_to(hc) < tree_n.global_position.distance_to(hc)):
+				tree_n = hn
+		if tree_n:
+			var hdir := Vector3(1, 0, 0.4).normalized()
+			var hp := tree_n.global_position - hdir * 2.6
+			hp.y = GameData.height(hp.x, hp.z) + 1.0
+			p.global_position = hp
+			p._yaw = atan2(hdir.x, hdir.z) + PI + 0.35
+			p._pitch = -0.02
+			p.spring.spring_length = 7.0
+			for i in 20:
+				await get_tree().process_frame
+			tree_n.hp = 1e9
+			Engine.time_scale = 0.02   # lavapipe frames are slow: keep the sway / leaves / icon mid-flight
+			tree_n.harvest(1.0, "")
+			main.hud.fly_pickup("wood", 4, tree_n.global_position + Vector3.UP * 1.2)
+			for i in 6:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("harvest.png"))
+			Engine.time_scale = 1.0
+			print("saved harvest")
+			p.spring.spring_length = 6.0
 	# Footprints: a trail pressed into the volcanic ash.
 	if only.split(",").has("footprints"):
 		var fpc: Vector3 = _dry(GameData.district_center(5, 300.0))
