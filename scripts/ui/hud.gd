@@ -592,6 +592,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				close_panel()
 			elif title_page != "main":
 				title_page_main()
+		elif _panel_mode == "note":
+			close_panel()
 		else:
 			toggle_pause()
 		get_viewport().set_input_as_handled()
@@ -772,7 +774,7 @@ func toggle_panel(mode: String) -> void:
 		return
 	_panel_mode = mode
 	panel.visible = true
-	move_child(panel, get_child_count() - 1)     # above the title / pause menus
+	panel.move_to_front()     # above the title / pause menus
 	Sound.play("ui_open", null, 1.0, -6.0)
 	_set_mouse(false)
 	match mode:
@@ -1005,10 +1007,96 @@ func _fill_quests() -> void:
 		tl.autowrap_mode = TextServer.AUTOWRAP_WORD
 		tl.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(tl)
+	_fill_note_list()
 	panel_body.add_child(_label("\nGuild reputation", 18, Color(1, 0.9, 0.5)))
 	for g in GameData.guilds:
 		panel_body.add_child(_label("%s: %d%s" % [g["name"], int(GameState.reputation.get(g["id"], 0)),
 			"   (sigil earned)" if GameState.sigils.has(g["id"]) else ""], 13))
+
+
+## Journal: explorer notes found so far, by guild; each title opens the page.
+func _fill_note_list() -> void:
+	var all: Array = GameData.notes_cfg.get("notes", [])
+	panel_body.add_child(_label("\nExplorer notes (%d/%d)" % [GameState.notes_read.size(), all.size()], 18, Color(1.0, 0.82, 0.5)))
+	if GameState.notes_read.is_empty():
+		panel_body.add_child(_label("Look for a lit lantern and a pennant beside the roads.", 13))
+	for g in GameData.guilds:
+		var mine: Array = all.filter(func(n): return n["guild"] == g["id"])
+		var found: Array = mine.filter(func(n): return GameState.notes_read.has(n["id"]))
+		if found.is_empty():
+			continue
+		panel_body.add_child(_label("%s - %s (%d/%d)" % [g["name"], found[0]["author"], found.size(), mine.size()], 13, Color(0.8, 0.82, 0.88)))
+		for n: Dictionary in found:
+			_note_button("%d.  %s" % [int(n["part"]), n["title"]], n["id"])
+	if GameState.all_notes_read():
+		_note_button(str(GameData.explorer_note("closing")["title"]), "closing")
+
+
+func _note_button(text: String, id: String) -> void:
+	var b := Button.new()
+	b.text = text
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.pressed.connect(show_note.bind(id))
+	panel_body.add_child(b)
+
+
+var note_text: RichTextLabel = null
+
+
+## Reading page for one explorer note (or "closing"). *Stars* in the data are italics.
+func show_note(id: String) -> void:
+	var n := GameData.explorer_note(id)
+	if n.is_empty() or (id == "closing" and not GameState.all_notes_read()):
+		return
+	_panel_mode = "note"
+	panel.visible = true
+	panel.move_to_front()
+	Sound.play("ui_open", null, 1.0, -6.0)
+	_set_mouse(false)
+	_clear_panel(n["title"])
+	(panel_body.get_parent() as ScrollContainer).scroll_vertical = 0
+	var by := _label("%s, %s\n%s" % [n["author"], n["role"], n["when"]], 14, Color(0.78, 0.74, 0.66))
+	by.autowrap_mode = TextServer.AUTOWRAP_WORD
+	by.custom_minimum_size = Vector2(600, 0)
+	panel_body.add_child(by)
+	var page := PanelContainer.new()
+	var paper := StyleBoxFlat.new()
+	paper.bg_color = Color(0.91, 0.86, 0.73)
+	paper.set_corner_radius_all(3)
+	paper.set_content_margin_all(16)
+	page.add_theme_stylebox_override("panel", paper)
+	note_text = RichTextLabel.new()
+	note_text.bbcode_enabled = true
+	note_text.fit_content = true
+	note_text.scroll_active = false
+	note_text.custom_minimum_size = Vector2(556, 0)
+	var ink := Color(0.16, 0.12, 0.09)
+	note_text.add_theme_color_override("default_color", ink)
+	note_text.add_theme_constant_override("line_separation", 1)
+	for f in ["normal_font_size", "italics_font_size"]:
+		note_text.add_theme_font_size_override(f, 16)
+	note_text.add_theme_font_override("normal_font", panel.get_theme_default_font())
+	note_text.add_theme_font_override("italics_font", _slanted())
+	var star := RegEx.create_from_string("\\*([^*]+)\\*")
+	note_text.text = star.sub(str(n["text"]).replace("[", "[lb]"), "[i]$1[/i]", true)
+	page.add_child(note_text)
+	panel_body.add_child(page)
+	var back := Button.new()
+	back.text = "All pages (%d/%d)" % [GameState.notes_read.size(), GameData.notes_cfg["notes"].size()]
+	back.pressed.connect(_open_journal)
+	panel_body.add_child(back)
+
+
+func _slanted() -> Font:
+	var f := FontVariation.new()
+	f.base_font = panel.get_theme_default_font()
+	f.variation_transform = Transform2D(Vector2(1, 0.0), Vector2(0.2, 1), Vector2.ZERO)
+	return f
+
+
+func _open_journal() -> void:
+	_panel_mode = "quests"
+	_fill_quests()
 
 
 func open_npc(npc: Node) -> void:

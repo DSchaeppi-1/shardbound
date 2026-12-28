@@ -48,6 +48,9 @@ func markers() -> Array:
 	for rs in get_tree().get_nodes_in_group("ruin_site"):
 		if not rs.read and rs.global_position.distance_to(player.global_position) < 300.0:
 			out.append({"pos": rs.global_position, "color": Color(0.7, 0.85, 1.0), "text": "?"})
+	for en in get_tree().get_nodes_in_group("explorer_note"):
+		if not en.read and en.global_position.distance_to(player.global_position) < 200.0:
+			out.append({"pos": en.global_position, "color": Color(1.0, 0.82, 0.5), "text": "?"})
 	for a in get_tree().get_nodes_in_group("boss_altar"):
 		out.append({"pos": a.global_position, "color": Color(0.9, 0.3, 0.25), "text": "◆"})
 	var boss = get_tree().get_first_node_in_group("hud").get("boss") if get_tree().get_first_node_in_group("hud") else null

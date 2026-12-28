@@ -39,6 +39,7 @@ func walker_bonus(key: String, default_value: float = 1.0) -> float:
 # ---------------------------------------------------------------- artifacts
 
 var artifacts: Array = []          # guardian relics owned (boss species ids)
+var notes_read: Array = []         # explorer note ids read (data/explorer_notes.json)
 var lore_read: Array = []          # memory shard indices read (data/lore.json)
 const EXPLORE_CELL := 80.0
 var explored: Dictionary = {}      # "cx,cz" -> true: world-map cells the walker has seen
@@ -355,6 +356,29 @@ func _progress_quests(kind: String, target: String, amount: int) -> void:
 		Events.quest_updated.emit()
 
 
+## Add an explorer note to the journal. False if it was already there.
+func read_note(id: String) -> bool:
+	var n := GameData.explorer_note(id)
+	if n.is_empty() or id == "closing" or notes_read.has(id):
+		return false
+	notes_read.append(id)
+	var cfg := GameData.notes_cfg
+	var mates: Array = cfg["notes"].filter(func(o): return o["guild"] == n["guild"])
+	var set_done: bool = mates.all(func(o): return notes_read.has(o["id"]))
+	notify("read_note", n["guild"])
+	gain_xp(int(cfg["xp_per_note"]) + (int(cfg["xp_per_set"]) if set_done else 0))
+	if all_notes_read():
+		Events.say("Every page is found. There is something folded at the bottom of your pack - open the journal (J)")
+	elif set_done:
+		Events.say("You have every page %s left behind" % n["author"])
+	return true
+
+
+func all_notes_read() -> bool:
+	var total: int = GameData.notes_cfg.get("notes", []).size()
+	return total > 0 and notes_read.size() >= total
+
+
 func notify(kind: String, target: String) -> void:
 	_progress_quests(kind, target, 1)
 
@@ -385,7 +409,7 @@ func save_game(slot: String = "") -> bool:
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
-		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "explored": explored.keys(), "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
+		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "explored": explored.keys(), "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
 		"active_quests": active_quests, "done_quests": done_quests,
 		"bosses_defeated": bosses_defeated,
@@ -456,6 +480,8 @@ func reset_state() -> void:
 	attunement = {}
 	artifacts = []
 	lore_read = []
+	notes_read = []
+	get_tree().call_group("explorer_note", "refresh")
 	explored = {}
 	incursions_cleared = 0
 	accord_rebound = false
@@ -494,6 +520,11 @@ func load_game(slot: String = "") -> Dictionary:
 	lore_read = []
 	for li in d.get("lore_read", []):
 		lore_read.append(int(li))
+	notes_read = []
+	for ni in d.get("notes_read", []):
+		if not GameData.explorer_note(str(ni)).is_empty() and not notes_read.has(str(ni)):
+			notes_read.append(str(ni))
+	get_tree().call_group("explorer_note", "refresh")
 	explored = {}
 	for ek in d.get("explored", []):
 		explored[str(ek)] = true

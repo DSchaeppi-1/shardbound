@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 375/375 smoke checks (voxel build adds 6; not re-run since 378).
+**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 386/386 smoke checks (voxel build adds 6; not re-run since 378).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "375 passed, 0 failed" (6 more on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "386 passed, 0 failed" (6 more on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -159,12 +159,13 @@ itself to summon, cast and protect (the plane-of-guilds half). Original names on
 - [x] Fur shells for furry creatures (shell texturing in a shader, quality >= 2) (S31: `assets/shaders/fur_shell.gdshader` - 5 shells chained as next_pass on the body material, pushed out along the normal with a slight droop, strands = UV cells with random height tapering to a point, dark roots, collapsed beyond 28 m; `fur` (m) in creatures.json: Vault Hound 0.045, Mosshulk 0.07 (moss coat), Spire Griffon 0.03; `CreatureBody.add_fur`, tint follows `set_tint`. 1 smoke check; tour shot `fur`. Not benchmarked: each furred part draws 6x within 28 m)
 
 ### M15 — Story & guild identity (follow `docs/GUILDS.md`)
-Read `docs/GUILDS.md` before adding any guild, creature, spell, building or quest content: it holds the main story, one shape rule per guild and what to avoid.
+Read `docs/GUILDS.md` (and `docs/LORE.md` for any story text) before adding any guild, creature, spell, building or quest content: it holds the main story, one shape rule per guild and what to avoid.
 - [x] Guardians' last words: `guardian_truths` in lore.json, shown by `hud.show_guardian_truth` on `boss_defeated`; journal section derived from `bosses_defeated` (no new save field). 3 smoke checks, tour shot `guardian_truth`
 - [x] Renames (display names only, ids unchanged so saves load): Gilded Tally, Gillback, Noonfall, Slumber Wave, Dawnstroke
 - [ ] Bridging quests: the blank page (Gilded Tally -> Veilmind), the shared song (Cinderhorde + Verdant Wardens), the ten thousand names (Rotbloom -> citizens)
 - [x] Guild building shapes: **Azure Concord** (`scripts/world/architecture.gd`, style "plumb" in `data/architecture.json`): slim spires with needle roofs and brass plumb lines, public halls with ten niches and nine statues (guild seals; none for the Veilmind, last plinth bare), sundial courts with nine of ten hours marked; `slits` mode in facade.gdshader; far skyline slimmed to match. Buildings reuse the lot rectangles and rng draws of the generic blocks, so scatter and saved bases stay put. 4 smoke checks, tour shots `arch_azure` or one view, e.g. `arch_azure_hall`
 - [x] Guild building shapes: **Skyforge Collective** (style "counterweight"): riveted copper works with saw-tooth or sailcloth roofs and weighted lifting doors, cranes that carry a workshop on ropes against an iron weight, casting gantries with a slung crucible. Story clue: every crane's storm horn aims at one point above the guild's altar, where the sky cracked (`sky_crack_height`). Facade shader `mode` 2; skyline width / height per style; 3 smoke checks; tour shots `arch_skyforge` or one view, e.g. `arch_skyforge_crane`. Not built: streets that rise and fall each hour
+- [x] Explorer notes: 30 original pages (one writer per guild, three pages each) + a closing page once all are found, in `data/explorer_notes.json`; camps placed by `scripts/world/explorer_note.gd` (lantern goes out when read, `?` on the compass within 200 m), reading page and journal list in `hud.gd`, saved as `notes_read`. 11 smoke checks, tour shot `notes`. Lore guide with the truth, the shared threads and how to add notes: `docs/LORE.md`
 - [ ] Guild building shapes: Gilded Tally, Veilmind, Quickgene (add a style entry + a `match` branch in `architecture.build`)
 
 ### M16 — Living world & finish (added S31; scheduled runs work here while owner sessions drive M15)

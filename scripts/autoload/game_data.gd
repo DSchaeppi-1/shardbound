@@ -33,6 +33,7 @@ var world_seed := 1337
 var mana_cfg: Dictionary = {}
 var artifacts_cfg: Dictionary = {}
 var lore_cfg: Dictionary = {}
+var notes_cfg: Dictionary = {}      # explorer notes (data/explorer_notes.json)
 var architecture: Dictionary = {}   # per-guild city building styles
 
 
@@ -40,6 +41,7 @@ func _ready() -> void:
 	mana_cfg = _load("mana.json")
 	artifacts_cfg = _load("artifacts.json")
 	lore_cfg = _load("lore.json")
+	notes_cfg = _load("explorer_notes.json")
 	guilds = _load("guilds.json").get("guilds", [])
 	var c := _load("creatures.json")
 	species = c.get("species", {})
@@ -90,6 +92,16 @@ func _load(file: String) -> Dictionary:
 		return {}
 	var parsed = JSON.parse_string(f.get_as_text())
 	return parsed if parsed is Dictionary else {}
+
+
+## One explorer note by id; "closing" is the page earned by finding them all.
+func explorer_note(id: String) -> Dictionary:
+	if id == "closing":
+		return notes_cfg.get("closing", {})
+	for n: Dictionary in notes_cfg.get("notes", []):
+		if n["id"] == id:
+			return n
+	return {}
 
 
 # ---------------------------------------------------------------- districts

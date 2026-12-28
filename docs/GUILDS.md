@@ -256,6 +256,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - Each guardian speaks its true sentence as it falls, and the journal keeps it (`guardian_truths` in `data/lore.json`).
 - The **Azure Concord** has its own buildings: spires with plumb lines, halls with ten niches and nine statues, and sundial courts (`data/architecture.json`).
 - The **Skyforge Collective** has its own buildings: copper foundries, cranes that balance a workshop against an iron weight, and casting yards. Every crane's storm horn points at the same place in the sky, where it cracked. The rising and falling streets are not built.
+- Thirty **explorer notes** retell the old stories, three per guild (`data/explorer_notes.json`, guide in `docs/LORE.md`).
 
 **Still to do**
 

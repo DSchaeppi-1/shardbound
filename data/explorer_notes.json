@@ -1,0 +1,315 @@
+{
+	"_note": "Explorer notes: three pages per guild, found at camps along the roads (scripts/world/explorer_note.gd). Original story; background and rules for adding more: docs/LORE.md. Saves store the ids, so never rename one. *Stars* mark italics.",
+	"xp_per_note": 100,
+	"xp_per_set": 250,
+	"notes": [
+		{
+			"id": "azure_concord_1",
+			"guild": "azure_concord",
+			"part": 1,
+			"title": "The Weight That Would Not Settle",
+			"author": "Ansel Thwaite",
+			"role": "court clerk, third desk from the window",
+			"when": "the city's founding",
+			"text": "Every apprentice learns this one. When the city was only a field, the first magistrate hung a brass weight from a scaffold and waited for it to stop swinging. Where it came to rest she laid the first stone. She said the city would be as honest as that line.\n\nI love that story. So I looked up the mason's own account. It took ten days, he says, and every morning a woman came up from the ovens with bread for the crew.\n\nSomeone has crossed out ten and written nine. Someone has crossed out the woman. The ink is newer than the paper."
+		},
+		{
+			"id": "azure_concord_2",
+			"guild": "azure_concord",
+			"part": 2,
+			"title": "A Case Without a Number",
+			"author": "Ansel Thwaite",
+			"role": "court clerk, third desk from the window",
+			"when": "the lean years",
+			"text": "The court heard one matter that autumn that I was told not to index. Nine petitioners. No respondent. The question was whether a chair could be owed anything if nobody had ever sat in it.\n\nThe Arbiter asked who spoke for the chair. Nobody stood. I remember that, because I remember thinking somebody was about to.\n\nThe ruling was that it had always been empty. I made the fair copy myself, four pages. This morning every page is blank. I can still feel the marks of my pen on the back."
+		},
+		{
+			"id": "azure_concord_3",
+			"guild": "azure_concord",
+			"part": 3,
+			"title": "What I Have Left to Weigh",
+			"author": "Ansel Thwaite",
+			"role": "court clerk, third desk from the window",
+			"when": "after the Sundering",
+			"text": "There is a cup in the evidence room. Blue glaze, chipped at the lip, no case number. It was found on the council table on the Night of Falling Glass, still warm. I have asked all nine guilds. Each says it belongs to one of the others.\n\nI am a clerk. I put things where they go. So I have measured it, weighed it and written it down as *property of the tenth party*.\n\nThere is no tenth party. I have checked. I am leaving the entry as it stands."
+		},
+		{
+			"id": "thornwild_pact_1",
+			"guild": "thornwild_pact",
+			"part": 1,
+			"title": "How the Pack Was Asked",
+			"author": "Old Hesk",
+			"role": "tracker, telling it aloud; written down by a passing porter",
+			"when": "the old days",
+			"text": "He won't write, so I am writing. He says writing is for people who plan to change their minds.\n\nBefore the pact, he says, people hunted the ridgebacks and the ridgebacks hunted people, and both were always hungry. Then a girl walked into the den with her hands open and sat down. The old saurid bit her, once, not hard. She let it. Then she bit it back.\n\nThat is the whole treaty. He showed me the scar his family copies from hers. I asked what the girl wanted. \"Supper,\" he said. \"What else is a promise for?\""
+		},
+		{
+			"id": "thornwild_pact_2",
+			"guild": "thornwild_pact",
+			"part": 2,
+			"title": "The Tenth We Did Not Send",
+			"author": "Old Hesk",
+			"role": "tracker, telling it aloud; written down by a passing porter",
+			"when": "the lean years",
+			"text": "He made me put the pen down for this one, then changed his mind.\n\nThe forest gave a tenth of its mana to the city, like everyone. One dry year his chief kept it back. He told the council that the roots were starving. \"They were not starving,\" says Hesk. \"I was there. They were fat as ticks.\"\n\nThe other guilds were afraid to look foolish, so they held theirs back too. Only one voice at that table called the chief a liar to his face. Hesk liked that one. Loud, he says. Flour on the sleeves. He can't find the name, and it is making him angry."
+		},
+		{
+			"id": "thornwild_pact_3",
+			"guild": "thornwild_pact",
+			"part": 3,
+			"title": "What the Snares Are For",
+			"author": "Old Hesk",
+			"role": "tracker, telling it aloud; written down by a passing porter",
+			"when": "after the Sundering",
+			"text": "You will see snares in the deep trees, set in a ring. Travelers think they are for meat.\n\nHesk took me there. In the middle is a seed vault, broken open, and every seed in it is dead. That was the tenth they kept. They hid it, and it rotted, and the forest has been angry ever since.\n\nThe two oldest mosshulks come and trample the ring whenever it is mended. \"They want it seen,\" he said. He has a new cut on his arm, a fresh one, with no matching mark on anyone. I asked who it was for. He said, \"Whoever comes back for it.\""
+		},
+		{
+			"id": "skyforge_1",
+			"guild": "skyforge",
+			"part": 1,
+			"title": "The Woman Who Lifted a House",
+			"author": "Nan Tolliver",
+			"role": "rigger, second shift, answers for eleven machines",
+			"when": "the first foundries",
+			"text": "Apprentices, read this before touching a rope.\n\nThe first of us was a roofer whose house stood in a flood. She had one rope, one beam and no help. So she tied the house to one end and the biggest rock in the valley to the other, and pushed the rock off a cliff. Up went the house. She lived in the air for a month.\n\nPeople tell that as a story about cleverness. It isn't. Ask who was standing under the rock. She did, afterwards, every day of her life. Whatever you lift, something comes down. Go and look where."
+		},
+		{
+			"id": "skyforge_2",
+			"guild": "skyforge",
+			"part": 2,
+			"title": "Shift Log, the Great Engine",
+			"author": "Nan Tolliver",
+			"role": "rigger, second shift, answers for eleven machines",
+			"when": "the last week before",
+			"text": "MON. Storms thin again. Engine hungry. Raised intake two degrees.\n\nTUE. No storm. Raised intake. Asked who signed for it. Was shown nine signatures and told that was plenty.\n\nWED. A woman from the ovens on Lantern Street came to the yard and asked, politely, what we would do when it had drunk the weather and was still thirsty. Nobody answered. She left a loaf.\n\nTHU. Raised intake. It is now pointing at nothing. Just up.\n\nFRI. The nothing has a line in it."
+		},
+		{
+			"id": "skyforge_3",
+			"guild": "skyforge",
+			"part": 3,
+			"title": "Why the Horns All Point One Way",
+			"author": "Nan Tolliver",
+			"role": "rigger, second shift, answers for eleven machines",
+			"when": "after the Sundering",
+			"text": "You asked why every crane carries a horn, and why they all lean the same way. New crews think it is for the wind.\n\nIt cracked there. Straight above our yard, before anywhere else. The Colossus was only a repair rig. It climbed up that night to shut the engine off, and it never came down, and it never found the switch.\n\nSo we listen. If the crack ever makes a sound again, we'll be the first to hear. I answer for eleven machines. I would like to have answered for twelve."
+		},
+		{
+			"id": "rotbloom_circle_1",
+			"guild": "rotbloom_circle",
+			"part": 1,
+			"title": "The First Ring",
+			"author": "Ismay Tull",
+			"role": "ring-gardener",
+			"when": "long before the city",
+			"text": "A boy died in the fen before there was a word for it. His sister sat with him because she did not know what else to do. She sat so long that mushrooms came up around them both, in a circle, pale and small.\n\nWhen she finally stood, she found she could remember every single thing about him. She stepped outside the ring, and it was only grief again.\n\nThat is all we do, really. We make somewhere to sit. People think that we keep the dead. We keep the place beside them."
+		},
+		{
+			"id": "rotbloom_circle_2",
+			"guild": "rotbloom_circle",
+			"part": 2,
+			"title": "Ten Thousand Names",
+			"author": "Ismay Tull",
+			"role": "ring-gardener",
+			"when": "three days after the Sundering",
+			"text": "A cart came at dusk with no driver. No bodies in it. Paper. Names, ages, trades, street after street. Cooper. Cooper's son. Lamp-lighter. Midwife. Baker, Lantern Street.\n\nMother Lisk asked the nine halls who these people were. Nine halls wrote back that there were no such streets.\n\nYou cannot bury a name. We did it anyway. One spore for each, and I said every one aloud. It took until spring. I have never told anyone outside the Circle. I am telling you because one of them came up this morning, and it was still warm underneath, like a bed."
+		},
+		{
+			"id": "rotbloom_circle_3",
+			"guild": "rotbloom_circle",
+			"part": 3,
+			"title": "A Question About the Rings",
+			"author": "Ismay Tull",
+			"role": "ring-gardener",
+			"when": "many springs after",
+			"text": "A ring grows inward when someone is dead. Ask any gardener. The mushrooms lean toward the middle, as if they were listening.\n\nThe ten thousand lean out.\n\nI thought it was the soil. I moved a hundred of them. I sang to them. They still lean out, every one, toward the roads. I only know one thing that leans like that, and it is people at a window when somebody is late.\n\nI don't think these are graves. I think we have been keeping their places."
+		},
+		{
+			"id": "gilded_accord_1",
+			"guild": "gilded_accord",
+			"part": 1,
+			"title": "The First Knot",
+			"author": "Bram Oakes",
+			"role": "junior teller, cell 4,112",
+			"when": "before there was money",
+			"text": "A farmer had no seed, and her neighbor had no plow. She tied a knot in a cord and gave him one end. \"When this is undone,\" she said, \"we are finished with each other.\"\n\nThey prospered. Every year one of them offered to untie it. Every year the other found a reason not to.\n\nWe tell that to children as a lesson in good credit. My grandmother told it differently. She said they were in love, and too shy to say so, and that all banking since then has been a misunderstanding."
+		},
+		{
+			"id": "gilded_accord_2",
+			"guild": "gilded_accord",
+			"part": 2,
+			"title": "Account 10",
+			"author": "Bram Oakes",
+			"role": "junior teller, cell 4,112",
+			"when": "the lean years",
+			"text": "I found it while dusting. Every guild has an account. Nine of them owe. I had never asked whom.\n\nIn the great ledger, all nine debts run by gold thread to one page. The page is blank. It isn't empty: the sum is there, and it is enormous. It is the *name* that is blank, and the paper around it is worn thin, as if a pen had tried again and again.\n\nThe ledger-keeper hasn't gone home in a week. Tonight I heard him through the wall. He was asking somebody to please just tell him how it was spelled."
+		},
+		{
+			"id": "gilded_accord_3",
+			"guild": "gilded_accord",
+			"part": 3,
+			"title": "Receipt",
+			"author": "Bram Oakes",
+			"role": "junior teller, cell 4,112",
+			"when": "after the Sundering",
+			"text": "I am not brave, so I will only copy this out and leave it where the wind can have it.\n\n*Paid to the Syndicate of the canals, by nine parties jointly: the sum of one chair. For: a small forgetting. Satisfaction guaranteed.*\n\nIt is in my own handwriting. I am the clerk who drew it up. I remember nothing about it at all, except that somebody had brought bread to the counter that day, and I had said thank you, and used her name."
+		},
+		{
+			"id": "cinderhorde_1",
+			"guild": "cinderhorde",
+			"part": 1,
+			"title": "Why We Are Loud",
+			"author": "Yeva Coll",
+			"role": "third drum, left of the vent",
+			"when": "the oldest song",
+			"text": "Outsiders think we shout because we are angry. Listen.\n\nThe mountain was here first, and it was lonely, so it made noise. The noise was fire. Our first mothers couldn't fight it, and they couldn't run. So they sang under it, low, until it leaned in to hear, and leaning, it slept.\n\nYou shout all day so that your voice will be strong enough to be soft at night. Children learn the low part first. It goes:\n\n*Bank the ember, bar the door...*\n*Let the mountain keep its bed...*\n\nIt has always sounded to me like half of something."
+		},
+		{
+			"id": "cinderhorde_2",
+			"guild": "cinderhorde",
+			"part": 2,
+			"title": "The Night He Would Not Stop",
+			"author": "Yeva Coll",
+			"role": "third drum, left of the vent",
+			"when": "the Night of Falling Glass",
+			"text": "The sky came down burning. You could see through each piece, and there was nothing on the other side.\n\nKorrun was our best voice. He stood at the lip of the caldera and sang at the *sky*. Not the low song. All of it, everything he had. Each shard he reached went to ash and fell on us like snow. He sang over nine districts until dawn.\n\nThen the mountain woke, because nobody had been singing to it. So he turned around and kept going. He is still going. The city said that we had burned the sky. We let them. It is quieter than explaining."
+		},
+		{
+			"id": "cinderhorde_3",
+			"guild": "cinderhorde",
+			"part": 3,
+			"title": "The Other Half",
+			"author": "Yeva Coll",
+			"role": "third drum, left of the vent",
+			"when": "after the Sundering",
+			"text": "I carried a drum to the Wardens' border to trade for wool. It was dark. One of their shepherds was humming to that great tree-thing they keep.\n\nI knew the tune. I had never heard it before in my life, and I knew where every breath went. When she stopped, I sang our line. She dropped her crook.\n\nWe didn't speak. We were both on watch. But I have been thinking about who would teach half a song to the fire people, and half to the tree people. Somebody who wanted us to have to meet, I think. Somebody who had us both round for supper."
+		},
+		{
+			"id": "stormroot_1",
+			"guild": "stormroot",
+			"part": 1,
+			"title": "The Tree That Said Yes Twice",
+			"author": "Imre Sallow",
+			"role": "keeper of the count",
+			"when": "the first assembly",
+			"text": "Lightning struck the great tree, and it split, and it lived. The next year lightning struck it again.\n\nHalf the people said the tree was cursed. Half said it was chosen. They argued under it until the storm came round a third time, and they were all still there, dry, because the tree had taken the bolt for them.\n\nSo we don't ask whether a thing is right. We ask whether everyone was under the branches when it was decided. My teacher added: *and count twice*. She never told me why."
+		},
+		{
+			"id": "stormroot_2",
+			"guild": "stormroot",
+			"part": 2,
+			"title": "Minutes of the Last Debate",
+			"author": "Imre Sallow",
+			"role": "keeper of the count",
+			"when": "the day before, and on into it",
+			"text": "The tree gives the day: tomorrow. The hour: the ninth bell. The matter: the sky.\n\nMotion to warn the city. Eleven for, eleven against. We go again after rain.\n\nMotion to warn *part* of the city. Eleven, eleven.\n\nA guest is allowed to speak. She says that where she comes from, if the roof is on fire, you don't vote, you shout. Laughter. She says she isn't joking. She asks to be counted.\n\nGuests are not counted. Eleven, eleven. It has begun to rain. It is the ninth bell."
+		},
+		{
+			"id": "stormroot_3",
+			"guild": "stormroot",
+			"part": 3,
+			"title": "I Count Twice",
+			"author": "Imre Sallow",
+			"role": "keeper of the count",
+			"when": "after the Sundering",
+			"text": "I have the vote stones in front of me. White for, black against. Eleven white. Eleven black. And one more, at the bottom of the bag, grey, made of baked clay. Somebody had made her own.\n\nIt was in there the whole time. It would have been twelve.\n\nThe Wyrm goes round the peak each night, crying the day and the hour. People say it is mad. It isn't. It is doing the only thing we should have done, and doing it far too late. I have moved that the clay stone be counted. Eleven for. Eleven against."
+		},
+		{
+			"id": "veilmind_1",
+			"guild": "veilmind",
+			"part": 1,
+			"title": "The Kindest Trade",
+			"author": "A mask-seller",
+			"role": "name withheld, then mislaid",
+			"when": "before we were a guild",
+			"text": "There was a soldier who could not sleep, and a healer who could take one thing out of a mind, as you take a splinter from a thumb. He slept. He wept with thanks. He never asked what it had been.\n\nThat was us. That was all we were: a lamp, a stool and a bowl of water on a canal step. People came to us bent double and walked away straight.\n\nI want you to know that it *was* kind. I want you to hold that in your mind next to the other thing. Both of them. That is harder than it sounds. We usually charge."
+		},
+		{
+			"id": "veilmind_2",
+			"guild": "veilmind",
+			"part": 2,
+			"title": "The Order",
+			"author": "A mask-seller",
+			"role": "name withheld, then mislaid",
+			"when": "the lean years",
+			"text": "Nine clients came, by nine different doors, on one night. They all wanted the same splinter out, and not from themselves. From everyone.\n\nThe Whisper asked how large it was. They said: one chair. The Whisper asked what we would be paid. They looked at each other and said: well. There will be a chair.\n\nWe worked till morning. A city is only a very large mind. When it was finished we rowed home through a neighborhood I didn't recognize. The ovens were lit. The lamps were lit. All the doors stood open, and there was nobody there."
+		},
+		{
+			"id": "veilmind_3",
+			"guild": "veilmind",
+			"part": 3,
+			"title": "An Apology, Unsold",
+			"author": "A mask-seller",
+			"role": "name withheld, then mislaid",
+			"when": "after the Sundering",
+			"text": "I sell masks. One hook on my stall is always empty, and customers ask what used to hang there. I tell them the truth: I don't know. I did it to myself. We all did, afterwards. Only the Whisper kept it.\n\nBut hands remember. Mine keep setting out a second cup. A blue one. I don't own a blue one.\n\nIf you have come through the crack and you are reading this, and you feel that you know the way to somewhere you have never been: go there. Follow it. Don't let anyone sell you a reason to stop."
+		},
+		{
+			"id": "verdant_wardens_1",
+			"guild": "verdant_wardens",
+			"part": 1,
+			"title": "The Shepherd Who Sat Down",
+			"author": "Liesl Orrin",
+			"role": "night-shepherd, eastern ropes",
+			"when": "the first watch",
+			"text": "The first Warden was not brave. My grandmother was firm about this. Wolves came for the flock, and everyone else ran. She was too tired to run. She sat down among the sheep and said, \"I am awake. That's all. I'm just awake.\"\n\nThe wolves waited all night for her to stop being awake. At dawn they went home.\n\nPeople want it to be a story about courage. It is a story about staying up. You'd be surprised how much evil in this world is only waiting for you to nod off."
+		},
+		{
+			"id": "verdant_wardens_2",
+			"guild": "verdant_wardens",
+			"part": 2,
+			"title": "What We Planted, and On What",
+			"author": "Liesl Orrin",
+			"role": "night-shepherd, eastern ropes",
+			"when": "after the ash cooled",
+			"text": "This is not what we tell visitors.\n\nMy grandmother helped to plant the grove. The other guilds came with saplings and long faces and called it a memorial. She was put to digging the middle. She struck wood. Good wood, worked and polished: the edge of a table.\n\nAround it were chairs, tipped over, scorched. She counted ten. Nine were carved with banners. The tenth was plain, and the arms were worn smooth, the way arms go when someone has sat there every day for years.\n\n\"Always empty,\" the men said. She put the earth back. She never sang to anyone but that chair."
+		},
+		{
+			"id": "verdant_wardens_3",
+			"guild": "verdant_wardens",
+			"part": 3,
+			"title": "The High Part",
+			"author": "Liesl Orrin",
+			"role": "night-shepherd, eastern ropes",
+			"when": "a night like this one",
+			"text": "The Titan stirs when the wind drops, so we sing. It goes up where you'd expect it to come down:\n\n*...set the table, lay one more.*\n*...someone's coming with the bread.*\n\nLast night someone answered from over the border, low, with a drum. She had the lines that go *between*. I sang ours and she sang hers, and the Titan let out a breath and lay as still as a table.\n\nGrandmother always said it was a lullaby. It isn't. It is what you sing while you're waiting for somebody to come home to supper."
+		},
+		{
+			"id": "quickgene_lab_1",
+			"guild": "quickgene_lab",
+			"part": 1,
+			"title": "The Patient Goose",
+			"author": "Philippa Dace",
+			"role": "ward nurse, small mammals and miscellaneous",
+			"when": "how the wards began",
+			"text": "A farmer brought our founder an egg that had gone cold. She had no idea what to do, so she put it under her coat and went on with her day. Eleven days. She gave two lectures and attended a funeral.\n\nWhat hatched was not quite a goose. It had opinions. It lived for thirty years and bit two mayors.\n\nWe have a great deal of glass and brass now, and very long words. But the first rule on the wall is still hers, and I make all the new ones read it aloud: *Keep it warm. Find out what it is later.*"
+		},
+		{
+			"id": "quickgene_lab_2",
+			"guild": "quickgene_lab",
+			"part": 2,
+			"title": "Specimen for a Vacancy",
+			"author": "Philippa Dace",
+			"role": "ward nurse, small mammals and miscellaneous",
+			"when": "the lean years",
+			"text": "The order from upstairs reads: *Required, one individual, able to represent everybody.*\n\nI asked what had happened to the last one. They said that there had never been a last one. Then why, I said, does the chair measurement on this form allow for a cushion?\n\nWe have used something from every beast in the city. It has every voice there is. This morning it woke up and tried them all, one after another, looking at me. Then it stopped, as if there were one more it couldn't find. It put its head in my lap. All of its heads."
+		},
+		{
+			"id": "quickgene_lab_3",
+			"guild": "quickgene_lab",
+			"part": 3,
+			"title": "Things the Chimera Likes",
+			"author": "Philippa Dace",
+			"role": "ward nurse, small mammals and miscellaneous",
+			"when": "after the Sundering",
+			"text": "For whoever has the ward after me.\n\nIt likes: rain on glass. Being told what day it is. Boiled eggs (I know). It does not like the council bell.\n\nIt is not a weapon, whatever they paint on the door. It is a child that was asked to be ten thousand people, and it thinks it failed.\n\nOnce, a baker's cart went by outside, and it went completely quiet. All the voices. Then it made a new one, small and clear, that I had never heard. It said: \"Room for one more?\" I have written to nine guilds to ask whose voice that is."
+		}
+	],
+	"closing": {
+		"title": "The Tenth Cup",
+		"author": "No name",
+		"role": "folded small, at the bottom of your own pack",
+		"when": "you do not remember writing this",
+		"requires_all": true,
+		"text": "If you are reading this, it worked, or it half worked, and you have come home the long way.\n\nThey will tell you that the chair was always empty. Be kind about it. They paid a great deal to believe it. Ask them instead about small things: who brought the bread, whose cup it was, why the song stops in the middle. They will each have one piece, and they will each be a little ashamed of it. That is how you will know that it's real.\n\nThe tenth seat was never one person. It was whoever came in off the street and sat down. Some weeks that was the midwife. Often it was me, because I am up early.\n\nSo there is no use looking for the one it belongs to. Bank the ember. Set the table. Lay one more.\n\nIt is your own handwriting. There is flour in the fold."
+	}
+}
