@@ -145,11 +145,11 @@ func start_title_camera() -> void:
 
 func _place_title_cam() -> void:
 	var a := _title_t / TITLE_ORBIT * TAU
-	var r := 120.0
-	var pos := Vector3(sin(a) * r, 0, cos(a) * r)
-	pos.y = maxf(GameData.height(pos.x, pos.z), GameData.height(0, 0)) + 30.0
+	var r := 38.0 + sin(a * 2.0) * 6.0
+	var pos := Vector3(sin(a) * r, 0, cos(a) * r - 6.0)
+	pos.y = maxf(GameData.height(pos.x, pos.z), GameData.height(0, 0)) + 9.0 + sin(a * 3.0) * 2.0
 	title_cam.global_position = pos
-	title_cam.look_at(Vector3(0, GameData.height(0, 0) + 6.0, 0), Vector3.UP)
+	title_cam.look_at(Vector3(0, GameData.height(0, 0) + 4.5, -6.0), Vector3.UP)
 
 
 func stop_title_camera() -> void:
@@ -508,63 +508,13 @@ func _setup_terrain_addons() -> void:
 
 # ------------------------------------------------------------------ plaza + guild sites
 
+var plaza: Node3D = null
+
+
 func _build_plaza() -> void:
-	var stone := StandardMaterial3D.new()
-	stone.albedo_color = Color(0.7, 0.68, 0.62)
-	var water := StandardMaterial3D.new()
-	water.albedo_color = Color(0.2, 0.45, 0.7, 0.8)
-	water.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	water.metallic = 0.3
-	water.roughness = 0.05
-	var y := GameData.height(0, 0)
-	var basin := StaticBody3D.new()
-	var bm := CylinderMesh.new()
-	bm.top_radius = 6.0; bm.bottom_radius = 6.5; bm.height = 1.0
-	var bmi := MeshInstance3D.new()
-	bmi.mesh = bm
-	bmi.material_override = stone
-	basin.add_child(bmi)
-	var wm := CylinderMesh.new()
-	wm.top_radius = 5.5; wm.bottom_radius = 5.5; wm.height = 0.2
-	var wmi := MeshInstance3D.new()
-	wmi.mesh = wm
-	wmi.material_override = water
-	wmi.position.y = 0.45
-	basin.add_child(wmi)
-	var cs := CollisionShape3D.new()
-	var cyl := CylinderShape3D.new()
-	cyl.radius = 6.3; cyl.height = 1.0
-	cs.shape = cyl
-	basin.add_child(cs)
-	basin.position = Vector3(0, y + 0.3, -6)
-	add_child(basin)
-	# Ten waystones around the plaza, each pointing to its guild.
-	for i in GameData.DISTRICT_COUNT:
-		var g: Dictionary = GameData.guilds[i]
-		var dir := GameData.district_center(i, 1.0)
-		dir.y = 0
-		dir = dir.normalized()
-		var p := dir * 60.0
-		var ws := MeshInstance3D.new()
-		var pm := PrismMesh.new()
-		pm.size = Vector3(1.2, 4.5, 1.2)
-		ws.mesh = pm
-		var m := StandardMaterial3D.new()
-		var t: Array = g["tint"]
-		m.albedo_color = Color(t[0], t[1], t[2])
-		m.emission_enabled = true
-		m.emission = Color(t[0], t[1], t[2]) * 0.6
-		ws.material_override = m
-		ws.position = Vector3(p.x, GameData.height(p.x, p.z) + 2.25, p.z)
-		add_child(ws)
-		var l := Label3D.new()
-		l.text = g["name"] + "\n" + g["biome"]
-		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		l.font_size = 48
-		l.pixel_size = 0.006
-		l.outline_size = 10
-		l.position = ws.position + Vector3.UP * 3.4
-		add_child(l)
+	plaza = preload("res://scripts/world/plaza_dressing.gd").new()
+	add_child(plaza)
+	plaza.build(streamer)
 
 
 func _place_guild_sites() -> void:
