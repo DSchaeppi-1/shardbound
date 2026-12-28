@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 301/301 smoke checks (307/307 on voxel build).
+**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 305/305 smoke checks (311/311 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "301 passed, 0 failed" (307 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "305 passed, 0 failed" (311 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "307 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "311 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -131,7 +131,7 @@ itself to summon, cast and protect (the plane-of-guilds half). Original names on
 
 ### M12 — Danger & mystery (added S29)
 - [x] Ruins & memory shards: 2 overgrown colonnade ruins per district (`ruin_site.gd`), each with a floating shard; E reads one page of an original 20-page story of the Accord (`data/lore.json`) into the journal (J), +150 XP +30 mana; compass "?" within 300 m; saved. 3 smoke checks, tour shot `ruin`
-- [ ] Night hunters: after dark, predator packs roam outside cities and the plaza and hunt the player (more aggressive, glowing eyes)
+- [x] Night hunters: after dark, predator packs roam outside cities and the plaza and hunt the player (more aggressive, glowing eyes) (S29: `scripts/creatures/night_hunt.gd`: night_level > 0.6, every 150 s one pack of 2+ local carnivores at +3 levels with burning red eyes spawns 48 m out and chases you; dissolves at dawn; cities, plaza and Undercroft are safe. 4 smoke checks. Eyes not eyeballed)
 - [ ] Mana crystals & draughts: harvestable mana crystal nodes; brew Mana Draughts at the campfire (X drinks when low)
 - [ ] Element-touched breeding: babies bred next to a full ley spring inherit that element (glow, stat bonus)
 - [ ] Spell VFX upgrade: per-element projectile trails, impact decals and a casting circle at the hands

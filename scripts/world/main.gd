@@ -70,6 +70,10 @@ func _ready() -> void:
 	add_child(grass)
 	citizens = preload("res://scripts/world/citizens.gd").new()
 	add_child(citizens)
+	night_hunt = preload("res://scripts/creatures/night_hunt.gd").new()
+	night_hunt.name = "NightHunt"
+	night_hunt.main = self
+	add_child(night_hunt)
 	coop = preload("res://scripts/net/coop.gd").new()
 	coop.name = "Coop"
 	coop.world = self
@@ -519,6 +523,7 @@ func _setup_terrain_addons() -> void:
 
 var plaza: Node3D = null
 var citizens: Node3D = null
+var night_hunt: Node = null
 var far_terrain: MeshInstance3D = null
 
 
