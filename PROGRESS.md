@@ -158,6 +158,16 @@ itself to summon, cast and protect (the plane-of-guilds half). Original names on
 - [x] Boot time: move procedural audio synthesis (ambience, night layers, creature calls) onto worker threads (S31: measured `Sound._build_all` at 1.13 s on the cloud CPU; the 11 long loops (6 ambience + 5 night, ~0.8 s) now build in one WorkerThreadPool task and join `streams` in `Sound._process` (recordings in assets/audio still win); `set_ambience` before then is remembered and applied on arrival; creature-call pitch jitter no longer touches the synth RNG; tests / tour / bench call `Sound.wait_loops()`; shutdown waits for the task. Short SFX (~0.33 s) stay synchronous - they are needed on the first click. 1 smoke check)
 - [x] Fur shells for furry creatures (shell texturing in a shader, quality >= 2) (S31: `assets/shaders/fur_shell.gdshader` - 5 shells chained as next_pass on the body material, pushed out along the normal with a slight droop, strands = UV cells with random height tapering to a point, dark roots, collapsed beyond 28 m; `fur` (m) in creatures.json: Vault Hound 0.045, Mosshulk 0.07 (moss coat), Spire Griffon 0.03; `CreatureBody.add_fur`, tint follows `set_tint`. 1 smoke check; tour shot `fur`. Not benchmarked: each furred part draws 6x within 28 m)
 
+### Session plan S33 (owner-requested 4 h block, 2026-12-28 19:20-23:20 UTC)
+Order is by value; each step = implement, smoke both builds, Vulkan screenshot for anything visual, tick, log line, commit + push. Never run a smoke beside a render. Re-bench at the halfway mark.
+1. M19 district props + ground materials (data-driven `data/district_props.json`, scattered by the streamer per guild) - ~60 min
+2. M18 perf fix: city buildings / architecture in their own chunk stage; bench twice, update docs/perf.md - ~40 min
+3. Bespoke VFX for the 20 guild spells (per-kind shapes in each spell's colour) - ~45 min
+4. Wear a guild's outfit: the player can don the outfit of a guild they've earned (reputation 30) - ~20 min
+5. README gallery refresh + "what's new" (S31-S33 shots) - ~20 min
+6. M18 weather you can see coming (rain curtains / dark cloud banks before a front) - ~40 min, if time remains
+If a step overruns by more than 50 %, ship what works (tests green), note the rest in PROGRESS and move on.
+
 ### M15 — Story & guild identity (follow `docs/GUILDS.md`)
 Read `docs/GUILDS.md` (and `docs/LORE.md` for any story text) before adding any guild, creature, spell, building or quest content: it holds the main story, one shape rule per guild and what to avoid.
 - [x] Guardians' last words: `guardian_truths` in lore.json, shown by `hud.show_guardian_truth` on `boss_defeated`; journal section derived from `bosses_defeated` (no new save field). 3 smoke checks, tour shot `guardian_truth`
