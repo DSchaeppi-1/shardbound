@@ -18,6 +18,8 @@ var cam_pivot: Node3D
 var spring: SpringArm3D
 var camera: Camera3D
 var model: Node3D
+var body: Node3D                    # riftwalker_body.gd rig inside model
+const RIFTWALKER_BODY := preload("res://scripts/player/riftwalker_body.gd")
 var builder: Node
 var combat_target: Node3D = null
 var riding: Creature = null
@@ -80,26 +82,11 @@ func _build_model() -> void:
 	add_child(model)
 	var w := GameState.walker()
 	var c: Array = w.get("color", [0.8, 0.8, 0.8])
-	var cloak := StandardMaterial3D.new()
-	cloak.albedo_color = Color(c[0], c[1], c[2])
-	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color(0.85, 0.7, 0.58)
-	var bodym := CapsuleMesh.new()
-	bodym.radius = 0.35
-	bodym.height = 1.3
-	var b := MeshInstance3D.new()
-	b.mesh = bodym
-	b.material_override = cloak
-	b.position.y = 0.85
-	model.add_child(b)
-	var headm := SphereMesh.new()
-	headm.radius = 0.22
-	headm.height = 0.44
-	var h := MeshInstance3D.new()
-	h.mesh = headm
-	h.material_override = skin
-	h.position.y = 1.65
-	model.add_child(h)
+	body = RIFTWALKER_BODY.new()
+	body.name = "Body"
+	model.add_child(body)
+	body.build(Color(c[0], c[1], c[2]))
+	body.set_held(GameState.equipped)
 	# A glowing spark marks every Riftwalker.
 	var spark := OmniLight3D.new()
 	spark.light_color = Color(c[0], c[1], c[2])
@@ -175,7 +162,9 @@ func _physics_process(dt: float) -> void:
 	var fall_speed := -velocity.y
 	var was_floor := is_on_floor()
 	move_and_slide()
-	_footsteps(dt, Vector2(velocity.x, velocity.z).length(), was_floor, fall_speed)
+	var ground_speed := Vector2(velocity.x, velocity.z).length()
+	_footsteps(dt, ground_speed, was_floor, fall_speed)
+	_animate_body(dt, ground_speed, was_floor, fall_speed)
 	if in_undercroft:
 		var uc := get_tree().get_first_node_in_group("undercroft")
 		if uc and global_position.y < uc.base.y - 100.0:
@@ -226,6 +215,7 @@ func _drive_mount(dir: Vector3, dt: float) -> void:
 	var seat := 1.9 * float(riding.def.get("size", 1.0))
 	global_position = riding.global_position + Vector3.UP * seat
 	model.rotation.y = riding.rotation.y
+	_animate_body(dt, 0.0, true, 0.0)
 	velocity = Vector3.ZERO
 
 
@@ -412,10 +402,24 @@ func _ray(dist: float) -> Dictionary:
 	return get_world_3d().direct_space_state.intersect_ray(q)
 
 
+## Pose the rig: gait from ground speed, landing squash, held tool.
+func _animate_body(dt: float, ground_speed: float, was_floor: bool, fall_speed: float) -> void:
+	if body == null:
+		return
+	body.riding = riding != null
+	body.set_held(GameState.equipped)
+	var on_floor := is_on_floor() or riding != null
+	if on_floor and not was_floor and fall_speed > 4.0:
+		body.land(fall_speed / 20.0)
+	body.animate(dt, ground_speed, on_floor, velocity.y)
+
+
 func attack() -> void:
 	if _attack_cd > 0.0:
 		return
 	_attack_cd = 0.55
+	if body:
+		body.swing()
 	var tool: Dictionary = GameData.items.get(GameState.equipped, {})
 	var dmg := float(tool.get("damage", 5)) * GameState.walker_bonus("damage") * (1.0 + GameState.level * 0.02)
 	var torp := float(tool.get("torpor", 8 if GameState.equipped == "" else 0))
@@ -543,6 +547,8 @@ func cast_q() -> void:
 	if q.is_empty() or _q_cd > 0.0:
 		return
 	_q_cd = float(q.get("cooldown", 3.0))
+	if body:
+		body.cast()
 	var hit := _ray(60.0)
 	var pos: Vector3 = hit.get("position", camera.global_position + _forward() * 40.0)
 	FX.projectile(q.get("fx", "hit"), global_position + Vector3.UP * 1.4 + _forward() * 0.8, pos)
@@ -558,6 +564,8 @@ func cast_f() -> void:
 	if f.is_empty() or _f_cd > 0.0:
 		return
 	_f_cd = float(f.get("cooldown", 60.0))
+	if body:
+		body.cast()
 	FX.play(f.get("fx", "hit"), global_position + Vector3.UP, 4.0)
 	Events.say(f.get("name", "Ultimate") + "!")
 	if f.has("heal"):

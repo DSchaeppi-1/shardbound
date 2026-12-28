@@ -160,7 +160,12 @@ func _process(dt: float) -> void:
 	for id in avatars:
 		var a: Node3D = avatars[id]
 		if is_instance_valid(a):
-			a.global_position = a.global_position.lerp(a.get_meta("goal", a.global_position), clampf(dt * 12.0, 0.0, 1.0))
+			var before := a.global_position
+			a.global_position = before.lerp(a.get_meta("goal", before), clampf(dt * 12.0, 0.0, 1.0))
+			var rig: Node = a.get_node_or_null("Body")
+			if rig and dt > 0.0:
+				var mv := a.global_position - before
+				rig.animate(dt, Vector2(mv.x, mv.z).length() / dt, absf(mv.y) / dt < 3.0, mv.y / dt)
 
 
 func send_pose(pos: Vector3, yaw: float) -> void:
@@ -186,18 +191,10 @@ func _make_avatar(who: String) -> Node3D:
 	var a := Node3D.new()
 	a.name = "CoopAvatar"
 	a.add_to_group("coop_avatar")
-	var mi := MeshInstance3D.new()
-	var cap := CapsuleMesh.new()
-	cap.radius = 0.4
-	cap.height = 1.8
-	mi.mesh = cap
-	mi.position.y = 0.9
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.35, 0.7, 1.0)
-	m.emission_enabled = true
-	m.emission = Color(0.1, 0.3, 0.6)
-	mi.material_override = m
-	a.add_child(mi)
+	var rig: Node3D = preload("res://scripts/player/riftwalker_body.gd").new()
+	rig.name = "Body"
+	a.add_child(rig)
+	rig.build(Color(0.35, 0.7, 1.0))     # allies wear blue
 	var l := Label3D.new()
 	l.text = who
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED

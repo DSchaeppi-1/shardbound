@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M8 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 224/224 smoke checks (230/230 on voxel build).
+**Status:** M1, M4-M8 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 231/231 smoke checks (237/237 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "224 passed, 0 failed" (230 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "231 passed, 0 failed" (237 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "230 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "237 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -104,7 +104,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [x] Visual QA backlog: once screenshots work, shoot `river`, a creature on a slope (feet), the boss intro and the footstep puffs, and tune (S28: new tour shots `creatures_lineup`, `city_night`, `boss_intro`; river looks right; boss intro card moved below the boss bar and the tour now waits on intro time, not frames. Not yet eyeballed: footstep puffs, feet on a slope; ember drake wings read as a flat plank — revisit in Player/creature model work)
 - [x] Day/night life: shared city window material glows 0.12 -> 2.4 with the night; 3 street lamps per city chunk on the edge street (emissive heads, one short-range distance-faded OmniLight each, on only at night); campfire/forge lights 1.2 by day -> 3.2 at night (`station_light` group); moonlight replaces the near-black night sun (cool blue, energy >= 0.14). Driven by `main._night_lights()` (group updates 2x/s). Not yet eyeballed (llvmpipe crash)
 - [x] Creature variety: `extras` per species in creatures.json (horns, horn, antlers, frill, crest, mane, tail_club, tail_spikes, wing_tips) built by `creature_body.add_extras()` in the accent material - 12 distinct silhouettes over 13 species; mutated creatures' accents glow faintly (hue by mutation count, `mutation_glow`) on top of the existing hue shift. Not yet eyeballed (llvmpipe crash) - add to the visual QA backlog
-- [ ] Player model upgrade: articulated procedural Riftwalker (head, torso, arms, legs) with walk/run/jump/attack animation instead of the capsule
+- [x] Player model upgrade: articulated procedural Riftwalker (head, torso, arms, legs) with walk/run/jump/attack animation instead of the capsule (S28: `scripts/player/riftwalker_body.gd` - hips/spine/hooded head, two-segment arms and legs, cape, belt, boots, chest sigil; gait from ground speed, run lean, jump tuck, landing squash, overhead attack slash, two-hand cast, riding seat; equipped tool in the hand from items.json `held`; co-op avatars use the same rig in blue. 7 smoke checks, tour shot `player_model`)
 - [ ] Menus: animated title screen (slow camera over the Plaza), pause menu with resume/settings/save/quit, save slot picker
 - [ ] Hit reactions: creatures stagger / knockback on heavy hits, flinch animation, armour-break sparks on bosses
 - [ ] Audio mix: music layer (procedural ambient pads per district that swell in combat), ducking under stings, reverb in the Undercroft
@@ -140,5 +140,5 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - **S24 (2026-12-27):** both builds green; M8 co-op tames part 2 (6 new smoke checks). Owner matching is by display name (Riftwalker name) - two players with the same Riftwalker would share; a real account id would fix that later. M8 staged streaming (1 new smoke check): city walk now 0 frames over budget.
 - **S26 (2026-12-27):** both builds green; M8 rivers (6 new smoke checks). Screenshots crashed again (llvmpipe Illegal instruction). City walk bench: 1 frame over budget (21.9 ms) vs 0 last run - re-measure; may be noise or the river lookup in height().
 - **S27 (2026-12-27, owner-requested extra run):** both builds green; llvmpipe still crashes. M8 creature legs + boss intros (8 new smoke checks). M8 complete; added M9 (feel & finish). Hardened the boss hazard check (1 failure in 3 voxel runs: earlier attacks could drain the player to a respawn, which refills health). M9 day/night life (5 new smoke checks), creature variety (3 new smoke checks).
-- **S28 (2026-12-28, scheduled):** both builds green (224 / 230); screenshots worked again. M9 Visual QA backlog: 3 new tour shots, boss name card placement fix, 4 screenshots added to docs/screenshots.
-- **Next session starts at:** M9 "Player model upgrade" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
+- **S28 (2026-12-28, scheduled):** both builds green (224 / 230); screenshots worked again. M9 Visual QA backlog: 3 new tour shots, boss name card placement fix, 4 screenshots added to docs/screenshots. M9 Player model upgrade (7 new smoke checks; 231 / 237).
+- **Next session starts at:** M9 "Menus" (rest of M3 is blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects). Previously: M2 first unchecked item. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).
