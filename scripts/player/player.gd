@@ -350,7 +350,68 @@ func _district_check() -> void:
 		Events.district_entered.emit(g)
 
 
+var relic: MeshInstance3D = null
+var _relic_id := ""
+var _relic_t := 0.0
+
+
+## The worn artifact floats and circles at the shoulder (shape / colour from artifacts.json).
+func _update_relic(dt: float) -> void:
+	if GameState.equipped_artifact != _relic_id:
+		_relic_id = GameState.equipped_artifact
+		if relic:
+			relic.queue_free()
+			relic = null
+		if _relic_id != "":
+			var d: Dictionary = GameState.artifact_defs().get(_relic_id, {})
+			var c: Array = d.get("color", [1.0, 0.9, 0.6])
+			var col := Color(c[0], c[1], c[2])
+			var mesh: Mesh
+			match str(d.get("shape", "prism")):
+				"sphere":
+					var sm := SphereMesh.new()
+					sm.radius = 0.09
+					sm.height = 0.18
+					mesh = sm
+				"torus":
+					var tm := TorusMesh.new()
+					tm.inner_radius = 0.06
+					tm.outer_radius = 0.11
+					mesh = tm
+				"box":
+					var bm := BoxMesh.new()
+					bm.size = Vector3(0.13, 0.13, 0.13)
+					mesh = bm
+				_:
+					var pm := PrismMesh.new()
+					pm.size = Vector3(0.12, 0.2, 0.12)
+					mesh = pm
+			var m := StandardMaterial3D.new()
+			m.albedo_color = col
+			m.emission_enabled = true
+			m.emission = col
+			m.emission_energy_multiplier = 2.5
+			m.metallic = 0.6
+			m.roughness = 0.2
+			relic = MeshInstance3D.new()
+			relic.name = "Relic"
+			relic.mesh = mesh
+			relic.material_override = m
+			relic.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			var gl := OmniLight3D.new()
+			gl.light_color = col
+			gl.light_energy = 0.5
+			gl.omni_range = 2.0
+			relic.add_child(gl)
+			add_child(relic)
+	if relic:
+		_relic_t += dt
+		relic.position = Vector3(cos(_relic_t * 1.3) * 0.55, 1.75 + sin(_relic_t * 2.1) * 0.08, sin(_relic_t * 1.3) * 0.55)
+		relic.rotation = Vector3(_relic_t * 0.7, _relic_t * 1.6, 0)
+
+
 func _process(_dt: float) -> void:
+	_update_relic(_dt)
 	if builder.active:
 		return
 	if Input.is_action_just_pressed("attack") and mouse_captured:

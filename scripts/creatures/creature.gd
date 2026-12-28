@@ -453,6 +453,8 @@ func _desired_velocity() -> Vector3:
 		State.STAY:
 			if target:
 				return _attack_or_chase(spd)
+			if guard_post != Vector3.INF and global_position.distance_to(guard_post) > 2.0:
+				return _toward(guard_post, spd * 0.6, 1.0)
 	return Vector3.ZERO
 
 
@@ -840,7 +842,45 @@ func toggle_follow() -> void:
 			_coop().send_command(net_id, "follow")
 		return
 	state = State.STAY if state == State.FOLLOW else State.FOLLOW
+	if state == State.STAY:
+		guard_post = global_position
 	_update_label()
+
+
+# ------------------------------------------------------------------ guarding
+
+const GUARD_RADIUS := 18.0
+var guard_post := Vector3.INF      # where a Stay tame stands watch
+
+
+func _is_hostile(c: Node) -> bool:
+	var cr := c as Creature
+	if cr == null or cr == self or cr.tamed or cr.state == State.DEAD or cr.state == State.UNCONSCIOUS:
+		return false
+	return cr.state == State.CHASE or cr.has_meta("raider") or cr.has_meta("incursion") or cr.has_meta("night_hunter")
+
+
+## Stay tames guard their post: engage hostiles that come within GUARD_RADIUS
+## of it, never chase further than 1.6x that, then walk back.
+func bt_guard_post(r) -> bool:
+	if state != State.STAY:
+		return false
+	if guard_post == Vector3.INF:
+		guard_post = global_position
+	var radius := float(r) if r != null else GUARD_RADIUS
+	if target and is_instance_valid(target) and target.global_position.distance_to(guard_post) > radius * 1.6:
+		target = null
+	if target == null:
+		var best: Node3D = null
+		var bd := radius
+		for n in get_tree().get_nodes_in_group("creature"):
+			if _is_hostile(n):
+				var d: float = (n as Node3D).global_position.distance_to(guard_post)
+				if d < bd:
+					bd = d
+					best = n
+		target = best
+	return target != null
 
 
 func toggle_breeding() -> void:
@@ -1050,7 +1090,7 @@ func to_save() -> Dictionary:
 	return {"species": species_id, "level": level, "points": points, "mutations": mutations,
 		"color_shift": color_shift, "male": male, "nickname": nickname, "hp": hp, "tamed": tamed,
 		"maturity": maturity, "owner_name": owner_name, "food": food, "saddled": saddled, "mount_stamina": mount_stamina, "inventory": inventory, "state": state, "breeding": breeding_enabled,
-		"element_touch": element_touch, "pos": [global_position.x, global_position.y, global_position.z]}
+		"element_touch": element_touch, "guard_post": [guard_post.x, guard_post.y, guard_post.z] if guard_post != Vector3.INF else [], "pos": [global_position.x, global_position.y, global_position.z]}
 
 
 func _apply_save(d: Dictionary) -> void:
@@ -1070,5 +1110,8 @@ func _apply_save(d: Dictionary) -> void:
 		inventory[k] = int(d["inventory"][k])
 	breeding_enabled = bool(d.get("breeding", false))
 	element_touch = str(d.get("element_touch", ""))
+	var gp: Array = d.get("guard_post", [])
+	if gp.size() == 3:
+		guard_post = Vector3(gp[0], gp[1], gp[2])
 	if tamed:
 		state = State.STAY if int(d.get("state", State.FOLLOW)) == State.STAY else State.FOLLOW
