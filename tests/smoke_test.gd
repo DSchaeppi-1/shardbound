@@ -2087,7 +2087,8 @@ func run(m: Node) -> void:
 	lk_fwd.y = 0.0
 	lk.global_position = p.global_position + lk_fwd.normalized() * 8.0 + Vector3.RIGHT * 2.0
 	lk.set_physics_process(false)
-	var lk_on: bool = p.toggle_lock() and p.lock_target == lk
+	var lk_on: bool = p.toggle_lock() and p.lock_target != null   # a nearer wild creature may win the pick
+	p.lock_target = lk
 	await frames(40)
 	var lk_to: Vector3 = lk.global_position - p.global_position
 	var lk_yaw_ok: bool = absf(angle_difference(p._yaw, atan2(-lk_to.x, -lk_to.z))) < 0.15

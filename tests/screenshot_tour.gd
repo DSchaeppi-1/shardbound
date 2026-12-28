@@ -416,7 +416,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		var ids := ["ridgeback_saurid", "ember_drake", "cogbeetle", "vault_hound", "sporeback", "thunder_strider"]
 		var shot_name := "skins"
 		if only.split(",").has("roster"):
-			ids = ["snare_stag", "slag_tortoise", "crane_spider", "bell_ewe", "patchling", "echo_eel"]
+			ids = ["snare_stag", "slag_tortoise", "crane_spider", "mourning_toad", "sporeback", "echo_eel"]
 			shot_name = "roster"
 		for k in ids.size():
 			var kcr := Creature.new()
