@@ -18,9 +18,10 @@ uniform vec3 frame_col : source_color = vec3(0.86, 0.82, 0.74);
 instance uniform vec3 size = vec3(10.0, 10.0, 10.0);
 instance uniform vec3 tint : source_color = vec3(0.8, 0.75, 0.7);
 instance uniform float seed = 0.0;
-// 1 = Azure Concord walls: tall slit windows between vertical ribs, no ledges,
-// pale light (scripts/world/architecture.gd).
-instance uniform float slits = 0.0;
+// Guild wall styles (data/architecture.json "facade"): 0 generic, 1 Azure Concord
+// (tall slit windows between vertical ribs, pale light), 2 Skyforge (riveted
+// copper plates, ribbon windows lit by furnaces).
+instance uniform float mode = 0.0;
 uniform vec3 slit_glow : source_color = vec3(0.61, 0.77, 1.0);
 
 varying vec3 lp;
@@ -43,7 +44,7 @@ void fragment() {
 	float facade_w = side_x ? size.z : size.x;
 	// Plaster: world-space planar mapping on the facade plane.
 	vec2 tuv = vec2(side_x ? wp.z : wp.x, wp.y) * 0.22;
-	if (slits > 0.5) tuv = vec2(u, y) * 0.22;      // these buildings are rotated: stay in local space
+	if (mode > 0.5) tuv = vec2(u, y) * 0.22;      // these buildings are rotated: stay in local space
 	vec3 plaster = texture(wall_albedo, tuv).rgb;
 	vec3 nmap = texture(wall_normal, tuv).rgb;
 	vec3 wall = plaster * tint * 1.25;
@@ -57,7 +58,65 @@ void fragment() {
 		ALBEDO = plaster * tint * 0.7;
 		ROUGHNESS = 0.95;
 		NORMAL_MAP = nmap;
-	} else if (slits > 0.5) {
+	} else if (mode > 1.5) {
+		// Plates 1.6 x 1.17 m, staggered like brickwork, each hammered its own shade.
+		vec2 g = vec2(u / 1.6, y / (floor_h / 3.0));
+		g.x += 0.5 * mod(floor(g.y), 2.0);
+		vec2 id = floor(g);
+		vec2 f = fract(g);
+		float pr = hash(id + seed);
+		float grain = dot(plaster, vec3(0.33));
+		wall = tint * (0.62 + 0.4 * pr) * (0.7 + 0.6 * grain);
+		// Weathering: verdigris on some plates, soot rising from the street.
+		wall = mix(wall, vec3(0.16, 0.36, 0.33), step(0.86, pr) * 0.45);
+		rough = 0.5 + 0.2 * grain;
+		metal = 0.45;
+		nmap = vec3(0.5, 0.5, 1.0);
+		vec2 e = min(f, 1.0 - f) * vec2(1.6, floor_h / 3.0);      // metres to the seam
+		if (min(e.x, e.y) < 0.025) {
+			wall *= 0.35;
+		} else {
+			vec2 rv = vec2(fract(u / 0.2) - 0.5, fract(y / 0.195) - 0.5) * 0.2;
+			bool near_seam = (e.x > 0.05 && e.x < 0.13) || (e.y > 0.05 && e.y < 0.13);
+			if (near_seam && length(rv) < 0.035) wall *= 1.45;
+		}
+		// Ribbon windows: one 2.8 m bay per opening, some plated over.
+		float bays = max(1.0, round((facade_w - 0.8) / 2.8));
+		float bw = (facade_w - 0.8) / bays;
+		float uu = u - 0.4;
+		float bay = floor(uu / bw);
+		float fu = fract(uu / bw);
+		float yy = size.y - 0.5 - y;
+		float fl = floor(yy / floor_h);
+		float fy = 1.0 - fract(yy / floor_h);
+		float rnd = hash(vec2(bay + seed * 17.0, fl + seed * 3.0 + (side_x ? 50.0 : 0.0)));
+		bool in_win = uu > 0.0 && uu < facade_w - 0.8 && yy > 0.0 && size.y - 0.5 - (fl + 0.64) * floor_h > 1.0 && rnd > 0.25
+			&& fu > 0.1 && fu < 0.9 && fy > 0.36 && fy < 0.8;
+		if (in_win) {
+			vec2 w = vec2((fu - 0.1) / 0.8, (fy - 0.36) / 0.44);
+			vec2 pane = fract(w * vec2(4.0, 2.0));
+			bool bar = pane.x < 0.08 || pane.x > 0.92 || pane.y < 0.09 || pane.y > 0.91;
+			if (bar) {
+				wall = vec3(0.10, 0.15, 0.19);
+				rough = 0.45;
+			} else {
+				wall = glass_day * 0.8;
+				rough = 0.12;
+				metal = 0.4;
+				// Furnace light, strongest low in the opening; some burn all day.
+				float lit = max(step(rnd, 0.75) * night, step(rnd, 0.42) * 0.35);
+				emit = mix(vec3(1.0, 0.32, 0.08), vec3(1.0, 0.70, 0.35), w.y) * lit * (0.35 + 0.5 * (1.0 - w.y));
+			}
+			ao *= mix(0.6, 1.0, smoothstep(0.0, 0.1, 1.0 - w.y));
+		}
+		ao *= mix(0.5, 1.0, smoothstep(0.0, 2.5, y));
+		ALBEDO = wall * ao;
+		ROUGHNESS = rough;
+		METALLIC = metal;
+		NORMAL_MAP = nmap;
+		EMISSION = emit;
+		AO = ao;
+	} else if (mode > 0.5) {
 		// Chalk marble: keep the plaster's grain, drop its warm cast.
 		wall = vec3(dot(plaster, vec3(0.33))) * tint * 1.6;
 		float bays = max(1.0, round((facade_w - 0.8) / 1.45));

@@ -86,10 +86,10 @@ func _plan_towers() -> void:
 					var d := rng.randf_range(7.0, 14.0)
 					var floors := rng.randi_range(2, 7) if rng.randf() > 0.08 else rng.randi_range(10, 18)
 					var hgt := floors * 3.5
-					if not style.is_empty():     # slim shafts, like the streamed buildings
-						hgt = Architecture.tower_height(style, floors)
-						w *= 0.5
-						d *= 0.5
+					if not style.is_empty():     # same outline as the streamed buildings
+						hgt = Architecture.tower_height(style, floors) * float(style["skyline_height"])
+						w *= float(style["skyline_width"])
+						d *= float(style["skyline_width"])
 					var x := ox + 6.0 + lx * 20.0 + 7.0
 					var z := oz + 6.0 + ly * 20.0 + 7.0
 					var y := GameData.height(x, z) - 1.0 + hgt * 0.5

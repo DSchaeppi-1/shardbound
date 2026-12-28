@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 372/372 smoke checks (378/378 on voxel build).
+**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 375/375 smoke checks (voxel build adds 6; not re-run since 378).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "372 passed, 0 failed" (378 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "375 passed, 0 failed" (6 more on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -164,7 +164,8 @@ Read `docs/GUILDS.md` before adding any guild, creature, spell, building or ques
 - [x] Renames (display names only, ids unchanged so saves load): Gilded Tally, Gillback, Noonfall, Slumber Wave, Dawnstroke
 - [ ] Bridging quests: the blank page (Gilded Tally -> Veilmind), the shared song (Cinderhorde + Verdant Wardens), the ten thousand names (Rotbloom -> citizens)
 - [x] Guild building shapes: **Azure Concord** (`scripts/world/architecture.gd`, style "plumb" in `data/architecture.json`): slim spires with needle roofs and brass plumb lines, public halls with ten niches and nine statues (guild seals; none for the Veilmind, last plinth bare), sundial courts with nine of ten hours marked; `slits` mode in facade.gdshader; far skyline slimmed to match. Buildings reuse the lot rectangles and rng draws of the generic blocks, so scatter and saved bases stay put. 4 smoke checks, tour shots `arch_azure` or one view, e.g. `arch_azure_hall`
-- [ ] Guild building shapes: Skyforge, Gilded Tally, Veilmind, Quickgene (add a style entry + a `match` branch in `architecture.build`)
+- [x] Guild building shapes: **Skyforge Collective** (style "counterweight"): riveted copper works with saw-tooth or sailcloth roofs and weighted lifting doors, cranes that carry a workshop on ropes against an iron weight, casting gantries with a slung crucible. Story clue: every crane's storm horn aims at one point above the guild's altar, where the sky cracked (`sky_crack_height`). Facade shader `mode` 2; skyline width / height per style; 3 smoke checks; tour shots `arch_skyforge` or one view, e.g. `arch_skyforge_crane`. Not built: streets that rise and fall each hour
+- [ ] Guild building shapes: Gilded Tally, Veilmind, Quickgene (add a style entry + a `match` branch in `architecture.build`)
 
 ### M16 — Living world & finish (added S31; scheduled runs work here while owner sessions drive M15)
 - [x] World map (M): full-screen map of the ten districts with explored areas, quest / altar / base markers and the player arrow (S31: `scripts/ui/world_map.gd` via `hud.toggle_world_map()` (M, Esc closes): 256 px terrain image of the whole shard built once on a worker thread from the minimap colours, outside the world radius darkened; soft fog texture over unexplored 80 m cells (`GameState.explored`, marked every 0.5 s within 1 cell, saved as `explored`); district names, The Plaza, markers where explored (altars, envoys `!`, ley springs in their element colour), your structures (clustered) and tames anywhere, player arrow, legend. 1 smoke check; tour shot `world_map`)

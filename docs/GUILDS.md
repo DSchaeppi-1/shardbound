@@ -255,11 +255,12 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - Names that matched or resembled Magic cards were replaced: Sunfall is **Noonfall**, Lull is **Slumber Wave**, Radiant Smite is **Dawnstroke**, and the Sporeback is the **Gillback** (id still `sporeback`).
 - Each guardian speaks its true sentence as it falls, and the journal keeps it (`guardian_truths` in `data/lore.json`).
 - The **Azure Concord** has its own buildings: spires with plumb lines, halls with ten niches and nine statues, and sundial courts (`data/architecture.json`).
+- The **Skyforge Collective** has its own buildings: copper foundries, cranes that balance a workshop against an iron weight, and casting yards. Every crane's storm horn points at the same place in the sky, where it cracked. The rising and falling streets are not built.
 
 **Still to do**
 
 1. **Move the Gilded Tally off "Cathedral-banks and debt spirits"** in `guilds.json`. A suggestion: "Honeycomb counting-halls and living promises". *Cardinal* Dremm could become *Comptroller* Dremm.
 2. **Add the bridging quests.** The strongest three are the blank page (Gilded to Veilmind), the shared song (Cinderhorde and Wardens) and the ten thousand names (Rotbloom to the citizens).
-3. **Give the other city guilds their own building shapes:** Skyforge, Gilded Tally, Veilmind and Quickgene still share box towers.
+3. **Give the other city guilds their own building shapes:** Gilded Tally, Veilmind and Quickgene still share box towers.
 
 Names were checked on 2026-12-28 for exact matches with Magic card names, using Scryfall. That isn't a trademark search or legal advice.
