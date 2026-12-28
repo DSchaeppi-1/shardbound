@@ -2,7 +2,8 @@ extends Node3D
 ## Ambient life (data/ambient.json): per-biome particle sets that follow the
 ## player near the ground (fireflies at night in jungle/swamp, embers in the
 ## badlands, dust motes by day on the Plaza, glowing motes in city streets at
-## night) plus a flock of birds circling overhead. Eased by daylight, thinned
+## night, sunlit dust in the jungle shafts and pollen on the breeze by day)
+## plus a flock of birds circling overhead. Eased by daylight, thinned
 ## by rain, off in the Undercroft.
 
 const DATA := "res://data/ambient.json"
@@ -78,7 +79,8 @@ func _make_set(n: String, s: Dictionary) -> GPUParticles3D:
 	var pm := ParticleProcessMaterial.new()
 	var h: Array = s.get("height", [0.5, 3.0])
 	pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	pm.emission_box_extents = Vector3(26, (float(h[1]) - float(h[0])) * 0.5, 26)
+	var ext := float(s.get("extent", 26.0))    # half-width of the box around the player
+	pm.emission_box_extents = Vector3(ext, (float(h[1]) - float(h[0])) * 0.5, ext)
 	ps.position.y = (float(h[0]) + float(h[1])) * 0.5
 	var sp: Array = s.get("speed", [0.1, 0.3])
 	pm.initial_velocity_min = float(sp[0])
@@ -86,6 +88,9 @@ func _make_set(n: String, s: Dictionary) -> GPUParticles3D:
 	pm.direction = Vector3(0, 1, 0) if s.get("rise", false) else Vector3(1, 0.2, 0)
 	pm.spread = 180.0 if not s.get("rise", false) else 25.0
 	pm.gravity = Vector3(0, 0.25 if s.get("rise", false) else 0.0, 0)
+	if s.has("wind"):     # steady drift (pollen on the breeze)
+		var w: Array = s["wind"]
+		pm.gravity += Vector3(float(w[0]), 0.0, float(w[1]))
 	pm.turbulence_enabled = true
 	pm.turbulence_noise_strength = 1.0
 	pm.turbulence_noise_scale = 3.0
@@ -104,7 +109,12 @@ func _make_set(n: String, s: Dictionary) -> GPUParticles3D:
 	var sz := float(s.get("size", 0.06))
 	mesh.size = Vector2(sz, sz)
 	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	# "lit" sets take real lighting (additive): they sparkle where the sun
+	# reaches - in the canopy shafts - and vanish in shadow, like real dust.
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX if s.get("lit", false) else BaseMaterial3D.SHADING_MODE_UNSHADED
+	if s.get("lit", false):
+		mat.disable_ambient_light = true
+		mat.specular_mode = BaseMaterial3D.SPECULAR_DISABLED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
@@ -115,7 +125,7 @@ func _make_set(n: String, s: Dictionary) -> GPUParticles3D:
 	ps.draw_pass_1 = mesh
 	ps.process_material = pm
 	ps.emitting = false
-	ps.visibility_aabb = AABB(Vector3(-30, -10, -30), Vector3(60, 20, 60))
+	ps.visibility_aabb = AABB(Vector3(-30, -14, -30), Vector3(60, 28, 60))
 	add_child(ps)
 	return ps
 
