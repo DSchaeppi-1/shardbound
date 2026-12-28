@@ -1868,6 +1868,15 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	var amb_keep: String = Sound.ambience_name
+	Sound.set_ambience("swamp")
+	Sound.set_night(1.0)
+	var night_sw: String = Sound.night_name
+	Sound.set_ambience("volcanic")
+	var night_vo: String = Sound.night_name
+	Sound.set_night(0.0)
+	check(night_sw == "night_swamp" and night_vo == "night_volcanic" and Sound.night_name == "" and Sound.streams.has("night_jungle"), "night ambience layer per district (frogs / crickets / embers) fades in after dark")
+	Sound.set_ambience(amb_keep.trim_prefix("amb_"))
 	var wmat: ShaderMaterial = main.streamer.fluid_material("water", {})
 	var wcode: String = wmat.shader.code
 	check(wcode.contains("caustic(") and wcode.contains("band_zone") and wmat.get_shader_parameter("caustic_light") != null, "water shader has shoreline foam bands + caustics driven by daylight")
