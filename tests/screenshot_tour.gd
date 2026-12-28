@@ -215,6 +215,39 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		print("saved summon")
 		if spc:
 			spc.queue_free()
+	# City life: citizens along the street and a ward stone flaring its dome.
+	if only.split(",").has("citizens"):
+		var cpz := GameData.district_center(9, 280.0)
+		cpz.x = floorf(cpz.x / 64.0) * 64.0 + 3.0
+		cpz.y = GameData.height(cpz.x, cpz.z) + 1.0
+		main.streamer.ensure_loaded(cpz)
+		p.global_position = cpz
+		main.citizens.radius_override = 30.0
+		for i in 12:
+			main.citizens.tick(0.05)
+		# Pull the crowd into view along the street ahead.
+		var kk := 0
+		for c in main.citizens.citizens:
+			var zz: float = cpz.z - 6.0 - kk * 3.0
+			c.global_position = Vector3(cpz.x + (kk % 3 - 1) * 1.3, GameData.height(cpz.x, zz), zz)
+			kk += 1
+		var WBS := preload("res://scripts/player/building_system.gd")
+		var wp := cpz + Vector3(6, 0, -14)
+		wp.y = GameData.height(wp.x, wp.z)
+		var wst: Node = WBS.spawn_piece(main, "ward_stone", "stone", Transform3D(Basis(), wp), Vector2i(9980, 9980), 0, "9980,9980,0,wardshot")
+		wst.ward_mana = 200.0
+		wst._ward_glow()
+		p._yaw = 0.0
+		p._pitch = -0.12
+		p.spring.spring_length = 7.0
+		for i in 20:
+			await get_tree().process_frame
+		wst.flare(1.0)
+		for i in 2:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("citizens.png"))
+		print("saved citizens")
+		WBS.remove_piece(wst)
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0
