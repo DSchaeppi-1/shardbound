@@ -97,6 +97,66 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("river.png"))
 		print("saved river")
+	# QA shots: creature lineup (silhouette extras), a city at night, the boss intro.
+	if only == "" or only.split(",").has("creatures_lineup"):
+		var lp := Vector3(0, 0, 70)
+		lp.y = GameData.height(lp.x, lp.z) + 2.0
+		main.streamer.ensure_loaded(lp)
+		p.global_position = lp
+		var ids: Array = GameData.species.keys()
+		var row: Array = []
+		for k in ids.size():
+			var c := Creature.new()
+			c.setup(ids[k], 8)
+			main.spawner.add_child(c)
+			var x := (k - ids.size() * 0.5) * 3.6
+			c.global_position = Vector3(lp.x + x, GameData.height(lp.x + x, lp.z - 14.0) + 0.3, lp.z - 14.0)
+			c.rotation.y = PI * 0.5
+			c.set_physics_process(false)
+			row.append(c)
+		p._yaw = 0.0
+		p._pitch = -0.08
+		p.spring.spring_length = 14.0
+		for i in 45:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("creatures_lineup.png"))
+		print("saved creatures_lineup")
+		for c in row:
+			c.queue_free()
+	if only == "" or only.split(",").has("city_night"):
+		var np := GameData.district_center(0, 300.0)
+		np.x = floorf(np.x / 64.0) * 64.0 + 3.0
+		np.y = GameData.height(np.x, np.z) + 2.0
+		main.streamer.ensure_loaded(np)
+		p.global_position = np
+		p._yaw = PI
+		p._pitch = -0.1
+		p.spring.spring_length = 9.0
+		main.time_of_day = 0.02
+		main._night_t = -10.0
+		for i in 60:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("city_night.png"))
+		print("saved city_night")
+		main.time_of_day = 0.36
+	if only == "" or only.split(",").has("boss_intro"):
+		var al: Node = main.altars[5]
+		main.streamer.ensure_loaded(al.global_position)
+		p.global_position = al.global_position + Vector3(0, 2, 30)
+		var ib: Node = al.summon()
+		p.boss_cam.play_intro(ib)
+		# Wait on intro time, not frames: software GL can be slower than the 3.2 s intro.
+		var bi_frames := 0
+		while p.boss_cam.intro_active and p.boss_cam._intro_t < 2.0 and bi_frames < 600:
+			bi_frames += 1
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("boss_intro.png"))
+		print("saved boss_intro")
+		p.boss_cam.end_intro()
+		ib.queue_free()
+		al.boss_alive = null
+		if al.arena:
+			al.arena.seal(false)
 	# Ambient life shots: jungle fireflies at night, birds over a city by day.
 	for am in [["ambient_night", 1, 420.0, 0.02, -0.05], ["ambient_birds", 0, 300.0, 0.4, 0.35]]:
 		if only != "" and not only.split(",").has(am[0]):

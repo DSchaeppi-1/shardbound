@@ -245,9 +245,15 @@ var title_card: VBoxContainer = null
 func boss_title(name: String, sub: String) -> void:
 	if title_card == null:
 		title_card = VBoxContainer.new()
-		title_card.set_anchors_preset(Control.PRESET_CENTER)
-		title_card.position = Vector2(-400, -160)
-		title_card.custom_minimum_size = Vector2(800, 0)
+		# Full-width strip a third of the way down: clear of the boss bar.
+		title_card.anchor_left = 0.0
+		title_card.anchor_right = 1.0
+		title_card.anchor_top = 0.3
+		title_card.anchor_bottom = 0.3
+		title_card.offset_left = 0.0
+		title_card.offset_right = 0.0
+		title_card.offset_top = 0.0
+		title_card.offset_bottom = 0.0
 		title_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var t := _label("", 54, Color(1.0, 0.82, 0.42))
 		t.name = "Name"
