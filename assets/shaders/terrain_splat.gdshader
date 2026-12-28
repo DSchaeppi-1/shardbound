@@ -114,11 +114,21 @@ void fragment() {
 	col = mix(col, r, rock_w);
 	col = mix(col, s, snow_w);
 	float wet = wetness * (1.0 - snow_w);
-	ALBEDO = col * mix(1.0, 0.62, wet);
+	// Puddles: in rain, flat low-frequency hollows fill with standing water
+	// (dark, mirror-smooth, flat normal -> SSR reflects the sky), with ripples.
+	float hollow = smoothstep(0.5, 0.6, vnoise(w_pos.xz * 0.11) * 0.7 + vnoise(w_pos.xz * 0.37) * 0.3);
+	float puddle = hollow * smoothstep(0.25, 0.75, wetness) * (1.0 - smoothstep(0.03, 0.09, slope)) * (1.0 - snow_w) * (1.0 - rock_w);
+	vec2 cell = floor(w_pos.xz * 1.6);
+	vec2 fc = fract(w_pos.xz * 1.6) - 0.5;
+	float ph = fract(TIME * 1.3 + hash(cell) * 7.0);
+	float ring = (1.0 - smoothstep(0.0, 0.05, abs(length(fc) - ph * 0.5))) * (1.0 - ph) * step(0.55, hash(cell + 3.1));
+	ALBEDO = mix(col * mix(1.0, 0.62, wet), col * 0.28, puddle);
 
 	vec3 rn = texture(rock_normal, w_pos.xz * rock_scale).rgb;
 	NORMAL_MAP = mix(mix(nm, rn, rock_w), vec3(0.5, 0.5, 1.0), snow_w * 0.7);
+	NORMAL_MAP = mix(NORMAL_MAP, vec3(0.5 + fc.x * ring * 0.6, 0.5 + fc.y * ring * 0.6, 1.0), puddle);
 	NORMAL_MAP_DEPTH = 1.2;
-	ROUGHNESS = mix(mix(mix(rough, 0.85, rock_w), 0.6, snow_w), 0.2, wet);
+	ROUGHNESS = mix(mix(mix(mix(rough, 0.85, rock_w), 0.6, snow_w), 0.2, wet), 0.03, puddle);
+	METALLIC = puddle * 0.15;
 	SPECULAR = 0.35;
 }

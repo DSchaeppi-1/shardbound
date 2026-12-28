@@ -320,6 +320,22 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# Rain on the plaza: puddles on the cobbles reflecting the sky.
+	if only.split(",").has("rain_plaza"):
+		var rp := Vector3(6, 0, 30)
+		rp.y = GameData.height(rp.x, rp.z) + 1.5
+		main.streamer.ensure_loaded(rp)
+		p.global_position = rp
+		p._yaw = 0.2
+		p._pitch = -0.28
+		p.spring.spring_length = 7.0
+		main.weather.force("rain")
+		main.weather.intensity = 1.0
+		for i in 80:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("rain_plaza.png"))
+		print("saved rain_plaza")
+		main.weather.force("clear")
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0
