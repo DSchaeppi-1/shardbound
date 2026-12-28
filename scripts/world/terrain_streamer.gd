@@ -156,6 +156,23 @@ func _process_inner(_dt: float) -> void:
 				break
 
 
+## Share of the chunks within `radius` of a point that are built (0..1);
+## drives the loading screen.
+func load_progress(p: Vector3, radius: int = 2) -> float:
+	var c := chunk_of(p)
+	var total := 0
+	var have := 0
+	for dz in range(-radius, radius + 1):
+		for dx in range(-radius, radius + 1):
+			if dx * dx + dz * dz > radius * radius + 1:
+				continue
+			total += 1
+			if _chunks.has(c + Vector2i(dx, dz)):
+				have += 1
+	var frac := float(have) / float(maxi(total, 1))
+	return frac if _stage_queue.is_empty() else minf(frac, 0.95)
+
+
 ## Synchronously make sure the chunk under a point exists (used at spawn).
 func ensure_loaded(p: Vector3) -> void:
 	var key := chunk_of(p)

@@ -1909,6 +1909,14 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	# Loading screen
+	main.hud.show_loading(p.global_position)
+	var ld_tip: String = main.hud.loading_tip.text
+	var ld_up: bool = main.hud.loading_visible()
+	var ld_t0 := Time.get_ticks_msec()
+	while main.hud.loading_visible() and Time.get_ticks_msec() - ld_t0 < 12000:
+		await get_tree().process_frame
+	check(ld_up and ld_tip.begins_with("Tip: ") and not main.hud.loading_visible() and main.streamer.load_progress(p.global_position) >= 0.95, "loading card (district, tip, progress) shows, then fades once nearby chunks are built (%.1f s)" % ((Time.get_ticks_msec() - ld_t0) / 1000.0))
 	# Photo mode
 	var pm_cam0: Camera3D = get_viewport().get_camera_3d()
 	var pm_tod: float = main.time_of_day

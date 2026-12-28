@@ -1,0 +1,19 @@
+{
+  "_comment": "Loading-screen tips (original text). One is picked at random each time a game starts.",
+  "tips": [
+    "A creature knocked unconscious can be tamed: feed it while it sleeps. Its favourite food tames it far faster.",
+    "Ley springs refill your mana and attune you to their element. Spells cost less to sustain in a district of your own element.",
+    "Ward stones keep raiders off your base, but only while they hold charge. Stand at one and press E to feed it mana.",
+    "Night hunters roam after dark. Light, walls and a tame set to Stay (G) beside your door are worth more than a sharp blade.",
+    "Footprints in ash, snow and swamp mud fade after a few seconds. So do the ones of whatever is following you.",
+    "Overloaded walkers crawl. Drop or store what you do not need, or load it onto a tame (V).",
+    "Memory stones in the old ruins hold pages of the city's past. Twenty pages tell the whole of it.",
+    "Two tames of one species, a male and a female, kept close with H pressed on both, may give you an egg.",
+    "A newborn beside a full ley spring can carry that spring's element for life.",
+    "Roll (Alt) through a heavy blow: for a moment, nothing can touch you.",
+    "Citizens of the Plaza remember who stood between them and the raiders.",
+    "Each guild district has its own weather, its own beasts and its own guardian waiting at an altar.",
+    "Press P to stop the world and take a photograph. The light at dusk is worth waiting for.",
+    "Rain darkens the cobbles and fills the puddles; the sun returns them to dust."
+  ]
+}
