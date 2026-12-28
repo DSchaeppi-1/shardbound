@@ -450,7 +450,107 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 			kind = "crystal"
 		_place_resource(root, key, idx, kind, p, rng, batch)
 		idx += 1
+	if biome == "volcanic" and rng.randf() < 0.5:
+		_vent(root, _rand_point(rng, ox, oz), rng, blocked)
 	_flush_batch(root, batch)
+
+
+var _vent_res: Dictionary = {}
+var vents_built := 0
+
+
+## Volcanic vent: a dark cinder cone with a glowing crater and a smoke column
+## (shared meshes / materials; hidden past 220 m).
+func _vent(root: Node3D, p: Vector3, rng: RandomNumberGenerator, blocked: Array) -> void:
+	if _is_blocked(p, blocked) or not GameData.fluid_at(p.x, p.z).is_empty():
+		return
+	if _vent_res.is_empty():
+		var cone := CylinderMesh.new()
+		cone.top_radius = 1.3
+		cone.bottom_radius = 3.4
+		cone.height = 2.2
+		cone.radial_segments = 14
+		_vent_res["cone"] = cone
+		var crater := CylinderMesh.new()
+		crater.top_radius = 1.22
+		crater.bottom_radius = 0.8
+		crater.height = 0.12
+		crater.radial_segments = 14
+		var cm := StandardMaterial3D.new()
+		cm.albedo_color = Color(1.0, 0.45, 0.12)
+		cm.emission_enabled = true
+		cm.emission = Color(1.0, 0.38, 0.08)
+		cm.emission_energy_multiplier = 4.0
+		crater.material = cm
+		_vent_res["crater"] = crater
+		var pm := ParticleProcessMaterial.new()
+		pm.direction = Vector3.UP
+		pm.spread = 12.0
+		pm.initial_velocity_min = 1.5
+		pm.initial_velocity_max = 2.6
+		pm.gravity = Vector3(0.4, 0.25, 0.2)       # drifts with the wind, keeps rising
+		pm.scale_min = 1.2
+		pm.scale_max = 2.4
+		var sc := Curve.new()
+		sc.add_point(Vector2(0, 0.4))
+		sc.add_point(Vector2(1, 2.2))
+		var sct := CurveTexture.new()
+		sct.curve = sc
+		pm.scale_curve = sct
+		var ramp := Gradient.new()
+		ramp.set_color(0, Color(0.9, 0.45, 0.2, 0.9))           # lit from below by the crater
+		ramp.set_color(1, Color(0.32, 0.3, 0.3, 0.0))
+		ramp.add_point(0.12, Color(0.16, 0.13, 0.12, 0.85))
+		ramp.add_point(0.6, Color(0.22, 0.2, 0.2, 0.5))
+		var rt := GradientTexture1D.new()
+		rt.gradient = ramp
+		pm.color_ramp = rt
+		_vent_res["smoke_pm"] = pm
+		var puff := QuadMesh.new()
+		puff.size = Vector2(2.2, 2.2)
+		var sm := StandardMaterial3D.new()
+		sm.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+		sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		sm.vertex_color_use_as_albedo = true
+		sm.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+		var soft := GradientTexture2D.new()
+		soft.fill = GradientTexture2D.FILL_RADIAL
+		soft.fill_from = Vector2(0.5, 0.5)
+		soft.fill_to = Vector2(1.0, 0.5)
+		var sg := Gradient.new()
+		sg.set_color(0, Color(1, 1, 1, 1))
+		sg.set_color(1, Color(1, 1, 1, 0))
+		soft.gradient = sg
+		sm.albedo_texture = soft
+		puff.material = sm
+		_vent_res["puff"] = puff
+	var v := Node3D.new()
+	v.position = p - root.position + Vector3(0, -0.3, 0)
+	v.add_to_group("volcanic_vent")
+	root.add_child(v)
+	var cmi := MeshInstance3D.new()
+	cmi.mesh = _vent_res["cone"]
+	cmi.material_override = _mats.get("ash")
+	cmi.position.y = 1.1
+	set_range(cmi, 260.0)
+	v.add_child(cmi)
+	var crm := MeshInstance3D.new()
+	crm.mesh = _vent_res["crater"]
+	crm.position.y = 2.2
+	set_range(crm, 260.0)
+	v.add_child(crm)
+	var smoke := GPUParticles3D.new()
+	smoke.amount = 28
+	smoke.lifetime = 5.0
+	smoke.preprocess = 5.0
+	smoke.process_material = _vent_res["smoke_pm"]
+	smoke.draw_pass_1 = _vent_res["puff"]
+	smoke.position.y = 2.3
+	smoke.visibility_aabb = AABB(Vector3(-8, -2, -8), Vector3(16, 22, 16))
+	set_range(smoke, 220.0)
+	v.add_child(smoke)
+	blocked.append(Rect2(p.x - 3.5, p.z - 3.5, 7, 7))
+	vents_built += 1
 
 
 ## One MultiMeshInstance3D per mesh+material in the chunk (a few draw calls
