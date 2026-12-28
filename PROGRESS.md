@@ -182,7 +182,7 @@ Read `docs/GUILDS.md` before adding any guild, creature, spell, building or ques
 - [x] Hit sparks by material: chitin sparks, scale chips, feather puffs, stone dust (no gore) (S31: `Creature.hit_material()` - insects `sparks`, flyers `feathers`, others `scales` (chips in the creature's own colour), `hit_fx` override in creatures.json (Ash Rhino: `dust`); `_impact_fx` on every reacted hit, rate-limited to one per 160 ms; `FX.debris` gained `feathers` (leaf-style flutter, fewer, small burst) and a tint. 1 smoke check; not yet caught on camera) - **M17 complete**
 
 ### M18 — Measure, show off, finish (added S31)
-- [ ] Re-bench after M13-M17 (`tests/bench.gd`: fur shells, shaft motes, water caustics, pillars, footprints); fix anything over budget; update docs/perf.md
+- [ ] Re-bench after M13-M17 (`tests/bench.gd`: fur shells, shaft motes, water caustics, pillars, footprints); fix anything over budget; update docs/perf.md (S31: measured and written up in docs/perf.md - city walk 2 frames over (23.1 ms worst), both a single city chunk build of 13-15 ms. **Still to do:** split city buildings / architecture into their own chunk stage, re-run the bench twice, then tick)
 - [ ] README gallery refresh with the S31 shots (photo, fur, world_map, idle_life, moon, harvest, build_ghost, loading, lock_on) + a short "what's new" list
 - [ ] Weather you can see coming: rain curtains and dark cloud banks on the horizon before a front arrives
 - [ ] First entry into a district: a short camera fly-over with the guild's name card (skippable)
