@@ -2109,6 +2109,7 @@ func run(m: Node) -> void:
 	p.global_position += Vector3(12, 0, 0)
 	check(tg_wound and tg_missed and tg.windup_time() > 0.3, "creature attacks wind up (rear + eye glint, %.2f s) before landing; stepping away makes them whiff" % tg.windup_time())
 	tg.queue_free()
+	check(main.streamer.city_stages > 0, "city chunks build their buildings in a slot of their own (%d so far)" % main.streamer.city_stages)
 	# M19 district props
 	var dp_cfg: Dictionary = preload("res://scripts/world/district_props.gd").cfg()
 	var dp_parts_ok := true

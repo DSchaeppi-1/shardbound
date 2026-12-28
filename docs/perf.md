@@ -126,3 +126,22 @@ measured here.
 | after | 4.30 / 3.77 ms | ~10890 | 6.91 / 6.93 ms | 1 / 2 |
 
 No difference beyond run-to-run noise (the city walk does not cross Skyforge). GPU cost is not measured.
+
+### S33: city buildings in their own chunk slot
+
+City chunks now build in three budget slots (ground -> buildings + guild architecture -> trees,
+rocks, props, fluid; the RNG state is carried over, so the layout is unchanged), and the streamer
+starts another chunk only while under half its 6 ms budget. Two runs:
+
+| | city walk avg | worst | frames over 16.7 ms | streamer share of the spikes |
+|---|---|---|---|---|
+| S31 | 6.94 | 23.1 | 2 | 13.3 / 15.3 ms |
+| S33 run 1 | 6.93 | 26.9 | 2 | 0.1 / 0.1 ms |
+| S33 run 2 | 6.93 | 16.6 | **0** | - |
+
+The streamer no longer causes the walk spikes. Run 1's two remaining spikes (24-27 ms) are outside
+the streamer, grass and citizens timers (physics 4 ms) - likely a creature spawn building its rig;
+next suspect to profile. Steady state at skyforge / jungle / volcanic is unchanged (3.2-3.9 ms).
+The plaza and city_azure averages (8-12 ms) come right after long teleports: with city chunks
+spread over three slots the area is still streaming inside the bench's settle window, so those two
+numbers are not comparable to S31's until the settle is lengthened.
