@@ -113,6 +113,7 @@ func _ready() -> void:
 # ------------------------------------------------------------------ music intensity
 
 var _combat_t := 0.0
+var _rebind_t := 5.0
 
 
 ## 1 during a guardian fight, 0.6 while a wild creature hunts the player
@@ -259,6 +260,10 @@ func _process(dt: float) -> void:
 	if player and _combat_t <= 0.0:
 		_combat_t = 0.5
 		Sound.set_combat(combat_intensity())
+		_rebind_t -= 0.5
+		if _rebind_t <= 0.0:
+			_rebind_t = 5.0
+			preload("res://scripts/magic/rebinding.gd").announce(get_tree())
 	_update_sun()
 	if player and not player.in_undercroft:
 		env.fog_density = fog_base + (weather.fog_extra() if weather else 0.0)

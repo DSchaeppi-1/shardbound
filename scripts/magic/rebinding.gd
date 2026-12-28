@@ -60,3 +60,22 @@ static func attempt(tree: SceneTree, at: Vector3) -> bool:
 		tree.create_timer(6.0).timeout.connect(func(): hud.boss_title_hide())
 	Events.say("The ten relics sing together. The Accord is whole - your mana is bound to the city itself.")
 	return true
+
+
+static var _done: Dictionary = {}
+
+
+## Called periodically: announce each requirement the moment it is met.
+static func announce(tree: SceneTree) -> Array:
+	var newly: Array = []
+	var p := progress(tree)
+	var names := {"relics": "All ten relics claimed", "elements": "Attuned to every element", "defended": "The cities are defended", "memories": "The whole story remembered"}
+	for k in p:
+		var met: bool = int(p[k][0]) >= int(p[k][1])
+		if met and not _done.get(k, false):
+			newly.append(k)
+			Events.say("The Rebinding: %s." % names[k])
+		_done[k] = met
+	if not newly.is_empty() and ready(tree) and not GameState.accord_rebound:
+		Events.say("Everything is ready. Go to the Tenth Shard above the Plaza fountain.")
+	return newly

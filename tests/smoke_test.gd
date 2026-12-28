@@ -1828,6 +1828,8 @@ func run(m: Node) -> void:
 	GameState.lore_read = []
 	for li in (GameData.lore_cfg["shards"] as Array).size():
 		GameState.lore_read.append(li)
+	var rb_new: Array = RBd.announce(get_tree())
+	check(rb_new.size() == 4 and RBd.announce(get_tree()).is_empty(), "each Rebinding step is announced once when met")
 	var mm_before := GameState.max_mana()
 	check(RBd.ready(get_tree()) and RBd.attempt(get_tree(), Vector3.ZERO) and GameState.accord_rebound and GameState.max_mana() > mm_before * 1.4, "completing it rebinds the Accord (permanent mana boon)")
 	check(main.plaza.accord_point != null and main.plaza.accord_point.is_in_group("interactable"), "the Rebinding is performed at the Plaza fountain")
