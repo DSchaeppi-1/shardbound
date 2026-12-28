@@ -80,5 +80,7 @@ bench's 420-frame settle is now too short for the plaza spot - raise it before c
 | volcanic_cinder | 2.46 (2.48) |
 | city walk | 6.94 avg, 20.4 worst, **2** frames over 16.7 ms (chunk streaming; was 0-1) |
 
-Next perf work: the city-walk spikes are new chunk stages (facade buildings + citizens near the
-player); split the city block build into its own stage if they persist.
+Citizens now spawn one rig per 0.15 s (was up to 4 in a frame); a following run still showed 3
+frames over (27 ms worst), so the walk spikes vary 1-3 per run and are not (only) citizens.
+**Open:** profile the city walk frame by frame (chunk stage vs. grass patch vs. citizens) and
+split whichever dominates; this is the top perf item for the next session.

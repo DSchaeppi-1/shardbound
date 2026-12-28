@@ -236,8 +236,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		main.streamer.ensure_loaded(cpz)
 		p.global_position = cpz
 		main.citizens.radius_override = 30.0
-		for i in 12:
-			main.citizens.tick(0.05)
+		for i in 40:
+			main.citizens.tick(0.2)
 		# Pull the crowd into view along the street ahead.
 		var kk := 0
 		for c in main.citizens.citizens:
