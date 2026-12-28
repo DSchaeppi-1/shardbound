@@ -523,7 +523,32 @@ func _build_plaza() -> void:
 	plaza.build(streamer)
 
 
+var ley_springs: Array = []
+
+
+## Three ley springs per district (inner / middle / outer), on dry ground.
+func _place_ley_springs() -> void:
+	var LS := preload("res://scripts/magic/ley_spring.gd")
+	for i in GameData.DISTRICT_COUNT:
+		for k in 3:
+			var r: float = [230.0, 520.0, 860.0][k]
+			var p := GameData.district_center(i, r)
+			var ang: float = atan2(p.x, p.z) + float([0.12, -0.15, 0.1][k])
+			var pos := Vector3(sin(ang) * r, 0, cos(ang) * r)
+			for tries in 12:
+				if GameData.fluid_at(pos.x, pos.z).is_empty() and GameData.arena_at(pos.x, pos.z, 12.0) < 0:
+					break
+				pos += Vector3(sin(ang + 1.6), 0, cos(ang + 1.6)) * 14.0
+			pos.y = GameData.height(pos.x, pos.z)
+			var s: Node3D = LS.new()
+			add_child(s)
+			s.setup(GameData.element_at(pos.x, pos.z))
+			s.global_position = pos
+			ley_springs.append(s)
+
+
 func _place_guild_sites() -> void:
+	_place_ley_springs()
 	for i in GameData.DISTRICT_COUNT:
 		var g: Dictionary = GameData.guilds[i]
 		# Quest giver close to the plaza edge so new players find them quickly.

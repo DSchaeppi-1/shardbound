@@ -171,6 +171,26 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 				await get_tree().process_frame
 			get_viewport().get_texture().get_image().save_png(out_dir.path_join("vent.png"))
 			print("saved vent")
+	# Ley spring (Verdance) close-up, at dusk so the light pillar reads.
+	if only.split(",").has("ley_spring"):
+		for lsn in main.ley_springs:
+			if lsn.element == "verdance":
+				var lpos: Vector3 = lsn.global_position
+				var lfrom := lpos + Vector3(7, 0, 7)
+				lfrom.y = GameData.height(lfrom.x, lfrom.z) + 2.0
+				main.streamer.ensure_loaded(lfrom)
+				p.global_position = lfrom
+				var tol := lpos - lfrom
+				p._yaw = atan2(-tol.x, -tol.z) + 0.3
+				p._pitch = 0.05
+				p.spring.spring_length = 6.0
+				main.time_of_day = 0.76
+				for i in 60:
+					await get_tree().process_frame
+				get_viewport().get_texture().get_image().save_png(out_dir.path_join("ley_spring.png"))
+				print("saved ley_spring")
+				main.time_of_day = 0.36
+				break
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0
