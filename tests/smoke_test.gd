@@ -1041,6 +1041,47 @@ func run(m: Node) -> void:
 	check(mutc.body._accent.emission_enabled and mutc.body._accent.emission_energy_multiplier > 0.5, "mutated creatures glow faintly")
 	mutc.free()
 
+	# Player model: articulated Riftwalker rig
+	var pcaps := 0
+	for pmi in p.model.find_children("*", "MeshInstance3D", true, false):
+		if (pmi as MeshInstance3D).mesh is CapsuleMesh and (pmi as MeshInstance3D).mesh.height > 1.0:
+			pcaps += 1
+	check(p.body != null and p.body.leg_l != null and p.body.arm_r != null and p.body.head != null and pcaps == 0, "player is an articulated rig (head, arms, legs), not a capsule")
+	var rig: Node3D = preload("res://scripts/player/riftwalker_body.gd").new()
+	add_child(rig)
+	rig.build(Color(0.8, 0.3, 0.2))
+	var swing_max := 0.0
+	var opposite := false
+	for i in 40:
+		rig.animate(1.0 / 60.0, 6.0, true)
+		swing_max = maxf(swing_max, absf(rig.leg_l.rotation.x))
+		if rig.leg_l.rotation.x * rig.leg_r.rotation.x < -0.01:
+			opposite = true
+	check(rig.pose == "walk" and swing_max > 0.3 and opposite, "walk gait swings the legs in opposition (%.2f rad)" % swing_max)
+	var run_max := 0.0
+	for i in 40:
+		rig.animate(1.0 / 60.0, 10.5, true)
+		run_max = maxf(run_max, absf(rig.leg_l.rotation.x))
+	check(rig.pose == "run" and run_max > swing_max and rig.spine.rotation.x > 0.15, "run gait strides wider and leans forward")
+	for i in 30:
+		rig.animate(1.0 / 60.0, 0.0, false, 4.0)
+	check(rig.pose == "air" and rig.knee_l.rotation.x > 0.8, "jumping tucks the legs")
+	rig.swing()
+	var arm_min := 0.0
+	for i in 20:
+		rig.animate(1.0 / 60.0, 0.0, true)
+		arm_min = minf(arm_min, rig.arm_r.rotation.x)
+	check(arm_min < -1.5, "attack raises the sword arm overhead (%.2f rad)" % arm_min)
+	rig.set_held("spear")
+	var held_n: int = rig.grip.get_child_count()
+	rig.set_held("")
+	await get_tree().process_frame
+	check(held_n >= 2 and rig.grip.get_child_count() == 0, "equipped tool shows in the hand (spear: %d parts) and clears for fists" % held_n)
+	rig.queue_free()
+	var cav: Node3D = main.coop._make_avatar("Ally")
+	check(cav.get_node_or_null("Body") != null, "co-op avatars use the same rig")
+	cav.queue_free()
+
 	# Tame inventory / carry weight
 	GameState.add_item("stone", 2000, true)
 	var tame_stone0 := GameState.count("stone")

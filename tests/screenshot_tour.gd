@@ -157,6 +157,31 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		al.boss_alive = null
 		if al.arena:
 			al.arena.seal(false)
+	# Player model close-up: the articulated Riftwalker mid-stride with a spear.
+	if only == "" or only.split(",").has("player_model"):
+		var pm := Vector3(6, 0, 46)
+		pm.y = GameData.height(pm.x, pm.z) + 0.2
+		main.streamer.ensure_loaded(pm)
+		p.global_position = pm
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		p.set_physics_process(false)
+		GameState.add_item("spear", 1, true)
+		GameState.equipped = "spear"
+		p.body.set_held("spear")
+		p.model.rotation.y = 0.6
+		p._yaw = 0.6 + 0.55             # camera in front, off the left shoulder
+		p._pitch = -0.12
+		p.spring.spring_length = 3.6
+		p.cam_pivot.rotation = Vector3(p._pitch, p._yaw, 0)
+		for i in 26:
+			p.body.animate(1.0 / 60.0, 9.0, true)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("player_model.png"))
+		print("saved player_model")
+		p.set_physics_process(true)
+		GameState.equipped = ""
+		p.spring.spring_length = 6.0
 	# Ambient life shots: jungle fireflies at night, birds over a city by day.
 	for am in [["ambient_night", 1, 420.0, 0.02, -0.05], ["ambient_birds", 0, 300.0, 0.4, 0.35]]:
 		if only != "" and not only.split(",").has(am[0]):
