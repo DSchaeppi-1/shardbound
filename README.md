@@ -42,9 +42,10 @@ Headless test: `godot --headless --path . -- --smoke`
 | B | build mode — `[` `]` piece, T tier, R rotate, LMB place, X demolish |
 | C / J / F1 | crafting & inventory / quest log / controls |
 | F5 / F9 / Tab / Esc | save / load / free the mouse / pause menu |
+| Middle mouse | lock on to the creature ahead (camera frames it, you strafe around it); again to release |
 | M | world map (explored areas, altars, envoys, ley springs, your builds and tames) |
 | P | photo mode (free camera, depth of field, exposure, time of day; Enter / F12 saves a PNG) |
-| Gamepad | sticks move + look, A jump, B dodge, X interact, Y summon, LB/RB spells, RT attack, LT sprint, Start pause |
+| Gamepad | sticks move + look, A jump, B dodge, X interact, Y summon, LB/RB spells, RT attack, LT sprint, R-stick click lock-on, Start pause |
 
 ## Taming & breeding
 1. Hit a creature with fists, a **Wooden Club** or **Tranq Crossbow** (torpor) — or Seren's *Slumber Wave* — until it is unconscious.

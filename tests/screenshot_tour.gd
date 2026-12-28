@@ -382,6 +382,29 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p.spring.spring_length = 6.0
 		for fcr in furs:
 			fcr.queue_free()
+	# Lock-on: the reticle on a Thornmaw, camera framing it.
+	if only.split(",").has("lock_on"):
+		var lc: Vector3 = Vector3(-6, 0, 118)
+		lc.y = GameData.height(lc.x, lc.z) + 1.0
+		main.streamer.ensure_loaded(lc)
+		p.global_position = lc
+		p._yaw = 0.0
+		p._pitch = -0.1
+		var lkc := Creature.new()
+		lkc.setup("thornmaw", 8)
+		main.spawner.add_child(lkc)
+		lkc.global_position = Vector3(lc.x + 3.0, GameData.height(lc.x + 3.0, lc.z - 9.0) + 0.2, lc.z - 9.0)
+		lkc.rotation.y = 0.6
+		lkc.set_physics_process(false)
+		await get_tree().process_frame
+		p.toggle_lock()
+		for i in 40:
+			lkc.body.animate(1.0 / 30.0, 0.0, false, false)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("lock_on.png"))
+		print("saved lock_on")
+		p.lock_target = null
+		lkc.queue_free()
 	# Build mode: the hologram ghost of a wall on a fresh foundation.
 	if only.split(",").has("build_ghost"):
 		var bgc: Vector3 = _dry(GameData.district_center(1, 300.0))

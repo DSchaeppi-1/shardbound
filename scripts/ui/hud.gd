@@ -258,7 +258,7 @@ func _set_help(full: bool) -> void:
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
 1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
-C crafting & inventory   J quest log   F2 settings   F3 co-op   F5 save   F9 load   M map   P photo mode   Tab mouse
+C crafting & inventory   J quest log   F2 settings   F3 co-op   F5 save   F9 load   MMB lock-on   M map   P photo mode   Tab mouse
 Taming: club or tranq it until unconscious, then E to feed.
 Breeding: tame a male + female, press H on both, keep them close."""
 
@@ -428,6 +428,44 @@ func _update_loading(dt: float) -> void:
 		tw.tween_callback(func() -> void: loading.visible = false)
 
 
+var lock_reticle: Control = null
+
+
+## Lock-on reticle: four gold corner ticks turning slowly around the target.
+func _update_reticle() -> void:
+	var pl := get_tree().get_first_node_in_group("player")
+	var tgt: Node3D = null
+	if pl and pl.get("lock_target") != null and is_instance_valid(pl.lock_target):
+		tgt = pl.lock_target
+	if tgt == null:
+		if lock_reticle:
+			lock_reticle.visible = false
+		return
+	if lock_reticle == null:
+		lock_reticle = Control.new()
+		lock_reticle.name = "LockReticle"
+		lock_reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lock_reticle.size = Vector2(64, 64)
+		lock_reticle.pivot_offset = Vector2(32, 32)
+		lock_reticle.draw.connect(func() -> void:
+			var c := Vector2(32, 32)
+			for k in 4:
+				var a := float(k) * PI * 0.5 + PI * 0.25
+				var tip := c + Vector2(cos(a), sin(a)) * 16.0
+				var l1 := tip + Vector2(cos(a + 2.4), sin(a + 2.4)) * 9.0
+				var l2 := tip + Vector2(cos(a - 2.4), sin(a - 2.4)) * 9.0
+				lock_reticle.draw_polyline(PackedVector2Array([l1, tip, l2]), Color(0, 0, 0, 0.7), 4.0, true)
+				lock_reticle.draw_polyline(PackedVector2Array([l1, tip, l2]), Color(1.0, 0.82, 0.35), 2.0, true)
+			lock_reticle.draw_circle(c, 2.5, Color(1.0, 0.82, 0.35)))
+		add_child(lock_reticle)
+	var cam := get_viewport().get_camera_3d()
+	var aim := tgt.global_position + Vector3.UP * float(tgt.def.get("size", 1.0)) * 0.6 if tgt.get("def") is Dictionary else tgt.global_position
+	lock_reticle.visible = cam != null and not cam.is_position_behind(aim)
+	if lock_reticle.visible:
+		lock_reticle.position = cam.unproject_position(aim) - Vector2(32, 32)
+		lock_reticle.rotation = Time.get_ticks_msec() / 1000.0 * 0.6
+
+
 ## Refresh the E prompt ~8x a second (the target scan walks two groups).
 func _update_prompt(dt: float) -> void:
 	if prompt_box == null:
@@ -456,6 +494,7 @@ func _process(dt: float) -> void:
 	_update_trail(dt)
 	_update_prompt(dt)
 	_update_loading(dt)
+	_update_reticle()
 	_explore_t -= dt
 	if _explore_t <= 0.0:
 		_explore_t = 0.5
