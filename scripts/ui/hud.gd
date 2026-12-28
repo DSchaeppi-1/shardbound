@@ -1145,6 +1145,14 @@ func _fill_npc(npc: Node) -> void:
 		panel_body.add_child(b)
 	if avail.is_empty() and npc.ready_quests().is_empty():
 		panel_body.add_child(_label("\n\"Return when you have grown stronger, Riftwalker.\"", 15))
+	# M19: wear the guild's colours once it trusts you.
+	var pl := get_tree().get_first_node_in_group("player")
+	if pl and pl.has_method("wear_outfit") and int(GameState.reputation.get(g["id"], 0)) >= int(pl.OUTFIT_REP):
+		var ob := Button.new()
+		var wearing: bool = GameState.worn_outfit == str(g["id"])
+		ob.text = "Take off the %s colours" % g["name"] if wearing else "Wear the %s colours" % g["name"]
+		ob.pressed.connect(func(): pl.wear_outfit("" if wearing else str(g["id"])); _fill_npc(npc))
+		panel_body.add_child(ob)
 
 
 # ------------------------------------------------------------------ title

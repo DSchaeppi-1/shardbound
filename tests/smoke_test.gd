@@ -2125,6 +2125,16 @@ func run(m: Node) -> void:
 	var dl_tint: Color = main.sun_tint
 	main._on_district({})
 	check(dl_g["id"] == "veilmind" and dl_tint.b > dl_tint.r + 0.1 and main.lighting.get("guilds", {}).size() == 10, "each district has its own light: Veilmind's sun turns cold blue (%s)" % str(dl_tint))
+	# M19 wear a guild outfit
+	var wo_rep: Dictionary = GameState.reputation.duplicate()
+	GameState.reputation["stormroot"] = 5
+	var wo_refused: bool = not p.wear_outfit("stormroot")
+	GameState.reputation["stormroot"] = 30
+	var wo_on: bool = p.wear_outfit("stormroot") and GameState.worn_outfit == "stormroot" and p.body.outfit_parts > 0
+	var wo_parts: int = p.body.outfit_parts
+	p.wear_outfit("")
+	check(wo_refused and wo_on and GameState.worn_outfit == "" and p.body.outfit_parts == 0 and p.body.leg_l != null, "wear a guild's outfit at 30 reputation (%d kit parts), take it off again" % wo_parts)
+	GameState.reputation = wo_rep
 	# M19 guild spells
 	var gs_rep: Dictionary = GameState.reputation.duplicate()
 	GameState.reputation = {}

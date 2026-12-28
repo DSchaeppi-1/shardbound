@@ -87,6 +87,8 @@ func _build_model() -> void:
 	body.name = "Body"
 	model.add_child(body)
 	body.build(Color(c[0], c[1], c[2]))
+	if GameState.worn_outfit != "":
+		body.dress(GameData._load("outfits.json").get(GameState.worn_outfit, {}))
 	body.set_held(GameState.equipped)
 	# A glowing spark marks every Riftwalker.
 	var spark := OmniLight3D.new()
@@ -838,6 +840,31 @@ var buff_t := 0.0                  # Borrowed Trait: damage dealt x buff_mult
 var buff_mult := 1.0
 var rally_t := 0.0                 # Scent of the Pack: tames hit harder
 var rally_boost := 1.0
+
+
+const OUTFIT_REP := 30
+
+
+## Wear a guild's outfit (needs OUTFIT_REP reputation with it); "" = back to
+## your Riftwalker colours. Rebuilds the rig so kits never stack.
+func wear_outfit(gid: String) -> bool:
+	if gid != "" and int(GameState.reputation.get(gid, 0)) < OUTFIT_REP:
+		return false
+	GameState.worn_outfit = gid
+	var old := body
+	var w := GameState.walker()
+	var c: Array = w.get("color", [0.8, 0.8, 0.8])
+	body = RIFTWALKER_BODY.new()
+	body.name = "Body"
+	old.name = "OldBody"
+	model.add_child(body)
+	body.build(Color(c[0], c[1], c[2]))
+	if gid != "":
+		body.dress(GameData._load("outfits.json").get(gid, {}))
+	body.set_held(GameState.equipped)
+	old.queue_free()
+	FX.spell_aura(self, Color.html(str(GameData._load("outfits.json").get(gid, {}).get("glow", "#ffffff"))), 1.0)
+	return true
 
 
 func equipped_guild_spell() -> String:
