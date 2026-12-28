@@ -253,6 +253,17 @@ func _eye_material_white() -> StandardMaterial3D:
 ## Open the jaw for a bite / roar.
 func bite() -> void:
 	bite_t = 0.35
+	windup_t = 0.0
+
+
+var windup_t := 0.0
+var _windup_total := 0.4
+
+
+## Attack tell: rear back (nose up, weight on the hind legs), jaw parting.
+func windup(dur: float) -> void:
+	windup_t = dur
+	_windup_total = maxf(dur, 0.05)
 
 
 ## Chain two tapering segments onto the tail so its sway ripples to the tip.
@@ -548,7 +559,10 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 	# Lean into the slope (not while flying or knocked out).
 	var lean := 0.0 if (flying or unconscious) else 1.0
 	flinch_amt = move_toward(flinch_amt, 0.0, dt * 3.5)
-	var recoil := -flinch_amt * 0.32           # rock back (nose up)
+	windup_t = maxf(0.0, windup_t - dt)
+	var wk := 1.0 - windup_t / _windup_total if windup_t > 0.0 else 0.0
+	var rear := -smoothstep(0.0, 0.7, wk) * 0.22 if windup_t > 0.0 else 0.0
+	var recoil := -flinch_amt * 0.32 + rear    # rock back (nose up); wind-up rears too
 	rotation.x = lerp_angle(rotation.x, ground_pitch * lean + recoil, clampf(dt * (22.0 if flinch_amt > 0.05 else 6.0), 0.0, 1.0))
 	if not unconscious:
 		rotation.z = lerp_angle(rotation.z, ground_roll * lean, clampf(dt * 6.0, 0.0, 1.0))
@@ -580,6 +594,8 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 	if jaw:
 		bite_t = maxf(0.0, bite_t - dt)
 		var open := (0.55 * sin(clampf(bite_t / 0.35, 0.0, 1.0) * PI)) + maxf(0.0, b) * 0.04
+		if windup_t > 0.0:
+			open = maxf(open, 0.22 * smoothstep(0.2, 1.0, 1.0 - windup_t / _windup_total))
 		jaw.rotation.x = lerpf(jaw.rotation.x, open, clampf(dt * 20.0, 0.0, 1.0))
 
 

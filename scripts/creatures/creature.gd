@@ -67,6 +67,24 @@ var net_id := 0
 var net_goal := Vector3.INF
 var net_yaw := 0.0           # LimboAI BTPlayer when the extension is installed
 var _attack_cd := 0.0
+var _windup_end := 0              # msec when the telegraphed strike lands (0 = none)
+var windups := 0                  # tests
+var whiffs := 0
+
+
+## Attack tell: rear back with jaw parting and an eye glint, then strike.
+## Bigger creatures wind up longer (0.38 s at size 1 .. ~0.7 s for giants).
+func windup_time() -> float:
+	return clampf(0.3 + float(def.get("size", 1.0)) * 0.08, 0.3, 0.75)
+
+
+func start_windup() -> void:
+	var wt := windup_time()
+	_windup_end = Time.get_ticks_msec() + int(wt * 1000.0)
+	windups += 1
+	body.windup(wt)
+	if body.head:
+		FX.glint(body.head.global_position + Vector3.UP * 0.15 * float(def.get("size", 1.0)), Color(1.0, 0.9, 0.7), clampf(float(def.get("size", 1.0)), 0.6, 2.5))
 var _hurt_flash := 0.0
 var body: CreatureBody
 var label: Label3D
@@ -580,12 +598,22 @@ func _attack_or_chase(spd: float) -> Vector3:
 		return Vector3.ZERO
 	var reach := 1.8 + float(def.get("size", 1.0)) * 1.2
 	var d := global_position.distance_to(target.global_position)
-	if d <= reach:
-		if _attack_cd <= 0.0:
+	if _windup_end > 0:
+		# Mid wind-up: hold still, then strike - it only lands if the target is
+		# still in reach, so stepping back or a timed roll avoids it.
+		if Time.get_ticks_msec() >= _windup_end:
+			_windup_end = 0
 			_attack_cd = 1.4
-			if target.has_method("take_damage"):
+			if d <= reach * 1.2 and target.has_method("take_damage"):
 				body.bite()
 				target.take_damage(stat("damage"), 0.0, self)
+			else:
+				body.bite()
+				whiffs += 1
+		return Vector3.ZERO
+	if d <= reach:
+		if _attack_cd <= 0.0 and target.has_method("take_damage"):
+			start_windup()
 		return Vector3.ZERO
 	return _toward(target.global_position, spd, reach * 0.8)
 
@@ -650,6 +678,8 @@ func _react(amount: float, attacker: Node) -> void:
 		return
 	if amount >= max_hp * float(cfg["heavy_frac"]) or amount >= float(cfg["heavy_min"]):
 		stagger = float(cfg["stagger_time"])
+		_windup_end = 0          # a heavy hit interrupts the wind-up
+		body.windup_t = 0.0
 		knock = away * float(cfg["knockback"]) / sqrt(maxf(size, 0.5))
 		staggers += 1
 

@@ -737,6 +737,43 @@ func loot_pillar(parent: Node3D, rarity: String, height: float = 36.0) -> Node3D
 	return root
 
 
+var glints := 0
+
+
+## Attack tell: a sharp star of light (two crossed additive cards) at a
+## creature's eye that flares and fades in ~0.3 s, plus a pinprick light.
+func glint(where: Vector3, col: Color = Color(1.0, 0.95, 0.8), scale: float = 1.0) -> void:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null:
+		return
+	glints += 1
+	var root := Node3D.new()
+	tree.current_scene.add_child(root)
+	root.global_position = where
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	mat.albedo_texture = soft_texture()
+	mat.albedo_color = col * 3.0
+	mat.no_depth_test = true
+	for k in 2:
+		var q := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(0.9, 0.07) * scale if k == 0 else Vector2(0.07, 0.9) * scale
+		q.mesh = qm
+		q.material_override = mat
+		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(q)
+	root.scale = Vector3.ONE * 0.2
+	var tw := root.create_tween()
+	tw.tween_property(root, "scale", Vector3.ONE, 0.09).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(root, "rotation:z", 0.6, 0.3)
+	tw.tween_property(mat, "albedo_color:a", 0.0, 0.2)
+	tw.tween_callback(root.queue_free)
+
+
 ## Small dust (or splash) burst at a foot. scale ~ creature size.
 func puff(where: Vector3, color: Color, scale: float = 1.0, splash: bool = false) -> void:
 	var tree := get_tree()
