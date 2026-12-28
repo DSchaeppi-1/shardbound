@@ -1230,6 +1230,18 @@ func run(m: Node) -> void:
 			nr_ok += 1
 		nrc.free()
 	check(nr_ok == 10 and GameData.species.size() >= 23, "M19 roster: 10 new guild creatures build, skinned, each in its district's spawn pool (%d/10)" % nr_ok)
+	# M19 batch 2 body parts: long legs and a serpent body
+	var bh := Creature.new()
+	bh.setup("writ_heron", 3)
+	var bg := Creature.new()
+	bg.setup("glidewing", 3)
+	var be := Creature.new()
+	be.setup("echo_eel", 3)
+	var bh_len: float = float(bh.body.legs[0].get_meta("rest_len"))
+	var bg_len: float = float(bg.body.legs[0].get_meta("rest_len"))
+	check(bh_len > bg_len * 1.8 and bh.body.head.position.y > bg.body.head.position.y + 0.5 and be.body.legs.is_empty() and be.body.tail_segs.size() == 5, "long-legged heron stands tall (legs %.2f vs %.2f); the eel is a legless serpent with a 5-segment tail" % [bh_len, bg_len])
+	for bx in [bh, bg, be]:
+		bx.free()
 	# M19 guild outfits on the envoys
 	var of_min := 999
 	var of_cols := {}
