@@ -1922,9 +1922,13 @@ func run(m: Node) -> void:
 	check(p.dodge() and GameState.stamina <= 80.1 and p.body.pose != "" , "dodge spends stamina and starts a roll")
 	p.take_damage(25.0, 0.0, null)
 	check(is_equal_approx(GameState.health, dg_h) and p.dodged >= 1, "the roll's i-frames avoid a hit")
+	var dg_blocked := false
 	for i in 30:
 		await get_tree().physics_frame
-	check(Vector2(p.global_position.x - dg_pos.x, p.global_position.z - dg_pos.z).length() > 3.0, "the roll carries you (%.1f m)" % Vector2(p.global_position.x - dg_pos.x, p.global_position.z - dg_pos.z).length())
+		if p.get_slide_collision_count() > 0 and p.get_slide_collision(0).get_normal().y < 0.5:
+			dg_blocked = true      # rolled into a wall / prop (district props have colliders)
+	var dg_d: float = Vector2(p.global_position.x - dg_pos.x, p.global_position.z - dg_pos.z).length()
+	check(dg_d > 3.0 or (dg_blocked and dg_d > 0.3), "the roll carries you (%.1f m%s)" % [dg_d, ", stopped by an obstacle" if dg_blocked else ""])
 	GameState.stamina = 5.0
 	check(not p.dodge(), "no stamina, no roll")
 	GameState.stamina = 100.0
@@ -2105,6 +2109,14 @@ func run(m: Node) -> void:
 	p.global_position += Vector3(12, 0, 0)
 	check(tg_wound and tg_missed and tg.windup_time() > 0.3, "creature attacks wind up (rear + eye glint, %.2f s) before landing; stepping away makes them whiff" % tg.windup_time())
 	tg.queue_free()
+	# M19 district props
+	var dp_cfg: Dictionary = preload("res://scripts/world/district_props.gd").cfg()
+	var dp_parts_ok := true
+	for dg in dp_cfg.get("guilds", {}):
+		for dk in dp_cfg["guilds"][dg]["props"]:
+			if not dp_cfg["props"].has(dk):
+				dp_parts_ok = false
+	check(main.streamer.props_placed > 0 and dp_cfg["guilds"].size() == 10 and dp_parts_ok, "district props scatter on open ground (%d placed so far), every guild has its own kinds" % main.streamer.props_placed)
 	# M19 district looks
 	var dl_g: Dictionary = GameData.guilds[7]     # Veilmind
 	main._on_district(dl_g)

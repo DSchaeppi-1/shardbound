@@ -35,6 +35,8 @@ var _mats: Dictionary = {}
 var _tex_mats: Dictionary = {}
 
 const HarvestableScript := preload("res://scripts/world/harvestable.gd")
+const DistrictProps := preload("res://scripts/world/district_props.gd")
+var props_placed := 0
 
 
 const TERRAIN_TEX := "res://assets/textures/terrain/"
@@ -516,6 +518,7 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 		_vent(root, _rand_point(rng, ox, oz), rng, blocked)
 	if biome == "jungle":
 		_light_shafts(root, ox, oz, rng)
+	props_placed += DistrictProps.build(root, key, rng, g, blocked, self)   # M19 guild dressing
 	_flush_batch(root, batch)
 
 
@@ -1096,6 +1099,7 @@ func fluid_material(kind: String, w: Dictionary) -> ShaderMaterial:
 		m.set_shader_parameter("wave_a", _noise_tex(0.05, true, 21))
 		m.set_shader_parameter("wave_b", _noise_tex(0.09, true, 37))
 		m.set_shader_parameter("caustic_light", 1.0)
+		m.set_shader_parameter("murk", float(w.get("murk", 0.0)))
 		if w.has("color"):
 			var c: Array = w["color"]
 			m.set_shader_parameter("deep_color", Color(c[0], c[1], c[2]))
