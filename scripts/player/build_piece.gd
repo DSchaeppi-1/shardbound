@@ -48,6 +48,18 @@ static func tier_material(tier_id: String) -> StandardMaterial3D:
 		var c: Array = t["color"]
 		var m := StandardMaterial3D.new()
 		m.albedo_color = Color(c[0], c[1], c[2])
+		# CC0 tier texture (building.json "texture"), world-triplanar so seams line up.
+		var tex := str(t.get("texture", ""))
+		if tex != "" and ResourceLoader.exists(tex + "_diff_1k.jpg"):
+			m.albedo_texture = load(tex + "_diff_1k.jpg")
+			m.albedo_color = Color(1, 1, 1).lerp(Color(c[0], c[1], c[2]), 0.25)
+			if ResourceLoader.exists(tex + "_nor_gl_1k.jpg"):
+				m.normal_enabled = true
+				m.normal_texture = load(tex + "_nor_gl_1k.jpg")
+			m.uv1_triplanar = true
+			m.uv1_world_triplanar = true
+			m.uv1_scale = Vector3.ONE * float(t.get("tex_scale", 0.5))
+			m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 		m.roughness = 0.85 if tier_id in ["thatch", "wood", "stone"] else 0.4
 		m.metallic = 0.6 if tier_id in ["metal", "aethersteel"] else 0.0
 		if tier_id == "aethersteel":

@@ -158,6 +158,7 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 - [x] Far city skylines (towers culled whole by centre in the vertex shader): ~3900 MultiMesh towers (one draw call) over every city chunk, simplified facade + night windows, drawn only beyond 240 m
 - [x] Swamp gloom: lighting.json per-biome `sun` multiplier + `volumetric_color` (swamp: 0.55 sun, green volumetrics, denser fog, heavy cloud), olive swamp grass, hanging moss curtains under the mushroom caps (swaying). Tour spot `swamp_rotbloom` (the 3 s biome tween is still running when it snaps)
 - [x] Undercroft glow: 30 bioluminescent mushroom clusters (emissive caps, pale stems, drifting spore motes, coloured lights), 14 of them packed around the arrival rift; underground ambient 0.06 -> 0.14 (voxel build, tour shot `undercroft`)
+- [x] Building tiers textured (CC0, world-triplanar): thatch roof, weathered planks, castle brick, metal plate, blue metal plate for aethersteel (building.json `texture` / `tex_scale`); tour shot `base` (framing could be better)
 - [x] Volcanic vents: cinder cones with glowing craters and lit smoke columns in half the volcanic chunks (tour shot `vent`)
 - [ ] Next ideas: god rays through jungle canopy, swamp dressing (mangrove roots, hanging moss),  water foam/caustics, imported CC0 character models if a host allows them (kenney.nl returns 403 to scripted downloads)
 
