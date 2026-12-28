@@ -405,7 +405,9 @@ func apply_quality(q: int) -> void:
 	var vp := get_viewport()
 	vp.use_taa = quality >= 2
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if quality == 1 else Viewport.SCREEN_SPACE_AA_DISABLED
-	vp.msaa_3d = Viewport.MSAA_2X if quality >= 2 else Viewport.MSAA_DISABLED
+	# No 3D MSAA: with it the depth texture the water reads (shore foam,
+	# depth colour, caustics) comes back empty. TAA covers anti-aliasing.
+	vp.msaa_3d = Viewport.MSAA_DISABLED
 	RenderingServer.directional_soft_shadow_filter_set_quality(
 		[RenderingServer.SHADOW_QUALITY_HARD, RenderingServer.SHADOW_QUALITY_SOFT_LOW, RenderingServer.SHADOW_QUALITY_SOFT_MEDIUM, RenderingServer.SHADOW_QUALITY_SOFT_HIGH][quality])
 
@@ -466,6 +468,10 @@ func _update_sun() -> void:
 		sm.set_shader_parameter("sun_dir", -sun.global_transform.basis.z)
 		var oc0: float = weather.overcast() if weather else 0.0
 		sm.set_shader_parameter("strength", smoothstep(0.1, 0.5, day) * (1.0 - oc0) * (0.0 if player and player.in_undercroft else 1.0))
+	if streamer and streamer.get("_fluid_mats") != null:
+		var cl: float = smoothstep(0.08, 0.45, day) * (1.0 - 0.7 * (weather.overcast() if weather else 0.0))
+		for fm in streamer._fluid_mats.values():
+			(fm as ShaderMaterial).set_shader_parameter("caustic_light", cl)
 	var oc: float = weather.overcast() if weather else 0.0
 	if sky_mat:
 		sky_mat.set_shader_parameter("overcast", oc)

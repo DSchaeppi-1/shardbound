@@ -1842,6 +1842,9 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	var wmat: ShaderMaterial = main.streamer.fluid_material("water", {})
+	var wcode: String = wmat.shader.code
+	check(wcode.contains("caustic(") and wcode.contains("band_zone") and wmat.get_shader_parameter("caustic_light") != null, "water shader has shoreline foam bands + caustics driven by daylight")
 
 	# Plaza dressing
 	check(main.plaza != null and main.plaza.stalls == 8 and main.plaza.banners == GameData.DISTRICT_COUNT, "plaza has a market ring and a banner per guild")
