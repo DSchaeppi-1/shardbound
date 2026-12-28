@@ -164,6 +164,8 @@ func duck_db() -> float:
 
 
 func _process(dt: float) -> void:
+	if _synth_task >= 0:
+		_join_synth()
 	if not _pad_jobs.is_empty():
 		for b in _pad_jobs.keys():
 			if WorkerThreadPool.is_task_completed(_pad_jobs[b]):
@@ -263,6 +265,10 @@ func _notification(what: int) -> void:
 
 
 func shutdown() -> void:
+	if _synth_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_synth_task)
+		_synth_task = -1
+		_synth_out = {}
 	if _rain:
 		_rain.stop()
 		_rain.stream = null
@@ -344,7 +350,7 @@ func call_for(c: Node3D, kind: String = "call") -> Node:
 	var body: String = def.get("body", "quad")
 	var voice := "call_" + (body if body in ["quad", "flyer", "biped"] else "quad")
 	var size := float(def.get("size", 1.0))
-	var pitch := clampf(1.5 / sqrt(maxf(size, 0.2)), 0.35, 2.0) * _rng.randf_range(0.93, 1.07)
+	var pitch := clampf(1.5 / sqrt(maxf(size, 0.2)), 0.35, 2.0) * randf_range(0.93, 1.07)   # not _rng: the synth worker owns it
 	if kind == "aggro":
 		pitch *= 0.85
 	return play(voice, c.global_position + Vector3.UP, pitch, -2.0 if kind == "call" else 2.0)
@@ -399,6 +405,9 @@ func set_night(v: float) -> void:
 
 
 func set_ambience(biome: String) -> void:
+	if not loops_ready:
+		_want_ambience = biome
+		return
 	var n := "amb_" + biome
 	if not streams.has(n):
 		n = "amb_plaza"
@@ -447,11 +456,50 @@ func _build_all() -> void:
 	streams["step_water"] = _wav(_mix(_sweep(0.18, 900.0, 300.0, 20.0, "sine", 0.18), _env_noise(0.2, 16.0, 0.4, 2800.0)), false)
 	streams["sting_boss"] = _wav(_sting(2.6), false)
 	streams["land"] = _wav(_mix(_tone(0.2, 70.0, 18.0, "sine"), _env_noise(0.18, 20.0, 0.5, 700.0)), false)
-	for biome in ["plaza", "city", "jungle", "swamp", "volcanic", "undercroft"]:
-		streams["amb_" + biome] = _wav(_ambience(biome, 6.0), true)
-	for biome in ["plaza", "city", "jungle", "swamp", "volcanic"]:
-		streams["night_" + biome] = _wav(_night_layer(biome, 5.0), true)
+	# The long loops (~0.8 s of synthesis) are built on a worker thread so the
+	# first frame is not held up; they join `streams` in _process.
+	_synth_task = WorkerThreadPool.add_task(_synth_loops)
 	_load_overrides()
+
+
+var _synth_task := -1
+var _synth_out: Dictionary = {}       # name -> PackedFloat32Array (worker -> main)
+var _want_ambience := ""              # requested before the loops were ready
+var loops_ready := false
+
+
+func _synth_loops() -> void:
+	var out := {}
+	for biome in ["plaza", "city", "jungle", "swamp", "volcanic", "undercroft"]:
+		out["amb_" + biome] = _ambience(biome, 6.0)
+	for biome in ["plaza", "city", "jungle", "swamp", "volcanic"]:
+		out["night_" + biome] = _night_layer(biome, 5.0)
+	_synth_out = out
+
+
+## Main thread: adopt the worker's loops once it is done (returns true then).
+## block = wait for it (tests, shutdown).
+func _join_synth(block: bool = false) -> bool:
+	if _synth_task < 0:
+		return loops_ready
+	if not block and not WorkerThreadPool.is_task_completed(_synth_task):
+		return false
+	WorkerThreadPool.wait_for_task_completion(_synth_task)
+	_synth_task = -1
+	for k in _synth_out:
+		if not streams.has(k):      # a real recording dropped in assets/audio wins
+			streams[k] = _wav(_synth_out[k], true)
+	_synth_out = {}
+	loops_ready = true
+	if _want_ambience != "":
+		var w := _want_ambience
+		_want_ambience = ""
+		set_ambience(w)
+	return true
+
+
+func wait_loops() -> void:
+	_join_synth(true)
 
 
 func _load_overrides() -> void:

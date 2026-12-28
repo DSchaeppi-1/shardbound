@@ -87,6 +87,8 @@ func _ready() -> void:
 	hud.start_game.connect(_start)
 	Events.district_entered.connect(_on_district)
 	var args := OS.get_cmdline_user_args()
+	if "--shots" in args or "--bench" in args or smoke:
+		Sound.wait_loops()   # tests check / record the ambience loops straight away
 	if "--shots" in args:
 		smoke = true
 		_start("kaelis", false)
