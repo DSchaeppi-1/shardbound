@@ -14,6 +14,8 @@ var _t := 0.0
 var _g: Dictionary = {}
 var _from_yaw := 0.0
 var _focus := Vector3.ZERO
+var bars: CanvasLayer = null
+var _hidden: Array = []          # HUD pieces hidden during the fly-over
 
 
 func _ready() -> void:
@@ -59,7 +61,50 @@ func play(g: Dictionary) -> void:
 	var hud := get_tree().get_first_node_in_group("hud")
 	if hud and hud.has_method("boss_title"):
 		hud.boss_title(str(g.get("name", "")), str(g.get("theme", "")))
+	_letterbox(true, hud)
 	Sound.play("chime", null, 0.8, -6.0)
+
+
+## Cinematic bars over a quieted HUD (status panel, minimap, compass, hotbar).
+func _letterbox(on: bool, hud: Node) -> void:
+	if on:
+		if bars == null:
+			bars = CanvasLayer.new()
+			bars.layer = 70
+			add_child(bars)
+			for top in [true, false]:
+				var r := ColorRect.new()
+				r.color = Color(0, 0, 0, 1)
+				r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				r.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE if top else Control.PRESET_BOTTOM_WIDE)
+				r.name = "Top" if top else "Bottom"
+				bars.add_child(r)
+		bars.visible = true
+		var hgt := get_viewport().get_visible_rect().size.y * 0.11
+		for r in bars.get_children():
+			var cr := r as ColorRect
+			cr.custom_minimum_size = Vector2(0, 0)
+			cr.size.y = 0.0
+			if cr.name == "Bottom":
+				cr.position.y = get_viewport().get_visible_rect().size.y
+			var tw := cr.create_tween()
+			tw.tween_property(cr, "size:y", hgt, 0.5).set_ease(Tween.EASE_OUT)
+			if cr.name == "Bottom":
+				tw.parallel().tween_property(cr, "position:y", get_viewport().get_visible_rect().size.y - hgt, 0.5).set_ease(Tween.EASE_OUT)
+		_hidden.clear()
+		if hud:
+			for k in ["status_panel", "minimap", "compass", "hotbar", "crosshair", "help_label", "quest_tracker"]:
+				var n = hud.get(k)
+				if n is CanvasItem and (n as CanvasItem).visible:
+					(n as CanvasItem).visible = false
+					_hidden.append(n)
+	else:
+		if bars:
+			bars.visible = false
+		for n in _hidden:
+			if is_instance_valid(n):
+				(n as CanvasItem).visible = true
+		_hidden.clear()
 
 
 func _place(t: float) -> void:
@@ -96,6 +141,7 @@ func finish() -> void:
 	var hud := get_tree().get_first_node_in_group("hud")
 	if hud and hud.has_method("boss_title_hide"):
 		hud.boss_title_hide()
+	_letterbox(false, hud)
 
 
 func _unhandled_input(event: InputEvent) -> void:
