@@ -407,6 +407,7 @@ func _die(attacker: Node) -> void:
 func _drop_loot() -> void:
 	var first := not GameState.bosses_defeated.has(species_id)
 	GameState.bosses_defeated[species_id] = int(GameState.bosses_defeated.get(species_id, 0)) + 1
+	GameState.grant_artifact(species_id)
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	var LootCache := preload("res://scripts/boss/loot_cache.gd")

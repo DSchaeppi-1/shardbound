@@ -31,10 +31,12 @@ var world_seed := 1337
 
 
 var mana_cfg: Dictionary = {}
+var artifacts_cfg: Dictionary = {}
 
 
 func _ready() -> void:
 	mana_cfg = _load("mana.json")
+	artifacts_cfg = _load("artifacts.json")
 	guilds = _load("guilds.json").get("guilds", [])
 	var c := _load("creatures.json")
 	species = c.get("species", {})
@@ -203,7 +205,7 @@ func element_color(e: String) -> Color:
 
 
 func mana_cost(action: String) -> float:
-	return float(mana_cfg.get("costs", {}).get(action, 10.0))
+	return float(mana_cfg.get("costs", {}).get(action, 10.0)) * GameState.walker_bonus("spell_cost")
 
 
 ## Terrain texture layer for the splat shader (vertex alpha): 0 volcanic

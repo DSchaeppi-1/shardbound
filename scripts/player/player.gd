@@ -341,6 +341,8 @@ func _process(_dt: float) -> void:
 		cast_q()
 	if Input.is_action_just_pressed("ability_f"):
 		cast_f()
+	if Input.is_action_just_pressed("artifact_cycle"):
+		GameState.cycle_artifact()
 	if Input.is_action_just_pressed("summon"):
 		summon()
 	if Input.is_action_just_pressed("eat"):
@@ -569,7 +571,7 @@ func cast_q() -> void:
 	var q: Dictionary = GameState.walker().get("q", {})
 	if q.is_empty() or _q_cd > 0.0:
 		return
-	if not GameState.spend_mana(float(q.get("mana", GameData.mana_cost("q")))):
+	if not GameState.spend_mana(float(q.get("mana", GameData.mana_cost("q") / GameState.walker_bonus("spell_cost"))) * GameState.walker_bonus("spell_cost")):
 		_no_mana()
 		return
 	_q_cd = float(q.get("cooldown", 3.0))
@@ -589,7 +591,7 @@ func cast_f() -> void:
 	var f: Dictionary = GameState.walker().get("f", {})
 	if f.is_empty() or _f_cd > 0.0:
 		return
-	if not GameState.spend_mana(float(f.get("mana", GameData.mana_cost("f")))):
+	if not GameState.spend_mana(float(f.get("mana", GameData.mana_cost("f") / GameState.walker_bonus("spell_cost"))) * GameState.walker_bonus("spell_cost")):
 		_no_mana()
 		return
 	_f_cd = float(f.get("cooldown", 60.0))
