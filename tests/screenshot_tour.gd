@@ -1160,6 +1160,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	var ap: Vector3 = altar.global_position
 	main.streamer.ensure_loaded(ap)
 	var boss: Node = altar.summon()
+	boss.set_physics_process(false)   # lavapipe frames are slow: it walked up and filled the frame
 	p.global_position = ap + Vector3(0, 2, 40)
 	p._yaw = 0.0
 	p._pitch = -0.1
