@@ -336,6 +336,36 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("rain_plaza.png"))
 		print("saved rain_plaza")
 		main.weather.force("clear")
+	# A small base showing the five building tiers, a campfire and a ward stone.
+	if only.split(",").has("base"):
+		var BSb := preload("res://scripts/player/building_system.gd")
+		var bc := _dry(GameData.district_center(1, 260.0))
+		bc.y = GameData.height(bc.x, bc.z)
+		main.streamer.ensure_loaded(bc)
+		var tiers := ["thatch", "wood", "stone", "metal", "aethersteel"]
+		var cells := 0
+		for k in 5:
+			var o := bc + Vector3(k * 4.0 - 8.0, 0, 0)
+			var fy := bc.y + 0.25
+			BSb.spawn_piece(main, "foundation", tiers[k], Transform3D(Basis(), Vector3(o.x, fy, o.z)), Vector2i(7000 + k, 7000), 0, "base%d,f" % k)
+			BSb.spawn_piece(main, "wall", tiers[k], Transform3D(Basis(), Vector3(o.x, fy + 0.25 + 1.5, o.z - 2.0)), Vector2i(7000 + k, 7001), 0, "base%d,w" % k)
+			if k % 2 == 0:
+				BSb.spawn_piece(main, "pillar", tiers[k], Transform3D(Basis(), Vector3(o.x + 2.0, fy + 0.25 + 1.5, o.z + 2.0)), Vector2i(7000 + k, 7002), 0, "base%d,p" % k)
+			cells += 1
+		BSb.spawn_piece(main, "campfire", "stone", Transform3D(Basis(), bc + Vector3(-2, 0.7, 4)), Vector2i(7100, 7100), 0, "base,cf")
+		var bw: Node = BSb.spawn_piece(main, "ward_stone", "stone", Transform3D(Basis(), bc + Vector3(6, 0.5, 5)), Vector2i(7101, 7101), 0, "base,ws")
+		bw.ward_mana = 150.0
+		bw._ward_glow()
+		var from := bc + Vector3(2, 0, 12)
+		from.y = GameData.height(from.x, from.z) + 1.5
+		p.global_position = from
+		p._yaw = 0.0
+		p._pitch = -0.2
+		p.spring.spring_length = 6.0
+		for i in 40:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("base.png"))
+		print("saved base")
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0
