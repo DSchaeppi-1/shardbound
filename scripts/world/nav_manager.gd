@@ -52,7 +52,16 @@ func _new_mesh() -> NavigationMesh:
 	return nm
 
 
+var last_usec := 0      # cost of the last frame (bench)
+
+
 func _process(_dt: float) -> void:
+	var t0 := Time.get_ticks_usec()
+	_process_inner(_dt)
+	last_usec = Time.get_ticks_usec() - t0
+
+
+func _process_inner(_dt: float) -> void:
 	if target == null:
 		return
 	var p := target.global_position

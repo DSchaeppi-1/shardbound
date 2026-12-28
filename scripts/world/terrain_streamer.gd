@@ -26,6 +26,7 @@ var target: Node3D
 var _chunks: Dictionary = {}           # Vector2i -> Node3D
 var _pending: Dictionary = {}          # Vector2i -> task id
 var _results: Dictionary = {}          # Vector2i -> PackedFloat32Array
+var _ground_prep: Dictionary = {}      # Vector2i -> [mesh arrays, collision heights] (worker-built)
 var _mutex := Mutex.new()
 var harvested: Dictionary = {}         # scatter id -> unix time harvested
 
@@ -199,8 +200,11 @@ func _sample_chunk(key: Vector2i) -> void:
 	for j in N:
 		for i in N:
 			h[j * N + i] = GameData.height(ox + i * RES, oz + j * RES)
+	var gd := _ground_data(key, h) if build_ground else []   # mesh + collider data off the main thread
 	_mutex.lock()
 	_results[key] = h
+	if not gd.is_empty():
+		_ground_prep[key] = gd
 	_mutex.unlock()
 
 
@@ -212,7 +216,9 @@ func _build_chunk(key: Vector2i, h: PackedFloat32Array, staged: bool = false) ->
 	add_child(root)
 	_chunks[key] = root
 	if build_ground and h.size() == N * N:
+		var gt0 := Time.get_ticks_usec()
 		_build_ground(root, key, h)
+		phase_worst["ground"] = maxf(float(phase_worst.get("ground", 0.0)), (Time.get_ticks_usec() - gt0) / 1000.0)
 	if staged:
 		# City chunks get an extra slot: buildings (+ guild architecture) first,
 		# then trees / rocks / props, so no single frame carries all of it.
@@ -227,7 +233,17 @@ func _build_chunk(key: Vector2i, h: PackedFloat32Array, staged: bool = false) ->
 var city_stages := 0      # chunks whose buildings ran in their own slot (tests)
 
 
+var phase_worst: Dictionary = {}   # phase -> worst msec seen (bench)
+
+
 func _finish_chunk(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String = "all") -> void:
+	var pt0 := Time.get_ticks_usec()
+	_finish_inner(root, key, h, phase)
+	var ms := (Time.get_ticks_usec() - pt0) / 1000.0
+	phase_worst[phase] = maxf(float(phase_worst.get(phase, 0.0)), ms)
+
+
+func _finish_inner(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String) -> void:
 	if phase == "city":
 		_scatter(root, key, h, "city")
 		city_stages += 1
@@ -252,11 +268,18 @@ func _drain_stages(t0: int) -> int:
 	return n
 
 
-func _build_ground(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+## Pure data for a chunk's ground (thread-safe: runs on the sampling worker):
+## [mesh arrays, 1 m collision heights]. The main thread only commits them.
+func _ground_data(key: Vector2i, h: PackedFloat32Array) -> Array:
 	var ox := key.x * CHUNK
 	var oz := key.y * CHUNK
+	var verts := PackedVector3Array()
+	var norms := PackedVector3Array()
+	var cols := PackedColorArray()
+	verts.resize(N * N)
+	norms.resize(N * N)
+	cols.resize(N * N)
+	var standard := not (_ground_mat is ShaderMaterial)
 	for j in N:
 		for i in N:
 			var wx := ox + i * RES
@@ -265,23 +288,29 @@ func _build_ground(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 			var nrm := _grid_normal(h, i, j)
 			var col := GameData.ground_color(wx, wz)
 			col.a = GameData.ground_layer(wx, wz)
-			var slope := 1.0 - nrm.y
-			if _ground_mat is StandardMaterial3D:
-				col = col.lerp(Color(0.42, 0.40, 0.37), clampf(slope * 2.5, 0.0, 1.0))
-			if y > 120.0 and _ground_mat is StandardMaterial3D:
-				col = col.lerp(Color(0.95, 0.95, 0.98), clampf((y - 120.0) / 30.0, 0, 1))
-			st.set_color(col)
-			st.set_normal(nrm)
-			st.add_vertex(Vector3(i * RES, y, j * RES))
+			if standard:
+				col = col.lerp(Color(0.42, 0.40, 0.37), clampf((1.0 - nrm.y) * 2.5, 0.0, 1.0))
+				if y > 120.0:
+					col = col.lerp(Color(0.95, 0.95, 0.98), clampf((y - 120.0) / 30.0, 0, 1))
+			var k := j * N + i
+			verts[k] = Vector3(i * RES, y, j * RES)
+			norms[k] = nrm
+			cols[k] = col
+	var idx := PackedInt32Array()
+	idx.resize((N - 1) * (N - 1) * 6)
+	var w := 0
 	for j in N - 1:
 		for i in N - 1:
 			var a := j * N + i
-			st.add_index(a); st.add_index(a + 1); st.add_index(a + N)
-			st.add_index(a + 1); st.add_index(a + N + 1); st.add_index(a + N)
-	var mi := MeshInstance3D.new()
-	mi.mesh = st.commit()
-	mi.material_override = _ground_mat
-	root.add_child(mi)
+			idx[w] = a; idx[w + 1] = a + 1; idx[w + 2] = a + N
+			idx[w + 3] = a + 1; idx[w + 4] = a + N + 1; idx[w + 5] = a + N
+			w += 6
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_NORMAL] = norms
+	arrays[Mesh.ARRAY_COLOR] = cols
+	arrays[Mesh.ARRAY_INDEX] = idx
 	# Collision: 1 m HeightMapShape3D built by bilinear upsampling (no shape scaling needed).
 	var cn := int(CHUNK) + 1
 	var data := PackedFloat32Array()
@@ -297,10 +326,27 @@ func _build_ground(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 			var a := lerpf(h[j0 * N + i0], h[j0 * N + i0 + 1], tx)
 			var b := lerpf(h[(j0 + 1) * N + i0], h[(j0 + 1) * N + i0 + 1], tx)
 			data[j * cn + i] = lerpf(a, b, tz)
+	return [arrays, data]
+
+
+func _build_ground(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
+	_mutex.lock()
+	var gd: Array = _ground_prep.get(key, [])
+	_ground_prep.erase(key)
+	_mutex.unlock()
+	if gd.is_empty():
+		gd = _ground_data(key, h)      # sync path (ensure_loaded) or not prepared
+	var am := ArrayMesh.new()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, gd[0])
+	var mi := MeshInstance3D.new()
+	mi.mesh = am
+	mi.material_override = _ground_mat
+	root.add_child(mi)
+	var cn := int(CHUNK) + 1
 	var shape := HeightMapShape3D.new()
 	shape.map_width = cn
 	shape.map_depth = cn
-	shape.map_data = data
+	shape.map_data = gd[1]
 	var body := StaticBody3D.new()
 	body.collision_layer = 1
 	var cs := CollisionShape3D.new()
