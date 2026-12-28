@@ -382,6 +382,23 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p.spring.spring_length = 6.0
 		for fcr in furs:
 			fcr.queue_free()
+	# Moon: a waning crescent over the Plaza in the evening.
+	if only.split(",").has("moon"):
+		var mc: Vector3 = Vector3(20, 0, 60)
+		mc.y = GameData.height(mc.x, mc.z) + 1.5
+		main.streamer.ensure_loaded(mc)
+		p.global_position = mc
+		main.time_of_day = 0.82
+		main.day_count = 2          # phase 0.5 + 2.82 / 8 = 0.85 -> waning crescent
+		main._update_sun()
+		var md: Vector3 = main.sun.global_transform.basis.z   # toward the moon (light travels along -z)
+		p._yaw = atan2(-md.x, -md.z) + 0.32   # moon off to the side of the walker
+		p._pitch = clampf(asin(md.y) * 0.75, -1.2, 1.2)
+		for i in 30:
+			main.time_of_day = 0.82
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("moon.png"))
+		print("saved moon")
 	# World map with a few explored routes out of the Plaza.
 	if only.split(",").has("world_map"):
 		for wi in [0, 1, 4, 7]:
