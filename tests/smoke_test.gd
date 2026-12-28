@@ -1202,6 +1202,30 @@ func run(m: Node) -> void:
 	for i in 8:
 		rig.animate(1.0 / 60.0, 0.0, true)
 	check(rig.expression == "pain" and rig.mouth.scale.y > 1.5, "a hit twists the face (mouth open %.1fx)" % rig.mouth.scale.y)
+	# Idle life: graze / sniff / sleep at night, woken by a hit.
+	var idc := Creature.new()
+	idc.setup("mosshulk", 3)
+	main.spawner.add_child(idc)
+	idc.global_position = p.global_position + Vector3(14, 0, 0)
+	idc.global_position.y = GameData.height(idc.global_position.x, idc.global_position.z) + 0.5
+	idc.start_idle_action("graze")
+	var head_rest: float = idc.body.head.rotation.x
+	for i in 50:
+		idc._update_body_pose()
+		idc.body.animate(1.0 / 60.0, 0.0, false, false)
+	var grazed: bool = idc.body.head.rotation.x > head_rest + 0.4
+	var tod_keep: float = main.time_of_day
+	main.time_of_day = 0.05
+	var night_ok: bool = Creature.is_night()
+	idc.start_idle_action("sleep")
+	for i in 150:
+		idc._update_body_pose()
+		idc.body.animate(1.0 / 60.0, 0.0, false, false)
+	var slept: bool = idc.body.position.y < -0.3 and idc.body.expression == "out"
+	main.time_of_day = tod_keep
+	idc.take_damage(1.0, 0.0, null)
+	check(grazed and night_ok and slept and idc.idle_action == "", "idle life: grazing lowers the head, sleepers lie down with eyes shut at night, a hit wakes them")
+	idc.queue_free()
 	var furc := Creature.new()
 	furc.setup("vault_hound", 3)
 	add_child(furc)

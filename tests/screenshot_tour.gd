@@ -320,6 +320,39 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# Idle life: a grazing Mosshulk, a sniffing hound, a sleeping saurid.
+	if only.split(",").has("idle_life"):
+		var ic: Vector3 = Vector3(-10, 0, 112)
+		ic.y = GameData.height(ic.x, ic.z) + 1.0
+		main.streamer.ensure_loaded(ic)
+		p.global_position = ic
+		p._yaw = 0.0
+		p._pitch = -0.15
+		p.spring.spring_length = 4.0
+		var idl: Array = []
+		for ik in [["mosshulk", 3.5, -8.0, "graze", -0.8], ["vault_hound", -2.2, -4.5, "sniff", 1.2], ["ridgeback_saurid", -0.4, -9.5, "sleep", 2.0]]:
+			var icr := Creature.new()
+			icr.setup(ik[0], 6)
+			main.spawner.add_child(icr)
+			var ix: float = ic.x + float(ik[1])
+			var iz: float = ic.z + float(ik[2])
+			icr.global_position = Vector3(ix, GameData.height(ix, iz) + 0.2, iz)
+			icr.rotation.y = float(ik[4])
+			icr.set_physics_process(false)
+			icr.start_idle_action(ik[3])
+			idl.append(icr)
+		p.visible = false
+		for i in 40:
+			for icr in idl:
+				icr._update_body_pose()
+				icr.body.animate(1.0 / 20.0, 0.0, false, false)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("idle_life.png"))
+		print("saved idle_life")
+		p.visible = true
+		p.spring.spring_length = 6.0
+		for icr in idl:
+			icr.queue_free()
 	# Fur shells close up: a Vault Hound and a Mosshulk.
 	if only.split(",").has("fur"):
 		var fc: Vector3 = Vector3(10, 0, 110)
