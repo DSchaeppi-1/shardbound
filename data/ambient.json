@@ -1,16 +1,18 @@
 {
-  "_note": "Ambient life per biome. Particle sets follow the player near the ground; 'time' = any | night | day (eased by daylight). rain_dampen: wet weather thins it. birds = flock size circling overhead (0 = none).",
+  "_note": "Ambient life per biome. Particle sets follow the player near the ground; 'time' = any | night | day (eased by daylight). rain_dampen: wet weather thins it. lit: takes real lighting (only shows where the sun reaches). wind: [x, z] steady drift. extent: half-width (m) of the box around the player (default 26). birds = flock size circling overhead (0 = none).",
   "sets": {
     "fireflies": {"amount": 260, "time": "night", "rain_dampen": true, "color": [0.85, 1.0, 0.45], "glow": 3.0, "size": 0.09, "height": [0.4, 3.5], "speed": [0.1, 0.4], "life": 6.0},
     "embers":    {"amount": 220, "time": "any",   "rain_dampen": false, "color": [1.0, 0.5, 0.15], "glow": 4.0, "size": 0.07, "height": [0.2, 6.0], "speed": [0.6, 1.6], "life": 5.0, "rise": true},
     "dust":      {"amount": 160, "time": "day",   "rain_dampen": true, "color": [1.0, 0.95, 0.8], "glow": 0.6, "size": 0.05, "height": [0.5, 4.0], "speed": [0.05, 0.2], "life": 8.0},
-    "motes":     {"amount": 180, "time": "night", "rain_dampen": false, "color": [0.5, 0.9, 1.0], "glow": 2.0, "size": 0.06, "height": [0.3, 3.0], "speed": [0.1, 0.3], "life": 7.0}
+    "motes":     {"amount": 180, "time": "night", "rain_dampen": false, "color": [0.5, 0.9, 1.0], "glow": 2.0, "size": 0.06, "height": [0.3, 3.0], "speed": [0.1, 0.3], "life": 7.0},
+    "shaft_motes": {"amount": 700, "extent": 10.0, "time": "day", "rain_dampen": true, "color": [1.0, 0.92, 0.7], "glow": 2.4, "size": 0.07, "height": [0.5, 12.0], "speed": [0.02, 0.12], "life": 9.0, "lit": true},
+    "pollen":    {"amount": 140, "time": "day",   "rain_dampen": true, "color": [1.0, 0.97, 0.75], "glow": 1.3, "size": 0.08, "height": [0.3, 3.0], "speed": [0.2, 0.5], "life": 7.0, "wind": [0.5, 0.2], "lit": true}
   },
   "biomes": {
-    "jungle":   {"sets": ["fireflies"], "birds": 14},
+    "jungle":   {"sets": ["fireflies", "shaft_motes", "pollen"], "birds": 14},
     "swamp":    {"sets": ["fireflies"], "birds": 6},
     "volcanic": {"sets": ["embers"], "birds": 0},
     "city":     {"sets": ["motes"], "birds": 18},
-    "plaza":    {"sets": ["dust"], "birds": 10}
+    "plaza":    {"sets": ["dust", "pollen"], "birds": 10}
   }
 }

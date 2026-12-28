@@ -867,6 +867,8 @@ func run(m: Node) -> void:
 	main.time_of_day = 0.5   # noon
 	await frames(2)
 	check(amb_l.strength("fireflies") == 0.0 and not amb_l.sets["fireflies"].emitting, "fireflies vanish by day")
+	var sm_mat: StandardMaterial3D = (amb_l.sets["shaft_motes"].draw_pass_1 as QuadMesh).material
+	check(amb_l.sets["shaft_motes"].emitting and amb_l.sets["pollen"].emitting and sm_mat.shading_mode != BaseMaterial3D.SHADING_MODE_UNSHADED and (amb_l.sets["pollen"].process_material as ParticleProcessMaterial).gravity.x > 0.0, "jungle days: sunlit dust motes (lit, so they only show in the shafts) and pollen on the breeze")
 	check(amb_l.birds.multimesh.visible_instance_count == 14, "a bird flock circles over the jungle by day")
 	var bt0: Vector3 = amb_l.bird_positions[0]
 	await frames(30)
