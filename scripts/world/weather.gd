@@ -155,6 +155,10 @@ func _set_sway(m: ShaderMaterial, mult: float) -> void:
 
 var flashes := 0
 
+var bolts := 0
+var last_strike := Vector3.ZERO
+
+
 func flash() -> void:
 	flashes += 1
 	var env: Environment = main.env
@@ -162,7 +166,77 @@ func flash() -> void:
 	var tw := create_tween()
 	tw.tween_property(env, "background_energy_multiplier", e0 + 2.5, 0.05)
 	tw.tween_property(env, "background_energy_multiplier", e0, 0.25)
-	get_tree().create_timer(_rng.randf_range(0.4, 1.6)).timeout.connect(func(): Sound.play("boom", null, 0.7, -2.0))
+	var dist := 400.0
+	var pl: Node3D = main.player if main and main.get("player") else null
+	if pl and is_instance_valid(pl):
+		var a := _rng.randf() * TAU
+		var r := _rng.randf_range(80.0, 260.0)
+		var at := pl.global_position + Vector3(cos(a) * r, 0, sin(a) * r)
+		at.y = GameData.height(at.x, at.z)
+		strike(at)
+		dist = r
+	# Thunder follows at the speed of sound, quieter with distance.
+	get_tree().create_timer(dist / 343.0).timeout.connect(func(): Sound.play("boom", null, 0.7, -2.0 - dist / 40.0))
+
+
+## A visible lightning bolt: jagged emissive segments from the cloud base to
+## the ground with one branch, plus a strike light that floods the area.
+func strike(at: Vector3) -> Node3D:
+	bolts += 1
+	last_strike = at
+	var root := Node3D.new()
+	root.name = "LightningBolt"
+	main.add_child(root)
+	root.global_position = at
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(0.85, 0.9, 1.0)
+	m.emission_enabled = true
+	m.emission = Color(0.75, 0.85, 1.0)
+	m.emission_energy_multiplier = 12.0
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var top := 220.0
+	var pts: Array = [Vector3(0, top, 0)]
+	var p := Vector3(0, top, 0)
+	for i in 14:
+		p = Vector3(p.x + _rng.randf_range(-9, 9), top * (1.0 - float(i + 1) / 14.0), p.z + _rng.randf_range(-9, 9))
+		pts.append(p)
+	pts[pts.size() - 1] = Vector3.ZERO
+	_bolt_path(root, pts, m, 0.7)
+	var b0: Vector3 = pts[5]
+	var branch: Array = [b0]
+	for i in 5:
+		b0 = b0 + Vector3(_rng.randf_range(4, 14), -_rng.randf_range(10, 22), _rng.randf_range(-8, 8))
+		branch.append(b0)
+	_bolt_path(root, branch, m, 0.35)
+	var l := OmniLight3D.new()
+	l.light_color = Color(0.75, 0.85, 1.0)
+	l.light_energy = 10.0
+	l.omni_range = 140.0
+	l.position = Vector3(0, 30, 0)
+	root.add_child(l)
+	var tw := root.create_tween().set_parallel(true)
+	tw.tween_property(m, "albedo_color:a", 0.0, 0.35).set_delay(0.08)
+	tw.tween_property(l, "light_energy", 0.0, 0.3).set_delay(0.05)
+	tw.chain().tween_callback(root.queue_free)
+	return root
+
+
+func _bolt_path(root: Node3D, pts: Array, m: Material, w: float) -> void:
+	for i in pts.size() - 1:
+		var a: Vector3 = pts[i]
+		var b: Vector3 = pts[i + 1]
+		var seg := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(w, a.distance_to(b), w)
+		seg.mesh = bm
+		seg.material_override = m
+		seg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(seg)
+		seg.position = (a + b) * 0.5
+		var dir := (b - a).normalized()
+		if absf(dir.dot(Vector3.FORWARD)) < 0.99:
+			seg.basis = Basis.looking_at(dir, Vector3.FORWARD).rotated(Vector3.UP, 0.0) * Basis(Vector3.RIGHT, PI / 2)
 
 
 func _make_particles(n: String) -> GPUParticles3D:

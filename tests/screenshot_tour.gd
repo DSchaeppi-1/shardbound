@@ -75,6 +75,14 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		main.weather.force(wk[1])
 		for i in 70:
 			await get_tree().process_frame
+		if wk[1] == "storm":
+			# A strike in view: ~90 m out along the camera's line of sight.
+			var cf: Vector3 = -p.camera.global_transform.basis.z
+			cf.y = 0.0
+			var sat: Vector3 = p.global_position + cf.normalized() * 90.0 + cf.normalized().cross(Vector3.UP) * 20.0
+			sat.y = GameData.height(sat.x, sat.z)
+			main.weather.strike(sat)
+			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join(wk[0] + ".png"))
 		print("saved ", wk[0])
 		main.weather.force("clear")

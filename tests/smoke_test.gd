@@ -1677,6 +1677,11 @@ func run(m: Node) -> void:
 	check(p.body.hurt_t > 0.0, "taking a hit makes the Riftwalker recoil")
 	GameState.health = GameState.max_health
 
+	# Lightning bolts
+	var wb0: int = main.weather.bolts
+	var lb: Node3D = main.weather.strike(p.global_position + Vector3(40, 0, 40))
+	check(main.weather.bolts == wb0 + 1 and lb.get_child_count() >= 15, "lightning draws a jagged bolt with a branch and a strike light (%d parts)" % lb.get_child_count())
+
 	# Mana draughts
 	check(not GameData.recipe_for("mana_draught").is_empty() and str(GameData.recipe_for("mana_draught").get("station", "")) == "campfire", "mana draughts are brewed at a campfire from aether shards")
 	GameState.add_item("mana_draught", 1, true)
