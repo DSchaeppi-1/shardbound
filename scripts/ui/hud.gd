@@ -282,6 +282,47 @@ func _update_trail(dt: float) -> void:
 	health_trail.value = maxf(hp, health_trail.value - maxf(GameState.max_health * 0.6, (health_trail.value - hp) * 4.0) * dt)
 
 
+var pickups_flown := 0
+var last_fly: Control
+
+
+## A gathered resource icon pops at the hit point and flies into the carry
+## (weight) icon, which pulses when it lands.
+func fly_pickup(item_id: String, n: int, world_pos: Vector3, delay: float = 0.0) -> void:
+	var cam := get_viewport().get_camera_3d()
+	var target: Control = icons.get("weight")
+	if cam == null or target == null or cam.is_position_behind(world_pos):
+		return
+	pickups_flown += 1
+	var box := HBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tr := TextureRect.new()
+	tr.texture = ItemIcons.icon(item_id)
+	tr.custom_minimum_size = Vector2(26, 26)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	box.add_child(tr)
+	box.add_child(_label("+%d" % n, 14, Color(1, 0.95, 0.7)))
+	status_panel.get_parent().add_child(box)
+	last_fly = box
+	var start := cam.unproject_position(world_pos) + Vector2(randf_range(-14, 14), randf_range(-10, 4))
+	box.position = start
+	box.modulate.a = 0.0
+	var end := target.get_global_rect().get_center() - Vector2(13, 13)
+	var tw := box.create_tween()
+	tw.tween_interval(delay)
+	tw.tween_property(box, "modulate:a", 1.0, 0.08)
+	tw.parallel().tween_property(box, "position", start + Vector2(0, -28), 0.25).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	tw.tween_property(box, "position", end, 0.5).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
+	tw.parallel().tween_property(box, "scale", Vector2(0.6, 0.6), 0.5)
+	tw.tween_callback(func() -> void:
+		target.pivot_offset = target.size * 0.5
+		var pt := target.create_tween()
+		pt.tween_property(target, "scale", Vector2(1.35, 1.35), 0.07)
+		pt.tween_property(target, "scale", Vector2.ONE, 0.15)
+		box.queue_free())
+
+
 ## Refresh the E prompt ~8x a second (the target scan walks two groups).
 func _update_prompt(dt: float) -> void:
 	if prompt_box == null:

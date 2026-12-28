@@ -581,6 +581,109 @@ func footprint(at: Vector3, yaw: float, side: float, size: float = 1.0) -> void:
 	prints_placed += 1
 
 
+var debris_fired := 0
+var _leaf_tex: ImageTexture = null
+
+
+## Pointed-oval leaf with a midrib, white (tinted per particle).
+func _leaf_texture() -> ImageTexture:
+	if _leaf_tex:
+		return _leaf_tex
+	var n := 32
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	for y in n:
+		for x in n:
+			var u := (float(x) + 0.5) / n * 2.0 - 1.0
+			var v := (float(y) + 0.5) / n * 2.0 - 1.0
+			var w := 0.55 * (1.0 - v * v)              # pointed at both ends
+			var inside := absf(u) < w
+			var rib := 0.8 if absf(u) < 0.06 else 1.0
+			img.set_pixel(x, y, Color(rib, rib, rib, 1.0 if inside else 0.0))
+	img.generate_mipmaps()
+	_leaf_tex = ImageTexture.create_from_image(img)
+	return _leaf_tex
+
+
+## Harvest debris: "leaves" flutter down slowly from a crown (green-to-autumn
+## ramp), "chips" are stone flakes kicked out fast under gravity.
+func debris(where: Vector3, kind: String, scale: float = 1.0, radius: float = 0.0) -> void:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null:
+		return
+	debris_fired += 1
+	var leaves := kind == "leaves"
+	var p := GPUParticles3D.new()
+	p.one_shot = true
+	p.amount = int((34 if leaves else 14) * clampf(scale, 0.5, 2.5))
+	p.lifetime = 2.6 if leaves else 0.8
+	p.explosiveness = 0.85 if leaves else 1.0
+	var m := ParticleProcessMaterial.new()
+	if leaves and radius > 0.0:
+		m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_RING
+		m.emission_ring_axis = Vector3.UP
+		m.emission_ring_radius = radius
+		m.emission_ring_inner_radius = radius * 0.3
+		m.emission_ring_height = 0.4
+	else:
+		m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+		m.emission_sphere_radius = (1.6 if leaves else 0.3) * scale
+	m.direction = Vector3.UP
+	m.spread = 180.0 if leaves else 60.0
+	m.initial_velocity_min = 0.3 if leaves else 2.5
+	m.initial_velocity_max = 1.2 if leaves else 5.5
+	m.gravity = Vector3(0, -1.1, 0) if leaves else Vector3(0, -15, 0)
+	m.damping_min = 1.5 if leaves else 0.5
+	m.damping_max = 2.5 if leaves else 1.0
+	if leaves:
+		m.turbulence_enabled = true          # flutter
+		m.turbulence_noise_strength = 1.2
+		m.turbulence_noise_scale = 2.0
+		m.turbulence_influence_min = 0.15
+		m.turbulence_influence_max = 0.35
+	m.angle_min = 0.0
+	m.angle_max = 360.0
+	m.angular_velocity_min = -220.0
+	m.angular_velocity_max = 220.0
+	m.scale_min = 0.6
+	m.scale_max = 1.3
+	var g := Gradient.new()
+	if leaves:
+		g.set_color(0, Color(0.45, 0.75, 0.25))
+		g.set_color(1, Color(0.95, 0.75, 0.3))
+	else:
+		g.set_color(0, Color(0.45, 0.43, 0.4))
+		g.set_color(1, Color(0.62, 0.6, 0.56))
+	var gt := GradientTexture1D.new()
+	gt.gradient = g
+	m.color_initial_ramp = gt
+	p.process_material = m
+	var mesh: PrimitiveMesh = QuadMesh.new() if leaves else BoxMesh.new()
+	if leaves:
+		(mesh as QuadMesh).size = Vector2(0.2, 0.14)
+	else:
+		(mesh as BoxMesh).size = Vector3(0.07, 0.05, 0.06)
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.roughness = 0.8
+	if leaves:
+		mat.albedo_texture = _leaf_texture()
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+		mat.alpha_scissor_threshold = 0.5
+		mat.backlight_enabled = true                  # sunlit leaves glow through
+		mat.backlight = Color(0.45, 0.55, 0.25)
+		mat.diffuse_mode = BaseMaterial3D.DIFFUSE_LAMBERT_WRAP
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES   # keeps the spin angle
+		mat.billboard_keep_scale = true
+	mesh.material = mat
+	p.draw_pass_1 = mesh
+	p.visibility_aabb = AABB(Vector3(-8, -12, -8), Vector3(16, 16, 16))
+	tree.current_scene.add_child(p)
+	p.global_position = where
+	p.emitting = true
+	tree.create_timer(p.lifetime + 0.5).timeout.connect(p.queue_free)
+
+
 ## Small dust (or splash) burst at a foot. scale ~ creature size.
 func puff(where: Vector3, color: Color, scale: float = 1.0, splash: bool = false) -> void:
 	var tree := get_tree()

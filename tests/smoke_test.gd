@@ -52,6 +52,11 @@ func run(m: Node) -> void:
 		var before := GameState.inventory.duplicate()
 		nodes[0].harvest(5.0, "")
 		check(GameState.inventory != before, "harvesting yields items")
+		check(nodes[0].shakes == 1 and FX.debris_fired >= 1, "a hit shakes the node and throws leaves / chips")
+		var hcam: Camera3D = get_viewport().get_camera_3d()
+		var pf_n: int = main.hud.pickups_flown
+		main.hud.fly_pickup("wood", 3, hcam.global_position - hcam.global_transform.basis.z * 6.0)
+		check(main.hud.pickups_flown == pf_n + 1, "gathered resources fly into the HUD carry icon")
 		var hv: Node = nodes[1]
 		check(hv.visual_refs.size() > 0, "scatter drawn through MultiMesh")
 		var ref: Array = hv.visual_refs[0]
