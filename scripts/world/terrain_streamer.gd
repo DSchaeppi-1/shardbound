@@ -1064,6 +1064,9 @@ func _street_lamps(root: Node3D, key: Vector2i) -> void:
 		root.add_child(lamp)
 
 
+var rapids_max := 0.0      # steepest river segment built so far (tests)
+
+
 func _build_rivers(root: Node3D, key: Vector2i) -> int:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -1090,7 +1093,11 @@ func _build_rivers(root: Node3D, key: Vector2i) -> int:
 				var v3 := Vector3(b.x + nb.x, lv[i + 1], b.y + nb.y) - o
 				var u0 := along / 8.0
 				var u1 := (along + seg_len) / 8.0
+				# Drop per metre of this segment (x10, clamped) -> rapids in the shader.
+				var drop := clampf((lv[i] - lv[i + 1]) / maxf(seg_len, 0.1) * 10.0, 0.0, 1.0)
+				rapids_max = maxf(rapids_max, drop)
 				for tri in [[v0, Vector2(0, u0)], [v2, Vector2(0, u1)], [v1, Vector2(1, u0)], [v1, Vector2(1, u0)], [v2, Vector2(0, u1)], [v3, Vector2(1, u1)]]:
+					st.set_color(Color(drop, 0, 0))
 					st.set_normal(Vector3.UP)
 					st.set_uv(tri[1])
 					st.add_vertex(tri[0])
