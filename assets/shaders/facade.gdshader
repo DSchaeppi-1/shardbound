@@ -18,6 +18,10 @@ uniform vec3 frame_col : source_color = vec3(0.86, 0.82, 0.74);
 instance uniform vec3 size = vec3(10.0, 10.0, 10.0);
 instance uniform vec3 tint : source_color = vec3(0.8, 0.75, 0.7);
 instance uniform float seed = 0.0;
+// 1 = Azure Concord walls: tall slit windows between vertical ribs, no ledges,
+// pale light (scripts/world/architecture.gd).
+instance uniform float slits = 0.0;
+uniform vec3 slit_glow : source_color = vec3(0.61, 0.77, 1.0);
 
 varying vec3 lp;
 varying vec3 ln;
@@ -39,6 +43,7 @@ void fragment() {
 	float facade_w = side_x ? size.z : size.x;
 	// Plaster: world-space planar mapping on the facade plane.
 	vec2 tuv = vec2(side_x ? wp.z : wp.x, wp.y) * 0.22;
+	if (slits > 0.5) tuv = vec2(u, y) * 0.22;      // these buildings are rotated: stay in local space
 	vec3 plaster = texture(wall_albedo, tuv).rgb;
 	vec3 nmap = texture(wall_normal, tuv).rgb;
 	vec3 wall = plaster * tint * 1.25;
@@ -52,6 +57,56 @@ void fragment() {
 		ALBEDO = plaster * tint * 0.7;
 		ROUGHNESS = 0.95;
 		NORMAL_MAP = nmap;
+	} else if (slits > 0.5) {
+		// Chalk marble: keep the plaster's grain, drop its warm cast.
+		wall = vec3(dot(plaster, vec3(0.33))) * tint * 1.6;
+		float bays = max(1.0, round((facade_w - 0.8) / 1.45));
+		float bw = (facade_w - 0.8) / bays;
+		float uu = u - 0.4;
+		float fu = fract(uu / bw);
+		float bay = floor(uu / bw);
+		// One slit runs through three floors, measured down from the cornice.
+		float run = floor_h * 3.0;
+		float yy = size.y - 1.0 - y;
+		float fy = fract(yy / run);
+		float tier = floor(yy / run);
+		bool corner = uu < 0.0 || uu > facade_w - 0.8;
+		bool top = yy < 0.0;
+		float lo = 0.06;
+		// The lowest slit may be cut short: end it 1.2 m above the wall's foot.
+		bool in_win = !corner && !top && abs(fu - 0.5) < 0.17 && fy > lo && fy < 0.92 && y > 1.2;
+		if (in_win) {
+			float rnd = hash(vec2(bay + seed * 17.0, tier + seed * 3.0 + (side_x ? 50.0 : 0.0)));
+			bool bar = fract(yy / floor_h) < 0.05;
+			wall = bar ? vec3(0.5, 0.36, 0.16) : glass_day * (0.8 + 0.5 * (1.0 - fy));
+			rough = bar ? 0.4 : 0.06;
+			metal = bar ? 0.7 : 0.5;
+			float lit = step(rnd, 0.5) * night * (bar ? 0.0 : 1.0);
+			emit = slit_glow * lit * (0.25 + 0.35 * hash(vec2(tier, bay)));
+			if (!bar) emit += slit_glow * 0.03 * (1.0 - night) * step(rnd, 0.3);
+			ao *= mix(0.6, 1.0, smoothstep(0.0, 0.06, fy - lo));
+		} else {
+			if (top) {
+				wall *= 1.08;
+			}
+			// Vertical ribs at every bay edge, lit from one side like a relief.
+			float rib = min(fu, 1.0 - fu);
+			if (!top && !corner && rib < 0.12) {
+				wall *= 1.06;
+				nmap = mix(nmap, vec3(fu < 0.5 ? 0.78 : 0.22, 0.5, 1.0), 0.6);
+			} else if (!top && !corner && rib < 0.17) {
+				ao *= 0.8;
+			}
+			if (yy > 0.0 && yy < 0.4) ao *= 0.8;
+		}
+		ao *= mix(0.65, 1.0, smoothstep(0.0, 1.5, y));
+		ALBEDO = wall * ao;
+		ROUGHNESS = rough;
+		METALLIC = metal;
+		NORMAL_MAP = nmap;
+		NORMAL_MAP_DEPTH = 0.8;
+		EMISSION = emit;
+		AO = ao;
 	} else {
 		float bays = max(1.0, round((facade_w - 1.2) / bay_w));
 		float bw = (facade_w - 1.2) / bays;

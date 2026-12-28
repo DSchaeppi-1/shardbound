@@ -89,3 +89,12 @@ outside every system's own timer). Fixes: grass yields its patch slot when the s
 spent > 4 ms, grass colour is computed per patch instead of per blade, and the streamer frees at
 most one far chunk per frame and never on a frame that built one.
 **Result: city walk 6.92 ms avg, 15-18 ms worst, 0-1 frames over 16.7 ms per run** (grass may yield at most 3 frames in a row, so it can't starve; the occasional forced patch build (~7.6 ms) can still meet a chunk build - now fixed: grass patches sample a 7x7 height/water grid on the terrain's 2 m vertex spacing and interpolate per blade (~100 lookups per patch instead of ~4 per blade; exact water check kept for shore cells). **Latest run: 0 frames over, worst 15.6 ms.**)
+
+### Azure Concord architecture (2026-12-28, headless, old and new versions run alternately, 2 runs each)
+
+| | city walk avg | worst | frames over 16.7 ms | nodes at city_azure |
+|---|---|---|---|---|
+| before | 6.97 / 7.00 ms | 21.0 / 26.1 | 10 / 10 | ~9950 |
+| after | 6.94 / 6.96 ms | 19.3 / 24.0 | 4 / 7 | ~10920 |
+
+Slowest Concord chunk's buildings: 2.8 ms. Headless measures script + streaming only; GPU cost is not measured.

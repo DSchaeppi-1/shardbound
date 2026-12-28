@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 356/356 smoke checks (362/362 on voxel build).
+**Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 360/360 smoke checks (voxel build adds 6; not re-run since 362).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "356 passed, 0 failed" (362 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "360 passed, 0 failed" (6 more on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -163,7 +163,8 @@ Read `docs/GUILDS.md` before adding any guild, creature, spell, building or ques
 - [x] Guardians' last words: `guardian_truths` in lore.json, shown by `hud.show_guardian_truth` on `boss_defeated`; journal section derived from `bosses_defeated` (no new save field). 3 smoke checks, tour shot `guardian_truth`
 - [x] Renames (display names only, ids unchanged so saves load): Gilded Tally, Gillback, Noonfall, Slumber Wave, Dawnstroke
 - [ ] Bridging quests: the blank page (Gilded Tally -> Veilmind), the shared song (Cinderhorde + Verdant Wardens), the ten thousand names (Rotbloom -> citizens)
-- [ ] Guild building shapes, one district at a time, starting with the Azure Concord
+- [x] Guild building shapes: **Azure Concord** (`scripts/world/architecture.gd`, style "plumb" in `data/architecture.json`): slim spires with needle roofs and brass plumb lines, public halls with ten niches and nine statues (guild seals; none for the Veilmind, last plinth bare), sundial courts with nine of ten hours marked; `slits` mode in facade.gdshader; far skyline slimmed to match. Buildings reuse the lot rectangles and rng draws of the generic blocks, so scatter and saved bases stay put. 4 smoke checks, tour shots `arch_azure` or one view, e.g. `arch_azure_hall`
+- [ ] Guild building shapes: Skyforge, Gilded Tally, Veilmind, Quickgene (add a style entry + a `match` branch in `architecture.build`)
 
 ### Graphics pass (S29, owner asked for top-of-the-line visuals)
 Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y mesa-vulkan-drivers`, then
@@ -223,5 +224,5 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 - **S30 (2026-12-28, scheduled):** both builds green (338 / 344). M10 Footstep / slope QA: fixed the `slope_qa` tour spot (gentle-slope search, side-on, creature at ground height) - feet plant correctly, nothing to fix. M10 complete. (One Vulkan render hung after adding a physics-settle step; reverted.)
 - **S30 cont.:** added M13 (atmosphere & finish). Light shafts started: per-biome volumetric anisotropy / sun scatter, `shafts` tour spot; not yet visible on lavapipe, item left open.
 - **S31 (2026-12-28, scheduled):** both builds green (339 / 345). M13 light shafts done with fake shaft cards (the additive blend first rendered them invisible: colour was pre-multiplied by alpha). Water foam bands + caustics; fixed the empty depth texture under 3D MSAA (MSAA off, TAA kept) - shore foam and depth colour now actually render (340 / 346). Faces: blinking, brows, mouths, expressions on rig + creatures (343 / 349). HUD status panel with icons, readouts, health damage trail (345 / 351). Night ambience layers per district (346 / 352). M13 done; M14 added; interaction prompt (347 / 353). Footprint decals in soft ground (348 / 354). Harvest sway + leaves / chips + icon fly-in (353 / 359 with the owner session's M15 checks merged). Photo mode (354 / 360). Loading screen (355 / 361). Audio loops on a worker thread (-0.8 s boot) (356 / 362).
-- **2026-12-28 (owner-requested):** guild briefs + main story in `docs/GUILDS.md`; M15 added, last words and renames done (351; voxel build not re-run). Run the smoke test on its own: next to a Vulkan screenshot render, 3 frame-timing checks (grass streaming, knockback) failed, then 2 of 2 solo runs were clean. Known and older than this change: `hud.toggle_panel` logs "Child is not a child of this node" (`move_child` on a panel that sits under the HUD root).
+- **2026-12-28 (owner-requested):** guild briefs + main story in `docs/GUILDS.md`; M15 added, last words and renames done (351; voxel build not re-run). Azure Concord architecture done (360 after merging S31's M14 work). The knockback check was flaky (waited rendered frames for a physics slide); it now waits for the stagger to end. Two grass-streaming checks failed once while a Vulkan render shared the CPU: run the smoke test on its own. Known and older than this change: `hud.toggle_panel` logs "Child is not a child of this node" (`move_child` on a panel that sits under the HUD root).
 - **Next session starts at:** M14 first unchecked item (M13 done S31); verify looks with Vulkan screenshots (`mesa-vulkan-drivers` must be installed in a fresh container). Still blocked in the cloud: City kits need Blender, not installed; Textures part 3 needs Terrain3D/Material Maker on a dev PC; M3 items 1-2 still blocked on assets; M2 leftovers need a human: run fetch_addons.sh on a dev PC, author Effekseer effects. If no Godot on PATH, download 4.7.2 linux zip from GitHub releases (see CLAUDE.md).

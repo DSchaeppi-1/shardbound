@@ -1012,6 +1012,48 @@ func run(m: Node) -> void:
 	check(absf(lg.body.leg_stretch[0] - 1.0) < 0.05, "far creatures skip the probes and relax to rest length")
 	lg.queue_free()
 
+	# Guild architecture: the Azure Concord's own buildings (data/architecture.json)
+	var ar_kinds := {}
+	var ar_inside := true
+	var ar_statues := 0
+	var ar_discs := 0
+	var ar_ranges := 0
+	var ar_us := 0
+	var ar_c := GameData.district_center(0, 330.0)
+	for ay in range(-2, 3):
+		for ax in range(-2, 3):
+			var ak: Vector2i = main.streamer.chunk_of(ar_c + Vector3(ax, 0, ay) * 64.0)
+			if str(GameData.guild_at(ak.x * 64.0 + 32.0, ak.y * 64.0 + 32.0).get("id", "")) != "azure_concord":
+				continue
+			var ar_root := Node3D.new()
+			ar_root.position = Vector3(ak.x * 64.0, 0, ak.y * 64.0)
+			var ar_rng := RandomNumberGenerator.new()
+			ar_rng.seed = hash(ak)
+			var ar_blocked: Array = []
+			var ar_t0 := Time.get_ticks_usec()
+			main.streamer._city_block(ar_root, ak, ar_rng, GameData.guilds[0], ar_blocked)
+			ar_us = maxi(ar_us, Time.get_ticks_usec() - ar_t0)
+			var ar_n := 0
+			for n in ar_root.get_children():
+				if n.has_meta("arch"):
+					ar_kinds[n.get_meta("arch")] = int(ar_kinds.get(n.get_meta("arch"), 0)) + 1
+					var lot: Rect2 = ar_blocked[ar_n]
+					ar_n += 1
+					for cs in n.get_children():
+						if cs is CollisionShape3D and cs.shape is BoxShape3D:
+							var bx: AABB = (ar_root.transform * n.transform * cs.transform) * AABB(-cs.shape.size * 0.5, cs.shape.size)
+							ar_inside = ar_inside and lot.encloses(Rect2(bx.position.x, bx.position.z, bx.size.x, bx.size.z))
+				elif n.has_meta("arch_part"):
+					ar_ranges += int(n.visibility_range_end > 0.0)
+					if n.get_meta("arch_part") == "statue": ar_statues += n.multimesh.instance_count
+					if n.get_meta("arch_part") == "disc": ar_discs += n.multimesh.instance_count
+			ar_inside = ar_inside and ar_n == ar_blocked.size()
+			ar_root.free()
+	check(ar_kinds.size() == 3, "Azure Concord builds spires, halls and sundial courts %s (worst chunk %.1f ms)" % [ar_kinds, ar_us / 1000.0])
+	check(ar_inside, "guild buildings stay inside the lots kept clear for them")
+	check(ar_statues == int(ar_kinds.get("hall", 0)) * 9 and ar_discs == ar_statues and ar_statues > 0, "every public hall has ten niches and nine statues (%d)" % ar_statues)
+	check(ar_ranges > 0 and GameData.architecture["styles"].size() == 1, "small details fade out with distance; other guilds keep their blocks")
+
 	# Day/night life: windows, street lamps, station fires, moonlight
 	var cityp := GameData.district_center(0, 300.0)
 	cityp.x = floorf(cityp.x / 64.0) * 64.0 + 3.0
@@ -1104,10 +1146,15 @@ func run(m: Node) -> void:
 	var hr_away: float = hr.knock.dot((hr.global_position - p.global_position) * Vector3(1, 0, 1))
 	check(hr.stagger > 0.3 and hr.staggers == 1 and hr_away > 0.0, "heavy hits stagger and knock the creature away from the attacker")
 	await frames(12)
-	var hr_d1: float = Vector2(hr.global_position.x - p.global_position.x, hr.global_position.z - p.global_position.z).length()
-	check(hr_d1 > hr_d0 + 0.2, "knockback moves it (%.2f -> %.2f m)" % [hr_d0, hr_d1])
 	var hr_rx: float = hr.body.rotation.x
 	check(hr_rx < -0.02 or hr.body.flinch_amt > 0.0, "flinch rocks the body back")
+	# The slide runs on physics ticks, not rendered frames: wait for the stagger to end.
+	for i in 60:
+		if hr.stagger <= 0.0:
+			break
+		await get_tree().physics_frame
+	var hr_d1: float = Vector2(hr.global_position.x - p.global_position.x, hr.global_position.z - p.global_position.z).length()
+	check(hr_d1 > hr_d0 + 0.2, "knockback moves it (%.2f -> %.2f m)" % [hr_d0, hr_d1])
 	hr.queue_free()
 
 	# Player model: articulated Riftwalker rig

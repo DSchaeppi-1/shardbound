@@ -1,0 +1,19 @@
+{
+	"_note": "Per-guild city buildings (scripts/world/architecture.gd), following the shape rules in docs/GUILDS.md. A city guild without an entry keeps the generic blocks. Buildings always stay inside the lot rectangle the generic generator rolled, so saved bases never end up in a wall. Colours are sRGB 0-1; height = floors * 3.5 * height_scale + height_add, up to max_height.",
+	"styles": {
+		"azure_concord": {
+			"style": "plumb",
+			"wall": [0.89, 0.91, 0.95],
+			"roof": [0.27, 0.40, 0.64],
+			"metal": [0.74, 0.61, 0.34],
+			"glow": [0.61, 0.77, 1.0],
+			"height_scale": 1.6,
+			"height_add": 9.0,
+			"max_height": 68.0,
+			"hall_chance": 0.4,
+			"sundial_chance": 0.12,
+			"_absent_note": "Public halls have ten niches and nine statues, one per guild. This guild has none: it took the citizens' seat.",
+			"absent_guild": "veilmind"
+		}
+	}
+}

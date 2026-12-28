@@ -5,6 +5,7 @@ extends MeshInstance3D
 ## Built once on a worker thread; the shader hides it near the camera where
 ## the streamed chunks take over.
 
+const Architecture := preload("res://scripts/world/architecture.gd")
 const EXTENT := 2700.0       # half-size of the grid (m)
 const CELLS := 150           # grid cells per side (~36 m)
 const RING_START := 1350.0   # mountains begin rising here
@@ -74,6 +75,9 @@ func _plan_towers() -> void:
 				continue
 			var t: Array = g["tint"]
 			var base := Color(t[0], t[1], t[2]).lerp(Color(0.72, 0.68, 0.62), 0.35)
+			var style: Dictionary = Architecture.style_of(g["id"])
+			if not style.is_empty():
+				base = Architecture.color(style, "wall")
 			for ly in 3:
 				for lx in 3:
 					if rng.randf() > float(g.get("building_density", 0.6)):
@@ -82,6 +86,10 @@ func _plan_towers() -> void:
 					var d := rng.randf_range(7.0, 14.0)
 					var floors := rng.randi_range(2, 7) if rng.randf() > 0.08 else rng.randi_range(10, 18)
 					var hgt := floors * 3.5
+					if not style.is_empty():     # slim shafts, like the streamed buildings
+						hgt = Architecture.tower_height(style, floors)
+						w *= 0.5
+						d *= 0.5
 					var x := ox + 6.0 + lx * 20.0 + 7.0
 					var z := oz + 6.0 + ly * 20.0 + 7.0
 					var y := GameData.height(x, z) - 1.0 + hgt * 0.5
