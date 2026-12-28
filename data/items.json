@@ -33,7 +33,7 @@
     "tranq_bolt":  {"name": "Tranq Crossbow","type": "tool", "held": "crossbow", "damage": 14, "torpor": 95, "ranged": true},
     "aether_blade":{"name": "Aether Blade",  "type": "tool", "held": "blade", "damage": 70, "torpor": 0},
     "kibble":      {"name": "Guild Kibble",  "type": "food", "food": 40, "taming_mult": 3.0, "weight": 0.2},
-    "saddle_sporeback": {"name": "Sporeback Saddle", "type": "saddle", "species": "sporeback", "weight": 4.8},
+    "saddle_sporeback": {"name": "Gillback Saddle", "type": "saddle", "species": "sporeback", "weight": 4.8},
     "saddle_ridgeback_saurid": {"name": "Ridgeback Saurid Saddle", "type": "saddle", "species": "ridgeback_saurid", "weight": 5.2},
     "saddle_thunder_strider": {"name": "Thunder Strider Saddle", "type": "saddle", "species": "thunder_strider", "weight": 5.8},
     "saddle_mosshulk": {"name": "Mosshulk Saddle", "type": "saddle", "species": "mosshulk", "weight": 7.2},

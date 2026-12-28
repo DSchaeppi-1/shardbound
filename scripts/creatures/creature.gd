@@ -1,7 +1,7 @@
 class_name Creature
 extends CharacterBody3D
 ## Wild or tamed creature. Survival-style taming loop:
-##   1. Deal torpor (club, tranq crossbow, Seren's Lull) until it falls unconscious.
+##   1. Deal torpor (club, tranq crossbow, Seren's Slumber Wave) until it falls unconscious.
 ##   2. Feed it (E) - favourite food / kibble tame much faster.
 ##   3. Keep torpor up with narcoberries; if it wakes before 100 %, it is angry.
 ## Tamed creatures follow / stay / defend, can be ridden if rideable, and breed:

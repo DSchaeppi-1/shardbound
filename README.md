@@ -45,7 +45,7 @@ Headless test: `godot --headless --path . -- --smoke`
 | Gamepad | sticks move + look, A jump, B dodge, X interact, Y summon, LB/RB spells, RT attack, LT sprint, Start pause |
 
 ## Taming & breeding
-1. Hit a creature with fists, a **Wooden Club** or **Tranq Crossbow** (torpor) — or Seren's *Lull* — until it is unconscious.
+1. Hit a creature with fists, a **Wooden Club** or **Tranq Crossbow** (torpor) — or Seren's *Slumber Wave* — until it is unconscious.
 2. Press **E** to feed it. Favourite food ×2, **Guild Kibble** ×3. Narcoberries keep it asleep.
 3. Tamed: G follow/stay, E to ride (rideable species).
 4. Breeding: a male + female of the same species, **H** on both, keep them within 12 m. Babies inherit each stat from either parent (55% chance of the better one) with a **7.3% mutation** chance (+2 points, colour shift).
