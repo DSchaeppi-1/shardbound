@@ -192,6 +192,7 @@ func start_incursion() -> Array:
 
 func _incursion_won() -> void:
 	incursions_cleared += 1
+	GameState.incursions_cleared += 1
 	var ic: Dictionary = cfg.get("incursion", {})
 	if not incursion_guild.is_empty():
 		GameState.add_rep(str(incursion_guild["id"]), int(ic.get("rep", 25)))

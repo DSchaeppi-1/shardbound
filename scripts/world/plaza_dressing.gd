@@ -9,6 +9,7 @@ const PROPS := "res://assets/textures/props/"
 const TERRAIN := "res://assets/textures/terrain/"
 
 var shard: MeshInstance3D = null
+var accord_point: Node3D = null
 var stalls := 0
 var banners := 0
 var _t := 0.0
@@ -101,6 +102,12 @@ func _fountain(streamer: Node) -> void:
 	var crystal := PrismMesh.new()
 	crystal.size = Vector3(0.9, 1.8, 0.9)
 	shard = _mesh(crystal, cm, Vector3(0, 5.6, 0), root)
+	# Where the Rebinding is performed: a point on the rim facing the plaza.
+	accord_point = Node3D.new()
+	accord_point.set_script(preload("res://scripts/world/fountain_shard.gd"))
+	accord_point.name = "AccordPoint"
+	accord_point.position = Vector3(0, 0.6, 7.3)
+	root.add_child(accord_point)
 	var under := _mesh(crystal, cm, Vector3(0, -1.2, 0), shard, Vector3(PI, 0, 0))
 	under.scale = Vector3(1, 0.6, 1)
 	var glow := OmniLight3D.new()

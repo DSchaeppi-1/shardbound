@@ -1775,6 +1775,29 @@ func run(m: Node) -> void:
 
 	check(is_equal_approx(float(main.lighting_profile("swamp").get("sun", 1.0)), 0.55) and main.streamer._meshes.has("moss"), "the swamp is gloomy (dim sun) and its caps drip moss")
 
+	# The Rebinding (long goal)
+	var RBd := preload("res://scripts/magic/rebinding.gd")
+	var rb_save := [GameState.artifacts.duplicate(), GameState.attunement.duplicate(), GameState.incursions_cleared, GameState.lore_read.duplicate(), GameState.accord_rebound, GameState.equipped_artifact]
+	GameState.accord_rebound = false
+	check(not RBd.ready(get_tree()) and not RBd.attempt(get_tree(), Vector3.ZERO), "the Rebinding needs every relic, element, defence and memory")
+	GameState.artifacts = GameState.artifact_defs().keys()
+	for el in GameData.mana_cfg["elements"]:
+		GameState.attunement[el] = 0.5
+	GameState.incursions_cleared = 3
+	GameState.lore_read = []
+	for li in (GameData.lore_cfg["shards"] as Array).size():
+		GameState.lore_read.append(li)
+	var mm_before := GameState.max_mana()
+	check(RBd.ready(get_tree()) and RBd.attempt(get_tree(), Vector3.ZERO) and GameState.accord_rebound and GameState.max_mana() > mm_before * 1.4, "completing it rebinds the Accord (permanent mana boon)")
+	check(main.plaza.accord_point != null and main.plaza.accord_point.is_in_group("interactable"), "the Rebinding is performed at the Plaza fountain")
+	GameState.artifacts = rb_save[0]
+	GameState.attunement = rb_save[1]
+	GameState.incursions_cleared = rb_save[2]
+	GameState.lore_read = rb_save[3]
+	GameState.accord_rebound = rb_save[4]
+	GameState.equipped_artifact = rb_save[5]
+	GameState.mana = GameState.max_mana()
+
 	# Plaza dressing
 	check(main.plaza != null and main.plaza.stalls == 8 and main.plaza.banners == GameData.DISTRICT_COUNT, "plaza has a market ring and a banner per guild")
 	check(get_tree().get_nodes_in_group("waystone").size() == GameData.DISTRICT_COUNT and main.plaza.shard != null, "ten waystones and the fountain's floating shard")
