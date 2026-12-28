@@ -248,6 +248,23 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("citizens.png"))
 		print("saved citizens")
 		WBS.remove_piece(wst)
+	# Ancient ruin with its memory shard (jungle district).
+	if only.split(",").has("ruin"):
+		var rsite: Node3D = main.ruins[2]
+		var rpos: Vector3 = rsite.global_position
+		var rfrom := rpos + Vector3(9, 0, 9)
+		rfrom.y = GameData.height(rfrom.x, rfrom.z) + 2.0
+		main.streamer.ensure_loaded(rfrom)
+		main.streamer.ensure_loaded(rpos)
+		p.global_position = rfrom
+		var tor := rpos - rfrom
+		p._yaw = atan2(-tor.x, -tor.z) + 0.25
+		p._pitch = -0.05
+		p.spring.spring_length = 6.0
+		for i in 50:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("ruin.png"))
+		print("saved ruin")
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0
