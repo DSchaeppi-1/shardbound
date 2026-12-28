@@ -42,6 +42,7 @@ Headless test: `godot --headless --path . -- --smoke`
 | B | build mode — `[` `]` piece, T tier, R rotate, LMB place, X demolish |
 | C / J / F1 | crafting & inventory / quest log / controls |
 | F5 / F9 / Tab / Esc | save / load / free the mouse / pause menu |
+| P | photo mode (free camera, depth of field, exposure, time of day; Enter / F12 saves a PNG) |
 | Gamepad | sticks move + look, A jump, B dodge, X interact, Y summon, LB/RB spells, RT attack, LT sprint, Start pause |
 
 ## Taming & breeding

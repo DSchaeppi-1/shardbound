@@ -22,6 +22,7 @@ var coop: Node
 var nav: Node3D
 var undercroft: Node3D = null
 var hud: CanvasLayer
+var photo: CanvasLayer          # photo mode (P)
 var player: Player
 var npcs: Array = []
 var altars: Array = []
@@ -80,6 +81,9 @@ func _ready() -> void:
 	add_child(coop)
 	hud = preload("res://scripts/ui/hud.gd").new()
 	add_child(hud)
+	photo = preload("res://scripts/ui/photo_mode.gd").new()
+	photo.name = "PhotoMode"
+	add_child(photo)
 	hud.start_game.connect(_start)
 	Events.district_entered.connect(_on_district)
 	var args := OS.get_cmdline_user_args()
