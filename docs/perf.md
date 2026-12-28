@@ -98,3 +98,22 @@ most one far chunk per frame and never on a frame that built one.
 | after | 6.94 / 6.96 ms | 19.3 / 24.0 | 4 / 7 | ~10920 |
 
 Slowest Concord chunk's buildings: 2.8 ms. Headless measures script + streaming only; GPU cost is not measured.
+
+### S31 re-measure (after M13-M17: shafts, water caustics, faces, fur, motes, footprints, idle life, lock-on, loot pillars; plus M15 Azure architecture)
+
+One headless run, nothing else running in the container:
+
+| Spot | process ms avg (worst) | physics ms | nodes |
+|---|---|---|---|
+| plaza | 3.85 (14.94) | 1.11 | 7259 |
+| city_azure | 4.10 (4.28) | 3.61 | 10948 |
+| jungle_thornwild | 3.02 (3.09) | 2.28 | 11689 |
+| volcanic_cinder | 2.94 (12.99) | 1.59 | 7742 |
+| city walk | 6.94 avg, 23.1 worst, **2** frames over 16.7 ms | | |
+
+Both over-budget walk frames are the chunk streamer alone (13.3 and 15.3 ms; grass 0, citizens
+< 1 ms): one city chunk's build now costs more than the 6 ms budget, and the streamer always
+builds at least one. Next step: give city buildings (incl. the new architecture pieces) their
+own stage after scatter, so a chunk spreads over three budget slots. Steady-state process time is
+~0.5-1.5 ms higher than S29's end; fur shells, motes, caustics and pillars are GPU-side and not
+measured here.
