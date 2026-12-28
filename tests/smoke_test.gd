@@ -1035,6 +1035,20 @@ func run(m: Node) -> void:
 		sets_seen[str(want)] = true
 		varc.free()
 	check(var_ok, "every species builds its listed silhouette extras%s" % var_msg)
+	var rigc := Creature.new()
+	rigc.setup("ridgeback_saurid", 3)
+	add_child(rigc)
+	var knee_max := 0.0
+	for i in 60:
+		rigc.body.animate(1.0 / 60.0, 1.0, false, false)
+		for lg2 in rigc.body.legs:
+			knee_max = maxf(knee_max, (lg2.get_meta("knee") as Node3D).rotation.x)
+	check(rigc.body.legs.size() == 4 and knee_max > 0.6, "creature legs have knees that fold on the swing (%.2f rad)" % knee_max)
+	rigc.queue_free()
+	var wingc := Creature.new()
+	wingc.setup("spire_griffon", 3)
+	check(wingc.body.wings.size() == 2 and wingc.body.wings[0].get_meta("outer", null) != null, "flyers have two-segment wings")
+	wingc.free()
 	check(sets_seen.size() >= 9, "species silhouettes differ (%d distinct extra sets)" % sets_seen.size())
 	var mutc := Creature.new()
 	mutc.setup("sporeback", 3, {"mutations": 3})

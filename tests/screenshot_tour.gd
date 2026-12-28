@@ -123,6 +123,34 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		print("saved creatures_lineup")
 		for c in row:
 			c.queue_free()
+	# Close-up of the four body plans mid-stride (rigs, eyes, skin detail).
+	if only == "" or only.split(",").has("creature_closeup"):
+		var cp := Vector3(0, 0, 100)
+		cp.y = GameData.height(cp.x, cp.z) + 2.0
+		main.streamer.ensure_loaded(cp)
+		p.global_position = cp
+		var crow: Array = []
+		var cids := ["ridgeback_saurid", "thunder_strider", "spire_griffon", "cogbeetle"]
+		for k in cids.size():
+			var c := Creature.new()
+			c.setup(cids[k], 8)
+			main.spawner.add_child(c)
+			var x := (float(k) - 1.5) * 4.2
+			c.global_position = Vector3(cp.x + x, GameData.height(cp.x + x, cp.z - 9.0) + 0.2, cp.z - 9.0)
+			c.rotation.y = PI * 0.5 + 0.5
+			c.set_physics_process(false)
+			crow.append(c)
+		p._yaw = 0.0
+		p._pitch = -0.1
+		p.spring.spring_length = 5.0
+		for i in 40:
+			for c in crow:
+				c.body.animate(1.0 / 60.0, 0.6, false, false)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("creature_closeup.png"))
+		print("saved creature_closeup")
+		for c in crow:
+			c.queue_free()
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0

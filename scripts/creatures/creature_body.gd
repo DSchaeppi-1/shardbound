@@ -96,28 +96,66 @@ func _sphere(r: float) -> SphereMesh:
 	return s
 
 
+## Two-segment leg: hip pivot (swings), thigh, knee pivot (bends), shin, foot.
+## rest_len is the full hip-to-sole length; _plant_feet stretches the hip pivot.
 func _leg(pos: Vector3, length: float, r: float) -> Node3D:
 	var pivot := Node3D.new()
 	pivot.position = pos
 	add_child(pivot)
-	_part(_capsule(r, length), _mat, Vector3(0, -length * 0.5, 0), pivot)
-	var foot := _part(_sphere(r * 1.2), _accent, Vector3(0, -length, 0.05), pivot)
+	var upper := length * 0.5
+	_part(_capsule(r * 1.35, upper + r), _mat, Vector3(0, -upper * 0.5, 0), pivot)
+	var knee := Node3D.new()
+	knee.name = "Knee"
+	knee.position = Vector3(0, -upper, 0)
+	pivot.add_child(knee)
+	_part(_sphere(r * 1.15), _mat, Vector3.ZERO, knee)
+	_part(_capsule(r * 0.9, upper + r * 0.5), _mat, Vector3(0, -upper * 0.5, 0), knee)
+	var foot := _part(_sphere(r * 1.25), _accent, Vector3(0, -upper, 0.06), knee)
+	foot.scale = Vector3(1.0, 0.7, 1.35)
 	pivot.set_meta("rest_len", length)
 	pivot.set_meta("foot", foot)
+	pivot.set_meta("knee", knee)
 	legs.append(pivot)
 	return pivot
+
+
+var _eye_mat: StandardMaterial3D = null
+var _pupil_mat: StandardMaterial3D = null
+
+
+## Glossy eye with a dark pupil, looking along +Z of the parent.
+func _eye(parent: Node3D, pos: Vector3, r: float) -> void:
+	if _eye_mat == null:
+		_eye_mat = StandardMaterial3D.new()
+		_eye_mat.albedo_color = Color(0.95, 0.9, 0.7)
+		_eye_mat.roughness = 0.1
+		_eye_mat.clearcoat_enabled = true
+		_pupil_mat = StandardMaterial3D.new()
+		_pupil_mat.albedo_color = Color(0.03, 0.02, 0.02)
+		_pupil_mat.roughness = 0.05
+	_part(_sphere(r), _eye_mat, pos, parent)
+	var pupil := _part(_sphere(r * 0.55), _pupil_mat, pos + Vector3(signf(pos.x) * r * 0.15, r * 0.05, r * 0.62), parent)
+	pupil.scale = Vector3(0.8, 1.0, 0.5)
 
 
 func _build_quad() -> void:
 	torso = _part(_capsule(0.45, 1.6), _mat, Vector3(0, 1.0, 0))
 	torso.rotation.x = PI / 2
+	var chest := _part(_sphere(0.5), _mat, Vector3(0, 0.42, -0.04), torso)   # torso-local: +Y is forward, +Z is down
+	chest.scale = Vector3(1.05, 1.1, 1.08)
+	var haunch := _part(_sphere(0.47), _mat, Vector3(0, -0.45, -0.03), torso)
+	haunch.scale = Vector3(1.08, 1.0, 1.0)
+	var neck := _part(_capsule(0.21, 0.75), _mat, Vector3(0, 1.2, 0.78))
+	neck.rotation.x = 0.9
 	head = Node3D.new()
-	head.position = Vector3(0, 1.3, 0.95)
+	head.position = Vector3(0, 1.38, 1.02)
 	add_child(head)
-	_part(_sphere(0.32), _mat, Vector3.ZERO, head)
-	_part(_capsule(0.14, 0.5), _accent, Vector3(0, -0.05, 0.3), head).rotation.x = PI / 2
-	_part(_sphere(0.06), _accent, Vector3(0.14, 0.1, 0.22), head)
-	_part(_sphere(0.06), _accent, Vector3(-0.14, 0.1, 0.22), head)
+	var skull := _part(_sphere(0.32), _mat, Vector3.ZERO, head)
+	skull.scale = Vector3(0.95, 0.9, 1.1)
+	_part(_capsule(0.15, 0.5), _mat, Vector3(0, -0.07, 0.3), head).rotation.x = PI / 2   # snout
+	_part(_sphere(0.09), _accent, Vector3(0, -0.04, 0.55), head)                         # nose
+	_eye(head, Vector3(0.17, 0.1, 0.2), 0.075)
+	_eye(head, Vector3(-0.17, 0.1, 0.2), 0.075)
 	# Ridge spines along the back.
 	for i in 4:
 		var sp := PrismMesh.new()
@@ -133,11 +171,15 @@ func _build_quad() -> void:
 func _build_biped() -> void:
 	torso = _part(_capsule(0.4, 1.2), _mat, Vector3(0, 1.5, 0))
 	torso.rotation.x = 0.5
+	var bneck := _part(_capsule(0.16, 0.5), _mat, Vector3(0, 1.95, 0.32))
+	bneck.rotation.x = 0.7
 	head = Node3D.new()
 	head.position = Vector3(0, 2.1, 0.45)
 	add_child(head)
 	_part(_sphere(0.28), _mat, Vector3.ZERO, head)
-	_part(_capsule(0.1, 0.45), _accent, Vector3(0, -0.05, 0.25), head).rotation.x = PI / 2
+	_part(_capsule(0.12, 0.45), _mat, Vector3(0, -0.06, 0.25), head).rotation.x = PI / 2
+	_eye(head, Vector3(0.14, 0.09, 0.18), 0.065)
+	_eye(head, Vector3(-0.14, 0.09, 0.18), 0.065)
 	tail = _part(_capsule(0.14, 1.3), _mat, Vector3(0, 1.3, -0.8))
 	tail.rotation.x = PI / 2.4
 	for x in [-0.25, 0.25]:
@@ -154,6 +196,8 @@ func _build_flyer() -> void:
 	head.position = Vector3(0, 1.15, 0.75)
 	add_child(head)
 	_part(_sphere(0.26), _mat, Vector3.ZERO, head)
+	_eye(head, Vector3(0.14, 0.08, 0.14), 0.06)
+	_eye(head, Vector3(-0.14, 0.08, 0.14), 0.06)
 	var beak := PrismMesh.new()
 	beak.size = Vector3(0.15, 0.35, 0.15)
 	_part(beak, _accent, Vector3(0, -0.05, 0.3), head).rotation.x = PI / 2
@@ -161,9 +205,23 @@ func _build_flyer() -> void:
 		var pivot := Node3D.new()
 		pivot.position = Vector3(side * 0.3, 1.05, 0.05)
 		add_child(pivot)
-		var wm := BoxMesh.new()
-		wm.size = Vector3(1.6, 0.05, 0.8)
-		_part(wm, _accent, Vector3(side * 0.8, 0, 0), pivot)
+		# Two-segment wing: inner panel + outer panel on its own joint, both tapered.
+		# PrismMesh triangle lies in XY; rotated -90 deg about X it lies flat with
+		# the point trailing backward (-Z) and size.z as the membrane thickness.
+		var inner := PrismMesh.new()
+		inner.size = Vector3(0.85, 0.85, 0.05)
+		var ip := _part(inner, _accent, Vector3(side * 0.42, 0, -0.2), pivot)
+		ip.rotation = Vector3(-PI / 2, 0, 0)
+		var outer_j := Node3D.new()
+		outer_j.name = "Outer"
+		outer_j.position = Vector3(side * 0.84, 0, 0)
+		pivot.add_child(outer_j)
+		var outer := PrismMesh.new()
+		outer.size = Vector3(0.75, 0.9, 0.04)
+		outer.left_to_right = 0.5 - side * 0.5      # swept tip: the point trails toward the wingtip
+		var op := _part(outer, _accent, Vector3(side * 0.37, 0, -0.22), outer_j)
+		op.rotation = Vector3(-PI / 2, 0, 0)
+		pivot.set_meta("outer", outer_j)
 		wings.append(pivot)
 	var tail := BoxMesh.new()
 	tail.size = Vector3(0.5, 0.04, 0.6)
@@ -180,6 +238,8 @@ func _build_insect() -> void:
 	head.position = Vector3(0, 0.7, 0.85)
 	add_child(head)
 	_part(_sphere(0.22), _mat, Vector3.ZERO, head)
+	_eye(head, Vector3(0.13, 0.06, 0.13), 0.08)
+	_eye(head, Vector3(-0.13, 0.06, 0.13), 0.08)
 	for x in [-0.12, 0.12]:
 		var ant := _part(_capsule(0.02, 0.5), _accent, Vector3(x, 0.25, 0.15), head)
 		ant.rotation.x = -0.6
@@ -219,11 +279,26 @@ func animate(dt: float, speed01: float, unconscious: bool, flying: bool) -> void
 		var off := PI if (i % 2) == 1 else 0.0
 		if body_type == "insect":
 			off = PI * (i % 3) * 0.66
-		legs[i].rotation.x = sin(_phase + off) * swing * (0.0 if flying else 1.0)
+		var ground := 0.0 if flying else 1.0
+		var ph := _phase + off
+		var lift := maxf(0.0, sin(ph + PI * 0.5)) * (0.25 + speed01 * 0.9)     # knee folds on the swing
+		var kn: Node3D = legs[i].get_meta("knee", null)
+		if kn:
+			kn.rotation.x = (0.12 + lift) * ground + (0.9 if flying else 0.0)
+			legs[i].rotation.x = (sin(ph) * swing - (0.12 + lift) * 0.45) * ground - (0.5 if flying else 0.0)
+		else:
+			legs[i].rotation.x = sin(ph) * swing * ground
 	for i in wings.size():
 		var side := -1.0 if i == 0 else 1.0
-		var flap := sin(_phase * (1.6 if flying else 0.4)) * (0.9 if flying else 0.1)
-		wings[i].rotation.z = side * (flap + (0.0 if flying else -0.9))
+		var wph := _phase * (1.6 if flying else 0.4)
+		var flap := sin(wph) * (0.9 if flying else 0.1)
+		wings[i].rotation.z = side * (flap + (0.0 if flying else -0.35))
+		var oj: Node3D = wings[i].get_meta("outer", null)
+		if oj:
+			# Outer panel lags the stroke (curls on the downbeat); at rest it folds back over the body.
+			var fk := 0.0 if flying else 1.0
+			oj.rotation.z = lerp_angle(oj.rotation.z, side * sin(wph - 0.8) * 0.55 * (1.0 - fk), clampf(dt * 10.0, 0.0, 1.0))
+			oj.rotation.y = lerp_angle(oj.rotation.y, side * 2.4 * fk, clampf(dt * 6.0, 0.0, 1.0))
 	if torso:
 		torso.position.y = _torso_base.y + sin(_phase * 2.0) * 0.04 * speed01
 
