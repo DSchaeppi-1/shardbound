@@ -701,7 +701,8 @@ func _title_button(text: String, cb: Callable, size: int = 22) -> Button:
 	b.text = text
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_size_override("font_size", size)
-	b.pressed.connect(func(): Sound.play("ui_open", null, 1.0, -8.0); cb.call())
+	b.pressed.connect(cb)
+	_menu_sounds(b)
 	title_box.add_child(b)
 	return b
 
@@ -790,6 +791,17 @@ func close_title() -> void:
 			c.visible = true
 	_hidden_for_title.clear()
 	close_panel()
+
+
+## Hover / focus tick and confirm chime on a menu button.
+func _menu_sounds(b: Button) -> void:
+	b.mouse_entered.connect(func(): Sound.play("ui_hover", null, 1.0, -14.0))
+	b.focus_entered.connect(func(): Sound.play("ui_hover", null, 1.0, -14.0))
+	b.pressed.connect(func(): Sound.play("ui_confirm", null, 1.0, -10.0))
+	menu_buttons_wired += 1
+
+
+var menu_buttons_wired := 0
 
 
 ## Gamepad / keyboard navigation: give the first enabled button focus.
@@ -890,5 +902,6 @@ func _fill_pause(page: String = "main") -> void:
 		b.add_theme_font_size_override("font_size", 20)
 		var cb: Callable = sp[1]
 		b.pressed.connect(cb)
+		_menu_sounds(b)
 		box.add_child(b)
 	_focus_first(box)
