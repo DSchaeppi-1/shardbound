@@ -2003,6 +2003,30 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	# Speed feel
+	var sf_vel: Vector3 = p.velocity
+	p._dodge_t = 0.0
+	p.velocity = Vector3(p.SPRINT, 0, 0)
+	for i in 40:
+		p._speed_feel(1.0 / 60.0)
+	var sf_fov: float = p.camera.fov
+	var sf_param: float = float((main.post_rect.material as ShaderMaterial).get_shader_parameter("speed_fx"))
+	p.velocity = Vector3.ZERO
+	for i in 90:
+		p._speed_feel(1.0 / 60.0)
+	p.velocity = sf_vel
+	var hv := Creature.new()
+	hv.setup("mosshulk", 3)
+	main.spawner.add_child(hv)
+	hv.global_position = p.global_position + Vector3(6, 0, 0)
+	hv.set_physics_process(false)
+	hv.velocity = Vector3(3, 0, 0)
+	hv._step_t = 0.0
+	FX.shake = 0.0
+	var sh0: float = FX.shake
+	hv._creature_steps(0.016, 1)
+	check(sf_fov > float(Settings.get_value("fov")) + 4.0 and sf_param > 0.6 and p.speed_fx < 0.05 and absf(p.camera.fov - float(Settings.get_value("fov"))) < 0.5 and hv.heavy_steps == 1 and FX.shake > sh0, "speed feel: sprint widens the FOV + wind streaks, eases back; heavy footfalls shake the camera")
+	hv.queue_free()
 	# Attack telegraphs
 	var tg := Creature.new()
 	tg.setup("thornmaw", 3)

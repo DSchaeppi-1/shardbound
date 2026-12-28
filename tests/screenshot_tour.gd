@@ -382,6 +382,24 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p.spring.spring_length = 6.0
 		for fcr in furs:
 			fcr.queue_free()
+	# Speed feel: full sprint FOV kick + wind streaks (forced on for the shot).
+	if only.split(",").has("speed"):
+		var spc: Vector3 = _dry(GameData.district_center(1, 300.0))
+		spc.y = GameData.height(spc.x, spc.z) + 1.0
+		main.streamer.ensure_loaded(spc)
+		p.global_position = spc
+		p._yaw = 0.8
+		p._pitch = -0.1
+		for i in 10:
+			await get_tree().process_frame
+		p.set_physics_process(false)
+		p.camera.fov = float(Settings.get_value("fov")) + p.FOV_KICK
+		(main.post_rect.material as ShaderMaterial).set_shader_parameter("speed_fx", 1.0)
+		for i in 6:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("speed.png"))
+		print("saved speed")
+		p.set_physics_process(true)
 	# Death topple: an Ash Rhino keeling over (slowed time).
 	if only.split(",").has("death"):
 		var dc: Vector3 = Vector3(-6, 0, 118)

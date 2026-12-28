@@ -202,9 +202,31 @@ func _pad_look(dt: float) -> void:
 		last_look_time = Time.get_ticks_msec() / 1000.0
 
 
+## Speed feel: 0..1 from sprinting (WALK -> SPRINT) or a fast mount; widens
+## the FOV a few degrees and draws faint wind streaks at the frame edges.
+var speed_fx := 0.0
+const FOV_KICK := 7.0
+
+
+func _speed_feel(dt: float) -> void:
+	var v := Vector2(velocity.x, velocity.z).length()
+	if riding and is_instance_valid(riding):
+		v = Vector2(riding.velocity.x, riding.velocity.z).length()
+	var want := smoothstep(WALK + 1.0, SPRINT, v) if not riding else smoothstep(8.0, 20.0, v)
+	if _dodge_t > 0.0:
+		want = maxf(want, 0.6)
+	speed_fx = move_toward(speed_fx, want, dt * (2.5 if want > speed_fx else 1.5))
+	if boss_cam == null or float(boss_cam.get("framing")) <= 0.0:
+		camera.fov = float(Settings.get_value("fov")) + speed_fx * FOV_KICK
+	var main := get_tree().current_scene
+	if main and main.get("post_rect") != null and main.post_rect:
+		(main.post_rect.material as ShaderMaterial).set_shader_parameter("speed_fx", speed_fx)
+
+
 func _physics_process(dt: float) -> void:
 	_pad_look(dt)
 	_lock_camera(dt)
+	_speed_feel(dt)
 	cam_pivot.rotation = Vector3(_pitch, _yaw, 0)
 	if FX.shake > 0.0:
 		camera.h_offset = randf_range(-1, 1) * FX.shake * 0.25
