@@ -397,6 +397,33 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("slope_qa.png"))
 		print("saved slope_qa")
 		sc.queue_free()
+	# Night hunters closing in (red eyes) in the jungle at night.
+	if only.split(",").has("night_hunt"):
+		var hp0 := _dry(GameData.district_center(1, 350.0))
+		hp0.y = GameData.height(hp0.x, hp0.z) + 1.5
+		main.streamer.ensure_loaded(hp0)
+		p.global_position = hp0
+		main.time_of_day = 0.02
+		main.night_level = 1.0
+		main.night_hunt._cool = 0.0
+		main.night_hunt.tick(0.1)
+		var k2 := 0
+		for hc in main.night_hunt.pack:
+			hc.set_physics_process(false)
+			hc.global_position = hp0 + Vector3(-2.0 + k2 * 3.0, -1.0, -5.0 - k2)
+			hc.global_position.y = GameData.height(hc.global_position.x, hc.global_position.z) + 0.3
+			hc.look_at(Vector3(hp0.x, hc.global_position.y, hp0.z), Vector3.UP)
+			hc.rotate_y(PI)
+			k2 += 1
+		p._yaw = 0.0
+		p._pitch = -0.1
+		p.spring.spring_length = 4.0
+		main._night_t = -10.0
+		for i in 60:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("night_hunt.png"))
+		print("saved night_hunt")
+		main.time_of_day = 0.36
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0
