@@ -404,7 +404,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for rig in rigs:
 			rig.queue_free()
 	# M19 skins line-up.
-	if only.split(",").has("skins"):
+	if only.split(",").has("skins") or only.split(",").has("roster"):
 		var kc: Vector3 = Vector3(-14, 0, 112)
 		kc.y = GameData.height(kc.x, kc.z) + 1.0
 		main.streamer.ensure_loaded(kc)
@@ -414,6 +414,10 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p.spring.spring_length = 3.0
 		var sks: Array = []
 		var ids := ["ridgeback_saurid", "ember_drake", "cogbeetle", "vault_hound", "sporeback", "thunder_strider"]
+		var shot_name := "skins"
+		if only.split(",").has("roster"):
+			ids = ["snare_stag", "slag_tortoise", "crane_spider", "bell_ewe", "patchling", "echo_eel"]
+			shot_name = "roster"
 		for k in ids.size():
 			var kcr := Creature.new()
 			kcr.setup(ids[k], 6)
@@ -429,8 +433,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			for kcr in sks:
 				kcr.body.animate(1.0 / 30.0, 0.0, false, false)
 			await get_tree().process_frame
-		get_viewport().get_texture().get_image().save_png(out_dir.path_join("skins.png"))
-		print("saved skins")
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(shot_name + ".png"))
+		print("saved " + shot_name)
 		p.visible = true
 		p.spring.spring_length = 6.0
 		for kcr in sks:
