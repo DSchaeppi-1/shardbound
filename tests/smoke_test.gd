@@ -1586,6 +1586,46 @@ func run(m: Node) -> void:
 		WBS.remove_piece(wp)
 	GameState.mana = GameState.max_mana()
 
+	# Citizens and incursions
+	var ccz := GameData.district_center(0, 300.0)
+	ccz.x = floorf(ccz.x / 64.0) * 64.0 + 3.0
+	ccz.y = GameData.height(ccz.x, ccz.z) + 1.0
+	p.global_position = ccz
+	main.streamer.ensure_loaded(ccz)
+	var ccit: Node = main.citizens
+	ccit._incursion_t = 9999.0
+	for i in 6:
+		ccit.tick(0.1)
+	check(ccit.citizens.size() >= 5, "citizens walk the streets of a city (%d)" % ccit.citizens.size())
+	var cwalk0: Node3D = ccit.citizens[0]
+	var cwpos0: Vector3 = cwalk0.global_position
+	ccit.tick(0.5)
+	check(cwalk0.global_position.distance_to(cwpos0) > 0.3, "citizens move along the street")
+	var cg0: Dictionary = GameData.guild_at(ccz.x, ccz.z)
+	var crep0 := int(GameState.reputation.get(cg0["id"], 0))
+	var craid: Array = ccit.start_incursion()
+	check(craid.size() >= 3 and craid[0].target != null and craid[0].target.is_in_group("citizen"), "an incursion sends beasts after the citizens (%d)" % craid.size())
+	ccit.tick(0.1)
+	var cfled := false
+	for ccn in ccit.citizens:
+		if ccn.fleeing:
+			cfled = true
+	var cvictim: Node3D = craid[0].target
+	cvictim.global_position = craid[0].global_position + Vector3(2, 0, 0)
+	ccit.tick(0.1)
+	check(cvictim.fleeing, "citizens flee from attacking beasts")
+	cvictim.take_damage(1000.0, 0.0, craid[0])
+	check(ccit.citizens_lost == 1 and int(GameState.reputation.get(cg0["id"], 0)) < crep0, "a fallen citizen costs guild reputation")
+	var crep1 := int(GameState.reputation.get(cg0["id"], 0))
+	for r in craid.duplicate():
+		r.take_damage(r.max_hp * 10.0, 0.0, p)
+	await frames(2)
+	ccit.tick(0.1)
+	check(ccit.incursions_cleared == 1 and int(GameState.reputation.get(cg0["id"], 0)) > crep1, "clearing an incursion earns reputation")
+	p.global_position = ar_p_pos0 if false else Vector3(0, GameData.height(0, 8) + 1.0, 8)
+	ccit.tick(0.1)
+	check(ccit.citizens.is_empty(), "citizens stay in the cities")
+
 	# Volcanic vents
 	var vc0: Vector3 = GameData.district_center(5, 420.0)
 	var vtries := 0

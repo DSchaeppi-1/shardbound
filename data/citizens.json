@@ -1,0 +1,11 @@
+{
+	"_note": "City life: citizens walk the streets of city districts near the player and flee wild creatures. Incursions: while you are in a city, a pack of wild beasts periodically attacks its citizens; clear it for guild reputation and XP, lose reputation for every citizen who falls.",
+	"max": 10,
+	"radius": 90.0,
+	"speed": [1.1, 1.7],
+	"flee_speed": 4.0,
+	"flee_radius": 16.0,
+	"hp": 40.0,
+	"robes": [[0.55, 0.2, 0.18], [0.2, 0.32, 0.55], [0.6, 0.5, 0.25], [0.28, 0.45, 0.3], [0.45, 0.3, 0.5], [0.7, 0.68, 0.62], [0.3, 0.3, 0.32]],
+	"incursion": {"interval": 480.0, "first_delay": 180.0, "size": 3, "spawn_dist": 38.0, "rep": 25, "xp": 300, "penalty": 10}
+}
