@@ -4,11 +4,11 @@
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
 **Last updated:** 2026-12-23 (session 8)
-**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 286/286 smoke checks (292/292 on voxel build).
+**Status:** M1, M4-M9 complete; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 291/291 smoke checks (297/297 on voxel build).
 
 ## How to verify
 ```bash
-godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "286 passed, 0 failed" (292 on the voxel build) (watchdog quits with code 2 after 240 s)
+godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error otherwise hangs in the debugger prompt; expect "291 passed, 0 failed" (297 on the voxel build) (watchdog quits with code 2 after 240 s)
 ```
 
 ## Milestones
@@ -44,7 +44,7 @@ godot --headless --path . -- --smoke < /dev/null   # stdin closed: a parse error
 - [ ] Author 6 Effekseer effects (fire_bolt, mind_wave, shadow_bolt, thorn_burst, light_bolt, boss_slam) → `assets/fx/` (needs the Effekseer desktop editor - human task)
 - [x] Fallback FX upgrade: travelling spell projectiles with particle trails, hit light flashes, shockwave rings, camera shake
 - [x] Voxel Tools: Rotbloom Undercroft pocket realm (VoxelTerrain + Transvoxel), rift portals, diggable with yields; 5 extra smoke checks when run on the voxel build
-  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "292 passed"
+  - voxel build: `curl -sL -o v.zip https://github.com/Zylann/godot_voxel/releases/download/v1.7/godot.linuxbsd.editor.x86_64.zip` → expect "297 passed"
 
 ### M3 — Real assets (pipeline in docs/research report)
 - [ ] Humanoid player/NPC: Quaternius CC0 characters + Universal Animation Library, retarget in Godot
@@ -126,7 +126,7 @@ itself to summon, cast and protect (the plane-of-guilds half). Original names on
 - [x] Ley springs: glowing elemental wells per district (Verdance / Gloom / Ember / Aether); channel with E for a surge of mana and attunement to that element (S29: `scripts/magic/ley_spring.gd`, 3 per district: standing-stone ring, glowing pool, 60 m light pillar, motes, light; E = full mana + 10 % attunement (regen bonus on that element's land, max +100 %), 180 s recharge with dimming; compass ✦ within 400 m. 4 smoke checks, tour shot `ley_spring`)
 - [x] Summoning: spend mana to call a spirit ally of the local element (glowing, temporary, fights for you) (S29: Z key, 40 mana, `scripts/magic/summoning.gd` + `Creature.make_spirit`: native species per element in mana.json (Verdance thornmaw, Gloom mire crawler, Ember ash rhino, Aether vault hound) at player level +2, element glow + aura light, follows/adopts your foe like a tame, never saved, dissolves after 60 s; one at a time; summoning circle. 4 smoke checks, tour shot `summon`)
 - [x] Ward stones: buildable piece that spends stored mana to shield nearby structures from raid damage (dome VFX) (S29: `ward_stone` in building.json (radius 16 m, capacity 200, absorbs 85 %, 0.5 mana per point absorbed); E pours your mana in; gem glows with charge; hemisphere dome flares on every absorbed hit; charge saved. 5 smoke checks. Dome not yet eyeballed)
-- [ ] Artifacts: each guardian drops a relic for an artifact slot (mana capacity, regen, cheaper spells, element boosts)
+- [x] Artifacts: each guardian drops a relic for an artifact slot (mana capacity, regen, cheaper spells, element boosts) (S29: `data/artifacts.json`, 10 original relics; granted on a guardian's first defeat, worn at once if none; Y cycles; bonuses multiply `walker_bonus` (mana, mana_regen, spell_cost, damage, taming, health, harvest); saved; hotbar shows the worn relic. 5 smoke checks. No 3D relic model yet)
 - [ ] Citizens: city districts get walking citizens; incursions of wild creatures attack a city and the player defends them for guild reputation
 
 ### Graphics pass (S29, owner asked for top-of-the-line visuals)

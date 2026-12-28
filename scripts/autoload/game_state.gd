@@ -33,7 +33,52 @@ func walker() -> Dictionary:
 
 
 func walker_bonus(key: String, default_value: float = 1.0) -> float:
-	return float(walker().get("bonus", {}).get(key, default_value))
+	return float(walker().get("bonus", {}).get(key, default_value)) * artifact_bonus(key)
+
+
+# ---------------------------------------------------------------- artifacts
+
+var artifacts: Array = []          # guardian relics owned (boss species ids)
+var equipped_artifact := ""
+
+
+static func artifact_defs() -> Dictionary:
+	return GameData.artifacts_cfg.get("artifacts", {})
+
+
+func artifact_bonus(key: String) -> float:
+	if equipped_artifact == "":
+		return 1.0
+	return float(artifact_defs().get(equipped_artifact, {}).get("bonus", {}).get(key, 1.0))
+
+
+func artifact_name(id: String) -> String:
+	return str(artifact_defs().get(id, {}).get("name", id))
+
+
+## A guardian's first defeat yields its relic; worn at once if nothing is.
+func grant_artifact(id: String) -> bool:
+	if not artifact_defs().has(id) or artifacts.has(id):
+		return false
+	artifacts.append(id)
+	if equipped_artifact == "":
+		equipped_artifact = id
+	Events.say("Artifact claimed: %s - %s" % [artifact_name(id), artifact_defs()[id].get("lore", "")])
+	return true
+
+
+## Y: wear the next owned artifact.
+func cycle_artifact() -> String:
+	if artifacts.is_empty():
+		Events.say("You carry no artifacts - guardians guard them")
+		return ""
+	var i := artifacts.find(equipped_artifact)
+	equipped_artifact = artifacts[(i + 1) % artifacts.size()]
+	mana = minf(mana, max_mana())
+	max_health = (100.0 + level * 10.0) * walker_bonus("health")
+	health = minf(health, max_health)
+	Events.say("Wearing %s" % artifact_name(equipped_artifact))
+	return equipped_artifact
 
 
 # ---------------------------------------------------------------- inventory
@@ -319,7 +364,7 @@ func save_game(slot: String = "") -> bool:
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
-		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement,
+		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact,
 		"reputation": reputation, "sigils": sigils,
 		"active_quests": active_quests, "done_quests": done_quests,
 		"bosses_defeated": bosses_defeated,
@@ -388,6 +433,8 @@ func reset_state() -> void:
 	food = 100.0
 	mana = 100.0
 	attunement = {}
+	artifacts = []
+	equipped_artifact = ""
 	reputation = {}
 	sigils = {}
 	active_quests = {}
@@ -416,6 +463,8 @@ func load_game(slot: String = "") -> Dictionary:
 	xp = int(d.get("xp", 0))
 	max_health = (100.0 + level * 10.0) * walker_bonus("health")
 	health = float(d.get("health", max_health))
+	artifacts = d.get("artifacts", [])
+	equipped_artifact = str(d.get("equipped_artifact", ""))
 	mana = float(d.get("mana", max_mana()))
 	attunement = d.get("attunement", {})
 	food = float(d.get("food", 100))

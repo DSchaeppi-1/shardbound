@@ -1496,6 +1496,10 @@ func run(m: Node) -> void:
 	check(main.far_terrain.ring_height(0, 2400, ft_noise) > 120.0 and main.far_terrain.ring_height(0, 600, ft_noise) == 0.0, "mountains rise past the world edge, not inside it")
 
 	# Elemental mana
+	var art_saved: Array = GameState.artifacts.duplicate()
+	var art_eq0: String = GameState.equipped_artifact
+	GameState.artifacts = []
+	GameState.equipped_artifact = ""
 	var mjc: Vector3 = GameData.district_center(1, 300.0)
 	check(GameData.element_at(mjc.x, mjc.z) == "verdance" and GameData.element_at(0, 0) == "aether", "the land radiates elements (jungle verdance, plaza aether)")
 	check(GameState.walker_element() == "verdance" and GameState.mana_regen_at(mjc.x, mjc.z) > GameState.mana_regen_at(0, 0) * 1.5, "your own element regenerates faster on its land")
@@ -1544,6 +1548,19 @@ func run(m: Node) -> void:
 	await frames(10)
 	check(not is_instance_valid(sp_c) or sp_c.state == Creature.State.DEAD, "spirits return to the land when their time runs out")
 	GameState.mana = GameState.max_mana()
+
+	# Artifacts: guardian relics bend your mana
+	check(GameState.artifact_defs().size() == 10, "every guardian has an artifact")
+	var dmg0 := GameState.walker_bonus("damage")
+	var sum0 := GameData.mana_cost("summon")
+	check(GameState.grant_artifact("the_cinder_tyrant") and GameState.equipped_artifact == "the_cinder_tyrant", "a guardian's relic is claimed and worn")
+	check(not GameState.grant_artifact("the_cinder_tyrant"), "each relic is claimed once")
+	check(is_equal_approx(GameState.walker_bonus("damage"), dmg0 * 1.25), "the worn relic boosts its stats")
+	GameState.grant_artifact("the_colossus_engine")
+	GameState.cycle_artifact()
+	check(GameState.equipped_artifact == "the_colossus_engine" and is_equal_approx(GameData.mana_cost("summon"), sum0 * 0.8), "cycling relics; the Cog makes spells cheaper")
+	GameState.artifacts = art_saved
+	GameState.equipped_artifact = art_eq0
 
 	# Ward stones: mana shields nearby structures
 	var WBS := preload("res://scripts/player/building_system.gd")

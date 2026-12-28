@@ -1,0 +1,15 @@
+{
+	"_note": "Guardian relics: each guardian's first defeat yields its artifact. One artifact is worn at a time (Y cycles). bonus keys multiply the Riftwalker bonuses (mana = max mana, mana_regen, spell_cost (<1 = cheaper), damage, taming, health, harvest).",
+	"artifacts": {
+		"the_arbiter":          {"name": "Gavel of the Unbroken Accord", "lore": "Law given weight.",                    "bonus": {"mana": 1.15, "health": 1.15}},
+		"worldroot_behemoth":   {"name": "Heartwood Seed",               "lore": "A forest folded into a single seed.",  "bonus": {"mana_regen": 1.5, "harvest": 1.2}},
+		"the_colossus_engine":  {"name": "Cog of Perpetual Motion",      "lore": "It never stops turning.",              "bonus": {"spell_cost": 0.8}},
+		"the_rot_queen":        {"name": "Mire Crown",                   "lore": "Rot remembers everything.",            "bonus": {"mana": 1.3, "mana_regen": 0.9}},
+		"the_ledger_wraith":    {"name": "Ledger of Debts Owed",         "lore": "Every spell is a loan.",               "bonus": {"spell_cost": 0.7, "mana": 0.9}},
+		"the_cinder_tyrant":    {"name": "Ember Sigil of the Caldera",   "lore": "Still warm.",                          "bonus": {"damage": 1.25, "mana_regen": 1.1}},
+		"the_tempest_wyrm":     {"name": "Stormglass Lens",              "lore": "The sky, held still.",                 "bonus": {"mana_regen": 1.35, "damage": 1.1}},
+		"the_hollow_mind":      {"name": "Quiet Mask",                   "lore": "Wearing it, you hear the land think.", "bonus": {"taming": 1.5, "spell_cost": 0.9}},
+		"the_grove_titan":      {"name": "Living Bark Bracer",           "lore": "It grows with you.",                   "bonus": {"health": 1.3, "mana": 1.1}},
+		"the_chimera_prime":    {"name": "Chimera Vial",                 "lore": "Many natures, one will.",              "bonus": {"taming": 1.25, "mana": 1.2, "mana_regen": 1.15}}
+	}
+}
