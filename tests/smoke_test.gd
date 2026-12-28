@@ -1041,6 +1041,25 @@ func run(m: Node) -> void:
 	check(mutc.body._accent.emission_enabled and mutc.body._accent.emission_energy_multiplier > 0.5, "mutated creatures glow faintly")
 	mutc.free()
 
+	# Hit reactions: flinch on every hit, stagger + knockback on heavy hits
+	var hr := Creature.new()
+	hr.setup("ridgeback", 5)
+	main.spawner.add_child(hr)
+	hr.global_position = p.global_position + Vector3(4, 0.5, 0)
+	await frames(3)
+	hr.take_damage(1.5, 0.0, p)
+	check(hr.body.flinch_amt > 0.2 and hr.stagger <= 0.0, "light hits flinch without staggering")
+	var hr_d0: float = Vector2(hr.global_position.x - p.global_position.x, hr.global_position.z - p.global_position.z).length()
+	hr.take_damage(hr.max_hp * 0.3, 0.0, p)
+	var hr_away: float = hr.knock.dot((hr.global_position - p.global_position) * Vector3(1, 0, 1))
+	check(hr.stagger > 0.3 and hr.staggers == 1 and hr_away > 0.0, "heavy hits stagger and knock the creature away from the attacker")
+	await frames(12)
+	var hr_d1: float = Vector2(hr.global_position.x - p.global_position.x, hr.global_position.z - p.global_position.z).length()
+	check(hr_d1 > hr_d0 + 0.2, "knockback moves it (%.2f -> %.2f m)" % [hr_d0, hr_d1])
+	var hr_rx: float = hr.body.rotation.x
+	check(hr_rx < -0.02 or hr.body.flinch_amt > 0.0, "flinch rocks the body back")
+	hr.queue_free()
+
 	# Player model: articulated Riftwalker rig
 	var pcaps := 0
 	for pmi in p.model.find_children("*", "MeshInstance3D", true, false):
@@ -1155,6 +1174,22 @@ func run(m: Node) -> void:
 	check(Sound.has_sound("sting_boss"), "a boss music sting exists")
 	bic._process(bic.INTRO_TIME + 0.1)
 	check(not bic.intro_active and p.camera.current and boss.is_physics_processing() and p.is_physics_processing(), "after the intro the fight starts on the player camera")
+	# Boss armour break: poise damage within a window breaks the guard once
+	var bsp0: int = FX.sparks_fired
+	boss.take_damage(boss.max_hp * 0.01, 0.0, p)
+	check(boss.armour_breaks == 0 and boss.stagger <= 0.0, "a single light hit does not stagger a guardian")
+	boss.take_damage(boss.max_hp * 0.06, 0.0, p)
+	check(boss.armour_breaks == 1 and boss.stagger > 0.5 and FX.sparks_fired > bsp0, "enough damage in a short window breaks the guardian's guard (sparks, stagger)")
+	boss._lock = 0.0
+	var bstr0: int = boss.strikes.size()
+	await frames(6)
+	check(boss.strikes.size() == bstr0 and boss._lock == 0.0, "a staggered guardian starts no new attacks")
+	boss.take_damage(boss.max_hp * 0.07, 0.0, p)
+	check(boss.armour_breaks == 1, "guard break has a cooldown")
+	boss.hp = boss.max_hp
+	boss.stagger = 0.0
+	boss._lock = 2.5
+	await frames(2)
 	# Boss camera framing
 	var bcam: Node = p.boss_cam
 	var len0: float = bcam._saved_length

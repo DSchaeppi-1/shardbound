@@ -211,6 +211,7 @@ func _process(dt: float) -> void:
 	if _district_fade > 0.0:
 		_district_fade -= dt
 		district_label.modulate.a = clampf(_district_fade, 0.0, 1.0)
+		district_label.position.y = 124.0 if boss_box.visible else 70.0   # stay clear of the boss bar
 	if boss and is_instance_valid(boss):
 		boss_label.text = boss.display_name()
 		boss_bar.max_value = boss.max_hp

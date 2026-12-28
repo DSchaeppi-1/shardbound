@@ -92,6 +92,8 @@ func _physics_process(dt: float) -> void:
 		_summoned_waves += 1
 		_summon_adds(2 + phase)
 	_tick_strikes(dt)
+	if stagger > 0.0:
+		return       # guard broken: no new attacks (strikes already in the air still land)
 	for i in _cds.size():
 		_cds[i] -= dt * (1.5 if phase == 3 else 1.0)
 	_lock -= dt

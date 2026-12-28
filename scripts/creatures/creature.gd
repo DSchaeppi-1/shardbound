@@ -203,6 +203,8 @@ func _physics_process(dt: float) -> void:
 		_move(Vector3.ZERO, dt)
 		body.animate(dt, 0.0, true, false)
 		return
+	if rider == null and _tick_reactions(dt):
+		return
 	_tick_breeding(dt)
 	_tick_hunger(dt)
 	if rider == null:
@@ -499,6 +501,80 @@ func _attack_or_chase(spd: float) -> Vector3:
 
 # ------------------------------------------------------------------ combat
 
+# ------------------------------------------------------------------ hit reactions
+
+static var _hit_cfg: Dictionary = {}
+var stagger := 0.0                 # seconds left of a heavy-hit stagger (no AI, no attacks)
+var knock := Vector3.ZERO          # knockback velocity, decays during the stagger
+var staggers := 0                  # counters (tests)
+var armour_breaks := 0
+var _poise := 0.0                  # boss: damage taken in the current poise window
+var _poise_t := 0.0
+var _break_cd := 0.0
+
+
+static func hit_cfg() -> Dictionary:
+	if _hit_cfg.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/hit_reactions.json"))
+		_hit_cfg = d if d is Dictionary else {"heavy_frac": 0.12, "heavy_min": 25.0, "stagger_time": 0.45, "knockback": 7.0,
+			"boss_poise_frac": 0.06, "boss_poise_window": 4.0, "boss_stagger_time": 1.1, "boss_break_cooldown": 8.0}
+	return _hit_cfg
+
+
+func is_boss() -> bool:
+	return has_method("perform")
+
+
+## Flinch on every hit; stagger + knockback on heavy hits. Bosses shrug off
+## single hits but their armour breaks (sparks, long stagger) once enough
+## damage lands in a short window.
+func _react(amount: float, attacker: Node) -> void:
+	if amount < 1.0 or state == State.DEAD:
+		return
+	var cfg := hit_cfg()
+	body.flinch(clampf(amount / maxf(max_hp, 1.0) * 5.0, 0.25, 1.0))
+	var away := Vector3.ZERO
+	if attacker is Node3D:
+		away = global_position - (attacker as Node3D).global_position
+		away.y = 0.0
+		away = away.normalized() if away.length() > 0.01 else Vector3.ZERO
+	var size := float(def.get("size", 1.0))
+	if is_boss():
+		if _poise_t <= 0.0:
+			_poise = 0.0
+		_poise_t = float(cfg["boss_poise_window"])
+		_poise += amount
+		if _poise >= max_hp * float(cfg["boss_poise_frac"]) and _break_cd <= 0.0:
+			_poise = 0.0
+			_break_cd = float(cfg["boss_break_cooldown"])
+			stagger = float(cfg["boss_stagger_time"])
+			knock = Vector3.ZERO
+			armour_breaks += 1
+			staggers += 1
+			var at := global_position + Vector3.UP * size * 1.4 - away * size * 0.6
+			FX.sparks(at, -away if away != Vector3.ZERO else Vector3.UP, size * 0.8)
+			FX.add_shake(0.35)
+			Sound.play("land", at, 0.6, 2.0)
+			Events.say("%s's guard breaks!" % def.get("name", "The guardian"))
+		return
+	if amount >= max_hp * float(cfg["heavy_frac"]) or amount >= float(cfg["heavy_min"]):
+		stagger = float(cfg["stagger_time"])
+		knock = away * float(cfg["knockback"]) / sqrt(maxf(size, 0.5))
+		staggers += 1
+
+
+func _tick_reactions(dt: float) -> bool:
+	_poise_t = maxf(0.0, _poise_t - dt)
+	_break_cd = maxf(0.0, _break_cd - dt)
+	if stagger <= 0.0:
+		return false
+	stagger -= dt
+	knock = knock.move_toward(Vector3.ZERO, dt * 14.0)
+	_move(knock, dt)
+	body.animate(dt, 0.0, false, false)
+	return true
+
+
 func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
 	if state == State.DEAD:
 		return
@@ -509,6 +585,8 @@ func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
 			coop.send_hit(net_id, amount, torpor_amount)
 		body.flash(true)
 		_hurt_flash = 0.12
+		if amount >= 1.0:
+			body.flinch(clampf(amount / maxf(max_hp, 1.0) * 5.0, 0.25, 1.0))   # visual only; the host staggers
 		FX.damage_number(global_position + Vector3.UP * (2.0 * float(def.get("size", 1.0)) + 0.6), amount if amount >= 0.5 else torpor_amount, "deal" if amount >= 0.5 else "torpor")
 		return
 	var dealt := minf(amount, maxf(hp, 0.0))   # numbers show real damage, not overkill
@@ -526,6 +604,7 @@ func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
 	if hp <= 0.0:
 		_die(attacker)
 		return
+	_react(amount, attacker)
 	if torpor >= max_torpor and state != State.UNCONSCIOUS and not tamed:
 		_knock_out()
 		return

@@ -1,0 +1,11 @@
+{
+	"_doc": "Hit reactions (scripts/creatures/creature.gd _react). A heavy hit (>= heavy_frac of max HP, or >= heavy_min damage) staggers and knocks the creature back; bosses ignore single hits but break armour once poise_frac of their max HP lands within poise_window seconds.",
+	"heavy_frac": 0.12,
+	"heavy_min": 25.0,
+	"stagger_time": 0.45,
+	"knockback": 7.0,
+	"boss_poise_frac": 0.06,
+	"boss_poise_window": 4.0,
+	"boss_stagger_time": 1.1,
+	"boss_break_cooldown": 8.0
+}
