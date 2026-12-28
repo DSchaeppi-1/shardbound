@@ -26,7 +26,7 @@ void fragment() {
 	vec3 cam = INV_VIEW_MATRIX[3].xyz;
 	float d = distance(cam.xz, w_pos.xz);
 	if (d < near_cut) discard;
-	vec3 base = COLOR.rgb * 0.62;
+	vec3 base = COLOR.rgb * 0.48;
 	if (abs(ln.y) > 0.5) {
 		ALBEDO = base * 0.6;
 	} else {

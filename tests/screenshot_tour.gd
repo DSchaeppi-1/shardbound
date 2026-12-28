@@ -265,6 +265,31 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("ruin.png"))
 		print("saved ruin")
+	# Spell VFX: Cinder Lance mid-flight (bolt, trail, glyph) at dusk.
+	if only.split(",").has("spell"):
+		var spp := Vector3(0, 0, 90)
+		spp.y = GameData.height(spp.x, spp.z) + 1.5
+		main.streamer.ensure_loaded(spp)
+		p.global_position = spp
+		p._yaw = 0.4
+		p._pitch = -0.05
+		p.spring.spring_length = 5.0
+		main.time_of_day = 0.74
+		for i in 10:
+			await get_tree().physics_frame
+		p.cam_pivot.rotation = Vector3(p._pitch, p._yaw, 0)
+		GameState.mana = GameState.max_mana()
+		p._q_cd = 0.0
+		Engine.time_scale = 0.08
+		p.cast_q()
+		p._yaw += 1.25                         # swing the camera to the side to see the bolt
+		p.cam_pivot.rotation = Vector3(p._pitch, p._yaw, 0)
+		for i in 5:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("spell.png"))
+		print("saved spell")
+		Engine.time_scale = 1.0
+		main.time_of_day = 0.36
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0

@@ -100,52 +100,186 @@ func _ring(fx_name: String, where: Vector3, scale: float) -> void:
 
 
 ## Glowing projectile that flies from -> to, then bursts. Visual only.
-func projectile(fx_name: String, from: Vector3, to: Vector3, speed: float = 70.0) -> void:
-	Sound.play("cast", from, 1.0, -3.0)
-	var root := Node3D.new()
-	var mi := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = 0.25
-	sm.height = 0.5
-	mi.mesh = sm
+var _soft_tex: GradientTexture2D = null
+var _vfx_mats: Dictionary = {}
+var decals_spawned := 0
+var circles_spawned := 0
+
+
+## Radial white-to-clear sprite shared by trails and glows.
+func soft_texture() -> GradientTexture2D:
+	if _soft_tex == null:
+		_soft_tex = GradientTexture2D.new()
+		_soft_tex.fill = GradientTexture2D.FILL_RADIAL
+		_soft_tex.fill_from = Vector2(0.5, 0.5)
+		_soft_tex.fill_to = Vector2(1.0, 0.5)
+		var g := Gradient.new()
+		g.set_color(0, Color(1, 1, 1, 1))
+		g.set_color(1, Color(1, 1, 1, 0))
+		g.add_point(0.35, Color(1, 1, 1, 0.6))
+		_soft_tex.gradient = g
+	return _soft_tex
+
+
+func _glow_mat(c: Color, billboard: bool) -> StandardMaterial3D:
+	var key := c.to_html() + str(billboard)
+	if _vfx_mats.has(key):
+		return _vfx_mats[key]
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.albedo_color = _color(fx_name)
-	m.emission_enabled = true
-	m.emission = _color(fx_name)
-	m.emission_energy_multiplier = 4.0
-	mi.material_override = m
-	root.add_child(mi)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.albedo_texture = soft_texture()
+	m.albedo_color = c
+	m.vertex_color_use_as_albedo = true
+	if billboard:
+		m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	_vfx_mats[key] = m
+	return m
+
+
+## Spell bolt: white-hot core in a coloured halo, a long soft glowing trail and a
+## travelling light; on arrival the spell's burst plays and a scorch mark stays.
+func projectile(fx_name: String, from: Vector3, to: Vector3, speed: float = 70.0) -> void:
+	Sound.play("cast", from, 1.0, -3.0)
+	var col := _color(fx_name)
+	var root := Node3D.new()
+	var core := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 0.16
+	sm.height = 0.32
+	core.mesh = sm
+	var cm := StandardMaterial3D.new()
+	cm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	cm.albedo_color = col.lerp(Color.WHITE, 0.7)
+	cm.emission_enabled = true
+	cm.emission = col.lerp(Color.WHITE, 0.5)
+	cm.emission_energy_multiplier = 8.0
+	core.material_override = cm
+	root.add_child(core)
+	var halo := MeshInstance3D.new()
+	var hq := QuadMesh.new()
+	hq.size = Vector2(1.6, 1.6)
+	var hm := _glow_mat(Color(col.r * 2.0, col.g * 2.0, col.b * 2.0, 0.9), false).duplicate()
+	hm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	hm.vertex_color_use_as_albedo = false
+	halo.mesh = hq
+	halo.material_override = hm
+	root.add_child(halo)
 	var l := OmniLight3D.new()
-	l.light_color = _color(fx_name)
-	l.light_energy = 2.5
-	l.omni_range = 5.0
+	l.light_color = col
+	l.light_energy = 3.0
+	l.omni_range = 6.0
 	root.add_child(l)
 	var trail := GPUParticles3D.new()
-	trail.amount = 40
-	trail.lifetime = 0.35
+	trail.amount = 90
+	trail.lifetime = 0.5
 	trail.local_coords = false
 	var pm := ParticleProcessMaterial.new()
-	pm.spread = 15.0
-	pm.initial_velocity_min = 0.2
-	pm.initial_velocity_max = 1.0
-	pm.gravity = Vector3.ZERO
-	pm.scale_min = 0.4
-	pm.scale_max = 1.0
-	pm.color = _color(fx_name)
+	pm.spread = 25.0
+	pm.initial_velocity_min = 0.1
+	pm.initial_velocity_max = 0.8
+	pm.gravity = Vector3(0, 0.4, 0)
+	pm.scale_min = 0.5
+	pm.scale_max = 1.1
+	var sc := Curve.new()
+	sc.add_point(Vector2(0, 1.0))
+	sc.add_point(Vector2(1, 0.1))
+	var sct := CurveTexture.new()
+	sct.curve = sc
+	pm.scale_curve = sct
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(1, 1, 1, 1))
+	ramp.set_color(1, Color(col.r, col.g, col.b, 0.0))
+	ramp.add_point(0.25, Color(col.r * 1.4, col.g * 1.4, col.b * 1.4, 0.8))
+	var rt := GradientTexture1D.new()
+	rt.gradient = ramp
+	pm.color_ramp = rt
 	trail.process_material = pm
-	var dm := SphereMesh.new()
-	dm.radius = 0.1
-	dm.height = 0.2
-	dm.material = m
-	trail.draw_pass_1 = dm
+	var tq := QuadMesh.new()
+	tq.size = Vector2(0.6, 0.6)
+	tq.material = _glow_mat(Color.WHITE, true)
+	trail.draw_pass_1 = tq
 	root.add_child(trail)
 	get_tree().current_scene.add_child(root)
 	root.global_position = from
 	var t := maxf(0.05, from.distance_to(to) / speed)
 	var tw := root.create_tween()
 	tw.tween_property(root, "global_position", to, t)
-	tw.tween_callback(func(): play(fx_name, to, 1.2); root.queue_free())
+	tw.tween_callback(func():
+		play(fx_name, to, 1.2)
+		scorch(to, col, 1.6)
+		core.visible = false
+		halo.visible = false
+		trail.emitting = false
+		l.visible = false)
+	tw.tween_interval(0.6)
+	tw.tween_callback(root.queue_free)
+
+
+## Scorch / residue decal where a spell lands; fades out over a few seconds.
+func scorch(at: Vector3, col: Color, size: float = 1.5) -> void:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null:
+		return
+	decals_spawned += 1
+	var d := Decal.new()
+	d.size = Vector3(size * 2.0, 2.0, size * 2.0)
+	d.texture_albedo = soft_texture()
+	d.texture_emission = soft_texture()
+	d.modulate = Color(0.08, 0.06, 0.05).lerp(col, 0.15)
+	d.emission_energy = 1.5
+	d.albedo_mix = 0.85
+	d.upper_fade = 0.2
+	d.lower_fade = 0.2
+	tree.current_scene.add_child(d)
+	d.global_position = at + Vector3.UP * 0.3
+	var tw := d.create_tween()
+	tw.tween_property(d, "emission_energy", 0.0, 0.8)
+	tw.tween_interval(4.0)
+	tw.tween_property(d, "albedo_mix", 0.0, 1.5)
+	tw.tween_callback(d.queue_free)
+
+
+## Casting glyph: a spinning ring of the spell's colour in front of the caster.
+func cast_circle(at: Vector3, facing: Vector3, col: Color, scale: float = 1.0) -> void:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null:
+		return
+	circles_spawned += 1
+	var ring := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.42 * scale
+	tm.outer_radius = 0.5 * scale
+	tm.rings = 40
+	tm.ring_segments = 6
+	ring.mesh = tm
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.albedo_color = Color(col.r * 2.0, col.g * 2.0, col.b * 2.0, 1.0)
+	ring.material_override = m
+	var inner := MeshInstance3D.new()
+	var im := TorusMesh.new()
+	im.inner_radius = 0.22 * scale
+	im.outer_radius = 0.26 * scale
+	im.rings = 24
+	im.ring_segments = 4
+	inner.mesh = im
+	inner.material_override = m
+	ring.add_child(inner)
+	tree.current_scene.add_child(ring)
+	ring.global_position = at
+	if facing.length() > 0.01:
+		ring.look_at(at + facing, Vector3.UP)
+		ring.rotate_object_local(Vector3.RIGHT, PI / 2)
+	ring.scale = Vector3.ONE * 0.3
+	var tw := ring.create_tween().set_parallel(true)
+	tw.tween_property(ring, "scale", Vector3.ONE * 1.2, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(ring, "rotation:y", ring.rotation.y + 2.0, 0.6)
+	tw.tween_property(m, "albedo_color:a", 0.0, 0.6).set_delay(0.15)
+	tw.chain().tween_callback(ring.queue_free)
 
 
 func _fallback(fx_name: String, where: Vector3, scale: float) -> void:
