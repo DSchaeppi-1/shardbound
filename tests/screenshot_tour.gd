@@ -441,6 +441,26 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("night_hunt.png"))
 		print("saved night_hunt")
 		main.time_of_day = 0.36
+	# Morning sun shafts through the jungle canopy.
+	if only.split(",").has("shafts"):
+		var sh := _dry(GameData.district_center(1, 330.0))
+		sh.y = GameData.height(sh.x, sh.z) + 1.5
+		main.streamer.ensure_loaded(sh)
+		p.global_position = sh
+		main.time_of_day = 0.3
+		main.env.volumetric_fog_density = 0.014
+		main.env.volumetric_fog_anisotropy = 0.85
+		main.env.fog_sun_scatter = 0.4
+		main._update_sun()
+		var sd: Vector3 = main.sun.global_transform.basis.z      # points back toward the sun
+		p._yaw = atan2(-sd.x, -sd.z) + PI + 0.25
+		p._pitch = 0.12
+		p.spring.spring_length = 5.0
+		for i in 50:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("shafts.png"))
+		print("saved shafts")
+		main.time_of_day = 0.36
 	if only == "" or only.split(",").has("city_night"):
 		var np := GameData.district_center(0, 300.0)
 		np.x = floorf(np.x / 64.0) * 64.0 + 3.0

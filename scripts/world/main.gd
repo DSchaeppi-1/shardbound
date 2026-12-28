@@ -503,6 +503,8 @@ func _on_district(g: Dictionary) -> void:
 	tw.tween_property(self, "fog_base", float(prof.get("fog_density", 0.0009)), 3.0)
 	tw.tween_property(env, "volumetric_fog_density", float(prof.get("volumetric", 0.004)), 3.0)
 	tw.tween_property(self, "sun_scale", float(prof.get("sun", 1.0)), 3.0)
+	tw.tween_property(env, "volumetric_fog_anisotropy", float(prof.get("anisotropy", 0.7)), 3.0)
+	tw.tween_property(env, "fog_sun_scatter", float(prof.get("sun_scatter", 0.25)), 3.0)
 	var vc: Array = prof.get("volumetric_color", [0.85, 0.88, 0.95])
 	tw.tween_property(self, "vol_tint", Color(vc[0], vc[1], vc[2]), 3.0)
 	if sky_mat:
