@@ -2144,6 +2144,9 @@ func run(m: Node) -> void:
 	check(wf.fronts >= 1 and wf_vis and wf_sky > 0.3 and wf.incoming == "" and wf._target == "storm", "a storm front approaches first: rain curtains on the horizon, the sky darkens that way (%.2f), then it arrives" % wf_sky)
 	wf.force("clear")
 	await frames(2)
+	var gr_a: Color = GameData.ground_color(GameData.district_center(0, 300.0).x, GameData.district_center(0, 300.0).z)
+	var gr_v: Color = GameData.ground_color(GameData.district_center(7, 300.0).x, GameData.district_center(7, 300.0).z)
+	check(GameData.guild_ground.size() == 10 and gr_a.get_luminance() > gr_v.get_luminance() + 0.1, "each guild has its own ground: Azure marble-pale (%.2f) vs Veilmind slate (%.2f)" % [gr_a.get_luminance(), gr_v.get_luminance()])
 	# M19 district looks
 	var dl_g: Dictionary = GameData.guilds[7]     # Veilmind
 	main._on_district(dl_g)

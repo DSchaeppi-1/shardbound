@@ -41,6 +41,10 @@ func _ready() -> void:
 	mana_cfg = _load("mana.json")
 	artifacts_cfg = _load("artifacts.json")
 	lore_cfg = _load("lore.json")
+	var dprops := _load("district_props.json")
+	for gid in dprops.get("guilds", {}):
+		if dprops["guilds"][gid].has("ground"):
+			guild_ground[gid] = dprops["guilds"][gid]["ground"]
 	notes_cfg = _load("explorer_notes.json")
 	guilds = _load("guilds.json").get("guilds", [])
 	var c := _load("creatures.json")
@@ -237,18 +241,26 @@ func ground_layer(x: float, z: float) -> float:
 	return 1.0 / 3.0
 
 
+var guild_ground: Dictionary = {}   # guild id -> {tint, mix} (M19, data/district_props.json); loaded at start, read on workers
+
+
 func ground_color(x: float, z: float) -> Color:
 	var g := guild_at(x, z)
 	if g.is_empty():
 		return Color(0.42, 0.40, 0.37) if x * x + z * z < 70.0 * 70.0 else Color(0.28, 0.42, 0.18)
 	var t: Array = g["tint"]
 	var base := Color(t[0], t[1], t[2])
+	var c := base
 	match g["biome"]:
-		"city": return base.darkened(0.35).lerp(Color(0.5, 0.5, 0.5), 0.5)
-		"jungle": return Color(0.18, 0.42, 0.14).lerp(base, 0.25)
-		"swamp": return Color(0.22, 0.26, 0.16).lerp(base, 0.25)
-		"volcanic": return Color(0.25, 0.18, 0.15).lerp(base, 0.2)
-	return base
+		"city": c = base.darkened(0.35).lerp(Color(0.5, 0.5, 0.5), 0.5)
+		"jungle": c = Color(0.18, 0.42, 0.14).lerp(base, 0.25)
+		"swamp": c = Color(0.22, 0.26, 0.16).lerp(base, 0.25)
+		"volcanic": c = Color(0.25, 0.18, 0.15).lerp(base, 0.2)
+	var gg: Dictionary = guild_ground.get(g["id"], {})
+	if not gg.is_empty():
+		var gt: Array = gg["tint"]
+		c = c.lerp(Color(gt[0], gt[1], gt[2]), float(gg.get("mix", 0.3)))
+	return c
 
 
 # ---------------------------------------------------------------- items
