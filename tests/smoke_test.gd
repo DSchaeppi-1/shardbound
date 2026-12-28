@@ -1965,6 +1965,17 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	# World map
+	main.hud.toggle_world_map()
+	var wm: Control = main.hud.world_map
+	wm.wait_built()
+	await frames(2)
+	GameState.mark_explored(Vector3(500, 0, 500))
+	var wm_ok: bool = wm.visible and wm.ready_now() and GameState.is_explored(p.global_position) and GameState.is_explored(Vector3(540, 0, 470)) and not GameState.is_explored(Vector3(-900, 0, 900))
+	var wm_px: Vector2 = wm.to_screen(Vector3.ZERO)
+	main.hud.toggle_world_map()
+	check(wm_ok and not wm.visible and wm_px.distance_to(wm.map_rect().get_center()) < 2.0 and wm.fog_tex != null, "world map (M): terrain built off-thread, explored cells revealed (%d), markers, closes again" % GameState.explored.size())
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	# Loading screen
 	main.hud.show_loading(p.global_position)
 	var ld_tip: String = main.hud.loading_tip.text

@@ -1,0 +1,179 @@
+extends Control
+## World map (M): the whole shard north-up - terrain image (built once on a
+## worker thread from the same colours as the minimap), a soft fog over cells
+## the Riftwalker has not explored, district names, markers (guardian altars,
+## guild envoys, ley springs, your structures, your tames) and the player arrow.
+
+const RES := 256
+const EXTENT := 1450.0             # half-width in metres (world radius + border)
+const MiniMap := preload("res://scripts/ui/minimap.gd")
+
+var map_tex: ImageTexture
+var fog_tex: ImageTexture
+var _fog_count := -1
+var _task := -1
+var _img: Image
+var builds := 0
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	visible = false
+
+
+func open() -> void:
+	visible = true
+	if map_tex == null and _task < 0:
+		GameData.water_def("jungle")   # data loaded on the main thread first
+		_task = WorkerThreadPool.add_task(_build)
+	queue_redraw()
+
+
+func close() -> void:
+	visible = false
+
+
+func _build() -> void:
+	var img := Image.create(RES, RES, false, Image.FORMAT_RGB8)
+	for py in RES:
+		for px in RES:
+			var x := (float(px) + 0.5) / RES * 2.0 * EXTENT - EXTENT
+			var z := (float(py) + 0.5) / RES * 2.0 * EXTENT - EXTENT
+			var c: Color = MiniMap.pixel_color(x, z)
+			if Vector2(x, z).length() > GameData.WORLD_RADIUS:
+				c = c.darkened(0.55)
+			img.set_pixel(px, py, c)
+	_img = img
+
+
+func ready_now() -> bool:
+	return map_tex != null
+
+
+## Block until the terrain image exists (tests).
+func wait_built() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+		map_tex = ImageTexture.create_from_image(_img)
+		builds += 1
+
+
+func _process(_dt: float) -> void:
+	if _task >= 0 and WorkerThreadPool.is_task_completed(_task):
+		wait_built()
+		queue_redraw()
+	if visible:
+		if GameState.explored.size() != _fog_count:
+			_rebuild_fog()
+		queue_redraw()       # player arrow moves
+
+
+func _exit_tree() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+
+
+func _rebuild_fog() -> void:
+	_fog_count = GameState.explored.size()
+	var n := int(ceil(2.0 * EXTENT / GameState.EXPLORE_CELL))
+	var img := Image.create(n, n, false, Image.FORMAT_LA8)
+	img.fill(Color(0, 0, 0, 1))
+	for key in GameState.explored:
+		var parts: PackedStringArray = str(key).split(",")
+		var cx := int(parts[0]) + n / 2
+		var cz := int(parts[1]) + n / 2
+		if cx >= 0 and cz >= 0 and cx < n and cz < n:
+			img.set_pixel(cx, cz, Color(0, 0, 0, 0))
+	fog_tex = ImageTexture.create_from_image(img)
+
+
+func map_rect() -> Rect2:
+	var side := minf(size.x, size.y) * 0.86
+	return Rect2((size - Vector2(side, side)) * 0.5 + Vector2(0, 14), Vector2(side, side))
+
+
+func to_screen(p: Vector3) -> Vector2:
+	var r := map_rect()
+	return r.position + Vector2((p.x + EXTENT) / (2.0 * EXTENT), (p.z + EXTENT) / (2.0 * EXTENT)) * r.size
+
+
+func _draw() -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.025, 0.035, 0.92))
+	var r := map_rect()
+	var font := get_theme_default_font()
+	draw_string(font, Vector2(r.position.x, r.position.y - 16), "THE SHARD  -  the ten guild districts", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 0.88, 0.55))
+	draw_string(font, Vector2(r.end.x - 260, r.position.y - 16), "M / Esc: close", HORIZONTAL_ALIGNMENT_RIGHT, 260, 14, Color(0.7, 0.7, 0.68))
+	if map_tex == null:
+		draw_rect(r, Color(0.08, 0.08, 0.1))
+		draw_string(font, r.get_center() - Vector2(80, 0), "Charting the shard...", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.85, 0.85, 0.8))
+		return
+	draw_texture_rect(map_tex, r, false)
+	if fog_tex:
+		# Fog pixel i = explore cell (i - n/2): world [(i - n/2) * CELL, +CELL).
+		var n := fog_tex.get_width()
+		var cell: float = GameState.EXPLORE_CELL
+		var a := to_screen(Vector3(-float(n / 2) * cell, 0, -float(n / 2) * cell))
+		var b := to_screen(Vector3(float(n - n / 2) * cell, 0, float(n - n / 2) * cell))
+		draw_texture_rect(fog_tex, Rect2(a, b - a), false, Color(0.05, 0.055, 0.07, 0.86))
+	draw_rect(r, Color(0.95, 0.78, 0.4, 0.7), false, 2.0)
+	# District names (the map knows the guilds even where you have not been).
+	for i in GameData.guilds.size():
+		var g: Dictionary = GameData.guilds[i]
+		var c := to_screen(GameData.district_center(i, 700.0))
+		var t := str(g.get("name", ""))
+		var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+		draw_string_outline(font, c - Vector2(w * 0.5, 0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 5, Color(0, 0, 0, 0.85))
+		draw_string(font, c - Vector2(w * 0.5, 0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(0.96, 0.92, 0.82))
+	var pc := to_screen(Vector3.ZERO)
+	draw_string_outline(font, pc + Vector2(-44, 4), "The Plaza", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 5, Color(0, 0, 0, 0.85))
+	draw_string(font, pc + Vector2(-44, 4), "The Plaza", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color(1, 0.9, 0.6))
+	var main := get_tree().current_scene
+	# Markers, only where explored.
+	if main:
+		for a in main.get("altars") if main.get("altars") != null else []:
+			if is_instance_valid(a) and GameState.is_explored(a.global_position):
+				_diamond(to_screen(a.global_position), 7.0, Color(0.9, 0.25, 0.2))
+		for n in main.get("npcs") if main.get("npcs") != null else []:
+			if is_instance_valid(n) and GameState.is_explored(n.global_position):
+				var q := to_screen(n.global_position)
+				draw_circle(q, 5.0, Color(0, 0, 0, 0.8))
+				draw_string(font, q + Vector2(-3, 6), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(1, 0.85, 0.2))
+		for s in main.get("ley_springs") if main.get("ley_springs") != null else []:
+			if is_instance_valid(s) and GameState.is_explored(s.global_position):
+				var ec: Dictionary = GameData.mana_cfg.get("elements", {}).get(str(s.get("element")), {})
+				var col: Array = ec.get("color", [0.5, 0.8, 1.0])
+				draw_circle(to_screen(s.global_position), 3.5, Color(col[0], col[1], col[2]))
+	var seen := {}
+	for st in GameState.structures:
+		if is_instance_valid(st):
+			var k := Vector2i(floori(st.global_position.x / 24.0), floori(st.global_position.z / 24.0))
+			if not seen.has(k):
+				seen[k] = true
+				var q2 := to_screen(st.global_position)
+				draw_rect(Rect2(q2 - Vector2(3, 3), Vector2(6, 6)), Color(0.95, 0.75, 0.35))
+	for t in GameState.tames:
+		if is_instance_valid(t):
+			draw_circle(to_screen(t.global_position), 3.0, Color(0.35, 0.95, 0.4))
+	var pl := get_tree().get_first_node_in_group("player") as Node3D
+	if pl:
+		var yaw: float = pl.model.rotation.y if pl.get("model") else pl.rotation.y
+		var fwd := Vector2(sin(yaw), cos(yaw))
+		var q3 := to_screen(pl.global_position)
+		var side := Vector2(-fwd.y, fwd.x)
+		draw_colored_polygon(PackedVector2Array([q3 + fwd * 11.0, q3 - fwd * 6.0 + side * 6.0, q3 - fwd * 3.0, q3 - fwd * 6.0 - side * 6.0]), Color(1, 1, 1))
+		draw_polyline(PackedVector2Array([q3 + fwd * 11.0, q3 - fwd * 6.0 + side * 6.0, q3 - fwd * 3.0, q3 - fwd * 6.0 - side * 6.0, q3 + fwd * 11.0]), Color(0, 0, 0), 1.5, true)
+	# Legend.
+	var ly := r.end.y + 6.0
+	var lx := r.position.x
+	for item in [["altar", Color(0.9, 0.25, 0.2)], ["envoy !", Color(1, 0.85, 0.2)], ["ley spring", Color(0.5, 0.8, 1.0)], ["your build", Color(0.95, 0.75, 0.35)], ["tame", Color(0.35, 0.95, 0.4)]]:
+		draw_circle(Vector2(lx + 5, ly + 9), 4.0, item[1])
+		draw_string(font, Vector2(lx + 14, ly + 14), item[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.8, 0.8, 0.78))
+		lx += 110.0
+
+
+func _diamond(c: Vector2, s: float, col: Color) -> void:
+	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s, 0), c + Vector2(0, s), c + Vector2(-s, 0)]), col)
+	draw_polyline(PackedVector2Array([c + Vector2(0, -s), c + Vector2(s, 0), c + Vector2(0, s), c + Vector2(-s, 0), c + Vector2(0, -s)]), Color(0, 0, 0, 0.8), 1.5)
