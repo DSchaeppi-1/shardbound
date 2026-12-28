@@ -690,6 +690,80 @@ func debris(where: Vector3, kind: String, scale: float = 1.0, radius: float = 0.
 	tree.create_timer(p.lifetime + 0.5).timeout.connect(p.queue_free)
 
 
+var spell_fx := 0
+
+
+## Expanding ground ring in any colour (guild spells): grows to `radius`, fades.
+func spell_ring(where: Vector3, col: Color, radius: float, time: float = 0.5) -> void:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null:
+		return
+	spell_fx += 1
+	var mi := MeshInstance3D.new()
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.9
+	tm.outer_radius = 1.0
+	tm.rings = 32
+	mi.mesh = tm
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = Color(col.r * 2.0, col.g * 2.0, col.b * 2.0, 1.0)
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	tree.current_scene.add_child(mi)
+	mi.global_position = where + Vector3.UP * 0.15
+	mi.scale = Vector3(0.3, 0.2, 0.3)
+	var tw := mi.create_tween().set_parallel(true)
+	tw.tween_property(mi, "scale", Vector3(radius, 0.2, radius), time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	tw.tween_property(m, "albedo_color:a", 0.0, time).set_ease(Tween.EASE_IN)
+	tw.chain().tween_callback(mi.queue_free)
+
+
+## Short-lived column of light (Plumbfall, Third Strike): drops in, fades.
+func spell_beam(where: Vector3, col: Color, height: float = 22.0, time: float = 0.6) -> void:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null:
+		return
+	spell_fx += 1
+	var host := Node3D.new()
+	tree.current_scene.add_child(host)
+	host.global_position = where
+	var pil := loot_pillar(host, "common", height)
+	var mi: MeshInstance3D = pil.get_child(0)
+	(mi.material_override as ShaderMaterial).set_shader_parameter("tint", col)
+	pil.scale = Vector3(2.2, 1.0, 2.2)
+	var tw := host.create_tween()
+	tw.tween_method(func(v: float) -> void: (mi.material_override as ShaderMaterial).set_shader_parameter("strength", v), 2.5, 0.0, time)
+	tw.tween_callback(host.queue_free)
+	_flash("light_nova", where, 1.5)
+
+
+## A fading shell around a node (wards, heals, buffs) in the spell's colour.
+func spell_aura(target: Node3D, col: Color, time: float = 1.2, radius: float = 1.1) -> void:
+	if target == null or not is_instance_valid(target):
+		return
+	spell_fx += 1
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = radius
+	sm.height = radius * 2.2
+	mi.mesh = sm
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.cull_mode = BaseMaterial3D.CULL_FRONT          # inside-out: a soft rim around the walker
+	m.albedo_color = Color(col.r, col.g, col.b, 0.5)
+	mi.material_override = m
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.position = Vector3.UP * 1.0
+	target.add_child(mi)
+	var tw := mi.create_tween()
+	tw.tween_property(mi, "scale", Vector3.ONE * 1.15, time * 0.3)
+	tw.tween_property(m, "albedo_color:a", 0.0, time * 0.7)
+	tw.tween_callback(mi.queue_free)
 var pillars_made := 0
 
 

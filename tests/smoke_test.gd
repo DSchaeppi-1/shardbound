@@ -2153,6 +2153,7 @@ func run(m: Node) -> void:
 	p.cycle_guild_spell()
 	check(gs_none and gs_known.size() == 3 and gs_cast and not gs_again and gs_hit and gs_warded and p.equipped_guild_spell() != "stay_of_harm" and p.GuildSpells.all().size() == 20, "guild spells (R / K): learned from reputation (%s), Low Note hits + staggers, cooldown holds, Stay of Harm blocks 60%%, K cycles; 20 in data" % str(gs_known))
 	var gs_ok := 0
+	var gs_fx0: int = FX.spell_fx
 	for gid in p.GuildSpells.all():
 		p.spell_cd.clear()
 		GameState.mana = GameState.max_mana()
@@ -2160,7 +2161,7 @@ func run(m: Node) -> void:
 		if p.GuildSpells.cast(p, gid):
 			gs_ok += 1
 	await frames(90)    # let delayed columns / barrages land
-	check(gs_ok == 20, "all 20 guild spells cast cleanly (%d)" % gs_ok)
+	check(gs_ok == 20 and FX.spell_fx - gs_fx0 >= 20, "all 20 guild spells cast cleanly with their own coloured effects (%d cast, %d effects)" % [gs_ok, FX.spell_fx - gs_fx0])
 	p.spell_cd.clear()
 	p.buff_t = 0.0
 	p.rally_t = 0.0
