@@ -15,6 +15,11 @@
     {"out": "saddle_ridgeback_saurid", "count": 1, "needs": {"hide": 17, "fiber": 18, "wood": 7}, "level": 8},
     {"out": "saddle_thunder_strider", "count": 1, "needs": {"hide": 19, "fiber": 19, "wood": 7}, "level": 12},
     {"out": "saddle_mosshulk", "count": 1, "needs": {"hide": 23, "fiber": 23, "wood": 9}, "level": 14},
+    {"out": "saddle_snare_stag", "count": 1, "needs": {"hide": 20, "fiber": 20, "wood": 8}, "level": 12},
+    {"out": "saddle_quill_lion", "count": 1, "needs": {"hide": 24, "fiber": 18, "metal_ingot": 4}, "level": 18},
+    {"out": "saddle_tuskmaul", "count": 1, "needs": {"hide": 40, "fiber": 30, "metal_ingot": 12}, "level": 30},
+    {"out": "saddle_thunderhoof_bull", "count": 1, "needs": {"hide": 28, "fiber": 22, "metal_ingot": 6}, "level": 22},
+    {"out": "saddle_grove_strider", "count": 1, "needs": {"hide": 22, "fiber": 26, "wood": 12}, "level": 16},
     {"out": "saddle_ash_rhino", "count": 1, "needs": {"hide": 21, "fiber": 21, "wood": 8, "metal_ingot": 6}, "level": 18},
     {"out": "saddle_spire_griffon", "count": 1, "needs": {"hide": 18, "fiber": 19, "wood": 7, "metal_ingot": 5}, "level": 20},
     {"out": "saddle_ember_drake", "count": 1, "needs": {"hide": 21, "fiber": 21, "wood": 8, "metal_ingot": 6}, "level": 26}

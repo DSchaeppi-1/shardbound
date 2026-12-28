@@ -63,11 +63,19 @@ static func _mask(pattern: String, x: int, y: int, warp: Image, cell: Image, cov
 	return 0.0
 
 
-## {"albedo": ImageTexture, "emission": ImageTexture or null, "base": Color}
-static func build(spec: Dictionary, base_fallback: Color) -> Dictionary:
-	var key := JSON.stringify(spec) + str(base_fallback)
-	if _cache.has(key):
-		return _cache[key]
+static var _img_cache: Dictionary = {}     # key -> [albedo Image, glow Image or null, base] (worker-built)
+static var _mx := Mutex.new()
+static var _warm_task := -1
+static var warmed := 0
+
+
+static func _key(spec: Dictionary, base_fallback: Color) -> String:
+	return JSON.stringify(spec) + str(base_fallback)
+
+
+## Pure image work (thread-safe): [albedo Image, glow Image or null, base Color].
+static func _images(spec: Dictionary, base_fallback: Color) -> Array:
+	var key := _key(spec, base_fallback)
 	var pattern := str(spec.get("pattern", "mottled"))
 	var base := _col(spec.get("base"), base_fallback)
 	var mark := _col(spec.get("marking"), base.darkened(0.55))
@@ -88,10 +96,56 @@ static func build(spec: Dictionary, base_fallback: Color) -> Dictionary:
 			if em:
 				em.set_pixel(x, y, glow * m)
 	img.generate_mipmaps()
-	var out := {"albedo": ImageTexture.create_from_image(img), "emission": null, "base": base}
 	if em:
 		em.generate_mipmaps()
-		out["emission"] = ImageTexture.create_from_image(em)
+	return [img, em, base]
+
+
+## Start building every species' skin images on a worker thread (startup), so
+## the first spawn of a species doesn't stall a frame (~20 ms per skin).
+static func warm_all(species: Dictionary) -> void:
+	if _warm_task >= 0:
+		return
+	var jobs: Array = []
+	for sid in species:
+		var d: Dictionary = species[sid]
+		if d.has("skin"):
+			var c: Array = d.get("color", [0.5, 0.5, 0.5])
+			jobs.append([d["skin"], Color(c[0], c[1], c[2])])
+	_warm_task = WorkerThreadPool.add_task(func() -> void:
+		for j in jobs:
+			var k := _key(j[0], j[1])
+			_mx.lock()
+			var have := _img_cache.has(k)
+			_mx.unlock()
+			if have:
+				continue
+			var imgs := _images(j[0], j[1])
+			_mx.lock()
+			_img_cache[k] = imgs
+			warmed += 1
+			_mx.unlock())
+
+
+static func wait_warm() -> void:
+	if _warm_task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_warm_task)
+		_warm_task = -2
+
+
+## {"albedo": ImageTexture, "emission": ImageTexture or null, "base": Color}
+static func build(spec: Dictionary, base_fallback: Color) -> Dictionary:
+	var key := _key(spec, base_fallback)
+	if _cache.has(key):
+		return _cache[key]
+	_mx.lock()
+	var imgs: Array = _img_cache.get(key, [])
+	_mx.unlock()
+	if imgs.is_empty():
+		imgs = _images(spec, base_fallback)     # not warmed (yet): build here
+	var out := {"albedo": ImageTexture.create_from_image(imgs[0]), "emission": null, "base": imgs[2]}
+	if imgs[1]:
+		out["emission"] = ImageTexture.create_from_image(imgs[1])
 	_cache[key] = out
 	built += 1
 	return out

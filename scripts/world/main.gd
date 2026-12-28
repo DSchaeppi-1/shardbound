@@ -87,6 +87,7 @@ func _ready() -> void:
 	hud.start_game.connect(_start)
 	Events.district_entered.connect(_on_district)
 	var args := OS.get_cmdline_user_args()
+	preload("res://scripts/fx/creature_skin.gd").warm_all(GameData.species)   # skins off-thread
 	if "--shots" in args or "--bench" in args or smoke:
 		Sound.wait_loops()   # tests check / record the ambience loops straight away
 	if "--shots" in args:
@@ -690,3 +691,7 @@ func spawn_saved_piece(s: Dictionary) -> Node:
 	if bp.is_ward():
 		bp._ward_glow()
 	return bp
+
+
+func _exit_tree() -> void:
+	preload("res://scripts/fx/creature_skin.gd").wait_warm()   # never leave the skin worker running
