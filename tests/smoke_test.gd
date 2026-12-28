@@ -1636,6 +1636,29 @@ func run(m: Node) -> void:
 	ru.interact(p)
 	check(GameState.lore_read.size() == lr0 + 1, "each shard is read once")
 
+	# Night hunters
+	var nh: Node = main.night_hunt
+	var nhp := GameData.district_center(1, 400.0)
+	nhp.y = GameData.height(nhp.x, nhp.z) + 1.0
+	p.global_position = nhp
+	main.streamer.ensure_loaded(nhp)
+	var nh_day: float = main.night_level
+	main.night_level = 1.0
+	nh._cool = 0.0
+	nh.tick(0.1)
+	check(nh.pack.size() >= 2 and nh.pack[0].target == p and nh.pack[0].has_meta("night_hunter"), "at night a pack hunts the player in the wilds (%d)" % nh.pack.size())
+	var nh_lvl_ok := true
+	for nhc in nh.pack:
+		if GameData.species[nhc.species_id].get("diet", "") != "carnivore":
+			nh_lvl_ok = false
+	check(nh_lvl_ok, "night hunters are carnivores")
+	main.night_level = 0.0
+	nh.tick(0.1)
+	check(nh.pack.is_empty(), "the pack slinks away at dawn")
+	main.night_level = nh_day
+	var nh_city := GameData.district_center(0, 300.0)
+	check(nh.hunting_ground(nh_city).is_empty() and nh.hunting_ground(Vector3.ZERO).is_empty(), "cities and the plaza are safe from night hunts")
+
 	# Volcanic vents
 	var vc0: Vector3 = GameData.district_center(5, 420.0)
 	var vtries := 0
