@@ -493,7 +493,45 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 		idx += 1
 	if biome == "volcanic" and rng.randf() < 0.5:
 		_vent(root, _rand_point(rng, ox, oz), rng, blocked)
+	if biome == "jungle":
+		_light_shafts(root, ox, oz, rng)
 	_flush_batch(root, batch)
+
+
+var _shaft_mat: ShaderMaterial = null
+var _shaft_mesh: QuadMesh = null
+var shafts_built := 0
+
+
+func shaft_material() -> ShaderMaterial:
+	if _shaft_mat == null:
+		_shaft_mat = ShaderMaterial.new()
+		_shaft_mat.shader = load("res://assets/shaders/light_shaft.gdshader")
+	return _shaft_mat
+
+
+## 5 sun shafts per jungle chunk falling through canopy gaps (one MultiMesh).
+func _light_shafts(root: Node3D, ox: float, oz: float, rng: RandomNumberGenerator) -> void:
+	if _shaft_mesh == null:
+		_shaft_mesh = QuadMesh.new()
+		_shaft_mesh.size = Vector2.ONE
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = _shaft_mesh
+	mm.instance_count = 5
+	for i in 5:
+		var x := ox + rng.randf() * CHUNK
+		var z := oz + rng.randf() * CHUNK
+		mm.set_instance_transform(i, Transform3D(Basis(), Vector3(x, GameData.height(x, z), z) - root.position))
+	var mmi := MultiMeshInstance3D.new()
+	mmi.name = "LightShafts"
+	mmi.multimesh = mm
+	mmi.material_override = shaft_material()
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mmi.custom_aabb = AABB(Vector3(-40, -10, -40), Vector3(CHUNK + 80, 60, CHUNK + 80))
+	set_range(mmi, 130.0)
+	root.add_child(mmi)
+	shafts_built += 1
 
 
 var _vent_res: Dictionary = {}

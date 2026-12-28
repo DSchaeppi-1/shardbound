@@ -461,6 +461,11 @@ func _update_sun() -> void:
 	sun.light_color = sun.light_color.lerp(Color(0.5, 0.62, 1.0), moon)
 	sun.light_energy = maxf(sun.light_energy, 0.32 * moon)
 	_night_lights(1.0 - day)
+	if streamer and streamer.get("_shaft_mat"):
+		var sm: ShaderMaterial = streamer._shaft_mat
+		sm.set_shader_parameter("sun_dir", -sun.global_transform.basis.z)
+		var oc0: float = weather.overcast() if weather else 0.0
+		sm.set_shader_parameter("strength", smoothstep(0.1, 0.5, day) * (1.0 - oc0) * (0.0 if player and player.in_undercroft else 1.0))
 	var oc: float = weather.overcast() if weather else 0.0
 	if sky_mat:
 		sky_mat.set_shader_parameter("overcast", oc)
