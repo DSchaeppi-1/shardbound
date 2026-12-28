@@ -1773,6 +1773,8 @@ func run(m: Node) -> void:
 		vtries += 1
 	check(str(GameData.guild_at(vc0.x, vc0.z).get("biome", "")) != "volcanic" or main.streamer.vents_built > 0, "volcanic chunks get smoking vents (%d)" % main.streamer.vents_built)
 
+	check(is_equal_approx(float(main.lighting_profile("swamp").get("sun", 1.0)), 0.55) and main.streamer._meshes.has("moss"), "the swamp is gloomy (dim sun) and its caps drip moss")
+
 	# Plaza dressing
 	check(main.plaza != null and main.plaza.stalls == 8 and main.plaza.banners == GameData.DISTRICT_COUNT, "plaza has a market ring and a banner per guild")
 	check(get_tree().get_nodes_in_group("waystone").size() == GameData.DISTRICT_COUNT and main.plaza.shard != null, "ten waystones and the fountain's floating shard")
