@@ -40,6 +40,8 @@ func walker_bonus(key: String, default_value: float = 1.0) -> float:
 
 var artifacts: Array = []          # guardian relics owned (boss species ids)
 var lore_read: Array = []          # memory shard indices read (data/lore.json)
+const EXPLORE_CELL := 80.0
+var explored: Dictionary = {}      # "cx,cz" -> true: world-map cells the walker has seen
 var incursions_cleared := 0        # city incursions repelled (all time)
 var accord_rebound := false        # the Rebinding is complete (permanent mana boon)
 var equipped_artifact := ""
@@ -359,6 +361,19 @@ func notify(kind: String, target: String) -> void:
 
 # ---------------------------------------------------------------- save / load
 
+## Reveal the world-map cells within `radius` cells of a point.
+func mark_explored(p: Vector3, radius: int = 1) -> void:
+	var cx := floori(p.x / EXPLORE_CELL)
+	var cz := floori(p.z / EXPLORE_CELL)
+	for dz in range(-radius, radius + 1):
+		for dx in range(-radius, radius + 1):
+			explored["%d,%d" % [cx + dx, cz + dz]] = true
+
+
+func is_explored(p: Vector3) -> bool:
+	return explored.has("%d,%d" % [floori(p.x / EXPLORE_CELL), floori(p.z / EXPLORE_CELL)])
+
+
 func save_game(slot: String = "") -> bool:
 	if slot == "":
 		slot = current_slot
@@ -370,7 +385,7 @@ func save_game(slot: String = "") -> bool:
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
-		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
+		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "explored": explored.keys(), "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
 		"active_quests": active_quests, "done_quests": done_quests,
 		"bosses_defeated": bosses_defeated,
@@ -441,6 +456,7 @@ func reset_state() -> void:
 	attunement = {}
 	artifacts = []
 	lore_read = []
+	explored = {}
 	incursions_cleared = 0
 	accord_rebound = false
 	equipped_artifact = ""
@@ -478,6 +494,9 @@ func load_game(slot: String = "") -> Dictionary:
 	lore_read = []
 	for li in d.get("lore_read", []):
 		lore_read.append(int(li))
+	explored = {}
+	for ek in d.get("explored", []):
+		explored[str(ek)] = true
 	equipped_artifact = str(d.get("equipped_artifact", ""))
 	mana = float(d.get("mana", max_mana()))
 	attunement = d.get("attunement", {})

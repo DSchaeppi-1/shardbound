@@ -258,7 +258,7 @@ func _set_help(full: bool) -> void:
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
 1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
-C crafting & inventory   J quest log   F2 settings   F3 co-op   F5 save   F9 load   P photo mode   Tab mouse
+C crafting & inventory   J quest log   F2 settings   F3 co-op   F5 save   F9 load   M map   P photo mode   Tab mouse
 Taming: club or tranq it until unconscious, then E to feed.
 Breeding: tame a male + female, press H on both, keep them close."""
 
@@ -456,6 +456,12 @@ func _process(dt: float) -> void:
 	_update_trail(dt)
 	_update_prompt(dt)
 	_update_loading(dt)
+	_explore_t -= dt
+	if _explore_t <= 0.0:
+		_explore_t = 0.5
+		var epl := get_tree().get_first_node_in_group("player") as Node3D
+		if epl and not epl.get("in_undercroft"):
+			GameState.mark_explored(epl.global_position)
 	bars["food"].value = GameState.food
 	bars["mana"].max_value = GameState.max_mana()
 	bars["mana"].value = GameState.mana
@@ -509,7 +515,38 @@ func flash_mana() -> void:
 		tw.tween_property(b, "self_modulate", Color.WHITE, 0.4)
 
 
+var world_map: Control = null
+var _explore_t := 0.0
+
+
+func toggle_world_map() -> void:
+	if world_map == null:
+		world_map = preload("res://scripts/ui/world_map.gd").new()
+		world_map.name = "WorldMap"
+		world_map.theme = UITheme.build()
+		add_child(world_map)
+	if world_map.visible:
+		world_map.close()
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
+		var pl := get_tree().get_first_node_in_group("player") as Node3D
+		if pl:
+			GameState.mark_explored(pl.global_position)
+		world_map.open()
+		move_child(world_map, get_child_count() - 1)
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Sound.play("ui_open")
+
+
+func world_map_open() -> bool:
+	return world_map != null and world_map.visible
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if world_map_open() and (event.is_action_pressed("pause") or event.is_action_pressed("world_map")):
+		toggle_world_map()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("pause"):
 		if title_screen and title_screen.visible:
 			if panel.visible:
@@ -534,6 +571,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_panel("coop")
 	elif event.is_action_pressed("help"):
 		_set_help(help_label.text.length() < 20)
+	elif event.is_action_pressed("world_map") and not panel.visible:
+		toggle_world_map()
 
 
 var title_card: VBoxContainer = null

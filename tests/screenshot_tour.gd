@@ -349,6 +349,19 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p.spring.spring_length = 6.0
 		for fcr in furs:
 			fcr.queue_free()
+	# World map with a few explored routes out of the Plaza.
+	if only.split(",").has("world_map"):
+		for wi in [0, 1, 4, 7]:
+			var wc: Vector3 = GameData.district_center(wi, 700.0)
+			for st in 12:
+				GameState.mark_explored(wc * (float(st) / 11.0), 2)
+		main.hud.toggle_world_map()
+		main.hud.world_map.wait_built()
+		for i in 6:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("world_map.png"))
+		print("saved world_map")
+		main.hud.toggle_world_map()
 	# Loading card (held with a tiny time scale: it fades once chunks exist).
 	if only.split(",").has("loading"):
 		Engine.time_scale = 0.01
