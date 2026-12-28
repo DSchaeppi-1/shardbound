@@ -42,6 +42,9 @@ func markers() -> Array:
 		var mk: String = n.marker.text if n.get("marker") and n.marker.visible else ""
 		if mk != "":
 			out.append({"pos": n.global_position, "color": Color(1.0, 0.85, 0.2), "text": mk})
+	for ls in get_tree().get_nodes_in_group("ley_spring"):
+		if ls.charge >= 1.0 and ls.global_position.distance_to(player.global_position) < 400.0:
+			out.append({"pos": ls.global_position, "color": GameData.element_color(ls.element), "text": "✦"})
 	for a in get_tree().get_nodes_in_group("boss_altar"):
 		out.append({"pos": a.global_position, "color": Color(0.9, 0.3, 0.25), "text": "◆"})
 	var boss = get_tree().get_first_node_in_group("hud").get("boss") if get_tree().get_first_node_in_group("hud") else null

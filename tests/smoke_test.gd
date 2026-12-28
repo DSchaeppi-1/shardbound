@@ -1512,6 +1512,20 @@ func run(m: Node) -> void:
 		p._survival(0.5)
 	check(GameState.mana > 20.0, "mana regenerates over time (%.1f)" % GameState.mana)
 	GameState.mana = GameState.max_mana()
+	check(main.ley_springs.size() == GameData.DISTRICT_COUNT * 3, "three ley springs per district (%d)" % main.ley_springs.size())
+	var spring: Node3D = null
+	for lsn in main.ley_springs:
+		if lsn.element == "verdance":
+			spring = lsn
+			break
+	GameState.mana = 3.0
+	var att0 := float(GameState.attunement.get("verdance", 0.0))
+	spring.interact(p)
+	check(is_equal_approx(GameState.mana, GameState.max_mana()) and float(GameState.attunement.get("verdance", 0.0)) > att0, "channelling a ley spring refills mana and attunes you")
+	var uses0: int = spring.uses
+	spring.interact(p)
+	check(spring.uses == uses0 and spring.charge < 0.1, "a spent spring must recharge")
+	check(GameState.mana_regen_at(mjc.x, mjc.z) > GameState.mana_regen_at(mjc.x, mjc.z) / (1.0 + float(GameState.attunement["verdance"])) + 0.01, "attunement speeds regen on that element's land")
 
 	# Volcanic vents
 	var vc0: Vector3 = GameData.district_center(5, 420.0)
