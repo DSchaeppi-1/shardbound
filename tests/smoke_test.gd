@@ -1626,6 +1626,16 @@ func run(m: Node) -> void:
 	ccit.tick(0.1)
 	check(ccit.citizens.is_empty(), "citizens stay in the cities")
 
+	# Ruins and memory shards (mystery)
+	check(main.ruins.size() == GameData.DISTRICT_COUNT * 2 and (GameData.lore_cfg.get("shards", []) as Array).size() == main.ruins.size(), "a ruin with a memory shard for every page of lore (%d)" % main.ruins.size())
+	var ru: Node3D = main.ruins[3]
+	var lr0 := GameState.lore_read.size()
+	var xp_r0 := GameState.xp + GameState.level * 100000
+	ru.interact(p)
+	check(GameState.lore_read.size() == lr0 + 1 and ru.read and GameState.xp + GameState.level * 100000 > xp_r0, "reading a memory shard adds a journal page and XP")
+	ru.interact(p)
+	check(GameState.lore_read.size() == lr0 + 1, "each shard is read once")
+
 	# Volcanic vents
 	var vc0: Vector3 = GameData.district_center(5, 420.0)
 	var vtries := 0

@@ -584,6 +584,15 @@ func _fill_quests() -> void:
 		panel_body.add_child(l)
 	if GameState.active_quests.is_empty():
 		panel_body.add_child(_label("No active quests.", 14))
+	var shards: Array = GameData.lore_cfg.get("shards", [])
+	panel_body.add_child(_label("\nJournal - memories of the Accord (%d/%d)" % [GameState.lore_read.size(), shards.size()], 18, Color(0.7, 0.85, 1.0)))
+	for li in GameState.lore_read:
+		if int(li) < shards.size():
+			var e: Dictionary = shards[int(li)]
+			var ll := _label("%s\n   %s" % [e["title"], e["text"]], 13, Color(0.85, 0.88, 0.95))
+			ll.autowrap_mode = TextServer.AUTOWRAP_WORD
+			ll.custom_minimum_size = Vector2(600, 0)
+			panel_body.add_child(ll)
 	panel_body.add_child(_label("\nGuild reputation", 18, Color(1, 0.9, 0.5)))
 	for g in GameData.guilds:
 		panel_body.add_child(_label("%s: %d%s" % [g["name"], int(GameState.reputation.get(g["id"], 0)),

@@ -1,0 +1,25 @@
+{
+	"_note": "Memory shards: fragments of the Tenth Accord found in ancient ruins (2 per district). Read in the journal (quest log, J). Original story.",
+	"shards": [
+		{"title": "The Unbroken City", "text": "Before the Sundering there was one city and one law. Ten guilds kept it, and a tenth of every harvest of mana went to the Accord that bound them."},
+		{"title": "The First Spring", "text": "The springs were here before the guilds. The land breathes power - green in the deep forests, ember beneath the mountains, gloom in the mire. We only learned to drink."},
+		{"title": "Azure Oath", "text": "The Concord swore to keep the law even if every other guild forgot it. The marble remembers their oath; the courts still echo with it at night."},
+		{"title": "Root and Tooth", "text": "The Thornwild never tamed the beasts. They made a pact: the forest feeds the pack, the pack guards the forest. A Riftwalker who keeps the pact may walk among them."},
+		{"title": "The Ledger Opens", "text": "Every spell borrows from the land. Someone kept the ledger. When the debts grew too large, the ledger-keeper stopped writing - and the world began to pay."},
+		{"title": "Night of Falling Glass", "text": "The sky cracked first. Shards of it fell across the ten districts, each burning with a different light. The guild halls closed their gates. The Accord did not."},
+		{"title": "The Tenth Seat", "text": "There were ten seats at the Accord table but nine guild banners. The tenth seat was for the city itself - for the citizens who belong to no guild at all."},
+		{"title": "Caldera Song", "text": "The Cinderhorde sing to the mountain so it will not wake. The tyrant in the caldera was once their loudest singer. It sang too long."},
+		{"title": "What the Mire Keeps", "text": "Nothing truly dies in the Rotbloom fens. It changes. The Circle tend the change. They say the Mire Crown is just a very old, very patient flower."},
+		{"title": "The Forge Below the Sky", "text": "Skyforge built engines that drank storms. The great engine still turns in the deep workshops, though no hand has wound it since the Sundering."},
+		{"title": "Gilded Debts", "text": "The Gilded Accord lent mana to every guild in the lean years. The vaults are full of promises. Promises, they found, can be summoned too."},
+		{"title": "Storm Root", "text": "Lightning strikes the same tree twice in the Stormroot, and a third time, and forever. The Assembly built their halls in its branches to listen to it."},
+		{"title": "Veils", "text": "The Veilmind trade in what you forget. Every Riftwalker who passes through their district leaves a little lighter, and does not know what they lost."},
+		{"title": "The Wardens' Vigil", "text": "When the Accord fell, the Verdant Wardens planted a grove over its ashes. The grove grew into a titan. The Wardens still sing it to sleep."},
+		{"title": "Vats and Gardens", "text": "Quickgene learned that two creatures bred under a full spring give a child the colour of its element. They called it attunement. Others called it theft."},
+		{"title": "Riftwalkers", "text": "The first Riftwalkers came through the cracks in the sky. The land recognised them - not as guests, but as missing pieces of the Accord, returning."},
+		{"title": "The Shard Fountain", "text": "In the Tenth Plaza a single sky-shard never stopped turning. It is the last thing the Accord made. Some say it is the Accord, waiting."},
+		{"title": "Wards", "text": "A ward is not a wall. It is a promise the land makes to stand between harm and what you love - if you pay it in mana, freely given."},
+		{"title": "The Guardians", "text": "Each guild set a guardian over its relic when the Accord broke. They were meant to wait for a Riftwalker worthy of the relic. They have waited too long and forgotten why."},
+		{"title": "Rebinding", "text": "Gather the ten relics. Drink from the springs of every element. Defend the citizens who were the tenth seat. Then sit at the table, and the city may remember it was whole."}
+	]
+}

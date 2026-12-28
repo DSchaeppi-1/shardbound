@@ -45,6 +45,9 @@ func markers() -> Array:
 	for ls in get_tree().get_nodes_in_group("ley_spring"):
 		if ls.charge >= 1.0 and ls.global_position.distance_to(player.global_position) < 400.0:
 			out.append({"pos": ls.global_position, "color": GameData.element_color(ls.element), "text": "✦"})
+	for rs in get_tree().get_nodes_in_group("ruin_site"):
+		if not rs.read and rs.global_position.distance_to(player.global_position) < 300.0:
+			out.append({"pos": rs.global_position, "color": Color(0.7, 0.85, 1.0), "text": "?"})
 	for a in get_tree().get_nodes_in_group("boss_altar"):
 		out.append({"pos": a.global_position, "color": Color(0.9, 0.3, 0.25), "text": "◆"})
 	var boss = get_tree().get_first_node_in_group("hud").get("boss") if get_tree().get_first_node_in_group("hud") else null

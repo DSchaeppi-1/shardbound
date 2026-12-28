@@ -32,11 +32,13 @@ var world_seed := 1337
 
 var mana_cfg: Dictionary = {}
 var artifacts_cfg: Dictionary = {}
+var lore_cfg: Dictionary = {}
 
 
 func _ready() -> void:
 	mana_cfg = _load("mana.json")
 	artifacts_cfg = _load("artifacts.json")
+	lore_cfg = _load("lore.json")
 	guilds = _load("guilds.json").get("guilds", [])
 	var c := _load("creatures.json")
 	species = c.get("species", {})

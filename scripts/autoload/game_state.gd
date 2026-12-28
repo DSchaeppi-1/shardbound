@@ -39,6 +39,7 @@ func walker_bonus(key: String, default_value: float = 1.0) -> float:
 # ---------------------------------------------------------------- artifacts
 
 var artifacts: Array = []          # guardian relics owned (boss species ids)
+var lore_read: Array = []          # memory shard indices read (data/lore.json)
 var equipped_artifact := ""
 
 
@@ -364,7 +365,7 @@ func save_game(slot: String = "") -> bool:
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
-		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact,
+		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read,
 		"reputation": reputation, "sigils": sigils,
 		"active_quests": active_quests, "done_quests": done_quests,
 		"bosses_defeated": bosses_defeated,
@@ -434,6 +435,7 @@ func reset_state() -> void:
 	mana = 100.0
 	attunement = {}
 	artifacts = []
+	lore_read = []
 	equipped_artifact = ""
 	reputation = {}
 	sigils = {}
@@ -464,6 +466,9 @@ func load_game(slot: String = "") -> Dictionary:
 	max_health = (100.0 + level * 10.0) * walker_bonus("health")
 	health = float(d.get("health", max_health))
 	artifacts = d.get("artifacts", [])
+	lore_read = []
+	for li in d.get("lore_read", []):
+		lore_read.append(int(li))
 	equipped_artifact = str(d.get("equipped_artifact", ""))
 	mana = float(d.get("mana", max_mana()))
 	attunement = d.get("attunement", {})

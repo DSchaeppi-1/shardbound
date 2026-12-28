@@ -552,8 +552,36 @@ func _place_ley_springs() -> void:
 			ley_springs.append(s)
 
 
+var ruins: Array = []
+
+
+## Two ancient ruins per district (one memory shard each), between the springs.
+func _place_ruins() -> void:
+	var RS := preload("res://scripts/world/ruin_site.gd")
+	var idx := 0
+	for i in GameData.DISTRICT_COUNT:
+		for k in 2:
+			var r: float = [380.0, 680.0][k]
+			var c := GameData.district_center(i, r)
+			var ang: float = atan2(c.x, c.z) + float([-0.22, 0.2][k])
+			var pos := Vector3(sin(ang) * r, 0, cos(ang) * r)
+			for tries in 12:
+				if GameData.fluid_at(pos.x, pos.z).is_empty() and GameData.arena_at(pos.x, pos.z, 14.0) < 0:
+					break
+				pos += Vector3(sin(ang - 1.6), 0, cos(ang - 1.6)) * 16.0
+			pos.y = minf(GameData.height(pos.x - 4, pos.z), GameData.height(pos.x + 4, pos.z)) - 0.1
+			var site: Node3D = RS.new()
+			add_child(site)
+			site.global_position = pos
+			site.rotation.y = ang
+			site.setup(idx, streamer)
+			ruins.append(site)
+			idx += 1
+
+
 func _place_guild_sites() -> void:
 	_place_ley_springs()
+	_place_ruins()
 	for i in GameData.DISTRICT_COUNT:
 		var g: Dictionary = GameData.guilds[i]
 		# Quest giver close to the plaza edge so new players find them quickly.
