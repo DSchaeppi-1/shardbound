@@ -1807,6 +1807,8 @@ func run(m: Node) -> void:
 	ru.interact(p)
 	check(GameState.lore_read.size() == lr0 + 1, "each shard is read once")
 
+	await _explorer_notes(p)
+
 	# Element-touched breeding: a newborn beside a full ley spring carries its element
 	var ets: Node3D = main.ley_springs[0]
 	ets.charge = 1.0
@@ -2206,6 +2208,89 @@ func _make_tame(id: String, male: bool, at: Vector3) -> Creature:
 	c._become_tamed()
 	c.male = male
 	return c
+
+
+## Explorer notes: the data, where they stand, reading, the journal and saves.
+func _explorer_notes(p: Node3D) -> void:
+	var all: Array = GameData.notes_cfg.get("notes", [])
+	var ids := {}
+	var per_guild := {}
+	var whole := true
+	for n: Dictionary in all:
+		ids[n["id"]] = true
+		per_guild[n["guild"]] = int(per_guild.get(n["guild"], 0)) + 1
+		for k in ["title", "author", "role", "when", "text"]:
+			whole = whole and str(n.get(k, "")).strip_edges() != ""
+		whole = whole and str(n["text"]).count("*") % 2 == 0 and str(n["text"]).length() < 900
+	check(all.size() == 30 and ids.size() == 30 and per_guild.size() == GameData.DISTRICT_COUNT and per_guild.values().all(func(c): return c == 3) and whole, "three complete explorer notes per guild (%d)" % all.size())
+	var EN := preload("res://scripts/world/explorer_note.gd")
+	var bad: Array = []
+	for i in main.notes.size():
+		var at: Vector3 = main.notes[i].global_position
+		var why := ""
+		if GameData.guild_at(at.x, at.z).get("id", "") != all[i]["guild"]: why = "wrong district"
+		elif not EN._dry(at): why = "in water"
+		elif GameData.arena_at(at.x, at.z, 8.0) >= 0: why = "in an arena"
+		elif EN._slope(at) > 0.6: why = "too steep"
+		for o in main.ruins + main.ley_springs + main.npcs + main.altars:
+			if (o as Node3D).global_position.distance_to(at) < 25.0: why = "on top of another site"
+		if why != "":
+			bad.append("%s: %s" % [all[i]["id"], why])
+	check(main.notes.size() == 30 and bad.is_empty(), "every note stands on open ground in its own district %s" % [bad])
+	# Build the real chunks: nothing solid may stand on a note, in a city or in a forest.
+	var crowded: Array = []
+	for i in [0, 1, 2, 3, 6, 9, 15, 21, 24, 27]:
+		var at: Vector3 = main.notes[i].global_position
+		main.streamer.ensure_loaded(at)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var q := PhysicsShapeQueryParameters3D.new()
+		var ball := SphereShape3D.new()
+		ball.radius = 1.0
+		q.shape = ball
+		q.transform.origin = at + Vector3.UP * 2.6
+		for hit in p.get_world_3d().direct_space_state.intersect_shape(q):
+			if hit["collider"] is StaticBody3D and not main.notes[i].is_ancestor_of(hit["collider"]):
+				crowded.append(all[i]["id"])
+	check(crowded.is_empty(), "nothing grows or is built on top of a note %s" % [crowded])
+	var kept: Array = GameState.notes_read.duplicate()
+	GameState.notes_read = []
+	get_tree().call_group("explorer_note", "refresh")
+	var note: Node3D = main.notes[3]
+	var total := func() -> int:
+		var t: int = GameState.xp
+		for l in range(1, GameState.level): t += GameData.xp_for_level(l)
+		return t
+	var x0: int = total.call()
+	note.interact(p)
+	var x1: int = total.call()
+	check(GameState.notes_read == [note.note_id] and not note._lamp.visible and x1 - x0 == 100, "reading a note adds it to the journal, puts out the lantern and gives XP (%d)" % (x1 - x0))
+	var shown: String = main.hud.note_text.get_parsed_text() if main.hud.note_text else ""
+	check(main.hud.panel.visible and main.hud._panel_mode == "note" and shown.length() > 300 and not shown.contains("*") and not shown.contains("[i]"), "the page opens to read, italics and all")
+	note.interact(p)
+	check(GameState.notes_read.size() == 1 and total.call() == x1, "a page can be read again, but pays once")
+	GameState.read_note(all[4]["id"])
+	GameState.read_note(all[5]["id"])
+	check(total.call() - x1 == 450, "a writer's third page pays a bonus")
+	main.hud.show_note("closing")
+	check(main.hud._panel_mode == "note" and not GameState.all_notes_read() and main.hud.note_text.get_parsed_text() == shown, "the last page stays hidden until all thirty are found")
+	GameState.save_game("notes_smoke")
+	GameState.notes_read = []
+	GameState.load_game("notes_smoke")
+	check(GameState.notes_read.size() == 3 and main.notes[4].read and main.notes[6]._lamp.visible, "notes survive save and load, lanterns included")
+	DirAccess.remove_absolute(GameState.SAVE_DIR + "notes_smoke.json")
+	for n: Dictionary in all:
+		GameState.read_note(n["id"])
+	main.hud.show_note("closing")
+	check(GameState.all_notes_read() and main.hud.note_text.get_parsed_text().contains("your own handwriting"), "finding all thirty opens the last page")
+	main.hud._open_journal()
+	var titles := 0
+	for c in main.hud.panel_body.get_children():
+		titles += int(c is Button)
+	check(titles == 31, "the journal lists every page and the last one (%d)" % titles)
+	main.hud.close_panel()
+	GameState.notes_read = kept
+	get_tree().call_group("explorer_note", "refresh")
 
 
 ## Builds the city chunks around a styled guild's district and tallies what came out.

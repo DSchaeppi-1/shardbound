@@ -632,9 +632,27 @@ func _place_ruins() -> void:
 			idx += 1
 
 
+var notes: Array = []
+
+
+## Explorer notes: three camps per district, each with one page to read.
+func _place_notes() -> void:
+	var EN := preload("res://scripts/world/explorer_note.gd")
+	var at: Array = EN.sites()
+	for i in at.size():
+		var n: Node3D = EN.new()
+		add_child(n)
+		n.global_position = at[i]
+		# The open book faces travelers coming out from the Plaza.
+		n.rotation.y = atan2(-at[i].x, -at[i].z)
+		n.setup(GameData.notes_cfg["notes"][i], streamer)
+		notes.append(n)
+
+
 func _place_guild_sites() -> void:
 	_place_ley_springs()
 	_place_ruins()
+	_place_notes()
 	for i in GameData.DISTRICT_COUNT:
 		var g: Dictionary = GameData.guilds[i]
 		# Quest giver close to the plaza edge so new players find them quickly.

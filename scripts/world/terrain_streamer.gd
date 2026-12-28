@@ -10,6 +10,7 @@ extends Node3D
 ## TerrainProvider uses Terrain3D for the ground instead and this node only
 ## streams scatter (set `build_ground = false`).
 
+const ExplorerNote := preload("res://scripts/world/explorer_note.gd")
 const CHUNK := 64.0
 const BUILD_BUDGET_USEC := 6000   # main-thread chunk building per frame
 var _stage_queue: Array = []      # [key, heights, root] waiting for scatter + fluid
@@ -479,6 +480,9 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
 	var blocked: Array = []
 	if biome == "city":
 		_city_block(root, key, rng, g, blocked)
+	for site: Vector3 in ExplorerNote.sites():
+		if chunk_of(site) == key:
+			blocked.append(Rect2(site.x, site.z, 0, 0).grow(ExplorerNote.CLEAR))
 	for t in tree_n:
 		var p := _rand_point(rng, ox, oz)
 		if _is_blocked(p, blocked):

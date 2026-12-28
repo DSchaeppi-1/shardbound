@@ -278,6 +278,53 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("ruin.png"))
 		print("saved ruin")
+	# Explorer notes: one camp in a forest, one in a city, then the page and the journal.
+	if only.split(",").has("notes"):
+		for spec in [["note_jungle", 3], ["note_city", 6]]:
+			var nt: Node3D = main.notes[spec[1]]
+			var ntf := nt.global_position + nt.global_transform.basis * Vector3(1.6, 0, 3.6)
+			ntf.y = GameData.height(ntf.x, ntf.z) + 1.0
+			main.streamer.ensure_loaded(ntf)
+			p.global_position = ntf
+			var ton2 := nt.global_position - ntf
+			p._yaw = atan2(-ton2.x, -ton2.z)
+			p._pitch = -0.2
+			p.spring.spring_length = 3.0
+			for i in 25:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join(spec[0] + ".png"))
+			print("saved ", spec[0])
+		# The desk itself, without the hero in the way.
+		var ncam := Camera3D.new()
+		main.add_child(ncam)
+		var nd: Node3D = main.notes[6]
+		ncam.global_position = nd.global_position + nd.global_transform.basis * Vector3(1.5, 2.3, 3.4)
+		ncam.look_at(nd.global_position + Vector3.UP * 1.25)
+		ncam.current = true
+		p.global_position += nd.global_transform.basis * Vector3(6, 0, 6)
+		main.hud.visible = false
+		for i in 15:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("note_desk.png"))
+		main.hud.visible = true
+		ncam.queue_free()
+		p.camera.current = true
+		main.notes[25].interact(p)
+		for i in 6:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("note_page.png"))
+		for nk in [0, 1, 3, 4, 5, 15, 17, 24]:
+			GameState.read_note(main.notes[nk].note_id)
+		main.hud._open_journal()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		(main.hud.panel_body.get_parent() as ScrollContainer).scroll_vertical = 330
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("note_journal.png"))
+		print("saved note pages")
+		main.hud.close_panel()
+		p.spring.spring_length = 6.0
 	# Spell VFX: Cinder Lance mid-flight (bolt, trail, glyph) at dusk.
 	if only.split(",").has("spell"):
 		var spp := Vector3(0, 0, 90)
