@@ -1527,6 +1527,24 @@ func run(m: Node) -> void:
 	check(spring.uses == uses0 and spring.charge < 0.1, "a spent spring must recharge")
 	check(GameState.mana_regen_at(mjc.x, mjc.z) > GameState.mana_regen_at(mjc.x, mjc.z) / (1.0 + float(GameState.attunement["verdance"])) + 0.01, "attunement speeds regen on that element's land")
 
+	# Summoning: a temporary spirit ally of the land's element
+	p.global_position = Vector3(mjc.x, GameData.height(mjc.x, mjc.z) + 1.0, mjc.z)
+	main.streamer.ensure_loaded(p.global_position)
+	await frames(2)
+	GameState.mana = GameState.max_mana()
+	var sp_tames0 := GameState.tames.size()
+	var sp_c: Creature = p.summon()
+	check(sp_c != null and sp_c.spirit_element == "verdance" and sp_c.species_id == "thornmaw" and sp_c.tamed and GameState.tames.size() == sp_tames0, "summoning calls a Verdance spirit that fights for you but is not a permanent tame")
+	check(GameState.mana < GameState.max_mana() - 30.0 and p.summon() == null, "summoning costs mana and only one spirit answers at a time")
+	sp_c.take_damage(1.0, 0.0, null)
+	sp_c._hurt_flash = 0.01
+	await frames(3)
+	check(sp_c.body._mat.emission_enabled, "spirits keep their glow after a hit flash")
+	sp_c.spirit_life = 0.05
+	await frames(10)
+	check(not is_instance_valid(sp_c) or sp_c.state == Creature.State.DEAD, "spirits return to the land when their time runs out")
+	GameState.mana = GameState.max_mana()
+
 	# Volcanic vents
 	var vc0: Vector3 = GameData.district_center(5, 420.0)
 	var vtries := 0

@@ -231,7 +231,7 @@ func _process(dt: float) -> void:
 		var w := GameState.walker()
 		var q := "%s %s" % [w.get("q", {}).get("name", "Q"), "READY" if cd.x <= 0 else "%.0fs" % cd.x]
 		var f := "%s %s" % [w.get("f", {}).get("name", "F"), "READY" if cd.y <= 0 else "%.0fs" % cd.y]
-		hotbar.text = _hotbar_text(p) + "\n[Q] " + q + "    [F] " + f
+		hotbar.text = _hotbar_text(p) + "\n[Q] " + q + "    [F] " + f + "    [Z] Summon (%d)" % int(GameData.mana_cost("summon"))
 
 
 ## Brief red pulse on the mana bar when a spell can't be paid for.
@@ -386,7 +386,7 @@ func toggle_panel(mode: String) -> void:
 # ------------------------------------------------------------------ settings
 
 const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "jump", "sprint", "descend",
-	"interact", "ability_q", "ability_f", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload",
+	"interact", "ability_q", "ability_f", "summon", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload",
 	"build_mode", "build_rotate", "build_tier", "craft_menu", "quest_log", "settings_menu", "coop_menu", "save", "load"]
 var rebinding := ""          # action waiting for a key press ("" = none)
 

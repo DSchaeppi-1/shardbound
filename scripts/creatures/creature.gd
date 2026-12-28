@@ -151,6 +151,8 @@ func _apply_maturity_scale() -> void:
 
 func display_name() -> String:
 	var n: String = nickname if nickname != "" else str(def.get("name", species_id))
+	if spirit_element != "":
+		return "%s %s spirit Lv%d" % [GameData.mana_cfg.get("elements", {}).get(spirit_element, {}).get("name", spirit_element), n, level]
 	return "%s %s Lv%d" % [n, "M" if male else "F", level]
 
 
@@ -190,6 +192,9 @@ func _physics_process(dt: float) -> void:
 		rotation.y = rider_avatar.rotation.y
 		return
 	_attack_cd = maxf(0.0, _attack_cd - dt)
+	_tick_spirit(dt)
+	if state == State.DEAD:
+		return
 	if _hurt_flash > 0.0:
 		_hurt_flash -= dt
 		if _hurt_flash <= 0.0:
@@ -561,6 +566,49 @@ func _react(amount: float, attacker: Node) -> void:
 		stagger = float(cfg["stagger_time"])
 		knock = away * float(cfg["knockback"]) / sqrt(maxf(size, 0.5))
 		staggers += 1
+
+
+# ------------------------------------------------------------------ spirits
+
+var spirit_element := ""            # non-empty: a summoned elemental spirit
+var spirit_life := 0.0
+
+
+## Turn this creature into a summoned spirit ally: tamed to the player, glowing
+## in its element's colour, never saved, fades after `life` seconds.
+func make_spirit(el: String, life: float) -> void:
+	spirit_element = el
+	spirit_life = life
+	tamed = true
+	state = State.FOLLOW
+	add_to_group("spirit")
+	var col := GameData.element_color(el)
+	body.glow_color = col
+	for m in [body._mat, body._accent]:
+		m.emission_enabled = true
+		m.emission = col
+		m.emission_energy_multiplier = 0.9
+		m.albedo_color = m.albedo_color.lerp(col, 0.45)
+	var aura := OmniLight3D.new()
+	aura.light_color = col
+	aura.light_energy = 1.2
+	aura.omni_range = 5.0 * float(def.get("size", 1.0))
+	aura.position.y = 1.2
+	add_child(aura)
+	_update_label()
+
+
+func _tick_spirit(dt: float) -> void:
+	if spirit_element == "" or state == State.DEAD:
+		return
+	spirit_life -= dt
+	if spirit_life <= 0.0:
+		Events.say("Your %s returns to the land" % display_name())
+		state = State.DEAD
+		var tw := create_tween()
+		body.dissolve(1.2)
+		tw.tween_interval(1.25)
+		tw.tween_callback(queue_free)
 
 
 func _tick_reactions(dt: float) -> bool:
