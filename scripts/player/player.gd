@@ -74,6 +74,7 @@ func _ready() -> void:
 	builder.player = self
 	add_child(builder)
 	GameState.max_health = (100.0 + GameState.level * 10.0) * GameState.walker_bonus("health")
+	GameState.mana = minf(GameState.mana, GameState.max_mana())
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
@@ -310,6 +311,7 @@ func _fluid_check(dt: float) -> void:
 
 
 func _survival(dt: float) -> void:
+	GameState.mana = minf(GameState.max_mana(), GameState.mana + dt * GameState.mana_regen_at(global_position.x, global_position.z))
 	GameState.food = maxf(0.0, GameState.food - dt * 0.12)
 	if GameState.food <= 0.0:
 		_starve_tick += dt
@@ -543,9 +545,23 @@ func _nearest_tame(r: float) -> Creature:
 	return best
 
 
+var no_mana_count := 0
+
+
+func _no_mana() -> void:
+	no_mana_count += 1
+	Events.say("Not enough mana - the land's power must gather (stand where your element is strong, or drink from a ley spring)")
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud and hud.has_method("flash_mana"):
+		hud.flash_mana()
+
+
 func cast_q() -> void:
 	var q: Dictionary = GameState.walker().get("q", {})
 	if q.is_empty() or _q_cd > 0.0:
+		return
+	if not GameState.spend_mana(float(q.get("mana", GameData.mana_cost("q")))):
+		_no_mana()
 		return
 	_q_cd = float(q.get("cooldown", 3.0))
 	if body:
@@ -563,6 +579,9 @@ func cast_q() -> void:
 func cast_f() -> void:
 	var f: Dictionary = GameState.walker().get("f", {})
 	if f.is_empty() or _f_cd > 0.0:
+		return
+	if not GameState.spend_mana(float(f.get("mana", GameData.mana_cost("f")))):
+		_no_mana()
 		return
 	_f_cd = float(f.get("cooldown", 60.0))
 	if body:

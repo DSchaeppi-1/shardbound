@@ -30,7 +30,11 @@ var _ridge := FastNoiseLite.new()
 var world_seed := 1337
 
 
+var mana_cfg: Dictionary = {}
+
+
 func _ready() -> void:
+	mana_cfg = _load("mana.json")
 	guilds = _load("guilds.json").get("guilds", [])
 	var c := _load("creatures.json")
 	species = c.get("species", {})
@@ -180,6 +184,26 @@ func normal_at(x: float, z: float) -> Vector3:
 	var hx := height(x + e, z) - height(x - e, z)
 	var hz := height(x, z + e) - height(x, z - e)
 	return Vector3(-hx, 2.0 * e, -hz).normalized()
+
+
+## The element the land radiates at (x, z): "verdance", "gloom", "ember" or "aether".
+func element_at(x: float, z: float) -> String:
+	var g := guild_at(x, z)
+	var biome := "plaza" if g.is_empty() else str(g["biome"])
+	var els: Dictionary = mana_cfg.get("elements", {})
+	for e in els:
+		if (els[e].get("biomes", []) as Array).has(biome):
+			return e
+	return "aether"
+
+
+func element_color(e: String) -> Color:
+	var c: Array = mana_cfg.get("elements", {}).get(e, {}).get("color", [0.6, 0.8, 1.0])
+	return Color(c[0], c[1], c[2])
+
+
+func mana_cost(action: String) -> float:
+	return float(mana_cfg.get("costs", {}).get(action, 10.0))
 
 
 ## Terrain texture layer for the splat shader (vertex alpha): 0 volcanic
