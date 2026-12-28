@@ -344,6 +344,7 @@ func _decide() -> void:
 
 var _step_t := 0.0
 var _print_side := 1.0
+var heavy_steps := 0              # footfalls that shook the camera (tests)
 var steps_taken := 0
 
 
@@ -365,6 +366,12 @@ func _creature_steps(dt: float, on_floor: int = -1) -> void:
 		steps_taken += 1
 		var surf := GameData.surface_at(global_position.x, global_position.z, global_position.y)
 		Sound.play("step_" + surf, global_position, clampf(1.2 / sqrt(size), 0.4, 1.0), -6.0 + size * 1.5)
+		if size >= 2.0:
+			# Heavy footfalls shake the camera of a nearby walker.
+			var pd: float = p.global_position.distance_to(global_position)
+			if pd < 25.0:
+				FX.add_shake(clampf((size - 1.5) * 0.035 * (1.0 - pd / 25.0), 0.0, 0.2))
+				heavy_steps += 1
 		FX.puff(global_position, GameData.ground_color(global_position.x, global_position.z), size * 0.8, surf == "water")
 		if FX.soft_ground(global_position.x, global_position.z, surf):
 			_print_side = -_print_side
