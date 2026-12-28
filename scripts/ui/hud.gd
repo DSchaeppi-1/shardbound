@@ -24,6 +24,7 @@ var quest_tracker: Label
 var boss_box: VBoxContainer
 var boss_bar: ProgressBar
 var status_panel: PanelContainer
+var layout: Node                 # scripts/ui/hud_layout.gd
 var prompt_box: PanelContainer
 var prompt_label: Label
 var _prompt_t := 0.0
@@ -245,6 +246,11 @@ func _build() -> void:
 	panel_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(panel_body)
 	root.add_child(panel)
+	# Owner's reference layout (docs/reference/hud_layout_reference.webp).
+	layout = preload("res://scripts/ui/hud_layout.gd").new()
+	layout.name = "Layout"
+	add_child(layout)
+	layout.apply(self)
 	_refresh_hotbar()
 	_refresh_quests()
 	_set_help(false)
@@ -475,6 +481,11 @@ var _caption_t := 0.0
 ## HUD scale (status panel, prompt, hotbar region) and the colour-blind palette.
 func apply_accessibility() -> void:
 	var sc := float(Settings.get_value("hud_scale"))
+	if layout and layout.vitals:
+		for n in [layout.vitals, layout.hotbar_row, layout.quest_box, layout.portrait.get_parent()]:
+			var c := n as Control
+			c.pivot_offset = Vector2(c.size.x * 0.5, c.size.y) if n != layout.quest_box else Vector2.ZERO
+			c.scale = Vector2.ONE * sc
 	if status_panel:
 		status_panel.pivot_offset = Vector2.ZERO
 		status_panel.scale = Vector2.ONE * sc
@@ -501,8 +512,8 @@ func caption(text: String, pos = null) -> void:
 		caption_label.grow_horizontal = Control.GROW_DIRECTION_BOTH
 		caption_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		add_child(caption_label)
-		caption_label.offset_top = -190.0
-		caption_label.offset_bottom = -164.0
+		caption_label.offset_top = -236.0      # above the hint pill and the vitals
+		caption_label.offset_bottom = -210.0
 		caption_label.offset_left = -400.0
 		caption_label.offset_right = 400.0
 	var dir := ""
@@ -784,6 +795,8 @@ func hurt_flash(dir: Vector2, amount: float = 1.0) -> void:
 
 func _on_message(text: String) -> void:
 	var l := _label(text, 15)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # narrow column, clear of the hotbar
+	l.custom_minimum_size.x = log_box.custom_minimum_size.x
 	log_box.add_child(l)
 	while log_box.get_child_count() > 8:
 		log_box.get_child(0).free()
@@ -826,6 +839,8 @@ func _refresh_quests() -> void:
 	if lines.size() == 1:
 		lines.append("Find a guild quest giver (yellow !)")
 	quest_tracker.text = "\n".join(lines)
+	if layout:
+		layout.refresh_quests()
 	if _panel_mode == "quests":
 		_fill_quests()
 

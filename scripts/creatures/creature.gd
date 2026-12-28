@@ -228,6 +228,10 @@ func _tick_hp_bar(dt: float) -> void:
 	var fighting := false
 	if p:
 		fighting = p.get("lock_target") == self or p.get("combat_target") == self or (state == State.CHASE and target == p)
+		# Owner's layout: a small bar over nearby enemies, and over any hurt creature close by.
+		var dist := p.global_position.distance_to(global_position)
+		if not fighting and dist < 18.0 and state != State.UNCONSCIOUS:
+			fighting = str(def.get("temperament", "")) == "aggressive" or hp < max_hp - 0.5
 	if fighting:
 		_bar_t = 4.0
 	_bar_t = maxf(0.0, _bar_t - dt)

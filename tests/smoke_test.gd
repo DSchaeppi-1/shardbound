@@ -2115,6 +2115,25 @@ func run(m: Node) -> void:
 	hv._creature_steps(0.016, 1)
 	check(sf_fov > float(Settings.get_value("fov")) + 4.0 and sf_param > 0.6 and p.speed_fx < 0.05 and absf(p.camera.fov - float(Settings.get_value("fov"))) < 0.5 and hv.heavy_steps == 1 and FX.shake > sh0, "speed feel: sprint widens the FOV + wind streaks, eases back; heavy footfalls shake the camera")
 	hv.queue_free()
+	# Owner's reference HUD layout
+	var hl: Node = main.hud.layout
+	var mm_r: Rect2 = main.hud.minimap.get_global_rect()
+	var qb_r: Rect2 = hl.quest_box.get_global_rect()
+	var vt_r: Rect2 = hl.vitals.get_global_rect()
+	var hb_r: Rect2 = hl.hotbar_row.get_global_rect()
+	var pt_r: Rect2 = hl.portrait.get_global_rect()
+	# headless viewport is tiny, so check the anchors (where each widget is pinned) not pixels
+	var pbox: Control = hl.portrait.get_parent()
+	var hl_ok: bool = main.hud.minimap.anchor_top == 0.0 and qb_r.position.y >= mm_r.end.y - 2.0 and absf(qb_r.position.x - mm_r.position.x) < 4.0
+	hl_ok = hl_ok and hl.vitals.anchor_left == 0.5 and hl.vitals.anchor_top == 1.0 and hl.hotbar_row.anchor_left == 0.5 and hl.hotbar_row.anchor_top == 1.0 and hb_r.position.y >= vt_r.end.y - 2.0
+	hl_ok = hl_ok and pbox.anchor_left == 1.0 and pbox.anchor_top == 1.0 and pt_r.position.x > hb_r.end.x - 400.0
+	hl_ok = hl_ok and hl.vitals.is_ancestor_of(main.hud.bars["health"]) and hl.vitals.is_ancestor_of(main.hud.bars["mana"]) and hl.vitals.is_ancestor_of(main.hud.bars["stamina"]) and hl.slots.size() == 11
+	main.hud.close_panel()
+	hl.portrait.emit_signal("pressed")
+	var hl_inv: bool = main.hud.panel.visible and main.hud._panel_mode == "craft"
+	main.hud.close_panel()
+	check(hl_ok and hl_inv and (hl.slots["q"]["button"] as Button).tooltip_text.begins_with("[Q]"), "HUD layout: minimap + quest cards in a top corner, vitals + hotbar bottom middle, keys on slots, clickable portrait bottom-right opens the inventory")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	# M20 bestiary
 	var bs_keep: Array = GameState.species_seen.duplicate()
 	if not GameState.species_seen.has("mosshulk"):
@@ -2167,6 +2186,7 @@ func run(m: Node) -> void:
 	var nb_frac: float = float(nb._bar_mat.get_shader_parameter("frac"))
 	var nb_up: bool = nb.hp_bar.visible
 	p.combat_target = null
+	nb.global_position = p.global_position + Vector3(40, 0, 0)   # hurt but far away: bar fades
 	for i in 200:
 		nb._tick_hp_bar(1.0 / 30.0)
 	check(nb_hidden and nb_up and absf(nb_frac - 0.4) < 0.01 and not nb.hp_bar.visible, "combat nameplate: health bar shows while fighting (%.0f%%) and fades after" % (nb_frac * 100.0))
@@ -2183,7 +2203,8 @@ func run(m: Node) -> void:
 	tg._attack_or_chase(5.0)
 	var tg_wound: bool = tg.windups == 1 and tg._windup_end > 0 and is_equal_approx(GameState.health, tg_hp) and FX.glints >= 1
 	p.global_position += Vector3(-12, 0, 0)          # step out of reach during the tell
-	await get_tree().create_timer(tg.windup_time() + 0.1).timeout
+	while Time.get_ticks_msec() < tg._windup_end + 20:   # wall-clock: frame deltas can lag real time
+		await get_tree().process_frame
 	tg._attack_or_chase(5.0)
 	var tg_missed: bool = tg.whiffs == 1 and is_equal_approx(GameState.health, tg_hp)
 	p.global_position += Vector3(12, 0, 0)
@@ -2205,13 +2226,13 @@ func run(m: Node) -> void:
 	GameState.districts_seen.clear()
 	main.intro.play(GameData.guilds[2])
 	await frames(10)
-	var di_on: bool = main.intro.active and get_viewport().get_camera_3d() == main.intro.cam and not p.is_physics_processing() and main.intro.bars.visible and not main.hud.status_panel.visible
+	var di_on: bool = main.intro.active and get_viewport().get_camera_3d() == main.intro.cam and not p.is_physics_processing() and main.intro.bars.visible and not main.hud.layout.vitals.visible
 	var di_ev := InputEventKey.new()
 	di_ev.pressed = true
 	di_ev.physical_keycode = KEY_SPACE
 	main.intro._unhandled_input(di_ev)
 	await frames(2)
-	check(di_on and not main.intro.active and main.hud.status_panel.visible and get_viewport().get_camera_3d() == p.camera and p.is_physics_processing() and GameState.districts_seen.has(GameData.guilds[2]["id"]), "first visit to a district plays a skippable fly-over with its name card; remembered")
+	check(di_on and not main.intro.active and main.hud.layout.vitals.visible and get_viewport().get_camera_3d() == p.camera and p.is_physics_processing() and GameState.districts_seen.has(GameData.guilds[2]["id"]), "first visit to a district plays a skippable fly-over with its name card; remembered")
 	GameState.districts_seen = di_seen
 	# Weather fronts you can see coming
 	var wf: Node = main.weather
@@ -2418,9 +2439,9 @@ func run(m: Node) -> void:
 	check(slot_btns == GameState.SLOTS.size() and walker_btns >= GameData.riftwalkers.size(), "new game page picks a save slot and a Riftwalker")
 	hud_m.title_page_load()
 	check(hud_m.title_page == "load", "load page lists the slots")
-	check(not hud_m.hotbar.is_visible_in_tree(), "gameplay HUD hides behind the title")
+	check(not hud_m.layout.hotbar_row.is_visible_in_tree(), "gameplay HUD hides behind the title")
 	hud_m.close_title()
-	check(hud_m.title_screen == null and hud_m.hotbar.is_visible_in_tree(), "starting a game brings the HUD back")
+	check(hud_m.title_screen == null and hud_m.layout.hotbar_row.is_visible_in_tree(), "starting a game brings the HUD back")
 	main.stop_title_camera()
 	main.streamer.target = p
 	p.camera.current = true

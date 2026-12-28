@@ -93,8 +93,13 @@ func _letterbox(on: bool, hud: Node) -> void:
 				tw.parallel().tween_property(cr, "position:y", get_viewport().get_visible_rect().size.y - hgt, 0.5).set_ease(Tween.EASE_OUT)
 		_hidden.clear()
 		if hud:
+			var nodes: Array = []
 			for k in ["status_panel", "minimap", "compass", "hotbar", "crosshair", "help_label", "quest_tracker"]:
-				var n = hud.get(k)
+				nodes.append(hud.get(k))
+			var lay = hud.get("layout")
+			if lay:
+				nodes.append_array([lay.vitals, lay.hotbar_row, lay.quest_box, lay.portrait.get_parent() if lay.portrait else null])
+			for n in nodes:
 				if n is CanvasItem and (n as CanvasItem).visible:
 					(n as CanvasItem).visible = false
 					_hidden.append(n)

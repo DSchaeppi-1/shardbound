@@ -34,8 +34,8 @@ func _build() -> void:
 	box.add_child(label)
 	box.visible = false
 	hud.add_child(box)
-	box.offset_bottom = -96.0
-	box.offset_top = -132.0
+	box.offset_bottom = -150.0     # above the vitals + hotbar
+	box.offset_top = -186.0
 
 
 ## Show hint `id` if it hasn't been shown in this save. Returns true if shown.
