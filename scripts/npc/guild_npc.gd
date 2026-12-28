@@ -31,6 +31,7 @@ func setup(g: Dictionary) -> void:
 	body.name = "Body"
 	add_child(body)
 	body.build(col.darkened(0.1))
+	body.dress(GameData._load("outfits.json").get(str(g.get("id", "")), {}))   # M19 guild outfit
 	body.scale = Vector3.ONE * 1.08
 	# Guild banner: a cloth banner on a pole (same shader as the plaza banners).
 	var metal := StandardMaterial3D.new()

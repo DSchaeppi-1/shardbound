@@ -187,6 +187,116 @@ var roll_t := 0.0
 const ROLL_TIME := 0.45
 
 
+# ------------------------------------------------------------------ guild outfits (M19)
+
+var outfit_parts := 0          # kit parts added by dress() (tests)
+
+
+## Re-colour the rig in a guild's outfit (data/outfits.json) and add its kit:
+## small code-built parts that follow the guild's shape rule. Call after build().
+func dress(outfit: Dictionary) -> void:
+	if outfit.is_empty() or spine == null:
+		return
+	var hexc := func(k: String, fb: Color) -> Color: return Color.html(str(outfit[k])) if outfit.has(k) else fb
+	(_mats["cloak"] as StandardMaterial3D).albedo_color = hexc.call("cloak", Color.GRAY)
+	(_mats["trim"] as StandardMaterial3D).albedo_color = hexc.call("trim", Color.DIM_GRAY)
+	(_mats["tunic"] as StandardMaterial3D).albedo_color = hexc.call("trim", Color.GRAY).lerp(Color(0.68, 0.62, 0.52), 0.55)
+	(_mats["metal"] as StandardMaterial3D).albedo_color = hexc.call("metal", Color(0.62, 0.64, 0.68))
+	var g: StandardMaterial3D = _mats["glow"]
+	g.albedo_color = hexc.call("glow", Color.WHITE)
+	g.emission = g.albedo_color
+	for k in outfit.get("kit", []):
+		_kit(str(k))
+
+
+func _kit(k: String) -> void:
+	var sh := 0.27     # shoulder half-width
+	match k:
+		"high_collar":
+			_kp(spine, _cyl(0.16, 0.13, 0.16), "trim", Vector3(0, 0.71, -0.03))
+		"plumb_weight":
+			_kp(spine, _cyl(0.006, 0.006, 0.22), "metal", Vector3(0, 0.5, 0.2))
+			_kp(spine, _cone(0.035, 0.08), "metal", Vector3(0, 0.36, 0.2), Vector3(PI, 0, 0))
+		"bone_spaulders":
+			for sx in [-1.0, 1.0]:
+				for i in 3:
+					_kp(spine, _cone(0.025, 0.14), "metal", Vector3(sx * (sh - 0.03 + i * 0.03), 0.66, -0.04 + i * 0.04), Vector3(0, 0, -sx * (0.5 + i * 0.15)))
+		"quill_crest":
+			for i in 4:
+				_kp(head, _cone(0.02, 0.16 - i * 0.02), "trim", Vector3(0, 0.36, 0.02 - i * 0.06), Vector3(-0.5 - i * 0.2, 0, 0))
+		"goggles":
+			for ex in [-0.05, 0.05]:
+				_kp(head, _cyl(0.03, 0.03, 0.03), "metal", Vector3(ex, 0.27, 0.13), Vector3(PI / 2, 0, 0))
+				_kp(head, _sphere(0.022), "glow", Vector3(ex, 0.27, 0.15))
+		"back_tank":
+			_kp(spine, _capsule(0.07, 0.3), "metal", Vector3(0.0, 0.38, -0.21))
+			_kp(spine, _capsule(0.045, 0.2), "glow", Vector3(0.0, 0.38, -0.27))
+		"fungal_caps":
+			for sx in [-1.0, 1.0]:
+				var c := _kp(spine, _sphere(0.1), "trim", Vector3(sx * sh, 0.66, 0))
+				c.scale = Vector3(1.0, 0.35, 1.0)
+				_kp(spine, _sphere(0.02), "glow", Vector3(sx * (sh - 0.04), 0.69, 0.06))
+		"rag_tails":
+			if cape:
+				for i in 3:
+					_kp(cape, _box(Vector3(0.07, 0.5 + i * 0.12, 0.01)), "trim", Vector3(-0.14 + i * 0.14, -0.55 - i * 0.06, -0.01))
+		"bead_strands":
+			for i in 9:
+				var t := float(i) / 8.0
+				_kp(spine, _sphere(0.018), "metal", Vector3(lerpf(-0.17, 0.17, t), 0.52 - sin(t * PI) * 0.12, 0.2))
+		"halo_disc":
+			var h := MeshInstance3D.new()
+			var tm := TorusMesh.new()
+			tm.inner_radius = 0.17
+			tm.outer_radius = 0.19
+			h.mesh = tm
+			h.material_override = _mats["metal"]
+			h.position = Vector3(0, 0.24, -0.16)
+			h.rotation.x = PI / 2
+			head.add_child(h)
+			outfit_parts += 1
+		"spiked_pauldrons":
+			for sx in [-1.0, 1.0]:
+				var pd := _kp(spine, _sphere(0.11), "metal", Vector3(sx * sh, 0.64, 0))
+				pd.scale = Vector3(1.0, 0.7, 1.0)
+				for i in 3:
+					_kp(spine, _cone(0.022, 0.12), "metal", Vector3(sx * (sh + 0.02), 0.7, -0.06 + i * 0.06), Vector3(0, 0, -sx * 0.4))
+		"chain_sash":
+			for i in 8:
+				var t2 := float(i) / 7.0
+				var lk := _kp(spine, _cyl(0.022, 0.022, 0.012), "metal", Vector3(lerpf(-0.18, 0.18, t2), lerpf(0.58, 0.08, t2), 0.19), Vector3(PI / 2, 0, 0))
+				lk.scale = Vector3(1.0, 1.0, 1.6)
+		"wing_pauldrons":
+			for sx in [-1.0, 1.0]:
+				for i in 3:
+					_kp(spine, _box(Vector3(0.05, 0.26 - i * 0.05, 0.02)), "metal", Vector3(sx * (sh + 0.02), 0.72, 0.04 - i * 0.07), Vector3(0, 0, -sx * (0.7 + i * 0.12)))
+		"crest_plume":
+			_kp(head, _box(Vector3(0.03, 0.12, 0.26)), "trim", Vector3(0, 0.37, -0.05))
+		"half_mask":
+			_kp(head, _box(Vector3(0.2, 0.07, 0.04)), "trim", Vector3(0, 0.13, 0.15))
+		"leaf_mantle":
+			for i in 7:
+				var a := -1.2 + float(i) * 0.4
+				var lf := _kp(spine, _sphere(0.07), "cloak", Vector3(sin(a) * 0.26, 0.6, cos(a) * 0.16), Vector3(0, a, 0.3))
+				lf.scale = Vector3(0.5, 0.12, 1.0)
+		"antler_circlet":
+			for sx in [-1.0, 1.0]:
+				_kp(head, _cone(0.015, 0.16), "metal", Vector3(sx * 0.08, 0.36, 0.02), Vector3(0, 0, -sx * 0.4))
+				_kp(head, _cone(0.01, 0.08), "metal", Vector3(sx * 0.13, 0.4, 0.02), Vector3(0, 0, -sx * 1.0))
+		"vial_pack":
+			for i in 3:
+				_kp(spine, _capsule(0.022, 0.09), "glow", Vector3(-0.12 + i * 0.06, 0.03, 0.15))
+		"frill_collar":
+			for i in 7:
+				var a2 := -1.1 + float(i) * 0.37
+				_kp(spine, _cone(0.03, 0.12), "trim", Vector3(sin(a2) * 0.15, 0.7, cos(a2) * 0.1 - 0.02), Vector3(0.5, a2, 0))
+
+
+func _kp(parent: Node3D, mesh: Mesh, mat: String, at: Vector3, rot: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+	outfit_parts += 1
+	return _part(parent, mesh, mat, at, rot)
+
+
 ## Hit recoil: torso snaps back, arms fly out. strength 0..1.
 func hurt(strength: float) -> void:
 	hurt_t = clampf(strength, 0.3, 1.0) * 0.35

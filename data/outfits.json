@@ -1,0 +1,13 @@
+{
+  "_doc": "M19 guild outfits for the Riftwalker rig (envoys now; anyone can wear one via riftwalker_body.dress). Colours are the guild brief's main / second / glow (docs/GUILDS.md). kit = code-built parts that follow the guild's shape rule. Original designs.",
+  "azure_concord":   {"cloak": "#E4E8F2", "trim": "#3E5F9E", "metal": "#C9A55A", "glow": "#9CC4FF", "kit": ["high_collar", "plumb_weight"]},
+  "thornwild_pact":  {"cloak": "#4E6B35", "trim": "#8C3B24", "metal": "#D8CCB0", "glow": "#D9F06A", "kit": ["bone_spaulders", "quill_crest"]},
+  "skyforge":        {"cloak": "#A8683C", "trim": "#2F5D73", "metal": "#B87333", "glow": "#FFB25A", "kit": ["goggles", "back_tank"]},
+  "rotbloom_circle": {"cloak": "#4A4A38", "trim": "#B9A98C", "metal": "#6E6A55", "glow": "#B07BE0", "kit": ["fungal_caps", "rag_tails"]},
+  "gilded_accord":   {"cloak": "#23222A", "trim": "#E9DDB8", "metal": "#D8B45A", "glow": "#FFD36B", "kit": ["bead_strands", "halo_disc"]},
+  "cinderhorde":     {"cloak": "#3A302E", "trim": "#A33A22", "metal": "#4A4440", "glow": "#FF7A2E", "kit": ["spiked_pauldrons", "chain_sash"]},
+  "stormroot":       {"cloak": "#D8CDB4", "trim": "#9A3F35", "metal": "#C8CCD2", "glow": "#CFEBFF", "kit": ["wing_pauldrons", "crest_plume"]},
+  "veilmind":        {"cloak": "#2B2D4A", "trim": "#7C86A8", "metal": "#3A3E58", "glow": "#9A7BFF", "kit": ["half_mask", "rag_tails"]},
+  "verdant_wardens": {"cloak": "#7F9B62", "trim": "#EDE8D5", "metal": "#C9C1A0", "glow": "#E8FFB8", "kit": ["leaf_mantle", "antler_circlet"]},
+  "quickgene_lab":   {"cloak": "#D5EDE6", "trim": "#2E7F78", "metal": "#8FB8B0", "glow": "#FF7CC0", "kit": ["vial_pack", "frill_collar"]}
+}

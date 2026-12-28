@@ -1211,6 +1211,13 @@ func run(m: Node) -> void:
 	idc.take_damage(1.0, 0.0, null)
 	check(grazed and night_ok and slept and idc.idle_action == "", "idle life: grazing lowers the head, sleepers lie down with eyes shut at night, a hit wakes them")
 	idc.queue_free()
+	# M19 guild outfits on the envoys
+	var of_min := 999
+	var of_cols := {}
+	for onpc in main.npcs:
+		of_min = mini(of_min, int(onpc.body.outfit_parts))
+		of_cols[(onpc.body._mats["cloak"] as StandardMaterial3D).albedo_color.to_html()] = true
+	check(main.npcs.size() == 10 and of_min >= 2 and of_cols.size() == 10, "each guild envoy wears its guild outfit (>= %d kit parts, 10 distinct cloaks)" % of_min)
 	# M19 skins
 	var skc := Creature.new()
 	skc.setup("ember_drake", 3)

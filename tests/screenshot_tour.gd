@@ -367,6 +367,42 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# M19 guild outfits: all ten in two rows.
+	if only.split(",").has("outfits"):
+		var oc: Vector3 = Vector3(-14, 0, 112)
+		oc.y = GameData.height(oc.x, oc.z) + 1.0
+		main.streamer.ensure_loaded(oc)
+		p.global_position = oc
+		p._yaw = 0.0
+		p._pitch = -0.08
+		p.spring.spring_length = 2.5
+		var outs: Dictionary = GameData._load("outfits.json")
+		var rigs: Array = []
+		var k := 0
+		for gid in outs:
+			if gid.begins_with("_"):
+				continue
+			var rig: Node3D = preload("res://scripts/player/riftwalker_body.gd").new()
+			main.add_child(rig)
+			rig.build(Color(0.5, 0.5, 0.5))
+			rig.dress(outs[gid])
+			var ox: float = oc.x + (float(k % 5) - 2.0) * 1.1
+			var oz: float = oc.z - 4.5 - float(k / 5) * 1.8
+			rig.global_position = Vector3(ox, GameData.height(ox, oz), oz)
+			rig.rotation.y = 0.35
+			rigs.append(rig)
+			k += 1
+		p.visible = false
+		for i in 30:
+			for rig in rigs:
+				rig.animate(1.0 / 30.0, 0.0, true)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("outfits.png"))
+		print("saved outfits")
+		p.visible = true
+		p.spring.spring_length = 6.0
+		for rig in rigs:
+			rig.queue_free()
 	# M19 skins line-up.
 	if only.split(",").has("skins"):
 		var kc: Vector3 = Vector3(-14, 0, 112)
