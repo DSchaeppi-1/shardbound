@@ -386,7 +386,7 @@ func toggle_panel(mode: String) -> void:
 # ------------------------------------------------------------------ settings
 
 const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "jump", "sprint", "descend",
-	"interact", "ability_q", "ability_f", "summon", "artifact_cycle", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload",
+	"interact", "ability_q", "ability_f", "summon", "artifact_cycle", "dodge", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload",
 	"build_mode", "build_rotate", "build_tier", "craft_menu", "quest_log", "settings_menu", "coop_menu", "save", "load"]
 var rebinding := ""          # action waiting for a key press ("" = none)
 

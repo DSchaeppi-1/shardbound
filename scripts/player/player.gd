@@ -153,13 +153,18 @@ func _physics_process(dt: float) -> void:
 		speed *= 0.45
 	velocity.x = dir.x * speed + shove.x
 	velocity.z = dir.z * speed + shove.z
+	invuln = maxf(0.0, invuln - dt)
+	if _dodge_t > 0.0:
+		_dodge_t -= dt
+		velocity.x = _dodge_dir.x * DODGE_SPEED
+		velocity.z = _dodge_dir.z * DODGE_SPEED
 	shove = shove.move_toward(Vector3.ZERO, 28.0 * dt)
 	if is_on_floor():
 		if Input.is_action_just_pressed("jump") and not heavy:
 			velocity.y = JUMP
 	else:
 		velocity.y -= GRAVITY * dt
-	if dir != Vector3.ZERO:
+	if dir != Vector3.ZERO and _dodge_t <= 0.0:
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), dt * 12.0)
 	var fall_speed := -velocity.y
 	var was_floor := is_on_floor()
@@ -343,6 +348,8 @@ func _process(_dt: float) -> void:
 		cast_f()
 	if Input.is_action_just_pressed("artifact_cycle"):
 		GameState.cycle_artifact()
+	if Input.is_action_just_pressed("dodge"):
+		dodge()
 	if Input.is_action_just_pressed("summon"):
 		summon()
 	if Input.is_action_just_pressed("eat"):
@@ -554,6 +561,31 @@ func _nearest_tame(r: float) -> Creature:
 
 
 var no_mana_count := 0
+const DODGE_COST := 20.0
+const DODGE_SPEED := 13.0
+var invuln := 0.0          # dodge i-frames left
+var dodged := 0            # hits avoided (tests)
+var _dodge_t := 0.0
+var _dodge_dir := Vector3.ZERO
+
+
+## Alt: a quick forward roll with brief invulnerability (costs stamina).
+func dodge() -> bool:
+	if riding or _dodge_t > 0.0 or GameState.stamina < DODGE_COST:
+		return false
+	GameState.stamina -= DODGE_COST
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var dir := (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y)).normalized()
+	if dir == Vector3.ZERO:
+		dir = Vector3(sin(model.rotation.y), 0, cos(model.rotation.y))
+	_dodge_dir = dir
+	model.rotation.y = atan2(dir.x, dir.z)
+	_dodge_t = 0.42
+	invuln = 0.3
+	if body:
+		body.roll()
+	Sound.play("step_grass", global_position, 0.8, -4.0)
+	return true
 
 
 ## Z: call a spirit of the land's element (scripts/magic/summoning.gd).
@@ -623,6 +655,11 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 	if riding and is_instance_valid(riding):
 		riding.take_damage(amount, 0.0, attacker)
 		return
+	if invuln > 0.0:
+		dodged += 1
+		return    # rolled clear
+	if body:
+		body.hurt(clampf(amount / 30.0, 0.3, 1.0))
 	GameState.health -= amount
 	FX.add_shake(clampf(amount / 40.0, 0.1, 1.0))
 	FX.damage_number(global_position + Vector3.UP * 2.3, amount, "hurt")
