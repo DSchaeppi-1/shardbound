@@ -259,8 +259,19 @@ func _restore_world(save: Dictionary) -> void:
 		GameState.tames.append(cr)
 
 
+var day_count := 0                 # whole days passed (moon phase)
+
+
+## 0 new .. 0.5 full .. 1, an 8-day cycle that starts at full moon.
+func moon_phase() -> float:
+	return fposmod(0.5 + (float(day_count) + time_of_day) / 8.0, 1.0)
+
+
 func _process(dt: float) -> void:
+	var tod_prev := time_of_day
 	time_of_day = fposmod(time_of_day + dt / DAY_LENGTH, 1.0)
+	if time_of_day < tod_prev:
+		day_count += 1
 	if title_cam:
 		_title_t += dt
 		_place_title_cam()
@@ -468,8 +479,12 @@ func _update_sun() -> void:
 	env.volumetric_fog_albedo = vol_tint.lerp(Color(0.25, 0.28, 0.4), 1.0 - day)
 	# Moonlight: a cool, dim key light at night instead of a near-black sun.
 	var moon := clampf(1.0 - day * 4.0, 0.0, 1.0)
+	var moon_lum := 0.5 - 0.5 * cos(moon_phase() * TAU)
 	sun.light_color = sun.light_color.lerp(Color(0.5, 0.62, 1.0), moon)
-	sun.light_energy = maxf(sun.light_energy, 0.32 * moon)
+	sun.light_energy = maxf(sun.light_energy, 0.32 * moon * (0.45 + 0.55 * moon_lum))   # dark nights at new moon
+	if sky_mat:
+		sky_mat.set_shader_parameter("moon", moon)
+		sky_mat.set_shader_parameter("moon_phase", moon_phase())
 	_night_lights(1.0 - day)
 	if streamer and streamer.get("_shaft_mat"):
 		var sm: ShaderMaterial = streamer._shaft_mat

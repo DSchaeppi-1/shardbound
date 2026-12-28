@@ -1989,6 +1989,21 @@ func run(m: Node) -> void:
 	GameState.mana = GameState.max_mana()
 
 	check(main.streamer.shafts_built > 0 and main.streamer.shaft_material().shader != null, "jungle chunks get sun-shaft cards (%d chunks)" % main.streamer.shafts_built)
+	# Moon phases
+	var mp_keep: Array = [main.day_count, main.time_of_day]
+	main.day_count = 0
+	main.time_of_day = 0.0
+	var mp_full: float = main.moon_phase()
+	main.day_count = 4
+	var mp_new: float = main.moon_phase()
+	main._update_sun()
+	var mp_sky: bool = float(main.sky_mat.get_shader_parameter("moon")) > 0.9 and absf(float(main.sky_mat.get_shader_parameter("moon_phase")) - mp_new) < 0.01
+	var dark_new: float = main.sun.light_energy
+	main.day_count = 0
+	main._update_sun()
+	check(absf(mp_full - 0.5) < 0.01 and mp_new < 0.01 and mp_sky and main.sun.light_energy > dark_new * 1.5 and main.sky_mat.shader.code.contains("moon_phase"), "moon disc with an 8-day phase cycle; new-moon nights are darker (%.2f vs %.2f)" % [dark_new, main.sun.light_energy])
+	main.day_count = mp_keep[0]
+	main.time_of_day = mp_keep[1]
 	# World map
 	main.hud.toggle_world_map()
 	var wm: Control = main.hud.world_map

@@ -15,6 +15,11 @@ uniform vec3 ground_color : source_color = vec3(0.28, 0.27, 0.25);
 uniform float cloud_cover = 0.45;
 uniform float cloud_speed = 0.004;
 uniform float overcast : hint_range(0.0, 1.0) = 0.0;   // weather: grey sky, heavy clouds
+// Night: LIGHT0 is the moon (main.gd mirrors it above the horizon). moon = how
+// much of the night it is (0 day .. 1), moon_phase 0 new .. 0.5 full .. 1.
+uniform float moon = 0.0;
+uniform float moon_phase = 0.5;
+uniform float moon_size = 0.028;     // angular radius (rad)
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -52,8 +57,28 @@ void sky() {
 	if (LIGHT0_ENABLED) {
 		float disc = smoothstep(0.99955, 0.99985, sun_dot);
 		vec3 sc = LIGHT0_COLOR;
-		col += sc * disc * 30.0;
-		col += sc * (pow(sun_dot, 300.0) * 1.6 + pow(sun_dot, 24.0) * 0.35 + pow(sun_dot, 4.0) * 0.12 * day) * (1.0 - overcast * 0.7);
+		float sunk = 1.0 - moon;
+		col += sc * disc * 30.0 * sunk;
+		col += sc * (pow(sun_dot, 300.0) * 1.6 + pow(sun_dot, 24.0) * 0.35 + pow(sun_dot, 4.0) * 0.12 * day) * (1.0 - overcast * 0.7) * sunk;
+		if (moon > 0.0) {
+			// Moon disc: a lit sphere seen face-on, the terminator set by the phase.
+			vec3 t = normalize(cross(sun_dir, vec3(0.0, 1.0, 0.0)) + vec3(1e-4, 0.0, 0.0));
+			vec3 b = cross(t, sun_dir);
+			vec2 lp = vec2(dot(d, t), dot(d, b)) / moon_size;
+			float r2 = dot(lp, lp);
+			float lum = 0.5 - 0.5 * cos(moon_phase * 6.2831);          // 0 new .. 1 full
+			if (dot(d, sun_dir) > 0.0 && r2 < 1.0) {
+				vec3 n = vec3(lp, sqrt(1.0 - r2));
+				vec3 sl = vec3(sin(moon_phase * 6.2831), 0.0, -cos(moon_phase * 6.2831));
+				float lit = smoothstep(-0.04, 0.12, dot(n, sl));
+				float maria = 0.72 + 0.28 * smoothstep(0.35, 0.7, noise(lp * 2.6 + 3.0) * 0.6 + noise(lp * 6.0) * 0.4);
+				vec3 mc = vec3(0.92, 0.94, 1.0) * maria;
+				float edge = smoothstep(1.0, 0.92, r2);
+				col = mix(col, mc * (lit * 1.6 + 0.035), edge * moon * (1.0 - overcast * 0.85));
+			}
+			// Soft halo, brighter near full.
+			col += vec3(0.55, 0.62, 0.8) * (pow(sun_dot, 900.0) * 0.5 + pow(sun_dot, 60.0) * 0.09) * moon * (0.25 + 0.75 * lum) * (1.0 - overcast * 0.8);
+		}
 	}
 
 	// Clouds on a dome projection, lit toward the sun, darker bellies.
