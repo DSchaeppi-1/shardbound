@@ -468,6 +468,7 @@ func _update_sun() -> void:
 		sm.set_shader_parameter("sun_dir", -sun.global_transform.basis.z)
 		var oc0: float = weather.overcast() if weather else 0.0
 		sm.set_shader_parameter("strength", smoothstep(0.1, 0.5, day) * (1.0 - oc0) * (0.0 if player and player.in_undercroft else 1.0))
+	Sound.set_night(smoothstep(0.35, 0.0, day) * (1.0 - 0.6 * (weather.overcast() if weather else 0.0)))
 	if streamer and streamer.get("_fluid_mats") != null:
 		var cl: float = smoothstep(0.08, 0.45, day) * (1.0 - 0.7 * (weather.overcast() if weather else 0.0))
 		for fm in streamer._fluid_mats.values():

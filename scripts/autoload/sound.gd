@@ -14,6 +14,9 @@ const POOL := 16
 
 var streams: Dictionary = {}      # name -> AudioStream
 var ambience_name := ""
+var night_level := 0.0
+var night_name := ""              # current night loop stream key ("" = silent)
+var _night: AudioStreamPlayer
 var _rng := RandomNumberGenerator.new()
 var _pool: Array = []
 var _pool_i := 0
@@ -370,6 +373,31 @@ func set_rain(v: float) -> void:
 	_rain.volume_db = linear_to_db(rain_level) - 2.0
 
 
+## Night layer: 0 (day) .. 1 (deep night); its loop follows the district.
+func set_night(v: float) -> void:
+	night_level = clampf(v, 0.0, 1.0)
+	var key := "night_" + ambience_name.trim_prefix("amb_")
+	if not streams.has(key):
+		key = ""
+	if _night == null:
+		_night = AudioStreamPlayer.new()
+		_night.bus = "Ambience"
+		_night.volume_db = -80.0
+		add_child(_night)
+	if key == "" or night_level <= 0.02:
+		if _night.playing:
+			_night.stop()
+		night_name = ""
+		return
+	if night_name != key:
+		night_name = key
+		_night.stream = streams[key]
+		_night.play()
+	elif not _night.playing:
+		_night.play()
+	_night.volume_db = linear_to_db(night_level) - 4.0
+
+
 func set_ambience(biome: String) -> void:
 	var n := "amb_" + biome
 	if not streams.has(n):
@@ -377,6 +405,8 @@ func set_ambience(biome: String) -> void:
 	if n == ambience_name:
 		return
 	ambience_name = n
+	if night_level > 0.02:
+		set_night(night_level)   # swap the night loop with the district
 	var old: AudioStreamPlayer = _amb[_amb_i]
 	_amb_i = 1 - _amb_i
 	var new: AudioStreamPlayer = _amb[_amb_i]
@@ -419,6 +449,8 @@ func _build_all() -> void:
 	streams["land"] = _wav(_mix(_tone(0.2, 70.0, 18.0, "sine"), _env_noise(0.18, 20.0, 0.5, 700.0)), false)
 	for biome in ["plaza", "city", "jungle", "swamp", "volcanic", "undercroft"]:
 		streams["amb_" + biome] = _wav(_ambience(biome, 6.0), true)
+	for biome in ["plaza", "city", "jungle", "swamp", "volcanic"]:
+		streams["night_" + biome] = _wav(_night_layer(biome, 5.0), true)
 	_load_overrides()
 
 
@@ -585,6 +617,56 @@ func _ambience(biome: String, dur: float) -> PackedFloat32Array:
 		"undercroft":
 			for k in 7:
 				_stamp(out, _tone(0.3, _rng.randf_range(1800.0, 2600.0), 18.0, "sine"), _rng.randf_range(0.0, dur - 0.35), 0.25)   # drips
+	var xf := int(0.25 * RATE)
+	for i in xf:
+		var w := float(i) / xf
+		out[i] = out[i] * w + out[n - xf + i] * (1.0 - w)
+	out.resize(n - xf)
+	return out
+
+
+## Night loops: crickets everywhere but the lava fields, plus per-district
+## voices - tree frogs + katydids (jungle), a croaking chorus (swamp), ember
+## crackle and a deep vent rumble (volcanic), a far owl (plaza / city).
+func _night_layer(biome: String, dur: float) -> PackedFloat32Array:
+	var n := int(dur * RATE)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	if biome != "volcanic":
+		var voices := 3 if biome == "jungle" or biome == "swamp" else 2
+		for v in voices:
+			var f := _rng.randf_range(3800.0, 5200.0)
+			var pulse := _rng.randf_range(24.0, 34.0)      # wing strokes per second
+			var chirp := _rng.randf_range(1.2, 2.4)         # chirp groups per second
+			var ph := _rng.randf()
+			var g := 0.05 if biome == "city" else 0.08
+			for i in n:
+				var t := float(i) / RATE
+				var grp := maxf(0.0, sin(TAU * (chirp * t + ph)))
+				var stroke := maxf(0.0, sin(TAU * pulse * t))
+				out[i] += sin(TAU * f * t) * stroke * stroke * grp * g
+	match biome:
+		"jungle":
+			for k in 14:
+				_stamp(out, _chirps(0.18, _rng.randf_range(1400.0, 2200.0), 2), _rng.randf_range(0.0, dur - 0.25), 0.22)   # tree frogs
+			for i in n:
+				var t := float(i) / RATE
+				out[i] += sin(TAU * 6500.0 * t) * maxf(0.0, sin(TAU * 3.0 * t)) * 0.025   # katydid buzz
+		"swamp":
+			for k in 26:
+				var f0 := _rng.randf_range(90.0, 170.0)
+				_stamp(out, _mix(_tone(0.22, f0, 11.0, "square"), _tone(0.22, f0 * 1.5, 14.0, "tri")), _rng.randf_range(0.0, dur - 0.25), 0.16)
+		"volcanic":
+			var y := 0.0
+			for i in n:
+				var t := float(i) / RATE
+				y += 0.002 * (_rng.randf_range(-1.0, 1.0) - y)
+				out[i] += y * 7.0 + sin(TAU * 31.0 * t) * 0.03
+			for k in 90:
+				_stamp(out, _env_noise(0.015, 260.0, 0.5, 7000.0), _rng.randf_range(0.0, dur - 0.03), _rng.randf_range(0.08, 0.3))   # ember pops
+		"plaza", "city":
+			_stamp(out, _hoot(0.6, 300.0), _rng.randf_range(0.5, dur - 1.6), 0.12)
+			_stamp(out, _hoot(0.6, 300.0), _rng.randf_range(0.5, dur - 1.6), 0.09)
 	var xf := int(0.25 * RATE)
 	for i in xf:
 		var w := float(i) / xf
