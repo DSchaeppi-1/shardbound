@@ -151,12 +151,16 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p._yaw = 0.0
 		p._pitch = -0.1
 		p.spring.spring_length = 5.0
+		p.visible = false
 		for i in 40:
 			for c in crow:
+				if i == 33:
+					c.body.bite()
 				c.body.animate(1.0 / 60.0, 0.6, false, false)
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("creature_closeup.png"))
 		print("saved creature_closeup")
+		p.visible = true
 		for c in crow:
 			c.queue_free()
 	# Volcanic vent close-up (cinder cone, glowing crater, smoke column).

@@ -115,11 +115,94 @@ func _leg(pos: Vector3, length: float, r: float) -> Node3D:
 	_part(_capsule(r * 0.9, upper + r * 0.5), _mat, Vector3(0, -upper * 0.5, 0), knee)
 	var foot := _part(_sphere(r * 1.25), _accent, Vector3(0, -upper, 0.06), knee)
 	foot.scale = Vector3(1.0, 0.7, 1.35)
+	if body_type != "insect":
+		for cx in [-0.6, 0.0, 0.6]:
+			var claw := _part(_cone(r * 0.28, r * 0.9), _claw_material(), Vector3(cx * r, -upper - r * 0.55, 0.06 + r * 1.45), knee)
+			claw.rotation.x = PI / 2 + 0.35
 	pivot.set_meta("rest_len", length)
 	pivot.set_meta("foot", foot)
 	pivot.set_meta("knee", knee)
 	legs.append(pivot)
 	return pivot
+
+
+var _claw_mat: StandardMaterial3D = null
+var jaw: Node3D = null
+var bite_t := 0.0
+var tail_segs: Array = []
+
+
+func _claw_material() -> StandardMaterial3D:
+	if _claw_mat == null:
+		_claw_mat = StandardMaterial3D.new()
+		_claw_mat.albedo_color = Color(0.12, 0.1, 0.09)
+		_claw_mat.roughness = 0.35
+	return _claw_mat
+
+
+static func _cone(r: float, h: float) -> CylinderMesh:
+	var c := CylinderMesh.new()
+	c.top_radius = 0.0
+	c.bottom_radius = r
+	c.height = h
+	c.radial_segments = 6
+	c.rings = 1
+	return c
+
+
+## Hinged lower jaw with a row of teeth; opens on bite().
+func _jaw(head_node: Node3D, at: Vector3, length: float, r: float) -> void:
+	jaw = Node3D.new()
+	jaw.name = "Jaw"
+	jaw.position = at
+	head_node.add_child(jaw)
+	_part(_capsule(r, length), _mat, Vector3(0, 0, length * 0.45), jaw).rotation.x = PI / 2
+	var tooth_mat := _eye_material_white()
+	for k in 4:
+		for side in [-1.0, 1.0]:
+			var t := _part(_cone(r * 0.22, r * 0.7), tooth_mat, Vector3(side * r * 0.62, r * 0.75, length * (0.25 + k * 0.17)), jaw)
+			t.rotation.x = 0.0
+	for k in 3:
+		for side in [-1.0, 1.0]:
+			var ut := _part(_cone(r * 0.2, r * 0.6), tooth_mat, Vector3(side * r * 0.62, -r * 0.35, length * (0.32 + k * 0.17)), head_node)
+			ut.position += at
+			ut.rotation.x = PI
+
+
+func _eye_material_white() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.95, 0.92, 0.82)
+	m.roughness = 0.3
+	return m
+
+
+## Open the jaw for a bite / roar.
+func bite() -> void:
+	bite_t = 0.35
+
+
+## Chain two tapering segments onto the tail so its sway ripples to the tip.
+func _segment_tail(length: float, r: float) -> void:
+	var parent: Node3D = tail
+	var seg_len := length * 0.62
+	var rr := r
+	var at := Vector3(0, -length * 0.45, 0)
+	for k in 2:
+		rr *= 0.72
+		var pv := Node3D.new()
+		pv.name = "TailSeg%d" % k
+		pv.position = at
+		parent.add_child(pv)
+		_part(_sphere(rr * 1.05), _mat, Vector3.ZERO, pv)
+		_part(_capsule(rr, seg_len), _mat, Vector3(0, -seg_len * 0.45, 0), pv)
+		tail_segs.append(pv)
+		parent = pv
+		at = Vector3(0, -seg_len * 0.85, 0)
+		seg_len *= 0.85
+
+
+func tail_tip() -> Node3D:
+	return tail_segs[tail_segs.size() - 1] if not tail_segs.is_empty() else tail
 
 
 var _eye_mat: StandardMaterial3D = null
@@ -155,7 +238,8 @@ func _build_quad() -> void:
 	add_child(head)
 	var skull := _part(_sphere(0.32), _mat, Vector3.ZERO, head)
 	skull.scale = Vector3(0.95, 0.9, 1.1)
-	_part(_capsule(0.15, 0.5), _mat, Vector3(0, -0.07, 0.3), head).rotation.x = PI / 2   # snout
+	_part(_capsule(0.15, 0.5), _mat, Vector3(0, -0.02, 0.3), head).rotation.x = PI / 2   # snout
+	_jaw(head, Vector3(0, -0.14, 0.1), 0.42, 0.11)
 	_part(_sphere(0.09), _accent, Vector3(0, -0.04, 0.55), head)                         # nose
 	_eye(head, Vector3(0.17, 0.1, 0.2), 0.075)
 	_eye(head, Vector3(-0.17, 0.1, 0.2), 0.075)
@@ -164,8 +248,9 @@ func _build_quad() -> void:
 		var sp := PrismMesh.new()
 		sp.size = Vector3(0.05, 0.3, 0.25)
 		_part(sp, _accent, Vector3(0, 1.48, 0.5 - i * 0.33))
-	tail = _part(_capsule(0.12, 0.9), _mat, Vector3(0, 1.0, -1.1))
+	tail = _part(_capsule(0.16, 0.9), _mat, Vector3(0, 1.0, -1.1))
 	tail.rotation.x = PI / 2.6
+	_segment_tail(0.9, 0.16)
 	for x in [-0.3, 0.3]:
 		for z in [0.55, -0.55]:
 			_leg(Vector3(x, 0.85, z), 0.85, 0.12)
@@ -180,11 +265,13 @@ func _build_biped() -> void:
 	head.position = Vector3(0, 2.1, 0.45)
 	add_child(head)
 	_part(_sphere(0.28), _mat, Vector3.ZERO, head)
-	_part(_capsule(0.12, 0.45), _mat, Vector3(0, -0.06, 0.25), head).rotation.x = PI / 2
+	_part(_capsule(0.12, 0.45), _mat, Vector3(0, -0.02, 0.25), head).rotation.x = PI / 2
+	_jaw(head, Vector3(0, -0.12, 0.08), 0.36, 0.09)
 	_eye(head, Vector3(0.14, 0.09, 0.18), 0.065)
 	_eye(head, Vector3(-0.14, 0.09, 0.18), 0.065)
-	tail = _part(_capsule(0.14, 1.3), _mat, Vector3(0, 1.3, -0.8))
+	tail = _part(_capsule(0.18, 1.3), _mat, Vector3(0, 1.3, -0.8))
 	tail.rotation.x = PI / 2.4
+	_segment_tail(1.3, 0.18)
 	for x in [-0.25, 0.25]:
 		_leg(Vector3(x, 1.1, 0.0), 1.1, 0.14)
 	for x in [-0.35, 0.35]:
@@ -360,6 +447,12 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 	if tail:
 		tail.rotation.y = _tail_base.y + sin(_phase * 0.8 + 1.0) * lerpf(0.12, 0.35, speed01)
 		tail.rotation.x = _tail_base.x + b * 0.04
+		for k in tail_segs.size():
+			(tail_segs[k] as Node3D).rotation.z = sin(_phase * 0.8 + 1.0 - (k + 1) * 0.9) * lerpf(0.18, 0.4, speed01)
+	if jaw:
+		bite_t = maxf(0.0, bite_t - dt)
+		var open := (0.55 * sin(clampf(bite_t / 0.35, 0.0, 1.0) * PI)) + maxf(0.0, b) * 0.04
+		jaw.rotation.x = lerpf(jaw.rotation.x, open, clampf(dt * 20.0, 0.0, 1.0))
 
 
 ## Death: swap every part to the dissolve shader (keeping its colour) and burn it away.
@@ -428,7 +521,7 @@ func add_extras(list: Array) -> int:
 					_part(sm, _accent, Vector3(0, (torso.position.y if torso else 1.0) + 0.42 - i * 0.03, 0.55 - i * 0.22))
 			"tail_club":
 				if tail:
-					_part(_sphere(0.24), _accent, Vector3(0, -0.5, 0), tail)
+					_part(_sphere(0.24), _accent, Vector3(0, -0.45, 0), tail_tip())
 				else:
 					ok = false
 			"tail_spikes":
