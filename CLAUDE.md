@@ -9,6 +9,7 @@ commit before a session ends (or tokens run out).
 - Screenshots: `xvfb-run -a godot --path . --rendering-driver opengl3 -- --shots docs/screenshots`
 - All content is data-driven in `data/*.json`; prefer adding data over code.
 - Names are ORIGINAL (no Magic: The Gathering names, characters or art) — keep it that way.
+- The owner's `ravnica-art-library` (and any MTG lore repo) is mood reference only: broad palette / material / silhouette / place feel. Never copy its art, names, character designs, card text or lore text into the game (see M19 in PROGRESS.md).
 - Optional addons (Terrain3D, Effekseer, Voxel Tools) must stay optional: guard with `ClassDB.class_exists`.
 - Keep commits small; one milestone task per commit; push after each.
 - No Godot in a fresh container? `curl -sL -o g.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip && unzip g.zip` (into the scratchpad, never the repo).
