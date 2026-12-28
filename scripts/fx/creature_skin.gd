@@ -3,7 +3,8 @@ extends RefCounted
 ##   {"pattern": "stripes", "base": [r,g,b], "marking": [r,g,b], "glow": [r,g,b],
 ##    "glow_energy": 1.5, "scale": 1.0, "coverage": 0.5, "wet": 0.0}
 ## pattern: stripes | rosettes | bands | plates | mottled | cracks | veins | filigree
-## `glow` lights the markings themselves (cracks, veins, glowing spots).
+## `glow` lights the markings themselves (cracks, veins, glowing spots) - use it on
+## sparse patterns only; on mottled / bands it would light half the body.
 ## Textures are small (128 px), seamless, cached per spec and mapped triplanar in
 ## object space by the material that surface_detail already set up, so flashes,
 ## dissolves, fur and tints keep working. Original patterns, made in code.
