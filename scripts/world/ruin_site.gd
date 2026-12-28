@@ -112,6 +112,7 @@ func interact(_player: Node) -> void:
 		return
 	read = true
 	GameState.lore_read.append(shard_index)
+	GameState.notify("remember", "shard")
 	_shard.visible = false
 	GameState.gain_xp(150)
 	GameState.mana = minf(GameState.max_mana(), GameState.mana + 30.0)

@@ -40,6 +40,7 @@ static func summon(player: Node3D) -> Creature:
 	FX.play("nature_nova" if el == "verdance" else ("meteor" if el == "ember" else ("shadow_nova" if el == "gloom" else "mind_nova")), at, 1.2)
 	Sound.play("cast", at)
 	Events.say("A %s answers your call" % c.display_name())
+	GameState.notify("summon", el)
 	return c
 
 

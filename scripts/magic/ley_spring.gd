@@ -136,6 +136,7 @@ func interact(_player: Node) -> void:
 	GameState.mana = GameState.max_mana()
 	var att := minf(1.0, float(GameState.attunement.get(element, 0.0)) + ATTUNE_STEP)
 	GameState.attunement[element] = att
+	GameState.notify("channel", element)
 	FX.play("nature_nova" if element == "verdance" else ("fire_bolt" if element == "ember" else ("shadow_nova" if element == "gloom" else "mind_nova")), global_position + Vector3.UP, 1.5)
 	Sound.play("chime", global_position)
 	Events.say("You channel the %s: mana surges. %s attunement %d%%" % [display_name(), GameData.mana_cfg.get("elements", {}).get(element, {}).get("name", element), int(att * 100.0)])
