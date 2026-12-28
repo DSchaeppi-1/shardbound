@@ -2105,6 +2105,13 @@ func run(m: Node) -> void:
 	p.global_position += Vector3(12, 0, 0)
 	check(tg_wound and tg_missed and tg.windup_time() > 0.3, "creature attacks wind up (rear + eye glint, %.2f s) before landing; stepping away makes them whiff" % tg.windup_time())
 	tg.queue_free()
+	# M19 district looks
+	var dl_g: Dictionary = GameData.guilds[7]     # Veilmind
+	main._on_district(dl_g)
+	await get_tree().create_timer(3.3).timeout
+	var dl_tint: Color = main.sun_tint
+	main._on_district({})
+	check(dl_g["id"] == "veilmind" and dl_tint.b > dl_tint.r + 0.1 and main.lighting.get("guilds", {}).size() == 10, "each district has its own light: Veilmind's sun turns cold blue (%s)" % str(dl_tint))
 	# M19 guild spells
 	var gs_rep: Dictionary = GameState.reputation.duplicate()
 	GameState.reputation = {}

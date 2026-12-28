@@ -470,7 +470,7 @@ func _update_sun() -> void:
 	sun.rotation = Vector3(-absf(sin(angle)) * PI * 0.5 * 0.9 - 0.06, 0.6, 0)
 	var day := clampf(sin(angle) * 1.5 + 0.2, 0.0, 1.0)
 	sun.light_energy = lerpf(0.05, 2.1, day)
-	sun.light_color = Color(1.0, 0.62, 0.38).lerp(Color(1.0, 0.94, 0.84), day)
+	sun.light_color = Color(1.0, 0.62, 0.38).lerp(Color(1.0, 0.94, 0.84), day) * sun_tint
 	env.ambient_light_energy = lerpf(0.3, 0.55, day)
 	env.background_energy_multiplier = lerpf(0.35, 1.0, day)
 	if sky_mat:
@@ -527,6 +527,8 @@ func _on_district(g: Dictionary) -> void:
 	var col := Color(0.7, 0.75, 0.85)
 	var prof := lighting_profile("plaza" if g.is_empty() else str(g.get("biome", "default")))
 	if not g.is_empty():
+		prof.merge(lighting.get("guilds", {}).get(str(g.get("id", "")), {}), true)   # M19 district look
+	if not g.is_empty():
 		var t: Array = g["tint"]
 		col = col.lerp(Color(t[0], t[1], t[2]), 0.5)
 	if prof.has("fog_color"):
@@ -541,6 +543,8 @@ func _on_district(g: Dictionary) -> void:
 	tw.tween_property(self, "sun_scale", float(prof.get("sun", 1.0)), 3.0)
 	tw.tween_property(env, "volumetric_fog_anisotropy", float(prof.get("anisotropy", 0.7)), 3.0)
 	tw.tween_property(env, "fog_sun_scatter", float(prof.get("sun_scatter", 0.25)), 3.0)
+	var st: Array = prof.get("sun_tint", [1.0, 1.0, 1.0])
+	tw.tween_property(self, "sun_tint", Color(st[0], st[1], st[2]), 3.0)
 	var vc: Array = prof.get("volumetric_color", [0.85, 0.88, 0.95])
 	tw.tween_property(self, "vol_tint", Color(vc[0], vc[1], vc[2]), 3.0)
 	if sky_mat:
@@ -571,6 +575,7 @@ func _setup_terrain_addons() -> void:
 var plaza: Node3D = null
 var sun_scale := 1.0                 # per-biome sun strength (lighting.json "sun"; the swamp is gloomy)
 var vol_tint := Color(0.85, 0.88, 0.95)
+var sun_tint := Color.WHITE           # per-district sun colour (lighting.json guilds.*.sun_tint)
 var citizens: Node3D = null
 var night_hunt: Node = null
 var far_terrain: MeshInstance3D = null
