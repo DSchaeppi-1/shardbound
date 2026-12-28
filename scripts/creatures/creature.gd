@@ -665,6 +665,7 @@ func _react(amount: float, attacker: Node) -> void:
 		away.y = 0.0
 		away = away.normalized() if away.length() > 0.01 else Vector3.ZERO
 	var size := float(def.get("size", 1.0))
+	_impact_fx(away, size)
 	if is_boss():
 		if _poise_t <= 0.0:
 			_poise = 0.0
@@ -689,6 +690,39 @@ func _react(amount: float, attacker: Node) -> void:
 		body.windup_t = 0.0
 		knock = away * float(cfg["knockback"]) / sqrt(maxf(size, 0.5))
 		staggers += 1
+
+
+## What a hit knocks off this creature: chitin sparks (insects), feather
+## puffs (flyers), scale chips in its own colour (the rest); `hit_fx` in
+## creatures.json overrides. No gore. Rate-limited to ~6 a second.
+func hit_material() -> String:
+	if def.has("hit_fx"):
+		return str(def["hit_fx"])
+	match str(def.get("body", "quad")):
+		"insect": return "sparks"
+		"flyer": return "feathers"
+	return "scales"
+
+
+var _impact_ms := 0
+
+
+func _impact_fx(away: Vector3, size: float) -> void:
+	var now := Time.get_ticks_msec()
+	if now - _impact_ms < 160:
+		return
+	_impact_ms = now
+	var at := global_position + Vector3.UP * size * 0.8 - away * size * 0.4
+	var col: Color = body._mat.albedo_color if body and body._mat else Color(0.5, 0.5, 0.5)
+	match hit_material():
+		"sparks":
+			FX.sparks(at, -away if away != Vector3.ZERO else Vector3.UP, clampf(size * 0.35, 0.3, 1.0))
+		"feathers":
+			FX.debris(at, "feathers", clampf(size * 0.6, 0.4, 2.0), 0.0, col.lightened(0.25))
+		"dust":
+			FX.debris(at, "chips", clampf(size * 0.5, 0.4, 2.0), 0.0, Color(0.6, 0.58, 0.54))
+		_:
+			FX.debris(at, "chips", clampf(size * 0.45, 0.4, 2.0), 0.0, col)
 
 
 # ------------------------------------------------------------------ spirits

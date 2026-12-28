@@ -582,6 +582,7 @@ func footprint(at: Vector3, yaw: float, side: float, size: float = 1.0) -> void:
 
 
 var debris_fired := 0
+var last_debris := ""
 var _leaf_tex: ImageTexture = null
 
 
@@ -606,16 +607,18 @@ func _leaf_texture() -> ImageTexture:
 
 ## Harvest debris: "leaves" flutter down slowly from a crown (green-to-autumn
 ## ramp), "chips" are stone flakes kicked out fast under gravity.
-func debris(where: Vector3, kind: String, scale: float = 1.0, radius: float = 0.0) -> void:
+func debris(where: Vector3, kind: String, scale: float = 1.0, radius: float = 0.0, tint: Color = Color(0, 0, 0, 0)) -> void:
 	var tree := get_tree()
 	if tree == null or tree.current_scene == null:
 		return
 	debris_fired += 1
-	var leaves := kind == "leaves"
+	last_debris = kind
+	var feathers := kind == "feathers"
+	var leaves := kind == "leaves" or feathers   # feathers flutter like leaves
 	var p := GPUParticles3D.new()
 	p.one_shot = true
-	p.amount = int((34 if leaves else 14) * clampf(scale, 0.5, 2.5))
-	p.lifetime = 2.6 if leaves else 0.8
+	p.amount = int((10 if feathers else (34 if leaves else 14)) * clampf(scale, 0.5, 2.5))
+	p.lifetime = 1.8 if feathers else (2.6 if leaves else 0.8)
 	p.explosiveness = 0.85 if leaves else 1.0
 	var m := ParticleProcessMaterial.new()
 	if leaves and radius > 0.0:
@@ -626,7 +629,7 @@ func debris(where: Vector3, kind: String, scale: float = 1.0, radius: float = 0.
 		m.emission_ring_height = 0.4
 	else:
 		m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
-		m.emission_sphere_radius = (1.6 if leaves else 0.3) * scale
+		m.emission_sphere_radius = (0.35 if feathers else (1.6 if leaves else 0.3)) * scale
 	m.direction = Vector3.UP
 	m.spread = 180.0 if leaves else 60.0
 	m.initial_velocity_min = 0.3 if leaves else 2.5
@@ -647,7 +650,10 @@ func debris(where: Vector3, kind: String, scale: float = 1.0, radius: float = 0.
 	m.scale_min = 0.6
 	m.scale_max = 1.3
 	var g := Gradient.new()
-	if leaves:
+	if tint.a > 0.0:
+		g.set_color(0, tint.darkened(0.15))
+		g.set_color(1, tint.lightened(0.35))
+	elif leaves:
 		g.set_color(0, Color(0.45, 0.75, 0.25))
 		g.set_color(1, Color(0.95, 0.75, 0.3))
 	else:
