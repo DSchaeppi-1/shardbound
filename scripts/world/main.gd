@@ -201,6 +201,8 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 		start = Vector3(pp[0], pp[1] + 1.0, pp[2])
 	streamer.ensure_loaded(start)
 	player.global_position = start
+	if not smoke:
+		hud.show_loading(start)
 	streamer.target = player
 	spawner.target = player
 	keeper.player = player

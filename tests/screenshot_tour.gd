@@ -320,6 +320,16 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# Loading card (held with a tiny time scale: it fades once chunks exist).
+	if only.split(",").has("loading"):
+		Engine.time_scale = 0.01
+		main.hud.show_loading(GameData.district_center(1, 320.0))
+		for i in 4:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("loading.png"))
+		print("saved loading")
+		Engine.time_scale = 1.0
+		main.hud.loading.visible = false
 	# Photo mode: free camera low beside the walker, shallow depth of field.
 	if only.split(",").has("photo"):
 		var phc: Vector3 = _dry(GameData.district_center(1, 320.0))

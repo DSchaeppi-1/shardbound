@@ -323,6 +323,111 @@ func fly_pickup(item_id: String, n: int, world_pos: Vector3, delay: float = 0.0)
 		box.queue_free())
 
 
+# ------------------------------------------------------------------ loading screen
+
+const LOADING_MIN := 1.2          # seconds the card stays up at least
+const LOADING_MAX := 10.0         # give up waiting on the streamer after this
+var loading: Control = null
+var loading_bar: ProgressBar
+var loading_tip: Label
+var loading_where := Vector3.ZERO
+var _loading_t := 0.0
+var _loading_fading := false
+
+
+## Full-screen card while the chunks around `where` stream in: district name
+## and theme, a random tip (data/tips.json), a progress bar. Fades out once
+## the area is built (or after LOADING_MAX).
+func show_loading(where: Vector3) -> void:
+	loading_where = where
+	_loading_t = 0.0
+	_loading_fading = false
+	if loading == null:
+		loading = Control.new()
+		loading.name = "LoadingScreen"
+		loading.set_anchors_preset(Control.PRESET_FULL_RECT)
+		loading.mouse_filter = Control.MOUSE_FILTER_STOP
+		loading.theme = UITheme.build()
+		add_child(loading)
+		var bg := ColorRect.new()
+		bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+		bg.color = Color(0.03, 0.035, 0.05)
+		loading.add_child(bg)
+		var glow := TextureRect.new()
+		glow.set_anchors_preset(Control.PRESET_FULL_RECT)
+		var gt := GradientTexture2D.new()
+		gt.fill = GradientTexture2D.FILL_RADIAL
+		gt.fill_from = Vector2(0.5, 0.45)
+		gt.fill_to = Vector2(1.1, 1.0)
+		var gg := Gradient.new()
+		gg.set_color(0, Color(0.22, 0.17, 0.08, 1.0))
+		gg.set_color(1, Color(0.0, 0.0, 0.0, 0.0))
+		gt.gradient = gg
+		glow.texture = gt
+		glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		loading.add_child(glow)
+		var col := VBoxContainer.new()
+		col.set_anchors_preset(Control.PRESET_CENTER)
+		col.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		col.grow_vertical = Control.GROW_DIRECTION_BOTH
+		col.custom_minimum_size = Vector2(720, 0)
+		col.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.add_theme_constant_override("separation", 14)
+		loading.add_child(col)
+		col.name = "Col"
+		var place := _label("", 40, Color(1, 0.88, 0.55))
+		place.name = "Place"
+		place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(place)
+		var theme_l := _label("", 18, Color(0.85, 0.84, 0.8))
+		theme_l.name = "Theme"
+		theme_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(theme_l)
+		var rule := ColorRect.new()
+		rule.color = Color(UITheme.ACCENT, 0.45)
+		rule.custom_minimum_size = Vector2(0, 1)
+		col.add_child(rule)
+		loading_tip = _label("", 16, Color(0.9, 0.9, 0.86))
+		loading_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		loading_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		loading_tip.custom_minimum_size = Vector2(720, 0)
+		col.add_child(loading_tip)
+		loading_bar = _bar(UITheme.ACCENT)
+		loading_bar.custom_minimum_size = Vector2(720, 8)
+		loading_bar.max_value = 1.0
+		col.add_child(loading_bar)
+	var g: Dictionary = GameData.guild_at(where.x, where.z)
+	(loading.get_node("Col/Place") as Label).text = "The Tenth Plaza" if g.is_empty() else str(g.get("name", ""))
+	(loading.get_node("Col/Theme") as Label).text = "Neutral ground, where all ten guilds meet" if g.is_empty() else str(g.get("theme", ""))
+	var tips: Array = GameData._load("tips.json").get("tips", [])
+	loading_tip.text = ("Tip: " + str(tips[randi() % tips.size()])) if not tips.is_empty() else ""
+	loading_bar.value = 0.0
+	loading.modulate.a = 1.0
+	loading.visible = true
+	move_child(loading, get_child_count() - 1)
+
+
+func loading_visible() -> bool:
+	return loading != null and loading.visible
+
+
+func _update_loading(dt: float) -> void:
+	if not loading_visible() or _loading_fading:
+		return
+	_loading_t += dt
+	var main := get_tree().current_scene
+	var prog := 1.0
+	if main and main.get("streamer") != null:
+		prog = main.streamer.load_progress(loading_where)
+	loading_bar.value = lerpf(loading_bar.value, prog, clampf(dt * 8.0, 0.0, 1.0))
+	if (prog >= 1.0 and _loading_t >= LOADING_MIN) or _loading_t >= LOADING_MAX:
+		_loading_fading = true
+		loading_bar.value = 1.0
+		var tw := loading.create_tween()
+		tw.tween_property(loading, "modulate:a", 0.0, 0.6)
+		tw.tween_callback(func() -> void: loading.visible = false)
+
+
 ## Refresh the E prompt ~8x a second (the target scan walks two groups).
 func _update_prompt(dt: float) -> void:
 	if prompt_box == null:
@@ -350,6 +455,7 @@ func _process(dt: float) -> void:
 	bars["health"].value = GameState.health
 	_update_trail(dt)
 	_update_prompt(dt)
+	_update_loading(dt)
 	bars["food"].value = GameState.food
 	bars["mana"].max_value = GameState.max_mana()
 	bars["mana"].value = GameState.mana
