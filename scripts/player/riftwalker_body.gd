@@ -39,11 +39,16 @@ var _mats: Dictionary = {}
 
 ## Build the rig in the given cloak colour.
 func build(cloak_color: Color) -> void:
-	_mats["cloak"] = _mat(cloak_color)
+	_mats["cloak"] = _mat(cloak_color.darkened(0.18))
 	_mats["trim"] = _mat(cloak_color.darkened(0.45))
 	_mats["skin"] = _mat(Color(0.85, 0.7, 0.58))
 	_mats["leather"] = _mat(Color(0.28, 0.2, 0.14))
 	_mats["metal"] = _mat(Color(0.62, 0.64, 0.68), 0.7, 0.35)
+	var SD := preload("res://scripts/fx/surface_detail.gd")
+	SD.apply(_mats["cloak"], "fabric", 6.0)
+	SD.apply(_mats["trim"], "fabric", 6.0)
+	SD.apply(_mats["skin"], "skin", 4.0)
+	SD.apply(_mats["leather"], "leather", 4.0)
 	_mats["wood"] = _mat(Color(0.45, 0.31, 0.18))
 	var glow := _mat(cloak_color.lightened(0.3))
 	glow.emission_enabled = true
