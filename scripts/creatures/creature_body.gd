@@ -710,6 +710,25 @@ func add_extras(list: Array) -> int:
 				fm.height = 0.04
 				var f := _part(fm, _accent, Vector3(0, 0.12, -0.2), head) if head else null
 				if f: f.rotation.x = PI / 2 - 0.35
+			"shell":   # M19: domed carapace over the back (tortoise-like); wears the skin
+				var ty: float = torso.position.y if torso else 1.0
+				var sh := _part(_sphere(0.8), _mat, Vector3(0, ty + 0.12, 0))
+				sh.scale = Vector3(0.95, 0.62, 1.2)
+				var rim := MeshInstance3D.new()
+				var rt := TorusMesh.new()
+				rt.inner_radius = 0.7
+				rt.outer_radius = 0.82
+				rim.mesh = rt
+				rim.material_override = _accent
+				rim.position = Vector3(0, ty - 0.12, 0)
+				rim.scale = Vector3(1.0, 0.6, 1.25)
+				add_child(rim)
+			"fungal_caps":   # M19: shelf mushrooms growing from the back
+				var fy: float = torso.position.y if torso else 1.0
+				for i in 4:
+					var cap := _part(_sphere(0.2 - i * 0.03), _accent, Vector3((0.12 if i % 2 == 0 else -0.14), fy + 0.36 - i * 0.02, 0.45 - i * 0.3))
+					cap.scale = Vector3(1.0, 0.32, 1.0)
+					_part(_capsule(0.04, 0.16), _accent, Vector3(cap.position.x, fy + 0.26 - i * 0.02, cap.position.z))
 			"crest":
 				var cm := PrismMesh.new()
 				cm.size = Vector3(0.05, 0.32, 0.5)
