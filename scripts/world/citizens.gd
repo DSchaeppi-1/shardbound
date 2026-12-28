@@ -17,6 +17,7 @@ var incursions_cleared := 0
 var citizens_lost := 0
 var _incursion_t := 0.0
 var _rng := RandomNumberGenerator.new()
+var radius_override := 0.0          # >0: spawn radius (screenshot tour)
 
 
 func _ready() -> void:
@@ -63,7 +64,7 @@ func tick(dt: float) -> void:
 # ------------------------------------------------------------------ citizens
 
 func _spawn_citizen() -> void:
-	var radius := float(cfg.get("radius", 90.0))
+	var radius := radius_override if radius_override > 0.0 else float(cfg.get("radius", 90.0))
 	var pp := player.global_position
 	var along_z := _rng.randf() < 0.5
 	var line := (floorf((pp.x if along_z else pp.z) / 64.0) + float(_rng.randi_range(-1, 1))) * 64.0 + 3.0
