@@ -127,6 +127,56 @@ func _leg(pos: Vector3, length: float, r: float) -> Node3D:
 
 
 var _claw_mat: StandardMaterial3D = null
+var _membrane_mat: StandardMaterial3D = null
+
+
+func _membrane_material() -> StandardMaterial3D:
+	if _membrane_mat == null:
+		_membrane_mat = StandardMaterial3D.new()
+		_membrane_mat.albedo_color = _accent.albedo_color.darkened(0.15)
+		_membrane_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_membrane_mat.roughness = 0.6
+		_membrane_mat.backlight_enabled = true
+		_membrane_mat.backlight = _accent.albedo_color.lightened(0.2)
+		_membrane_mat.rim_enabled = true
+		_membrane_mat.rim = 0.3
+	return _membrane_mat
+
+
+## Membrane panel: leading edge from x=0 to x=span (side-signed), trailing edge
+## through `trail` z-depths at 0, 1/3, 2/3, 1 of the span, scalloped between
+## the struts. Slight camber (rises mid-panel).
+static func _wing_membrane(side: float, span: float, trail: Array, lead_z: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n := 12
+	for i in n:
+		var t0 := float(i) / n
+		var t1 := float(i + 1) / n
+		var p0 := Vector3(side * span * t0, 0, lead_z * t0)
+		var p1 := Vector3(side * span * t1, 0, lead_z * t1)
+		var d0 := _trail_z(trail, t0)
+		var d1 := _trail_z(trail, t1)
+		var q0 := Vector3(p0.x, -0.04 * sin(t0 * PI), d0)
+		var q1 := Vector3(p1.x, -0.04 * sin(t1 * PI), d1)
+		var m0 := (p0 + q0) * 0.5 + Vector3(0, 0.03, 0)
+		var m1 := (p1 + q1) * 0.5 + Vector3(0, 0.03, 0)
+		for tri in [[p0, p1, m0], [p1, m1, m0], [m0, m1, q0], [m1, q1, q0]]:
+			var nn: Vector3 = ((tri[1] - tri[0]).cross(tri[2] - tri[0])).normalized()
+			if nn.y < 0.0:
+				nn = -nn
+			for v in tri:
+				st.set_normal(nn)
+				st.add_vertex(v)
+	return st.commit()
+
+
+static func _trail_z(trail: Array, t: float) -> float:
+	var seg := clampf(t * 3.0, 0.0, 2.999)
+	var k := int(seg)
+	var f := seg - k
+	var z := lerpf(float(trail[k]), float(trail[k + 1]), f)
+	return z + sin(f * PI) * 0.12      # scallop between struts
 var jaw: Node3D = null
 var bite_t := 0.0
 var tail_segs: Array = []
@@ -296,21 +346,21 @@ func _build_flyer() -> void:
 		pivot.position = Vector3(side * 0.3, 1.05, 0.05)
 		add_child(pivot)
 		# Two-segment wing: inner panel + outer panel on its own joint, both tapered.
-		# PrismMesh triangle lies in XY; rotated -90 deg about X it lies flat with
-		# the point trailing backward (-Z) and size.z as the membrane thickness.
-		var inner := PrismMesh.new()
-		inner.size = Vector3(0.85, 0.85, 0.05)
-		var ip := _part(inner, _accent, Vector3(side * 0.42, 0, -0.2), pivot)
-		ip.rotation = Vector3(-PI / 2, 0, 0)
+		# Bat-style wing: arm bone along the leading edge, finger struts and a
+		# translucent membrane with a scalloped trailing edge (inner + outer panel).
+		_part(_capsule(0.045, 0.9), _accent, Vector3(side * 0.42, 0.02, 0), pivot).rotation.z = PI / 2
+		_part(_wing_membrane(side, 0.84, [0.0, -0.75, -0.85, -0.7], 0.0), _membrane_material(), Vector3.ZERO, pivot)
 		var outer_j := Node3D.new()
 		outer_j.name = "Outer"
 		outer_j.position = Vector3(side * 0.84, 0, 0)
 		pivot.add_child(outer_j)
-		var outer := PrismMesh.new()
-		outer.size = Vector3(0.75, 0.9, 0.04)
-		outer.left_to_right = 0.5 - side * 0.5      # swept tip: the point trails toward the wingtip
-		var op := _part(outer, _accent, Vector3(side * 0.37, 0, -0.22), outer_j)
-		op.rotation = Vector3(-PI / 2, 0, 0)
+		_part(_capsule(0.035, 0.85), _accent, Vector3(side * 0.4, 0.02, 0.03), outer_j).rotation.z = PI / 2 - side * 0.15
+		for f in 3:
+			var strut := _part(_capsule(0.018, 0.85), _accent, Vector3.ZERO, outer_j)
+			var fa := -0.35 - f * 0.42
+			strut.position = Vector3(side * cos(fa) * 0.4, 0.015, sin(fa) * 0.4)
+			strut.rotation = Vector3(0, -side * fa, PI / 2)
+		_part(_wing_membrane(side, 0.82, [-0.7, -0.62, -0.42, -0.05], 0.06), _membrane_material(), Vector3.ZERO, outer_j)
 		pivot.set_meta("outer", outer_j)
 		wings.append(pivot)
 	var tail := BoxMesh.new()
