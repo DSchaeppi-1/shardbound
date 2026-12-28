@@ -145,3 +145,21 @@ next suspect to profile. Steady state at skyforge / jungle / volcanic is unchang
 The plaza and city_azure averages (8-12 ms) come right after long teleports: with city chunks
 spread over three slots the area is still streaming inside the bench's settle window, so those two
 numbers are not comparable to S31's until the settle is lengthened.
+
+### S33: ground mesh + collider data built on the worker
+
+Per-phase timing (bench now prints `chunk phases worst ms` and per-system averages per spot) showed
+the remaining walk spikes were the **ground** slot: up to 13 ms for one chunk's mesh (1,089 vertex
+colour / layer lookups) and its 65 x 65 collider upsample, in GDScript on the main thread. Both are
+pure data, so `_ground_data` now runs on the sampling worker; the main thread only commits the
+arrays and the HeightMapShape3D.
+
+| | worst ground slot | city walk worst | frames over 16.7 ms |
+|---|---|---|---|
+| before | 13.2 ms | 15.5-35.5 ms | 0-3 per run |
+| after (3 runs) | 0.8-0.9 ms | 12.2 / 16.7 / 11.6 ms | **0 / 0 / 0** |
+
+Remaining worst slots: a whole non-city chunk's scatter ("all", 6.7-8.3 ms), city buildings 4.3-4.8 ms,
+the rest 2.9-3.0 ms. The plaza spot's high average was start-up streaming still settling (an A/B
+with envoys, ley springs, creatures or the HUD switched off reads 3.2-3.5 ms a minute later),
+so its settle is now 4x SETTLE.

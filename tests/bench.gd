@@ -25,13 +25,19 @@ func run(m: Node, out_path: String) -> void:
 		main.streamer.ensure_loaded(pos)
 		p.global_position = pos
 		# The first spot also absorbs start-up streaming: settle it longer.
-		for i in (SETTLE * 2 if s == spots[0] else SETTLE):
+		for i in (SETTLE * 4 if s == spots[0] else SETTLE):   # S33: x2 still caught start-up streaming
 			await get_tree().process_frame
 		var proc := 0.0
 		var phys := 0.0
 		var worst := 0.0
+		var sys := {"streamer": 0.0, "grass": 0.0, "citizens": 0.0, "spawner": 0.0, "nav": 0.0}
 		for i in SAMPLE:
 			await get_tree().process_frame
+			sys["streamer"] += main.streamer.last_usec / 1000.0
+			sys["grass"] += main.grass.last_usec / 1000.0
+			sys["citizens"] += main.citizens.last_usec / 1000.0
+			sys["spawner"] += main.spawner.last_usec / 1000.0
+			sys["nav"] += main.nav.last_usec / 1000.0
 			var f := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
 			proc += f
 			phys += Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
@@ -45,6 +51,8 @@ func run(m: Node, out_path: String) -> void:
 			"chunks": main.streamer.get_child_count(), "creatures": creatures,
 			"grass_blades": main.grass.blade_count(),
 		}
+		for k in sys:
+			results[s[0]]["ms_" + k] = snappedf(sys[k] / SAMPLE, 0.01)
 		print("BENCH ", s[0], " ", JSON.stringify(results[s[0]]))
 	# Walk benchmark: sprint 300 m through a city at 10 m/s of game time (fixed
 	# 1/60 steps) and count frames over the 16.7 ms budget.
@@ -70,10 +78,13 @@ func run(m: Node, out_path: String) -> void:
 		wworst = maxf(wworst, ft)
 		if ft > 16.7:
 			over += 1
-			print("BENCH spike %.1f ms: streamer %.1f grass %.1f citizens %.1f physics %.1f" % [ft, main.streamer.last_usec / 1000.0,
-				main.grass.last_usec / 1000.0, main.citizens.last_usec / 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0])
+			print("BENCH spike %.1f ms: streamer %.1f grass %.1f citizens %.1f spawner %.1f nav %.1f process %.1f physics %.1f creatures %d" % [ft, main.streamer.last_usec / 1000.0,
+				main.grass.last_usec / 1000.0, main.citizens.last_usec / 1000.0, main.spawner.last_usec / 1000.0, main.nav.last_usec / 1000.0,
+				Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0,
+				get_tree().get_nodes_in_group("creature").size()])
 	results["walk_city"] = {"frames": frames_n, "frame_ms_avg": snappedf(wsum / frames_n, 0.01), "frame_ms_worst": snappedf(wworst, 0.01), "frames_over_16ms": over}
 	print("BENCH walk_city ", JSON.stringify(results["walk_city"]))
+	print("BENCH chunk phases worst ms ", JSON.stringify(main.streamer.phase_worst))
 	var f := FileAccess.open(out_path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(results, "  "))
