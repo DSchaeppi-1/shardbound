@@ -48,7 +48,13 @@ func setup(kind: String, color: Color, accent: Color, size: float) -> void:
 		"biped": _build_biped()
 		"flyer": _build_flyer()
 		"insect": _build_insect()
+		"serpent": _build_serpent()
 		_: _build_quad()
+	if _leg_lift > 0.0:
+		# Longer legs: lift everything that isn't a leg so the feet stay on the ground.
+		for ch in get_children():
+			if ch is Node3D and not legs.has(ch):
+				(ch as Node3D).position.y += _leg_lift
 	scale = Vector3.ONE * size
 
 
@@ -151,7 +157,16 @@ func _sphere(r: float) -> SphereMesh:
 
 ## Two-segment leg: hip pivot (swings), thigh, knee pivot (bends), shin, foot.
 ## rest_len is the full hip-to-sole length; _plant_feet stretches the hip pivot.
+var leg_mult := 1.0       # M19: species leg_scale (long wading / spider legs); set before setup()
+var _leg_lift := 0.0
+
+
 func _leg(pos: Vector3, length: float, r: float) -> Node3D:
+	if leg_mult != 1.0:
+		var lift := length * (leg_mult - 1.0)
+		_leg_lift = maxf(_leg_lift, lift)
+		pos.y += lift
+		length *= leg_mult
 	var pivot := Node3D.new()
 	pivot.position = pos
 	add_child(pivot)
@@ -293,13 +308,13 @@ func windup(dur: float) -> void:
 
 
 ## Chain two tapering segments onto the tail so its sway ripples to the tip.
-func _segment_tail(length: float, r: float) -> void:
+func _segment_tail(length: float, r: float, count: int = 2, taper: float = 0.72) -> void:
 	var parent: Node3D = tail
 	var seg_len := length * 0.62
 	var rr := r
 	var at := Vector3(0, -length * 0.45, 0)
-	for k in 2:
-		rr *= 0.72
+	for k in count:
+		rr *= taper
 		var pv := Node3D.new()
 		pv.name = "TailSeg%d" % k
 		pv.position = at
@@ -390,6 +405,28 @@ func _build_quad() -> void:
 	for x in [-0.3, 0.3]:
 		for z in [0.55, -0.55]:
 			_leg(Vector3(x, 0.85, z), 0.85, 0.12)
+
+
+## M19: legless serpent / eel - a low body, a long segmented tail that the
+## tail sway turns into a slither, a flat head with a jaw, a dorsal fin row.
+func _build_serpent() -> void:
+	torso = _part(_capsule(0.3, 1.3), _mat, Vector3(0, 0.32, 0.1))
+	torso.rotation.x = PI / 2
+	head = Node3D.new()
+	head.position = Vector3(0, 0.42, 0.95)
+	add_child(head)
+	var skull := _part(_sphere(0.27), _mat, Vector3.ZERO, head)
+	skull.scale = Vector3(1.05, 0.75, 1.3)
+	_jaw(head, Vector3(0, -0.1, 0.08), 0.38, 0.1)
+	_eye(head, Vector3(0.15, 0.08, 0.18), 0.06)
+	_eye(head, Vector3(-0.15, 0.08, 0.18), 0.06)
+	for i in 5:
+		var fin := PrismMesh.new()
+		fin.size = Vector3(0.03, 0.22, 0.3)
+		_part(fin, _accent, Vector3(0, 0.62, 0.55 - i * 0.28))
+	tail = _part(_capsule(0.26, 1.0), _mat, Vector3(0, 0.3, -0.9))
+	tail.rotation.x = PI / 2
+	_segment_tail(1.1, 0.26, 5, 0.85)
 
 
 func _build_biped() -> void:
