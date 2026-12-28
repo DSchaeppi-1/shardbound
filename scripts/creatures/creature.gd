@@ -131,6 +131,8 @@ func _build() -> void:
 		col.h = fposmod(col.h + color_shift, 1.0)
 	body.setup(def.get("body", "quad"), col, Color(a[0], a[1], a[2]), size)
 	body.add_extras(def.get("extras", []))
+	if Settings.get_value("quality") >= 2:
+		body.add_fur(fur_length())
 	body.mutation_glow(mutations)
 	add_child(body)
 	label = Label3D.new()
@@ -149,6 +151,11 @@ func _build() -> void:
 func _apply_maturity_scale() -> void:
 	var s := lerpf(0.35, 1.0, maturity)
 	body.scale = Vector3.ONE * float(def.get("size", 1.0)) * s
+
+
+## Fur shell length (m at size 1): `fur` in creatures.json (0 / absent = bare).
+func fur_length() -> float:
+	return float(def.get("fur", 0.0))
 
 
 func display_name() -> String:
