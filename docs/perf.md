@@ -82,5 +82,10 @@ bench's 420-frame settle is now too short for the plaza spot - raise it before c
 
 Citizens now spawn one rig per 0.15 s (was up to 4 in a frame); a following run still showed 3
 frames over (27 ms worst), so the walk spikes vary 1-3 per run and are not (only) citizens.
-**Open:** profile the city walk frame by frame (chunk stage vs. grass patch vs. citizens) and
-split whichever dominates; this is the top perf item for the next session.
+Frame-by-frame profiling (bench now prints streamer / grass / citizens time for every frame
+over budget) showed two causes: (1) a chunk build and a grass patch build landing in the same
+frame (~7 + ~7 ms) and (2) frames where several far chunks were freed at once (thousands of nodes,
+outside every system's own timer). Fixes: grass yields its patch slot when the streamer already
+spent > 4 ms, grass colour is computed per patch instead of per blade, and the streamer frees at
+most one far chunk per frame and never on a frame that built one.
+**Result: city walk 6.92 ms avg, 15.05 ms worst, 0 frames over 16.7 ms.**

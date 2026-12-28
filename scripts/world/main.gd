@@ -202,6 +202,7 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	citizens.player = player
 	citizens.spawner = spawner
 	grass.player = player
+	grass.streamer = streamer
 	hud.compass.player = player
 	hud.minimap.player = player
 	Settings.apply()

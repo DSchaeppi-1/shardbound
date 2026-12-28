@@ -29,8 +29,13 @@ func _ready() -> void:
 	_rng.randomize()
 
 
+var last_usec := 0      # cost of the last frame's update (bench)
+
+
 func _process(dt: float) -> void:
+	var t0 := Time.get_ticks_usec()
 	tick(dt)
+	last_usec = Time.get_ticks_usec() - t0
 
 
 func city_here() -> Dictionary:
