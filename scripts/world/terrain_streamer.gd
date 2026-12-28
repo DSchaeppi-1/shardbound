@@ -1056,6 +1056,7 @@ func fluid_material(kind: String, w: Dictionary) -> ShaderMaterial:
 		m.shader = load("res://assets/shaders/water.gdshader")
 		m.set_shader_parameter("wave_a", _noise_tex(0.05, true, 21))
 		m.set_shader_parameter("wave_b", _noise_tex(0.09, true, 37))
+		m.set_shader_parameter("caustic_light", 1.0)
 		if w.has("color"):
 			var c: Array = w["color"]
 			m.set_shader_parameter("deep_color", Color(c[0], c[1], c[2]))
