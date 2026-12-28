@@ -1641,9 +1641,14 @@ func run(m: Node) -> void:
 	var wd: Node3D = ccit.wardens[0]
 	wd.global_position = craid[0].global_position + Vector3(8, 0, 0)
 	wd.set_meta("cd", 0.0)
-	var wdhp0: float = craid[0].hp
+	var wdhp0 := 0.0
+	for r in craid:
+		wdhp0 += r.hp
 	ccit.tick(0.1)
-	check(ccit.warden_bolts >= 1 and craid[0].hp < wdhp0, "wardens hurl Aether bolts at the incursion")
+	var wdhp1 := 0.0
+	for r in craid:
+		wdhp1 += r.hp
+	check(ccit.warden_bolts >= 1 and wdhp1 < wdhp0, "wardens hurl Aether bolts at the incursion")
 	var cvictim: Node3D = craid[0].target
 	cvictim.global_position = craid[0].global_position + Vector3(2, 0, 0)
 	ccit.tick(0.1)

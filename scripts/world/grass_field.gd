@@ -12,6 +12,7 @@ var player: Node3D
 var streamer: Node = null          # terrain streamer (frame budget sharing)
 const STREAM_YIELD_USEC := 4000
 var yields := 0
+var _yield_run := 0
 var density: Dictionary = {}    # biome -> blades per patch
 var tints: Dictionary = {}      # biome -> [r, g, b] blended into the ground colour
 var patches: Dictionary = {}    # Vector2i -> MultiMeshInstance3D
@@ -88,9 +89,11 @@ func _process_inner(_dt: float) -> void:
 		refresh(jump)
 	# Share the frame with terrain streaming: skip queued (non-urgent) patches on
 	# frames where the streamer already spent most of the budget.
-	if streamer and int(streamer.get("last_usec")) > STREAM_YIELD_USEC:
+	if streamer and int(streamer.get("last_usec")) > STREAM_YIELD_USEC and _yield_run < 3 and not _queue.is_empty():
 		yields += 1
-		return
+		_yield_run += 1
+		return       # (never more than 3 frames in a row, so grass can't starve)
+	_yield_run = 0
 	var t0 := Time.get_ticks_usec()
 	var n := 0
 	while not _queue.is_empty() and Time.get_ticks_usec() - t0 < FRAME_BUDGET_USEC:
