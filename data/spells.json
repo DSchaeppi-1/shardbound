@@ -1,0 +1,25 @@
+{
+  "_doc": "M19 guild spells (original). Learned from guild reputation (rep >= value); R casts the equipped one, K cycles. kind: column | ward | line | rally | bolt | barrage | heal | slow | sacrifice | nova | cone | forget | pull | split | buff. element = which land feeds it (mana.json). Names from docs/GUILDS.md.",
+  "spells": {
+    "plumbfall":          {"name": "Plumbfall", "guild": "azure_concord", "rep": 10, "element": "aether", "kind": "column", "mana": 25, "cooldown": 6, "damage": 90, "radius": 3.0, "color": "#9CC4FF"},
+    "stay_of_harm":       {"name": "Stay of Harm", "guild": "azure_concord", "rep": 30, "element": "aether", "kind": "ward", "mana": 30, "cooldown": 20, "time": 6, "reduce": 0.6, "color": "#E4E8F2"},
+    "rootbreak":          {"name": "Rootbreak", "guild": "thornwild_pact", "rep": 10, "element": "verdance", "kind": "line", "mana": 25, "cooldown": 7, "damage": 70, "length": 14, "radius": 2.2, "color": "#D9F06A"},
+    "scent_of_the_pack":  {"name": "Scent of the Pack", "guild": "thornwild_pact", "rep": 30, "element": "verdance", "kind": "rally", "mana": 20, "cooldown": 15, "time": 10, "boost": 1.3, "color": "#8C3B24"},
+    "bottled_thunder":    {"name": "Bottled Thunder", "guild": "skyforge", "rep": 10, "element": "ember", "kind": "bolt", "mana": 22, "cooldown": 5, "damage": 70, "radius": 5.0, "stagger": 0.6, "color": "#7FD7FF"},
+    "rivet_rain":         {"name": "Rivet Rain", "guild": "skyforge", "rep": 30, "element": "ember", "kind": "barrage", "mana": 35, "cooldown": 14, "damage": 28, "hits": 6, "radius": 5.0, "color": "#FFB25A"},
+    "remembrance_bloom":  {"name": "Remembrance Bloom", "guild": "rotbloom_circle", "rep": 10, "element": "gloom", "kind": "heal", "mana": 30, "cooldown": 18, "heal": 45, "radius": 10.0, "color": "#B07BE0"},
+    "slow_burial":        {"name": "Slow Burial", "guild": "rotbloom_circle", "rep": 30, "element": "gloom", "kind": "slow", "mana": 25, "cooldown": 14, "time": 2.5, "radius": 7.0, "color": "#6E6A55"},
+    "compound_interest":  {"name": "Compound Interest", "guild": "gilded_accord", "rep": 10, "element": "aether", "kind": "bolt", "mana": 15, "cooldown": 1.5, "damage": 30, "radius": 2.0, "stack": 0.35, "color": "#FFD36B"},
+    "paid_in_full":       {"name": "Paid in Full", "guild": "gilded_accord", "rep": 30, "element": "gloom", "kind": "sacrifice", "mana": 10, "cooldown": 30, "damage": 240, "health_cost": 0.25, "radius": 2.5, "color": "#E9DDB8"},
+    "low_note":           {"name": "Low Note", "guild": "cinderhorde", "rep": 10, "element": "ember", "kind": "nova", "mana": 25, "cooldown": 9, "damage": 40, "radius": 7.0, "stagger": 1.0, "color": "#FF7A2E"},
+    "breath_of_the_caldera": {"name": "Breath of the Caldera", "guild": "cinderhorde", "rep": 30, "element": "ember", "kind": "cone", "mana": 35, "cooldown": 12, "damage": 85, "length": 10, "angle": 0.6, "color": "#A33A22"},
+    "third_strike":       {"name": "Third Strike", "guild": "stormroot", "rep": 10, "element": "aether", "kind": "column", "mana": 30, "cooldown": 8, "damage": 40, "radius": 3.0, "hits": 3, "grow": 0.5, "color": "#CFEBFF"},
+    "falling_wind":       {"name": "Falling Wind", "guild": "stormroot", "rep": 30, "element": "aether", "kind": "nova", "mana": 25, "cooldown": 12, "damage": 30, "radius": 8.0, "knock": 14.0, "color": "#D8CDB4"},
+    "small_forgetting":   {"name": "Small Forgetting", "guild": "veilmind", "rep": 10, "element": "aether", "kind": "forget", "mana": 20, "cooldown": 12, "radius": 7.0, "time": 4, "color": "#9A7BFF"},
+    "canal_pull":         {"name": "Canal Pull", "guild": "veilmind", "rep": 30, "element": "aether", "kind": "pull", "mana": 25, "cooldown": 10, "radius": 9.0, "damage": 25, "color": "#7C86A8"},
+    "hushfall":           {"name": "Hushfall", "guild": "verdant_wardens", "rep": 10, "element": "verdance", "kind": "nova", "mana": 30, "cooldown": 16, "damage": 0, "torpor": 140, "radius": 7.0, "color": "#E8FFB8"},
+    "vigil_light":        {"name": "Vigil Light", "guild": "verdant_wardens", "rep": 30, "element": "verdance", "kind": "heal", "mana": 25, "cooldown": 15, "heal": 30, "radius": 6.0, "ward": 4, "color": "#EDE8D5"},
+    "clean_split":        {"name": "Clean Split", "guild": "quickgene_lab", "rep": 10, "element": "aether", "kind": "split", "mana": 18, "cooldown": 4, "damage": 45, "targets": 2, "range": 30, "color": "#FF7CC0"},
+    "borrowed_trait":     {"name": "Borrowed Trait", "guild": "quickgene_lab", "rep": 30, "element": "verdance", "kind": "buff", "mana": 25, "cooldown": 25, "time": 15, "boost": 1.3, "color": "#2E7F78"}
+  }
+}

@@ -258,7 +258,7 @@ func _set_help(full: bool) -> void:
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
 1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
-C crafting & inventory   J quest log   F2 settings   F3 co-op   F5 save   F9 load   MMB lock-on   M map   P photo mode   Tab mouse
+C crafting & inventory   J quest log   F2 settings   F3 co-op   F5 save   F9 load   R guild spell (K cycle)   MMB lock-on   M map   P photo mode   Tab mouse
 Taming: club or tranq it until unconscious, then E to feed.
 Breeding: tame a male + female, press H on both, keep them close."""
 
@@ -542,7 +542,12 @@ func _process(dt: float) -> void:
 		var w := GameState.walker()
 		var q := "%s %s" % [w.get("q", {}).get("name", "Q"), "READY" if cd.x <= 0 else "%.0fs" % cd.x]
 		var f := "%s %s" % [w.get("f", {}).get("name", "F"), "READY" if cd.y <= 0 else "%.0fs" % cd.y]
-		hotbar.text = _hotbar_text(p) + "\n[Q] " + q + "    [F] " + f + "    [Z] Summon (%d)" % int(GameData.mana_cost("summon")) + ("    [Y] %s" % GameState.artifact_name(GameState.equipped_artifact) if GameState.equipped_artifact != "" else "")
+		var gs: String = p.equipped_guild_spell() if p.has_method("equipped_guild_spell") else ""
+		var gtxt := ""
+		if gs != "":
+			var gcd := float(p.spell_cd.get(gs, 0.0))
+			gtxt = "    [R] %s %s" % [p.GuildSpells.all()[gs]["name"], "READY" if gcd <= 0.0 else "%.0fs" % gcd]
+		hotbar.text = _hotbar_text(p) + "\n[Q] " + q + "    [F] " + f + gtxt + "    [Z] Summon (%d)" % int(GameData.mana_cost("summon")) + ("    [Y] %s" % GameState.artifact_name(GameState.equipped_artifact) if GameState.equipped_artifact != "" else "")
 
 
 ## Brief red pulse on the mana bar when a spell can't be paid for.
