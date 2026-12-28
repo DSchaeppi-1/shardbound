@@ -1211,6 +1211,21 @@ func run(m: Node) -> void:
 	idc.take_damage(1.0, 0.0, null)
 	check(grazed and night_ok and slept and idc.idle_action == "", "idle life: grazing lowers the head, sleepers lie down with eyes shut at night, a hit wakes them")
 	idc.queue_free()
+	# M19 skins
+	var skc := Creature.new()
+	skc.setup("ember_drake", 3)
+	var sk_mat: StandardMaterial3D = skc.body._mat
+	var sk_ok: bool = sk_mat.albedo_texture != null and skc.body.skin_glow != null and skc.body.skin_color().r < 0.3
+	skc.body.flash(true)
+	var sk_flash: bool = sk_mat.emission_enabled
+	skc.body.flash(false)
+	var sk_back: bool = not sk_mat.emission_enabled and sk_mat.next_pass == skc.body.skin_glow
+	var sk_all := 0
+	for sid in GameData.species:
+		if GameData.species[sid].has("skin"):
+			sk_all += 1
+	check(sk_ok and sk_flash and sk_back and sk_all == GameData.species.size(), "M19 skins: every species has one (%d); ember drake's cracks glow in their own pass, untouched by the hit flash" % sk_all)
+	skc.free()
 	var furc := Creature.new()
 	furc.setup("vault_hound", 3)
 	add_child(furc)

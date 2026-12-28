@@ -367,6 +367,38 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	# M19 skins line-up.
+	if only.split(",").has("skins"):
+		var kc: Vector3 = Vector3(-14, 0, 112)
+		kc.y = GameData.height(kc.x, kc.z) + 1.0
+		main.streamer.ensure_loaded(kc)
+		p.global_position = kc
+		p._yaw = 0.0
+		p._pitch = -0.16
+		p.spring.spring_length = 3.0
+		var sks: Array = []
+		var ids := ["ridgeback_saurid", "ember_drake", "cogbeetle", "vault_hound", "sporeback", "thunder_strider"]
+		for k in ids.size():
+			var kcr := Creature.new()
+			kcr.setup(ids[k], 6)
+			main.spawner.add_child(kcr)
+			var kx: float = kc.x + (float(k % 3) - 1.0) * 4.2
+			var kz: float = kc.z - 6.0 - float(k / 3) * 5.0
+			kcr.global_position = Vector3(kx, GameData.height(kx, kz) + 0.2, kz)
+			kcr.rotation.y = 0.9
+			kcr.set_physics_process(false)
+			sks.append(kcr)
+		p.visible = false
+		for i in 30:
+			for kcr in sks:
+				kcr.body.animate(1.0 / 30.0, 0.0, false, false)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("skins.png"))
+		print("saved skins")
+		p.visible = true
+		p.spring.spring_length = 6.0
+		for kcr in sks:
+			kcr.queue_free()
 	# Idle life: a grazing Mosshulk, a sniffing hound, a sleeping saurid.
 	if only.split(",").has("idle_life"):
 		var ic: Vector3 = Vector3(-10, 0, 112)

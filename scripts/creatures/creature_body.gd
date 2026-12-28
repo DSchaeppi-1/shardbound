@@ -52,7 +52,31 @@ func setup(kind: String, color: Color, accent: Color, size: float) -> void:
 	scale = Vector3.ONE * size
 
 
+var skin_base := Color(-1, 0, 0)     # base colour of an applied skin (r < 0 = none)
+var skin_glow: ShaderMaterial = null  # additive glow pass of the skin (cracks, veins, spots)
+
+
+## M19 skin from creatures.json (see scripts/fx/creature_skin.gd).
+func apply_skin(spec: Dictionary, size: float) -> void:
+	if spec.is_empty() or _mat == null:
+		return
+	skin_base = preload("res://scripts/fx/creature_skin.gd").apply(_mat, spec, _mat.albedo_color, size)
+	skin_glow = _mat.next_pass as ShaderMaterial
+	if spec.has("accent"):
+		var a: Array = spec["accent"]
+		_accent.albedo_color = Color(a[0], a[1], a[2])
+
+
+## The creature's main colour (skin base if skinned) - for fur, debris, dissolve.
+func skin_color() -> Color:
+	if skin_base.r >= 0.0:
+		return skin_base
+	return _mat.albedo_color if _mat else Color(0.5, 0.5, 0.5)
+
+
 func set_tint(color: Color) -> void:
+	if skin_base.r >= 0.0:
+		return   # a skinned body keeps its pattern
 	_mat.albedo_color = color
 	for sh in fur_shells:
 		(sh as ShaderMaterial).set_shader_parameter("fur_color", color.lightened(0.05))
@@ -69,12 +93,14 @@ func add_fur(length: float) -> void:
 		return
 	var sh := preload("res://assets/shaders/fur_shell.gdshader")
 	var prev: Material = _mat
+	while prev.next_pass != null:    # after the skin glow pass, if any
+		prev = prev.next_pass
 	for i in FUR_SHELLS:
 		var m := ShaderMaterial.new()
 		m.shader = sh
 		m.set_shader_parameter("shell_t", float(i + 1) / float(FUR_SHELLS))
 		m.set_shader_parameter("fur_len", length)
-		m.set_shader_parameter("fur_color", _mat.albedo_color.lightened(0.05))
+		m.set_shader_parameter("fur_color", skin_color().lightened(0.05))
 		prev.next_pass = m
 		prev = m
 		fur_shells.append(m)
@@ -633,7 +659,7 @@ func dissolve(duration: float = 0.9) -> ShaderMaterial:
 	var dm := ShaderMaterial.new()
 	dm.shader = preload("res://assets/shaders/dissolve.gdshader")
 	dm.set_shader_parameter("noise_tex", FX.dissolve_noise())
-	dm.set_shader_parameter("albedo", _mat.albedo_color if _mat else Color(0.5, 0.5, 0.5))
+	dm.set_shader_parameter("albedo", skin_color())
 	var accent_dm := dm.duplicate() as ShaderMaterial
 	accent_dm.set_shader_parameter("albedo", _accent.albedo_color if _accent else Color(0.7, 0.7, 0.7))
 	for mi in find_children("*", "MeshInstance3D", true, false):
