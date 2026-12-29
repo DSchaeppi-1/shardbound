@@ -97,8 +97,8 @@ func _doorstep(body: Node3D, kind: String, size: Vector2, y: float) -> void:
 	var z := size.y * 0.5 - 0.7
 	var x := size.x * 0.5 - 1.1
 	var k := fine
-	var yr := _ground_at(body, x - 0.3, z)       # the ground may fall away to one side
-	var yl := _ground_at(body, -x + 0.3, z)
+	var yr := minf(_ground_at(body, x - 0.2, z), _ground_at(body, x - 1.1, z))       # the ground may fall away to one side
+	var yl := minf(_ground_at(body, -x + 0.2, z), _ground_at(body, -x + 1.1, z))
 	var m: Color = st["metal"]
 	k.box("slab", (st["floor"] as Color) * 1.1, Vector3(2.0, 0.3, 1.5), Vector3(0, y - 0.1, z))
 	match kind:

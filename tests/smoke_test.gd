@@ -2771,7 +2771,17 @@ func _town_life(p: Node3D) -> void:
 	var dash := 0.0
 	var ids := {}
 	var total := 0
+	# Solid buildings nobody may walk through: every planned house, temple and hall.
+	var Village := preload("res://scripts/world/village.gd")
+	var walls: Array = []
+	for q: Dictionary in Village.plots() + Village.Civic.plots():
+		if not str(q.get("type", q.get("kind", ""))) in ["yard", "square"]:
+			walls.append([(q["rect"] as Rect2).grow(-0.35), "%s/%s" % [q["guild"], q["id"]], Vector2(q["x"], q["z"]) + (Vector2(q["front"][0] * q["w"], q["front"][1] * q["d"]) * 0.5 if q.has("front") else Vector2(999, 999))])
+	var through := {}
+	var hops := {}
 	for u: Dictionary in tl.towns:
+		var mid := Vector2(u["centre"][0], u["centre"][1])
+		var close := walls.filter(func(b): return (b[0] as Rect2).get_center().distance_to(mid) < 260.0)
 		for q: Dictionary in u["people"]:
 			ids[q["id"]] = true
 			total += 1
@@ -2782,13 +2792,20 @@ func _town_life(p: Node3D) -> void:
 					dash = maxf(dash, was["pos"].distance_to(w["pos"]))
 				else:
 					jump = maxf(jump, was["pos"].distance_to(w["pos"]))
+				if was["pos"].distance_to(w["pos"]) > (6.5 if w["run"] or was["run"] else 3.2):
+					hops["%s to %s" % [q["id"], w["place"]]] = snappedf(was["pos"].distance_to(w["pos"]), 0.1)
 				was = w
-	check(tl.towns.size() == 5 and total == 146 and ids.size() == total, "every town's residents are in the game, nobody twice (%d in %d towns)" % [total, tl.towns.size()])
+				if i % 2 == 0 and w["out"]:
+					for b: Array in close:
+						if (b[0] as Rect2).has_point(w["pos"]) and (b[2] as Vector2).distance_to(w["pos"]) > 2.0:   # their own doorway is no wall
+							through["%s in %s" % [q["id"], b[1]]] = snappedf(i * 0.5 / 60.0, 0.1)
+	check(tl.towns.size() == 10 and total == 291 and ids.size() == total, "every town's residents are in the game, nobody twice (%d in %d towns)" % [total, tl.towns.size()])
 	var hung := 0
 	for dm in get_tree().get_nodes_in_group("town_doors"):
 		hung += int(dm.get_meta("doors"))
 	check(hung == 50, "the plain towers of the Tally, Veilmind and Quickgene get front doors (%d)" % hung)
-	check(jump < 3.2 and dash < 6.5, "residents walk their routes without jumping (fastest second %.1f m, running %.1f m)" % [jump, dash])
+	check(through.is_empty(), "nobody walks through a planned house, a temple or a hall %s" % [through])
+	check(hops.is_empty() and jump < 3.2 and dash < 6.5, "residents walk their routes without jumping (fastest second %.1f m, running %.1f m) %s" % [jump, dash, hops])
 	# In the street: bodies near the player, a talk, and the walk waits for it.
 	var keep: Array = [p.global_position, main.time_of_day, GameState.people_met.duplicate(true)]
 	GameState.people_met = {}
@@ -2816,7 +2833,7 @@ func _town_life(p: Node3D) -> void:
 		main.hud.close_panel()
 		tl.tick(0.1)
 		check(tl.talking == null, "saying goodbye lets them go on")
-	p.global_position = Vector3(0, GameData.height(0, 8) + 1.0, 8)
+	p.global_position = Vector3(0, GameData.height(0, 560) + 1.0, 560)      # beyond every town
 	tl.tick(0.1)
 	await frames(2)
 	check(tl.people.is_empty(), "residents have bodies only near the player")

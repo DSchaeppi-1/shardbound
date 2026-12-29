@@ -1,0 +1,3318 @@
+{
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
+	"guild": "stormroot",
+	"centre": [
+		113,
+		155
+	],
+	"places": {
+		"platform": {
+			"name": "The Forked Platform",
+			"x": 115.8,
+			"z": 144.6,
+			"door": [
+				115.8,
+				149.6
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"stones": {
+			"name": "The voting branch",
+			"x": 162.2,
+			"z": 142.5,
+			"door": [
+				157.7,
+				142.5
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"rod": {
+			"name": "The Grounding Post",
+			"x": 144.1,
+			"z": 142.0,
+			"door": [
+				139.6,
+				142.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"spoon": {
+			"name": "The Long Spoon",
+			"x": 112.9,
+			"z": 194.8,
+			"door": [
+				112.9,
+				189.8
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"loft": {
+			"name": "The Hammock Loft",
+			"x": 79.4,
+			"z": 192.3,
+			"door": [
+				79.4,
+				187.3
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"drop": {
+			"name": "The Drop",
+			"x": 112.3,
+			"z": 171.7,
+			"door": [
+				112.3,
+				167.7
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"works": {
+			"name": "The Many Hands Works",
+			"x": 123.3,
+			"z": 209.6,
+			"door": [
+				123.3,
+				204.6
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"glass": {
+			"name": "The Second Ahead",
+			"x": 174.4,
+			"z": 173.4,
+			"door": [
+				169.9,
+				173.4
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"twig": {
+			"name": "The Tally Twig",
+			"x": 66.0,
+			"z": 175.4,
+			"door": [
+				69.0,
+				175.4
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"rope": {
+			"name": "White Rope",
+			"x": 108.4,
+			"z": 212.3,
+			"door": [
+				108.4,
+				208.3
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"school": {
+			"name": "The Raised Hand",
+			"x": 126.8,
+			"z": 188.8,
+			"door": [
+				126.8,
+				184.8
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"sallow": {
+			"name": "The Forked Platform house",
+			"x": 112.8,
+			"z": 127.9,
+			"door": [
+				112.8,
+				131.9
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"imre": {
+			"name": "Pebble Loft",
+			"x": 156.2,
+			"z": 128.5,
+			"door": [
+				153.2,
+				128.5
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"farrow": {
+			"name": "Farrow Landing",
+			"x": 136.8,
+			"z": 202.6,
+			"door": [
+				136.8,
+				198.6
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"bough": {
+			"name": "Split Bough",
+			"x": 99.3,
+			"z": 200.5,
+			"door": [
+				99.3,
+				196.5
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"perch": {
+			"name": "Perch",
+			"x": 90.5,
+			"z": 180.9,
+			"door": [
+				90.5,
+				177.9
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"stead": {
+			"name": "Blythe stead",
+			"x": 175.8,
+			"z": 143.2,
+			"door": [
+				171.3,
+				143.2
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"axle": {
+			"name": "Axle Row",
+			"x": 133.6,
+			"z": 223.9,
+			"door": [
+				133.6,
+				218.9
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"splint": {
+			"name": "The Splint",
+			"x": 160.9,
+			"z": 172.5,
+			"door": [
+				156.4,
+				172.5
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"basins": {
+			"name": "The Rain Basins",
+			"x": 80.6,
+			"z": 219.2,
+			"ring": 4.3
+		},
+		"ridge": {
+			"name": "The highland ridges",
+			"x": 174.6,
+			"z": 240.3
+		}
+	},
+	"paths": {
+		"axle>basins": [
+			[
+				133.6,
+				217.3
+			],
+			[
+				90.0,
+				218.0
+			],
+			[
+				80.0,
+				214.0
+			]
+		],
+		"axle>ridge": [
+			[
+				133.6,
+				217.3
+			],
+			[
+				140.6,
+				217.9
+			],
+			[
+				144.0,
+				220.0
+			],
+			[
+				174.0,
+				240.0
+			]
+		],
+		"drop>ridge": [
+			[
+				112.3,
+				166.1
+			],
+			[
+				118.0,
+				166.0
+			],
+			[
+				144.0,
+				198.0
+			],
+			[
+				174.0,
+				240.0
+			]
+		],
+		"drop>school": [
+			[
+				112.3,
+				166.1
+			],
+			[
+				118.0,
+				166.0
+			],
+			[
+				126.8,
+				183.2
+			]
+		],
+		"drop>splint": [
+			[
+				112.3,
+				166.1
+			],
+			[
+				154.8,
+				172.5
+			]
+		],
+		"glass>ridge": [
+			[
+				168.3,
+				173.4
+			],
+			[
+				174.0,
+				240.0
+			]
+		],
+		"glass>school": [
+			[
+				168.3,
+				173.4
+			],
+			[
+				168.0,
+				178.0
+			],
+			[
+				126.8,
+				183.2
+			]
+		],
+		"glass>splint": [
+			[
+				168.3,
+				173.4
+			],
+			[
+				168.0,
+				178.0
+			],
+			[
+				154.0,
+				178.0
+			],
+			[
+				154.8,
+				172.5
+			]
+		],
+		"loft>axle": [
+			[
+				79.4,
+				185.7
+			],
+			[
+				86.4,
+				186.3
+			],
+			[
+				106.0,
+				196.0
+			],
+			[
+				105.9,
+				200.8
+			],
+			[
+				113.9,
+				207.3
+			],
+			[
+				116.3,
+				215.6
+			],
+			[
+				133.6,
+				217.3
+			]
+		],
+		"loft>basins": [
+			[
+				79.4,
+				185.7
+			],
+			[
+				86.4,
+				186.3
+			],
+			[
+				86.0,
+				202.0
+			],
+			[
+				80.0,
+				214.0
+			]
+		],
+		"loft>drop": [
+			[
+				79.4,
+				185.7
+			],
+			[
+				84.0,
+				176.0
+			],
+			[
+				108.0,
+				166.0
+			],
+			[
+				112.3,
+				166.1
+			]
+		],
+		"loft>school": [
+			[
+				79.4,
+				185.7
+			],
+			[
+				126.8,
+				183.2
+			]
+		],
+		"loft>twig": [
+			[
+				79.4,
+				185.7
+			],
+			[
+				70.6,
+				175.4
+			]
+		],
+		"loft>works": [
+			[
+				79.4,
+				185.7
+			],
+			[
+				86.4,
+				186.3
+			],
+			[
+				106.0,
+				196.0
+			],
+			[
+				105.9,
+				200.8
+			],
+			[
+				123.3,
+				203.0
+			]
+		],
+		"perch>ridge": [
+			[
+				90.5,
+				176.3
+			],
+			[
+				110.0,
+				180.0
+			],
+			[
+				119.9,
+				188.8
+			],
+			[
+				121.3,
+				193.8
+			],
+			[
+				130.3,
+				203.6
+			],
+			[
+				130.0,
+				208.0
+			],
+			[
+				174.0,
+				240.0
+			]
+		],
+		"platform>bough": [
+			[
+				115.8,
+				151.2
+			],
+			[
+				106.8,
+				166.7
+			],
+			[
+				100.0,
+				180.0
+			],
+			[
+				99.3,
+				194.9
+			]
+		],
+		"platform>sallow": [
+			[
+				115.8,
+				151.2
+			],
+			[
+				108.8,
+				150.6
+			],
+			[
+				108.8,
+				138.6
+			],
+			[
+				112.8,
+				133.5
+			]
+		],
+		"platform>school": [
+			[
+				115.8,
+				151.2
+			],
+			[
+				126.8,
+				183.2
+			]
+		],
+		"platform>spoon": [
+			[
+				115.8,
+				151.2
+			],
+			[
+				117.8,
+				166.7
+			],
+			[
+				118.0,
+				180.0
+			],
+			[
+				112.9,
+				188.2
+			]
+		],
+		"platform>stead": [
+			[
+				115.8,
+				151.2
+			],
+			[
+				168.0,
+				148.0
+			],
+			[
+				169.7,
+				143.2
+			]
+		],
+		"platform>stones": [
+			[
+				115.8,
+				151.2
+			],
+			[
+				150.0,
+				148.0
+			],
+			[
+				156.1,
+				142.5
+			]
+		],
+		"rod>farrow": [
+			[
+				138.0,
+				142.0
+			],
+			[
+				136.8,
+				197.0
+			]
+		],
+		"rod>school": [
+			[
+				138.0,
+				142.0
+			],
+			[
+				126.8,
+				183.2
+			]
+		],
+		"rod>splint": [
+			[
+				138.0,
+				142.0
+			],
+			[
+				138.6,
+				147.0
+			],
+			[
+				140.0,
+				152.0
+			],
+			[
+				154.8,
+				172.5
+			]
+		],
+		"rod>spoon": [
+			[
+				138.0,
+				142.0
+			],
+			[
+				112.9,
+				188.2
+			]
+		],
+		"rope>axle": [
+			[
+				108.4,
+				206.7
+			],
+			[
+				114.0,
+				206.0
+			],
+			[
+				116.3,
+				215.6
+			],
+			[
+				133.6,
+				217.3
+			]
+		],
+		"rope>basins": [
+			[
+				108.4,
+				206.7
+			],
+			[
+				84.0,
+				210.0
+			],
+			[
+				80.0,
+				214.0
+			]
+		],
+		"rope>bough": [
+			[
+				108.4,
+				206.7
+			],
+			[
+				105.9,
+				200.8
+			],
+			[
+				106.0,
+				194.0
+			],
+			[
+				99.3,
+				194.9
+			]
+		],
+		"rope>sallow": [
+			[
+				108.4,
+				206.7
+			],
+			[
+				105.9,
+				200.8
+			],
+			[
+				106.0,
+				192.0
+			],
+			[
+				108.0,
+				138.0
+			],
+			[
+				112.8,
+				133.5
+			]
+		],
+		"rope>school": [
+			[
+				108.4,
+				206.7
+			],
+			[
+				119.9,
+				200.8
+			],
+			[
+				120.0,
+				184.0
+			],
+			[
+				126.8,
+				183.2
+			]
+		],
+		"school>bough": [
+			[
+				126.8,
+				183.2
+			],
+			[
+				121.3,
+				183.8
+			],
+			[
+				106.0,
+				188.0
+			],
+			[
+				99.3,
+				194.9
+			]
+		],
+		"school>ridge": [
+			[
+				126.8,
+				183.2
+			],
+			[
+				132.0,
+				184.0
+			],
+			[
+				150.0,
+				204.0
+			],
+			[
+				174.0,
+				240.0
+			]
+		],
+		"school>sallow": [
+			[
+				126.8,
+				183.2
+			],
+			[
+				108.8,
+				150.6
+			],
+			[
+				108.8,
+				138.6
+			],
+			[
+				112.8,
+				133.5
+			]
+		],
+		"school>splint": [
+			[
+				126.8,
+				183.2
+			],
+			[
+				154.8,
+				172.5
+			]
+		],
+		"splint>ridge": [
+			[
+				154.8,
+				172.5
+			],
+			[
+				166.0,
+				232.0
+			],
+			[
+				174.0,
+				240.0
+			]
+		],
+		"spoon>axle": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				119.9,
+				188.8
+			],
+			[
+				122.0,
+				196.0
+			],
+			[
+				130.3,
+				203.6
+			],
+			[
+				133.6,
+				217.3
+			]
+		],
+		"spoon>basins": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				105.9,
+				188.8
+			],
+			[
+				96.0,
+				192.0
+			],
+			[
+				80.0,
+				214.0
+			]
+		],
+		"spoon>bough": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				105.9,
+				188.8
+			],
+			[
+				99.3,
+				194.9
+			]
+		],
+		"spoon>drop": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				118.0,
+				176.0
+			],
+			[
+				118.0,
+				166.0
+			],
+			[
+				112.3,
+				166.1
+			]
+		],
+		"spoon>farrow": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				119.9,
+				188.8
+			],
+			[
+				120.0,
+				194.0
+			],
+			[
+				136.8,
+				197.0
+			]
+		],
+		"spoon>glass": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				121.3,
+				183.8
+			],
+			[
+				122.0,
+				184.0
+			],
+			[
+				168.0,
+				178.0
+			],
+			[
+				168.3,
+				173.4
+			]
+		],
+		"spoon>imre": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				150.0,
+				146.0
+			],
+			[
+				151.6,
+				128.5
+			]
+		],
+		"spoon>loft": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				79.4,
+				185.7
+			]
+		],
+		"spoon>perch": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				94.0,
+				176.0
+			],
+			[
+				90.5,
+				176.3
+			]
+		],
+		"spoon>ridge": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				119.9,
+				188.8
+			],
+			[
+				122.0,
+				196.0
+			],
+			[
+				130.3,
+				203.6
+			],
+			[
+				130.0,
+				206.0
+			],
+			[
+				132.0,
+				208.0
+			],
+			[
+				174.0,
+				240.0
+			]
+		],
+		"spoon>rope": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				105.9,
+				188.8
+			],
+			[
+				106.0,
+				204.0
+			],
+			[
+				108.4,
+				206.7
+			]
+		],
+		"spoon>school": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				121.3,
+				183.8
+			],
+			[
+				126.8,
+				183.2
+			]
+		],
+		"spoon>splint": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				140.0,
+				174.0
+			],
+			[
+				154.8,
+				172.5
+			]
+		],
+		"spoon>twig": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				94.0,
+				176.0
+			],
+			[
+				70.6,
+				175.4
+			]
+		],
+		"spoon>works": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				119.9,
+				188.8
+			],
+			[
+				123.3,
+				203.0
+			]
+		],
+		"stead>ridge": [
+			[
+				169.7,
+				143.2
+			],
+			[
+				168.0,
+				194.0
+			],
+			[
+				174.0,
+				240.0
+			]
+		],
+		"stones>imre": [
+			[
+				156.1,
+				142.5
+			],
+			[
+				150.0,
+				132.0
+			],
+			[
+				151.6,
+				128.5
+			]
+		],
+		"stones>splint": [
+			[
+				156.1,
+				142.5
+			],
+			[
+				154.8,
+				172.5
+			]
+		],
+		"stones>spoon": [
+			[
+				156.1,
+				142.5
+			],
+			[
+				112.9,
+				188.2
+			]
+		],
+		"stones>stead": [
+			[
+				156.1,
+				142.5
+			],
+			[
+				156.0,
+				148.0
+			],
+			[
+				168.0,
+				148.0
+			],
+			[
+				169.7,
+				143.2
+			]
+		],
+		"twig>stead": [
+			[
+				70.6,
+				175.4
+			],
+			[
+				168.0,
+				148.0
+			],
+			[
+				169.7,
+				143.2
+			]
+		],
+		"works>axle": [
+			[
+				123.3,
+				203.0
+			],
+			[
+				130.3,
+				203.6
+			],
+			[
+				133.6,
+				217.3
+			]
+		],
+		"works>bough": [
+			[
+				123.3,
+				203.0
+			],
+			[
+				105.9,
+				200.8
+			],
+			[
+				106.0,
+				194.0
+			],
+			[
+				99.3,
+				194.9
+			]
+		],
+		"works>ridge": [
+			[
+				123.3,
+				203.0
+			],
+			[
+				130.3,
+				203.6
+			],
+			[
+				130.0,
+				208.0
+			],
+			[
+				174.0,
+				240.0
+			]
+		],
+		"works>school": [
+			[
+				123.3,
+				203.0
+			],
+			[
+				120.0,
+				190.0
+			],
+			[
+				120.0,
+				184.0
+			],
+			[
+				126.8,
+				183.2
+			]
+		]
+	},
+	"people": [
+		{
+			"npc": 63,
+			"id": "imre_sallow",
+			"name": "Imre Sallow",
+			"job": "Vote-keeper",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#e8e0cc",
+				"pants": "#2e2622"
+			},
+			"home": "imre",
+			"lines": [
+				"White for, black against. You may hold them. You may not keep them. People do try.",
+				"Twelve is more than eleven. I know how that sounds. Bring friends. A pack of tames settles most arguments before they start.",
+				"I had a wife who could do all the voices. The whole debate, both sides. She'd have us voting for the kettle.",
+				"My sister Dorcas laughed that night, and thinks it was the worst thing done in the room. It was a kind laugh. I was the one with the pen.",
+				"She sells masks by the third bridge. I go at midsummer. I say that I'm just looking. That's perfectly true.",
+				"I gave Finn Farrow a stone. A grey one, clay. He votes 'no' with it. It's the first time in fifty years that stone's been counted.",
+				"My niece Moira bandages me every year, on the day after midsummer. I've never been hurt. She's never asked. It's always the left hand, where the ring was.",
+				"'Guests are not counted.' Somebody said it. I wrote that somebody said it. It was a pen and a rule, and I was twenty-four, and I was somebody."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 381,
+					"from": "imre",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "stones",
+					"leave": 506,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 686,
+					"from": "stones",
+					"lane": 0.4
+				},
+				{
+					"at": 810,
+					"act": "work",
+					"place": "stones",
+					"leave": 776,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "imre",
+					"leave": 1073,
+					"from": "stones",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "imre"
+				}
+			],
+			"keeps": "stones"
+		},
+		{
+			"npc": 64,
+			"id": "eamon_farrow",
+			"name": "Eamon Farrow",
+			"job": "Armorer, rod-smith",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d9a27c",
+				"hair": "#9a9a9a",
+				"tunic": "#e8e0cc",
+				"pants": "#5a4a3a"
+			},
+			"home": "farrow",
+			"lines": [
+				"Speak up! No, wait your turn! No, go on, you've started!",
+				"Press G near a tame and it follows. Get six following and you're not a traveler, you're a movement. I have seen that beat a great deal of money.",
+				"See this clip? It does nothing. Now stand next to somebody. There. Now it does something.",
+				"Orla's got nineteen of them clipped together! And a goat! And Hamish there won't go to the privy without a headcount. That's my kind of army.",
+				"Ignace owns weather. Theodora owns promises. Saffi owns blue. I own a branch. They can all fit on it, that's what I keep telling them.",
+				"My Rory's never told a lie in his life, and he's walking around like a man who has. I'm waiting. He'll come. He's a Farrow, it takes us a day to agree on breakfast.",
+				"They let me hold Dad's stone. I was thirteen. The man next to me dropped black, so I dropped black. I never asked him why. I'd copied his boots that year, too."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "farrow"
+				},
+				{
+					"at": 420,
+					"act": "work",
+					"place": "rod",
+					"leave": 397,
+					"from": "farrow",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 697,
+					"from": "rod",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "rod",
+					"leave": 757,
+					"from": "spoon",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "work",
+					"place": "spoon",
+					"leave": 1057,
+					"from": "rod",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "rest",
+					"place": "farrow",
+					"leave": 1190,
+					"from": "spoon",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "farrow"
+				}
+			],
+			"keeps": "rod"
+		},
+		{
+			"npc": 65,
+			"id": "hettie_farrow",
+			"name": "Hettie Farrow",
+			"job": "Cook",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#6b4430",
+				"hair": "#9a9a9a",
+				"tunic": "#e8e0cc",
+				"pants": "#6e5a48"
+			},
+			"home": "farrow",
+			"lines": [
+				"Queue forks left and right. Both ends get the same soup. That's the point of the fork.",
+				"Eat before you fight and not during. Cooked meat, always. Berries will keep you walking, but they won't keep you standing.",
+				"I'd forty mothers and no mother. It works out at about the same amount of scolding.",
+				"They voted on the twins just as they'd voted on me. Forty hands, for Skerry and Lark. When it was me it was thirty-nine, and one man who'd fallen asleep.",
+				"Brynja down in the forest cooks for enemies. I cook for committees. We write. She has it easier.",
+				"Old Padraig says there was a woman handing up bread. He's said it for years. I told him that he was dreaming. Then I went and looked at that page, and there's a thumbprint on it. In flour.",
+				"Look at this hand. It isn't mine, and it isn't anyone's up here. 'Bread for ten tables.' I can never get it to rise. It wants something, and whoever wrote this thought that it was too obvious to say."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "cook",
+					"place": "spoon",
+					"leave": 290,
+					"from": "farrow",
+					"lane": -0.8
+				},
+				{
+					"at": 870,
+					"act": "eat",
+					"place": "spoon"
+				},
+				{
+					"at": 915,
+					"act": "shop",
+					"place": "rope",
+					"leave": 907,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 990,
+					"act": "cook",
+					"place": "spoon",
+					"leave": 982,
+					"from": "rope",
+					"lane": -0.6
+				},
+				{
+					"at": 1200,
+					"act": "rest",
+					"place": "farrow",
+					"leave": 1190,
+					"from": "spoon",
+					"lane": -0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "farrow"
+				}
+			],
+			"keeps": "spoon"
+		},
+		{
+			"npc": 66,
+			"id": "tansy_farrow",
+			"name": "Tansy Farrow",
+			"job": "Innkeeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#bb7f59",
+				"hair": "#d9b25a",
+				"tunic": "#9a3f35",
+				"pants": "#6e5a48"
+			},
+			"home": "loft",
+			"lines": [
+				"Hammock six. Don't turn over quickly. You'll set off seven through twenty.",
+				"The wind gets up before a storm, and the birds go quiet. If you're on a mount, get off the ridge. If you're not, get off faster.",
+				"Bertil came up from Quickgene to study our rams. One bit him. I bandaged it. He stayed for observation.",
+				"Rosie's found it. The glider. She sits in it. I hear it creak, and I stand there on the stairs with a pile of blankets, and I can't go up and I can't go down.",
+				"Dad sends jars. I've a shelf of them. I'd swap the lot for him being rude about my stairs.",
+				"Shona whistles for my brother, and he doesn't whistle back. She comes in here after, and orders two teas.",
+				"It's under the canvas. I've done every seam. Mum's hands are all over it, you can see where she held on. Perrin thinks that it burned. I told him so, because he was eight, and I was tired."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "loft"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 701,
+					"from": "loft",
+					"lane": -0.4
+				},
+				{
+					"at": 810,
+					"act": "work",
+					"place": "loft",
+					"leave": 791,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "loft"
+				}
+			],
+			"keeps": "loft"
+		},
+		{
+			"npc": 67,
+			"id": "perrin_farrow",
+			"name": "Perrin Farrow",
+			"job": "Glider mail pilot",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#dea57f",
+				"hair": "#4a2218",
+				"tunic": "#9a3f35",
+				"pants": "#5a4a3a"
+			},
+			"home": "perch",
+			"lines": [
+				"Post! Sign here. Or don't, I've got forty more platforms.",
+				"M opens your map, and it remembers where you've been, the altars, the envoys and the springs. If you're lost, look there first. If you're found out, I don't know.",
+				"Mum used to say that you don't fly it, you agree with it. I'm still arguing.",
+				"Shona's on my wing. I fly ahead. If she got level she'd see. She taught me to land. I'd tell her, I would, only I'd have to land first.",
+				"Juno, off the ferries, she waves her wings. That's not rude. That's how you say 'I can see you' up there.",
+				"Rory wrote 'worn' in the rope book. He knew. He looked straight at me, and he wrote 'worn'. I wish he'd hit me.",
+				"It was snow and wind and a line across my wing, so I cut it. That's all it was. It was just a line. And then in the spring they told me a name. Oskar. He was nineteen."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "deliver",
+					"place": "ridge",
+					"leave": 306,
+					"from": "perch",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 507,
+					"from": "ridge",
+					"lane": 0
+				},
+				{
+					"at": 600,
+					"act": "deliver",
+					"place": "ridge",
+					"leave": 567,
+					"from": "spoon",
+					"lane": 0
+				},
+				{
+					"at": 900,
+					"act": "work",
+					"place": "drop",
+					"leave": 850,
+					"from": "ridge",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1118,
+					"from": "drop",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "rest",
+					"place": "perch",
+					"leave": 1240,
+					"from": "spoon",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "perch"
+				}
+			]
+		},
+		{
+			"npc": 68,
+			"id": "nell_farrow",
+			"name": "Nell Farrow",
+			"job": "Weaponsmith and wagon-builder",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a17255",
+				"hair": "#d9b25a",
+				"tunic": "#6f8a96",
+				"pants": "#2e2622"
+			},
+			"home": "works",
+			"lines": [
+				"Grab a rope. Any rope. There, now you work here.",
+				"Metal, wood, fire. Build a forge as soon as you're able. After that, everybody else's rubbish is your ore.",
+				"The Skyforge has one engine the size of a hill. I've got sixty wagons the size of a shed. Ask me who gets home.",
+				"Declan's cost me eleven sandwiches. And Conall's been under the wagon with a lamp, and he came out and polished the axle, and didn't say a word. I think that the vote's changed.",
+				"Wade tried to steal this one. You can't. He sat there pulling one rope for an hour. I brought him a sandwich.",
+				"Niall's standing behind my husband on a rope that doesn't exist. I asked him why. He said, 'Balance.' I've put him down for a real one.",
+				"Rook did the axle. There, I've said it. We voted not to ask for help, and I asked, and it's the best axle in the world. If I tell them, do they vote to take it off?"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "works"
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 588,
+					"from": "works",
+					"lane": 0.4
+				},
+				{
+					"at": 660,
+					"act": "work",
+					"place": "works",
+					"leave": 648,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1068,
+					"from": "works",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "rest",
+					"place": "works",
+					"leave": 1188,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 1290,
+					"act": "sleep",
+					"place": "works"
+				}
+			],
+			"keeps": "works"
+		},
+		{
+			"npc": 69,
+			"id": "corin_sallow",
+			"name": "Corin Sallow",
+			"job": "Magic shop, storm-glass and struck wood",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d9a27c",
+				"hair": "#2c2c3a",
+				"tunic": "#6f8a96",
+				"pants": "#5a4a3a"
+			},
+			"home": "glass",
+			"lines": [
+				"Fine, thank you. Oh, sorry. How am I? You were about to ask.",
+				"Falling Wind pushes everything down and away. Learn it at thirty standing. It's no good for winning. It's very good for leaving.",
+				"Grandfather won't let me near the stones. He says it's cheating if I wince.",
+				"Ailsa threw a bucket of water at me on Thursday, and I didn't see it coming. I was so happy that I cried.",
+				"Vesper laughs a second late, and I laugh a second early. We went to a play once. People moved seats.",
+				"Lark looks in the glass for somebody with a lamp. I haven't told her. I've seen the lamp, too.",
+				"Ten banners. I counted them, and I counted twice, as he would. The tenth hadn't got a picture on it. It wasn't blank, though. It looked like washing."
+			],
+			"day": [
+				{
+					"at": 450,
+					"act": "work",
+					"place": "glass"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 694,
+					"from": "glass",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "glass",
+					"leave": 754,
+					"from": "spoon",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "glass"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "glass"
+				}
+			],
+			"keeps": "glass"
+		},
+		{
+			"npc": 70,
+			"id": "bertil_dace",
+			"name": "Bertil Dace",
+			"job": "Card shop and beast almanac",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#b27a56",
+				"hair": "#6b4a2a",
+				"tunic": "#9a3f35",
+				"pants": "#6e5a48"
+			},
+			"home": "loft",
+			"lines": [
+				"'The canopy ram is, by eleven votes to four, fierce.' I'd lost the vote on 'misunderstood'.",
+				"A male and a female of one kind, H on both, and keep them close, about a dozen steps. The young take each trait from one parent or the other.",
+				"Gran kept me in a drawer in the ward. A nice drawer. There was a badger in the next one.",
+				"Fergus has voted down 'fierce' nine times. And Tess has read the whole almanac. The whole of it. She turned to the empty page and just looked at me.",
+				"Mother isn't unkind. She'll remember the name of every creature she's ever raised. She once called me 'the tall one'.",
+				"My daughter Rosie asked why Grandmother Ilsa never visits. I said that she's busy. Rosie said, 'Is she the pipe?' I don't know what she's overheard. She's seven.",
+				"Look at the third column. Every night at two, down it goes. It isn't drought. It's a pipe. And I know whose, because I used to polish it."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "loft"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "twig",
+					"leave": 535,
+					"from": "loft",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 697,
+					"from": "twig",
+					"lane": -0.8
+				},
+				{
+					"at": 810,
+					"act": "work",
+					"place": "twig",
+					"leave": 787,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "loft",
+					"leave": 1075,
+					"from": "twig",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "loft"
+				}
+			],
+			"keeps": "twig"
+		},
+		{
+			"npc": 71,
+			"id": "joss_farrow",
+			"name": "Joss Farrow",
+			"job": "Clothier, rope and sailcloth",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#b5652a",
+				"tunic": "#c8763a",
+				"pants": "#5a4a3a"
+			},
+			"home": "sallow",
+			"lines": [
+				"Take your time choosing. Everyone does. We've a chair for it.",
+				"If you've won some colours, wear them here. Red and copper. It won't stop an arrow, but it'll stop the question before the arrow.",
+				"Hettie and I aren't blood. We're soup. It's thicker.",
+				"Una hung my banner facing the road. All ten forks of it, dripping. Nobody said a thing. But I noticed that nobody took it down.",
+				"I met Aru when she was asking for order. I thought she meant from the menu.",
+				"Elowen and her mother speak in paragraphs. I love them. I made Elowen a coat with forty pockets, and she's written on the lining.",
+				"Ten forks. Count them. I started the year we were married. I thought somebody would say, 'Joss, that's one too many'. And I'd say, 'is it?' And then we'd be talking about it."
+			],
+			"day": [
+				{
+					"at": 390,
+					"act": "eat",
+					"place": "sallow"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "rope",
+					"leave": 443,
+					"from": "sallow",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 712,
+					"from": "rope",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "rope",
+					"leave": 772,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "play",
+					"place": "school",
+					"leave": 1068,
+					"from": "rope",
+					"lane": -0.4
+				},
+				{
+					"at": 1170,
+					"act": "eat",
+					"place": "sallow",
+					"leave": 1140,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "sallow"
+				}
+			],
+			"keeps": "rope"
+		},
+		{
+			"npc": 222,
+			"id": "rory_farrow",
+			"name": "Rory Farrow",
+			"job": "Rope foreman",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#9e7053",
+				"hair": "#3b2416",
+				"tunic": "#9a3f35",
+				"pants": "#3a3f44"
+			},
+			"home": "bough",
+			"lines": [
+				"Bounce on it. Go on. If it's going to go, I'd rather it went with me watching.",
+				"Perrin's lines. I check them twice now. There was one that I should've asked him about. He looked so tired, and I wrote 'worn'. It was a kindness. It was a lie."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "platform",
+					"leave": 272,
+					"from": "bough",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 514,
+					"from": "platform",
+					"lane": 0
+				},
+				{
+					"at": 600,
+					"act": "work",
+					"place": "works",
+					"leave": 588,
+					"from": "spoon",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "work",
+					"place": "loft",
+					"leave": 811,
+					"from": "works",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "basins",
+					"leave": 997,
+					"from": "loft",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1121,
+					"from": "basins",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "bough",
+					"leave": 1255,
+					"from": "spoon",
+					"lane": 0
+				}
+			],
+			"keeps": "platform"
+		},
+		{
+			"npc": 223,
+			"id": "maeve_farrow",
+			"name": "Maeve Farrow",
+			"job": "Teacher",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#6b4430",
+				"hair": "#3b2416",
+				"tunic": "#c8763a",
+				"pants": "#6e5a48"
+			},
+			"home": "bough",
+			"lines": [
+				"Hands up. No, I'm asking you. We don't start until everybody's here.",
+				"Aru sat in on a lesson, and one of the infants told her to wait her turn. She put it in the minutes."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "cook",
+					"place": "bough"
+				},
+				{
+					"at": 480,
+					"act": "teach",
+					"place": "school",
+					"leave": 470,
+					"from": "bough",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 714,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "teach",
+					"place": "school",
+					"leave": 774,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "platform",
+					"leave": 997,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1114,
+					"from": "platform",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "bough",
+					"leave": 1255,
+					"from": "spoon",
+					"lane": 0.4
+				}
+			],
+			"keeps": "school"
+		},
+		{
+			"npc": 224,
+			"id": "declan_farrow",
+			"name": "Declan Farrow",
+			"job": "Pupil and wagon-scrubber",
+			"size": 0.87,
+			"look": {
+				"model": "character-medium",
+				"skin": "#7c523b",
+				"hair": "#3b2416",
+				"tunic": "#9a3f35",
+				"pants": "#3a3f44"
+			},
+			"home": "bough",
+			"lines": [
+				"I don't know anything about any axle. Is that ham?",
+				"Nell says that a secret's like a rope. It's all right as long as everyone's pulling. I'm only thirteen. I've not got much weight."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "works",
+					"leave": 346,
+					"from": "bough",
+					"lane": 0.6
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "school",
+					"leave": 467,
+					"from": "works",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 714,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 774,
+					"from": "spoon",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "works",
+					"leave": 947,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1128,
+					"from": "works",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "bough",
+					"leave": 1255,
+					"from": "spoon",
+					"lane": 0.8
+				}
+			]
+		},
+		{
+			"npc": 225,
+			"id": "orla_farrow",
+			"name": "Orla Farrow",
+			"job": "Pupil",
+			"size": 0.79,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#7b523b",
+				"hair": "#3b2416",
+				"tunic": "#6f8a96",
+				"pants": "#3a3f44"
+			},
+			"home": "bough",
+			"lines": [
+				"Clip in! You're number fourteen. We don't leave anybody. Last week we had to take a goat.",
+				"Grandad Eamon says that alone it does nothing. I've been alone. It's true. It's really boring."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 415,
+					"from": "bough",
+					"lane": -0.8
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "school",
+					"leave": 474,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 714,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 774,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "rod",
+					"leave": 941,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1057,
+					"from": "rod",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "bough",
+					"leave": 1195,
+					"from": "spoon",
+					"lane": -0.8
+				}
+			]
+		},
+		{
+			"npc": 226,
+			"id": "finn_farrow",
+			"name": "Finn Farrow",
+			"job": "Child",
+			"size": 0.67,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8a5f45",
+				"hair": "#3b2416",
+				"tunic": "#e8e0cc",
+				"pants": "#5a4a3a"
+			},
+			"home": "bough",
+			"lines": [
+				"No.",
+				"Mr. Imre gave me my own stone. It's grey. He said, 'That's a very old seat you've got there.'"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 415,
+					"from": "bough",
+					"lane": -0.4
+				},
+				{
+					"at": 555,
+					"act": "school",
+					"place": "school",
+					"leave": 549,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 714,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "bough",
+					"leave": 775,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "rope",
+					"leave": 894,
+					"from": "bough",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1072,
+					"from": "rope",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "bough",
+					"leave": 1135,
+					"from": "spoon",
+					"lane": -0.4
+				}
+			]
+		},
+		{
+			"npc": 227,
+			"id": "shona_farrow",
+			"name": "Shona Farrow",
+			"job": "Glider pilot",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8e6248",
+				"hair": "#3b2416",
+				"tunic": "#e8e0cc",
+				"pants": "#6e5a48"
+			},
+			"home": "perch",
+			"lines": [
+				"Two whistles means 'I'm here'. One means 'where are you?' I've been doing a lot of the one.",
+				"He's my cousin, and I taught him to land. Something's broken, and it isn't his wing. Ask Perrin what happened to his knife. He won't tell me. He might tell somebody he doesn't love."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "deliver",
+					"place": "ridge",
+					"leave": 306,
+					"from": "perch",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 507,
+					"from": "ridge",
+					"lane": 0
+				},
+				{
+					"at": 600,
+					"act": "deliver",
+					"place": "ridge",
+					"leave": 567,
+					"from": "spoon",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "train",
+					"place": "drop",
+					"leave": 790,
+					"from": "ridge",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "loft",
+					"leave": 1002,
+					"from": "drop",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1121,
+					"from": "loft",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "perch",
+					"leave": 1240,
+					"from": "spoon",
+					"lane": 0
+				}
+			]
+		},
+		{
+			"npc": 228,
+			"id": "rosie_farrow",
+			"name": "Rosie Farrow",
+			"job": "Pupil",
+			"size": 0.7,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#b77d57",
+				"hair": "#d9b25a",
+				"tunic": "#6f8a96",
+				"pants": "#3a3f44"
+			},
+			"home": "loft",
+			"lines": [
+				"There's a bird under the canvas in our loft. It's asleep. My mum's Tansy, and she says there isn't, but she says it very fast.",
+				"Dad did me a card. It says, 'Rosie: fierce, by four votes to three.' There's only three of us. The ram voted."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "loft"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "school",
+					"leave": 456,
+					"from": "loft",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 714,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "loft",
+					"leave": 761,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "twig",
+					"leave": 955,
+					"from": "loft",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "loft",
+					"leave": 1075,
+					"from": "twig",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "loft"
+				}
+			]
+		},
+		{
+			"npc": 229,
+			"id": "elowen_sallow",
+			"name": "Elowen Sallow",
+			"job": "Pupil and speech-writer",
+			"size": 0.98,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#b5652a",
+				"tunic": "#7a5a40",
+				"pants": "#3a3f44"
+			},
+			"home": "sallow",
+			"lines": [
+				"What do you want to say? I'll make it sound as if you'd thought of it before you came in.",
+				"One voice, once. I can make it sound like freedom or like a king. I did both. Mum asked which I believed. Not Aru the Storm-Singer, just Mum. I said, 'Whichever I read last.' That's what scares me about it."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "sallow"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "school",
+					"leave": 450,
+					"from": "sallow",
+					"lane": 0.6
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 714,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 774,
+					"from": "spoon",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "platform",
+					"leave": 937,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "sallow",
+					"leave": 1132,
+					"from": "platform",
+					"lane": 0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "sallow"
+				}
+			]
+		},
+		{
+			"npc": 230,
+			"id": "dorcas_blythe",
+			"name": "Dorcas Blythe",
+			"job": "Opener of debates",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9a27c",
+				"hair": "#e6e2dc",
+				"tunic": "#6f8a96",
+				"pants": "#3a3f44"
+			},
+			"home": "stead",
+			"lines": [
+				"I declare this conversation open. Any seconders?",
+				"Imre blames himself for the rule. I laughed. Everybody did. It was a warm sort of a laugh. That woman stood there in it, and she could see that we liked her, and that it wouldn't make any difference."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "walk",
+					"place": "platform",
+					"leave": 325,
+					"from": "stead",
+					"lane": -0.8
+				},
+				{
+					"at": 540,
+					"act": "chat",
+					"place": "stones",
+					"leave": 511,
+					"from": "platform",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 686,
+					"from": "stones",
+					"lane": -0.8
+				},
+				{
+					"at": 825,
+					"act": "work",
+					"place": "platform",
+					"leave": 792,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "stones",
+					"leave": 991,
+					"from": "platform",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "stead",
+					"leave": 1130,
+					"from": "stones",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "stead"
+				}
+			]
+		},
+		{
+			"npc": 231,
+			"id": "fergus_blythe",
+			"name": "Fergus Blythe",
+			"job": "Ram-herder",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#6b4430",
+				"hair": "#e6e2dc",
+				"tunic": "#9a3f35",
+				"pants": "#3a3f44"
+			},
+			"home": "stead",
+			"lines": [
+				"Fierce! He put 'fierce'! That ram's got feelings. She got them from being called fierce.",
+				"Bertil asked me what's in the springs. I said that they're low, and he went the color of milk. He knows something. He's a poor liar. It's his best quality."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "ridge",
+					"leave": 247,
+					"from": "stead",
+					"lane": -0.4
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "stead",
+					"leave": 547,
+					"from": "ridge",
+					"lane": -0.4
+				},
+				{
+					"at": 750,
+					"act": "tend",
+					"place": "ridge",
+					"leave": 697,
+					"from": "stead",
+					"lane": -0.4
+				},
+				{
+					"at": 900,
+					"act": "rest",
+					"place": "spoon",
+					"leave": 858,
+					"from": "ridge",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "twig",
+					"leave": 990,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "stead",
+					"leave": 1088,
+					"from": "twig",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "stead"
+				}
+			]
+		},
+		{
+			"npc": 232,
+			"id": "conall_blythe",
+			"name": "Conall Blythe",
+			"job": "Wagon crew chief",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#96694e",
+				"hair": "#d9b25a",
+				"tunic": "#c8763a",
+				"pants": "#5a4a3a"
+			},
+			"home": "axle",
+			"lines": [
+				"And PULL. And you're not on the crew. You're breathing in time, though.",
+				"I moved that motion. 'We'll do it ourselves.' Nell went red. Then I crawled under and saw the axle. I'm not a clever man, but I can tell when I've been helped."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "works",
+					"leave": 292,
+					"from": "axle",
+					"lane": 0
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 588,
+					"from": "works",
+					"lane": 0
+				},
+				{
+					"at": 660,
+					"act": "train",
+					"place": "ridge",
+					"leave": 627,
+					"from": "spoon",
+					"lane": 0
+				},
+				{
+					"at": 900,
+					"act": "work",
+					"place": "works",
+					"leave": 877,
+					"from": "ridge",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1068,
+					"from": "works",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "axle",
+					"leave": 1242,
+					"from": "spoon",
+					"lane": 0
+				}
+			],
+			"keeps": "works",
+			"side": -1
+		},
+		{
+			"npc": 233,
+			"id": "una_blythe",
+			"name": "Una Blythe",
+			"job": "Keeper of the rain basins",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#cd9d7d",
+				"hair": "#4a2218",
+				"tunic": "#6f8a96",
+				"pants": "#3a3f44"
+			},
+			"home": "axle",
+			"lines": [
+				"No order. You get the next peg. I've had judges argue.",
+				"Joss brings his banner to be washed at night. There's ten forks on it. I counted, folding it. I hung it facing the road."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "basins",
+					"leave": 280,
+					"from": "axle",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 521,
+					"from": "basins",
+					"lane": 0.4
+				},
+				{
+					"at": 600,
+					"act": "laundry",
+					"place": "basins",
+					"leave": 581,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 840,
+					"act": "laundry",
+					"place": "basins"
+				},
+				{
+					"at": 1020,
+					"act": "shop",
+					"place": "rope",
+					"leave": 1006,
+					"from": "basins",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1132,
+					"from": "rope",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "axle",
+					"leave": 1242,
+					"from": "spoon",
+					"lane": 0.4
+				}
+			]
+		},
+		{
+			"npc": 234,
+			"id": "niall_blythe",
+			"name": "Niall Blythe",
+			"job": "Wagon hand, rope nine",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#ac7d60",
+				"hair": "#4a2218",
+				"tunic": "#c8763a",
+				"pants": "#6e5a48"
+			},
+			"home": "axle",
+			"lines": [
+				"Rope nine! Best rope. Don't ask rope eight.",
+				"Wade keeps looking over his shoulder this week. I moved to rope thirteen. We don't have a rope thirteen. I just stand behind him."
+			],
+			"day": [
+				{
+					"at": 315,
+					"act": "work",
+					"place": "works",
+					"leave": 312,
+					"from": "axle",
+					"lane": 0.8,
+					"run": true
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 588,
+					"from": "works",
+					"lane": 0.8
+				},
+				{
+					"at": 660,
+					"act": "train",
+					"place": "ridge",
+					"leave": 627,
+					"from": "spoon",
+					"lane": 0.8
+				},
+				{
+					"at": 900,
+					"act": "work",
+					"place": "works",
+					"leave": 877,
+					"from": "ridge",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "play",
+					"place": "loft",
+					"leave": 1051,
+					"from": "works",
+					"lane": 0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "axle",
+					"leave": 1284,
+					"from": "loft",
+					"lane": 0.6
+				}
+			]
+		},
+		{
+			"npc": 235,
+			"id": "tess_blythe",
+			"name": "Tess Blythe",
+			"job": "Pupil and ram-girl",
+			"size": 0.93,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#ad7e61",
+				"hair": "#4a2218",
+				"tunic": "#c8763a",
+				"pants": "#5a4a3a"
+			},
+			"home": "axle",
+			"lines": [
+				"He's not going to butt you. He's voting.",
+				"Bertil's got a page with nothing on it. He's proofread it nine times."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "ridge",
+					"leave": 284,
+					"from": "axle",
+					"lane": -0.8
+				},
+				{
+					"at": 490,
+					"act": "school",
+					"place": "school",
+					"leave": 479,
+					"from": "ridge",
+					"lane": -0.8,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 714,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 774,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "tend",
+					"place": "ridge",
+					"leave": 929,
+					"from": "school",
+					"lane": -0.6
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "axle",
+					"leave": 1124,
+					"from": "ridge",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "axle"
+				}
+			]
+		},
+		{
+			"npc": 236,
+			"id": "moira_blythe",
+			"name": "Moira Blythe",
+			"job": "Infirmarer",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#9b6d51",
+				"hair": "#6b4a2a",
+				"tunic": "#6f8a96",
+				"pants": "#6e5a48"
+			},
+			"home": "splint",
+			"lines": [
+				"Does it tingle? Good. Does it hum? Come in and sit down.",
+				"Imre comes on the day after midsummer. Every year. There's never anything wrong with him. I put a bandage on something, and he thanks me."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "splint"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 700,
+					"from": "splint",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "splint",
+					"leave": 760,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "stones",
+					"leave": 1009,
+					"from": "splint",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "splint",
+					"leave": 1129,
+					"from": "stones",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "splint"
+				}
+			],
+			"keeps": "splint"
+		},
+		{
+			"npc": 237,
+			"id": "hamish_blythe",
+			"name": "Hamish Blythe",
+			"job": "Hunter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#4a2218",
+				"tunic": "#7a5a40",
+				"pants": "#2e2622"
+			},
+			"home": "splint",
+			"lines": [
+				"Six out, six back. You can be seven. Say your number when I say mine.",
+				"Eamon's plate held a saurid off me. It wasn't my plate. It was the lad's next to me. That's the thing with it."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "hunt",
+					"place": "ridge",
+					"leave": 207,
+					"from": "splint",
+					"lane": 0
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 627,
+					"from": "ridge",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "deliver",
+					"place": "rod",
+					"leave": 697,
+					"from": "spoon",
+					"lane": 0
+				},
+				{
+					"at": 900,
+					"act": "rest",
+					"place": "splint",
+					"leave": 888,
+					"from": "rod",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "train",
+					"place": "ridge",
+					"leave": 987,
+					"from": "splint",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "splint",
+					"leave": 1107,
+					"from": "ridge",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "splint"
+				}
+			]
+		},
+		{
+			"npc": 238,
+			"id": "skerry_blythe",
+			"name": "Skerry Blythe",
+			"job": "Orphan, pupil",
+			"size": 0.84,
+			"look": {
+				"model": "character-medium",
+				"skin": "#b37c59",
+				"hair": "#4a2218",
+				"tunic": "#c8763a",
+				"pants": "#5a4a3a"
+			},
+			"home": "splint",
+			"lines": [
+				"Forty people wanted us. We got to pick. It took ages. It was brilliant.",
+				"Hettie cried in the soup. She said that she'd been voted on, once. She gave us the end of the loaf. Both ends."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "splint"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "school",
+					"leave": 466,
+					"from": "splint",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 714,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 774,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "train",
+					"place": "drop",
+					"leave": 940,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "splint",
+					"leave": 1118,
+					"from": "drop",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "splint"
+				}
+			]
+		},
+		{
+			"npc": 239,
+			"id": "lark_blythe",
+			"name": "Lark Blythe",
+			"job": "Orphan, pupil",
+			"size": 0.84,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#ae7958",
+				"hair": "#6b4a2a",
+				"tunic": "#9a3f35",
+				"pants": "#3a3f44"
+			},
+			"home": "splint",
+			"lines": [
+				"That's my end. That's his. We don't need it. We just like to know.",
+				"Corin lets me look for nothing. He says, 'Who is it?' before I've sat down. I say, 'I don't know yet.' She's got a lamp, though."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "splint"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "school",
+					"leave": 466,
+					"from": "splint",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 714,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 774,
+					"from": "spoon",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "glass",
+					"leave": 940,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "splint",
+					"leave": 1131,
+					"from": "glass",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "splint"
+				}
+			]
+		},
+		{
+			"npc": 240,
+			"id": "ailsa_sallow",
+			"name": "Ailsa Sallow",
+			"job": "Storm-glass maker",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9a27c",
+				"hair": "#3b2416",
+				"tunic": "#7a5a40",
+				"pants": "#5a4a3a"
+			},
+			"home": "glass",
+			"lines": [
+				"Think of a number. Don't tell Corin. He'll be ever so smug.",
+				"He saw something in the big pane and won't talk about it. He's never kept a thing from me for longer than a second."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "gather",
+					"place": "ridge",
+					"leave": 329,
+					"from": "glass",
+					"lane": -0.8
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "glass",
+					"leave": 509,
+					"from": "ridge",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 694,
+					"from": "glass",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "glass",
+					"leave": 754,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "glass"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "glass"
+				}
+			]
+		},
+		{
+			"npc": 241,
+			"id": "padraig",
+			"name": "Padraig Roe",
+			"job": "Oldest wagon-hand",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#e6e2dc",
+				"tunic": "#6f8a96",
+				"pants": "#5a4a3a"
+			},
+			"home": "axle",
+			"lines": [
+				"A door and four barrels. The Skyforge had an engine. The engine's still in the ditch.",
+				"They'd a cook on the last night of the lean years, not one of ours, handing bread up into the tree. Hettie's never believed me. I said, 'Look at that page in your book, then, girl.'"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "walk",
+					"place": "works",
+					"leave": 350,
+					"from": "axle",
+					"lane": -0.4
+				},
+				{
+					"at": 540,
+					"act": "chat",
+					"place": "works"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 705,
+					"from": "works",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "axle",
+					"leave": 757,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "spoon",
+					"leave": 937,
+					"from": "axle",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "chat",
+					"place": "rope",
+					"leave": 1070,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "axle",
+					"leave": 1180,
+					"from": "rope",
+					"lane": -0.4
+				}
+			]
+		}
+	]
+}

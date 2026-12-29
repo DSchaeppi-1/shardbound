@@ -1,0 +1,3078 @@
+{
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
+	"guild": "verdant_wardens",
+	"centre": [
+		-97,
+		133
+	],
+	"places": {
+		"bell": {
+			"name": "The Bell Tent",
+			"x": -147.7,
+			"z": 138.4,
+			"door": [
+				-141.7,
+				138.4
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"line": {
+			"name": "The East Bell-line",
+			"x": -57.2,
+			"z": 165.4,
+			"door": [
+				-61.7,
+				165.4
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"pail": {
+			"name": "The Warm Pail",
+			"x": -117.0,
+			"z": 161.0,
+			"door": [
+				-117.0,
+				156.0
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"tents": {
+			"name": "The Leaning Tents",
+			"x": -95.2,
+			"z": 150.4,
+			"door": [
+				-95.2,
+				145.4
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"bough": {
+			"name": "The Bent Bough",
+			"x": -102.2,
+			"z": 117.3,
+			"door": [
+				-102.2,
+				121.3
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"fleece": {
+			"name": "The Second Fleece",
+			"x": -130.6,
+			"z": 128.2,
+			"door": [
+				-126.1,
+				128.2
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"tree": {
+			"name": "The Hollow Tree",
+			"x": -122.8,
+			"z": 111.4,
+			"door": [
+				-118.3,
+				111.4
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"stable": {
+			"name": "The Moving Stable",
+			"x": -103.1,
+			"z": 184.1,
+			"door": [
+				-103.1,
+				180.1
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"undyed": {
+			"name": "Undyed",
+			"x": -133.5,
+			"z": 169.1,
+			"door": [
+				-129.0,
+				169.1
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"notice": {
+			"name": "The Notice Tree",
+			"x": -99.6,
+			"z": 167.4,
+			"door": [
+				-99.6,
+				164.4
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"easthut": {
+			"name": "East hill hut",
+			"x": -70.1,
+			"z": 176.8,
+			"door": [
+				-70.1,
+				172.8
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"cottage": {
+			"name": "West hill cottage",
+			"x": -107.5,
+			"z": 101.1,
+			"door": [
+				-107.5,
+				105.1
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"fold": {
+			"name": "Fold House",
+			"x": -113.6,
+			"z": 137.0,
+			"door": [
+				-109.1,
+				137.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"school": {
+			"name": "The Lap",
+			"x": -128.4,
+			"z": 146.5,
+			"door": [
+				-123.9,
+				146.5
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"arch": {
+			"name": "Low Arch",
+			"x": -143.2,
+			"z": 155.0,
+			"door": [
+				-138.7,
+				155.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"warden": {
+			"name": "The third mosshulk",
+			"x": -86.0,
+			"z": 183.3,
+			"door": [
+				-86.0,
+				179.3
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"brook": {
+			"name": "The Bleaching Brook",
+			"x": -119.6,
+			"z": 179.2
+		},
+		"deep": {
+			"name": "The deep jungle edge",
+			"x": -158.7,
+			"z": 218.4
+		}
+	},
+	"paths": {
+		"arch>brook": [
+			[
+				-137.1,
+				155.0
+			],
+			[
+				-128.0,
+				164.1
+			],
+			[
+				-120.0,
+				174.0
+			]
+		],
+		"arch>deep": [
+			[
+				-137.1,
+				155.0
+			],
+			[
+				-137.7,
+				160.0
+			],
+			[
+				-158.0,
+				218.0
+			]
+		],
+		"bell>arch": [
+			[
+				-140.1,
+				138.4
+			],
+			[
+				-137.1,
+				155.0
+			]
+		],
+		"bell>cottage": [
+			[
+				-140.1,
+				138.4
+			],
+			[
+				-124.0,
+				134.0
+			],
+			[
+				-107.5,
+				106.7
+			]
+		],
+		"bell>deep": [
+			[
+				-140.1,
+				138.4
+			],
+			[
+				-140.7,
+				144.4
+			],
+			[
+				-148.7,
+				150.0
+			],
+			[
+				-150.0,
+				152.0
+			],
+			[
+				-158.0,
+				218.0
+			]
+		],
+		"bell>fleece": [
+			[
+				-140.1,
+				138.4
+			],
+			[
+				-124.0,
+				134.0
+			],
+			[
+				-124.5,
+				128.2
+			]
+		],
+		"bell>fold": [
+			[
+				-140.1,
+				138.4
+			],
+			[
+				-119.1,
+				132.0
+			],
+			[
+				-108.0,
+				132.0
+			],
+			[
+				-107.5,
+				137.0
+			]
+		],
+		"bell>pail": [
+			[
+				-140.1,
+				138.4
+			],
+			[
+				-134.0,
+				152.0
+			],
+			[
+				-117.0,
+				154.4
+			]
+		],
+		"bough>cottage": [
+			[
+				-102.2,
+				122.9
+			],
+			[
+				-108.0,
+				122.0
+			],
+			[
+				-107.5,
+				106.7
+			]
+		],
+		"bough>school": [
+			[
+				-102.2,
+				122.9
+			],
+			[
+				-120.0,
+				132.0
+			],
+			[
+				-122.3,
+				146.5
+			]
+		],
+		"bough>tree": [
+			[
+				-102.2,
+				122.9
+			],
+			[
+				-108.0,
+				122.0
+			],
+			[
+				-116.7,
+				111.4
+			]
+		],
+		"brook>deep": [
+			[
+				-120.0,
+				174.0
+			],
+			[
+				-126.0,
+				174.0
+			],
+			[
+				-158.0,
+				218.0
+			]
+		],
+		"fleece>arch": [
+			[
+				-124.5,
+				128.2
+			],
+			[
+				-124.0,
+				134.0
+			],
+			[
+				-134.0,
+				140.0
+			],
+			[
+				-137.1,
+				155.0
+			]
+		],
+		"fleece>cottage": [
+			[
+				-124.5,
+				128.2
+			],
+			[
+				-107.5,
+				106.7
+			]
+		],
+		"fleece>deep": [
+			[
+				-124.5,
+				128.2
+			],
+			[
+				-122.0,
+				154.0
+			],
+			[
+				-124.0,
+				155.0
+			],
+			[
+				-128.0,
+				174.1
+			],
+			[
+				-138.0,
+				198.0
+			],
+			[
+				-158.0,
+				218.0
+			]
+		],
+		"fold>deep": [
+			[
+				-107.5,
+				137.0
+			],
+			[
+				-108.0,
+				142.0
+			],
+			[
+				-124.0,
+				155.0
+			],
+			[
+				-128.0,
+				174.1
+			],
+			[
+				-134.0,
+				194.0
+			],
+			[
+				-158.0,
+				218.0
+			]
+		],
+		"line>easthut": [
+			[
+				-63.3,
+				165.4
+			],
+			[
+				-70.1,
+				171.2
+			]
+		],
+		"line>pail": [
+			[
+				-63.3,
+				165.4
+			],
+			[
+				-78.0,
+				158.0
+			],
+			[
+				-102.2,
+				156.4
+			],
+			[
+				-110.0,
+				155.0
+			],
+			[
+				-117.0,
+				154.4
+			]
+		],
+		"notice>arch": [
+			[
+				-99.6,
+				162.8
+			],
+			[
+				-110.0,
+				155.0
+			],
+			[
+				-137.1,
+				155.0
+			]
+		],
+		"notice>school": [
+			[
+				-99.6,
+				162.8
+			],
+			[
+				-122.3,
+				146.5
+			]
+		],
+		"pail>arch": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-137.1,
+				155.0
+			]
+		],
+		"pail>bough": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-108.1,
+				142.0
+			],
+			[
+				-102.2,
+				122.9
+			]
+		],
+		"pail>brook": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-124.0,
+				155.0
+			],
+			[
+				-124.0,
+				170.0
+			],
+			[
+				-120.0,
+				174.0
+			]
+		],
+		"pail>deep": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-124.0,
+				155.0
+			],
+			[
+				-128.0,
+				174.1
+			],
+			[
+				-136.0,
+				196.0
+			],
+			[
+				-158.0,
+				218.0
+			]
+		],
+		"pail>easthut": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-110.0,
+				155.0
+			],
+			[
+				-96.0,
+				160.0
+			],
+			[
+				-86.0,
+				170.0
+			],
+			[
+				-70.1,
+				171.2
+			]
+		],
+		"pail>fleece": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-124.5,
+				128.2
+			]
+		],
+		"pail>fold": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-108.1,
+				142.0
+			],
+			[
+				-107.5,
+				137.0
+			]
+		],
+		"pail>notice": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-110.0,
+				155.0
+			],
+			[
+				-99.6,
+				162.8
+			]
+		],
+		"pail>school": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-122.3,
+				146.5
+			]
+		],
+		"pail>stable": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-110.0,
+				155.0
+			],
+			[
+				-103.1,
+				178.5
+			]
+		],
+		"pail>tents": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-102.2,
+				144.4
+			],
+			[
+				-95.2,
+				143.8
+			]
+		],
+		"pail>tree": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-120.0,
+				136.0
+			],
+			[
+				-116.7,
+				111.4
+			]
+		],
+		"pail>undyed": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-124.0,
+				155.0
+			],
+			[
+				-127.4,
+				169.1
+			]
+		],
+		"school>arch": [
+			[
+				-122.3,
+				146.5
+			],
+			[
+				-122.0,
+				152.0
+			],
+			[
+				-137.1,
+				155.0
+			]
+		],
+		"school>brook": [
+			[
+				-122.3,
+				146.5
+			],
+			[
+				-122.9,
+				151.5
+			],
+			[
+				-124.0,
+				155.0
+			],
+			[
+				-124.0,
+				168.0
+			],
+			[
+				-120.0,
+				174.0
+			]
+		],
+		"school>deep": [
+			[
+				-122.3,
+				146.5
+			],
+			[
+				-130.0,
+				190.0
+			],
+			[
+				-158.0,
+				218.0
+			]
+		],
+		"stable>deep": [
+			[
+				-103.1,
+				178.5
+			],
+			[
+				-110.0,
+				178.0
+			],
+			[
+				-128.0,
+				196.0
+			],
+			[
+				-158.0,
+				218.0
+			]
+		],
+		"stable>notice": [
+			[
+				-103.1,
+				178.5
+			],
+			[
+				-106.0,
+				162.0
+			],
+			[
+				-99.6,
+				162.8
+			]
+		],
+		"stable>school": [
+			[
+				-103.1,
+				178.5
+			],
+			[
+				-110.0,
+				155.0
+			],
+			[
+				-122.3,
+				146.5
+			]
+		],
+		"stable>undyed": [
+			[
+				-103.1,
+				178.5
+			],
+			[
+				-127.4,
+				169.1
+			]
+		],
+		"stable>warden": [
+			[
+				-103.1,
+				178.5
+			],
+			[
+				-86.0,
+				177.7
+			]
+		],
+		"tents>arch": [
+			[
+				-95.2,
+				143.8
+			],
+			[
+				-102.2,
+				144.4
+			],
+			[
+				-116.0,
+				148.0
+			],
+			[
+				-134.0,
+				156.0
+			],
+			[
+				-137.1,
+				155.0
+			]
+		],
+		"tents>brook": [
+			[
+				-95.2,
+				143.8
+			],
+			[
+				-102.0,
+				144.0
+			],
+			[
+				-110.0,
+				167.0
+			],
+			[
+				-120.0,
+				174.0
+			]
+		],
+		"tents>fleece": [
+			[
+				-95.2,
+				143.8
+			],
+			[
+				-108.1,
+				132.0
+			],
+			[
+				-124.5,
+				128.2
+			]
+		],
+		"tents>stable": [
+			[
+				-95.2,
+				143.8
+			],
+			[
+				-102.0,
+				144.0
+			],
+			[
+				-106.0,
+				168.0
+			],
+			[
+				-103.1,
+				178.5
+			]
+		],
+		"tree>cottage": [
+			[
+				-116.7,
+				111.4
+			],
+			[
+				-107.5,
+				106.7
+			]
+		],
+		"tree>school": [
+			[
+				-116.7,
+				111.4
+			],
+			[
+				-122.3,
+				146.5
+			]
+		],
+		"undyed>brook": [
+			[
+				-127.4,
+				169.1
+			],
+			[
+				-120.0,
+				174.0
+			]
+		],
+		"undyed>deep": [
+			[
+				-127.4,
+				169.1
+			],
+			[
+				-128.0,
+				174.1
+			],
+			[
+				-132.0,
+				182.0
+			],
+			[
+				-158.0,
+				218.0
+			]
+		],
+		"undyed>notice": [
+			[
+				-127.4,
+				169.1
+			],
+			[
+				-110.0,
+				167.0
+			],
+			[
+				-104.0,
+				162.0
+			],
+			[
+				-99.6,
+				162.8
+			]
+		],
+		"warden>deep": [
+			[
+				-86.0,
+				177.7
+			],
+			[
+				-110.0,
+				178.0
+			],
+			[
+				-116.0,
+				184.0
+			],
+			[
+				-158.0,
+				218.0
+			]
+		]
+	},
+	"people": [
+		{
+			"npc": 83,
+			"id": "liesl_orrin",
+			"name": "Liesl Orrin",
+			"job": "Night-shepherd",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c18e6d",
+				"hair": "#4a2218",
+				"tunic": "#b8b092",
+				"pants": "#8a7a5a"
+			},
+			"home": "easthut",
+			"lines": [
+				"Shh. ...All right. He's settled. Hello.",
+				"Vigil Light heals you if you stand still. That's the hard part. People would sooner fight than stand still.",
+				"Dad says that Grandmother sang to furniture. He says it as though it were an illness.",
+				"Micah's found footprints. Bare ones, coming out from the middle. He told me, and I said, 'How odd,' and I put my boots on the high shelf. They're not mine, though. Mine go in.",
+				"There's a woman across the line with a drum. She's flat on the second bar, and I'd know her anywhere.",
+				"My little brother Barley gives the plain chair the good spoon. I never told him about it. Nobody did.",
+				"I sat in it. Don't tell Thalen. The arms are worn just where your hands go. I thought that I'd feel like a thief, and I felt like I was late for supper."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "sleep",
+					"place": "easthut",
+					"leave": 417,
+					"from": "line",
+					"lane": 0.4
+				},
+				{
+					"at": 840,
+					"act": "eat",
+					"place": "pail",
+					"leave": 822,
+					"from": "easthut",
+					"lane": 0.4
+				},
+				{
+					"at": 930,
+					"act": "tend",
+					"place": "line",
+					"leave": 911,
+					"from": "pail",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "easthut",
+					"leave": 1077,
+					"from": "line",
+					"lane": 0.4
+				},
+				{
+					"at": 1170,
+					"act": "watch",
+					"place": "line",
+					"leave": 1167,
+					"from": "easthut",
+					"lane": 0.4
+				}
+			],
+			"keeps": "line"
+		},
+		{
+			"npc": 84,
+			"id": "wynn_orrin",
+			"name": "Wynn Orrin",
+			"job": "Cook and cheesemaker",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#6b4a2a",
+				"tunic": "#c9b48a",
+				"pants": "#4a4a38"
+			},
+			"home": "pail",
+			"lines": [
+				"It's four in the morning. Nobody's at their best. Have some cheese.",
+				"Mosshulks like berries, and they like you to sit down first. Sit under one in the rain. It'll shift over so you're covered.",
+				"Thea's hounds eat better than I do. She writes to me about them. I write to her about goats. That's a love letter, in our family.",
+				"Ruth's bread listens, and then it falls. I've got shutters made of it. And Barley sets ten. I built that table for a reason that I don't know, and he sets it as though he does.",
+				"Mother would never let us sit in the middle of the room. 'You'll be in her way,' she'd say. In whose way, Mam? She'd just look at me.",
+				"Hanna's got a towel that somebody handed her on a street corner. She let me hold it. It smelled of warm crust, and I had to give it back.",
+				"I built it from what she told me. I'm no joiner. I just kept going till it looked right. And I'd put in ten chairs, and nine of them I'd carved. I can't tell you why I left that one plain."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "cook",
+					"place": "pail"
+				},
+				{
+					"at": 810,
+					"act": "eat",
+					"place": "pail"
+				},
+				{
+					"at": 870,
+					"act": "rest",
+					"place": "pail"
+				},
+				{
+					"at": 960,
+					"act": "cook",
+					"place": "pail"
+				},
+				{
+					"at": 1260,
+					"act": "rest",
+					"place": "pail"
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "pail"
+				}
+			],
+			"keeps": "pail"
+		},
+		{
+			"npc": 85,
+			"id": "alder_orrin",
+			"name": "Alder Orrin",
+			"job": "Innkeeper and infirmarer",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e6b492",
+				"hair": "#4a2218",
+				"tunic": "#7f9b62",
+				"pants": "#6e6248"
+			},
+			"home": "pail",
+			"lines": [
+				"Tent four. Boots by the pole. If you wake, there's soup. If you don't, that's rather the idea.",
+				"If you're hurt, stop. Eat, sit by a light, let it mend. I've never yet seen a wound get better from being ignored.",
+				"Mother knits when she worries. When Liesl came, we were sent forty-one hats.",
+				"Barley drank the tea, and we lost him till Thursday. It works. It just doesn't work on saints. And Judith thinks nobody's measured the candles. I've measured the candles. I cheered.",
+				"Marta says she's never been happier, and that her hair's caught fire twice. I expect that both are true.",
+				"Amos has built a tent that would put down an ox. I've booked it, under a false name, for every night until he gives in.",
+				"He drinks it all, looks me in the eye and says, 'Lovely tea, Alder.' He's seventy-two. It'll kill him, you know, being good. I've seen it do it."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "tents",
+					"leave": 351,
+					"from": "pail",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 711,
+					"from": "tents",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "tents",
+					"leave": 771,
+					"from": "pail",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "pail",
+					"leave": 1131,
+					"from": "tents",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "pail"
+				}
+			],
+			"keeps": "tents"
+		},
+		{
+			"npc": 86,
+			"id": "sorrel_coll",
+			"name": "Sorrel Coll",
+			"job": "Weaponsmith, bowyer",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#5a5450",
+				"tunic": "#ede8d5",
+				"pants": "#4a4a38"
+			},
+			"home": "cottage",
+			"lines": [
+				"If it's for hunting, I'll sell you one. If it's for a grudge, go home and sleep, and come back.",
+				"Thorns come from the jungle's edge, fiber from everywhere. Four thorns to a spear. Bind them while they're green.",
+				"Kesh and I used to do the two parts of everything. Even arguments. You should have heard us ask for more soup.",
+				"Thistle holds the bows for me. 'For a long time, with the string.' There's a pen on the table each night. I sit and look at it. She's twelve. I ought to be braver than a twelve-year-old.",
+				"Mam's got a drum over the border. I can hear her on a still night, late on the third beat. She's always been late on the third beat.",
+				"Silvan's ordered three bows. He's got two arms. I know what he's doing. I put a good nock on them, and let him.",
+				"You're holding a letter. Tarn's knots. Would you open it? No, I... I can't manage the knots. There. Now you know, and nobody else does."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "cottage"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "bough",
+					"leave": 472,
+					"from": "cottage",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 707,
+					"from": "bough",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "bough",
+					"leave": 767,
+					"from": "pail",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "sing",
+					"place": "tree",
+					"leave": 1073,
+					"from": "bough",
+					"lane": -0.4
+				},
+				{
+					"at": 1170,
+					"act": "eat",
+					"place": "cottage",
+					"leave": 1166,
+					"from": "tree",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "cottage"
+				}
+			],
+			"keeps": "bough"
+		},
+		{
+			"npc": 87,
+			"id": "aldis_orrin",
+			"name": "Aldis Orrin",
+			"job": "Armorer, wool and bark",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8d5a3b",
+				"hair": "#3b2416",
+				"tunic": "#7f9b62",
+				"pants": "#5a5a44"
+			},
+			"home": "cottage",
+			"lines": [
+				"You're cold. You're going to say you're not. Here.",
+				"Hide takes sixteen to forty pieces a saddle, so start a chest for it early. Ask any mosshulk. They shed on everybody.",
+				"She came out of the dark, all over ash, and sang the next line at me. I'd thought there wasn't one.",
+				"I told Silvan that he needn't buy any more bows, and he lied to me so nicely that I made him a pie. And I tried Cousin Amos's tent. Five minutes. I had moss on me when they found me.",
+				"Robin's the image of Yeva when she's thinking of something she shouldn't. I've told neither of them.",
+				"Aunt Edith promised my mother. She's been singing at a canvas wall for thirty-one years. He thinks that it's for the tree.",
+				"He taught me every bell on that crook. That one's Petra. That one's Tam. That one's me. He's never sat down long enough to notice that they've all got homes to go to."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "cottage"
+				},
+				{
+					"at": 450,
+					"act": "work",
+					"place": "fleece",
+					"leave": 440,
+					"from": "cottage",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 710,
+					"from": "fleece",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "fleece",
+					"leave": 770,
+					"from": "pail",
+					"lane": 0
+				},
+				{
+					"at": 1050,
+					"act": "visit",
+					"place": "bell",
+					"leave": 1041,
+					"from": "fleece",
+					"lane": 0
+				},
+				{
+					"at": 1170,
+					"act": "eat",
+					"place": "cottage",
+					"leave": 1152,
+					"from": "bell",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "cottage"
+				}
+			],
+			"keeps": "fleece"
+		},
+		{
+			"npc": 88,
+			"id": "robin_coll",
+			"name": "Robin Coll",
+			"job": "Magic shop, bells and hush-charms",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#9f6542",
+				"hair": "#3b2416",
+				"tunic": "#b8b092",
+				"pants": "#5a5a44"
+			},
+			"home": "tree",
+			"lines": [
+				"Pick a bell. That's for babies. That's for wolves. That's for uncles.",
+				"Hushfall puts beasts to sleep. Ten standing. It works better if you mean it, and it doesn't work on Uncle Wynn's goats.",
+				"I've got a cousin across the border who thinks I'm always sharp. I've got a cousin across the border who's always wrong.",
+				"I carried Asa home. He was in the chair. He was smiling, and he had a crumb on his chin, and there hasn't been a crumb in that place for fifty years.",
+				"Mum wrote to Uncle Tarn for years. She's stopped. She says that her hand's tired. She said it as if it were a joke.",
+				"Jesse's made me eleven bells, and they're all perfect, and he keeps on melting them. I think he's nervous about the concert. Is it hot in here? It's the forge.",
+				"We did it. The whole thing, four lines, him on that side, me on this. No. Them, not him, Ash'd kill me. And it all went still. It wasn't asleep, though. It was listening. The way that you listen for a door."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "cottage",
+					"leave": 476,
+					"from": "tree",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "tree",
+					"leave": 536,
+					"from": "cottage",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 704,
+					"from": "tree",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "tree",
+					"leave": 764,
+					"from": "pail",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "cottage",
+					"leave": 1136,
+					"from": "tree",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "rest",
+					"place": "tree",
+					"leave": 1256,
+					"from": "cottage",
+					"lane": 0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "tree"
+				}
+			],
+			"keeps": "tree"
+		},
+		{
+			"npc": 89,
+			"id": "clover_bramley",
+			"name": "Clover Bramley",
+			"job": "Keeper of the walking caravan",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#9a9a9a",
+				"tunic": "#ede8d5",
+				"pants": "#4a4a38"
+			},
+			"home": "stable",
+			"lines": [
+				"Up you come. We go when she goes. She'll go when she's finished that bush.",
+				"Saddle for a grove strider is twenty-two hide, twenty-six fiber, a dozen wood. It'll carry you, your house, and your mistakes.",
+				"My sister Dorothea knits, and I walk. Between us we've covered a great deal of ground.",
+				"Reuben thinks that I don't know about the old girl's knees. I was there when she got them. And Junie's always gone ahead. I was like that. Then I sat down on something slow, and saw it all.",
+				"I've carried magistrates and murderers. Same conversation. They all want to know whether we're nearly there.",
+				"Hanna delivered a child on that corner, and somebody had boiled the water. I've stopped there nineteen times, and nobody ever boiled ME any water.",
+				"Nineteen times round, and every time she stops on that corner and looks at the wall. She's waiting for something to be put in the basket. She was a calf then. She'd have been fed by hand."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "stable"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "stable"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 710,
+					"from": "stable",
+					"lane": 0.8
+				},
+				{
+					"at": 810,
+					"act": "work",
+					"place": "stable",
+					"leave": 800,
+					"from": "pail",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "stable"
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "stable"
+				}
+			],
+			"keeps": "stable"
+		},
+		{
+			"npc": 90,
+			"id": "jonty_bramley",
+			"name": "Jonty Bramley",
+			"job": "Clothier and spinner",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e4b08e",
+				"hair": "#6b4a2a",
+				"tunic": "#7f9b62",
+				"pants": "#6e6248"
+			},
+			"home": "undyed",
+			"lines": [
+				"It's grey. That one's also grey. That one's cream, if you're feeling bold.",
+				"Tames remember being fed. So do people. I don't know much else.",
+				"Mam put me on a mosshulk before I could sit up. I fell off, and it caught me. I thought that was what the ground was like.",
+				"Selah hasn't noticed the blanket. I've been ever so careful. And Mabel's in it somewhere. She'll come out for tea.",
+				"Aunt Dorothea did me a jumper with three arms. She said she'd lost count. I've kept it, in case.",
+				"It isn't angry, that Titan, is it? It's just got its roots out in the cold. I know that I shouldn't have used the lot. But you'd not walk past a child."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "undyed"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "undyed"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 712,
+					"from": "undyed",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "undyed",
+					"leave": 772,
+					"from": "pail",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "undyed"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "undyed"
+				}
+			],
+			"keeps": "undyed"
+		},
+		{
+			"npc": 91,
+			"id": "marigold_bramley",
+			"name": "Marigold Bramley",
+			"job": "Card shop and lost flocks",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#ede8d5",
+				"pants": "#5a5a44"
+			},
+			"home": "notice",
+			"lines": [
+				"Lost, found or just looking? 'Just looking' is mostly lost.",
+				"Rare tames show their colors and a bit of a shimmer. If you see one, stop, breathe, get your food ready, and don't shout like my brother.",
+				"Mam drops me letters when the caravan passes. Literally. From a height.",
+				"Caleb brought me a street sign with nothing on it. I rubbed at it for an hour. I didn't get any letters. I got my own face, and somebody's behind it, laughing.",
+				"Linus, down in the fen, he sends me faces. I send him sheep. I think that we're courting. It's hard to tell by post.",
+				"It's the same 'y', on Pilgrim's pack and on my notice. I've been writing to whoever packed for that child. And Naomi's started asking why there's no path. She teaches there. If she asks, they'll all ask.",
+				"It says 'Has anyone seen our street? We've only stepped out.' I wrote 'which street?' underneath. And the next morning, there it was in flour, or chalk, on the back: 'Yours, dear.'"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "pail",
+					"leave": 414,
+					"from": "notice",
+					"lane": -0.4
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "notice",
+					"leave": 534,
+					"from": "pail",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 714,
+					"from": "notice",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "notice",
+					"leave": 774,
+					"from": "pail",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "stable",
+					"leave": 1072,
+					"from": "notice",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "rest",
+					"place": "notice",
+					"leave": 1192,
+					"from": "stable",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "notice"
+				}
+			],
+			"keeps": "notice"
+		},
+		{
+			"npc": 262,
+			"id": "thistle_coll",
+			"name": "Thistle Coll",
+			"job": "Orphan, pupil and bow-stringer",
+			"size": 0.84,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#9b6340",
+				"hair": "#3b2416",
+				"tunic": "#d8ccaa",
+				"pants": "#8a7a5a"
+			},
+			"home": "cottage",
+			"lines": [
+				"Sorrel does them all herself. I just hold them. For a very long time, with the string.",
+				"I can write, too. If somebody had a letter to write. And couldn't. I've left a pen on the table every night for a month."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "bough",
+					"leave": 352,
+					"from": "cottage",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 528,
+					"from": "bough",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 716,
+					"from": "school",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 776,
+					"from": "pail",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "train",
+					"place": "bough",
+					"leave": 948,
+					"from": "school",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "cottage",
+					"leave": 1132,
+					"from": "bough",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "cottage"
+				}
+			]
+		},
+		{
+			"npc": 263,
+			"id": "barley_orrin",
+			"name": "Barley Orrin",
+			"job": "Orphan, milk-boy",
+			"size": 0.79,
+			"look": {
+				"model": "character-medium",
+				"skin": "#be8c6b",
+				"hair": "#4a2218",
+				"tunic": "#c9b48a",
+				"pants": "#8a7a5a"
+			},
+			"home": "pail",
+			"lines": [
+				"That one's yours. That one's mine. That one's hers. I don't know who. She's just late.",
+				"Alder puts the sleepy stuff in Thalen's tea. I drank it once by mistake. I slept till Thursday. Thalen just burped."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "pail"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 538,
+					"from": "pail",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 718,
+					"from": "school",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "brook",
+					"leave": 776,
+					"from": "pail",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 960,
+					"act": "deliver",
+					"place": "tents",
+					"leave": 955,
+					"from": "brook",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "pail",
+					"leave": 1137,
+					"from": "tents",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "pail"
+				}
+			]
+		},
+		{
+			"npc": 264,
+			"id": "reuben_bramley",
+			"name": "Reuben Bramley",
+			"job": "Caravan driver",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#6b4a2a",
+				"tunic": "#9aa87a",
+				"pants": "#4a4a38"
+			},
+			"home": "warden",
+			"lines": [
+				"We're not stopped. We're going slowly.",
+				"The old girl's knees are gone. She'll do one more round. Clover's my mam, and she says, 'Which old girl?' and I say, 'Eat your porridge.'"
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "stable",
+					"leave": 294,
+					"from": "warden",
+					"lane": 0.8
+				},
+				{
+					"at": 540,
+					"act": "deliver",
+					"place": "deep",
+					"leave": 515,
+					"from": "stable",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "pail",
+					"leave": 751,
+					"from": "deep",
+					"lane": 0.8
+				},
+				{
+					"at": 840,
+					"act": "tend",
+					"place": "stable",
+					"leave": 830,
+					"from": "pail",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "stable"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "warden",
+					"leave": 1254,
+					"from": "stable",
+					"lane": 0.8
+				}
+			],
+			"keeps": "stable",
+			"side": -1
+		},
+		{
+			"npc": 265,
+			"id": "hanna_bramley",
+			"name": "Hanna Bramley",
+			"job": "Traveling midwife",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9a27c",
+				"hair": "#6b4a2a",
+				"tunic": "#b8b092",
+				"pants": "#8a7a5a"
+			},
+			"home": "warden",
+			"lines": [
+				"Is anybody due? No? I'll sit down, then.",
+				"Clover's beast always stops at that corner. I'd my hands full, and somebody passed me a towel. I've still got it. It's a good towel. It says nothing on it."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "stable",
+					"leave": 354,
+					"from": "warden",
+					"lane": -0.8
+				},
+				{
+					"at": 540,
+					"act": "tend",
+					"place": "tents",
+					"leave": 525,
+					"from": "stable",
+					"lane": -0.6
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "pail",
+					"leave": 771,
+					"from": "tents",
+					"lane": -0.8
+				},
+				{
+					"at": 840,
+					"act": "laundry",
+					"place": "brook",
+					"leave": 830,
+					"from": "pail",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "tents",
+					"leave": 1005,
+					"from": "brook",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "stable",
+					"leave": 1125,
+					"from": "tents",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "warden",
+					"leave": 1254,
+					"from": "stable",
+					"lane": -0.8
+				}
+			]
+		},
+		{
+			"npc": 266,
+			"id": "junie_bramley",
+			"name": "Junie Bramley",
+			"job": "Pupil and outrider",
+			"size": 0.9,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d39973",
+				"hair": "#6b4a2a",
+				"tunic": "#ede8d5",
+				"pants": "#6e6248"
+			},
+			"home": "warden",
+			"lines": [
+				"They're coming. Give it an hour. Give it two. I've read a book.",
+				"Gran Clover says that there's no hurry. There's never been any hurry. I was nearly born on a hill because there was no hurry."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "train",
+					"place": "deep",
+					"leave": 269,
+					"from": "warden",
+					"lane": -0.4
+				},
+				{
+					"at": 555,
+					"act": "school",
+					"place": "school",
+					"leave": 544,
+					"from": "deep",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 716,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "stable",
+					"leave": 770,
+					"from": "pail",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "train",
+					"place": "deep",
+					"leave": 935,
+					"from": "stable",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "stable",
+					"leave": 1115,
+					"from": "deep",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "warden",
+					"leave": 1254,
+					"from": "stable",
+					"lane": -0.4
+				}
+			]
+		},
+		{
+			"npc": 267,
+			"id": "caleb_bramley",
+			"name": "Caleb Bramley",
+			"job": "Pupil",
+			"size": 0.76,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d29871",
+				"hair": "#6b4a2a",
+				"tunic": "#7f9b62",
+				"pants": "#6e6248"
+			},
+			"home": "warden",
+			"lines": [
+				"Did you lose a hinge? Half a hat? A sort of a... damp?",
+				"I found a street sign. In the mud, at the plaza. It's blank. Aunt Marigold went and got a cloth, and rubbed it for an hour."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "stable",
+					"leave": 414,
+					"from": "warden",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 526,
+					"from": "stable",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 716,
+					"from": "school",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "notice",
+					"leave": 774,
+					"from": "pail",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "stable",
+					"leave": 952,
+					"from": "notice",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "stable"
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "warden",
+					"leave": 1194,
+					"from": "stable",
+					"lane": 0
+				}
+			]
+		},
+		{
+			"npc": 268,
+			"id": "mabel_bramley",
+			"name": "Mabel Bramley",
+			"job": "Child",
+			"size": 0.64,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d39972",
+				"hair": "#6b4a2a",
+				"tunic": "#9aa87a",
+				"pants": "#4a4a38"
+			},
+			"home": "warden",
+			"lines": [
+				"Uncle Jonty's making a blanket for a tree. I'm the middle.",
+				"It's cold, the tree. I sat on its foot. I said, 'It's coming,' and it went all still."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "stable",
+					"leave": 412,
+					"from": "warden",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "play",
+					"place": "undyed",
+					"leave": 529,
+					"from": "stable",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 710,
+					"from": "undyed",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "undyed",
+					"leave": 770,
+					"from": "pail",
+					"lane": 0.4
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "stable",
+					"leave": 889,
+					"from": "undyed",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "stable"
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "warden",
+					"leave": 1132,
+					"from": "stable",
+					"lane": 0.4
+				}
+			]
+		},
+		{
+			"npc": 269,
+			"id": "selah_bramley",
+			"name": "Selah Bramley",
+			"job": "Fleece-washer",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8d5a3b",
+				"hair": "#8a3a1c",
+				"tunic": "#ede8d5",
+				"pants": "#6e6248"
+			},
+			"home": "undyed",
+			"lines": [
+				"Shrinkage. Terrible year for shrinkage.",
+				"Jonty thinks he's hiding a blanket the size of a field from me. He sleeps under it. I haven't said a word. It's the loveliest thing that anybody's ever not told me."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "brook",
+					"leave": 297,
+					"from": "undyed",
+					"lane": 0.8
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "undyed",
+					"leave": 537,
+					"from": "brook",
+					"lane": 0.8
+				},
+				{
+					"at": 600,
+					"act": "laundry",
+					"place": "brook",
+					"leave": 597,
+					"from": "undyed",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "undyed",
+					"leave": 777,
+					"from": "brook",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "gather",
+					"place": "deep",
+					"leave": 1000,
+					"from": "undyed",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "undyed",
+					"leave": 1120,
+					"from": "deep",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "undyed"
+				}
+			]
+		},
+		{
+			"npc": 270,
+			"id": "micah_orrin",
+			"name": "Micah Orrin",
+			"job": "Bell-line walker",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#4a2218",
+				"tunic": "#7f9b62",
+				"pants": "#4a4a38"
+			},
+			"home": "easthut",
+			"lines": [
+				"Ring that. Go on. Hear it? That's 'all's well'. I put a lot of work into that.",
+				"Liesl comes home smiling when there's a wind from the east. There's a drummer over there. I'm not jealous. Well. Of the drum."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "sleep",
+					"place": "easthut",
+					"leave": 417,
+					"from": "line",
+					"lane": -0.8
+				},
+				{
+					"at": 840,
+					"act": "eat",
+					"place": "pail",
+					"leave": 822,
+					"from": "easthut",
+					"lane": -0.8
+				},
+				{
+					"at": 900,
+					"act": "work",
+					"place": "line",
+					"leave": 881,
+					"from": "pail",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "easthut",
+					"leave": 1077,
+					"from": "line",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "watch",
+					"place": "line",
+					"leave": 1197,
+					"from": "easthut",
+					"lane": -0.8
+				},
+				{
+					"at": 1380,
+					"act": "watch",
+					"place": "line"
+				}
+			],
+			"keeps": "line",
+			"side": -1
+		},
+		{
+			"npc": 271,
+			"id": "ezra_dunn",
+			"name": "Ezra Dunn",
+			"job": "Shepherd",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#9a9a9a",
+				"tunic": "#b8b092",
+				"pants": "#4a4a38"
+			},
+			"home": "fold",
+			"lines": [
+				"If they stop ringing, you stop walking. If they start again, you never knew a thing about it.",
+				"I offered Thalen my watch. He said, 'Are you tired?' I said, 'No, you are.' He laughed. First time in ten years. Then he went back out."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "tend",
+					"place": "deep",
+					"leave": 204,
+					"from": "fold",
+					"lane": -0.4
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "fold",
+					"leave": 564,
+					"from": "deep",
+					"lane": -0.4
+				},
+				{
+					"at": 660,
+					"act": "tend",
+					"place": "deep",
+					"leave": 624,
+					"from": "fold",
+					"lane": -0.4
+				},
+				{
+					"at": 900,
+					"act": "rest",
+					"place": "bell",
+					"leave": 870,
+					"from": "deep",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "fold",
+					"leave": 1066,
+					"from": "bell",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "fold"
+				}
+			]
+		},
+		{
+			"npc": 272,
+			"id": "ruth_dunn",
+			"name": "Ruth Dunn",
+			"job": "Baker, unsuccessful",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#9a9a9a",
+				"tunic": "#b8b092",
+				"pants": "#4a4a38"
+			},
+			"home": "fold",
+			"lines": [
+				"Try it. Mind your teeth. It's better if you dip it. In anything. For a day.",
+				"Wynn and I have done it every way there is. It gets to a certain point, and it's as if it stops to listen. Then it drops."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "cook",
+					"place": "pail",
+					"leave": 232,
+					"from": "fold",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "pail"
+				},
+				{
+					"at": 600,
+					"act": "shop",
+					"place": "notice",
+					"leave": 594,
+					"from": "pail",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "cook",
+					"place": "pail",
+					"leave": 774,
+					"from": "notice",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "bell",
+					"leave": 1008,
+					"from": "pail",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "fold",
+					"leave": 1126,
+					"from": "bell",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "fold"
+				}
+			],
+			"keeps": "pail",
+			"side": -1
+		},
+		{
+			"npc": 273,
+			"id": "naomi_dunn",
+			"name": "Naomi Dunn",
+			"job": "Teacher",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#4a2218",
+				"tunic": "#7f9b62",
+				"pants": "#5a5a44"
+			},
+			"home": "school",
+			"lines": [
+				"Shuffle along, everybody. She's moving.",
+				"Little Barley asked why we go round the grove and never through. I said, 'Because Elder Thalen says so.' It's the first time I've heard how that sounds."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "cook",
+					"place": "school"
+				},
+				{
+					"at": 540,
+					"act": "teach",
+					"place": "school"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 716,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "teach",
+					"place": "school",
+					"leave": 776,
+					"from": "pail",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "brook",
+					"leave": 1010,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "school",
+					"leave": 1130,
+					"from": "brook",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "school"
+				}
+			],
+			"keeps": "school"
+		},
+		{
+			"npc": 274,
+			"id": "silvan_dunn",
+			"name": "Silvan Dunn",
+			"job": "Hunter and warden",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#4a2218",
+				"tunic": "#7f9b62",
+				"pants": "#8a7a5a"
+			},
+			"home": "school",
+			"lines": [
+				"Most of hunting is having nowhere else to be.",
+				"Aldis told me to stop ordering bows that I don't need. I said, 'I need them.' She looked at me, and then went and got me a pie."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "hunt",
+					"place": "deep",
+					"leave": 270,
+					"from": "school",
+					"lane": 0.6
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "pail",
+					"leave": 631,
+					"from": "deep",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "work",
+					"place": "fleece",
+					"leave": 710,
+					"from": "pail",
+					"lane": 0.8
+				},
+				{
+					"at": 900,
+					"act": "train",
+					"place": "deep",
+					"leave": 864,
+					"from": "fleece",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "school",
+					"leave": 1050,
+					"from": "deep",
+					"lane": 0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "school"
+				}
+			]
+		},
+		{
+			"npc": 275,
+			"id": "asa_dunn",
+			"name": "Asa Dunn",
+			"job": "Pupil and sleepwalker",
+			"size": 0.84,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a26b48",
+				"hair": "#4a2218",
+				"tunic": "#ede8d5",
+				"pants": "#4a4a38"
+			},
+			"home": "school",
+			"lines": [
+				"I wake up with mud on my feet. Dad says that it's normal. He says it to Mum, not me.",
+				"Robin carried me home once and won't say where from. I dream about a big table. Everyone's talking. Someone puts a plate in front of me and says, 'Eat that while it's hot,' and it's the best dream I've got."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "school"
+				},
+				{
+					"at": 550,
+					"act": "school",
+					"place": "school"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 716,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 776,
+					"from": "pail",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "tree",
+					"leave": 948,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "school",
+					"leave": 1128,
+					"from": "tree",
+					"lane": -0.6
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "school"
+				}
+			]
+		},
+		{
+			"npc": 276,
+			"id": "lotte_dunn",
+			"name": "Lotte Dunn",
+			"job": "Child",
+			"size": 0.7,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a66e4b",
+				"hair": "#4a2218",
+				"tunic": "#d8ccaa",
+				"pants": "#6e6248"
+			},
+			"home": "school",
+			"lines": [
+				"You can have a bell. That means that I'll know if you go.",
+				"I put one on Elder Thalen's sleeve. He's got thirty on his stick, but he said that nobody's ever put one on HIM."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "school"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 716,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "brook",
+					"leave": 770,
+					"from": "pail",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "tend",
+					"place": "deep",
+					"leave": 939,
+					"from": "brook",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "school",
+					"leave": 1050,
+					"from": "deep",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "school"
+				}
+			]
+		},
+		{
+			"npc": 277,
+			"id": "jesse_dunn",
+			"name": "Jesse Dunn",
+			"job": "Bell-caster",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#6b4a2a",
+				"tunic": "#ede8d5",
+				"pants": "#5a5a44"
+			},
+			"home": "tree",
+			"lines": [
+				"Hear that? A shade under. I'll melt it. It's fine. I like it here.",
+				"Robin says they'll know the right bell when they hear it. I've made that bell. I made it in March. If I hand it over, I've finished."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "work",
+					"place": "tree"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 704,
+					"from": "tree",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "tree",
+					"leave": 764,
+					"from": "pail",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "sing",
+					"place": "bough",
+					"leave": 1013,
+					"from": "tree",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "tree",
+					"leave": 1133,
+					"from": "bough",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "tree"
+				}
+			],
+			"keeps": "tree",
+			"side": -1
+		},
+		{
+			"npc": 278,
+			"id": "edith_vale",
+			"name": "Edith Vale",
+			"job": "Retired night-singer",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#d8ccaa",
+				"pants": "#8a7a5a"
+			},
+			"home": "arch",
+			"lines": [
+				"I'm retired. I just happen to sing. At this hour. In this spot.",
+				"Greer made me promise I'd get Thalen to bed. My sister could do it with one look. I've got a stool, and one lullaby with half its lines gone."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "pail",
+					"leave": 473,
+					"from": "arch",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "chat",
+					"place": "school",
+					"leave": 536,
+					"from": "pail",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "rest",
+					"place": "arch",
+					"leave": 712,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 900,
+					"act": "visit",
+					"place": "bell",
+					"leave": 893,
+					"from": "arch",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "arch",
+					"leave": 1073,
+					"from": "bell",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "sing",
+					"place": "bell",
+					"leave": 1193,
+					"from": "arch",
+					"lane": 0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "arch",
+					"leave": 1373,
+					"from": "bell",
+					"lane": 0.4
+				}
+			]
+		},
+		{
+			"npc": 279,
+			"id": "amos_vale",
+			"name": "Amos Vale",
+			"job": "Tent-raiser",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#bb8461",
+				"hair": "#4a2218",
+				"tunic": "#b8b092",
+				"pants": "#4a4a38"
+			},
+			"home": "arch",
+			"lines": [
+				"Lean on it. It likes to be leaned on. So do I, as it happens.",
+				"It's for Thalen. You can't hear a thing in there. Aldis tried it out for five minutes. We found her the next day."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "tents",
+					"leave": 345,
+					"from": "arch",
+					"lane": 0.6
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 711,
+					"from": "tents",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "tents",
+					"leave": 771,
+					"from": "pail",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "fleece",
+					"leave": 1008,
+					"from": "tents",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "arch",
+					"leave": 1128,
+					"from": "fleece",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "arch"
+				}
+			]
+		},
+		{
+			"npc": 280,
+			"id": "judith_vale",
+			"name": "Judith Vale",
+			"job": "Beekeeper and candle-maker",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9a27c",
+				"hair": "#d9b25a",
+				"tunic": "#d8ccaa",
+				"pants": "#8a7a5a"
+			},
+			"home": "arch",
+			"lines": [
+				"Same candles as always. Why, do they look different? They're not different.",
+				"Alder tried tea. I'm trying candles. At this rate he'll be in bed by the spring, and think that it was his own idea."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "deep",
+					"leave": 336,
+					"from": "arch",
+					"lane": -0.8
+				},
+				{
+					"at": 600,
+					"act": "shop",
+					"place": "undyed",
+					"leave": 580,
+					"from": "deep",
+					"lane": -0.8
+				},
+				{
+					"at": 660,
+					"act": "shop",
+					"place": "notice",
+					"leave": 649,
+					"from": "undyed",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 714,
+					"from": "notice",
+					"lane": -0.8
+				},
+				{
+					"at": 810,
+					"act": "work",
+					"place": "arch",
+					"leave": 803,
+					"from": "pail",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "laundry",
+					"place": "brook",
+					"leave": 951,
+					"from": "arch",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "shop",
+					"place": "pail",
+					"leave": 1010,
+					"from": "brook",
+					"lane": -0.6
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "arch",
+					"leave": 1133,
+					"from": "pail",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "arch"
+				}
+			]
+		},
+		{
+			"npc": 281,
+			"id": "pilgrim_vale",
+			"name": "Pilgrim Vale",
+			"job": "Orphan, pupil",
+			"size": 0.87,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c9926d",
+				"hair": "#4a2218",
+				"tunic": "#ede8d5",
+				"pants": "#4a4a38"
+			},
+			"home": "arch",
+			"lines": [
+				"I'm staying till I've worked out who I'm carrying this for.",
+				"Marigold thinks that she's writing to a street. I showed her the label in my pack. It's the same 'y'. She made us both sit down."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "walk",
+					"place": "notice",
+					"leave": 347,
+					"from": "arch",
+					"lane": -0.4
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 530,
+					"from": "notice",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pail",
+					"leave": 716,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 776,
+					"from": "pail",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "read",
+					"place": "notice",
+					"leave": 950,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "arch",
+					"leave": 1127,
+					"from": "notice",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "arch"
+				}
+			]
+		}
+	]
+}

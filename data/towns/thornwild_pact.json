@@ -1,0 +1,3057 @@
+{
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
+	"guild": "thornwild_pact",
+	"centre": [
+		-84,
+		-162
+	],
+	"places": {
+		"hall": {
+			"name": "The Ribbed Hall",
+			"x": -64.2,
+			"z": -153.5,
+			"door": [
+				-70.2,
+				-153.5
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"pit": {
+			"name": "The Smoke Pit",
+			"x": -104.3,
+			"z": -171.5,
+			"door": [
+				-98.3,
+				-171.5
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"den": {
+			"name": "The Open Den",
+			"x": -88.5,
+			"z": -202.2,
+			"door": [
+				-88.5,
+				-197.2
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"anvil": {
+			"name": "The Horn Anvil",
+			"x": -116.6,
+			"z": -139.0,
+			"door": [
+				-112.1,
+				-139.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"briar": {
+			"name": "The Listening Briar",
+			"x": -75.9,
+			"z": -122.7,
+			"door": [
+				-75.9,
+				-126.7
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"stump": {
+			"name": "Porter's Stump",
+			"x": -66.4,
+			"z": -175.4,
+			"door": [
+				-69.4,
+				-175.4
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"skin": {
+			"name": "The Second Skin",
+			"x": -133.2,
+			"z": -186.2,
+			"door": [
+				-128.7,
+				-186.2
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"vat": {
+			"name": "The Blue Vat",
+			"x": -124.0,
+			"z": -158.3,
+			"door": [
+				-119.5,
+				-158.3
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"gate": {
+			"name": "The Saddle Gate",
+			"x": -120.7,
+			"z": -178.8,
+			"door": [
+				-116.2,
+				-178.8
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"ringhut": {
+			"name": "Hesk's hut",
+			"x": -53.7,
+			"z": -140.1,
+			"door": [
+				-56.7,
+				-140.1
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"fordhut": {
+			"name": "Ford hut",
+			"x": -68.0,
+			"z": -199.0,
+			"door": [
+				-68.0,
+				-195.0
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"girth": {
+			"name": "Girth Lodge",
+			"x": -137.8,
+			"z": -169.5,
+			"door": [
+				-133.3,
+				-169.5
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"halfway": {
+			"name": "Halfway House",
+			"x": -100.5,
+			"z": -125.9,
+			"door": [
+				-100.5,
+				-129.9
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"stonehut": {
+			"name": "Story Stone hut",
+			"x": -50.4,
+			"z": -160.6,
+			"door": [
+				-53.4,
+				-160.6
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"clearing": {
+			"name": "Charcoal Clearing",
+			"x": -90.5,
+			"z": -220.1,
+			"door": [
+				-90.5,
+				-216.1
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"ford": {
+			"name": "The Washing Ford",
+			"x": -102.0,
+			"z": -145.5
+		},
+		"ring": {
+			"name": "The snare ring",
+			"x": -81.9,
+			"z": -140.6
+		},
+		"story": {
+			"name": "The story stones",
+			"x": -80.6,
+			"z": -178.3
+		},
+		"wilds": {
+			"name": "The outer jungle",
+			"x": -132.0,
+			"z": -267.1
+		}
+	},
+	"paths": {
+		"anvil>halfway": [
+			[
+				-110.5,
+				-139.0
+			],
+			[
+				-100.5,
+				-131.5
+			]
+		],
+		"anvil>story": [
+			[
+				-110.5,
+				-139.0
+			],
+			[
+				-108.0,
+				-152.0
+			],
+			[
+				-80.0,
+				-172.0
+			]
+		],
+		"anvil>stump": [
+			[
+				-110.5,
+				-139.0
+			],
+			[
+				-96.0,
+				-140.0
+			],
+			[
+				-71.0,
+				-175.4
+			]
+		],
+		"anvil>vat": [
+			[
+				-110.5,
+				-139.0
+			],
+			[
+				-111.1,
+				-144.0
+			],
+			[
+				-117.9,
+				-158.3
+			]
+		],
+		"anvil>wilds": [
+			[
+				-110.5,
+				-139.0
+			],
+			[
+				-111.3,
+				-177.5
+			],
+			[
+				-110.0,
+				-246.0
+			],
+			[
+				-132.0,
+				-268.0
+			]
+		],
+		"briar>ford": [
+			[
+				-75.9,
+				-128.3
+			],
+			[
+				-88.0,
+				-134.0
+			],
+			[
+				-96.0,
+				-146.0
+			]
+		],
+		"clearing>wilds": [
+			[
+				-90.5,
+				-214.5
+			],
+			[
+				-96.0,
+				-214.0
+			],
+			[
+				-132.0,
+				-268.0
+			]
+		],
+		"den>clearing": [
+			[
+				-88.5,
+				-195.6
+			],
+			[
+				-95.5,
+				-196.2
+			],
+			[
+				-95.5,
+				-208.2
+			],
+			[
+				-90.5,
+				-214.5
+			]
+		],
+		"den>gate": [
+			[
+				-88.5,
+				-195.6
+			],
+			[
+				-114.6,
+				-178.8
+			]
+		],
+		"den>girth": [
+			[
+				-88.5,
+				-195.6
+			],
+			[
+				-115.2,
+				-173.8
+			],
+			[
+				-131.7,
+				-169.5
+			]
+		],
+		"den>story": [
+			[
+				-88.5,
+				-195.6
+			],
+			[
+				-86.0,
+				-172.0
+			],
+			[
+				-80.0,
+				-172.0
+			]
+		],
+		"den>stump": [
+			[
+				-88.5,
+				-195.6
+			],
+			[
+				-74.0,
+				-182.0
+			],
+			[
+				-71.0,
+				-175.4
+			]
+		],
+		"den>wilds": [
+			[
+				-88.5,
+				-195.6
+			],
+			[
+				-95.5,
+				-196.2
+			],
+			[
+				-126.0,
+				-262.0
+			],
+			[
+				-132.0,
+				-268.0
+			]
+		],
+		"ford>story": [
+			[
+				-96.0,
+				-146.0
+			],
+			[
+				-80.0,
+				-172.0
+			]
+		],
+		"fordhut>ford": [
+			[
+				-68.0,
+				-193.4
+			],
+			[
+				-78.0,
+				-164.0
+			],
+			[
+				-96.0,
+				-146.0
+			]
+		],
+		"fordhut>story": [
+			[
+				-68.0,
+				-193.4
+			],
+			[
+				-80.0,
+				-172.0
+			]
+		],
+		"fordhut>wilds": [
+			[
+				-68.0,
+				-193.4
+			],
+			[
+				-74.0,
+				-194.0
+			],
+			[
+				-81.5,
+				-208.2
+			],
+			[
+				-96.0,
+				-214.0
+			],
+			[
+				-132.0,
+				-268.0
+			]
+		],
+		"gate>ford": [
+			[
+				-114.6,
+				-178.8
+			],
+			[
+				-111.3,
+				-165.5
+			],
+			[
+				-96.0,
+				-146.0
+			]
+		],
+		"gate>fordhut": [
+			[
+				-114.6,
+				-178.8
+			],
+			[
+				-68.0,
+				-193.4
+			]
+		],
+		"gate>girth": [
+			[
+				-114.6,
+				-178.8
+			],
+			[
+				-114.0,
+				-174.0
+			],
+			[
+				-131.7,
+				-169.5
+			]
+		],
+		"gate>halfway": [
+			[
+				-114.6,
+				-178.8
+			],
+			[
+				-108.0,
+				-140.0
+			],
+			[
+				-100.5,
+				-131.5
+			]
+		],
+		"gate>ring": [
+			[
+				-114.6,
+				-178.8
+			],
+			[
+				-111.3,
+				-165.5
+			],
+			[
+				-108.0,
+				-164.0
+			],
+			[
+				-82.0,
+				-146.0
+			]
+		],
+		"gate>story": [
+			[
+				-114.6,
+				-178.8
+			],
+			[
+				-92.0,
+				-178.0
+			],
+			[
+				-80.0,
+				-172.0
+			]
+		],
+		"gate>wilds": [
+			[
+				-114.6,
+				-178.8
+			],
+			[
+				-110.0,
+				-202.0
+			],
+			[
+				-122.0,
+				-258.0
+			],
+			[
+				-132.0,
+				-268.0
+			]
+		],
+		"girth>ford": [
+			[
+				-131.7,
+				-169.5
+			],
+			[
+				-96.0,
+				-152.0
+			],
+			[
+				-96.0,
+				-146.0
+			]
+		],
+		"girth>ring": [
+			[
+				-131.7,
+				-169.5
+			],
+			[
+				-82.0,
+				-146.0
+			]
+		],
+		"girth>wilds": [
+			[
+				-131.7,
+				-169.5
+			],
+			[
+				-127.7,
+				-181.2
+			],
+			[
+				-124.0,
+				-186.0
+			],
+			[
+				-110.0,
+				-198.0
+			],
+			[
+				-118.0,
+				-254.0
+			],
+			[
+				-132.0,
+				-268.0
+			]
+		],
+		"halfway>ford": [
+			[
+				-100.5,
+				-131.5
+			],
+			[
+				-96.0,
+				-146.0
+			]
+		],
+		"halfway>ring": [
+			[
+				-100.5,
+				-131.5
+			],
+			[
+				-82.0,
+				-146.0
+			]
+		],
+		"halfway>wilds": [
+			[
+				-100.5,
+				-131.5
+			],
+			[
+				-108.0,
+				-142.0
+			],
+			[
+				-111.3,
+				-165.5
+			],
+			[
+				-111.3,
+				-177.5
+			],
+			[
+				-110.0,
+				-192.0
+			],
+			[
+				-114.0,
+				-250.0
+			],
+			[
+				-132.0,
+				-268.0
+			]
+		],
+		"hall>den": [
+			[
+				-71.8,
+				-153.5
+			],
+			[
+				-86.0,
+				-174.0
+			],
+			[
+				-88.5,
+				-195.6
+			]
+		],
+		"hall>pit": [
+			[
+				-71.8,
+				-153.5
+			],
+			[
+				-96.7,
+				-171.5
+			]
+		],
+		"pit>anvil": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-97.3,
+				-165.5
+			],
+			[
+				-108.0,
+				-150.0
+			],
+			[
+				-110.5,
+				-139.0
+			]
+		],
+		"pit>briar": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-76.0,
+				-144.0
+			],
+			[
+				-75.9,
+				-128.3
+			]
+		],
+		"pit>den": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-88.5,
+				-195.6
+			]
+		],
+		"pit>ford": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-96.0,
+				-146.0
+			]
+		],
+		"pit>gate": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-97.3,
+				-177.5
+			],
+			[
+				-114.6,
+				-178.8
+			]
+		],
+		"pit>ring": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-82.0,
+				-146.0
+			]
+		],
+		"pit>skin": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-97.3,
+				-177.5
+			],
+			[
+				-115.2,
+				-183.8
+			],
+			[
+				-127.1,
+				-186.2
+			]
+		],
+		"pit>stonehut": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-55.0,
+				-160.6
+			]
+		],
+		"pit>story": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-80.0,
+				-172.0
+			]
+		],
+		"pit>stump": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-74.0,
+				-172.0
+			],
+			[
+				-71.0,
+				-175.4
+			]
+		],
+		"pit>vat": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-97.3,
+				-165.5
+			],
+			[
+				-117.9,
+				-158.3
+			]
+		],
+		"pit>wilds": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-97.3,
+				-177.5
+			],
+			[
+				-112.0,
+				-248.0
+			],
+			[
+				-132.0,
+				-268.0
+			]
+		],
+		"ringhut>ring": [
+			[
+				-58.3,
+				-140.1
+			],
+			[
+				-82.0,
+				-146.0
+			]
+		],
+		"skin>gate": [
+			[
+				-127.1,
+				-186.2
+			],
+			[
+				-114.0,
+				-184.0
+			],
+			[
+				-114.6,
+				-178.8
+			]
+		],
+		"stonehut>ford": [
+			[
+				-55.0,
+				-160.6
+			],
+			[
+				-72.0,
+				-160.0
+			],
+			[
+				-96.0,
+				-146.0
+			]
+		],
+		"stonehut>ring": [
+			[
+				-55.0,
+				-160.6
+			],
+			[
+				-71.2,
+				-159.5
+			],
+			[
+				-82.0,
+				-146.0
+			]
+		],
+		"story>wilds": [
+			[
+				-80.0,
+				-172.0
+			],
+			[
+				-86.0,
+				-172.0
+			],
+			[
+				-126.0,
+				-262.0
+			],
+			[
+				-132.0,
+				-268.0
+			]
+		],
+		"stump>clearing": [
+			[
+				-71.0,
+				-175.4
+			],
+			[
+				-81.5,
+				-208.2
+			],
+			[
+				-90.5,
+				-214.5
+			]
+		],
+		"stump>ford": [
+			[
+				-71.0,
+				-175.4
+			],
+			[
+				-96.0,
+				-146.0
+			]
+		],
+		"stump>fordhut": [
+			[
+				-71.0,
+				-175.4
+			],
+			[
+				-68.0,
+				-193.4
+			]
+		],
+		"stump>gate": [
+			[
+				-71.0,
+				-175.4
+			],
+			[
+				-94.0,
+				-174.0
+			],
+			[
+				-97.3,
+				-177.5
+			],
+			[
+				-114.6,
+				-178.8
+			]
+		],
+		"vat>ford": [
+			[
+				-117.9,
+				-158.3
+			],
+			[
+				-96.0,
+				-152.0
+			],
+			[
+				-96.0,
+				-146.0
+			]
+		],
+		"vat>gate": [
+			[
+				-117.9,
+				-158.3
+			],
+			[
+				-114.6,
+				-178.8
+			]
+		],
+		"vat>girth": [
+			[
+				-117.9,
+				-158.3
+			],
+			[
+				-118.0,
+				-164.0
+			],
+			[
+				-131.7,
+				-169.5
+			]
+		]
+	},
+	"people": [
+		{
+			"npc": 13,
+			"id": "hesk",
+			"name": "Hesk",
+			"job": "Tracker, retired, he says",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#e6e2dc",
+				"tunic": "#a07a4e",
+				"pants": "#5a4a34"
+			},
+			"home": "ringhut",
+			"lines": [
+				"You walk like something that wants to be eaten. Come here. Put your heels down.",
+				"The compass points to a camp or a ruin you haven't read. Young folk think it's magic. It's just paying attention.",
+				"Runa delivered a mosshulk in a thunderstorm. I held the lamp. She said I held it badly.",
+				"My sister Torunn stopped telling the story halfway. Good. I never liked the second half. I was in it.",
+				"Pip writes it all down. I told the child that writing is for people who plan to change their minds. Pip wrote that down.",
+				"There's a girl who hunts well, every day a new one, all with the same bad grip. And another who sings like Runa. I hold the lamp for her.",
+				"I said that we kept it because the chief told us to. That was a lie. My hand went up first. There, now it's somewhere outside of me."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "walk",
+					"place": "ring",
+					"leave": 350,
+					"from": "ringhut",
+					"lane": 0.4
+				},
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "pit",
+					"leave": 466,
+					"from": "ring",
+					"lane": 0.4
+				},
+				{
+					"at": 570,
+					"act": "chat",
+					"place": "stump",
+					"leave": 557,
+					"from": "pit",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 707,
+					"from": "stump",
+					"lane": 0.4
+				},
+				{
+					"at": 810,
+					"act": "tend",
+					"place": "ring",
+					"leave": 796,
+					"from": "pit",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "ringhut",
+					"leave": 1070,
+					"from": "ring",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "ringhut"
+				}
+			]
+		},
+		{
+			"npc": 14,
+			"id": "brynja",
+			"name": "Brynja",
+			"job": "Cook, smokehouse keeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#8c3b24",
+				"pants": "#3a3020"
+			},
+			"home": "hall",
+			"lines": [
+				"You're thin. Sit. Then tell me who you are, and if you're an enemy we'll take it up over the bones.",
+				"Prime meat brings down the proud ones: griffons, drakes, quill lions. Raw meat will do for a saurid. Never waste prime on a saurid. They can't tell.",
+				"My mother could turn a breech calf by singing at it. I can only do gravy. The world needs both.",
+				"Marra hangs his shirt out on washdays. Oskar's. I send soup in a pot too big for four, and she sends it back empty, so somebody's eating for him.",
+				"Saffi at the tannery and I aren't speaking. It's about a pot. It isn't about the pot.",
+				"Hob sleeps with a thornmaw, and Runi's asked for the chief's chair. One of those worries me.",
+				"My brother Arni answers to our grandfather's name now, because it's the one Dad calls him. He came in and told me so, and ate two bowls, standing up.",
+				"My father won't see another rains. I want Vell here, and Brannoc, and that rigger they call Nan. She was my husband's aunt before anyone decided she wasn't."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "cook",
+					"place": "pit",
+					"leave": 288,
+					"from": "hall",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "pit"
+				},
+				{
+					"at": 840,
+					"act": "visit",
+					"place": "ring",
+					"leave": 829,
+					"from": "pit",
+					"lane": 0.8
+				},
+				{
+					"at": 930,
+					"act": "cook",
+					"place": "pit",
+					"leave": 919,
+					"from": "ring",
+					"lane": 0.8
+				},
+				{
+					"at": 1230,
+					"act": "rest",
+					"place": "hall",
+					"leave": 1218,
+					"from": "pit",
+					"lane": 0.8
+				},
+				{
+					"at": 1290,
+					"act": "sleep",
+					"place": "hall"
+				}
+			],
+			"keeps": "pit"
+		},
+		{
+			"npc": 15,
+			"id": "tovi",
+			"name": "Tovi",
+			"job": "Innkeeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d99e76",
+				"hair": "#6b4a2a",
+				"tunic": "#4e6b35",
+				"pants": "#4a3426"
+			},
+			"home": "den",
+			"lines": [
+				"No door. If you can find the bed, it's yours. Mind the pup. Mind the other pup.",
+				"Set a tame to stay by your bed with G. Mine have saved more guests than any lock would.",
+				"Yes, there was a goat. Yes, I was named for him. He was by all accounts an excellent goat.",
+				"Eska came in out of the rain, and it was three days before I thought to ask her name. She says that that's when she decided.",
+				"Grandfather wakes up at night and asks who brought the bread. We don't have an oven.",
+				"Signe sings here most nights. If you see Pip, for pity's sake, tell them to listen to the words.",
+				"Look at Ulla's palm, then mine. Same cut. She'll be chief. I'll make the beds. All we need is somebody brave to be standing there when we say so."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "cook",
+					"place": "den"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "den"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 711,
+					"from": "den",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "den",
+					"leave": 771,
+					"from": "pit",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "cook",
+					"place": "den"
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "den"
+				}
+			],
+			"keeps": "den"
+		},
+		{
+			"npc": 16,
+			"id": "brannoc",
+			"name": "Brannoc",
+			"job": "Weaponsmith",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d69a73",
+				"hair": "#9a9a9a",
+				"tunic": "#a07a4e",
+				"pants": "#2e2622"
+			},
+			"home": "anvil",
+			"lines": [
+				"Tools on the left. Weapons on the right. If you can't tell which is which, start on the left.",
+				"Flint and wood and thatch will make you a hatchet. Make it before anything else. Hands are a poor tool and a worse friend.",
+				"My father was from here. My mother is from up there. At fourteen, you think that's a choice you only make once.",
+				"Kettil knows. About the lifts. He hasn't said a thing. He just points at the ceiling and wheezes.",
+				"Mother is seventy-eight and still climbing cranes. I've asked Vell to stop her. Vell says 'you come and stop her'.",
+				"Ivar brings the charcoal, and tells me which way the wind sits. Toward my mother's yard, or away. He's never asked why I want to know.",
+				"Come round after dark. See that? One stone lifts forty. Don't tell Grask. Tell Vell that the bearing sticks, and ask what they'd do about it."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "anvil"
+				},
+				{
+					"at": 420,
+					"act": "work",
+					"place": "anvil"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 708,
+					"from": "anvil",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "anvil",
+					"leave": 768,
+					"from": "pit",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "anvil"
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "anvil"
+				}
+			],
+			"keeps": "anvil"
+		},
+		{
+			"npc": 17,
+			"id": "ysra",
+			"name": "Ysra",
+			"job": "Magic shop, thorn-speaker",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9a27c",
+				"hair": "#9a9a9a",
+				"tunic": "#b8925e",
+				"pants": "#2e2622"
+			},
+			"home": "briar",
+			"lines": [
+				"Hush. Not you. The one behind you.",
+				"Every ley spring you channel with E fills your mana and ties you closer to its element. Come back when it has recharged. The land likes a regular.",
+				"My sister spoke to anything with a heartbeat. I got the rest of them.",
+				"Marra is my daughter. When Oskar died she came and shouted at the briar until it flowered. I hadn't the heart to tell her that it's only supposed to do that in spring.",
+				"Hesk brings me his bad dreams. I plant them. That thicket there is nearly all Hesk.",
+				"The child with bare arms, Ketta. The briar lets her walk straight in. It likes someone who hasn't promised anything yet.",
+				"It isn't angry that it went hungry. It never went hungry. It's angry that it was blamed. Would you stand there a night, and just agree with it?"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "briar"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "briar"
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "pit",
+					"leave": 756,
+					"from": "briar",
+					"lane": 0
+				},
+				{
+					"at": 870,
+					"act": "work",
+					"place": "briar",
+					"leave": 846,
+					"from": "pit",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "briar"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "briar"
+				}
+			],
+			"keeps": "briar"
+		},
+		{
+			"npc": 18,
+			"id": "pip_stroud",
+			"name": "Pip Stroud",
+			"job": "Card stall and story-taker",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#dca581",
+				"hair": "#d9b25a",
+				"tunic": "#4e6b35",
+				"pants": "#4a3426"
+			},
+			"home": "stump",
+			"lines": [
+				"Cards! Facts! One is about you. It's mostly a guess, but it's a good likeness.",
+				"Snare stags eat berries and hate being surprised. Come at them from the front, slowly, and apologize.",
+				"Mum files everything. I got her down to a single drawer once. She'd labelled it 'Pip, misc.'",
+				"Torv's written the best book in the forest. It's called 'Oskar', it's sixty-one facts long, and one of them is only 'he was warm'.",
+				"Grandmother Perpetua sent me a knotted cord. I think it says 'come home', or possibly 'eggs'.",
+				"Old Torunn tells it differently from Hesk. Same night, same meeting. In hers there are more hands up.",
+				"Flour. That's what does it. A tracker, a clerk, a drummer. They all go quiet at the same spot, and it's always someone with flour on her. Look, I'll show you."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "den",
+					"leave": 471,
+					"from": "stump",
+					"lane": 0.4
+				},
+				{
+					"at": 570,
+					"act": "work",
+					"place": "stump",
+					"leave": 561,
+					"from": "den",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 710,
+					"from": "stump",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "stump",
+					"leave": 770,
+					"from": "pit",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "chat",
+					"place": "den",
+					"leave": 1131,
+					"from": "stump",
+					"lane": 0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "stump",
+					"leave": 1371,
+					"from": "den",
+					"lane": 0.4
+				}
+			],
+			"keeps": "stump"
+		},
+		{
+			"npc": 19,
+			"id": "dagny",
+			"name": "Dagny",
+			"job": "Armorer in hide and horn",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d79e77",
+				"hair": "#4a2218",
+				"tunic": "#5a6b3a",
+				"pants": "#4a3426"
+			},
+			"home": "skin",
+			"lines": [
+				"That won't stop a tooth. That won't stop a harsh word. Come here.",
+				"Twenty hide will nearly make a saddle. For a ridgeback it's seventeen, with eighteen fiber and seven wood. Don't skimp on the girth strap.",
+				"My mother dyed the coat blue. It was a beautiful blue. You could see it through the holes.",
+				"Rasmus can't lower his arms in that coat. I know. I know! He came home with a tooth stuck in it last month, though, didn't he?",
+				"Grandmother Nan sent rivets, for hide armor. They're better than anything I've got. Don't tell my father.",
+				"Stig brings me tuskmaul hide and never takes the money. He puts his hand flat on the thick ones and says, 'Like that.' I can't look at him.",
+				"Oskar wanted it light. He was laughing. I gave him light. If Ulla asks who made hers, say it was a saurid. I can't have her thank me."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "work",
+					"place": "skin"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 708,
+					"from": "skin",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "skin",
+					"leave": 768,
+					"from": "pit",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "train",
+					"place": "gate",
+					"leave": 1074,
+					"from": "skin",
+					"lane": 0.8
+				},
+				{
+					"at": 1170,
+					"act": "eat",
+					"place": "skin",
+					"leave": 1164,
+					"from": "gate",
+					"lane": 0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "skin"
+				}
+			],
+			"keeps": "skin"
+		},
+		{
+			"npc": 20,
+			"id": "saffi",
+			"name": "Saffi",
+			"job": "Tanner, dyer and clothier",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9a27c",
+				"hair": "#4a2218",
+				"tunic": "#5a6b3a",
+				"pants": "#3a3020"
+			},
+			"home": "anvil",
+			"lines": [
+				"Up home we'd have voted on whether to let you in. Here I just look at your boots. They're terrible. Come in.",
+				"Hide comes off nearly everything with four legs, but you'll spoil less of it with a proper hatchet than with your fists.",
+				"Lightning took the green out of this eye. My brother Ignace put it in a jar for me. He says it's the green. It's a firefly.",
+				"I dye cloth, thread, rope, and Nils. His mother's stopped asking. She just looks at his feet and says, 'Tuesday, then.'",
+				"My sister Theodora works for the Tally. She lent me money once. I've been paying it back in blue ever since.",
+				"Gerda's not slept. She thinks that her rope killed that boy. I know what it is to think that you made the thing that failed. Difference is, she didn't.",
+				"I tanned that coat thin, because I'd sold the thick one. Dagny thinks I made a mistake. A mistake would be easier."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "anvil"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "vat",
+					"leave": 473,
+					"from": "anvil",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 710,
+					"from": "vat",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "vat",
+					"leave": 770,
+					"from": "pit",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "anvil",
+					"leave": 1073,
+					"from": "vat",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "anvil"
+				}
+			],
+			"keeps": "vat"
+		},
+		{
+			"npc": 21,
+			"id": "ulla",
+			"name": "Ulla",
+			"job": "Warden of the beast road",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d79a73",
+				"hair": "#6b4a2a",
+				"tunic": "#4e6b35",
+				"pants": "#2e2622"
+			},
+			"home": "gate",
+			"lines": [
+				"Can you ride? Good. Can you fall off? That's the one that matters.",
+				"An overloaded walker crawls. Put the weight on your beast with V, and keep your own hands empty.",
+				"This was Oskar's. He was nineteen. He'd have been late to his own funeral, and he was.",
+				"Linna rides him at dawn. Oskar's old saurid. She thinks the gate's unlatched by accident. I've been up since four, listening for hoofs both ways.",
+				"The pilot, Juno. She waves her wings at me when she passes over. I haven't decided whether that's rude.",
+				"I give Sten the river. He went into that pass looking for his friend and came out with nothing in his hands. I'll not send him back in until I can tell him why.",
+				"The rope in the pass was cut, not worn. Father wants a war over it. I want a name first. Will you ride up with me?"
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "gate"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 712,
+					"from": "gate",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "gate",
+					"leave": 772,
+					"from": "pit",
+					"lane": -0.4
+				},
+				{
+					"at": 1110,
+					"act": "eat",
+					"place": "pit",
+					"leave": 1102,
+					"from": "gate",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "tend",
+					"place": "gate",
+					"leave": 1192,
+					"from": "pit",
+					"lane": -0.4
+				},
+				{
+					"at": 1290,
+					"act": "sleep",
+					"place": "gate"
+				}
+			],
+			"keeps": "gate"
+		},
+		{
+			"npc": 122,
+			"id": "marra",
+			"name": "Marra",
+			"job": "Hide-washer",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#9a6c50",
+				"hair": "#4a2218",
+				"tunic": "#b8925e",
+				"pants": "#3a3020"
+			},
+			"home": "fordhut",
+			"lines": [
+				"Leave that branch, would you? It's taken.",
+				"Ulla carries his bridle about. She thinks I'd want it back. I want her to have it. Somebody ought to still be holding on to him."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "ford",
+					"leave": 280,
+					"from": "fordhut",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "visit",
+					"place": "briar",
+					"leave": 530,
+					"from": "ford",
+					"lane": 0
+				},
+				{
+					"at": 660,
+					"act": "laundry",
+					"place": "ford",
+					"leave": 650,
+					"from": "briar",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "pit",
+					"leave": 771,
+					"from": "ford",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "laundry",
+					"place": "ford",
+					"leave": 831,
+					"from": "pit",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "cook",
+					"place": "fordhut",
+					"leave": 1060,
+					"from": "ford",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "fordhut"
+				}
+			]
+		},
+		{
+			"npc": 123,
+			"id": "stig",
+			"name": "Stig",
+			"job": "Hunter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#6b4430",
+				"hair": "#6b4a2a",
+				"tunic": "#8c3b24",
+				"pants": "#5a4a34"
+			},
+			"home": "fordhut",
+			"lines": [
+				"Tracks are there or they're not. People aren't like that.",
+				"I've got a piece of rope in my bag. Cut clean. I've shown nobody but you. If I show Grask, it's a war, and then it's other people's boys."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "hunt",
+					"place": "wilds",
+					"leave": 204,
+					"from": "fordhut",
+					"lane": 0.4
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "pit",
+					"leave": 622,
+					"from": "wilds",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "work",
+					"place": "skin",
+					"leave": 708,
+					"from": "pit",
+					"lane": 0.4
+				},
+				{
+					"at": 900,
+					"act": "train",
+					"place": "gate",
+					"leave": 894,
+					"from": "skin",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "fordhut",
+					"leave": 1062,
+					"from": "gate",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "fordhut"
+				}
+			]
+		},
+		{
+			"npc": 124,
+			"id": "linna",
+			"name": "Linna",
+			"job": "Learner rider",
+			"size": 0.87,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#80563e",
+				"hair": "#6b4a2a",
+				"tunic": "#a07a4e",
+				"pants": "#4a3426"
+			},
+			"home": "fordhut",
+			"lines": [
+				"I'm only feeding him. I'm not doing anything else. Did my mother send you?",
+				"I'm going to ask Ulla for the gate road when I'm fourteen. She'll say no because of Oskar. I'll say yes because of Oskar."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "gate",
+					"leave": 342,
+					"from": "fordhut",
+					"lane": 0.8
+				},
+				{
+					"at": 560,
+					"act": "school",
+					"place": "story",
+					"leave": 556,
+					"from": "gate",
+					"lane": 0.8,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 714,
+					"from": "story",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "train",
+					"place": "gate",
+					"leave": 772,
+					"from": "pit",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "laundry",
+					"place": "ford",
+					"leave": 1006,
+					"from": "gate",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "fordhut",
+					"leave": 1120,
+					"from": "ford",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "fordhut"
+				}
+			]
+		},
+		{
+			"npc": 125,
+			"id": "torv",
+			"name": "Torv",
+			"job": "Child",
+			"size": 0.76,
+			"look": {
+				"model": "character-medium",
+				"skin": "#825840",
+				"hair": "#6b4a2a",
+				"tunic": "#4e6b35",
+				"pants": "#3a3020"
+			},
+			"home": "fordhut",
+			"lines": [
+				"What did he laugh like? You didn't know him? Everybody says something, though.",
+				"Pip wrote down all my Oskar things in one book. They said that I'm the author."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "fordhut"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "story",
+					"leave": 530,
+					"from": "fordhut",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 714,
+					"from": "story",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "ford",
+					"leave": 771,
+					"from": "pit",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "stump",
+					"leave": 946,
+					"from": "ford",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "fordhut",
+					"leave": 1073,
+					"from": "stump",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "fordhut"
+				}
+			]
+		},
+		{
+			"npc": 126,
+			"id": "eska",
+			"name": "Eska",
+			"job": "Gatherer and den-keeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#b8925e",
+				"pants": "#4a3426"
+			},
+			"home": "den",
+			"lines": [
+				"No door, no lock, no bill till you've slept. My husband's idea. He's a terrible innkeeper. I love him very much.",
+				"He practices telling Grask. To the goats. The goats think that he'd make a good chief, and it isn't helping."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "gather",
+					"place": "wilds",
+					"leave": 269,
+					"from": "den",
+					"lane": -0.4
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "den",
+					"leave": 509,
+					"from": "wilds",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "den"
+				},
+				{
+					"at": 840,
+					"act": "gather",
+					"place": "wilds",
+					"leave": 809,
+					"from": "den",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "tend",
+					"place": "den",
+					"leave": 989,
+					"from": "wilds",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "chat",
+					"place": "pit",
+					"leave": 1191,
+					"from": "den",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "den",
+					"leave": 1311,
+					"from": "pit",
+					"lane": -0.4
+				}
+			]
+		},
+		{
+			"npc": 127,
+			"id": "runi",
+			"name": "Runi",
+			"job": "Child",
+			"size": 0.7,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e6b38f",
+				"hair": "#d9b25a",
+				"tunic": "#8c3b24",
+				"pants": "#4a3426"
+			},
+			"home": "den",
+			"lines": [
+				"Grandad Grask's chair's too big. I've sat in it. You can't reach anything.",
+				"If you're chief you've got to keep everybody's promises. I've only got two. I've got them both on my knee, look."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "den"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "story",
+					"leave": 529,
+					"from": "den",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 714,
+					"from": "story",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "den",
+					"leave": 771,
+					"from": "pit",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "hall",
+					"leave": 943,
+					"from": "den",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "den",
+					"leave": 1063,
+					"from": "hall",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "den"
+				}
+			]
+		},
+		{
+			"npc": 128,
+			"id": "hob",
+			"name": "Hob",
+			"job": "Small child",
+			"size": 0.61,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e2ac87",
+				"hair": "#d9b25a",
+				"tunic": "#2f5d73",
+				"pants": "#3a3020"
+			},
+			"home": "den",
+			"lines": [
+				"That's my dog. He's got too many teeth. We're saving them.",
+				"Gran Brynja gave me a bone, and I gave it to my dog, and now I'm his chief."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "den"
+				},
+				{
+					"at": 480,
+					"act": "play",
+					"place": "den"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "den"
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "den"
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "pit",
+					"leave": 888,
+					"from": "den",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "den",
+					"leave": 1068,
+					"from": "pit",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "den"
+				}
+			]
+		},
+		{
+			"npc": 129,
+			"id": "arni",
+			"name": "Arni",
+			"job": "Saddle-maker",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#b8925e",
+				"pants": "#5a4a34"
+			},
+			"home": "girth",
+			"lines": [
+				"You don't fit the saddle to the beast. You fit it to the two of you, on a bad day.",
+				"Hesk's my dad. He doesn't always know me. He knows that I'm somebody he owes a supper to. I'll take that."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "gate",
+					"leave": 352,
+					"from": "girth",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 712,
+					"from": "gate",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "gate",
+					"leave": 772,
+					"from": "pit",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "ring",
+					"leave": 1003,
+					"from": "gate",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "girth",
+					"leave": 1120,
+					"from": "ring",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "girth"
+				}
+			]
+		},
+		{
+			"npc": 130,
+			"id": "gerda",
+			"name": "Gerda",
+			"job": "Rope-braider and scold of the ford",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#8a3a1c",
+				"tunic": "#b8925e",
+				"pants": "#2e2622"
+			},
+			"home": "girth",
+			"lines": [
+				"You're wringing it wrong. You're standing wrong, too. Budge.",
+				"My ropes don't break. I said so to Ulla, and she put her hand on my arm, and I thought: she's being kind. She thinks that it was me."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "ford",
+					"leave": 284,
+					"from": "girth",
+					"lane": -0.8
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "gate",
+					"leave": 526,
+					"from": "ford",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 712,
+					"from": "gate",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "gate",
+					"leave": 772,
+					"from": "pit",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "chat",
+					"place": "vat",
+					"leave": 953,
+					"from": "gate",
+					"lane": -0.6
+				},
+				{
+					"at": 1080,
+					"act": "cook",
+					"place": "girth",
+					"leave": 1072,
+					"from": "vat",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "girth"
+				}
+			]
+		},
+		{
+			"npc": 131,
+			"id": "sten",
+			"name": "Sten",
+			"job": "Beast-road rider",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d7a482",
+				"hair": "#d9b25a",
+				"tunic": "#a07a4e",
+				"pants": "#5a4a34"
+			},
+			"home": "gate",
+			"lines": [
+				"I'll take you anywhere on the road. Well. Nearly anywhere.",
+				"Ulla gives me the river route every time. I haven't asked for it. She's never said why. That's what I'd follow her off a cliff for."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "gate"
+				},
+				{
+					"at": 480,
+					"act": "deliver",
+					"place": "wilds",
+					"leave": 446,
+					"from": "gate",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "pit",
+					"leave": 742,
+					"from": "wilds",
+					"lane": -0.4
+				},
+				{
+					"at": 840,
+					"act": "deliver",
+					"place": "wilds",
+					"leave": 802,
+					"from": "pit",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "tend",
+					"place": "gate",
+					"leave": 1046,
+					"from": "wilds",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "chat",
+					"place": "den",
+					"leave": 1189,
+					"from": "gate",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "gate",
+					"leave": 1309,
+					"from": "den",
+					"lane": -0.4
+				}
+			]
+		},
+		{
+			"npc": 132,
+			"id": "frida",
+			"name": "Frida",
+			"job": "Hunter and trapper",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#ce9977",
+				"hair": "#8a3a1c",
+				"tunic": "#6e4a30",
+				"pants": "#3a3020"
+			},
+			"home": "girth",
+			"lines": [
+				"Step where I step. No, that's where I stepped to make you look.",
+				"Grandad Hesk doesn't know me on Tuesdays. He still corrects my grip."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "hunt",
+					"place": "wilds",
+					"leave": 260,
+					"from": "girth",
+					"lane": 0
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "pit",
+					"leave": 562,
+					"from": "wilds",
+					"lane": 0
+				},
+				{
+					"at": 660,
+					"act": "work",
+					"place": "ring",
+					"leave": 649,
+					"from": "pit",
+					"lane": 0
+				},
+				{
+					"at": 900,
+					"act": "train",
+					"place": "gate",
+					"leave": 883,
+					"from": "ring",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "den",
+					"leave": 1069,
+					"from": "gate",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "girth",
+					"leave": 1241,
+					"from": "den",
+					"lane": 0
+				}
+			]
+		},
+		{
+			"npc": 133,
+			"id": "kettil",
+			"name": "Kettil",
+			"job": "Smith's apprentice",
+			"size": 0.93,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d6a280",
+				"hair": "#8a3a1c",
+				"tunic": "#6e4a30",
+				"pants": "#5a4a34"
+			},
+			"home": "anvil",
+			"lines": [
+				"Brannoc says tools first. I've made eleven hatchets. One of them looks like a hatchet.",
+				"If somebody had seen something wonderful and promised by scar not to tell, would pointing count?"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "anvil"
+				},
+				{
+					"at": 565,
+					"act": "school",
+					"place": "story",
+					"leave": 548,
+					"from": "anvil",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 714,
+					"from": "story",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "anvil",
+					"leave": 768,
+					"from": "pit",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "play",
+					"place": "stump",
+					"leave": 1060,
+					"from": "anvil",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "anvil",
+					"leave": 1240,
+					"from": "stump",
+					"lane": 0.4
+				}
+			],
+			"keeps": "anvil",
+			"side": -1
+		},
+		{
+			"npc": 134,
+			"id": "rasmus",
+			"name": "Rasmus",
+			"job": "Hunter, unlucky",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d79e77",
+				"hair": "#4a2218",
+				"tunic": "#6e4a30",
+				"pants": "#3a3020"
+			},
+			"home": "halfway",
+			"lines": [
+				"I nearly had one! It nearly had me. We've left it as a draw.",
+				"Dagny makes my coats two layers heavier than anyone's. I can't bend my arms. I can't tell her, either, she looks so happy."
+			],
+			"day": [
+				{
+					"at": 335,
+					"act": "hunt",
+					"place": "wilds",
+					"leave": 283,
+					"from": "halfway",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 682,
+					"from": "wilds",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "vat",
+					"leave": 770,
+					"from": "pit",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "ford",
+					"leave": 950,
+					"from": "vat",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "halfway",
+					"leave": 1075,
+					"from": "ford",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "halfway"
+				}
+			]
+		},
+		{
+			"npc": 135,
+			"id": "halla",
+			"name": "Halla",
+			"job": "Beast-midwife",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#4a2218",
+				"tunic": "#5a6b3a",
+				"pants": "#5a4a34"
+			},
+			"home": "halfway",
+			"lines": [
+				"Keep your voice low. She's got two in there, and only planned for one.",
+				"Runa taught me to turn a calf. Hesk held the lamp then, too. I've told him that he holds it very well."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "gate",
+					"leave": 282,
+					"from": "halfway",
+					"lane": -0.8
+				},
+				{
+					"at": 540,
+					"act": "tend",
+					"place": "wilds",
+					"leave": 506,
+					"from": "gate",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 682,
+					"from": "wilds",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "gate",
+					"leave": 772,
+					"from": "pit",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "ring",
+					"leave": 1003,
+					"from": "gate",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "halfway",
+					"leave": 1131,
+					"from": "ring",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "halfway"
+				}
+			]
+		},
+		{
+			"npc": 136,
+			"id": "nils",
+			"name": "Nils",
+			"job": "Child",
+			"size": 0.64,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d2976f",
+				"hair": "#4a2218",
+				"tunic": "#b8925e",
+				"pants": "#2e2622"
+			},
+			"home": "halfway",
+			"lines": [
+				"I'm blue up to here. Tomorrow I'm going to be blue up to HERE.",
+				"Grandma Saffi's got one eye for looking and one eye for blue. I've got two for looking."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "halfway"
+				},
+				{
+					"at": 540,
+					"act": "play",
+					"place": "anvil",
+					"leave": 534,
+					"from": "halfway",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 704,
+					"from": "anvil",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "vat",
+					"leave": 767,
+					"from": "pit",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "ford",
+					"leave": 947,
+					"from": "vat",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "halfway",
+					"leave": 1073,
+					"from": "ford",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "halfway"
+				}
+			]
+		},
+		{
+			"npc": 137,
+			"id": "ketta",
+			"name": "Ketta",
+			"job": "Orphan, rope-winder",
+			"size": 0.79,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#cc9674",
+				"hair": "#d9b25a",
+				"tunic": "#8c3b24",
+				"pants": "#3a3020"
+			},
+			"home": "girth",
+			"lines": [
+				"No, I've not got any scars. I'm thinking about it. You can't rush a scar.",
+				"Grask bent down and showed me the bare place on his chest. He said, 'I'm waiting too.' So that's two of us."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "gate",
+					"leave": 352,
+					"from": "girth",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "story",
+					"leave": 527,
+					"from": "gate",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 714,
+					"from": "story",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "stump",
+					"leave": 770,
+					"from": "pit",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "gate",
+					"leave": 944,
+					"from": "stump",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "girth",
+					"leave": 1072,
+					"from": "gate",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "girth"
+				}
+			]
+		},
+		{
+			"npc": 138,
+			"id": "bo",
+			"name": "Bo",
+			"job": "Foundling",
+			"size": 0.84,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d1936c",
+				"hair": "#6b4a2a",
+				"tunic": "#4e6b35",
+				"pants": "#2e2622"
+			},
+			"home": "hall",
+			"lines": [
+				"You had fish. Yesterday. And you're sad about a person.",
+				"Ulla talks to them with the reins. I just ask. She's better at going fast. I'm better at going with."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "play",
+					"place": "wilds",
+					"leave": 269,
+					"from": "den",
+					"lane": 0.4
+				},
+				{
+					"at": 550,
+					"act": "school",
+					"place": "story",
+					"leave": 510,
+					"from": "wilds",
+					"lane": 0.4
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "pit",
+					"leave": 654,
+					"from": "story",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "work",
+					"place": "pit"
+				},
+				{
+					"at": 900,
+					"act": "walk",
+					"place": "wilds",
+					"leave": 862,
+					"from": "pit",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "pit",
+					"leave": 1042,
+					"from": "wilds",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "den",
+					"leave": 1191,
+					"from": "pit",
+					"lane": 0.4
+				}
+			]
+		},
+		{
+			"npc": 139,
+			"id": "torunn",
+			"name": "Torunn",
+			"job": "Elder and teacher",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#8c3b24",
+				"pants": "#5a4a34"
+			},
+			"home": "stonehut",
+			"lines": [
+				"Sit on that stone. Not that one, that one's for people who know the ending.",
+				"My brother Hesk's hand was first, and mine was somewhere near the end. I've told the children we were starving. A little girl asked, 'Were you, though?'"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "walk",
+					"place": "ford",
+					"leave": 340,
+					"from": "stonehut",
+					"lane": 0.8
+				},
+				{
+					"at": 540,
+					"act": "teach",
+					"place": "story",
+					"leave": 526,
+					"from": "ford",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 712,
+					"from": "story",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "stonehut",
+					"leave": 760,
+					"from": "pit",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "ring",
+					"leave": 945,
+					"from": "stonehut",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "chat",
+					"place": "pit",
+					"leave": 1126,
+					"from": "ring",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "stonehut",
+					"leave": 1240,
+					"from": "pit",
+					"lane": 0.8
+				}
+			]
+		},
+		{
+			"npc": 140,
+			"id": "ivar",
+			"name": "Ivar",
+			"job": "Charcoal-burner",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#da9f78",
+				"hair": "#9a9a9a",
+				"tunic": "#2f5d73",
+				"pants": "#4a3426"
+			},
+			"home": "clearing",
+			"lines": [
+				"You learn a lot, sitting by a fire that isn't allowed to go out.",
+				"I supply Brannoc. Good man. Lonely. He asks which way the smoke's blowing, and he always hopes it's toward the yard."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "tend",
+					"place": "wilds",
+					"leave": 215,
+					"from": "clearing",
+					"lane": -0.8
+				},
+				{
+					"at": 540,
+					"act": "deliver",
+					"place": "anvil",
+					"leave": 491,
+					"from": "wilds",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 708,
+					"from": "anvil",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "wilds",
+					"leave": 742,
+					"from": "pit",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "visit",
+					"place": "den",
+					"leave": 1049,
+					"from": "wilds",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "clearing",
+					"leave": 1191,
+					"from": "den",
+					"lane": -0.6
+				}
+			]
+		},
+		{
+			"npc": 141,
+			"id": "signe",
+			"name": "Signe",
+			"job": "Card-player and singer",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c68a64",
+				"hair": "#8a3a1c",
+				"tunic": "#b8925e",
+				"pants": "#4a3426"
+			},
+			"home": "clearing",
+			"lines": [
+				"Pick a card. Pip's drawn you as a porcupine. It's a compliment. I think.",
+				"Pip writes down what everybody says, and they've never noticed what I'm singing. Nine songs! I rhymed 'glove'!"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "cook",
+					"place": "clearing"
+				},
+				{
+					"at": 600,
+					"act": "play",
+					"place": "stump",
+					"leave": 584,
+					"from": "clearing",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "pit",
+					"leave": 710,
+					"from": "stump",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "sing",
+					"place": "pit"
+				},
+				{
+					"at": 960,
+					"act": "chat",
+					"place": "stump",
+					"leave": 950,
+					"from": "pit",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "sing",
+					"place": "den",
+					"leave": 1191,
+					"from": "stump",
+					"lane": -0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "clearing",
+					"leave": 1371,
+					"from": "den",
+					"lane": -0.4
+				}
+			]
+		}
+	]
+}
