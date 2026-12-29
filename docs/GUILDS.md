@@ -50,6 +50,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Shape rule:** one silhouette idea per guild. If a building, a creature's armor and a spell all follow it, the guild reads at a distance, before color.
 - **Colors:** *main* covers most of a model, *second* supports it, and *glow* is for magic and windows only.
 - **Avoid** lists the look that would make the guild read as Ravnica. The two-color pairs already match Ravnica's ten guilds one for one, so shape, material and culture have to do the separating.
+- **Look** notes describe light, material and mood seen in the art library. Where a Look note and the rest of the brief disagree, **the brief wins**. The parts to leave out are marked *Skip*.
 - **Mood board** gives searches for the Ravnica Art Library. They deliberately cut across its guilds. Study lighting, material and pose; don't copy a design, symbol or character.
 
 ---
@@ -72,7 +73,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Voice:** *"State your name, your weight, and your purpose. In that order."*
 - **Avoid:** glowing rune circles, triangle emblems, armored law-mage police
 - **Mood board:** `tower`, `court`, card type Land
-- **Look (S31, from the art library; impressions only, nothing copied):** cool daylight in crisp shafts through tall windows, blue rim light against warm stone; glossy enamel-smooth plates with thin brass edging, deep-blue heavy cloth. **Skins:** pale hide or feathers, low saturation and high value, blue-grey barring, brass bands and fittings, very little pattern noise.
+- **Look (S31, from the art library; impressions only, nothing copied):** cool daylight in crisp shafts through tall windows, blue rim light against warm stone; glossy enamel-smooth plates with thin brass edging, deep-blue heavy cloth. **Skins:** pale hide or feathers, low saturation and high value, blue-grey barring, brass bands and fittings, very little pattern noise. *Skip:* enamel plate armor. The Concord wears coats, not armor.
 
 ## 2. Thornwild Pact
 *Red and green · jungle · Chieftain Grask*
@@ -92,7 +93,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Voice:** *"Words blow away. Show me where it hurt."*
 - **Avoid:** smash-everything barbarians, tusked war paint, ruined-city rubble camps
 - **Mood board:** `beast` with card type Creature, `bone`
-- **Look (S31, from the art library; impressions only, nothing copied):** warm ochre dust and a yellow-green haze, everything in motion with debris flying; hide, bone, rusted iron, crests and quills standing up like crests of hair. **Skins:** tawny or rust fur with dark broken stripes, bone ornaments, red war-paint chevrons on tames, scarred and rough.
+- **Look (S31, from the art library; impressions only, nothing copied):** warm ochre dust and a yellow-green haze, everything in motion with debris flying; hide, bone, rusted iron, crests and quills standing up like crests of hair. **Skins:** tawny or rust fur with dark broken stripes, bone ornaments, red war-paint chevrons on tames, scarred and rough. *Skip:* war-paint chevrons and rusted iron. Marks are matching scars.
 
 ## 3. Skyforge Collective
 *Blue and red · city · Artificer Vell*
@@ -112,7 +113,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Voice:** *"Don't touch that. Don't touch that either. Fine, hold this."*
 - **Avoid:** goggled goblins, brass gauntlets full of lightning, dragon patrons
 - **Mood board:** `forge`, `storm`
-- **Look (S31, from the art library; impressions only, nothing copied):** complementary light: electric cyan arcs against orange furnace glow; finned, frilled, iridescent creatures with copper tubes, glass tanks and gauges strapped on. **Skins:** blue-violet scales shading to red at the frills, copper plates, emissive cyan vein lines that flicker.
+- **Look (S31, from the art library; impressions only, nothing copied):** complementary light: electric cyan arcs against orange furnace glow; finned, frilled, iridescent creatures with copper tubes, glass tanks and gauges strapped on. **Skins:** blue-violet scales shading to red at the frills, copper plates, emissive cyan vein lines that flicker. *Skip:* creatures with tanks and gauges strapped on. Copper plating they grew themselves is fine.
 
 ## 4. Rotbloom Circle
 *Black and green · swamp · Mother Lisk*
@@ -132,7 +133,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Voice:** *"Sit. You are standing on someone's grandmother. She doesn't mind."*
 - **Avoid:** zombies, insect swarms as an army, snake-haired or elven rot queens
 - **Mood board:** `fung`, `spore`, `garden`
-- **Look (S31, from the art library; impressions only, nothing copied):** olive and moss greens lit from below by amber or violet; gaunt, elongated, ragged silhouettes, chitin masks, rot, bark and fungal frills. **Skins:** mottled grey-green with lichen patches, small violet bioluminescent spots, fungal caps and shelf growths, matte and damp.
+- **Look (S31, from the art library; impressions only, nothing copied):** olive and moss greens lit from below by amber or violet; gaunt, elongated, ragged silhouettes, chitin masks, rot, bark and fungal frills. **Skins:** mottled grey-green with lichen patches, small violet bioluminescent spots, fungal caps and shelf growths, matte and damp. *Skip:* gaunt, ragged silhouettes and chitin masks. The Circle are calm and well kept.
 
 ## 5. Gilded Tally
 *White and black · city · Cardinal Dremm*
@@ -152,7 +153,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Voice:** *"I don't want your coin. I want your word. It's worth more, and it's harder to spend."*
 - **Avoid:** cathedrals, priests, ghosts of dead debtors, coins as decoration. **This is the guild closest to its Ravnica counterpart**, so see the suggested changes below.
 - **Mood board:** `seal`, `bell`, `debt`
-- **Look (S31, from the art library; impressions only, nothing copied):** cold stone interiors under candle light and pale gold; heavy dark robes, gold filigree and bead strands, bells, pale spectral flame. **Skins:** ashen grey hide with fine gold line-work, a faint pale-blue ghost glow at the edges, polished dark horn.
+- **Look (S31, from the art library; impressions only, nothing copied):** cold stone interiors under candle light and pale gold; heavy dark robes, gold filigree and bead strands, bells, pale spectral flame. **Skins:** ashen grey hide with fine gold line-work, a faint pale-blue ghost glow at the edges, polished dark horn. *Skip:* robes, bells, candles, bead strands and spectral flame or ghost glow. Use beeswax, black lacquer, gold wire and knotted cord, in warm light.
 
 ## 6. Cinderhorde
 *Black and red · volcanic · Warlord Kesh*
@@ -172,7 +173,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Voice:** *"Quietly! ...No. Quieter than that. Look at the mountain."*
 - **Avoid:** demon worship, spiked circus performers, chains and cruelty as fun
 - **Mood board:** `fire`, `song`, `dragon` with card type Creature
-- **Look (S31, from the art library; impressions only, nothing copied):** a near-monochrome of blood-orange and smoky red; spikes, chains, studs, striped tent cloth, hulking stitched brutes. **Skins:** charcoal hide with glowing ember cracks, iron studs, red and black banding, soot at the extremities.
+- **Look (S31, from the art library; impressions only, nothing copied):** a near-monochrome of blood-orange and smoky red; spikes, chains, studs, striped tent cloth, hulking stitched brutes. **Skins:** charcoal hide with glowing ember cracks, iron studs, red and black banding, soot at the extremities. *Skip:* spikes, chains, studs, striped cloth and stitched brutes. Use felt, drumhide, slag iron and flared horn shapes.
 
 ## 7. Stormroot Assembly
 *Red and white · jungle highlands · Storm-Singer Aru*
@@ -192,7 +193,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Voice:** *"Eleven for, eleven against. We go again after rain."*
 - **Avoid:** legions, angels, military ranks, sun and fist emblems
 - **Mood board:** `lightning`, `tree`, `bird` with card type Creature
-- **Look (S31, from the art library; impressions only, nothing copied):** bright radiant daylight and hot beams; white feathers, polished silver plate over red cloth, horned armoured brutes. **Skins:** white feathering grading to crimson at the tips, silver plating, small gold spark emissives, high contrast and clean.
+- **Look (S31, from the art library; impressions only, nothing copied):** bright radiant daylight and hot beams; white feathers, polished silver plate over red cloth, horned armoured brutes. **Skins:** white feathering grading to crimson at the tips, silver plating, small gold spark emissives, high contrast and clean. *Skip:* white feathers, silver plate over red cloth and armored brutes. Use scorched pale wood, copper leaf, white rope and forks.
 
 ## 8. Veilmind Syndicate
 *Blue and black · canal city · The Whisper*
@@ -212,7 +213,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Voice:** *"We've met. You were very polite about it."*
 - **Avoid:** hooded assassins, vampires, spider or eye emblems, evil for its own sake
 - **Mood board:** `mask`, `memory`, `mist`
-- **Look (S31, from the art library; impressions only, nothing copied):** night blue and violet with a sickly teal glow; hooded, trailing ribbon-like cloth, skeletal and vaporous shapes, gothic arches. **Skins:** inky indigo with teal glow lines, misty half-transparent fins and trailing tatters, almost no specular.
+- **Look (S31, from the art library; impressions only, nothing copied):** night blue and violet with a sickly teal glow; hooded, trailing ribbon-like cloth, skeletal and vaporous shapes, gothic arches. **Skins:** inky indigo with teal glow lines, misty half-transparent fins and trailing tatters, almost no specular. *Skip:* hoods, skeletal shapes and gothic arches. Use market cloth and pewter, with one expected part missing.
 
 ## 9. Verdant Wardens
 *Green and white · jungle · Elder Thalen*
@@ -233,7 +234,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Voice:** *"Speak softly. Not for me. For him."*
 - **Avoid:** a hive-minded tree cult, unity slogans, elves on wolves or elephants
 - **Mood board:** `grove`, `herd`, `elemental` with card type Creature
-- **Look (S31, from the art library; impressions only, nothing copied):** golden-green forest light in soft haze; twisting living wood, white robes, leaf-gold ornament, glowing green lantern-orbs, beasts with ivory armour plates. **Skins:** moss green and cream with leaf-vein patterns, ivory plates, soft green emissive spots.
+- **Look (S31, from the art library; impressions only, nothing copied):** golden-green forest light in soft haze; twisting living wood, white robes, leaf-gold ornament, glowing green lantern-orbs, beasts with ivory armour plates. **Skins:** moss green and cream with leaf-vein patterns, ivory plates, soft green emissive spots. *Skip:* white robes and ivory armor plates. Use undyed wool, braided grass and silver bells.
 
 ## 10. Quickgene Laboratory
 *Green and blue · city · Dr. Ilsa Venn*
@@ -253,7 +254,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Voice:** *"She bites because she likes you. That one bites because of a filing error."*
 - **Avoid:** merfolk, crab and fish hybrids, cold body-horror surgery
 - **Mood board:** `glass`, `experiment`, `mutant` with card type Creature
-- **Look (S31, from the art library; impressions only, nothing copied):** sickly ochre-green with aquatic teal; many eyes, blisters and lumps, glistening wet skin, frills, multi-headed and long-winged gliders, green-gold bio-machinery. **Skins:** wet speckled skin with glowing blisters, teal fins, high specular, the odd extra eye.
+- **Look (S31, from the art library; impressions only, nothing copied):** sickly ochre-green with aquatic teal; many eyes, blisters and lumps, glistening wet skin, frills, multi-headed and long-winged gliders, green-gold bio-machinery. **Skins:** wet speckled skin with glowing blisters, teal fins, high specular, the odd extra eye. *Skip:* many eyes, blisters, lumps and sickly light. Use smooth closed curves, green glass, white enamel and warm lamps.
 
 ---
 
