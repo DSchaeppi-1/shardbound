@@ -465,7 +465,10 @@
         "horns",
         "wing_tips"
       ],
-      "active": "day"
+      "active": "day",
+      "shape": {
+        "accent_wings": true
+      }
     },
     "mire_crawler": {
       "name": "Mire Crawler",
@@ -1610,7 +1613,10 @@
         "crest",
         "wing_tips"
       ],
-      "active": "day"
+      "active": "day",
+      "shape": {
+        "accent_wings": true
+      }
     },
     "barkrot_troll": {
       "name": "Barkrot Troll",
@@ -1725,7 +1731,10 @@
       "extras": [
         "wing_tips"
       ],
-      "active": "night"
+      "active": "night",
+      "shape": {
+        "accent_wings": true
+      }
     },
     "brandhorn_brute": {
       "name": "Brandhorn Brute",
@@ -1925,7 +1934,10 @@
       "extras": [
         "crest"
       ],
-      "active": "night"
+      "active": "night",
+      "shape": {
+        "accent_wings": true
+      }
     },
     "grove_strider": {
       "name": "Grove Strider",
@@ -4650,6 +4662,454 @@
         "ears": 0.45
       },
       "note": "It counts its hoard every dusk and is never short."
+    },
+    "stilt_owl": {
+      "name": "Stilt Owl",
+      "body": "flyer",
+      "size": 0.9,
+      "active": "night",
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.86,
+          0.86,
+          0.84
+        ],
+        "marking": [
+          0.48,
+          0.52,
+          0.6
+        ],
+        "coverage": 0.2,
+        "accent": [
+          0.32,
+          0.3,
+          0.28
+        ]
+      },
+      "color": [
+        0.86,
+        0.86,
+        0.84
+      ],
+      "accent": [
+        0.32,
+        0.3,
+        0.28
+      ],
+      "fur": 0.03,
+      "hp": 90,
+      "damage": 12,
+      "speed": 9.0,
+      "torpor": 80,
+      "temperament": "skittish",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 20,
+      "harvest": {
+        "feather": 4,
+        "raw_meat": 1
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "long-legged owl",
+        "upright": 1.0,
+        "girth": 1.15,
+        "head": 1.5,
+        "eyes": 1.6,
+        "beak": 0.45,
+        "hook": 0.6,
+        "tail": 0.5,
+        "legs": 2.0
+      },
+      "note": "It has never once been seen to lean."
+    },
+    "marble_newt": {
+      "name": "Marble Newt",
+      "body": "quad",
+      "size": 0.8,
+      "active": "day",
+      "skin": {
+        "pattern": "veins",
+        "base": [
+          0.92,
+          0.92,
+          0.9
+        ],
+        "marking": [
+          0.55,
+          0.56,
+          0.6
+        ],
+        "coverage": 0.35,
+        "accent": [
+          0.65,
+          0.78,
+          0.9
+        ]
+      },
+      "color": [
+        0.92,
+        0.92,
+        0.9
+      ],
+      "accent": [
+        0.65,
+        0.78,
+        0.9
+      ],
+      "hp": 80,
+      "damage": 6,
+      "speed": 5.0,
+      "torpor": 80,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 20,
+      "harvest": {
+        "hide": 2,
+        "stone": 1
+      },
+      "extras": [
+        "gill_ruff"
+      ],
+      "shape": {
+        "_reads": "salamander",
+        "len": 1.2,
+        "girth": 0.7,
+        "neck": 0.3,
+        "neck_up": 0.2,
+        "head": 1.05,
+        "snout": 0.6,
+        "snout_r": 1.2,
+        "tail": 1.6,
+        "tail_r": 1.2,
+        "leg_r": 0.85,
+        "legs": 0.45,
+        "stance": 1.5
+      },
+      "note": "Clerks polish the court steps around it rather than move it."
+    },
+    "gill_otter": {
+      "name": "Gill Otter",
+      "body": "quad",
+      "size": 0.9,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.36,
+          0.25,
+          0.18
+        ],
+        "marking": [
+          0.6,
+          0.48,
+          0.38
+        ],
+        "coverage": 0.2,
+        "accent": [
+          0.92,
+          0.55,
+          0.62
+        ]
+      },
+      "color": [
+        0.36,
+        0.25,
+        0.18
+      ],
+      "accent": [
+        0.92,
+        0.55,
+        0.62
+      ],
+      "fur": 0.04,
+      "hp": 100,
+      "damage": 8,
+      "speed": 8.0,
+      "torpor": 90,
+      "temperament": "passive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 30,
+      "harvest": {
+        "hide": 2,
+        "raw_meat": 2
+      },
+      "extras": [
+        "gill_ruff"
+      ],
+      "shape": {
+        "_reads": "otter",
+        "len": 1.3,
+        "girth": 0.75,
+        "neck": 0.55,
+        "neck_up": 0.45,
+        "head": 0.9,
+        "snout": 0.6,
+        "snout_r": 1.15,
+        "tail": 1.3,
+        "tail_r": 1.3,
+        "leg_r": 0.8,
+        "legs": 0.5,
+        "ears": 0.35
+      },
+      "note": "It brings the gardeners stones. Nobody knows why."
+    },
+    "knot_python": {
+      "name": "Knotted Python",
+      "body": "serpent",
+      "size": 1.8,
+      "active": "night",
+      "skin": {
+        "pattern": "rosettes",
+        "base": [
+          0.82,
+          0.74,
+          0.56
+        ],
+        "marking": [
+          0.4,
+          0.26,
+          0.14
+        ],
+        "coverage": 0.45,
+        "accent": [
+          0.5,
+          0.36,
+          0.2
+        ]
+      },
+      "color": [
+        0.82,
+        0.74,
+        0.56
+      ],
+      "accent": [
+        0.5,
+        0.36,
+        0.2
+      ],
+      "hp": 320,
+      "damage": 30,
+      "speed": 5.0,
+      "torpor": 280,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 40,
+      "harvest": {
+        "hide": 6,
+        "raw_meat": 4
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "python",
+        "girth": 0.7,
+        "len": 1.9,
+        "fins": 0.0
+      },
+      "note": "Untie it and it will retie itself, the same knot."
+    },
+    "kiln_newt": {
+      "name": "Kiln Salamander",
+      "body": "quad",
+      "size": 1.0,
+      "active": "night",
+      "skin": {
+        "pattern": "cracks",
+        "base": [
+          0.08,
+          0.07,
+          0.07
+        ],
+        "marking": [
+          0.05,
+          0.04,
+          0.04
+        ],
+        "coverage": 0.5,
+        "glow": [
+          1.0,
+          0.45,
+          0.12
+        ],
+        "glow_energy": 2.2,
+        "accent": [
+          0.9,
+          0.4,
+          0.12
+        ]
+      },
+      "color": [
+        0.08,
+        0.07,
+        0.07
+      ],
+      "accent": [
+        0.9,
+        0.4,
+        0.12
+      ],
+      "hp": 140,
+      "damage": 14,
+      "speed": 5.5,
+      "torpor": 120,
+      "temperament": "passive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 30,
+      "harvest": {
+        "ember_scale": 3,
+        "hide": 1
+      },
+      "extras": [
+        "back_plates"
+      ],
+      "hit_fx": "fire",
+      "shape": {
+        "_reads": "salamander",
+        "len": 1.25,
+        "girth": 0.7,
+        "neck": 0.3,
+        "neck_up": 0.2,
+        "head": 1.0,
+        "snout": 0.7,
+        "snout_r": 1.1,
+        "tail": 1.5,
+        "tail_r": 1.1,
+        "leg_r": 0.85,
+        "legs": 0.45,
+        "stance": 1.5
+      },
+      "note": "The choir keeps one in every drum to keep the skin taut."
+    },
+    "bellthroat_vulture": {
+      "name": "Bellthroat Vulture",
+      "body": "flyer",
+      "size": 1.5,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.12,
+          0.1,
+          0.1
+        ],
+        "marking": [
+          0.2,
+          0.18,
+          0.17
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.82,
+          0.2,
+          0.18
+        ]
+      },
+      "color": [
+        0.12,
+        0.1,
+        0.1
+      ],
+      "accent": [
+        0.82,
+        0.2,
+        0.18
+      ],
+      "fur": 0.03,
+      "hp": 180,
+      "damage": 16,
+      "speed": 10.0,
+      "torpor": 150,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 30,
+      "harvest": {
+        "feather": 5,
+        "raw_meat": 2
+      },
+      "extras": [
+        "throat_sac"
+      ],
+      "shape": {
+        "_reads": "vulture",
+        "upright": 0.45,
+        "girth": 1.15,
+        "head": 0.8,
+        "beak": 1.2,
+        "hook": 0.7,
+        "tail": 0.8,
+        "legs": 1.1
+      },
+      "note": "Its boom is the first note of every song."
+    },
+    "vote_crow": {
+      "name": "Votecrow",
+      "body": "flyer",
+      "size": 0.6,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.08,
+          0.09,
+          0.13
+        ],
+        "marking": [
+          0.16,
+          0.2,
+          0.32
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.12,
+          0.12,
+          0.14
+        ]
+      },
+      "color": [
+        0.08,
+        0.09,
+        0.13
+      ],
+      "accent": [
+        0.12,
+        0.12,
+        0.14
+      ],
+      "hp": 60,
+      "damage": 6,
+      "speed": 11.0,
+      "torpor": 50,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 10,
+      "harvest": {
+        "feather": 3
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "crow",
+        "upright": 0.25,
+        "girth": 0.9,
+        "head": 1.05,
+        "beak": 1.25,
+        "tail": 1.2,
+        "legs": 0.9
+      },
+      "note": "Count them. It is always odd."
     }
   },
   "bosses": {
@@ -5079,7 +5539,10 @@
           "amount": 0.08,
           "phase": 2
         }
-      ]
+      ],
+      "shape": {
+        "accent_wings": true
+      }
     },
     "the_cinder_tyrant": {
       "name": "The Cinder Tyrant",
@@ -5166,7 +5629,10 @@
           "fx": "meteor",
           "phase": 3
         }
-      ]
+      ],
+      "shape": {
+        "accent_wings": true
+      }
     },
     "the_tempest_wyrm": {
       "name": "The Tempest Wyrm",
@@ -5245,7 +5711,10 @@
           "fx": "nature_nova",
           "phase": 2
         }
-      ]
+      ],
+      "shape": {
+        "accent_wings": true
+      }
     },
     "the_hollow_mind": {
       "name": "The Hollow Mind",
