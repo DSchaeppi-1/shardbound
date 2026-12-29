@@ -180,6 +180,7 @@ func _build() -> void:
 	_make_hp_bar(size)
 	_apply_maturity_scale()
 	_update_label()
+	update_saddle()
 
 
 func _apply_maturity_scale() -> void:
@@ -1280,6 +1281,28 @@ func saddle_item() -> String:
 	return "saddle_" + species_id
 
 
+const SADDLE_CLOTH := {"verdance": Color(0.16, 0.36, 0.18), "gloom": Color(0.27, 0.13, 0.33),
+	"ember": Color(0.55, 0.12, 0.08), "aether": Color(0.13, 0.25, 0.5)}
+
+
+## Show (or drop) the fitted saddle on the body to match `saddled`.
+func update_saddle() -> void:
+	if body == null:
+		return
+	if saddled and body.saddle == null:
+		var cloth: Color = SADDLE_CLOTH.get(str(def.get("element", "")), Color(0.4, 0.15, 0.1))
+		body.add_saddle(cloth, fur_length() * 0.5 if Settings.get_value("quality") >= 2 else 0.0)
+	elif not saddled and body.saddle != null:
+		body.remove_saddle()
+
+
+## World point the rider's hips sit on (top of the saddle).
+func saddle_seat() -> Vector3:
+	if body and body.saddle and is_instance_valid(body.saddle):
+		return body.saddle.global_transform * Vector3(0, body.saddle_seat_h, 0)
+	return global_position + Vector3.UP * 1.9 * float(def.get("size", 1.0))
+
+
 func max_mount_stamina() -> float:
 	return float(def.get("stamina", 80.0 + float(def.get("size", 1.0)) * 40.0)) * (1.0 + 0.02 * points["speed"])
 
@@ -1481,6 +1504,7 @@ func _apply_save(d: Dictionary) -> void:
 	food = float(d.get("food", max_food))
 	owner_name = str(d.get("owner_name", ""))
 	saddled = bool(d.get("saddled", false))
+	update_saddle()
 	mount_stamina = float(d.get("mount_stamina", max_mount_stamina()))
 	for k in d.get("inventory", {}):
 		inventory[k] = int(d["inventory"][k])

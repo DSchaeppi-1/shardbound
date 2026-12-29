@@ -13,6 +13,7 @@ const MOUNT_FLY_COST := 3.0
 const MOUNT_JUMP_COST := 10.0
 const JUMP := 8.0
 const GRAVITY := 22.0
+const RIDE_HIP := 0.5        # hips above the player origin in the riding crouch
 
 var cam_pivot: Node3D
 var spring: SpringArm3D
@@ -361,8 +362,7 @@ func _drive_mount(dir: Vector3, dt: float) -> void:
 	if riding.global_position.y < gy - 2.0:
 		riding.global_position.y = gy + 0.5
 	riding.body.animate(dt, clampf(Vector2(riding.velocity.x, riding.velocity.z).length() / spd, 0, 1), false, flyer and riding.global_position.y > gy + 1.5)
-	var seat := 1.9 * float(riding.def.get("size", 1.0))
-	global_position = riding.global_position + Vector3.UP * seat
+	global_position = riding.saddle_seat() - Vector3.UP * RIDE_HIP
 	model.rotation.y = riding.rotation.y
 	_animate_body(dt, 0.0, true, 0.0)
 	velocity = Vector3.ZERO
@@ -373,6 +373,7 @@ func mount(c: Creature) -> bool:
 	if not c.saddled:
 		if GameState.count(c.saddle_item()) > 0 and GameState.remove_item(c.saddle_item()):
 			c.saddled = true
+			c.update_saddle()
 			Events.say("Equipped %s" % GameData.item_name(c.saddle_item()))
 			c._update_label()
 		else:

@@ -605,6 +605,10 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			["claws", ["ridge_bear", "boulder_troll", "thorn_raptor", "highland_elk"], 5.5],
 			["faces", ["greycoat_wolf", "quill_lion", "thorn_raptor", "boulder_troll", "glass_hound"], 4.5],
 			["faces_night", ["greycoat_wolf", "dire_lynx", "the_faded", "glass_hound", "choir_wolf"], 4.5, 0.97],
+			["saddles", ["ridgeback_saurid", "mosshulk", "ash_rhino", "quill_lion", "tuskmaul", "thunderhoof_bull", "ridge_bear"], 13.0],
+			["saddles2", ["highland_elk", "dire_lynx", "heath_drake", "jawback_croc", "plumb_ox", "hook_goat", "forkhorn_elk"], 13.0],
+			["saddles3", ["shelter_bear", "sporeback", "snare_stag", "thorn_raptor", "thunder_strider", "grove_strider", "brood_moa"], 13.0],
+			["saddles4", ["spire_griffon", "ember_drake", "hill_wyvern", "sky_eel"], 11.0],
 			["guardians", ["the_arbiter", "worldroot_behemoth", "the_colossus_engine", "the_rot_queen", "the_hollow_mind"], 48.0],
 			["guardians2", ["the_ledger_wraith", "the_cinder_tyrant", "the_tempest_wyrm", "the_grove_titan", "the_chimera_prime"], 52.0]]:
 		if not only.split(",").has(mg[0]):
@@ -631,6 +635,10 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			mx += msz * 1.3
 			mcr.rotation.y = PI * 0.5 if mg.size() <= 2 else -PI * 0.22   # profile (line-ups) / three-quarter front (horns)
 			mcr.set_physics_process(false)
+			if mg[0].begins_with("saddles"):
+				mcr.saddled = true
+				mcr.update_saddle()
+				mcr.rotation.y = PI * 0.5
 			mcs.append(mcr)
 		p.visible = false
 		for i in 30:
@@ -642,6 +650,34 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for mcr in mcs:
 			mcr.queue_free()
 		p.visible = true
+	# M23 saddles: the walker riding (seat follows the fitted saddle).
+	for rid in [["ride_bear", "ridge_bear"], ["ride_drake", "heath_drake"], ["ride_raptor", "thorn_raptor"]]:
+		if not only.split(",").has(rid[0]):
+			continue
+		var rc: Vector3 = Vector3(-14, 0, 112)
+		rc.y = GameData.height(rc.x, rc.z) + 1.0
+		main.streamer.ensure_loaded(rc)
+		var rcr := Creature.new()
+		rcr.setup(rid[1], 5)
+		main.spawner.add_child(rcr)
+		rcr.global_position = rc
+		rcr._become_tamed()
+		rcr.saddled = true
+		rcr.update_saddle()
+		p.mount(rcr)
+		rcr.rotation.y = PI * 0.5
+		p._yaw = PI * 0.25
+		p._pitch = -0.15
+		for i in 40:
+			p._drive_mount(Vector3.ZERO, 1.0 / 30.0)
+			await get_tree().process_frame
+		p.spring.spring_length = 4.0 + float(GameData.species[rid[1]].get("size", 1.0)) * 1.5
+		for i in 10:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(rid[0] + ".png"))
+		print("saved ", rid[0])
+		p.dismount()
+		rcr.queue_free()
 	# M23 attack poses: each creature frozen in its wind-up, then mid-strike.
 	if only.split(",").has("attacks"):
 		var ac: Vector3 = Vector3(-14, 0, 112)
