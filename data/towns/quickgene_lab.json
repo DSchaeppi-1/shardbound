@@ -1,0 +1,3068 @@
+{
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
+	"guild": "quickgene_lab",
+	"centre": [
+		-204,
+		66
+	],
+	"places": {
+		"egg": {
+			"name": "The Glass Egg",
+			"x": -159.0,
+			"z": 53.0,
+			"door": [
+				-153.65,
+				53.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"ward": {
+			"name": "The Warm Ward",
+			"x": -179.0,
+			"z": 97.0,
+			"door": [
+				-175.3,
+				97.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"boil": {
+			"name": "The Soft Boil",
+			"x": -223.0,
+			"z": 97.0,
+			"door": [
+				-218.9,
+				97.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"pocket": {
+			"name": "Bottle Pocket",
+			"x": -203.0,
+			"z": 117.0,
+			"door": [
+				-198.15,
+				117.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"nursery": {
+			"name": "The Night Nursery",
+			"x": -203.0,
+			"z": 141.0,
+			"door": [
+				-196.45,
+				141.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"rack": {
+			"name": "The Growing Rack",
+			"x": -287.0,
+			"z": 117.0,
+			"door": [
+				-280.1,
+				117.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"draft": {
+			"name": "The Second Draft",
+			"x": -159.0,
+			"z": 77.0,
+			"door": [
+				-153.8,
+				77.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"pictures": {
+			"name": "The Baby Pictures",
+			"x": -179.0,
+			"z": 117.0,
+			"door": [
+				-173.25,
+				117.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"shield": {
+			"name": "The Round Shield",
+			"x": -307.0,
+			"z": 97.0,
+			"door": [
+				-302.1,
+				97.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"tide": {
+			"name": "The Tide Stair",
+			"x": -243.0,
+			"z": 97.0,
+			"door": [
+				-237.15,
+				97.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"suds": {
+			"name": "The Moss Laundry",
+			"x": -243.0,
+			"z": 141.0,
+			"door": [
+				-237.65,
+				141.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"school": {
+			"name": "The Hatchery School",
+			"x": -223.0,
+			"z": 117.0,
+			"door": [
+				-219.4,
+				117.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"sister": {
+			"name": "Sister's Lodge",
+			"x": -159.0,
+			"z": 117.0,
+			"door": [
+				-154.85,
+				117.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"label": {
+			"name": "Label Lane",
+			"x": -179.0,
+			"z": 77.0,
+			"door": [
+				-175.05,
+				77.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"cottage": {
+			"name": "Stair Cottage",
+			"x": -267.0,
+			"z": 97.0,
+			"door": [
+				-261.3,
+				97.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"mulch": {
+			"name": "Mulch Row",
+			"x": -267.0,
+			"z": 141.0,
+			"door": [
+				-262.65,
+				141.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"net": {
+			"name": "Net Loft",
+			"x": -243.0,
+			"z": 53.0,
+			"door": [
+				-238.8,
+				53.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"pools": {
+			"name": "The tide pools",
+			"x": -287.5,
+			"z": 84.5
+		}
+	},
+	"paths": {
+		"boil>cottage": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-218.0,
+				90.0
+			],
+			[
+				-254.0,
+				90.0
+			],
+			[
+				-260.0,
+				96.0
+			]
+		],
+		"boil>draft": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-158.0,
+				84.0
+			],
+			[
+				-152.0,
+				84.0
+			],
+			[
+				-152.0,
+				76.0
+			]
+		],
+		"boil>label": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-174.0,
+				84.0
+			],
+			[
+				-174.0,
+				76.0
+			]
+		],
+		"boil>nursery": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-194.0,
+				112.0
+			],
+			[
+				-194.0,
+				140.0
+			]
+		],
+		"boil>pictures": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-172.0,
+				112.0
+			],
+			[
+				-172.0,
+				116.0
+			]
+		],
+		"boil>pocket": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-196.0,
+				110.0
+			],
+			[
+				-196.0,
+				116.0
+			]
+		],
+		"boil>pools": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-218.0,
+				90.0
+			],
+			[
+				-288.0,
+				84.0
+			]
+		],
+		"boil>rack": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-218.0,
+				104.0
+			],
+			[
+				-278.0,
+				116.0
+			]
+		],
+		"boil>school": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-218.0,
+				116.0
+			]
+		],
+		"boil>shield": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-218.0,
+				90.0
+			],
+			[
+				-294.0,
+				90.0
+			],
+			[
+				-300.0,
+				96.0
+			]
+		],
+		"boil>tide": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-218.0,
+				90.0
+			],
+			[
+				-230.0,
+				90.0
+			],
+			[
+				-236.0,
+				96.0
+			]
+		],
+		"cottage>pools": [
+			[
+				-260.0,
+				96.0
+			],
+			[
+				-260.0,
+				90.0
+			],
+			[
+				-288.0,
+				84.0
+			]
+		],
+		"draft>label": [
+			[
+				-152.0,
+				76.0
+			],
+			[
+				-152.0,
+				70.0
+			],
+			[
+				-168.0,
+				70.0
+			],
+			[
+				-174.0,
+				76.0
+			]
+		],
+		"draft>net": [
+			[
+				-152.0,
+				76.0
+			],
+			[
+				-152.0,
+				70.0
+			],
+			[
+				-238.0,
+				52.0
+			]
+		],
+		"draft>school": [
+			[
+				-152.0,
+				76.0
+			],
+			[
+				-152.0,
+				84.0
+			],
+			[
+				-176.0,
+				106.0
+			],
+			[
+				-212.0,
+				110.0
+			],
+			[
+				-218.0,
+				116.0
+			]
+		],
+		"draft>tide": [
+			[
+				-152.0,
+				76.0
+			],
+			[
+				-152.0,
+				84.0
+			],
+			[
+				-230.0,
+				90.0
+			],
+			[
+				-236.0,
+				96.0
+			]
+		],
+		"egg>boil": [
+			[
+				-152.0,
+				52.0
+			],
+			[
+				-152.0,
+				58.0
+			],
+			[
+				-200.0,
+				78.0
+			],
+			[
+				-218.0,
+				96.0
+			]
+		],
+		"egg>pictures": [
+			[
+				-152.0,
+				52.0
+			],
+			[
+				-152.0,
+				96.0
+			],
+			[
+				-172.0,
+				116.0
+			]
+		],
+		"egg>tide": [
+			[
+				-152.0,
+				52.0
+			],
+			[
+				-152.0,
+				58.0
+			],
+			[
+				-230.0,
+				90.0
+			],
+			[
+				-236.0,
+				96.0
+			]
+		],
+		"egg>ward": [
+			[
+				-152.0,
+				52.0
+			],
+			[
+				-152.0,
+				58.0
+			],
+			[
+				-170.0,
+				76.0
+			],
+			[
+				-174.0,
+				96.0
+			]
+		],
+		"mulch>pools": [
+			[
+				-260.0,
+				140.0
+			],
+			[
+				-264.0,
+				128.0
+			],
+			[
+				-288.0,
+				84.0
+			]
+		],
+		"net>pools": [
+			[
+				-238.0,
+				52.0
+			],
+			[
+				-238.0,
+				60.0
+			],
+			[
+				-288.0,
+				84.0
+			]
+		],
+		"nursery>pools": [
+			[
+				-194.0,
+				140.0
+			],
+			[
+				-194.0,
+				132.0
+			],
+			[
+				-236.0,
+				118.0
+			],
+			[
+				-262.0,
+				90.0
+			],
+			[
+				-288.0,
+				84.0
+			]
+		],
+		"nursery>tide": [
+			[
+				-194.0,
+				140.0
+			],
+			[
+				-194.0,
+				132.0
+			],
+			[
+				-214.0,
+				120.0
+			],
+			[
+				-218.0,
+				112.0
+			],
+			[
+				-236.0,
+				96.0
+			]
+		],
+		"pictures>school": [
+			[
+				-172.0,
+				116.0
+			],
+			[
+				-172.0,
+				112.0
+			],
+			[
+				-212.0,
+				110.0
+			],
+			[
+				-218.0,
+				116.0
+			]
+		],
+		"pictures>suds": [
+			[
+				-172.0,
+				116.0
+			],
+			[
+				-172.0,
+				122.0
+			],
+			[
+				-236.0,
+				140.0
+			]
+		],
+		"pocket>mulch": [
+			[
+				-196.0,
+				116.0
+			],
+			[
+				-196.0,
+				124.0
+			],
+			[
+				-256.0,
+				136.0
+			],
+			[
+				-260.0,
+				140.0
+			]
+		],
+		"pocket>pools": [
+			[
+				-196.0,
+				116.0
+			],
+			[
+				-196.0,
+				110.0
+			],
+			[
+				-220.0,
+				90.0
+			],
+			[
+				-288.0,
+				84.0
+			]
+		],
+		"pocket>suds": [
+			[
+				-196.0,
+				116.0
+			],
+			[
+				-196.0,
+				124.0
+			],
+			[
+				-236.0,
+				140.0
+			]
+		],
+		"rack>mulch": [
+			[
+				-278.0,
+				116.0
+			],
+			[
+				-260.0,
+				138.0
+			],
+			[
+				-260.0,
+				140.0
+			]
+		],
+		"rack>pools": [
+			[
+				-278.0,
+				116.0
+			],
+			[
+				-282.0,
+				90.0
+			],
+			[
+				-288.0,
+				84.0
+			]
+		],
+		"rack>school": [
+			[
+				-278.0,
+				116.0
+			],
+			[
+				-218.0,
+				112.0
+			],
+			[
+				-218.0,
+				116.0
+			]
+		],
+		"rack>shield": [
+			[
+				-278.0,
+				116.0
+			],
+			[
+				-278.0,
+				110.0
+			],
+			[
+				-300.0,
+				96.0
+			]
+		],
+		"school>cottage": [
+			[
+				-218.0,
+				116.0
+			],
+			[
+				-218.0,
+				112.0
+			],
+			[
+				-254.0,
+				102.0
+			],
+			[
+				-260.0,
+				96.0
+			]
+		],
+		"school>label": [
+			[
+				-218.0,
+				116.0
+			],
+			[
+				-182.0,
+				88.0
+			],
+			[
+				-174.0,
+				84.0
+			],
+			[
+				-174.0,
+				76.0
+			]
+		],
+		"school>pools": [
+			[
+				-218.0,
+				116.0
+			],
+			[
+				-218.0,
+				112.0
+			],
+			[
+				-250.0,
+				104.0
+			],
+			[
+				-260.0,
+				90.0
+			],
+			[
+				-288.0,
+				84.0
+			]
+		],
+		"shield>cottage": [
+			[
+				-300.0,
+				96.0
+			],
+			[
+				-268.0,
+				90.0
+			],
+			[
+				-260.0,
+				90.0
+			],
+			[
+				-260.0,
+				96.0
+			]
+		],
+		"shield>pools": [
+			[
+				-300.0,
+				96.0
+			],
+			[
+				-288.0,
+				84.0
+			]
+		],
+		"suds>mulch": [
+			[
+				-236.0,
+				140.0
+			],
+			[
+				-236.0,
+				134.0
+			],
+			[
+				-252.0,
+				134.0
+			],
+			[
+				-260.0,
+				140.0
+			]
+		],
+		"tide>cottage": [
+			[
+				-236.0,
+				96.0
+			],
+			[
+				-236.0,
+				90.0
+			],
+			[
+				-252.0,
+				90.0
+			],
+			[
+				-260.0,
+				96.0
+			]
+		],
+		"tide>label": [
+			[
+				-236.0,
+				96.0
+			],
+			[
+				-226.0,
+				90.0
+			],
+			[
+				-174.0,
+				84.0
+			],
+			[
+				-174.0,
+				76.0
+			]
+		],
+		"tide>net": [
+			[
+				-236.0,
+				96.0
+			],
+			[
+				-238.0,
+				52.0
+			]
+		],
+		"tide>pools": [
+			[
+				-236.0,
+				96.0
+			],
+			[
+				-236.0,
+				90.0
+			],
+			[
+				-288.0,
+				84.0
+			]
+		],
+		"tide>school": [
+			[
+				-236.0,
+				96.0
+			],
+			[
+				-218.0,
+				114.0
+			],
+			[
+				-218.0,
+				116.0
+			]
+		],
+		"ward>boil": [
+			[
+				-174.0,
+				96.0
+			],
+			[
+				-174.0,
+				88.0
+			],
+			[
+				-188.0,
+				88.0
+			],
+			[
+				-218.0,
+				96.0
+			]
+		],
+		"ward>draft": [
+			[
+				-174.0,
+				96.0
+			],
+			[
+				-152.0,
+				84.0
+			],
+			[
+				-152.0,
+				76.0
+			]
+		],
+		"ward>label": [
+			[
+				-174.0,
+				96.0
+			],
+			[
+				-174.0,
+				76.0
+			]
+		],
+		"ward>net": [
+			[
+				-174.0,
+				96.0
+			],
+			[
+				-174.0,
+				88.0
+			],
+			[
+				-238.0,
+				52.0
+			]
+		],
+		"ward>pictures": [
+			[
+				-174.0,
+				96.0
+			],
+			[
+				-172.0,
+				116.0
+			]
+		],
+		"ward>school": [
+			[
+				-174.0,
+				96.0
+			],
+			[
+				-174.0,
+				106.0
+			],
+			[
+				-212.0,
+				110.0
+			],
+			[
+				-218.0,
+				116.0
+			]
+		],
+		"ward>sister": [
+			[
+				-174.0,
+				96.0
+			],
+			[
+				-154.0,
+				110.0
+			],
+			[
+				-154.0,
+				116.0
+			]
+		]
+	},
+	"people": [
+		{
+			"npc": 93,
+			"id": "philippa_dace",
+			"name": "Philippa Dace",
+			"job": "Ward nurse",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#e08a78",
+				"pants": "#4a4640"
+			},
+			"home": "sister",
+			"lines": [
+				"Mind the goose. It's Tuesday. That wasn't for you, that was for him. But it's Tuesday for you as well.",
+				"Patchlings like berries. Everything likes being told what day it is.",
+				"Two girls. One wanted to fix it, one wanted to hold it. I should've had them in the same room more.",
+				"Maisie Hythe intends to be me. I told her it's mostly laundry. She said, 'I know. It's Tuesday.' I've given her the second-best thermometer.",
+				"Edwin burned the plans when he saw it cry. I said, 'Edwin, love, it's already here.'",
+				"Verity brings me the new ones to read the wall. And Winslow's been in bed one for fifty years with a cough. He's never coughed. He knew my Edwin. I expect he's waiting to be asked.",
+				"'Room for one more?' That's what it said, clear as a cup. And I'd put down what I was holding and said, 'Yes, Mam', before I'd thought. I never had a mam. It's on my form."
+			],
+			"day": [
+				{
+					"at": 330,
+					"act": "tend",
+					"place": "ward",
+					"leave": 319,
+					"from": "sister",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 701,
+					"from": "ward",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "ward",
+					"leave": 761,
+					"from": "boil",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "rest",
+					"place": "sister",
+					"leave": 949,
+					"from": "ward",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "tend",
+					"place": "ward",
+					"leave": 1009,
+					"from": "sister",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "sister",
+					"leave": 1129,
+					"from": "ward",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "sister"
+				}
+			],
+			"keeps": "ward"
+		},
+		{
+			"npc": 94,
+			"id": "hugo_gault",
+			"name": "Hugo Gault",
+			"job": "Cook, egg kitchen",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#6b4a2a",
+				"tunic": "#e8e4d8",
+				"pants": "#4b5230"
+			},
+			"home": "boil",
+			"lines": [
+				"Don't sit there. Or there. There's fine. No, wait.",
+				"Kibble's worth the mill. Cooked meat, five berries, five fiber. It'll do for nearly anything that eats, so make it before a big taming, not after.",
+				"Marta sends my jumpers back scorched. Alder sends his back folded. You can tell a lot from a jumper.",
+				"Florian tells the egg about people. It hums for him. It never hummed for me. I'm not hurt. I went and sat with the hens for a bit.",
+				"The big one in the vault likes them boiled. Four minutes. Philippa takes them up. I put a face on them.",
+				"Young Wilf has a brick. I've listened to it. I'm nearly certain. But you don't say 'nearly' to a lad with a bonnet on his brick.",
+				"Put your hand here. Feel it? It's not a heartbeat. I thought so too. It's more like someone kneading."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "cook",
+					"place": "boil"
+				},
+				{
+					"at": 900,
+					"act": "shop",
+					"place": "pocket",
+					"leave": 889,
+					"from": "boil",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "cook",
+					"place": "boil",
+					"leave": 949,
+					"from": "pocket",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "boil"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "boil"
+				}
+			],
+			"keeps": "boil"
+		},
+		{
+			"npc": 95,
+			"id": "dorothea_gault",
+			"name": "Dorothea Gault",
+			"job": "Clothier, quilts and knitting",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#e6e2dc",
+				"tunic": "#e8e4d8",
+				"pants": "#4b5230"
+			},
+			"home": "pocket",
+			"lines": [
+				"Where do you get bitten, dear? Everybody's got a spot. I'll double it.",
+				"Check the sky before you pack, dear. Weather fronts show on the horizon first, and nobody ever regretted an extra layer.",
+				"Clover went round the world on a beast, and I went to the shop. I've no regrets. The shop's very good.",
+				"They found Button in my coat-check, in among the small sizes. I sewed him a good big button. And I had just enough wool put by to do a jumper, a very little one, and it fitted.",
+				"Marta's wed to a warlord. Alder's wed to a cheese. Hugo's got an egg.",
+				"Rafferty came to deliver a patient, and he's been here nine years. I made him a coat to match the rhinos. They won't get in line for anybody else.",
+				"Forty-nine, fifty, fifty... I always lose it there. The jumpers come out right for three, and I've always wool left for one. A small one. I'd have said about four years old."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "pocket"
+				},
+				{
+					"at": 420,
+					"act": "work",
+					"place": "pocket"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 709,
+					"from": "pocket",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "pocket",
+					"leave": 769,
+					"from": "boil",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "pocket"
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "pocket"
+				}
+			],
+			"keeps": "pocket"
+		},
+		{
+			"npc": 96,
+			"id": "tamsin_gault",
+			"name": "Tamsin Gault",
+			"job": "Innkeeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#3b2416",
+				"tunic": "#5fa89c",
+				"pants": "#4a4640"
+			},
+			"home": "nursery",
+			"lines": [
+				"You're in with a rhino. He's very clean. He'll want the window open.",
+				"Press E when a newborn fusses. Each cuddle counts, up to five. It'll grow up better for it, and so will you.",
+				"Dad found me in an egg box. He says he knew straight away I wasn't an egg, but he did give it a few minutes.",
+				"Rafferty says thank you to the empty cot. And Tobin came in here with a thing to be stuffed. I gave him a bottle. He was sick with nerves. You never saw a man so careful with a head.",
+				"Aunt Marta's hounds came through. They wouldn't sleep till I'd left the kitchen light on. They kept looking at the oven.",
+				"Dexter's shins are a disgrace. He says that they only kick when they're frightened, and wheels them round by the window first, so that they can see it's just a room.",
+				"It started on a still night. Back and forth, ever so gentle. I didn't feel afraid. I felt as though I were being told, 'It's all right, love, I've got this one. You go and lie down.'"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "nursery"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 700,
+					"from": "nursery",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "nursery",
+					"leave": 760,
+					"from": "boil",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "nursery"
+				}
+			],
+			"keeps": "nursery"
+		},
+		{
+			"npc": 97,
+			"id": "quill_pell",
+			"name": "Quill Pell",
+			"job": "Weaponsmith, grown edges",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#4a2218",
+				"tunic": "#2e7f78",
+				"pants": "#2e3b44"
+			},
+			"home": "rack",
+			"lines": [
+				"Don't grip it. Introduce yourself. Hilt first. ...It likes you. That's lucky.",
+				"Clean Split makes one shot into two. Ten standing. Aim between them, not at them. It's surprisingly good advice generally.",
+				"Up the tree, Tansy strings everybody on one rope and Bertil puts it all to a vote. I came home for some peace, and Philippa's got a goose.",
+				"Poppy grafts the hilts. She talks to them. She goes pink if you ask her what about. And Cedric wants twelve swords, to police his roses.",
+				"I send Nell thorn-pins for her wagons. They grow tighter the harder you pull. She sends me sandwiches with mustard.",
+				"My niece Coral lives in a helmet. I grew her a visor with a daisy on. She's asked if it can say no as well.",
+				"There was one that turned round. He'd raised it at somebody small. I read the wood after, and there's a ring in it that I didn't plant. It's shaped like a hand, held up."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "work",
+					"place": "rack"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 695,
+					"from": "rack",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "rack",
+					"leave": 755,
+					"from": "boil",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "rack"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "rack"
+				}
+			],
+			"keeps": "rack"
+		},
+		{
+			"npc": 98,
+			"id": "edda_venn",
+			"name": "Edda Venn",
+			"job": "Magic shop, vials and borrowed traits",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9b8a0",
+				"hair": "#2c2c3a",
+				"tunic": "#5fa89c",
+				"pants": "#3a4a46"
+			},
+			"home": "label",
+			"lines": [
+				"It'll last until supper. Then you'll be yourself again. I'd read the label twice, if I were you.",
+				"Borrowed Trait takes the best your tame has and lends it to you. Thirty standing. Give it back. Say thank you. It matters more than the glassware.",
+				"Bertil's my younger... no, older. He was away so much, and he was so small in the photographs.",
+				"Lucian left a notebook on my side of the bed. I know what's in it, I can see the ribbon's at bed six. He made me eggs first. He made me eggs, and he didn't say a word.",
+				"Mother's never wrong in the laboratory. Out here in the corridor, she's hardly ever right.",
+				"Sprig gives bed six half of every nap. She lies down next to her and hands it over. I can bottle a stag's hearing, and I've no idea how she does that.",
+				"A quarter-turn each night. I thought that the highlands would have a little more, and we'd not notice the less. Bed six noticed. She's a patchling, about so big. I don't know which way to turn it now."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "label"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "draft",
+					"leave": 529,
+					"from": "label",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 693,
+					"from": "draft",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "draft",
+					"leave": 753,
+					"from": "boil",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "label",
+					"leave": 1069,
+					"from": "draft",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "work",
+					"place": "tide",
+					"leave": 1234,
+					"from": "label",
+					"lane": 0.4
+				},
+				{
+					"at": 1410,
+					"act": "sleep",
+					"place": "label",
+					"leave": 1384,
+					"from": "tide",
+					"lane": 0.4
+				}
+			],
+			"keeps": "draft"
+		},
+		{
+			"npc": 99,
+			"id": "fitch_gault",
+			"name": "Fitch Gault",
+			"job": "Card shop, specimen portraits",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#6b4a2a",
+				"tunic": "#e08a78",
+				"pants": "#2e3b44"
+			},
+			"home": "pictures",
+			"lines": [
+				"Smile! You don't have to. I got you just before, that's always better.",
+				"Look at a creature's level, then its coat, then its mood. Territorial means 'not in here'. Aggressive means 'not anywhere'. Learn the difference early.",
+				"Dad put an egg on each of the forms. Under 'guardian'. They took it.",
+				"Imogen's tested that lens forty times. She wants it to be the lens. And Button showed the Chimera his portrait, and it said, 'Is that all of me?' We're doing a bigger one.",
+				"Marigold swaps me sheep. Linus swaps me moths. We've a round robin going. It's the slowest argument in the world.",
+				"I haven't shown this to anybody. That's him, laughing. All of him. And there. No, it isn't a smudge, I cleaned the lens. She's holding a plate out. He's looking at her."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "pictures"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "pictures"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 701,
+					"from": "pictures",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "pictures",
+					"leave": 761,
+					"from": "boil",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "ward",
+					"leave": 953,
+					"from": "pictures",
+					"lane": 0.6
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "pictures",
+					"leave": 1073,
+					"from": "ward",
+					"lane": 0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "pictures"
+				}
+			],
+			"keeps": "pictures"
+		},
+		{
+			"npc": 100,
+			"id": "rowena_pell",
+			"name": "Rowena Pell",
+			"job": "Armorer, enamel and shell",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#2e7f78",
+				"tunic": "#2e7f78",
+				"pants": "#2e3b44"
+			},
+			"home": "shield",
+			"lines": [
+				"No edges in here, please. Leave them at the door, with your spurs.",
+				"Shell slides a blow off. So does not being under it. Watch for the glint, then roll with Alt, and never be proud about it.",
+				"Edwin was twenty years older. He drew me a rabbit each birthday. They got stranger.",
+				"Winslow Amory was there when Edwin burned them. He tips his pipe at me in the corridor. He knows. Forty years, and he's never so much as winked first.",
+				"Philippa has his ring on a string, and Ilsa has his handwriting. I've got the last page. I've never known who to give it to.",
+				"That helmet had a flaw in it. I threw it out, and Coral put it on. I can't find the flaw now.",
+				"He didn't write 'weapon'. I should tell somebody. At the bottom, very small, it says 'her favorite is the plain chair, build it a cushion'. He'd met someone, hadn't he? He was drawing it for someone."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "shield"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "shield"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 688,
+					"from": "shield",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "shield",
+					"leave": 748,
+					"from": "boil",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "visit",
+					"place": "cottage",
+					"leave": 1063,
+					"from": "shield",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "rest",
+					"place": "shield",
+					"leave": 1183,
+					"from": "cottage",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "shield"
+				}
+			],
+			"keeps": "shield"
+		},
+		{
+			"npc": 101,
+			"id": "osbert_pell",
+			"name": "Osbert Pell",
+			"job": "Keeper of the living glass, public works",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#4a2218",
+				"tunic": "#e8e4d8",
+				"pants": "#4b5230"
+			},
+			"home": "cottage",
+			"lines": [
+				"Water's clean. Drink. I'd stake my hat on it, and that's a lamp.",
+				"Drink at the ley springs, not the canals. A spring gives you your mana back. The canals give you eels.",
+				"Mum makes shields. I make drains. More people have been saved by drains. I'd not say that at dinner.",
+				"I asked Dabney to say that it's an otter. He's drawn it with a hat on. And Horace thinks I don't know about the newspaper. It does the crossword! In pen!",
+				"Moss Pike sends me iron for the gratings. He enclosed a letter. It said 'Iron.' I've kept it.",
+				"Maren tastes thunder in the pipes at two in the morning. And Lumen waters sixty-two lamps, and I've only got papers for sixty-one. I'm a drains man. I'd like one quiet week.",
+				"It peels them so neatly. All in one piece. It leaves the shell in a little row. I've promised that I'd not tell the Director. You're not the Director. ...There. Did you see? It waved."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "tide",
+					"leave": 349,
+					"from": "cottage",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 711,
+					"from": "tide",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "tide",
+					"leave": 771,
+					"from": "boil",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "cottage",
+					"leave": 1069,
+					"from": "tide",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "cottage"
+				}
+			],
+			"keeps": "tide"
+		},
+		{
+			"npc": 282,
+			"id": "lucian_venn",
+			"name": "Lucian Venn",
+			"job": "Night nurse",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#3b2416",
+				"tunic": "#7f9a5a",
+				"pants": "#3a4a46"
+			},
+			"home": "label",
+			"lines": [
+				"Bed six had a better night. I sat with her. I told her what day it was going to be.",
+				"Edda comes to bed with rust on her hands. I hold them. I've got a notebook that she ought to read, and I'd like her to have one more good breakfast first."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "sleep",
+					"place": "label",
+					"leave": 413,
+					"from": "ward",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "eat",
+					"place": "boil",
+					"leave": 821,
+					"from": "label",
+					"lane": 0
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "tide",
+					"leave": 891,
+					"from": "boil",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "label",
+					"leave": 1054,
+					"from": "tide",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "tend",
+					"place": "ward",
+					"leave": 1193,
+					"from": "label",
+					"lane": 0
+				},
+				{
+					"at": 1380,
+					"act": "tend",
+					"place": "ward"
+				}
+			]
+		},
+		{
+			"npc": 283,
+			"id": "sprig_venn",
+			"name": "Sprig Venn",
+			"job": "Child",
+			"size": 0.67,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#2c2c3a",
+				"tunic": "#7f9a5a",
+				"pants": "#3a4a46"
+			},
+			"home": "label",
+			"lines": [
+				"She's called Bed Six, but I call her Dorothy, after Mrs. Gault. She's got a duck's foot, and it's the best one.",
+				"Granny Ilsa came at night and stood by the bed and said sorry to it. I was under the bed. She didn't say what for."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "label"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 518,
+					"from": "label",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 713,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "ward",
+					"leave": 761,
+					"from": "boil",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "draft",
+					"leave": 948,
+					"from": "ward",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "label",
+					"leave": 1069,
+					"from": "draft",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "label"
+				}
+			]
+		},
+		{
+			"npc": 284,
+			"id": "maren_pell",
+			"name": "Maren Pell",
+			"job": "Water-taster",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#d5ede6",
+				"pants": "#4a4640"
+			},
+			"home": "cottage",
+			"lines": [
+				"Say 'ah'. No, not you. The tap.",
+				"It tastes of thunder. That's Stormroot. It comes in at two every morning. Osbert and I neither of us want to be the one to tell Dr. Ilsa. We think that she's the one who knows."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "tide",
+					"leave": 289,
+					"from": "cottage",
+					"lane": 0.8
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "cottage",
+					"leave": 529,
+					"from": "tide",
+					"lane": 0.4
+				},
+				{
+					"at": 600,
+					"act": "work",
+					"place": "tide",
+					"leave": 589,
+					"from": "cottage",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "boil",
+					"leave": 771,
+					"from": "tide",
+					"lane": 0.8
+				},
+				{
+					"at": 840,
+					"act": "shop",
+					"place": "pocket",
+					"leave": 829,
+					"from": "boil",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "pools",
+					"leave": 982,
+					"from": "pocket",
+					"lane": 0.2
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "cottage",
+					"leave": 1128,
+					"from": "pools",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "cottage"
+				}
+			],
+			"keeps": "tide",
+			"side": -1
+		},
+		{
+			"npc": 285,
+			"id": "dabney_pell",
+			"name": "Dabney Pell",
+			"job": "Pupil and puddle-expert",
+			"size": 0.73,
+			"look": {
+				"model": "character-medium",
+				"skin": "#b57a54",
+				"hair": "#3b2416",
+				"tunic": "#e8e4d8",
+				"pants": "#4a4640"
+			},
+			"home": "cottage",
+			"lines": [
+				"It's an otter. It's an otter with nice manners and a hat.",
+				"Osbert's my dad, and he leaves an egg, and I leave a biscuit. It gave me one of the shells back, and it had a drawing on it. It was of me!"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "cottage"
+				},
+				{
+					"at": 555,
+					"act": "school",
+					"place": "school",
+					"leave": 549,
+					"from": "cottage",
+					"lane": -0.8,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 713,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 773,
+					"from": "boil",
+					"lane": -0.6
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "tide",
+					"leave": 950,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "cottage",
+					"leave": 1069,
+					"from": "tide",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "cottage"
+				}
+			]
+		},
+		{
+			"npc": 286,
+			"id": "coral_pell",
+			"name": "Coral Pell",
+			"job": "Child",
+			"size": 0.64,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#b57a54",
+				"hair": "#4a2218",
+				"tunic": "#e08a78",
+				"pants": "#3a4a46"
+			},
+			"home": "cottage",
+			"lines": [
+				"*The helmet says:* Hello.",
+				"Granny Rowena says there's no edges on me anywhere. I checked. There's elbows."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "cottage"
+				},
+				{
+					"at": 540,
+					"act": "play",
+					"place": "tide",
+					"leave": 525,
+					"from": "cottage",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 708,
+					"from": "tide",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "cottage",
+					"leave": 757,
+					"from": "boil",
+					"lane": -0.4
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "shield",
+					"leave": 879,
+					"from": "cottage",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "cottage",
+					"leave": 1059,
+					"from": "shield",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "cottage"
+				}
+			]
+		},
+		{
+			"npc": 287,
+			"id": "rafferty_gault",
+			"name": "Rafferty Gault",
+			"job": "Ambulance driver",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#6b4430",
+				"hair": "#2c2c3a",
+				"tunic": "#e8e4d8",
+				"pants": "#3a4a46"
+			},
+			"home": "nursery",
+			"lines": [
+				"Nee-naw. We don't do it loudly. They don't like it.",
+				"Tamsin says one cot rocks by itself. I do the night feeds, I've seen it. I say, 'Thank you, love,' and it slows down."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "tide",
+					"leave": 277,
+					"from": "nursery",
+					"lane": 0
+				},
+				{
+					"at": 480,
+					"act": "deliver",
+					"place": "pools",
+					"leave": 459,
+					"from": "tide",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 693,
+					"from": "pools",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "deliver",
+					"place": "pools",
+					"leave": 753,
+					"from": "boil",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "tend",
+					"place": "nursery",
+					"leave": 978,
+					"from": "pools",
+					"lane": -0.2
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "nursery"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "nursery"
+				}
+			]
+		},
+		{
+			"npc": 288,
+			"id": "imogen_gault",
+			"name": "Imogen Gault",
+			"job": "Glassblower of windows and lenses",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#b5452a",
+				"tunic": "#5fa89c",
+				"pants": "#2e3b44"
+			},
+			"home": "pictures",
+			"lines": [
+				"One window in every egg. If you can't see in, it's a box. If you can't see out, it's worse.",
+				"There's nothing wrong with the glass. I told Fitch. I've checked it, and checked it. I do wish that there was something wrong with the glass."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "egg",
+					"leave": 334,
+					"from": "pictures",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 690,
+					"from": "egg",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "pictures",
+					"leave": 761,
+					"from": "boil",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "shop",
+					"place": "suds",
+					"leave": 934,
+					"from": "pictures",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "pictures",
+					"leave": 1114,
+					"from": "suds",
+					"lane": 0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "pictures"
+				}
+			],
+			"keeps": "egg"
+		},
+		{
+			"npc": 289,
+			"id": "button_gault",
+			"name": "Button Gault",
+			"job": "Orphan, pupil",
+			"size": 0.76,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#2c2c3a",
+				"tunic": "#5fa89c",
+				"pants": "#4b5230"
+			},
+			"home": "pictures",
+			"lines": [
+				"The big one likes the picture of the goose. He doesn't like his own. He said, 'Is that all of me?'",
+				"Dorothea sewed this on. She said, 'There, now you've been finished off.' And then she looked at the spare wool, and she went quiet."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "pictures"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 521,
+					"from": "pictures",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 713,
+					"from": "school",
+					"lane": 0.6
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 773,
+					"from": "boil",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "pictures",
+					"leave": 941,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "pictures"
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "pictures"
+				}
+			]
+		},
+		{
+			"npc": 290,
+			"id": "florian_gault",
+			"name": "Florian Gault",
+			"job": "Orphan, hen-boy",
+			"size": 0.87,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#e8e4d8",
+				"pants": "#4a4640"
+			},
+			"home": "boil",
+			"lines": [
+				"Shh. It's my turn. It likes a story.",
+				"Hugo talks to it about eggs. I tell it about people. When I got to the bit about the bread, it went mad."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "boil"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 533,
+					"from": "boil",
+					"lane": -0.6
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 713,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "boil"
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "pools",
+					"leave": 993,
+					"from": "boil",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "boil",
+					"leave": 1113,
+					"from": "pools",
+					"lane": -0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "boil"
+				}
+			]
+		},
+		{
+			"npc": 291,
+			"id": "cedric_hythe",
+			"name": "Cedric Hythe",
+			"job": "Head gardener",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#9a9a9a",
+				"tunic": "#7f9a5a",
+				"pants": "#2e3b44"
+			},
+			"home": "mulch",
+			"lines": [
+				"That's Margaret. She's had two of my hats. We don't name them till they've done something.",
+				"Quill planted a sword by my roses, and the roses have stopped bullying the lavender. I don't know what he told it to be. I'd like a dozen."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "rack",
+					"leave": 289,
+					"from": "mulch",
+					"lane": -0.4
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "mulch",
+					"leave": 589,
+					"from": "rack",
+					"lane": -0.4
+				},
+				{
+					"at": 660,
+					"act": "tend",
+					"place": "rack",
+					"leave": 649,
+					"from": "mulch",
+					"lane": -0.4
+				},
+				{
+					"at": 900,
+					"act": "chat",
+					"place": "shield",
+					"leave": 889,
+					"from": "rack",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "gather",
+					"place": "pools",
+					"leave": 1014,
+					"from": "shield",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "mulch",
+					"leave": 1118,
+					"from": "pools",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "mulch"
+				}
+			],
+			"keeps": "rack",
+			"side": -1
+		},
+		{
+			"npc": 292,
+			"id": "beryl_hythe",
+			"name": "Beryl Hythe",
+			"job": "Laundress",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8d5a3b",
+				"hair": "#9a9a9a",
+				"tunic": "#2e7f78",
+				"pants": "#4a4640"
+			},
+			"home": "mulch",
+			"lines": [
+				"Pop it in. It won't hurt you. It may keep a sock.",
+				"Ilsa's coat, pocket thirty-one. A tall little boy in a drawer, squinting. I dry it flat and put it back. She's never asked how it survives the wash."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "suds",
+					"leave": 289,
+					"from": "mulch",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "mulch",
+					"leave": 529,
+					"from": "suds",
+					"lane": 0
+				},
+				{
+					"at": 600,
+					"act": "laundry",
+					"place": "suds",
+					"leave": 589,
+					"from": "mulch",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "laundry",
+					"place": "suds"
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "pocket",
+					"leave": 1002,
+					"from": "suds",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "cook",
+					"place": "mulch",
+					"leave": 1113,
+					"from": "pocket",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "mulch"
+				}
+			],
+			"keeps": "suds"
+		},
+		{
+			"npc": 293,
+			"id": "verity_hythe",
+			"name": "Verity Hythe",
+			"job": "Teacher",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8d5a3b",
+				"hair": "#3b2416",
+				"tunic": "#e08a78",
+				"pants": "#2e3b44"
+			},
+			"home": "school",
+			"lines": [
+				"Morning, everyone. Gently. Some of you are sitting on classmates.",
+				"Philippa has them read it off the wall. 'Keep it warm. Find out what it is later.' There's always one who cries. She keeps an egg for that one."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "cook",
+					"place": "school"
+				},
+				{
+					"at": 540,
+					"act": "teach",
+					"place": "school"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 713,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "teach",
+					"place": "school",
+					"leave": 773,
+					"from": "boil",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "shop",
+					"place": "draft",
+					"leave": 990,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "school",
+					"leave": 1110,
+					"from": "draft",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "school"
+				}
+			],
+			"keeps": "school"
+		},
+		{
+			"npc": 294,
+			"id": "tobin_hythe",
+			"name": "Tobin Hythe",
+			"job": "Live-catch hunter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#2e7f78",
+				"pants": "#3a4a46"
+			},
+			"home": "school",
+			"lines": [
+				"Two bites, one kick, and she sicked in my hat. Best catch of the year.",
+				"Tamsin put it in my arms and said, 'Support the head.' I'd killed a hundred things. I'd never held one up."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "hunt",
+					"place": "pools",
+					"leave": 210,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "boil",
+					"leave": 633,
+					"from": "pools",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "deliver",
+					"place": "ward",
+					"leave": 701,
+					"from": "boil",
+					"lane": 0.8
+				},
+				{
+					"at": 900,
+					"act": "rest",
+					"place": "school",
+					"leave": 880,
+					"from": "ward",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "pools",
+					"leave": 990,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "school",
+					"leave": 1110,
+					"from": "pools",
+					"lane": 0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "school"
+				}
+			]
+		},
+		{
+			"npc": 295,
+			"id": "maisie_hythe",
+			"name": "Maisie Hythe",
+			"job": "Pupil",
+			"size": 0.81,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#3b2416",
+				"tunic": "#5fa89c",
+				"pants": "#2e3b44"
+			},
+			"home": "school",
+			"lines": [
+				"It's Tuesday. I'm just practicing.",
+				"Philippa let me sit with the Chimera. I told it what day it was, and it said, 'Thank you, nurse,' in nine voices. NURSE."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "school"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 713,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 773,
+					"from": "boil",
+					"lane": -0.6
+				},
+				{
+					"at": 960,
+					"act": "tend",
+					"place": "ward",
+					"leave": 940,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "school",
+					"leave": 1060,
+					"from": "ward",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "school"
+				}
+			]
+		},
+		{
+			"npc": 296,
+			"id": "wilf_hythe",
+			"name": "Wilf Hythe",
+			"job": "Child",
+			"size": 0.7,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#6b4a2a",
+				"tunic": "#d5ede6",
+				"pants": "#4a4640"
+			},
+			"home": "school",
+			"lines": [
+				"He's called Gerald. He's a slow developer.",
+				"Hugo looked at Gerald ever so carefully, and he said, 'You keep him warm, and we'll see.' And he didn't laugh, and Mum nearly did."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "school"
+				},
+				{
+					"at": 550,
+					"act": "school",
+					"place": "school"
+				},
+				{
+					"at": 720,
+					"act": "play",
+					"place": "school"
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school"
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "rack",
+					"leave": 937,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "school",
+					"leave": 1057,
+					"from": "rack",
+					"lane": -0.2
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "school"
+				}
+			]
+		},
+		{
+			"npc": 297,
+			"id": "horace_quay",
+			"name": "Horace Quay",
+			"job": "Retired fisherman",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#9a9a9a",
+				"tunic": "#e8e4d8",
+				"pants": "#4a4640"
+			},
+			"home": "net",
+			"lines": [
+				"I don't fish. I sit where I used to. The fish have got used to it.",
+				"Osbert thinks that nobody knows. I've been leaving it my newspaper. It does the crossword. It's better at anagrams than me."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "fish",
+					"place": "pools",
+					"leave": 271,
+					"from": "net",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "shop",
+					"place": "boil",
+					"leave": 505,
+					"from": "pools",
+					"lane": 0
+				},
+				{
+					"at": 630,
+					"act": "shop",
+					"place": "pocket",
+					"leave": 615,
+					"from": "boil",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 705,
+					"from": "pocket",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "tide",
+					"leave": 768,
+					"from": "boil",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "shop",
+					"place": "draft",
+					"leave": 797,
+					"from": "tide",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "rest",
+					"place": "net",
+					"leave": 917,
+					"from": "draft",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "net"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "net"
+				}
+			]
+		},
+		{
+			"npc": 298,
+			"id": "dexter_quay",
+			"name": "Dexter Quay",
+			"job": "Ward porter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#2e7f78",
+				"pants": "#4b5230"
+			},
+			"home": "net",
+			"lines": [
+				"Hop on. Everybody wants a go. The ostrich had three.",
+				"I found Dr. Ilsa on the vault stair. I said, 'Shall I lock up, Doctor?' And she said, 'It hasn't been locked for years, Dexter. That isn't what's keeping me out.'"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "ward",
+					"leave": 331,
+					"from": "net",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 701,
+					"from": "ward",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "egg",
+					"leave": 750,
+					"from": "boil",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "rest",
+					"place": "tide",
+					"leave": 985,
+					"from": "egg",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "net",
+					"leave": 1124,
+					"from": "tide",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "net"
+				}
+			]
+		},
+		{
+			"npc": 299,
+			"id": "lumen_quay",
+			"name": "Lumen Quay",
+			"job": "Orphan, lamp-tender",
+			"size": 0.84,
+			"look": {
+				"model": "character-medium",
+				"skin": "#cfdcb8",
+				"hair": "#8fae7a",
+				"tunic": "#5fa89c",
+				"pants": "#4b5230"
+			},
+			"home": "net",
+			"lines": [
+				"They're not lit, they're cheered up.",
+				"Osbert says there are sixty-one lamps, and I water sixty-two. It isn't one of ours. Ours are green. That one's like a window with someone in."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "tide",
+					"leave": 284,
+					"from": "net",
+					"lane": 0.8
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 530,
+					"from": "tide",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 713,
+					"from": "school",
+					"lane": 0.6
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "egg",
+					"leave": 750,
+					"from": "boil",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "work",
+					"place": "tide",
+					"leave": 985,
+					"from": "egg",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "net",
+					"leave": 1124,
+					"from": "tide",
+					"lane": 0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "net"
+				}
+			]
+		},
+		{
+			"npc": 300,
+			"id": "poppy_pell",
+			"name": "Poppy Pell",
+			"job": "Grafter",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#b5452a",
+				"tunic": "#e8e4d8",
+				"pants": "#4a4640"
+			},
+			"home": "rack",
+			"lines": [
+				"Water it on Sundays, and don't shout at it. It's a dagger, not a dog. A dog you could shout at a bit.",
+				"Quill thinks it was the wood. It was me, I think. I said something to it, that's all. I say it to all of them, now."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "rack"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 695,
+					"from": "rack",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "rack",
+					"leave": 755,
+					"from": "boil",
+					"lane": -0.6
+				},
+				{
+					"at": 1020,
+					"act": "gather",
+					"place": "pools",
+					"leave": 1008,
+					"from": "rack",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "rack",
+					"leave": 1128,
+					"from": "pools",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "rack"
+				}
+			]
+		},
+		{
+			"npc": 301,
+			"id": "winslow",
+			"name": "Winslow Amory",
+			"job": "Longest-staying patient",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#e6e2dc",
+				"tunic": "#e08a78",
+				"pants": "#2e3b44"
+			},
+			"home": "ward",
+			"lines": [
+				"I came in with a cough in the lean years. I'm much better. I like the food.",
+				"Edwin winked at me, over the fire. His sister Rowena's got the real ones, I'd put money on it. A man doesn't burn a drawing of a cushion."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "ward"
+				},
+				{
+					"at": 540,
+					"act": "rest",
+					"place": "ward"
+				},
+				{
+					"at": 660,
+					"act": "chat",
+					"place": "ward"
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "ward"
+				},
+				{
+					"at": 840,
+					"act": "walk",
+					"place": "egg",
+					"leave": 816,
+					"from": "ward",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "rest",
+					"place": "ward",
+					"leave": 996,
+					"from": "egg",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "ward"
+				}
+			]
+		}
+	],
+	"doors": {
+		"style": "egg",
+		"colors": [
+			"#2e7f78",
+			"#f4f2ea",
+			"#ff9fce"
+		]
+	}
+}
