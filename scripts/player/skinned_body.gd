@@ -1,7 +1,8 @@
 extends "res://scripts/player/riftwalker_body.gd"
 ## Art pass (S34): the Riftwalker as a real skinned, animated character - the
-## Kenney "Animated Characters Protagonists" model (CC0) with an original per-
-## walker skin (tools/make_walker_skins.py, data/walker_looks.json) and its
+## Kenney "Animated Characters Protagonists" model (CC0) recoloured per
+## character at runtime (char_recolor.gdshader + the mask from
+## tools/make_walker_skins.py; looks in data/walker_looks.json) and its
 ## idle / walk / run / jump / attack / punch / shoot / crouch / death clips.
 ## Same API as the procedural rig (build, dress, set_held, swing, cast, roll,
 ## hurt, land, animate), so player.gd, outfits and tools work unchanged:
@@ -14,6 +15,8 @@ const CLIPS := ["idle", "walk", "run", "jump", "attack", "punch", "shoot", "crou
 const LOOPED := ["idle", "walk", "run"]
 
 var walker_id := "kaelis"
+var look: Dictionary = {}            # {model, skin, hair, tunic, pants} hex; empty = walker_looks[walker_id]
+static var _lib: AnimationLibrary = null   # shared by every skinned character
 var model: Node3D                    # the glTF instance (scaled)
 var skel: Skeleton3D
 var anim: AnimationPlayer
@@ -28,12 +31,39 @@ static func available() -> bool:
 	return ResourceLoader.exists(KDIR + "character-medium.glb") and ResourceLoader.exists(KDIR + "anims/idle.glb")
 
 
+## A deterministic look for an NPC / citizen from the walker_looks.json
+## "_people" palette (tunic = their build colour unless `tunic` is given).
+static func random_look(seed_v: int, tunic := "") -> Dictionary:
+	var pal: Dictionary = GameData._load("walker_looks.json").get("_people", {})
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	var pick := func(k: String, fb: String) -> String:
+		var a: Array = pal.get(k, [fb])
+		return str(a[rng.randi() % a.size()])
+	var lk := {"model": pick.call("models", "character-medium"), "skin": pick.call("skins", "#e0a47c"),
+		"hair": pick.call("hairs", "#3b2416"), "pants": pick.call("pants", "#2e2622")}
+	if tunic != "":
+		lk["tunic"] = tunic
+	return lk
+
+
+## A humanoid body for NPCs / citizens / peers: skinned with `lk` when the
+## model is there and Settings "character_model" isn't "classic", else the
+## procedural rig. Call build() on the result as before.
+static func create(lk: Dictionary) -> Node3D:
+	if str(Settings.get_value("character_model")) != "classic" and available():
+		var sb = load("res://scripts/player/skinned_body.gd").new()
+		sb.look = lk
+		return sb
+	return load("res://scripts/player/riftwalker_body.gd").new()
+
+
 func build(cloak_color: Color) -> void:
 	super.build(cloak_color)   # materials for outfits / tools (no geometry kept below)
 	for c in get_children():
 		c.free()
-	var looks: Dictionary = GameData._load("walker_looks.json")
-	var look: Dictionary = looks.get(walker_id, {})
+	if look.is_empty():
+		look = GameData._load("walker_looks.json").get(walker_id, {})
 	var ps = load(KDIR + str(look.get("model", "character-medium")) + ".glb")
 	if not ps is PackedScene:
 		ps = load(KDIR + "character-medium.glb")
@@ -47,35 +77,43 @@ func build(cloak_color: Color) -> void:
 	var aabb := mi.get_aabb() if mi else AABB(Vector3.ZERO, Vector3(1, 3.76, 1))
 	_scale = HEIGHT / maxf(aabb.size.y, 0.1)
 	model.scale = Vector3.ONE * _scale
-	model.rotation.y = PI    # the glTF faces -Z; the game's rigs face +Z
 	_skin(mi, cloak_color)
 	_build_anims()
 	_make_anchors()
 	play("idle")
 
 
-## Walker skin on the model's material: albedo from skins/<walker>.png, a soft
-## rim + a touch of subsurface so the stylised shapes read in any light.
+## The base skin recoloured for this character (skin / hair / tunic /
+## trousers); the tunic defaults to the build colour as a dyed fabric.
 func _skin(mi: MeshInstance3D, cloak_color: Color) -> void:
 	if mi == null:
 		return
-	var m := StandardMaterial3D.new()
-	var tex_path := KDIR + "skins/%s.png" % walker_id
-	if ResourceLoader.exists(tex_path):
-		m.albedo_texture = load(tex_path)
-	elif ResourceLoader.exists(KDIR + "adventurer.png"):
-		m.albedo_texture = load(KDIR + "adventurer.png")
-	else:
-		m.albedo_color = cloak_color
-	m.roughness = 0.78
-	m.rim_enabled = true
-	m.rim = 0.35
-	m.rim_tint = 0.4
-	m.subsurf_scatter_enabled = true
-	m.subsurf_scatter_strength = 0.12
+	var m := ShaderMaterial.new()
+	m.shader = load("res://assets/shaders/char_recolor.gdshader")
+	m.set_shader_parameter("base_tex", load(KDIR + "adventurer.png"))
+	m.set_shader_parameter("mask_tex", load(KDIR + "adventurer_mask.png"))
+	var g := (cloak_color.r + cloak_color.g + cloak_color.b) / 3.0
+	var mix := float(look.get("tunic_mix", 0.7))
+	var dyed := Color(cloak_color.r * 0.8 + g * 0.2, cloak_color.g * 0.8 + g * 0.2, cloak_color.b * 0.8 + g * 0.2) * mix + Color(0.1, 0.1, 0.1) * (1.0 - mix)
+	m.set_shader_parameter("skin_col", Color.html(str(look.get("skin", "#e0a47c"))))
+	m.set_shader_parameter("hair_col", Color.html(str(look.get("hair", "#4a2218"))))
+	m.set_shader_parameter("tunic_col", Color.html(str(look["tunic"])) if look.has("tunic") else dyed)
+	m.set_shader_parameter("pants_col", Color.html(str(look.get("pants", "#2e2622"))))
 	for s in mi.mesh.get_surface_count():
 		mi.set_surface_override_material(s, m)
 	_mats["body"] = m
+
+
+## Guild outfits on the skinned body: the kit parts as on the rig, and the
+## outfit's cloak / trim colours dye the tunic and trousers.
+func dress(outfit: Dictionary) -> void:
+	super.dress(outfit)
+	var m = _mats.get("body")
+	if m is ShaderMaterial and not outfit.is_empty():
+		if outfit.has("cloak"):
+			m.set_shader_parameter("tunic_col", Color.html(str(outfit["cloak"])).darkened(0.1))
+		if outfit.has("trim"):
+			m.set_shader_parameter("pants_col", Color.html(str(outfit["trim"])).darkened(0.35))
 
 
 ## One AnimationPlayer holding every clip from the separate animation glTFs
@@ -85,6 +123,12 @@ func _build_anims() -> void:
 	anim.name = "Anim"
 	model.add_child(anim)
 	anim.root_node = NodePath("..")
+	if _lib == null:
+		_lib = _load_lib()
+	anim.add_animation_library("", _lib)
+
+
+static func _load_lib() -> AnimationLibrary:
 	var lib := AnimationLibrary.new()
 	for c in CLIPS:
 		var ps = load(KDIR + "anims/%s.glb" % c)
@@ -101,7 +145,7 @@ func _build_anims() -> void:
 				lib.add_animation(c, a)
 				break
 		inst.free()
-	anim.add_animation_library("", lib)
+	return lib
 
 
 ## Anchors for outfits / tools: plain nodes (not scaled with the model) that
@@ -120,6 +164,7 @@ func _make_anchors() -> void:
 		"leg_l": ["LeftUpLeg", Vector3.ZERO, 1.0],
 		"leg_r": ["RightUpLeg", Vector3.ZERO, 1.0],
 		"grip": ["RightHand", Vector3.ZERO, 1.0],
+		"cape": ["UpperChest", Vector3(0, 0.12, -0.2), 1.0],   # upper back: rag tails hang from here
 	}
 	for k in spec:
 		var n := Node3D.new()
@@ -129,7 +174,6 @@ func _make_anchors() -> void:
 		_bones[k] = skel.find_bone(spec[k][0]) if skel else -1
 		_anchor_off[k] = spec[k][1]
 		_anchor_scale[k] = float(spec[k][2])
-	cape = null
 	elbow_r = arm_r
 	elbow_l = arm_l
 	knee_l = leg_l
@@ -156,6 +200,12 @@ func _follow() -> void:
 			n.global_transform = Transform3D(mb.scaled(Vector3.ONE * float(_anchor_scale[k])), bt.origin + mb * _anchor_off[k])
 
 
+## Anchors keep following the bones even when nobody calls animate()
+## (display figures, a paused NPC): outfit parts and tools stay attached.
+func _process(_dt: float) -> void:
+	_follow()
+
+
 func play(c: String, speed: float = 1.0, blend: float = 0.15) -> void:
 	if anim == null or not anim.has_animation(c):
 		return
@@ -177,9 +227,9 @@ func animate(dt: float, ground_speed: float, on_floor: bool, vertical_speed: flo
 	roll_t = maxf(0.0, roll_t - dt)
 	# Forward somersault for the dodge roll on top of the crouch clip.
 	var r := 1.0 - roll_t / ROLL_TIME if roll_t > 0.0 else 0.0
-	model.rotation.x = -TAU * _ease(r) if roll_t > 0.0 else 0.0   # negated: the model is turned 180 degrees
+	model.rotation.x = TAU * _ease(r) if roll_t > 0.0 else 0.0
 	model.position.y = sin(r * PI) * 0.45 if roll_t > 0.0 else -land_t * 0.08
-	model.rotation.z = hurt_t * 0.6 if hurt_t > 0.0 else 0.0
+	model.rotation.z = -hurt_t * 0.6 if hurt_t > 0.0 else 0.0
 	if riding:
 		pose = "ride"
 		play("crouch", 0.0)

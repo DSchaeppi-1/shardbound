@@ -13,7 +13,7 @@ func setup(robe: Color, max_hp: float, mgr: Node) -> void:
 	add_to_group("citizen")
 	hp = max_hp
 	manager = mgr
-	body = preload("res://scripts/player/riftwalker_body.gd").new()
+	body = preload("res://scripts/player/skinned_body.gd").create(preload("res://scripts/player/skinned_body.gd").random_look(get_instance_id()))
 	add_child(body)
 	body.build(robe)
 

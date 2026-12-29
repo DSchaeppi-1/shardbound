@@ -206,7 +206,7 @@ func _spawn_warden(g: Dictionary) -> void:
 	w.add_to_group("guild_warden")
 	var t: Array = g["tint"]
 	w.body.queue_free()
-	w.body = RIG.new()
+	w.body = preload("res://scripts/player/skinned_body.gd").create(preload("res://scripts/player/skinned_body.gd").random_look(w.get_instance_id()))
 	w.add_child(w.body)
 	w.body.build(Color(t[0], t[1], t[2]))
 	w.body.scale = Vector3.ONE * 1.05

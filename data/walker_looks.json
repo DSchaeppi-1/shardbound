@@ -34,5 +34,38 @@
     "hair": "#d9b25a",
     "pants": "#3e3a46",
     "tunic_mix": 0.6
+  },
+  "_people": {
+    "_doc": "Palette for NPCs, wardens, citizens (skinned_body.random_look picks by seed).",
+    "models": [
+      "character-medium",
+      "character-feminine"
+    ],
+    "skins": [
+      "#f2c4a4",
+      "#e3a982",
+      "#c98a62",
+      "#a86b46",
+      "#8d5a3b",
+      "#6b4430",
+      "#d9b8a0"
+    ],
+    "hairs": [
+      "#2c2c3a",
+      "#3b2416",
+      "#4a2218",
+      "#6b4a2a",
+      "#b5452a",
+      "#d9b25a",
+      "#9a9a9a",
+      "#e6e2dc"
+    ],
+    "pants": [
+      "#2e2622",
+      "#3a3530",
+      "#2e3550",
+      "#4b5230",
+      "#4a3426"
+    ]
   }
 }

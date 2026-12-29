@@ -506,7 +506,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for gid in outs:
 			if gid.begins_with("_"):
 				continue
-			var rig: Node3D = preload("res://scripts/player/riftwalker_body.gd").new()
+			var SBt := preload("res://scripts/player/skinned_body.gd")
+			var rig: Node3D = SBt.create(SBt.random_look(hash(gid)))
 			main.add_child(rig)
 			rig.build(Color(0.5, 0.5, 0.5))
 			rig.dress(outs[gid])
