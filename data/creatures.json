@@ -2438,6 +2438,413 @@
         "ears": 0.5
       },
       "note": "Pick it up exactly once."
+    },
+    "heath_drake": {
+      "name": "Heath Drake",
+      "body": "quad",
+      "size": 2.6,
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.42,
+          0.3,
+          0.48
+        ],
+        "marking": [
+          0.85,
+          0.68,
+          0.3
+        ],
+        "coverage": 0.35,
+        "accent": [
+          0.55,
+          0.36,
+          0.28
+        ]
+      },
+      "color": [
+        0.42,
+        0.3,
+        0.48
+      ],
+      "accent": [
+        0.55,
+        0.36,
+        0.28
+      ],
+      "hp": 900,
+      "damage": 55,
+      "speed": 11.0,
+      "torpor": 700,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "prime_meat",
+      "rideable": true,
+      "carry": 360,
+      "harvest": {
+        "raw_meat": 10,
+        "hide": 8,
+        "ember_scale": 4,
+        "prime_meat": 2
+      },
+      "extras": [
+        "horns",
+        "back_plates"
+      ],
+      "shape": {
+        "_reads": "dragon (four legs and wings)",
+        "len": 1.25,
+        "girth": 1.05,
+        "chest": 1.25,
+        "neck": 1.25,
+        "neck_up": 0.75,
+        "head": 1.05,
+        "snout": 1.35,
+        "snout_r": 0.95,
+        "tail": 1.6,
+        "tail_r": 1.1,
+        "leg_r": 1.25,
+        "legs": 1.0,
+        "wings": 1.15,
+        "horn_style": "sweep",
+        "horn_len": 0.9
+      },
+      "note": "Older than the Accord, and unimpressed by it."
+    },
+    "hill_wyvern": {
+      "name": "Hill Wyvern",
+      "body": "biped",
+      "size": 2.0,
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.72,
+          0.58,
+          0.42
+        ],
+        "marking": [
+          0.55,
+          0.28,
+          0.18
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.6,
+          0.32,
+          0.22
+        ]
+      },
+      "color": [
+        0.72,
+        0.58,
+        0.42
+      ],
+      "accent": [
+        0.6,
+        0.32,
+        0.22
+      ],
+      "hp": 520,
+      "damage": 38,
+      "speed": 10.5,
+      "torpor": 420,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 150,
+      "harvest": {
+        "raw_meat": 6,
+        "hide": 5,
+        "ember_scale": 2
+      },
+      "extras": [
+        "horns",
+        "sickle_claws"
+      ],
+      "shape": {
+        "_reads": "wyvern (two legs, wing-arms)",
+        "pitch": 1.15,
+        "girth": 0.95,
+        "head": 1.0,
+        "snout": 1.4,
+        "snout_r": 0.9,
+        "tail": 1.5,
+        "leg_r": 1.15,
+        "legs": 0.95,
+        "wing_arms": 1.1,
+        "horn_style": "sweep",
+        "horn_len": 0.7
+      },
+      "note": "It nests on the ruins of the old roads."
+    },
+    "kite_lizard": {
+      "name": "Kite Lizard",
+      "body": "quad",
+      "size": 0.9,
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.72,
+          0.42,
+          0.22
+        ],
+        "marking": [
+          0.3,
+          0.75,
+          0.8
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.3,
+          0.75,
+          0.8
+        ]
+      },
+      "color": [
+        0.72,
+        0.42,
+        0.22
+      ],
+      "accent": [
+        0.3,
+        0.75,
+        0.8
+      ],
+      "hp": 120,
+      "damage": 10,
+      "speed": 9.0,
+      "torpor": 110,
+      "temperament": "passive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 40,
+      "harvest": {
+        "raw_meat": 2,
+        "hide": 1,
+        "metal_ore": 1
+      },
+      "extras": [
+        "crest"
+      ],
+      "shape": {
+        "_reads": "gliding lizard",
+        "len": 1.15,
+        "girth": 0.6,
+        "neck": 0.45,
+        "neck_up": 0.45,
+        "head": 0.85,
+        "snout": 1.1,
+        "snout_r": 0.8,
+        "tail": 1.7,
+        "tail_r": 0.7,
+        "leg_r": 0.75,
+        "legs": 0.6,
+        "stance": 1.5,
+        "gliders": 1.0
+      },
+      "note": "Plated in what it eats; it eats rivets."
+    },
+    "jawback_croc": {
+      "name": "Jawback",
+      "body": "quad",
+      "size": 2.2,
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.3,
+          0.36,
+          0.22
+        ],
+        "marking": [
+          0.18,
+          0.22,
+          0.14
+        ],
+        "coverage": 0.5,
+        "accent": [
+          0.82,
+          0.78,
+          0.64
+        ]
+      },
+      "color": [
+        0.3,
+        0.36,
+        0.22
+      ],
+      "accent": [
+        0.82,
+        0.78,
+        0.64
+      ],
+      "hp": 640,
+      "damage": 48,
+      "speed": 7.0,
+      "torpor": 520,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 200,
+      "harvest": {
+        "raw_meat": 8,
+        "hide": 7,
+        "thorn": 2
+      },
+      "extras": [
+        "back_plates"
+      ],
+      "shape": {
+        "_reads": "crocodile",
+        "len": 1.45,
+        "girth": 0.95,
+        "neck": 0.25,
+        "neck_up": 0.1,
+        "head": 1.0,
+        "snout": 2.3,
+        "snout_r": 0.9,
+        "tail": 1.9,
+        "tail_r": 1.5,
+        "leg_r": 1.0,
+        "legs": 0.42,
+        "stance": 1.45
+      },
+      "note": "If its back is open, it is awake."
+    },
+    "thorn_raptor": {
+      "name": "Thorn Raptor",
+      "body": "biped",
+      "size": 1.4,
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.62,
+          0.26,
+          0.16
+        ],
+        "marking": [
+          0.2,
+          0.12,
+          0.08
+        ],
+        "coverage": 0.45,
+        "accent": [
+          0.9,
+          0.82,
+          0.62
+        ]
+      },
+      "color": [
+        0.62,
+        0.26,
+        0.16
+      ],
+      "accent": [
+        0.9,
+        0.82,
+        0.62
+      ],
+      "hp": 260,
+      "damage": 30,
+      "speed": 12.0,
+      "torpor": 220,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": true,
+      "carry": 120,
+      "harvest": {
+        "raw_meat": 4,
+        "hide": 3,
+        "feather": 2
+      },
+      "extras": [
+        "crest",
+        "sickle_claws"
+      ],
+      "shape": {
+        "_reads": "raptor dinosaur",
+        "pitch": 1.3,
+        "girth": 0.8,
+        "head": 0.95,
+        "snout": 1.5,
+        "snout_r": 0.75,
+        "tail": 1.5,
+        "leg_r": 1.05,
+        "legs": 1.1,
+        "arm_r": 0.7,
+        "arm_len": 0.7
+      },
+      "note": "It hunts in pairs and keeps the promise of the pair."
+    },
+    "rodtail_monitor": {
+      "name": "Rodtail Monitor",
+      "body": "quad",
+      "size": 1.4,
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.32,
+          0.38,
+          0.5
+        ],
+        "marking": [
+          0.88,
+          0.88,
+          0.86
+        ],
+        "coverage": 0.25,
+        "accent": [
+          0.75,
+          0.5,
+          0.28
+        ]
+      },
+      "color": [
+        0.32,
+        0.38,
+        0.5
+      ],
+      "accent": [
+        0.75,
+        0.5,
+        0.28
+      ],
+      "hp": 280,
+      "damage": 24,
+      "speed": 8.5,
+      "torpor": 240,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 90,
+      "harvest": {
+        "raw_meat": 4,
+        "hide": 4,
+        "storm_crystal": 1
+      },
+      "extras": [
+        "fork_tail"
+      ],
+      "shape": {
+        "_reads": "monitor lizard",
+        "len": 1.3,
+        "girth": 0.75,
+        "neck": 0.75,
+        "neck_up": 0.35,
+        "head": 0.85,
+        "snout": 1.3,
+        "snout_r": 0.8,
+        "tail": 1.8,
+        "tail_r": 1.0,
+        "leg_r": 0.9,
+        "legs": 0.55,
+        "stance": 1.45
+      },
+      "note": "Lightning finds the fork of its tail, and it lets it."
     }
   },
   "bosses": {
@@ -3328,7 +3735,9 @@
         "highland_elk",
         "bristle_boar",
         "dire_lynx",
-        "thornback_hog"
+        "thornback_hog",
+        "heath_drake",
+        "hill_wyvern"
       ]
     },
     "glassfallen": {

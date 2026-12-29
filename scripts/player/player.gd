@@ -313,7 +313,7 @@ func _drive_mount(dir: Vector3, dt: float) -> void:
 	if not is_instance_valid(riding) or riding.state == Creature.State.DEAD:
 		dismount()
 		return
-	var flyer: bool = riding.def.get("body", "") == "flyer"
+	var flyer: bool = riding.can_fly()
 	var gy0 := GameData.height(riding.global_position.x, riding.global_position.z)
 	var airborne := flyer and riding.global_position.y > gy0 + 1.5
 	var sprint := Input.is_action_pressed("sprint") and dir != Vector3.ZERO and riding.use_mount_stamina(MOUNT_SPRINT_COST * dt)

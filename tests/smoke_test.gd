@@ -2227,6 +2227,18 @@ func run(m: Node) -> void:
 	var wl_pick: String = main.spawner.pick_species(GameData.guilds[0])
 	wl["chance"] = wl_keep
 	check(wl_ok and wl.get("ids", []).has(wl_pick) and GameData.species.size() >= 39, "Wilds creatures (%d) roam every district: designed, shaped, baked, with a field note (%d species)" % [wl.get("ids", []).size(), GameData.species.size()])
+	# M21 batch 2: winged quads fly; short legs lower the body to the ground
+	var b2_dr := Creature.new()
+	b2_dr.setup("heath_drake", 3)
+	var dr_ok: bool = b2_dr.can_fly() and b2_dr.body.wings.size() == 2 and b2_dr.body.wing_rest > 0.0
+	var b2_cr := Creature.new()
+	b2_cr.setup("jawback_croc", 3)
+	var cr_low: bool = b2_cr.body.torso.position.y < 1.0 and b2_cr.body.extras_built.has("back_plates")
+	var b2_rp := Creature.new()
+	b2_rp.setup("thorn_raptor", 3)
+	check(dr_ok and cr_low and not b2_cr.can_fly() and b2_rp.body.extras_built.has("sickle_claws"), "dragons fly on four legs and two wings; the croc lies low with back plates; raptors carry sickle claws")
+	for b2_x in [b2_dr, b2_cr, b2_rp]:
+		b2_x.free()
 	check(hn_n == 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks)" % hn_n)
 	hn.free()
 	check(sm_ok and sm_hidden, "creatures wear one smooth skinned surface (baked per species) that follows the animated body")

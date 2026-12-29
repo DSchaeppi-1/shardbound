@@ -255,6 +255,27 @@
         "wood": 8
       },
       "level": 13
+    },
+    {
+      "out": "saddle_heath_drake",
+      "count": 1,
+      "needs": {
+        "hide": 34,
+        "fiber": 24,
+        "metal_ingot": 6,
+        "ember_scale": 4
+      },
+      "level": 24
+    },
+    {
+      "out": "saddle_thorn_raptor",
+      "count": 1,
+      "needs": {
+        "hide": 18,
+        "fiber": 16,
+        "wood": 6
+      },
+      "level": 11
     }
   ]
 }
