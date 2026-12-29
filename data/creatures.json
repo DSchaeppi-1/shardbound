@@ -4144,6 +4144,512 @@
         "translucent": 0.35
       },
       "note": "It is happiest in a warm hand."
+    },
+    "plumb_ox": {
+      "name": "Plumbline Ox",
+      "body": "quad",
+      "size": 2.1,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.42,
+          0.44,
+          0.48
+        ],
+        "marking": [
+          0.86,
+          0.86,
+          0.84
+        ],
+        "coverage": 0.2,
+        "accent": [
+          0.25,
+          0.25,
+          0.28
+        ]
+      },
+      "color": [
+        0.42,
+        0.44,
+        0.48
+      ],
+      "accent": [
+        0.25,
+        0.25,
+        0.28
+      ],
+      "fur": 0.03,
+      "hp": 560,
+      "damage": 30,
+      "speed": 6.5,
+      "torpor": 460,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 420,
+      "harvest": {
+        "raw_meat": 8,
+        "hide": 6
+      },
+      "extras": [
+        "horns",
+        "dewlap",
+        "nose_weight"
+      ],
+      "shape": {
+        "_reads": "tall ox",
+        "len": 1.1,
+        "girth": 1.15,
+        "chest": 1.25,
+        "hump": 0.5,
+        "neck": 0.55,
+        "neck_up": 0.55,
+        "head": 1.0,
+        "snout": 0.95,
+        "snout_r": 1.2,
+        "tail": 0.55,
+        "tail_r": 0.4,
+        "leg_r": 1.2,
+        "legs": 1.1,
+        "ears": 0.6,
+        "horn_style": "up",
+        "horn_len": 0.55
+      },
+      "note": "Surveyors trust its dewlap over their own levels."
+    },
+    "hook_goat": {
+      "name": "Hookhorn Goat",
+      "body": "quad",
+      "size": 1.1,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.62,
+          0.52,
+          0.38
+        ],
+        "marking": [
+          0.15,
+          0.13,
+          0.12
+        ],
+        "coverage": 0.25,
+        "accent": [
+          0.2,
+          0.18,
+          0.16
+        ]
+      },
+      "color": [
+        0.62,
+        0.52,
+        0.38
+      ],
+      "accent": [
+        0.2,
+        0.18,
+        0.16
+      ],
+      "fur": 0.04,
+      "hp": 200,
+      "damage": 18,
+      "speed": 9.5,
+      "torpor": 170,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 140,
+      "harvest": {
+        "raw_meat": 4,
+        "hide": 3
+      },
+      "extras": [
+        "horns"
+      ],
+      "shape": {
+        "_reads": "mountain goat",
+        "len": 0.9,
+        "girth": 0.85,
+        "chest": 1.1,
+        "neck": 0.75,
+        "neck_up": 0.85,
+        "head": 0.9,
+        "snout": 0.95,
+        "snout_r": 0.85,
+        "tail": 0.15,
+        "leg_r": 0.85,
+        "legs": 1.1,
+        "ears": 0.75,
+        "horn_style": "hooks",
+        "horn_len": 1.1,
+        "horn_r": 1.1
+      },
+      "note": "It will hang from a beam by its horns to sleep."
+    },
+    "forkhorn_elk": {
+      "name": "Forkhorn Elk",
+      "body": "quad",
+      "size": 2.2,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.5,
+          0.3,
+          0.18
+        ],
+        "marking": [
+          0.36,
+          0.22,
+          0.13
+        ],
+        "coverage": 0.25,
+        "accent": [
+          0.75,
+          0.5,
+          0.3
+        ]
+      },
+      "color": [
+        0.5,
+        0.3,
+        0.18
+      ],
+      "accent": [
+        0.75,
+        0.5,
+        0.3
+      ],
+      "fur": 0.04,
+      "hp": 480,
+      "damage": 30,
+      "speed": 10.0,
+      "torpor": 380,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 300,
+      "harvest": {
+        "raw_meat": 8,
+        "hide": 6,
+        "storm_crystal": 1
+      },
+      "extras": [
+        "antlers"
+      ],
+      "shape": {
+        "_reads": "elk",
+        "len": 1.05,
+        "girth": 0.9,
+        "chest": 1.25,
+        "neck": 1.1,
+        "neck_up": 0.9,
+        "head": 1.0,
+        "snout": 1.3,
+        "snout_r": 0.9,
+        "tail": 0.15,
+        "leg_r": 0.9,
+        "legs": 1.35,
+        "ears": 0.9,
+        "antler_len": 1.8,
+        "antler_tines": 2,
+        "horn_r": 1.5
+      },
+      "note": "Voters touch its antler before a vote; it does not mind."
+    },
+    "shelter_bear": {
+      "name": "Shelter Bear",
+      "body": "quad",
+      "size": 2.4,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.58,
+          0.42,
+          0.24
+        ],
+        "marking": [
+          0.86,
+          0.78,
+          0.6
+        ],
+        "coverage": 0.2,
+        "accent": [
+          0.3,
+          0.22,
+          0.15
+        ]
+      },
+      "color": [
+        0.58,
+        0.42,
+        0.24
+      ],
+      "accent": [
+        0.3,
+        0.22,
+        0.15
+      ],
+      "fur": 0.07,
+      "hp": 720,
+      "damage": 40,
+      "speed": 7.5,
+      "torpor": 560,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 380,
+      "harvest": {
+        "raw_meat": 9,
+        "hide": 8
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "bear with an arched back",
+        "len": 1.05,
+        "girth": 1.25,
+        "chest": 1.15,
+        "hump": 1.5,
+        "haunch": 1.05,
+        "neck": 0.35,
+        "neck_up": 0.4,
+        "head": 1.05,
+        "snout": 0.8,
+        "snout_r": 1.1,
+        "tail": 0.1,
+        "leg_r": 1.55,
+        "legs": 1.15,
+        "ears": 0.6
+      },
+      "note": "Shepherds sleep under it in storms."
+    },
+    "scarline_boar": {
+      "name": "Scarline Boar",
+      "body": "quad",
+      "size": 1.4,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.5,
+          0.26,
+          0.16
+        ],
+        "marking": [
+          0.34,
+          0.18,
+          0.11
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.2,
+          0.12,
+          0.08
+        ]
+      },
+      "color": [
+        0.5,
+        0.26,
+        0.16
+      ],
+      "accent": [
+        0.2,
+        0.12,
+        0.08
+      ],
+      "fur": 0.04,
+      "hp": 300,
+      "damage": 28,
+      "speed": 9.0,
+      "torpor": 250,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 110,
+      "harvest": {
+        "raw_meat": 6,
+        "hide": 4,
+        "thorn": 1
+      },
+      "extras": [
+        "tusks",
+        "mane"
+      ],
+      "shape": {
+        "_reads": "boar",
+        "len": 0.95,
+        "girth": 1.15,
+        "chest": 1.3,
+        "haunch": 0.85,
+        "hump": 0.5,
+        "neck": 0.25,
+        "neck_up": 0.25,
+        "head": 1.1,
+        "snout": 1.2,
+        "snout_r": 1.1,
+        "tail": 0.25,
+        "tail_r": 0.4,
+        "leg_r": 1.0,
+        "legs": 0.8,
+        "ears": 0.7,
+        "horn_len": 0.75,
+        "horn_r": 1.0
+      },
+      "note": "Pact children are given the scar the boar has."
+    },
+    "choir_wolf": {
+      "name": "Choir Wolf",
+      "body": "quad",
+      "size": 1.2,
+      "active": "night",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.34,
+          0.33,
+          0.33
+        ],
+        "marking": [
+          0.18,
+          0.17,
+          0.17
+        ],
+        "coverage": 0.2,
+        "glow": [
+          1.0,
+          0.45,
+          0.15
+        ],
+        "glow_energy": 0.25,
+        "accent": [
+          0.8,
+          0.3,
+          0.12
+        ]
+      },
+      "color": [
+        0.34,
+        0.33,
+        0.33
+      ],
+      "accent": [
+        0.8,
+        0.3,
+        0.12
+      ],
+      "fur": 0.05,
+      "hp": 220,
+      "damage": 24,
+      "speed": 10.5,
+      "torpor": 180,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 80,
+      "harvest": {
+        "raw_meat": 4,
+        "hide": 3,
+        "ember_scale": 1
+      },
+      "extras": [
+        "mane"
+      ],
+      "shape": {
+        "_reads": "wolf",
+        "len": 1.0,
+        "girth": 0.75,
+        "chest": 1.2,
+        "haunch": 0.85,
+        "neck": 0.7,
+        "neck_up": 0.6,
+        "head": 0.95,
+        "snout": 1.3,
+        "snout_r": 1.15,
+        "tail": 1.1,
+        "tail_r": 1.2,
+        "leg_r": 0.85,
+        "legs": 1.15,
+        "ears": 1.0
+      },
+      "note": "Each pack sings one chord. Two packs never share one."
+    },
+    "tally_badger": {
+      "name": "Counting Badger",
+      "body": "quad",
+      "size": 0.9,
+      "active": "night",
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.48,
+          0.48,
+          0.46
+        ],
+        "marking": [
+          0.1,
+          0.1,
+          0.1
+        ],
+        "coverage": 0.35,
+        "accent": [
+          0.92,
+          0.92,
+          0.9
+        ]
+      },
+      "color": [
+        0.48,
+        0.48,
+        0.46
+      ],
+      "accent": [
+        0.92,
+        0.92,
+        0.9
+      ],
+      "fur": 0.04,
+      "hp": 160,
+      "damage": 16,
+      "speed": 6.5,
+      "torpor": 140,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 80,
+      "harvest": {
+        "raw_meat": 3,
+        "hide": 3
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "badger",
+        "len": 0.95,
+        "girth": 1.15,
+        "chest": 1.0,
+        "haunch": 1.1,
+        "neck": 0.2,
+        "neck_up": 0.2,
+        "head": 1.0,
+        "snout": 1.0,
+        "snout_r": 0.9,
+        "tail": 0.2,
+        "tail_r": 0.7,
+        "leg_r": 1.2,
+        "legs": 0.5,
+        "stance": 1.2,
+        "ears": 0.45
+      },
+      "note": "It counts its hoard every dusk and is never short."
     }
   },
   "bosses": {

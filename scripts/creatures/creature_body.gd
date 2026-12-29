@@ -1276,6 +1276,32 @@ func add_extras(list: Array) -> int:
 				sb.scale = Vector3(1.0, 0.95, 1.0)
 			"orbit_shards", "orbit_flames", "orbit_drops", "orbit_leaves":
 				_orbiters(str(e).trim_prefix("orbit_"))
+			"dewlap":   # M21: a long straight fold hanging under the neck (Plumbline Ox)
+				if head:
+					var dl := _part(_capsule(0.1 * _hs, 0.7 * _hs), _mat, Vector3(0, -0.38 * _hs, -0.12 * _hs), head)
+					dl.scale = Vector3(0.45, 1.0, 1.0)
+			"nose_weight":   # M21: a brass plumb weight hung from the nose ring
+				if head:
+					var nm := StandardMaterial3D.new()
+					nm.albedo_color = Color(0.78, 0.6, 0.3)
+					nm.metallic = 0.85
+					nm.roughness = 0.3
+					var f3 := _snout_front * _hs
+					var ring := MeshInstance3D.new()
+					var tor := TorusMesh.new()
+					tor.inner_radius = 0.035 * _hs
+					tor.outer_radius = 0.05 * _hs
+					ring.mesh = tor
+					ring.material_override = nm
+					ring.position = Vector3(0, -0.08 * _hs, f3)
+					ring.rotation.x = PI / 2
+					head.add_child(ring)
+					var wt := MeshInstance3D.new()
+					wt.mesh = _cone(0.05 * _hs, 0.14 * _hs)
+					wt.material_override = nm
+					wt.position = Vector3(0, -0.24 * _hs, f3)
+					wt.rotation.x = PI
+					head.add_child(wt)
 			"spine_dome":   # M21: a hedgehog's dome of spines over the back
 				var dy: float = torso.position.y if torso else 1.0
 				var rng := RandomNumberGenerator.new()
