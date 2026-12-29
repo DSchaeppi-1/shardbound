@@ -19,3 +19,6 @@ All third-party assets are CC0 (public domain). Source and licence recorded per 
 | `assets/textures/building/castle_brick_07_*_1k.jpg` | Poly Haven — https://polyhaven.com/a/castle_brick_07 | CC0 |
 | `assets/textures/building/metal_plate_*_1k.jpg` | Poly Haven — https://polyhaven.com/a/metal_plate | CC0 |
 | `assets/textures/building/blue_metal_plate_*_1k.jpg` | Poly Haven — https://polyhaven.com/a/blue_metal_plate | CC0 |
+| `assets/models/plants/fern_02/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/fern_02 | CC0 |
+| `assets/models/plants/shrub_03/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/shrub_03 | CC0 |
+| `assets/models/plants/flower_empodium/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/flower_empodium | CC0 |

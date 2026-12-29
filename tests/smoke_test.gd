@@ -2219,6 +2219,22 @@ func run(m: Node) -> void:
 			if not dp_cfg["props"].has(dk):
 				dp_parts_ok = false
 	check(main.streamer.props_placed > 0 and dp_cfg["guilds"].size() == 10 and dp_parts_ok, "district props scatter on open ground (%d placed so far), every guild has its own kinds" % main.streamer.props_placed)
+	# Real CC0 ground plants (Poly Haven glTF)
+	var GP := preload("res://scripts/world/ground_plants.gd")
+	var gp_root := Node3D.new()
+	add_child(gp_root)
+	var gp_rng := RandomNumberGenerator.new()
+	gp_rng.seed = 7
+	var gp_n: int = GP.build(gp_root, Vector2i(6, 0), gp_rng, "jungle", [], main.streamer)
+	var gp_mm := 0
+	var gp_lit := true
+	for gp_c in gp_root.get_children():
+		if gp_c is MultiMeshInstance3D:
+			gp_mm += 1
+			var gp_m = gp_c.multimesh.mesh.surface_get_material(0)
+			gp_lit = gp_lit and gp_m is StandardMaterial3D and gp_m.backlight_enabled and gp_m.albedo_texture != null
+	gp_root.free()
+	check(GP.variant_count() >= 13 and GP.clump_count() == 3 and gp_n > 12 and gp_mm > 0 and gp_mm <= 3 and gp_lit, "CC0 fern / reed / flower beds load from glTF (%d variants) and cluster in a jungle chunk (%d plants, %d batches)" % [GP.variant_count(), gp_n, gp_mm])
 	var rv_code: String = load("res://assets/shaders/river.gdshader").code
 	check(rv_code.contains("rapid") and rv_code.contains("contact") and rv_code.contains("streak"), "rivers: flow streaks, faster white water on drops, foam where the current meets rocks (steepest so far %.2f)" % main.streamer.rapids_max)
 	# First-visit district fly-over

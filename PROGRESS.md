@@ -176,7 +176,7 @@ Steps 7-11 done by 20:50; extended again:
 12. [done] Save / load round trip for the new saved fields (explored, worn_outfit, districts_seen, day state) - ~15 min
 13. [done] Guardian (boss) skins - bosses were left out of the M19 skin pass - ~30 min
 14. [done] Fly-over polish: letterbox bars, HUD hidden behind them - ~15 min
-15. Full visual QA: run the whole screenshot tour, look at every shot for regressions - ~40 min
+15. [partly] Full visual QA: the whole tour takes 3+ h on lavapipe (~4 min a shot, 51 spots), so S34 reviewed plaza, city_azure, boss, jungle x2, swamp instead. Found: `jungle_stormroot` camera pushed into the walker by a trunk (camera spring vs tree, older than S34); swamp pond still reads pale in that shot. Review the rest a few spots per session
 16. Final bench + PROGRESS / next-session pointer - ~15 min
 If a step overruns by more than 50 %, ship what works (tests green), note the rest in PROGRESS and move on.
 
@@ -254,7 +254,8 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 - [x] Building tiers textured (CC0, world-triplanar): thatch roof, weathered planks, castle brick, metal plate, blue metal plate for aethersteel (building.json `texture` / `tex_scale`); tour shot `base` (framing could be better)
 - [x] Volcanic vents: cinder cones with glowing craters and lit smoke columns in half the volcanic chunks (tour shot `vent`)
 - [x] Perf: city walk spikes fixed (grass yields to the streamer, per-patch grass colour, one chunk unload per frame) + grass patches interpolate a 7x7 terrain grid instead of probing per blade -> 0 frames over 16.7 ms, worst 15.6 ms (docs/perf.md)
-- [ ] Next ideas: god rays through jungle canopy, swamp dressing (mangrove roots, hanging moss),  water foam/caustics, imported CC0 character models if a host allows them (kenney.nl returns 403 to scripted downloads)
+- [x] Real CC0 undergrowth (S34, owner said the look is underwhelming): Poly Haven glTF fern_02 / shrub_03 / flower_empodium (`assets/models/plants`, ~1 MB each), `data/ground_plants.json` + `scripts/world/ground_plants.gd`: each glTF's variants baked into one clump mesh with runtime LODs (ImporterMesh.generate_lods), clustered beds per biome (jungle dense, swamp olive-tinted, a few in city / volcanic), two-sided with leaf backlight, no shadows, 75 m range, 1 draw per kind per chunk. 1 smoke check
+- [ ] Next ideas: god rays through jungle canopy, swamp dressing (mangrove roots, hanging moss), more Poly Haven models (rocks rock_07 / rock_09, tree_stump_01, dead_tree_trunk, shrub_04) - its trees are 0.3-7 M tris, too heavy without baking (kenney.nl returns 403 to scripted downloads)
 
 ## Session log
 - **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots (tour hero invulnerable; tweak lighting in main.gd `_build_environment`).

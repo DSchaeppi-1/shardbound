@@ -37,6 +37,7 @@ var _tex_mats: Dictionary = {}
 
 const HarvestableScript := preload("res://scripts/world/harvestable.gd")
 const DistrictProps := preload("res://scripts/world/district_props.gd")
+const GroundPlants := preload("res://scripts/world/ground_plants.gd")
 var props_placed := 0
 
 
@@ -52,6 +53,7 @@ func _ready() -> void:
 	if _ground_mat == null:
 		_ground_mat = _make_fallback_material()
 	_build_shared_meshes()
+	GroundPlants.warm()        # CC0 plant glTFs, loaded once
 	# Warm-up: decode the building / roof textures now instead of on the first city chunk.
 	for base in [PROPS_TEX + "plastered_wall_04", PROPS_TEX + "roof_tiles_14"]:
 		for suffix in ["_diff_1k.jpg", "_nor_gl_1k.jpg"]:
@@ -589,6 +591,7 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 	if biome == "jungle":
 		_light_shafts(root, ox, oz, rng)
 	props_placed += DistrictProps.build(root, key, rng, g, blocked, self)   # M19 guild dressing
+	GroundPlants.build(root, key, rng, biome, blocked, self)              # CC0 fern / reed / flower beds
 	_flush_batch(root, batch)
 
 
