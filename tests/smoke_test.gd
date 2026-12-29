@@ -2277,6 +2277,9 @@ func run(m: Node) -> void:
 		elif gp_c is StaticBody3D:
 			gp_bodies += 1
 	gp_root.free()
+	var gp_log: Mesh = main.streamer._meshes["log_ph"]
+	var gp_stump: Mesh = main.streamer._meshes["stump_ph"]
+	check(gp_log.has_meta("own_mat") and gp_stump.has_meta("own_mat") and main.streamer.RESOURCE_DEFS["fallen_log"]["yield"].has("wood"), "CC0 fallen trunks and stumps are harvestable wood in jungle / swamp chunks")
 	var gp_rock: Mesh = main.streamer._meshes["rock"]
 	check(gp_extra > 0 and gp_bodies == gp_extra and gp_rock.has_meta("own_mat") and gp_rock.get_faces().size() / 3 > 10000, "art pass: CC0 stumps / fallen trunks with colliders (%d) and scanned-stone boulders (%d tris)" % [gp_extra, gp_rock.get_faces().size() / 3])
 	check(GP.variant_count() >= 13 and GP.clump_count() == 3 and gp_n > 12 and gp_mm > 0 and gp_mm <= 3 and gp_lit, "CC0 fern / reed / flower beds load from glTF (%d variants) and cluster in a jungle chunk (%d plants, %d batches)" % [GP.variant_count(), gp_n, gp_mm])
