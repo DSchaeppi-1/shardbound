@@ -892,7 +892,9 @@
         "tail_r": 0.6,
         "leg_r": 0.72,
         "legs": 1.3,
-        "ears": 0.9
+        "ears": 0.9,
+        "antler_len": 1.1,
+        "antler_tines": 3
       }
     },
     "crane_spider": {
@@ -2024,6 +2026,418 @@
         "leg_r": 1.1,
         "stance": 1.3
       }
+    },
+    "greycoat_wolf": {
+      "name": "Greycoat Wolf",
+      "body": "quad",
+      "size": 1.05,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.55,
+          0.56,
+          0.58
+        ],
+        "marking": [
+          0.82,
+          0.8,
+          0.74
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.2,
+          0.2,
+          0.22
+        ]
+      },
+      "color": [
+        0.55,
+        0.56,
+        0.58
+      ],
+      "accent": [
+        0.2,
+        0.2,
+        0.22
+      ],
+      "fur": 0.05,
+      "hp": 180,
+      "damage": 20,
+      "speed": 10.5,
+      "torpor": 160,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 80,
+      "harvest": {
+        "raw_meat": 4,
+        "hide": 3
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "wolf",
+        "len": 1.0,
+        "girth": 0.72,
+        "chest": 1.15,
+        "haunch": 0.85,
+        "neck": 0.7,
+        "neck_up": 0.55,
+        "head": 0.9,
+        "snout": 1.35,
+        "snout_r": 0.8,
+        "tail": 1.1,
+        "tail_r": 1.25,
+        "leg_r": 0.85,
+        "legs": 1.15,
+        "ears": 1.0
+      },
+      "note": "They follow the herds between districts and belong to none."
+    },
+    "ridge_bear": {
+      "name": "Ridge Bear",
+      "body": "quad",
+      "size": 2.0,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.32,
+          0.22,
+          0.15
+        ],
+        "marking": [
+          0.55,
+          0.47,
+          0.38
+        ],
+        "coverage": 0.25,
+        "accent": [
+          0.15,
+          0.12,
+          0.1
+        ]
+      },
+      "color": [
+        0.32,
+        0.22,
+        0.15
+      ],
+      "accent": [
+        0.15,
+        0.12,
+        0.1
+      ],
+      "fur": 0.07,
+      "hp": 620,
+      "damage": 42,
+      "speed": 8.0,
+      "torpor": 480,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 320,
+      "harvest": {
+        "raw_meat": 8,
+        "hide": 6,
+        "prime_meat": 1
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "bear",
+        "len": 0.95,
+        "girth": 1.3,
+        "chest": 1.2,
+        "hump": 1.1,
+        "haunch": 1.0,
+        "neck": 0.35,
+        "neck_up": 0.45,
+        "head": 1.1,
+        "snout": 0.85,
+        "snout_r": 1.1,
+        "tail": 0.12,
+        "leg_r": 1.6,
+        "legs": 0.95,
+        "ears": 0.55
+      },
+      "note": "It owns whatever ridge it is standing on."
+    },
+    "highland_elk": {
+      "name": "Highland Elk",
+      "body": "quad",
+      "size": 2.0,
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.46,
+          0.32,
+          0.2
+        ],
+        "marking": [
+          0.3,
+          0.2,
+          0.12
+        ],
+        "coverage": 0.2,
+        "accent": [
+          0.82,
+          0.74,
+          0.6
+        ]
+      },
+      "color": [
+        0.46,
+        0.32,
+        0.2
+      ],
+      "accent": [
+        0.82,
+        0.74,
+        0.6
+      ],
+      "fur": 0.04,
+      "hp": 420,
+      "damage": 26,
+      "speed": 10.0,
+      "torpor": 340,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 280,
+      "harvest": {
+        "raw_meat": 7,
+        "hide": 5
+      },
+      "extras": [
+        "antlers",
+        "mane"
+      ],
+      "shape": {
+        "_reads": "elk",
+        "len": 1.05,
+        "girth": 0.85,
+        "chest": 1.2,
+        "neck": 1.15,
+        "neck_up": 0.95,
+        "head": 0.95,
+        "snout": 1.3,
+        "snout_r": 0.85,
+        "tail": 0.15,
+        "leg_r": 0.85,
+        "legs": 1.35,
+        "ears": 0.9,
+        "antler_len": 1.5,
+        "antler_tines": 4,
+        "horn_r": 1.2
+      },
+      "note": "The oldest bulls remember the roads before the districts."
+    },
+    "bristle_boar": {
+      "name": "Bristle Boar",
+      "body": "quad",
+      "size": 1.1,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.22,
+          0.17,
+          0.14
+        ],
+        "marking": [
+          0.38,
+          0.3,
+          0.24
+        ],
+        "coverage": 0.4,
+        "accent": [
+          0.1,
+          0.08,
+          0.07
+        ]
+      },
+      "color": [
+        0.22,
+        0.17,
+        0.14
+      ],
+      "accent": [
+        0.1,
+        0.08,
+        0.07
+      ],
+      "fur": 0.04,
+      "hp": 240,
+      "damage": 24,
+      "speed": 9.0,
+      "torpor": 200,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 90,
+      "harvest": {
+        "raw_meat": 5,
+        "hide": 3,
+        "prime_meat": 1
+      },
+      "extras": [
+        "tusks",
+        "mane"
+      ],
+      "shape": {
+        "_reads": "wild boar",
+        "len": 0.9,
+        "girth": 1.1,
+        "chest": 1.3,
+        "haunch": 0.85,
+        "hump": 0.6,
+        "neck": 0.25,
+        "neck_up": 0.25,
+        "head": 1.1,
+        "snout": 1.2,
+        "snout_r": 1.1,
+        "tail": 0.25,
+        "tail_r": 0.4,
+        "leg_r": 0.95,
+        "legs": 0.75,
+        "ears": 0.7,
+        "horn_len": 0.8,
+        "horn_r": 0.9
+      },
+      "note": "Ugly, fast, and delicious."
+    },
+    "dire_lynx": {
+      "name": "Dire Lynx",
+      "body": "quad",
+      "size": 1.25,
+      "skin": {
+        "pattern": "rosettes",
+        "base": [
+          0.72,
+          0.56,
+          0.36
+        ],
+        "marking": [
+          0.2,
+          0.15,
+          0.1
+        ],
+        "coverage": 0.35,
+        "accent": [
+          0.95,
+          0.92,
+          0.85
+        ]
+      },
+      "color": [
+        0.72,
+        0.56,
+        0.36
+      ],
+      "accent": [
+        0.95,
+        0.92,
+        0.85
+      ],
+      "fur": 0.05,
+      "hp": 230,
+      "damage": 30,
+      "speed": 11.0,
+      "torpor": 190,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 90,
+      "harvest": {
+        "raw_meat": 4,
+        "hide": 4
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "lynx",
+        "len": 0.85,
+        "girth": 0.85,
+        "chest": 1.1,
+        "haunch": 1.05,
+        "neck": 0.45,
+        "neck_up": 0.6,
+        "head": 1.2,
+        "snout": 0.55,
+        "snout_r": 1.2,
+        "tail": 0.25,
+        "tail_r": 0.8,
+        "leg_r": 1.15,
+        "legs": 1.15,
+        "ears": 1.2
+      },
+      "note": "You see the ear tufts last."
+    },
+    "thornback_hog": {
+      "name": "Thornback Hedgehog",
+      "body": "quad",
+      "size": 1.0,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.86,
+          0.78,
+          0.64
+        ],
+        "marking": [
+          0.5,
+          0.38,
+          0.26
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.36,
+          0.26,
+          0.18
+        ]
+      },
+      "color": [
+        0.86,
+        0.78,
+        0.64
+      ],
+      "accent": [
+        0.36,
+        0.26,
+        0.18
+      ],
+      "hp": 200,
+      "damage": 16,
+      "speed": 6.0,
+      "torpor": 200,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 60,
+      "harvest": {
+        "raw_meat": 3,
+        "thorn": 5
+      },
+      "extras": [
+        "spine_dome"
+      ],
+      "shape": {
+        "_reads": "giant hedgehog",
+        "len": 0.8,
+        "girth": 1.2,
+        "hump": 0.9,
+        "neck": 0.0,
+        "head": 0.95,
+        "snout": 0.75,
+        "snout_r": 0.7,
+        "tail": 0.0,
+        "leg_r": 0.8,
+        "legs": 0.5,
+        "ears": 0.5
+      },
+      "note": "Pick it up exactly once."
     }
   },
   "bosses": {
@@ -2901,6 +3315,26 @@
         "leg_r": 1.2,
         "ears": 0.6
       }
+    }
+  },
+  "pools": {
+    "_doc": "M21: share of spawns drawn from these instead of the district list. chance by day, night_chance at night (docs/BESTIARY.md homes).",
+    "wilds": {
+      "chance": 0.18,
+      "night_chance": 0.15,
+      "ids": [
+        "greycoat_wolf",
+        "ridge_bear",
+        "highland_elk",
+        "bristle_boar",
+        "dire_lynx",
+        "thornback_hog"
+      ]
+    },
+    "glassfallen": {
+      "chance": 0.0,
+      "night_chance": 0.25,
+      "ids": []
     }
   }
 }

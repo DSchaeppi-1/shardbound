@@ -66,6 +66,11 @@ static func fill(hud: Node, body: Control, sel: String) -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(380, 0)
 		page.add_child(l)
+	if d.has("note"):   # M21 field note (docs/BESTIARY.md)
+		var fn: Label = hud._label("\"%s\"" % str(d["note"]), 14, Color(0.85, 0.8, 0.68))
+		fn.autowrap_mode = TextServer.AUTOWRAP_WORD
+		fn.custom_minimum_size = Vector2(380, 0)
+		page.add_child(fn)
 
 
 ## A small 3D stage: the species' body (skin, fur, extras) on a turntable.

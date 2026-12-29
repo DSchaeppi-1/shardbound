@@ -14,6 +14,7 @@ const ARENA_BLEND := 30.0      # terrain eases back to normal over this width
 
 var guilds: Array = []
 var species: Dictionary = {}
+var creature_pools: Dictionary = {}    # M21: creatures.json "pools" (wilds, glassfallen)
 var bosses: Dictionary = {}
 var items: Dictionary = {}
 var recipes: Array = []
@@ -50,6 +51,7 @@ func _ready() -> void:
 	var c := _load("creatures.json")
 	species = c.get("species", {})
 	bosses = c.get("bosses", {})
+	creature_pools = c.get("pools", {})
 	items = _load("items.json").get("items", {})
 	recipes = _load("recipes.json").get("recipes", [])
 	building = _load("building.json")
