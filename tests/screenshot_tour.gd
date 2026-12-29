@@ -1536,6 +1536,16 @@ func _village_shots(out_dir: String, only: String) -> void:
 		if over:
 			eye = mid * 0.62 + Vector3(0, 34, 0)
 			c = mid * 1.15
+		if want.has("village_people"):          # its residents too: shops at ten, yards at a quarter to five
+			main.time_of_day = (16.75 if p["type"] == "yard" else 10.1) / 24.0
+			main.player.visible = false
+			main.player.global_position = Vector3(c.x, c.y + 6.0, c.z)
+			for i in 70:
+				main.town_life.tick(0.13)
+			var near: Array = main.town_life.people.values().filter(func(q: Node3D) -> bool: return q.out_now and q.global_position.distance_to(c) < 13.0)
+			eye = c.lerp(eye, 0.7)
+			c.y -= 1.2
+			print("near ", p["id"], ": ", near.map(func(q: Node3D) -> String: return str(q.name)))
 		cam.global_position = eye
 		cam.look_at(c)
 		# Draw only the frames that count: software rendering takes about a second each.

@@ -1,0 +1,3212 @@
+{
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
+	"guild": "cinderhorde",
+	"centre": [
+		157,
+		51
+	],
+	"places": {
+		"drum": {
+			"name": "The Quiet Drum",
+			"x": 187.5,
+			"z": 80.5,
+			"door": [
+				181.5,
+				80.5
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"vent": {
+			"name": "Left of the vent",
+			"x": 171.1,
+			"z": 41.6,
+			"ring": 1.9
+		},
+		"kitchen": {
+			"name": "The Vent Kitchen",
+			"x": 144.2,
+			"z": 65.6,
+			"door": [
+				144.2,
+				60.6
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"tents": {
+			"name": "The Ring of Tents",
+			"x": 152.4,
+			"z": 28.1,
+			"door": [
+				152.4,
+				33.1
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"stone": {
+			"name": "The Cooling Stone",
+			"x": 110.6,
+			"z": 72.4,
+			"door": [
+				115.1,
+				72.4
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"bells": {
+			"name": "The Bell Mouth",
+			"x": 156.9,
+			"z": 72.9,
+			"door": [
+				156.9,
+				68.9
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"box": {
+			"name": "The Ammo Box",
+			"x": 160.0,
+			"z": 13.1,
+			"door": [
+				160.0,
+				16.1
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"anvil": {
+			"name": "The Patient Anvil",
+			"x": 168.9,
+			"z": 82.8,
+			"door": [
+				168.9,
+				78.8
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"bolt": {
+			"name": "The Grey Bolt",
+			"x": 124.6,
+			"z": 40.5,
+			"door": [
+				129.1,
+				40.5
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"tower": {
+			"name": "Tower One",
+			"x": 144.8,
+			"z": 96.5,
+			"door": [
+				144.8,
+				92.5
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"hush": {
+			"name": "The Hush School",
+			"x": 128.5,
+			"z": 69.7,
+			"door": [
+				133.0,
+				69.7
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"yevat": {
+			"name": "Yeva's tent",
+			"x": 195.3,
+			"z": 55.5,
+			"door": [
+				192.3,
+				55.5
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"crook": {
+			"name": "The Crook tent",
+			"x": 145.0,
+			"z": 15.2,
+			"door": [
+				145.0,
+				19.2
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"low": {
+			"name": "Low Tent",
+			"x": 132.3,
+			"z": 27.5,
+			"door": [
+				136.8,
+				27.5
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"hoop": {
+			"name": "Hoop Tent",
+			"x": 139.5,
+			"z": 80.2,
+			"door": [
+				139.5,
+				76.2
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"ridgehut": {
+			"name": "Ridge hut",
+			"x": 174.8,
+			"z": 98.7,
+			"door": [
+				174.8,
+				94.7
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"herders": {
+			"name": "Herders' tent",
+			"x": 188.1,
+			"z": 95.3,
+			"door": [
+				188.1,
+				91.3
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"pools": {
+			"name": "The Warm Pools",
+			"x": 123.2,
+			"z": 55.6,
+			"ring": 4.7
+		},
+		"flats": {
+			"name": "The ash flats",
+			"x": 256.8,
+			"z": 83.4
+		}
+	},
+	"paths": {
+		"anvil>flats": [
+			[
+				168.9,
+				77.2
+			],
+			[
+				180.5,
+				74.5
+			],
+			[
+				194.5,
+				74.5
+			],
+			[
+				256.0,
+				84.0
+			]
+		],
+		"anvil>herders": [
+			[
+				168.9,
+				77.2
+			],
+			[
+				176.0,
+				78.0
+			],
+			[
+				180.5,
+				86.5
+			],
+			[
+				188.1,
+				89.7
+			]
+		],
+		"bells>hoop": [
+			[
+				156.9,
+				67.3
+			],
+			[
+				151.4,
+				67.9
+			],
+			[
+				151.2,
+				71.6
+			],
+			[
+				139.5,
+				74.6
+			]
+		],
+		"bells>pools": [
+			[
+				156.9,
+				67.3
+			],
+			[
+				151.2,
+				59.6
+			],
+			[
+				130.0,
+				56.0
+			]
+		],
+		"bells>vent": [
+			[
+				156.9,
+				67.3
+			],
+			[
+				164.0,
+				42.0
+			]
+		],
+		"bolt>crook": [
+			[
+				130.7,
+				40.5
+			],
+			[
+				138.0,
+				32.0
+			],
+			[
+				145.0,
+				20.8
+			]
+		],
+		"bolt>flats": [
+			[
+				130.7,
+				40.5
+			],
+			[
+				256.0,
+				84.0
+			]
+		],
+		"bolt>hoop": [
+			[
+				130.7,
+				40.5
+			],
+			[
+				137.2,
+				71.6
+			],
+			[
+				139.5,
+				74.6
+			]
+		],
+		"bolt>pools": [
+			[
+				130.7,
+				40.5
+			],
+			[
+				130.0,
+				56.0
+			]
+		],
+		"bolt>ridgehut": [
+			[
+				130.7,
+				40.5
+			],
+			[
+				137.2,
+				71.6
+			],
+			[
+				150.0,
+				78.0
+			],
+			[
+				164.0,
+				88.0
+			],
+			[
+				174.8,
+				93.1
+			]
+		],
+		"bolt>tower": [
+			[
+				130.7,
+				40.5
+			],
+			[
+				134.0,
+				64.7
+			],
+			[
+				134.0,
+				86.0
+			],
+			[
+				144.8,
+				90.9
+			]
+		],
+		"box>hush": [
+			[
+				160.0,
+				17.7
+			],
+			[
+				159.4,
+				34.1
+			],
+			[
+				156.0,
+				38.0
+			],
+			[
+				137.2,
+				59.6
+			],
+			[
+				134.6,
+				69.7
+			]
+		],
+		"box>tower": [
+			[
+				160.0,
+				17.7
+			],
+			[
+				159.4,
+				34.1
+			],
+			[
+				151.4,
+				67.9
+			],
+			[
+				151.2,
+				71.6
+			],
+			[
+				144.8,
+				90.9
+			]
+		],
+		"box>vent": [
+			[
+				160.0,
+				17.7
+			],
+			[
+				164.0,
+				42.0
+			]
+		],
+		"drum>anvil": [
+			[
+				179.9,
+				80.5
+			],
+			[
+				174.4,
+				77.8
+			],
+			[
+				168.9,
+				77.2
+			]
+		],
+		"drum>bells": [
+			[
+				179.9,
+				80.5
+			],
+			[
+				162.0,
+				68.0
+			],
+			[
+				156.9,
+				67.3
+			]
+		],
+		"drum>flats": [
+			[
+				179.9,
+				80.5
+			],
+			[
+				180.5,
+				86.5
+			],
+			[
+				194.5,
+				86.5
+			],
+			[
+				256.0,
+				84.0
+			]
+		],
+		"drum>hush": [
+			[
+				179.9,
+				80.5
+			],
+			[
+				174.4,
+				77.8
+			],
+			[
+				150.0,
+				78.0
+			],
+			[
+				137.2,
+				71.6
+			],
+			[
+				134.6,
+				69.7
+			]
+		],
+		"drum>ridgehut": [
+			[
+				179.9,
+				80.5
+			],
+			[
+				174.8,
+				93.1
+			]
+		],
+		"drum>vent": [
+			[
+				179.9,
+				80.5
+			],
+			[
+				164.0,
+				46.0
+			],
+			[
+				164.0,
+				42.0
+			]
+		],
+		"drum>yevat": [
+			[
+				179.9,
+				80.5
+			],
+			[
+				180.5,
+				74.5
+			],
+			[
+				190.7,
+				55.5
+			]
+		],
+		"herders>flats": [
+			[
+				188.1,
+				89.7
+			],
+			[
+				256.0,
+				84.0
+			]
+		],
+		"hoop>pools": [
+			[
+				139.5,
+				74.6
+			],
+			[
+				137.2,
+				71.6
+			],
+			[
+				130.0,
+				56.0
+			]
+		],
+		"hush>flats": [
+			[
+				134.6,
+				69.7
+			],
+			[
+				137.2,
+				71.6
+			],
+			[
+				152.0,
+				78.0
+			],
+			[
+				176.0,
+				78.0
+			],
+			[
+				180.5,
+				74.5
+			],
+			[
+				194.5,
+				74.5
+			],
+			[
+				256.0,
+				84.0
+			]
+		],
+		"hush>hoop": [
+			[
+				134.6,
+				69.7
+			],
+			[
+				139.5,
+				74.6
+			]
+		],
+		"hush>low": [
+			[
+				134.6,
+				69.7
+			],
+			[
+				138.4,
+				27.5
+			]
+		],
+		"hush>pools": [
+			[
+				134.6,
+				69.7
+			],
+			[
+				134.0,
+				64.7
+			],
+			[
+				130.0,
+				56.0
+			]
+		],
+		"kitchen>anvil": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				151.2,
+				59.6
+			],
+			[
+				158.0,
+				62.0
+			],
+			[
+				168.9,
+				77.2
+			]
+		],
+		"kitchen>bells": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				151.2,
+				59.6
+			],
+			[
+				156.9,
+				67.3
+			]
+		],
+		"kitchen>bolt": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				130.7,
+				40.5
+			]
+		],
+		"kitchen>box": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				159.4,
+				34.1
+			],
+			[
+				160.0,
+				17.7
+			]
+		],
+		"kitchen>crook": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				145.0,
+				20.8
+			]
+		],
+		"kitchen>flats": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				151.2,
+				59.6
+			],
+			[
+				254.0,
+				82.0
+			],
+			[
+				256.0,
+				84.0
+			]
+		],
+		"kitchen>hoop": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				137.2,
+				59.6
+			],
+			[
+				137.2,
+				71.6
+			],
+			[
+				139.5,
+				74.6
+			]
+		],
+		"kitchen>hush": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				137.2,
+				59.6
+			],
+			[
+				134.6,
+				69.7
+			]
+		],
+		"kitchen>low": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				138.4,
+				27.5
+			]
+		],
+		"kitchen>pools": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				130.0,
+				56.0
+			]
+		],
+		"kitchen>stone": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				137.2,
+				59.6
+			],
+			[
+				122.0,
+				64.0
+			],
+			[
+				116.7,
+				72.4
+			]
+		],
+		"kitchen>tents": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				152.4,
+				34.7
+			]
+		],
+		"kitchen>tower": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				151.2,
+				59.6
+			],
+			[
+				151.2,
+				71.6
+			],
+			[
+				144.8,
+				90.9
+			]
+		],
+		"kitchen>vent": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				164.0,
+				42.0
+			]
+		],
+		"kitchen>yevat": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				190.7,
+				55.5
+			]
+		],
+		"low>flats": [
+			[
+				138.4,
+				27.5
+			],
+			[
+				145.4,
+				34.1
+			],
+			[
+				172.0,
+				52.0
+			],
+			[
+				192.0,
+				62.0
+			],
+			[
+				256.0,
+				84.0
+			]
+		],
+		"low>pools": [
+			[
+				138.4,
+				27.5
+			],
+			[
+				134.0,
+				52.0
+			],
+			[
+				130.0,
+				56.0
+			]
+		],
+		"ridgehut>pools": [
+			[
+				174.8,
+				93.1
+			],
+			[
+				163.4,
+				87.8
+			],
+			[
+				144.0,
+				74.0
+			],
+			[
+				137.2,
+				71.6
+			],
+			[
+				130.0,
+				56.0
+			]
+		],
+		"stone>herders": [
+			[
+				116.7,
+				72.4
+			],
+			[
+				134.0,
+				85.2
+			],
+			[
+				136.0,
+				86.0
+			],
+			[
+				188.1,
+				89.7
+			]
+		],
+		"stone>pools": [
+			[
+				116.7,
+				72.4
+			],
+			[
+				124.0,
+				64.0
+			],
+			[
+				130.0,
+				56.0
+			]
+		],
+		"tents>bells": [
+			[
+				152.4,
+				34.7
+			],
+			[
+				156.9,
+				67.3
+			]
+		],
+		"tents>bolt": [
+			[
+				152.4,
+				34.7
+			],
+			[
+				130.7,
+				40.5
+			]
+		],
+		"tents>box": [
+			[
+				152.4,
+				34.7
+			],
+			[
+				159.4,
+				34.1
+			],
+			[
+				160.0,
+				17.7
+			]
+		],
+		"tents>crook": [
+			[
+				152.4,
+				34.7
+			],
+			[
+				145.4,
+				34.1
+			],
+			[
+				145.0,
+				20.8
+			]
+		],
+		"tents>flats": [
+			[
+				152.4,
+				34.7
+			],
+			[
+				196.0,
+				38.0
+			],
+			[
+				256.0,
+				84.0
+			]
+		],
+		"tents>hoop": [
+			[
+				152.4,
+				34.7
+			],
+			[
+				137.2,
+				59.6
+			],
+			[
+				137.2,
+				71.6
+			],
+			[
+				139.5,
+				74.6
+			]
+		],
+		"tents>hush": [
+			[
+				152.4,
+				34.7
+			],
+			[
+				137.2,
+				59.6
+			],
+			[
+				134.6,
+				69.7
+			]
+		],
+		"tents>pools": [
+			[
+				152.4,
+				34.7
+			],
+			[
+				130.0,
+				56.0
+			]
+		],
+		"tents>stone": [
+			[
+				152.4,
+				34.7
+			],
+			[
+				130.0,
+				62.0
+			],
+			[
+				122.0,
+				64.0
+			],
+			[
+				116.7,
+				72.4
+			]
+		],
+		"tents>vent": [
+			[
+				152.4,
+				34.7
+			],
+			[
+				164.0,
+				42.0
+			]
+		],
+		"tower>hush": [
+			[
+				144.8,
+				90.9
+			],
+			[
+				134.0,
+				86.0
+			],
+			[
+				134.0,
+				75.2
+			],
+			[
+				134.6,
+				69.7
+			]
+		],
+		"tower>pools": [
+			[
+				144.8,
+				90.9
+			],
+			[
+				134.0,
+				86.0
+			],
+			[
+				134.0,
+				60.0
+			],
+			[
+				130.0,
+				56.0
+			]
+		],
+		"tower>ridgehut": [
+			[
+				144.8,
+				90.9
+			],
+			[
+				174.8,
+				93.1
+			]
+		],
+		"tower>vent": [
+			[
+				144.8,
+				90.9
+			],
+			[
+				151.2,
+				71.6
+			],
+			[
+				151.4,
+				67.9
+			],
+			[
+				158.0,
+				48.0
+			],
+			[
+				164.0,
+				42.0
+			]
+		],
+		"vent>pools": [
+			[
+				164.0,
+				42.0
+			],
+			[
+				130.0,
+				56.0
+			]
+		]
+	},
+	"people": [
+		{
+			"npc": 53,
+			"id": "yeva_coll",
+			"name": "Yeva Coll",
+			"job": "Third drum, retired",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#e6e2dc",
+				"tunic": "#5a4038",
+				"pants": "#3f3230"
+			},
+			"home": "yevat",
+			"lines": [
+				"Come here, let me look at you. Too thin. Too quiet. Have you eaten? Have you shouted?",
+				"Slag tortoises eat ore. Feed one and sit by it. They're warm, and the lava's cooler wherever they've slept.",
+				"Dov kept time like a heartbeat. I still come in late on the third beat, because he always waited for me.",
+				"Dove waits for me on the third beat. Nobody told her to. Dov did it for seven years, and he was the only one who ever had.",
+				"You've met Nan, from the yard? I like her. We argued for an hour about how to cut a loaf. We both do it the wrong way. The same wrong way.",
+				"Halvard's been trying to tell me something since the spring. He gets as far as 'Korrun looked round', and then he has to blow his nose.",
+				"Somebody taught me all of it once. I had my hands in warm water, and she was drying the plates. Only I never had a mother to do that, did I? It says so on the paper."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 399,
+					"from": "yevat",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "teach",
+					"place": "vent",
+					"leave": 528,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 708,
+					"from": "vent",
+					"lane": 0.4
+				},
+				{
+					"at": 810,
+					"act": "teach",
+					"place": "vent",
+					"leave": 798,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "drum",
+					"leave": 1001,
+					"from": "vent",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "yevat",
+					"leave": 1128,
+					"from": "drum",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "yevat"
+				}
+			]
+		},
+		{
+			"npc": 54,
+			"id": "bero_crook",
+			"name": "Bero Crook",
+			"job": "Ember-cook",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#9a9a9a",
+				"tunic": "#6d6460",
+				"pants": "#23201f"
+			},
+			"home": "crook",
+			"lines": [
+				"SIT! ...Sorry. Sit. The soup's listening.",
+				"A campfire's all you need. Meat, wood, patience. A kibble mill wants cooked meat, five berries and five fiber, and then your beasts will love you more than their mothers.",
+				"I stole her sheep and I brought them back. Forty times. She says that she knew by the third. She let me do forty.",
+				"My brother Magnus says that he'll CARRY me. ...He'll carry me. Like a sack. In front of my own daughter's trams!",
+				"Mina's man makes rope. I asked him what he could do for her. 'Hold on,' he said. Best answer I ever heard, and I didn't tell him so.",
+				"Nessa wore that mask for a year. I put one on a pancake, and she laughed. Now she's making me a brave one. With a moustache. I'll have to go up, won't I?",
+				"She's building it all the way out here. For me. And I look at a stepladder and my knees go. What sort of father... don't tell her. Come up with me? Just to the first landing."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "cook",
+					"place": "kitchen",
+					"leave": 286,
+					"from": "crook",
+					"lane": 0.8
+				},
+				{
+					"at": 900,
+					"act": "rest",
+					"place": "pools",
+					"leave": 895,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "cook",
+					"place": "kitchen",
+					"leave": 955,
+					"from": "pools",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "crook",
+					"leave": 1186,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "crook"
+				}
+			],
+			"keeps": "kitchen"
+		},
+		{
+			"npc": 55,
+			"id": "juna_crook",
+			"name": "Juna Crook",
+			"job": "Innkeeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#a33a22",
+				"pants": "#3f3230"
+			},
+			"home": "tents",
+			"lines": [
+				"Voices down past the rope. It isn't a rule. You'll just feel silly if you don't.",
+				"The ground hums before it moves. If the birds go, you go. Your walls will keep out a beast, but not the mountain.",
+				"Mam's people are Wardens. She used to stand us in a ring at bedtime and count us. She still does. We're both over thirty-five.",
+				"Katla taught my Zeb, and she knows what I asked her. She wrote 'sings with feeling'. I've read that card more than he has.",
+				"Tarn proposed by handing me a knife, handle first. I knew what he meant. He's never handed anyone else the handle.",
+				"Embla sleeps here after nights. She talks in her sleep. She says, 'Your turn, Grandad.' I keep the next tent empty.",
+				"He isn't flat. He was four, and he sang in the bath, and the kettle stopped. The whole camp went still. I told him he was flat, and I've told him so every year since."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "tents"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 710,
+					"from": "tents",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "tents",
+					"leave": 770,
+					"from": "kitchen",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "shop",
+					"place": "bolt",
+					"leave": 952,
+					"from": "tents",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "work",
+					"place": "tents",
+					"leave": 1012,
+					"from": "bolt",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "tents"
+				}
+			],
+			"keeps": "tents"
+		},
+		{
+			"npc": 56,
+			"id": "tarn_coll",
+			"name": "Tarn Coll",
+			"job": "Weaponsmith",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#b77a53",
+				"hair": "#6b4a2a",
+				"tunic": "#5a4038",
+				"pants": "#2e2624"
+			},
+			"home": "tents",
+			"lines": [
+				"*He looks at your weapon, winces, and holds out his hand for it.*",
+				"Aethersteel is two ingots and three aether shards at a forge. You'll need to have beaten a guardian first. It knows if you haven't.",
+				"Kesh got the voice. Sorrel got the ear. I got the hammer. It's a fair split.",
+				"Torben. *He thinks for some time.* Talks too much. *He's nearly smiling.*",
+				"If you're going by the grove, there's a parcel. It's for no one. She knows it's for no one.",
+				"Dove. Named her for Dad. She keeps time with a spoon. Same as his. I had to put the hammer down.",
+				"She always answers inside the month. It's been three. Take this. If she won't have it, look at her hands. She stops when they hurt."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "tents"
+				},
+				{
+					"at": 420,
+					"act": "work",
+					"place": "stone",
+					"leave": 401,
+					"from": "tents",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 769,
+					"from": "stone",
+					"lane": -0.4
+				},
+				{
+					"at": 840,
+					"act": "work",
+					"place": "stone",
+					"leave": 829,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "tents",
+					"leave": 1121,
+					"from": "stone",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "tents"
+				}
+			],
+			"keeps": "stone"
+		},
+		{
+			"npc": 57,
+			"id": "ash_coll",
+			"name": "Ash Coll",
+			"job": "Magic shop, the low songs",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d1a384",
+				"hair": "#2c2c3a",
+				"tunic": "#a33a22",
+				"pants": "#5a4038"
+			},
+			"home": "bells",
+			"lines": [
+				"Don't hum. Everybody hums. That's a third too high, and now I'll have it in my head all day.",
+				"Low Note staggers a crowd and buys you a breath. We'll teach it at ten standing. Use the breath.",
+				"Dad's teaching me to be quiet. I'm teaching him to read music. We're both terrible.",
+				"Anders is making me a drum that sounds like someone arriving. He says the trouble's in the hinge. He's right. It's a door. Of course it's a door.",
+				"There's a tree with a hole in it, on the border. I'm not saying anything about it. I'm just saying there's a tree.",
+				"Smidge has got one shout in her that'd take the top off the mountain. I've written her a rest that's nine bars long. She counts it like a miser.",
+				"It doesn't end, have you noticed? It says that someone's coming, and then it stops. Fifty years we've been singing 'someone's coming'. What if we sang that they'd got here?"
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 474,
+					"from": "bells",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "bells",
+					"leave": 534,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 774,
+					"from": "bells",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "work",
+					"place": "bells",
+					"leave": 834,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "drum",
+					"leave": 1130,
+					"from": "bells",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "rest",
+					"place": "bells",
+					"leave": 1250,
+					"from": "drum",
+					"lane": 0
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "bells"
+				}
+			],
+			"keeps": "bells"
+		},
+		{
+			"npc": 58,
+			"id": "zeb_crook",
+			"name": "Zeb Crook",
+			"job": "Card stall",
+			"size": 0.98,
+			"look": {
+				"model": "character-medium",
+				"skin": "#af724c",
+				"hair": "#6b4a2a",
+				"tunic": "#5a4038",
+				"pants": "#3f3230"
+			},
+			"home": "tents",
+			"lines": [
+				"Hel-LO. Hello. I sell cards. They're very fierce ones.",
+				"A guardian's armor breaks if you keep hitting it. Then it's stunned, for a second or so. That's when you do everything you've got.",
+				"Granny Yeva says I've Grandad Dov's hands. I've been drumming on things. Mum's hidden the pans.",
+				"Korri says that it's her grandad singing back to me. She says that he's always early. He is! He is always early. How did she know?",
+				"I'm flat. Mum told me. It's all right. I just like the way it feels in my chest.",
+				"Grit can ride a rhino. I sold her a card, and she said, 'That's not how their ears go.' I've redrawn it eleven times. For accuracy.",
+				"I sing down the tube, and something sings back a bit lower, and it waits for me. It holds the note till I've got it. Teachers do that. Is it a teacher?"
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "tents"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "box",
+					"leave": 532,
+					"from": "tents",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 704,
+					"from": "box",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "box",
+					"leave": 764,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "sing",
+					"place": "vent",
+					"leave": 1071,
+					"from": "box",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "tents",
+					"leave": 1195,
+					"from": "vent",
+					"lane": 0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "tents"
+				}
+			],
+			"keeps": "box"
+		},
+		{
+			"npc": 59,
+			"id": "marta_gault",
+			"name": "Marta Gault",
+			"job": "Armorer in slag and drumhide",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#b5452a",
+				"tunic": "#6d6460",
+				"pants": "#2e2624"
+			},
+			"home": "drum",
+			"lines": [
+				"Mind the dog. And the other dog. That one's not a dog, that's a cushion. No, it's a dog.",
+				"When a baby wants attention, press E and give it some. Do it every time. A well-loved one grows up nearly a third stronger.",
+				"I came to cure a cough. There was this enormous man, whispering to a dragon that it was being very brave.",
+				"Grit followed three hounds for eleven days, and slept with her boots on for a month. And Solveig's rhinos lie down round the crater when he's bad. They're better at it than we are. They just lie down next to it.",
+				"Hugo sends me eggs packed in my own old jumpers. Mother knits them, I outgrow them, he posts them back full of breakfast.",
+				"Wilda showed me her sheet. Six marks. I've got the same six in my own book. I'd hoped that it was my hearing.",
+				"He clears his throat before he comes through the door, so I won't hear him do it inside. Twenty-four years married, and he thinks that I don't know what quiet sounds like."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "drum"
+				},
+				{
+					"at": 420,
+					"act": "work",
+					"place": "anvil",
+					"leave": 415,
+					"from": "drum",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 708,
+					"from": "anvil",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "anvil",
+					"leave": 768,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 1110,
+					"act": "eat",
+					"place": "drum",
+					"leave": 1105,
+					"from": "anvil",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "drum"
+				}
+			],
+			"keeps": "anvil"
+		},
+		{
+			"npc": 60,
+			"id": "petra_crook",
+			"name": "Petra Crook",
+			"job": "Feltmaker and clothier",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#e6e2dc",
+				"tunic": "#8a5a3a",
+				"pants": "#5a4038"
+			},
+			"home": "crook",
+			"lines": [
+				"One, two. Oh, sorry, love, I count people. You make three.",
+				"Berries for anything woolly. Bell ewes, rams, mosshulks. Hold your hand flat, and let it be their idea.",
+				"Bero thinks I didn't know about the sheep. I named one of them after him by the end.",
+				"Espen dyed me a grey called Hopeful. And Rolf sleeps in the offcuts. I count one, two, Rolf. It's nice to have somebody small at the end again.",
+				"Mina wrote that her Halloran wants children. I've got the felt cut. I had it cut in the spring.",
+				"Magnus came to the kitchen window and practiced lifting a barrel. It's about Bero's size. He's a kind man. He dropped it.",
+				"I nodded off on my last watch, just a moment. I left in the morning and never told Thalen. If I'd told him, he might have slept a bit himself, all these years."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "crook"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "bolt",
+					"leave": 471,
+					"from": "crook",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 711,
+					"from": "bolt",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "bolt",
+					"leave": 771,
+					"from": "kitchen",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "visit",
+					"place": "tents",
+					"leave": 1072,
+					"from": "bolt",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "crook",
+					"leave": 1193,
+					"from": "tents",
+					"lane": -0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "crook"
+				}
+			],
+			"keeps": "bolt"
+		},
+		{
+			"npc": 61,
+			"id": "osk_korrunson",
+			"name": "Osk Korrunson",
+			"job": "Keeper of the horn towers",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#9a9a9a",
+				"tunic": "#c7a07a",
+				"pants": "#3f3230"
+			},
+			"home": "tower",
+			"lines": [
+				"Hear that? No, under that. That's Dad.",
+				"The guardian altars want a sigil. Earn your guild's trust, bring twenty-five aether shards, and the envoy will make you one.",
+				"I was two. They tell me that he put me down first. He was carrying me, and he put me down, and then he went.",
+				"Hilda's tuned tower four high. She thinks that I think it's the wind. And Olli holds the door for him. It's four generations now, holding that door.",
+				"Yeva sits with me some nights. She sang beside him. She says he always came in a little early, because he was excited.",
+				"Brand won't sing, and he's right, and he's got the voice. Korri wants to send a toffee up. I said I'd ask the next person who was going.",
+				"You're going up there. I know what for. I'm not asking you not to. But say 'Osk says the sky's all right now'. He'd want to know. He was so worried about it."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "tower"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 707,
+					"from": "tower",
+					"lane": -0.4
+				},
+				{
+					"at": 810,
+					"act": "work",
+					"place": "tower",
+					"leave": 797,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "tower"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "tower"
+				}
+			],
+			"keeps": "tower"
+		},
+		{
+			"npc": 202,
+			"id": "hilda_korrunson",
+			"name": "Hilda Korrunson",
+			"job": "Horn-tuner",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#b78c71",
+				"hair": "#4a2218",
+				"tunic": "#c7a07a",
+				"pants": "#23201f"
+			},
+			"home": "tower",
+			"lines": [
+				"He'll say that he's fine. He's not fine. He's been listening to his father die for fifty years, and he takes his boots off at the door so as not to wake me.",
+				"I've tuned tower four a hair high. When the old man's tired, it carries him. Osk thinks that's the wind."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "tower"
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "tower"
+				},
+				{
+					"at": 600,
+					"act": "work",
+					"place": "tower"
+				},
+				{
+					"at": 840,
+					"act": "shop",
+					"place": "bolt",
+					"leave": 820,
+					"from": "tower",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "pools",
+					"leave": 1014,
+					"from": "bolt",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "tower",
+					"leave": 1125,
+					"from": "pools",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "tower"
+				}
+			]
+		},
+		{
+			"npc": 203,
+			"id": "brand_korrunson",
+			"name": "Brand Korrunson",
+			"job": "Horn-runner and hunter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c38a66",
+				"hair": "#4a2218",
+				"tunic": "#a33a22",
+				"pants": "#2e2624"
+			},
+			"home": "ridgehut",
+			"lines": [
+				"*He signs something, sees that you don't know it, and mouths: 'Brute. Behind the rock. Don't sneeze.'*",
+				"Even Dad wants me to sing, and Osk's never asked anybody for anything. I've seen what the mountain does with a good singer. It keeps him."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "deliver",
+					"place": "tower",
+					"leave": 229,
+					"from": "ridgehut",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 527,
+					"from": "tower",
+					"lane": 0.4
+				},
+				{
+					"at": 600,
+					"act": "hunt",
+					"place": "flats",
+					"leave": 559,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 900,
+					"act": "train",
+					"place": "drum",
+					"leave": 871,
+					"from": "flats",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "ridgehut",
+					"leave": 1074,
+					"from": "drum",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "ridgehut"
+				}
+			],
+			"keeps": "tower",
+			"side": -1
+		},
+		{
+			"npc": 204,
+			"id": "embla_korrunson",
+			"name": "Embla Korrunson",
+			"job": "Choir alto",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#bf8b69",
+				"hair": "#4a2218",
+				"tunic": "#c7a07a",
+				"pants": "#2e2624"
+			},
+			"home": "tents",
+			"lines": [
+				"I'm on nights. If I look as if I'm not listening, it's because I am.",
+				"My dad, Osk, asked what it's like, standing in Grandad's place. I said, 'Warm.' He had to go and check a horn."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "tents"
+				},
+				{
+					"at": 540,
+					"act": "sing",
+					"place": "vent",
+					"leave": 535,
+					"from": "tents",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 770,
+					"from": "vent",
+					"lane": 0.8
+				},
+				{
+					"at": 840,
+					"act": "rest",
+					"place": "tents",
+					"leave": 830,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "bells",
+					"leave": 1008,
+					"from": "tents",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "sing",
+					"place": "vent",
+					"leave": 1190,
+					"from": "bells",
+					"lane": 0.8
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "tents",
+					"leave": 1375,
+					"from": "vent",
+					"lane": 0.8
+				}
+			]
+		},
+		{
+			"npc": 205,
+			"id": "korri_korrunson",
+			"name": "Korri Korrunson",
+			"job": "Pupil",
+			"size": 0.81,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#bc8b6c",
+				"hair": "#4a2218",
+				"tunic": "#c7a07a",
+				"pants": "#23201f"
+			},
+			"home": "tower",
+			"lines": [
+				"My grandad's famous. You can hear him from here. That's him. Say hello.",
+				"Zeb says there's somebody singing back at him in the tubes. I said, 'Does he come in early?' and Zeb went all white. That's Grandad. He's always early. Dad says."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "tower"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "hush",
+					"leave": 530,
+					"from": "tower",
+					"lane": -0.6
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 714,
+					"from": "hush",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "hush",
+					"leave": 774,
+					"from": "kitchen",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "box",
+					"leave": 939,
+					"from": "hush",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "tower",
+					"leave": 1054,
+					"from": "box",
+					"lane": -0.6
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "tower"
+				}
+			]
+		},
+		{
+			"npc": 206,
+			"id": "dove_crook",
+			"name": "Dove Crook",
+			"job": "Pupil and drummer",
+			"size": 0.79,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#ae714b",
+				"hair": "#2c2c3a",
+				"tunic": "#a33a22",
+				"pants": "#2e2624"
+			},
+			"home": "tents",
+			"lines": [
+				"Third drum's the one nobody notices until it stops.",
+				"Granny Yeva always comes in late, 'cause Grandad waited for her. So I wait for her. She doesn't say anything. She just plays a bit longer."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "tents"
+				},
+				{
+					"at": 550,
+					"act": "school",
+					"place": "hush",
+					"leave": 536,
+					"from": "tents",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 714,
+					"from": "hush",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "visit",
+					"place": "vent",
+					"leave": 770,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "pools",
+					"leave": 947,
+					"from": "vent",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "tents",
+					"leave": 1069,
+					"from": "pools",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "tents"
+				}
+			]
+		},
+		{
+			"npc": 207,
+			"id": "gale_coll",
+			"name": "Gale Coll",
+			"job": "Pupil, warlord's younger",
+			"size": 0.87,
+			"look": {
+				"model": "character-medium",
+				"skin": "#cea082",
+				"hair": "#2c2c3a",
+				"tunic": "#5a4038",
+				"pants": "#3f3230"
+			},
+			"home": "drum",
+			"lines": [
+				"I can't tell you anything. I can't tell anybody anything. I've got to go and sit on a tortoise.",
+				"Dad told me about his throat. Then Mum did. Then Ash did. They all said, 'Don't worry the others.' I'm thirteen!"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "drum"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "hush",
+					"leave": 522,
+					"from": "drum",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 714,
+					"from": "hush",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "anvil",
+					"leave": 768,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "flats",
+					"leave": 988,
+					"from": "anvil",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "drum",
+					"leave": 1111,
+					"from": "flats",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "drum"
+				}
+			]
+		},
+		{
+			"npc": 208,
+			"id": "magnus_crook",
+			"name": "Magnus Crook",
+			"job": "Slag-hauler",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#9a9a9a",
+				"tunic": "#8a5a3a",
+				"pants": "#3f3230"
+			},
+			"home": "low",
+			"lines": [
+				"Mind the barrow. It's hushed, so you'll not hear it. You'll feel it, though.",
+				"He'll face a volcano with a spoon. Show him a stool and he's got a headache. I said, 'Bero, I'll carry you.' He said, 'I'm older than you.' As if that made him lighter."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "flats",
+					"leave": 253,
+					"from": "low",
+					"lane": 0.4
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 559,
+					"from": "flats",
+					"lane": 0.4
+				},
+				{
+					"at": 660,
+					"act": "work",
+					"place": "stone",
+					"leave": 649,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 900,
+					"act": "rest",
+					"place": "pools",
+					"leave": 891,
+					"from": "stone",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "low",
+					"leave": 1069,
+					"from": "pools",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "low"
+				}
+			]
+		},
+		{
+			"npc": 209,
+			"id": "wilda_crook",
+			"name": "Wilda Crook",
+			"job": "Laundress of the warm pools",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8d5a3b",
+				"hair": "#9a9a9a",
+				"tunic": "#5a4038",
+				"pants": "#2e2624"
+			},
+			"home": "low",
+			"lines": [
+				"No scrubbing. Dip, count nine, lift. If you splash, you apologize to the hill.",
+				"Six marks this month. It was two last. I've not shown Kesh the sheet. I've shown Marta, and she folded it up very small."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "pools",
+					"leave": 289,
+					"from": "low",
+					"lane": 0.8
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 535,
+					"from": "pools",
+					"lane": 0.8
+				},
+				{
+					"at": 600,
+					"act": "laundry",
+					"place": "pools",
+					"leave": 595,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 840,
+					"act": "shop",
+					"place": "bolt",
+					"leave": 834,
+					"from": "pools",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "laundry",
+					"place": "pools",
+					"leave": 954,
+					"from": "bolt",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "low",
+					"leave": 1129,
+					"from": "pools",
+					"lane": 0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "low"
+				}
+			]
+		},
+		{
+			"npc": 210,
+			"id": "anders_crook",
+			"name": "Anders Crook",
+			"job": "Drum-maker",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#b67b56",
+				"hair": "#4a2218",
+				"tunic": "#c7a07a",
+				"pants": "#2e2624"
+			},
+			"home": "hoop",
+			"lines": [
+				"Put your hand on it. That's the sound. There isn't any other bit.",
+				"Ash wants a drum that sounds like somebody arriving. I've made four that sound like somebody leaving. It's something to do with the hinge."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "bells",
+					"leave": 353,
+					"from": "hoop",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 714,
+					"from": "bells",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "bells",
+					"leave": 774,
+					"from": "kitchen",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "pools",
+					"leave": 1009,
+					"from": "bells",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "hoop",
+					"leave": 1132,
+					"from": "pools",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "hoop"
+				}
+			],
+			"keeps": "bells",
+			"side": -1
+		},
+		{
+			"npc": 211,
+			"id": "katla_crook",
+			"name": "Katla Crook",
+			"job": "Whisper-teacher",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8d5a3b",
+				"hair": "#6b4a2a",
+				"tunic": "#5a4038",
+				"pants": "#5a4038"
+			},
+			"home": "hoop",
+			"lines": [
+				"*Very quietly:* Good morning, class. That includes you.",
+				"Juna asked me never to say. So I gave the boy a card that read 'sings with feeling'. He's kept it. He thinks that it's a consolation."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "hoop"
+				},
+				{
+					"at": 540,
+					"act": "teach",
+					"place": "hush",
+					"leave": 538,
+					"from": "hoop",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 714,
+					"from": "hush",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "teach",
+					"place": "hush",
+					"leave": 774,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "pools",
+					"leave": 1015,
+					"from": "hush",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "cook",
+					"place": "hoop",
+					"leave": 1132,
+					"from": "pools",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "hoop"
+				}
+			],
+			"keeps": "hush"
+		},
+		{
+			"npc": 212,
+			"id": "smidge_crook",
+			"name": "Smidge Crook",
+			"job": "Pupil",
+			"size": 0.76,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#9b6544",
+				"hair": "#6b4a2a",
+				"tunic": "#c7a07a",
+				"pants": "#2e2624"
+			},
+			"home": "hoop",
+			"lines": [
+				"I'm not allowed to shout till I'm grown. I've got it all ready.",
+				"Osk says that if the sky ever goes funny again, he'll come and get me first. Before the horns."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "hoop"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "hush",
+					"leave": 539,
+					"from": "hoop",
+					"lane": 0,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "play",
+					"place": "pools",
+					"leave": 718,
+					"from": "hush",
+					"lane": 0,
+					"run": true
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "hush",
+					"leave": 778,
+					"from": "pools",
+					"lane": 0,
+					"run": true
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "tents",
+					"leave": 955,
+					"from": "hush",
+					"lane": 0,
+					"run": true
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "hoop",
+					"leave": 1074,
+					"from": "tents",
+					"lane": 0,
+					"run": true
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "hoop"
+				}
+			]
+		},
+		{
+			"npc": 213,
+			"id": "rolf_crook",
+			"name": "Rolf Crook",
+			"job": "Child",
+			"size": 0.67,
+			"look": {
+				"model": "character-medium",
+				"skin": "#9d6645",
+				"hair": "#6b4a2a",
+				"tunic": "#6d6460",
+				"pants": "#23201f"
+			},
+			"home": "hoop",
+			"lines": [
+				"Auntie Petra counted me. I was four.",
+				"She said that there's always one more than you think. Then she gave me the hat. It hasn't got a person yet."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "hoop"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "hush",
+					"leave": 538,
+					"from": "hoop",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 714,
+					"from": "hush",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "hoop",
+					"leave": 772,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "bolt",
+					"leave": 887,
+					"from": "hoop",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "hoop",
+					"leave": 1067,
+					"from": "bolt",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "hoop"
+				}
+			]
+		},
+		{
+			"npc": 214,
+			"id": "solveig_crook",
+			"name": "Solveig Crook",
+			"job": "Ash-rhino herder",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a26b49",
+				"hair": "#3b2416",
+				"tunic": "#5a4038",
+				"pants": "#5a4038"
+			},
+			"home": "herders",
+			"lines": [
+				"They're not stubborn. They're just finished thinking about it before you are.",
+				"Marta came out to look at a cracked horn, and sat down in the ring with them and stayed till dawn. She said that she'd dropped a needle."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "flats",
+					"leave": 276,
+					"from": "herders",
+					"lane": 0.8
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 619,
+					"from": "flats",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "tend",
+					"place": "flats",
+					"leave": 679,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "anvil",
+					"leave": 988,
+					"from": "flats",
+					"lane": 0.6
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "herders",
+					"leave": 1131,
+					"from": "anvil",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "herders"
+				}
+			]
+		},
+		{
+			"npc": 215,
+			"id": "torben_crook",
+			"name": "Torben Crook",
+			"job": "Hunter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#a33a22",
+				"pants": "#5a4038"
+			},
+			"home": "herders",
+			"lines": [
+				"*He nods at the empty stool beside him. It's a long time before he says:* Good fire.",
+				"Tarn asks how it handled. I say, 'Well.' He says, 'Good.' People think we don't get on."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "hunt",
+					"place": "flats",
+					"leave": 276,
+					"from": "herders",
+					"lane": -0.8
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 619,
+					"from": "flats",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "deliver",
+					"place": "stone",
+					"leave": 709,
+					"from": "kitchen",
+					"lane": -0.8
+				},
+				{
+					"at": 900,
+					"act": "rest",
+					"place": "herders",
+					"leave": 872,
+					"from": "stone",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "herders"
+				},
+				{
+					"at": 1140,
+					"act": "watch",
+					"place": "flats",
+					"leave": 1116,
+					"from": "herders",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "herders",
+					"leave": 1296,
+					"from": "flats",
+					"lane": -0.8
+				}
+			]
+		},
+		{
+			"npc": 216,
+			"id": "liv_korrunson",
+			"name": "Liv Korrunson",
+			"job": "Seamstress and mother",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#8a3a1c",
+				"tunic": "#6d6460",
+				"pants": "#3f3230"
+			},
+			"home": "ridgehut",
+			"lines": [
+				"Hold still. If it's snug, you'll whisper without thinking.",
+				"Kesh's wrap is worn through just here, under the jaw. That's not from singing. That's from holding on."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "cook",
+					"place": "ridgehut"
+				},
+				{
+					"at": 480,
+					"act": "laundry",
+					"place": "pools",
+					"leave": 459,
+					"from": "ridgehut",
+					"lane": -0.4
+				},
+				{
+					"at": 660,
+					"act": "shop",
+					"place": "bolt",
+					"leave": 654,
+					"from": "pools",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 771,
+					"from": "bolt",
+					"lane": -0.4
+				},
+				{
+					"at": 840,
+					"act": "shop",
+					"place": "bells",
+					"leave": 834,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "shop",
+					"place": "kitchen",
+					"leave": 954,
+					"from": "bells",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "tower",
+					"leave": 1007,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 1110,
+					"act": "eat",
+					"place": "ridgehut",
+					"leave": 1099,
+					"from": "tower",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "ridgehut"
+				}
+			]
+		},
+		{
+			"npc": 217,
+			"id": "olli_korrunson",
+			"name": "Olli Korrunson",
+			"job": "Child",
+			"size": 0.64,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c68a63",
+				"hair": "#8a3a1c",
+				"tunic": "#8a5a3a",
+				"pants": "#3f3230"
+			},
+			"home": "ridgehut",
+			"lines": [
+				"Night night, Great-Grandad. ...He did a low one. That means night night.",
+				"Grandpa Osk lets me hold the wind door. It's a very important door. You've got to hold it like a hand."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "ridgehut"
+				},
+				{
+					"at": 540,
+					"act": "play",
+					"place": "tower",
+					"leave": 526,
+					"from": "ridgehut",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "tower"
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "tower"
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "bolt",
+					"leave": 874,
+					"from": "tower",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "ridgehut",
+					"leave": 1046,
+					"from": "bolt",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "ridgehut"
+				}
+			]
+		},
+		{
+			"npc": 218,
+			"id": "grit_crook",
+			"name": "Grit Crook",
+			"job": "Orphan, rhino-rider",
+			"size": 0.9,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c69372",
+				"hair": "#3b2416",
+				"tunic": "#8a5a3a",
+				"pants": "#3f3230"
+			},
+			"home": "herders",
+			"lines": [
+				"The dogs picked here. I just picked the dogs.",
+				"Marta didn't ask me a thing. She gave me a bowl, and gave the hounds a bowl, and it was the same stew. That's when I stopped keeping my boots on."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "flats",
+					"leave": 276,
+					"from": "herders",
+					"lane": 0.4
+				},
+				{
+					"at": 560,
+					"act": "school",
+					"place": "hush",
+					"leave": 544,
+					"from": "flats",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 714,
+					"from": "hush",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "train",
+					"place": "flats",
+					"leave": 739,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "tend",
+					"place": "anvil",
+					"leave": 988,
+					"from": "flats",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "herders",
+					"leave": 1131,
+					"from": "anvil",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "herders"
+				}
+			]
+		},
+		{
+			"npc": 219,
+			"id": "nessa_crook",
+			"name": "Nessa Crook",
+			"job": "Orphan, pupil",
+			"size": 0.73,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#b27853",
+				"hair": "#3b2416",
+				"tunic": "#b5622a",
+				"pants": "#5a4038"
+			},
+			"home": "low",
+			"lines": [
+				"This is my outside face, and this is my inside one. You can see both. You seem all right.",
+				"Bero's scared of ladders. I told him that you just put a different face on. We're making him one. It's very brave, and it's got a moustache."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "low"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "hush",
+					"leave": 525,
+					"from": "low",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 714,
+					"from": "hush",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "pools",
+					"leave": 775,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "kitchen",
+					"leave": 955,
+					"from": "pools",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "low",
+					"leave": 1068,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "low"
+				}
+			]
+		},
+		{
+			"npc": 220,
+			"id": "halvard",
+			"name": "Halvard Stoor",
+			"job": "First drum, long retired",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#e6e2dc",
+				"tunic": "#b5622a",
+				"pants": "#3f3230"
+			},
+			"home": "tower",
+			"lines": [
+				"I kept going. I did fifty years of keeping going. He never caught up. He was never behind.",
+				"Yeva was new. Nineteen, with flour in her hair, singing as if somebody'd left a door open. Korrun looked round at her, and he grinned. Tell her that, would you? I've always meant to."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "walk",
+					"place": "tower"
+				},
+				{
+					"at": 540,
+					"act": "rest",
+					"place": "tower"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "tower"
+				},
+				{
+					"at": 780,
+					"act": "chat",
+					"place": "vent",
+					"leave": 756,
+					"from": "tower",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "rest",
+					"place": "tower",
+					"leave": 996,
+					"from": "vent",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "tower"
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "tower"
+				}
+			]
+		},
+		{
+			"npc": 221,
+			"id": "espen_stoor",
+			"name": "Espen Stoor",
+			"job": "Felt-dyer",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a77d63",
+				"hair": "#4a2218",
+				"tunic": "#6d6460",
+				"pants": "#23201f"
+			},
+			"home": "bolt",
+			"lines": [
+				"That's Dawn Grey. That's Tuesday Grey. That one's Oh Well.",
+				"Petra had me dye a baby's blanket. I asked what color. She said, 'Hopeful.' I got it on the ninth try."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "bolt"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 711,
+					"from": "bolt",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "bolt",
+					"leave": 771,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "gather",
+					"place": "flats",
+					"leave": 972,
+					"from": "bolt",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "chat",
+					"place": "tents",
+					"leave": 1097,
+					"from": "flats",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "bolt",
+					"leave": 1312,
+					"from": "tents",
+					"lane": -0.4
+				}
+			],
+			"keeps": "bolt",
+			"side": -1
+		}
+	]
+}

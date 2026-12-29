@@ -230,7 +230,8 @@
 		"pools": {
 			"name": "The tide pools",
 			"x": -287.5,
-			"z": 84.5
+			"z": 84.5,
+			"ring": 4.7
 		}
 	},
 	"paths": {

@@ -1163,7 +1163,7 @@ func animate(dt: float, speed01: float, unconscious: bool, flying: bool) -> void
 		var wph := _phase * (1.6 if flying else 0.4)
 		var flap := sin(wph) * (0.9 if flying else 0.1)
 		wings[i].rotation.z = side * (flap + (0.0 if flying else wing_rest))
-		var oj: Node3D = wings[i].get_meta("outer", null)
+		var oj: Node3D = wings[i].get_meta("outer") if wings[i].has_meta("outer") else null
 		if oj:
 			# Outer panel lags the stroke (curls on the downbeat); at rest it folds back over the body.
 			var fk := 0.0 if flying else 1.0

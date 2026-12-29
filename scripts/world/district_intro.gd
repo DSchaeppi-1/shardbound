@@ -29,7 +29,7 @@ func _on_district(g: Dictionary) -> void:
 	if GameState.districts_seen.has(str(g["id"])):
 		return
 	var pl: Node = main.player
-	if pl.get("riding") or pl.get("in_undercroft") or float(main.get("combat_intensity") if main.get("combat_intensity") != null else 0.0) > 0.3:
+	if pl.get("riding") or pl.get("in_undercroft") or (main.has_method("combat_intensity") and float(main.combat_intensity()) > 0.3):
 		return
 	play(g)
 

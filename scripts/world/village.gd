@@ -78,7 +78,7 @@ static func claimed(p: Dictionary) -> bool:
 static func step_out(at: Vector3) -> Vector3:
 	for p in plots():
 		if p["type"] != "yard" and (p["rect"] as Rect2).grow(0.4).has_point(Vector2(at.x, at.z)) and at.y < GameData.height(at.x, at.z) + 3.5 and not claimed(p):
-			var out: Vector3 = Vector3(p["x"], 0, p["z"]) + facing(p) * ((p["w"] if absf(p["x"]) > absf(p["z"]) else p["d"]) * 0.5 + 2.0)
+			var out: Vector3 = Vector3(p["x"], 0, p["z"]) + facing(p) * ((p["w"] if p["front"][0] != 0 else p["d"]) * 0.5 + 2.0)
 			out.y = GameData.height(out.x, out.z) + 0.6
 			return out
 	for p: Dictionary in Civic.plots():
@@ -89,11 +89,10 @@ static func step_out(at: Vector3) -> Vector3:
 	return at
 
 
-## The front looks along the main axis toward the Plaza, as in the cities.
+## The front is on the side the footpaths come to (toward the middle of the town).
 static func facing(p: Dictionary) -> Vector3:
-	if absf(p["x"]) > absf(p["z"]):
-		return Vector3(-signf(p["x"]), 0, 0)
-	return Vector3(0, 0, -signf(p["z"]))
+	var f: Array = p.get("front", [0, 1])      # a yard has no front
+	return Vector3(f[0], 0, f[1])
 
 
 ## Everything planned whose middle lies in this chunk.
@@ -124,7 +123,7 @@ func _builder(style: String) -> RefCounted:
 
 
 func _house(root: Node3D, cfg: Dictionary, p: Dictionary) -> void:
-	var side := absf(p["x"]) > absf(p["z"])
+	var side: bool = p["front"][0] != 0
 	var size := Vector2(p["d"], p["w"]) if side else Vector2(p["w"], p["d"])
 	var f := facing(p)
 	var low := INF

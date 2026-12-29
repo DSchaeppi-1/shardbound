@@ -1,0 +1,3370 @@
+{
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
+	"guild": "rotbloom_circle",
+	"centre": [
+		90,
+		-138
+	],
+	"places": {
+		"first": {
+			"name": "The First Ring",
+			"x": 75.2,
+			"z": -130.1,
+			"ring": 4.7
+		},
+		"rings": {
+			"name": "The Leaning Rings",
+			"x": 108.6,
+			"z": -112.6
+		},
+		"kitchen": {
+			"name": "The Mushroom Kitchen",
+			"x": 101.4,
+			"z": -125.4,
+			"door": [
+				101.4,
+				-130.4
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"lamp": {
+			"name": "The Low Lamp",
+			"x": 85.7,
+			"z": -154.6,
+			"door": [
+				85.7,
+				-149.6
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"forge": {
+			"name": "The Drowned Forge",
+			"x": 123.7,
+			"z": -99.8,
+			"door": [
+				123.7,
+				-103.8
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"door": {
+			"name": "The Soft Door",
+			"x": 133.6,
+			"z": -111.4,
+			"door": [
+				129.1,
+				-111.4
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"cards": {
+			"name": "Pressed Flat",
+			"x": 74.6,
+			"z": -144.8,
+			"door": [
+				77.6,
+				-144.8
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"shell": {
+			"name": "The Shell House",
+			"x": 96.3,
+			"z": -175.6,
+			"door": [
+				96.3,
+				-171.6
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"brim": {
+			"name": "Under the Brim",
+			"x": 100.2,
+			"z": -151.9,
+			"door": [
+				100.2,
+				-147.9
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"landing": {
+			"name": "The Quiet Landing",
+			"x": 106.2,
+			"z": -165.7,
+			"door": [
+				106.2,
+				-161.7
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"school": {
+			"name": "The Reed School raft",
+			"x": 107.2,
+			"z": -138.9,
+			"door": [
+				102.7,
+				-138.9
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"pebble": {
+			"name": "Pebble Cottage",
+			"x": 110.9,
+			"z": -91.6,
+			"door": [
+				110.9,
+				-94.6
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"turf": {
+			"name": "Turf End",
+			"x": 121.5,
+			"z": -120.8,
+			"door": [
+				115.5,
+				-120.8
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"keel": {
+			"name": "Keel House",
+			"x": 120.1,
+			"z": -150.3,
+			"door": [
+				115.6,
+				-150.3
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"wet": {
+			"name": "The Wet Step",
+			"x": 95.2,
+			"z": -105.4,
+			"door": [
+				95.2,
+				-109.4
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"stilt": {
+			"name": "Stilt House",
+			"x": 81.1,
+			"z": -170.9,
+			"door": [
+				81.1,
+				-166.9
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"stones": {
+			"name": "The Rinsing Stones",
+			"x": 124.2,
+			"z": -135.7
+		},
+		"bog": {
+			"name": "The outer fen",
+			"x": 151.9,
+			"z": -223.1
+		}
+	},
+	"paths": {
+		"brim>keel": [
+			[
+				100.2,
+				-146.3
+			],
+			[
+				112.0,
+				-148.0
+			],
+			[
+				114.0,
+				-150.3
+			]
+		],
+		"brim>landing": [
+			[
+				100.2,
+				-146.3
+			],
+			[
+				106.0,
+				-146.0
+			],
+			[
+				106.2,
+				-160.1
+			]
+		],
+		"brim>school": [
+			[
+				100.2,
+				-146.3
+			],
+			[
+				101.1,
+				-138.9
+			]
+		],
+		"brim>stones": [
+			[
+				100.2,
+				-146.3
+			],
+			[
+				114.0,
+				-144.0
+			],
+			[
+				118.0,
+				-136.0
+			]
+		],
+		"brim>turf": [
+			[
+				100.2,
+				-146.3
+			],
+			[
+				102.0,
+				-134.0
+			],
+			[
+				108.0,
+				-132.0
+			],
+			[
+				113.9,
+				-120.8
+			]
+		],
+		"cards>brim": [
+			[
+				79.2,
+				-144.8
+			],
+			[
+				100.2,
+				-146.3
+			]
+		],
+		"cards>keel": [
+			[
+				79.2,
+				-144.8
+			],
+			[
+				110.0,
+				-146.0
+			],
+			[
+				114.0,
+				-150.3
+			]
+		],
+		"cards>school": [
+			[
+				79.2,
+				-144.8
+			],
+			[
+				101.1,
+				-138.9
+			]
+		],
+		"door>bog": [
+			[
+				127.5,
+				-111.4
+			],
+			[
+				114.5,
+				-114.8
+			],
+			[
+				114.5,
+				-126.8
+			],
+			[
+				114.0,
+				-150.0
+			],
+			[
+				112.0,
+				-176.0
+			],
+			[
+				118.0,
+				-194.0
+			],
+			[
+				130.0,
+				-206.0
+			],
+			[
+				152.0,
+				-224.0
+			]
+		],
+		"door>rings": [
+			[
+				127.5,
+				-111.4
+			],
+			[
+				114.5,
+				-114.8
+			],
+			[
+				108.0,
+				-118.0
+			]
+		],
+		"door>turf": [
+			[
+				127.5,
+				-111.4
+			],
+			[
+				114.5,
+				-114.8
+			],
+			[
+				113.9,
+				-120.8
+			]
+		],
+		"first>rings": [
+			[
+				82.0,
+				-130.0
+			],
+			[
+				94.4,
+				-119.4
+			],
+			[
+				108.0,
+				-118.0
+			]
+		],
+		"forge>door": [
+			[
+				123.7,
+				-105.4
+			],
+			[
+				127.5,
+				-111.4
+			]
+		],
+		"forge>first": [
+			[
+				123.7,
+				-105.4
+			],
+			[
+				112.0,
+				-118.0
+			],
+			[
+				94.4,
+				-119.4
+			],
+			[
+				82.0,
+				-130.0
+			]
+		],
+		"forge>rings": [
+			[
+				123.7,
+				-105.4
+			],
+			[
+				108.0,
+				-118.0
+			]
+		],
+		"forge>school": [
+			[
+				123.7,
+				-105.4
+			],
+			[
+				114.5,
+				-114.8
+			],
+			[
+				108.0,
+				-132.0
+			],
+			[
+				102.0,
+				-134.0
+			],
+			[
+				101.1,
+				-138.9
+			]
+		],
+		"keel>bog": [
+			[
+				114.0,
+				-150.3
+			],
+			[
+				112.0,
+				-176.0
+			],
+			[
+				118.0,
+				-194.0
+			],
+			[
+				130.0,
+				-206.0
+			],
+			[
+				152.0,
+				-224.0
+			]
+		],
+		"keel>rings": [
+			[
+				114.0,
+				-150.3
+			],
+			[
+				114.0,
+				-128.0
+			],
+			[
+				108.0,
+				-118.0
+			]
+		],
+		"keel>stones": [
+			[
+				114.0,
+				-150.3
+			],
+			[
+				116.0,
+				-138.0
+			],
+			[
+				118.0,
+				-136.0
+			]
+		],
+		"kitchen>bog": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				102.0,
+				-144.0
+			],
+			[
+				106.0,
+				-146.0
+			],
+			[
+				111.7,
+				-160.7
+			],
+			[
+				112.0,
+				-164.0
+			],
+			[
+				112.0,
+				-188.0
+			],
+			[
+				130.0,
+				-206.0
+			],
+			[
+				152.0,
+				-224.0
+			]
+		],
+		"kitchen>brim": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				100.2,
+				-146.3
+			]
+		],
+		"kitchen>cards": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				79.2,
+				-144.8
+			]
+		],
+		"kitchen>door": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				108.0,
+				-132.0
+			],
+			[
+				114.5,
+				-114.8
+			],
+			[
+				127.5,
+				-111.4
+			]
+		],
+		"kitchen>first": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				82.0,
+				-130.0
+			]
+		],
+		"kitchen>forge": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				108.0,
+				-132.0
+			],
+			[
+				114.5,
+				-114.8
+			],
+			[
+				123.7,
+				-105.4
+			]
+		],
+		"kitchen>keel": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				102.0,
+				-144.0
+			],
+			[
+				114.0,
+				-150.3
+			]
+		],
+		"kitchen>lamp": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				85.7,
+				-148.0
+			]
+		],
+		"kitchen>landing": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				102.0,
+				-144.0
+			],
+			[
+				106.0,
+				-146.0
+			],
+			[
+				106.2,
+				-160.1
+			]
+		],
+		"kitchen>rings": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				108.4,
+				-131.4
+			],
+			[
+				108.4,
+				-119.4
+			],
+			[
+				108.0,
+				-118.0
+			]
+		],
+		"kitchen>school": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				101.1,
+				-138.9
+			]
+		],
+		"kitchen>shell": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				94.0,
+				-148.0
+			],
+			[
+				96.3,
+				-170.0
+			]
+		],
+		"kitchen>stilt": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				94.0,
+				-148.0
+			],
+			[
+				92.7,
+				-160.6
+			],
+			[
+				81.1,
+				-165.3
+			]
+		],
+		"kitchen>stones": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				112.7,
+				-133.9
+			],
+			[
+				118.0,
+				-136.0
+			]
+		],
+		"kitchen>turf": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				108.0,
+				-132.0
+			],
+			[
+				113.9,
+				-120.8
+			]
+		],
+		"kitchen>wet": [
+			[
+				101.4,
+				-132.0
+			],
+			[
+				94.4,
+				-131.4
+			],
+			[
+				94.4,
+				-119.4
+			],
+			[
+				95.2,
+				-111.0
+			]
+		],
+		"lamp>bog": [
+			[
+				85.7,
+				-148.0
+			],
+			[
+				92.7,
+				-148.6
+			],
+			[
+				94.0,
+				-158.0
+			],
+			[
+				112.0,
+				-160.0
+			],
+			[
+				112.0,
+				-188.0
+			],
+			[
+				130.0,
+				-206.0
+			],
+			[
+				152.0,
+				-224.0
+			]
+		],
+		"lamp>brim": [
+			[
+				85.7,
+				-148.0
+			],
+			[
+				100.2,
+				-146.3
+			]
+		],
+		"lamp>cards": [
+			[
+				85.7,
+				-148.0
+			],
+			[
+				79.2,
+				-144.8
+			]
+		],
+		"lamp>first": [
+			[
+				85.7,
+				-148.0
+			],
+			[
+				82.0,
+				-130.0
+			]
+		],
+		"lamp>keel": [
+			[
+				85.7,
+				-148.0
+			],
+			[
+				104.0,
+				-146.0
+			],
+			[
+				114.0,
+				-150.3
+			]
+		],
+		"lamp>school": [
+			[
+				85.7,
+				-148.0
+			],
+			[
+				101.1,
+				-138.9
+			]
+		],
+		"lamp>wet": [
+			[
+				85.7,
+				-148.0
+			],
+			[
+				95.2,
+				-111.0
+			]
+		],
+		"landing>bog": [
+			[
+				106.2,
+				-160.1
+			],
+			[
+				112.0,
+				-160.0
+			],
+			[
+				112.0,
+				-182.0
+			],
+			[
+				120.0,
+				-196.0
+			],
+			[
+				130.0,
+				-206.0
+			],
+			[
+				152.0,
+				-224.0
+			]
+		],
+		"landing>keel": [
+			[
+				106.2,
+				-160.1
+			],
+			[
+				114.0,
+				-150.3
+			]
+		],
+		"landing>school": [
+			[
+				106.2,
+				-160.1
+			],
+			[
+				106.0,
+				-146.0
+			],
+			[
+				101.7,
+				-143.9
+			],
+			[
+				101.1,
+				-138.9
+			]
+		],
+		"landing>stilt": [
+			[
+				106.2,
+				-160.1
+			],
+			[
+				100.7,
+				-160.7
+			],
+			[
+				81.1,
+				-165.3
+			]
+		],
+		"landing>stones": [
+			[
+				106.2,
+				-160.1
+			],
+			[
+				118.0,
+				-136.0
+			]
+		],
+		"landing>wet": [
+			[
+				106.2,
+				-160.1
+			],
+			[
+				106.0,
+				-146.0
+			],
+			[
+				101.7,
+				-143.9
+			],
+			[
+				94.4,
+				-131.4
+			],
+			[
+				94.4,
+				-119.4
+			],
+			[
+				95.2,
+				-111.0
+			]
+		],
+		"pebble>rings": [
+			[
+				110.9,
+				-96.2
+			],
+			[
+				108.0,
+				-118.0
+			]
+		],
+		"rings>bog": [
+			[
+				108.0,
+				-118.0
+			],
+			[
+				114.0,
+				-138.0
+			],
+			[
+				112.0,
+				-188.0
+			],
+			[
+				130.0,
+				-206.0
+			],
+			[
+				152.0,
+				-224.0
+			]
+		],
+		"school>bog": [
+			[
+				101.1,
+				-138.9
+			],
+			[
+				102.0,
+				-144.0
+			],
+			[
+				106.0,
+				-146.0
+			],
+			[
+				111.7,
+				-160.7
+			],
+			[
+				112.0,
+				-164.0
+			],
+			[
+				112.0,
+				-188.0
+			],
+			[
+				130.0,
+				-206.0
+			],
+			[
+				152.0,
+				-224.0
+			]
+		],
+		"school>first": [
+			[
+				101.1,
+				-138.9
+			],
+			[
+				82.0,
+				-130.0
+			]
+		],
+		"school>rings": [
+			[
+				101.1,
+				-138.9
+			],
+			[
+				102.0,
+				-134.0
+			],
+			[
+				108.4,
+				-131.4
+			],
+			[
+				108.4,
+				-119.4
+			],
+			[
+				108.0,
+				-118.0
+			]
+		],
+		"school>stilt": [
+			[
+				101.1,
+				-138.9
+			],
+			[
+				94.0,
+				-148.0
+			],
+			[
+				92.7,
+				-160.6
+			],
+			[
+				81.1,
+				-165.3
+			]
+		],
+		"shell>brim": [
+			[
+				96.3,
+				-170.0
+			],
+			[
+				94.7,
+				-156.9
+			],
+			[
+				94.0,
+				-146.0
+			],
+			[
+				100.2,
+				-146.3
+			]
+		],
+		"shell>landing": [
+			[
+				96.3,
+				-170.0
+			],
+			[
+				100.0,
+				-160.0
+			],
+			[
+				106.2,
+				-160.1
+			]
+		],
+		"shell>school": [
+			[
+				96.3,
+				-170.0
+			],
+			[
+				94.7,
+				-156.9
+			],
+			[
+				94.0,
+				-146.0
+			],
+			[
+				101.1,
+				-138.9
+			]
+		],
+		"shell>stilt": [
+			[
+				96.3,
+				-170.0
+			],
+			[
+				86.6,
+				-165.9
+			],
+			[
+				81.1,
+				-165.3
+			]
+		],
+		"stilt>bog": [
+			[
+				81.1,
+				-165.3
+			],
+			[
+				88.0,
+				-166.0
+			],
+			[
+				90.0,
+				-182.0
+			],
+			[
+				152.0,
+				-224.0
+			]
+		],
+		"stilt>stones": [
+			[
+				81.1,
+				-165.3
+			],
+			[
+				106.0,
+				-158.0
+			],
+			[
+				118.0,
+				-136.0
+			]
+		],
+		"turf>bog": [
+			[
+				113.9,
+				-120.8
+			],
+			[
+				112.0,
+				-176.0
+			],
+			[
+				118.0,
+				-194.0
+			],
+			[
+				130.0,
+				-206.0
+			],
+			[
+				152.0,
+				-224.0
+			]
+		],
+		"turf>first": [
+			[
+				113.9,
+				-120.8
+			],
+			[
+				108.4,
+				-119.4
+			],
+			[
+				94.4,
+				-119.4
+			],
+			[
+				82.0,
+				-130.0
+			]
+		],
+		"turf>rings": [
+			[
+				113.9,
+				-120.8
+			],
+			[
+				108.0,
+				-118.0
+			]
+		],
+		"turf>stones": [
+			[
+				113.9,
+				-120.8
+			],
+			[
+				114.5,
+				-126.8
+			],
+			[
+				118.0,
+				-136.0
+			]
+		],
+		"wet>first": [
+			[
+				95.2,
+				-111.0
+			],
+			[
+				82.0,
+				-130.0
+			]
+		],
+		"wet>rings": [
+			[
+				95.2,
+				-111.0
+			],
+			[
+				108.0,
+				-118.0
+			]
+		]
+	},
+	"people": [
+		{
+			"npc": 33,
+			"id": "ismay_tull",
+			"name": "Ismay Tull",
+			"job": "Ring-gardener",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#6b4430",
+				"hair": "#e6e2dc",
+				"tunic": "#b9a98c",
+				"pants": "#3f3a34"
+			},
+			"home": "pebble",
+			"lines": [
+				"Mind your feet, dear. That's a cooper. That's a cooper's son.",
+				"Spores come from gillbacks and from quiet corners. Take a few. Leave the rest to finish what they're saying.",
+				"Fenella came by boat. That's what I tell people. It's a nice story, and there was a boat, at the time, nearby.",
+				"Lorna reads them now. She has the better voice. And Pippa's named her dolls out of the book. I thought I'd mind, and then I heard one of them being put to bed.",
+				"You've read my pages, then. Did you think me foolish? You may say. I've ten thousand people who don't answer, so I'm not easily hurt.",
+				"Another one opened in the spring. Sedge. We didn't tell her about any boats. I'm too old to invent another boat.",
+				"My brother Rushton swore to a boat for me. He gave it a red sail. I've never thanked him. He knows that I know that he knows.",
+				"I drew the lines on a map. All of them. They don't lean at the roads. They lean at one place, and there's nothing there but a fountain."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "rings",
+					"leave": 288,
+					"from": "pebble",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "turf",
+					"leave": 536,
+					"from": "rings",
+					"lane": 0.4
+				},
+				{
+					"at": 600,
+					"act": "tend",
+					"place": "rings",
+					"leave": 596,
+					"from": "turf",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 771,
+					"from": "rings",
+					"lane": 0.4
+				},
+				{
+					"at": 930,
+					"act": "tend",
+					"place": "rings",
+					"leave": 921,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "pebble",
+					"leave": 1068,
+					"from": "rings",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "pebble"
+				}
+			]
+		},
+		{
+			"npc": 34,
+			"id": "odo_lisk",
+			"name": "Odo Lisk",
+			"job": "Cook",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#986f56",
+				"hair": "#3b2416",
+				"tunic": "#b9a98c",
+				"pants": "#4a4640"
+			},
+			"home": "lamp",
+			"lines": [
+				"Open your mouth. No? Smell it, then. No? Then what did you come to a swamp for?",
+				"Any creature will eat, but its favorite food counts double, and kibble counts triple. Mushrooms for a gillback, nectar for a moth.",
+				"Tilda put pepper in a magistrate once. In the soup, I mean. I tell it better at night.",
+				"My Hazel's gone quiet about the eels. She's never quiet. She's got blisters, too, and she says that it's from 'reading'.",
+				"My girl's marrying Agnes Rell's boy. So now I'm related to the eel thief. I've told her I'll behave. I had my hand behind my back.",
+				"Gwil brings me the best half of every eel. I've never asked about the other half. I assume that he eats it.",
+				"I moved it four feet. Silvio moves it four feet. But last winter it went twelve, and that wasn't me, and he swears that it wasn't him, and I'm insulted to say I believe him."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "cook",
+					"place": "kitchen",
+					"leave": 292,
+					"from": "lamp",
+					"lane": 0.8
+				},
+				{
+					"at": 840,
+					"act": "fish",
+					"place": "landing",
+					"leave": 829,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "cook",
+					"place": "kitchen",
+					"leave": 949,
+					"from": "landing",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "lamp",
+					"leave": 1192,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "lamp"
+				}
+			],
+			"keeps": "kitchen"
+		},
+		{
+			"npc": 35,
+			"id": "daisy_lisk",
+			"name": "Marguerite 'Daisy' Lisk",
+			"job": "Innkeeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2d8c8",
+				"hair": "#d9b25a",
+				"tunic": "#b9a98c",
+				"pants": "#4a4640"
+			},
+			"home": "lamp",
+			"lines": [
+				"Shoes off, love. The floor's asleep, and we try not to wake it.",
+				"Dodge first, drink after. X eats the best food you carry, and it'll pick a mana draught if it's your mana that's low.",
+				"At home we'd have charged you for that chair. And for asking about the chair.",
+				"Iris makes my bitters. She coughs, and says that it's the pollen. I've put her nearest the stove, and I tell her it's for the company.",
+				"Dremm's my sister. She's not cold. She's afraid that if she puts anything down, it'll turn out that she owed it to someone.",
+				"I lost count of my children once, on purpose, just for the feeling. Hazel came in with muddy hands and said, 'Three, Mum.' She'd make a fine teller. I'd weep.",
+				"'One cup of nothing, sealed on every side.' That's how the recipe begins. My father couldn't cook. I was thirty before it struck me."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "lamp"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 712,
+					"from": "lamp",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "lamp",
+					"leave": 772,
+					"from": "kitchen",
+					"lane": -0.8
+				},
+				{
+					"at": 900,
+					"act": "shop",
+					"place": "brim",
+					"leave": 895,
+					"from": "lamp",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "lamp",
+					"leave": 955,
+					"from": "brim",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "lamp"
+				}
+			],
+			"keeps": "lamp"
+		},
+		{
+			"npc": 36,
+			"id": "moss_pike",
+			"name": "Moss Pike",
+			"job": "Weaponsmith in bog iron",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#6b4430",
+				"hair": "#8a3a1c",
+				"tunic": "#7a7358",
+				"pants": "#33342a"
+			},
+			"home": "forge",
+			"lines": [
+				"...Morning.",
+				"Clubs put a beast to sleep, and a spear puts it in the pot. Know which one you want before you start.",
+				"Dunstan sent bread. He writes on the bag. It's a long bag.",
+				"Reed. His waves first. ...I'm the only one in the house with an ordinary puddle.",
+				"She asked if I'd like to walk. I said yes. That was eight sentences in. It was a good day.",
+				"Cuthbert puts a step on the barges. I made him a rail for it. Neither of us said what for.",
+				"In the pool. She leans over and the water waits, and then she's there. I haven't told her. I don't know if she knows. How would you begin?"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "forge"
+				},
+				{
+					"at": 420,
+					"act": "work",
+					"place": "forge"
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 767,
+					"from": "forge",
+					"lane": -0.4
+				},
+				{
+					"at": 840,
+					"act": "work",
+					"place": "forge",
+					"leave": 827,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "forge"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "forge"
+				}
+			],
+			"keeps": "forge"
+		},
+		{
+			"npc": 37,
+			"id": "fenella_tull",
+			"name": "Fenella Tull",
+			"job": "Magic shop, spores and remembrances",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2d8c8",
+				"hair": "#2c2c3a",
+				"tunic": "#54604e",
+				"pants": "#33342a"
+			},
+			"home": "forge",
+			"lines": [
+				"Have we met? I always ask. Someday someone will say yes.",
+				"At ten standing we teach Remembrance Bloom. It heals whoever's near. You don't have to know them.",
+				"There was no boat. Mother tells it so beautifully that I've never had the heart to mention it.",
+				"Sedge knows how it feels to come up. She's the only one I've ever met. She asked me who was next, as if it were a queue at the kitchen.",
+				"Moss thinks I haven't seen him looking at the pool. I look too. It's like being followed by someone shy.",
+				"My son Reed's reflection gets there before he does. I'm late, and he's early. I like to think that there's a place in the middle where we're all on time.",
+				"You came through a crack, they say. Did it hurt? I don't remember mine. I only remember a hand, and it was warm, and there was flour on it."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "forge"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "door",
+					"leave": 478,
+					"from": "forge",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 707,
+					"from": "door",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "door",
+					"leave": 767,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "visit",
+					"place": "rings",
+					"leave": 1072,
+					"from": "door",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "forge",
+					"leave": 1132,
+					"from": "rings",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "forge"
+				}
+			],
+			"keeps": "door"
+		},
+		{
+			"npc": 38,
+			"id": "linus_lisk",
+			"name": "Linus Lisk",
+			"job": "Card shop, the names trade",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d5b7a4",
+				"hair": "#d9b25a",
+				"tunic": "#54604e",
+				"pants": "#2b2d33"
+			},
+			"home": "cards",
+			"lines": [
+				"Careful, those are drying. That's a moth, that's a fern, and that's my aunt's opinion of my father.",
+				"Lore pages pile up in your journal. When two of them disagree, keep both. That's usually the interesting place.",
+				"Aunt Dremm sent me a ledger when I was born. I've got a balance. Nobody will tell me of what.",
+				"My cousin Olwen has a school register where the ink's run on twelve names. Only on twelve. It's been in a dry box since before she was born.",
+				"Clem's getting married. I've pressed one of everything that'll be in the bouquet, in case she changes her mind and wants to remember not doing it.",
+				"Fern made me a hat. It itches terribly. I've worn it every day. I don't know why I'm telling you. Is it warm in here?",
+				"This one, the lamp-lighter. I made up the face. Fenella walked in and said, 'Oh, he's got his hat wrong.' And then she went white."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "lamp",
+					"leave": 478,
+					"from": "cards",
+					"lane": 0.4
+				},
+				{
+					"at": 560,
+					"act": "work",
+					"place": "cards",
+					"leave": 558,
+					"from": "lamp",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 711,
+					"from": "cards",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "cards",
+					"leave": 771,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "lamp",
+					"leave": 1078,
+					"from": "cards",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "rest",
+					"place": "cards",
+					"leave": 1198,
+					"from": "lamp",
+					"lane": 0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "cards"
+				}
+			],
+			"keeps": "cards"
+		},
+		{
+			"npc": 39,
+			"id": "agnes_rell",
+			"name": "Agnes Rell",
+			"job": "Armorer in reed and chitin",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#9a9a9a",
+				"tunic": "#6b5a70",
+				"pants": "#4a4640"
+			},
+			"home": "shell",
+			"lines": [
+				"WHAT? Oh, you're close by. Well then. What?",
+				"Narcoberries keep a beast asleep while you feed it. Run out halfway and you'll be explaining yourself to something with teeth.",
+				"Silvio and I shared one coat until I was twelve. He got it Tuesdays. He was always the pretty one on Tuesdays.",
+				"KIT'S A THIEF. HE'S MINE. And tell Mabli that her weaving's crooked, and she's to come for supper.",
+				"My Bryony stayed over there. She poles a boat, same as I did. I wave. She pretends that she's never seen me before. It's a joke. I think it's a joke.",
+				"Rhys brings me shells and cries on them. Forty little rings he's planted. Soft as butter. I water them. IF YOU TELL HIM, I'LL SINK YOU.",
+				"My own name, my own mark, and a price. I'd bought something, or sold it. I've got a sleeve at home that's sewn shut and I can't think why I kept it."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "chat",
+					"place": "landing",
+					"leave": 354,
+					"from": "shell",
+					"lane": 0.8
+				},
+				{
+					"at": 420,
+					"act": "work",
+					"place": "shell",
+					"leave": 414,
+					"from": "landing",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 706,
+					"from": "shell",
+					"lane": 0.6
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "shell",
+					"leave": 766,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "chat",
+					"place": "landing",
+					"leave": 1074,
+					"from": "shell",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "shell",
+					"leave": 1134,
+					"from": "landing",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "shell"
+				}
+			],
+			"keeps": "shell"
+		},
+		{
+			"npc": 40,
+			"id": "clementine_lisk",
+			"name": "Clementine Lisk",
+			"job": "Hatter and clothier",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#be9b86",
+				"hair": "#d9b25a",
+				"tunic": "#5d5648",
+				"pants": "#33342a"
+			},
+			"home": "brim",
+			"lines": [
+				"Oh, you've got a hat face! Most people don't. Don't tell them.",
+				"Fur, feather, hide: keep one of everything you find until you know what it's for. That's not hoarding, it's a wardrobe.",
+				"Dad says I can marry a Rell when the eels come home. So Tobiah brought him one. On a lead.",
+				"Fern's stitched something inside my brother's hat, and he thinks it's a loose thread. I'm surrounded by love, and none of it can read.",
+				"Aunt Tilda's bringing the magistrate. Aunt Dremm's bringing a gift with terms. Grandmother's bringing the Whisper, she says, and nobody laughed.",
+				"Twm's toad isn't invited. I love Twm. But my father's giving a speech.",
+				"I sent one to 'the baker'. I don't know any baker. I'd addressed it before I'd thought. It's come back twice, and somebody's been opening it and folding it up again, ever so neatly."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "brim"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "brim"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 715,
+					"from": "brim",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "brim",
+					"leave": 775,
+					"from": "kitchen",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "visit",
+					"place": "landing",
+					"leave": 1073,
+					"from": "brim",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "brim",
+					"leave": 1193,
+					"from": "landing",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "brim"
+				}
+			],
+			"keeps": "brim"
+		},
+		{
+			"npc": 41,
+			"id": "tobiah_rell",
+			"name": "Tobiah Rell",
+			"job": "Burial ferryman",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c1855f",
+				"hair": "#d9b25a",
+				"tunic": "#5d5648",
+				"pants": "#4a4640"
+			},
+			"home": "brim",
+			"lines": [
+				"Room for one more. Don't mind him, he's on his way to his mother's.",
+				"Deep water slows you, and things live in it. If you have to cross, cross where you can see the bottom.",
+				"I was carried over here in a basket. I've been carrying people back and forth ever since. Mam says that I owe about four thousand trips.",
+				"Dilys gets the empty shrouds back, folded. And Newt saw one of them go. He says she asked for directions. I've been doing this for fourteen years, and nobody's ever asked me for directions.",
+				"Bryony won last week. She had the current. You can tell her that I said it was the current.",
+				"Gethin lies down in every ring before he'll let me bring anybody to it. If it were up to me he'd do the inns as well.",
+				"Sixteen aboard at the fen. Fifteen at the far ring. I count, it's my job. Twice this month I've felt the boat lift, the way it does when somebody steps ashore."
+			],
+			"day": [
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "brim"
+				},
+				{
+					"at": 600,
+					"act": "work",
+					"place": "landing",
+					"leave": 593,
+					"from": "brim",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 769,
+					"from": "landing",
+					"lane": -0.4
+				},
+				{
+					"at": 840,
+					"act": "work",
+					"place": "landing",
+					"leave": 829,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "brim",
+					"leave": 1193,
+					"from": "landing",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "work",
+					"place": "landing",
+					"leave": 1253,
+					"from": "brim",
+					"lane": -0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "brim",
+					"leave": 1373,
+					"from": "landing",
+					"lane": -0.4
+				}
+			],
+			"keeps": "landing"
+		},
+		{
+			"npc": 162,
+			"id": "hazel_lisk",
+			"name": "Hazel Lisk",
+			"job": "Pupil and pot-stirrer",
+			"size": 0.84,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d6b8a5",
+				"hair": "#d9b25a",
+				"tunic": "#4a4a38",
+				"pants": "#3f3a34"
+			},
+			"home": "lamp",
+			"lines": [
+				"Dad and Mr. Silvio are fighting about a stick. It's a very light stick.",
+				"If they find out who moved it, they'll both be cross with the same person. That'd be nice for them. They've never had that."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "cook",
+					"place": "kitchen",
+					"leave": 412,
+					"from": "lamp",
+					"lane": 0
+				},
+				{
+					"at": 555,
+					"act": "school",
+					"place": "school",
+					"leave": 554,
+					"from": "kitchen",
+					"lane": 0,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 718,
+					"from": "school",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 778,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "fish",
+					"place": "bog",
+					"leave": 922,
+					"from": "school",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "lamp",
+					"leave": 1099,
+					"from": "bog",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "lamp"
+				}
+			]
+		},
+		{
+			"npc": 163,
+			"id": "reed_pike",
+			"name": "Reed Pike",
+			"job": "Pupil",
+			"size": 0.73,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#2c2c3a",
+				"tunic": "#b9a98c",
+				"pants": "#2b2d33"
+			},
+			"home": "forge",
+			"lines": [
+				"Mine's early. Mum's is late. Dad's is just normal. He's a bit left out.",
+				"He pointed at something behind me once. In the water. I turned round and it was only Gran Ismay with a cake."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "forge"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 525,
+					"from": "forge",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 718,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "rings",
+					"leave": 773,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "first",
+					"leave": 950,
+					"from": "rings",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "forge",
+					"leave": 1062,
+					"from": "first",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "forge"
+				}
+			]
+		},
+		{
+			"npc": 164,
+			"id": "rushton_tull",
+			"name": "Rushton Tull",
+			"job": "Peat-cutter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#9a9a9a",
+				"tunic": "#4a4a38",
+				"pants": "#4a4640"
+			},
+			"home": "turf",
+			"lines": [
+				"You find all sorts in peat. Butter. Boats. Never a person, not here. She'd have heard them.",
+				"There wasn't any boat. When Fenella came. I told folk that I'd seen one, for Ismay's sake. I described the sail and everything."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "bog",
+					"leave": 257,
+					"from": "turf",
+					"lane": 0.8
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "turf",
+					"leave": 557,
+					"from": "bog",
+					"lane": 0.8
+				},
+				{
+					"at": 660,
+					"act": "work",
+					"place": "bog",
+					"leave": 617,
+					"from": "turf",
+					"lane": 0.8
+				},
+				{
+					"at": 900,
+					"act": "visit",
+					"place": "rings",
+					"leave": 855,
+					"from": "bog",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 1073,
+					"from": "rings",
+					"lane": 0.6
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "turf",
+					"leave": 1193,
+					"from": "kitchen",
+					"lane": 0.8
+				}
+			]
+		},
+		{
+			"npc": 165,
+			"id": "dilys_tull",
+			"name": "Dilys Tull",
+			"job": "Shroud-washer and laundress",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#9a9a9a",
+				"tunic": "#4a4a38",
+				"pants": "#33342a"
+			},
+			"home": "turf",
+			"lines": [
+				"Everyone gets the good soap. You don't know which wash is the last one.",
+				"Two came back empty this month. Folded! By someone who'd been taught to fold. Tobiah's frightened. I'm a bit pleased."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "stones",
+					"leave": 294,
+					"from": "turf",
+					"lane": -0.8
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "turf",
+					"leave": 534,
+					"from": "stones",
+					"lane": -0.8
+				},
+				{
+					"at": 600,
+					"act": "laundry",
+					"place": "stones",
+					"leave": 594,
+					"from": "turf",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 774,
+					"from": "stones",
+					"lane": -0.8
+				},
+				{
+					"at": 840,
+					"act": "laundry",
+					"place": "stones",
+					"leave": 834,
+					"from": "kitchen",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "brim",
+					"leave": 1012,
+					"from": "stones",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "turf",
+					"leave": 1188,
+					"from": "brim",
+					"lane": -0.8
+				}
+			]
+		},
+		{
+			"npc": 166,
+			"id": "cuthbert_tull",
+			"name": "Cuthbert Tull",
+			"job": "Bargewright",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d59971",
+				"hair": "#d9b25a",
+				"tunic": "#6b5a70",
+				"pants": "#2b2d33"
+			},
+			"home": "keel",
+			"lines": [
+				"She'll carry sixteen, lying down. Or nine sitting up, if they'd rather.",
+				"Tobiah's passengers might want to get off, that's all. I'd feel rude, not having thought of it."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "landing",
+					"leave": 355,
+					"from": "keel",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 709,
+					"from": "landing",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "landing",
+					"leave": 769,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "fish",
+					"place": "bog",
+					"leave": 989,
+					"from": "landing",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "keel",
+					"leave": 1108,
+					"from": "bog",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "keel"
+				}
+			],
+			"keeps": "landing",
+			"side": -1
+		},
+		{
+			"npc": 167,
+			"id": "iris_tull",
+			"name": "Iris Tull",
+			"job": "Herbalist",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#6b4430",
+				"hair": "#2c2c3a",
+				"tunic": "#6b5a70",
+				"pants": "#33342a"
+			},
+			"home": "keel",
+			"lines": [
+				"Chew this. It'll taste of ditch. That's how you'll know it's fresh.",
+				"Everything that Fenella plants leans. I turned one round in the night, for her. It was back by breakfast."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "gather",
+					"place": "bog",
+					"leave": 268,
+					"from": "keel",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "tend",
+					"place": "door",
+					"leave": 491,
+					"from": "bog",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 707,
+					"from": "door",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "lamp",
+					"leave": 772,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "cook",
+					"place": "keel",
+					"leave": 1010,
+					"from": "lamp",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "keel"
+				}
+			]
+		},
+		{
+			"npc": 168,
+			"id": "fern_tull",
+			"name": "Fern Tull",
+			"job": "Hat-maker's apprentice",
+			"size": 0.93,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#ab7857",
+				"hair": "#d9b25a",
+				"tunic": "#54604e",
+				"pants": "#33342a"
+			},
+			"home": "keel",
+			"lines": [
+				"Clementine says that a hat should finish your sentence. Mine just keep starting them.",
+				"Linus wore it all day. He said it itched. It's the words, you great pudding."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "work",
+					"place": "brim",
+					"leave": 415,
+					"from": "keel",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 537,
+					"from": "brim",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 718,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "brim",
+					"leave": 775,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "cards",
+					"leave": 1013,
+					"from": "brim",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "keel",
+					"leave": 1127,
+					"from": "cards",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "keel"
+				}
+			],
+			"keeps": "brim",
+			"side": -1
+		},
+		{
+			"npc": 169,
+			"id": "newt_tull",
+			"name": "Newt Tull",
+			"job": "Pupil and frog-catcher",
+			"size": 0.81,
+			"look": {
+				"model": "character-medium",
+				"skin": "#9a6a4d",
+				"hair": "#d9b25a",
+				"tunic": "#7a7358",
+				"pants": "#3f3a34"
+			},
+			"home": "keel",
+			"lines": [
+				"Frog race? Two buttons. That one's called Tobiah, 'cause he's slow and nobody minds.",
+				"She'd got ever such a kind hand. It was a bit cold. She said, 'Is it still down this way, love?' and I said that I expected so."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "fish",
+					"place": "bog",
+					"leave": 328,
+					"from": "keel",
+					"lane": 0.8
+				},
+				{
+					"at": 550,
+					"act": "school",
+					"place": "school",
+					"leave": 537,
+					"from": "bog",
+					"lane": 0.6,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 718,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 778,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "landing",
+					"leave": 951,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "keel",
+					"leave": 1135,
+					"from": "landing",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "keel"
+				}
+			]
+		},
+		{
+			"npc": 170,
+			"id": "pippa_tull",
+			"name": "Pippa Tull",
+			"job": "Child",
+			"size": 0.67,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#9d6c4f",
+				"hair": "#d9b25a",
+				"tunic": "#7a7358",
+				"pants": "#4a4640"
+			},
+			"home": "keel",
+			"lines": [
+				"This one's Hobart Lamplighter, and this one's Little Ann, and they're married, but they're cross.",
+				"Auntie Ismay lets me do the pebbles. If I drop one she says, 'He always was a wanderer.'"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "keel"
+				},
+				{
+					"at": 540,
+					"act": "play",
+					"place": "rings",
+					"leave": 528,
+					"from": "keel",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 713,
+					"from": "rings",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "keel",
+					"leave": 771,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "stones",
+					"leave": 895,
+					"from": "keel",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "keel",
+					"leave": 1075,
+					"from": "stones",
+					"lane": -0.6
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "keel"
+				}
+			]
+		},
+		{
+			"npc": 171,
+			"id": "lorna_tull",
+			"name": "Lorna Tull",
+			"job": "Reader of names",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#da9e77",
+				"hair": "#d9b25a",
+				"tunic": "#b9a98c",
+				"pants": "#2b2d33"
+			},
+			"home": "turf",
+			"lines": [
+				"Forty a day. It takes most of a year. You get fond of the Tuesdays.",
+				"Ismay never stumbles on a name. There's only one place where she stops, and turns the page, and there's nothing written there."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "read",
+					"place": "rings",
+					"leave": 357,
+					"from": "turf",
+					"lane": -0.4
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "turf",
+					"leave": 537,
+					"from": "rings",
+					"lane": -0.4
+				},
+				{
+					"at": 600,
+					"act": "read",
+					"place": "rings",
+					"leave": 597,
+					"from": "turf",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 773,
+					"from": "rings",
+					"lane": -0.4
+				},
+				{
+					"at": 840,
+					"act": "teach",
+					"place": "school",
+					"leave": 838,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "read",
+					"place": "first",
+					"leave": 1072,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "turf",
+					"leave": 1246,
+					"from": "first",
+					"lane": -0.4
+				}
+			]
+		},
+		{
+			"npc": 172,
+			"id": "gwil_tull",
+			"name": "Gwil Tull",
+			"job": "Eel-catcher",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#d9b25a",
+				"tunic": "#7a7358",
+				"pants": "#3f3a34"
+			},
+			"home": "turf",
+			"lines": [
+				"I'm neutral. I'm so neutral I've got two hats.",
+				"Odo and Silvio both swear that theirs taste better. It's one eel. I've sold them each a half."
+			],
+			"day": [
+				{
+					"at": 330,
+					"act": "fish",
+					"place": "bog",
+					"leave": 287,
+					"from": "turf",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "deliver",
+					"place": "kitchen",
+					"leave": 500,
+					"from": "bog",
+					"lane": 0
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "kitchen"
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "turf",
+					"leave": 773,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "fish",
+					"place": "bog",
+					"leave": 917,
+					"from": "turf",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "turf",
+					"leave": 1157,
+					"from": "bog",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "turf"
+				}
+			]
+		},
+		{
+			"npc": 173,
+			"id": "morwen_lisk",
+			"name": "Morwen Lisk",
+			"job": "Midwife",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e5b28f",
+				"hair": "#9a9a9a",
+				"tunic": "#7a7358",
+				"pants": "#2b2d33"
+			},
+			"home": "wet",
+			"lines": [
+				"I do beginnings. My husband does ends. Between us there's only the middle to worry about.",
+				"My mother, Lisk, had a sibling. I sat on their knee. I asked once what became of them, and Mother said, 'They became very clever,' and she went out to the rings in the rain."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "lamp",
+					"leave": 347,
+					"from": "wet",
+					"lane": 0.4
+				},
+				{
+					"at": 600,
+					"act": "visit",
+					"place": "first",
+					"leave": 594,
+					"from": "lamp",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 713,
+					"from": "first",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "rings",
+					"leave": 773,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "cook",
+					"place": "wet",
+					"leave": 1015,
+					"from": "rings",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "rest",
+					"place": "wet"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "wet"
+				}
+			]
+		},
+		{
+			"npc": 174,
+			"id": "gethin_lisk",
+			"name": "Gethin Lisk",
+			"job": "Ring-digger",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#4a2218",
+				"tunic": "#4a4a38",
+				"pants": "#2b2d33"
+			},
+			"home": "wet",
+			"lines": [
+				"Try it. Go on. Bit firm in the shoulder? I'll see to it.",
+				"Mother Lisk had me leave a space beside hers. I said, 'For who?' She said, 'For somebody who'll be late.'"
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "rings",
+					"leave": 295,
+					"from": "wet",
+					"lane": 0.8
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "wet",
+					"leave": 595,
+					"from": "rings",
+					"lane": 0.8
+				},
+				{
+					"at": 660,
+					"act": "work",
+					"place": "first",
+					"leave": 652,
+					"from": "wet",
+					"lane": 0.8
+				},
+				{
+					"at": 900,
+					"act": "rest",
+					"place": "kitchen",
+					"leave": 893,
+					"from": "first",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "tend",
+					"place": "rings",
+					"leave": 1013,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "wet",
+					"leave": 1195,
+					"from": "rings",
+					"lane": 0.8
+				}
+			]
+		},
+		{
+			"npc": 175,
+			"id": "rhys_lisk",
+			"name": "Rhys Lisk",
+			"job": "Hunter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#bd8a69",
+				"hair": "#d9b25a",
+				"tunic": "#5d5648",
+				"pants": "#3f3a34"
+			},
+			"home": "stilt",
+			"lines": [
+				"I say sorry first. If it runs while I'm saying it, that's fair.",
+				"Agnes yells that I'm soft. Then she goes and stands by the crawler rings, when she thinks I've gone."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "hunt",
+					"place": "bog",
+					"leave": 205,
+					"from": "stilt",
+					"lane": -0.8
+				},
+				{
+					"at": 690,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 650,
+					"from": "bog",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "work",
+					"place": "shell",
+					"leave": 706,
+					"from": "kitchen",
+					"lane": -0.6
+				},
+				{
+					"at": 900,
+					"act": "rest",
+					"place": "stilt",
+					"leave": 895,
+					"from": "shell",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "landing",
+					"leave": 1011,
+					"from": "stilt",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "stilt",
+					"leave": 1131,
+					"from": "landing",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "stilt"
+				}
+			]
+		},
+		{
+			"npc": 176,
+			"id": "olwen_lisk",
+			"name": "Olwen Lisk",
+			"job": "Teacher",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#b68362",
+				"hair": "#d9b25a",
+				"tunic": "#4a4a38",
+				"pants": "#33342a"
+			},
+			"home": "school",
+			"lines": [
+				"Today's geography. We're just coming to it.",
+				"Linus asks to read my old registers. There's fifty years of them. In the oldest there's a class of thirty, and twelve of the names are just wet."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "read",
+					"place": "school"
+				},
+				{
+					"at": 540,
+					"act": "teach",
+					"place": "school"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 718,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "teach",
+					"place": "school",
+					"leave": 778,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "read",
+					"place": "cards",
+					"leave": 952,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "visit",
+					"place": "lamp",
+					"leave": 1138,
+					"from": "cards",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "school",
+					"leave": 1313,
+					"from": "lamp",
+					"lane": -0.4
+				}
+			],
+			"keeps": "school"
+		},
+		{
+			"npc": 177,
+			"id": "mabli_lisk",
+			"name": "Mabli Lisk",
+			"job": "Reed-weaver",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#4a2218",
+				"tunic": "#6b5a70",
+				"pants": "#2b2d33"
+			},
+			"home": "stilt",
+			"lines": [
+				"Baskets for babies, baskets for soldiers. Same knot. You want them both to come home.",
+				"Agnes told me I'd never belong here. I said, 'Where did you say that you were from?' We've been friends ever since."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "stilt"
+				},
+				{
+					"at": 540,
+					"act": "laundry",
+					"place": "stones",
+					"leave": 522,
+					"from": "stilt",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 714,
+					"from": "stones",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "shop",
+					"place": "brim",
+					"leave": 775,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 870,
+					"act": "work",
+					"place": "shell",
+					"leave": 859,
+					"from": "brim",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "shop",
+					"place": "kitchen",
+					"leave": 1006,
+					"from": "shell",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "stilt",
+					"leave": 1125,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "stilt"
+				}
+			]
+		},
+		{
+			"npc": 178,
+			"id": "twm_lisk",
+			"name": "Twm Lisk",
+			"job": "Child",
+			"size": 0.7,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d09f7e",
+				"hair": "#4a2218",
+				"tunic": "#4a4a38",
+				"pants": "#2b2d33"
+			},
+			"home": "stilt",
+			"lines": [
+				"Say something. ...He didn't sigh! You're all right.",
+				"Uncle Odo said he'd never moved that stake, and my toad sighed so hard that he fell off."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "stilt"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 527,
+					"from": "stilt",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 718,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "landing",
+					"leave": 769,
+					"from": "kitchen",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "bog",
+					"leave": 929,
+					"from": "landing",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "stilt",
+					"leave": 1045,
+					"from": "bog",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "stilt"
+				}
+			]
+		},
+		{
+			"npc": 179,
+			"id": "sedge_tull",
+			"name": "Sedge Tull",
+			"job": "Orphan, pebble-keeper",
+			"size": 0.76,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2d8c8",
+				"hair": "#2c2c3a",
+				"tunic": "#6b5a70",
+				"pants": "#33342a"
+			},
+			"home": "turf",
+			"lines": [
+				"I came up in the spring. Lorna says that I'm early. I don't feel early.",
+				"Fenella holds my hand in a funny way, just the fingers. I said, 'Somebody did that before.' She said, 'I know.' We didn't say anything else for ages. It was nice."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "tend",
+					"place": "rings",
+					"leave": 417,
+					"from": "turf",
+					"lane": 0.8
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 531,
+					"from": "rings",
+					"lane": 0.6
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 718,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "read",
+					"place": "rings",
+					"leave": 773,
+					"from": "kitchen",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "door",
+					"leave": 952,
+					"from": "rings",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "turf",
+					"leave": 1074,
+					"from": "door",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "turf"
+				}
+			]
+		},
+		{
+			"npc": 180,
+			"id": "kit_rell",
+			"name": "Kit Rell",
+			"job": "Orphan, armorer's boy",
+			"size": 0.87,
+			"look": {
+				"model": "character-medium",
+				"skin": "#ebb895",
+				"hair": "#3b2416",
+				"tunic": "#6b5a70",
+				"pants": "#33342a"
+			},
+			"home": "shell",
+			"lines": [
+				"Agnes shouts because she's fond of you. If she goes quiet, run.",
+				"There's a sleeve in her drawer. She says good night to it. She doesn't know she's doing it. I say good night to it, too, now, so it's not odd."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "shell"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 528,
+					"from": "shell",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 718,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "shell",
+					"leave": 766,
+					"from": "kitchen",
+					"lane": -0.6
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "landing",
+					"leave": 1014,
+					"from": "shell",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "shell",
+					"leave": 1134,
+					"from": "landing",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "shell"
+				}
+			]
+		},
+		{
+			"npc": 181,
+			"id": "bartle",
+			"name": "Bartle Moyle",
+			"job": "Eldest of the fen",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#e6e2dc",
+				"tunic": "#b9a98c",
+				"pants": "#33342a"
+			},
+			"home": "wet",
+			"lines": [
+				"No hook. I'm not after the fish. I like the sitting.",
+				"I poled that cart across. Ten thousand slips. I know my own trade, and I know a passenger's name when I see one. I'd ferried half of them to market. Lisk knows. We don't chat about it, we just sit."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "fish",
+					"place": "landing",
+					"leave": 337,
+					"from": "wet",
+					"lane": -0.4
+				},
+				{
+					"at": 540,
+					"act": "chat",
+					"place": "stones",
+					"leave": 528,
+					"from": "landing",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 713,
+					"from": "stones",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "wet",
+					"leave": 768,
+					"from": "kitchen",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "first",
+					"leave": 950,
+					"from": "wet",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "lamp",
+					"leave": 1132,
+					"from": "first",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "wet",
+					"leave": 1243,
+					"from": "lamp",
+					"lane": -0.4
+				}
+			]
+		}
+	]
+}

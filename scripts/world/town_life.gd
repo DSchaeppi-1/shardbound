@@ -24,7 +24,8 @@ var _n := 0                      # ticks: people behind doors are looked up ever
 
 func _ready() -> void:
 	name = "TownLife"
-	for f in ["azure_concord", "skyforge", "gilded_accord", "veilmind", "quickgene_lab"]:
+	for f in ["azure_concord", "skyforge", "gilded_accord", "veilmind", "quickgene_lab",
+			"thornwild_pact", "rotbloom_circle", "cinderhorde", "stormroot", "verdant_wardens"]:
 		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/towns/%s.json" % f))
 		if d is Dictionary:
 			towns.append(d)
@@ -103,8 +104,16 @@ func _hang_doors(t: Dictionary) -> void:
 
 ## Every walk as a list of points from door to door, with its length.
 func _prepare(t: Dictionary) -> void:
+	# A tent's flap or a hollow tree's mouth lies behind its doorstep: people go all the way in.
+	var deep := 1.4 if t["guild"] in ["cinderhorde", "stormroot", "verdant_wardens"] else 0.0
+	var camp: bool = GameData.villages.has(t["guild"])
+	for k in t["places"]:
+		var pl: Dictionary = t["places"][k]
+		if pl.has("door"):
+			pl["sill"] = _v2(pl["door"]) - _v2(pl["front"]) * deep
 	for p: Dictionary in t["people"]:
-		for s: Dictionary in p["day"]:
+		for di in p["day"].size():
+			var s: Dictionary = p["day"][di]
 			if not s.has("leave"):
 				continue
 			var a := str(s["from"])
@@ -114,16 +123,27 @@ func _prepare(t: Dictionary) -> void:
 				pts.reverse()
 			var line := PackedVector2Array()
 			if t["places"][a].has("door"):
-				line.append(_v2(t["places"][a]["door"]))
+				line.append(t["places"][a]["sill"])
+				if camp:                       # straight out first: the path may start round the corner
+					line.append(_v2(t["places"][a]["door"]) + _v2(t["places"][a]["front"]) * 1.6)
 			for q in pts:
 				line.append(_v2(q))
 			if t["places"][b].has("door"):
-				line.append(_v2(t["places"][b]["door"]))
+				if camp:
+					line.append(_v2(t["places"][b]["door"]) + _v2(t["places"][b]["front"]) * 1.6)
+				line.append(t["places"][b]["sill"])
 			s["line"] = line
 			var m := 0.0
 			for i in range(1, line.size()):
 				m += line[i].distance_to(line[i - 1])
 			s["m"] = m
+			if camp:                           # a short hop still takes time at both doors: set off a little sooner
+				var before: Dictionary = p["day"][di - 1]
+				var need := (m + 9.0) / (9.0 if s.has("run") else 3.3)
+				var most := fposmod(float(s["at"]) - float(before["at"]), 1440.0) - 1.0
+				var dur := fposmod(float(s["at"]) - float(s["leave"]), 1440.0)
+				if dur < need:
+					s["leave"] = fposmod(float(s["at"]) - maxf(dur, minf(need, most)), 1440.0)
 
 
 static func _v2(a: Array) -> Vector2:
@@ -176,7 +196,7 @@ static func _walking(t: Dictionary, before: Dictionary, s: Dictionary, p: Dictio
 	var total := float(s["m"])
 	var a: Dictionary = _staying(t, before, p, float(s["leave"]))
 	var b: Dictionary = _staying(t, s, p, float(s["at"]))
-	var near := minf(6.0, total * 0.5)
+	var near := minf(10.0 if t["guild"] in GameData.villages else 6.0, total * 0.5)
 	pos += (a["pos"] - line[0]) * clampf(1.0 - f * total / near, 0.0, 1.0)
 	pos += (b["pos"] - line[line.size() - 1]) * clampf(1.0 - (1.0 - f) * total / near, 0.0, 1.0)
 	return {"walk": true, "run": s.has("run"), "act": s["act"], "place": s["place"], "out": true, "pos": pos, "face": dir, "speed": float(s["m"]) / dur}
@@ -187,23 +207,25 @@ static func _staying(t: Dictionary, s: Dictionary, p: Dictionary, minute: float)
 	var r := {"walk": false, "run": false, "act": s["act"], "place": s["place"], "out": false, "pos": Vector2(pl["x"], pl["z"]), "face": Vector2.DOWN, "speed": 0.0}
 	if pl.has("door"):
 		var front := _v2(pl["front"])
-		r["pos"] = _v2(pl["door"])
+		r["pos"] = pl["sill"]
 		r["face"] = front
 		if str(p.get("keeps", "")) == str(s["place"]) and str(s["act"]) in ["work", "teach", "cook", "laundry", "tend"]:
 			r["out"] = true            # minding the shop: beside the open door
-			r["pos"] += front * 1.0 + front.orthogonal() * 1.5 * float(p.get("side", 1))
+			r["pos"] = _v2(pl["door"]) + front * 1.0 + front.orthogonal() * 1.5 * float(p.get("side", 1))
 		return r
 	r["out"] = str(s["act"]) != "sleep"
 	var n := float(p["npc"])
 	var a := n * 2.4
+	var off: float = pl.get("ring", 1.6)      # what stands in the middle of the yard is walked round
 	if str(s["act"]) in ["play", "train"]:       # round and round the yard
-		a += minute * 1.1
-		r["speed"] = 1.1 * 2.6
-		r["pos"] += Vector2(cos(a), sin(a)) * 2.6
+		var wide := maxf(2.6, off)
+		a = n * 2.4 + minute * 2.86 / wide
+		r["speed"] = 2.86
+		r["pos"] += Vector2(cos(a), sin(a)) * wide
 		r["face"] = Vector2(-sin(a), cos(a))
 	else:
 		var ring := Vector2(cos(a), sin(a))
-		r["pos"] += ring * (1.6 + fmod(n, 3.0) * 0.9)
+		r["pos"] += ring * (off + fmod(n, 3.0) * (0.9 if off < 2.0 else 0.3))
 		r["face"] = -ring
 	return r
 
@@ -270,7 +292,8 @@ func _place(c: Node3D, w: Dictionary, dt: float, per_s: float) -> void:
 		hurry = 1.5
 	var pos: Vector2 = w["pos"]
 	if absf(pos.x - c.position.x) + absf(pos.y - c.position.z) > 0.02:     # the ground is only looked up on the move
-		c.position = Vector3(pos.x, GameData.height(pos.x, pos.y), pos.y)
+		var wade := GameData.fluid_at(pos.x, pos.y)
+		c.position = Vector3(pos.x, maxf(GameData.height(pos.x, pos.y), float(wade.get("level", -INF)) - 0.6), pos.y)      # knee deep at a ford, never under
 	c.rotation.y = lerp_angle(c.rotation.y, atan2(w["face"].x, w["face"].y), clampf(dt * 8.0, 0.0, 1.0))
 	c.speed = float(w["speed"]) * per_s * hurry
 	# The run clip starts at 6 m/s; a late child should look it at 4.
