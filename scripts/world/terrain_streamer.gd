@@ -486,6 +486,16 @@ func _scanned_boulders() -> void:
 	if m:
 		m.set_meta("own_mat", true)
 		_meshes["rock"] = m
+	# Logs / stumps (harvestable): sunk so the 0.3 m placement lift doesn't float them.
+	var ex: Dictionary = GroundPlants.cfg().get("extras", {})
+	for pair in [["log_ph", "log"], ["stump_ph", "stump"]]:
+		_meshes[pair[0]] = _meshes["trunk"]   # fallback: a plain trunk
+		var ms := GroundPlants.model_meshes(str(ex.get(pair[1], {}).get("scene", "")))
+		if not ms.is_empty():
+			var sink := 0.3 + float(ex.get(pair[1], {}).get("sink", 0.1))
+			var lm := GroundPlants.bake_parts([[ms[0], Transform3D(Basis(), Vector3(0, -sink, 0))]])
+			lm.set_meta("own_mat", true)
+			_meshes[pair[0]] = lm
 
 
 ## Leaf cards for a crown of radius r / half-height hh: `n` alpha-cut quads of
@@ -667,6 +677,14 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 			kind = "crystal"
 		_place_resource(root, key, idx, kind, p, rng, batch)
 		idx += 1
+	if biome in ["jungle", "swamp"]:
+		for kind in ["fallen_log", "stump"]:
+			for t in rng.randi_range(0 if biome == "jungle" or kind == "stump" else 1, 2 if biome == "jungle" else 1):
+				var p := _rand_point(rng, ox, oz)
+				if _is_blocked(p, blocked) or not GameData.fluid_at(p.x, p.z).is_empty():
+					continue
+				_place_resource(root, key, idx, kind, p, rng, batch)
+				idx += 1
 	if biome == "volcanic" and rng.randf() < 0.5:
 		_vent(root, _rand_point(rng, ox, oz), rng, blocked)
 	if biome == "jungle":
@@ -906,6 +924,9 @@ const RESOURCE_DEFS := {
 	"rock":         {"yield": {"stone": 3, "flint": 2}, "hp": 150, "mesh": ["rock"], "mat": ["rock"], "scale": [0.8, 1.8]},
 	"ore":          {"yield": {"metal_ore": 2, "stone": 1}, "hp": 220, "mesh": ["ore_rock"], "mat": ["ore"], "scale": [1.0, 1.6]},
 	"crystal":      {"yield": {"aether_shard": 1, "stone": 1}, "hp": 260, "mesh": ["crystal"], "mat": ["crystal"], "scale": [0.8, 1.4]},
+	# Art pass (S35): CC0 fallen trunks and stumps as harvestable wood (jungle / swamp).
+	"fallen_log":   {"yield": {"wood": 4, "fiber": 1}, "hp": 90, "mesh": ["log_ph"], "mat": ["bark"], "scale": [1.6, 2.2]},
+	"stump":        {"yield": {"wood": 2}, "hp": 70, "mesh": ["stump_ph"], "mat": ["bark"], "scale": [1.2, 1.8]},
 }
 
 
