@@ -85,6 +85,7 @@ func run(m: Node, out_path: String) -> void:
 	results["walk_city"] = {"frames": frames_n, "frame_ms_avg": snappedf(wsum / frames_n, 0.01), "frame_ms_worst": snappedf(wworst, 0.01), "frames_over_16ms": over}
 	print("BENCH walk_city ", JSON.stringify(results["walk_city"]))
 	print("BENCH chunk phases worst ms ", JSON.stringify(main.streamer.phase_worst))
+	print("BENCH ground plants worst ms ", float(preload("res://scripts/world/ground_plants.gd").worst_usec) / 1000.0)
 	var f := FileAccess.open(out_path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(results, "  "))

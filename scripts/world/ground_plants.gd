@@ -9,6 +9,7 @@ static var _variants: Dictionary = {}   # plant id -> Array[Mesh] (the glTF's me
 static var _clumps: Dictionary = {}     # plant id -> one Mesh holding every variant as a clump
 static var _tinted: Dictionary = {}     # "biome|mesh id" -> Mesh with tinted materials
 static var placed := 0                  # plants placed (tests)
+static var worst_usec := 0              # slowest chunk build (bench)
 static var loaded := false
 
 
@@ -40,6 +41,13 @@ static func warm() -> void:
 		if not meshes.is_empty():
 			_variants[pid] = meshes
 			_clumps[pid] = _bake_clump(meshes, float(plants[pid].get("spread", 0.5)))
+	# Tinted copies per biome now, not in the first chunk's build slot.
+	var biomes: Dictionary = cfg().get("biomes", {})
+	for b in biomes:
+		var tc: Array = biomes[b].get("tint", [1, 1, 1])
+		for pid in biomes[b].get("mix", {}):
+			if _clumps.has(pid):
+				_mesh_for(_clumps[pid], b, Color(float(tc[0]), float(tc[1]), float(tc[2])))
 
 
 ## All variants of a plant in one mesh, set around a centre - a natural clump,
@@ -115,9 +123,10 @@ static func _pick(mix: Dictionary, rng: RandomNumberGenerator) -> String:
 
 
 ## Scatter this chunk's undergrowth; returns how many plants were placed.
-static func build(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, biome: String, blocked: Array, streamer: Node) -> int:
+static func build(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, biome: String, blocked: Array, streamer: Node, h := PackedFloat32Array()) -> int:
 	if _variants.is_empty():
 		return 0
+	var t0 := Time.get_ticks_usec()
 	var bc: Dictionary = cfg().get("biomes", {}).get(biome, {})
 	if bc.is_empty():
 		return 0
@@ -132,8 +141,10 @@ static func build(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, biome
 	var count := 0
 	for c in rng.randi_range(int(cl[0]), int(cl[1])):
 		var centre: Vector3 = streamer._rand_point(rng, key.x * streamer.CHUNK, key.y * streamer.CHUNK)
-		if streamer._is_blocked(centre, blocked):
+		if streamer._is_blocked(centre, blocked) or not GameData.fluid_at(centre.x, centre.z).is_empty():
 			continue
+		if absf(streamer.grid_height(h, key, centre.x + 1.5, centre.z) - streamer.grid_height(h, key, centre.x - 1.5, centre.z)) > 2.2:
+			continue   # cliff faces stay bare (checked once per bed: height samples cost)
 		for i in rng.randi_range(int(pc[0]), int(pc[1])):
 			var pid := _pick(mix, rng)
 			if not _clumps.has(pid):
@@ -142,11 +153,7 @@ static func build(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, biome
 			var d := sqrt(rng.randf()) * rad
 			var x := centre.x + cos(a) * d
 			var z := centre.z + sin(a) * d
-			if not GameData.fluid_at(x, z).is_empty():
-				continue
-			var y := GameData.height(x, z)
-			if absf(GameData.height(x + 0.6, z) - GameData.height(x - 0.6, z)) > 0.9:
-				continue   # cliff faces stay bare
+			var y: float = streamer.grid_height(h, key, x, z)
 			var sr: Array = plants[pid].get("scale", [1, 1])
 			# Bigger towards the middle of a clump, like a real fern bed.
 			var s := lerpf(float(sr[0]), float(sr[1]), clampf(rng.randf() * (1.2 - d / rad), 0.0, 1.0))
@@ -172,4 +179,5 @@ static func build(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, biome
 		root.add_child(mmi)
 		streamer.set_range(mmi, reach)
 	placed += count
+	worst_usec = maxi(worst_usec, Time.get_ticks_usec() - t0)
 	return count
