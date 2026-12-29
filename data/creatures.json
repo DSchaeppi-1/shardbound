@@ -1849,8 +1849,8 @@
       "shape": {
         "_reads": "broad-muzzled drum-chested beast (brief)",
         "pitch": 0.55,
-        "girth": 1.3,
-        "chest": 1.65,
+        "girth": 1.1,
+        "chest": 1.75,
         "head": 1.1,
         "snout": 0.9,
         "snout_r": 1.95,
@@ -1864,7 +1864,8 @@
         "claws": 1.3,
         "muscle": 1.0,
         "eye_glow": "#ff9a40",
-        "fangs": 1.3
+        "fangs": 1.3,
+        "legs": 1.25
       },
       "active": "day"
     },
@@ -3462,7 +3463,7 @@
     "bloomshroom": {
       "name": "Bloomshroom",
       "body": "biped",
-      "size": 1.1,
+      "size": 1.5,
       "skin": {
         "pattern": "mottled",
         "base": [
@@ -3516,10 +3517,10 @@
         "head": 0.9,
         "snout": 0.0,
         "eyes": 0.9,
-        "cap": 1.5,
+        "cap": 1.8,
         "tail": 0.0,
         "leg_r": 1.2,
-        "legs": 0.55,
+        "legs": 0.7,
         "arms": 0.0,
         "feet": "none"
       },

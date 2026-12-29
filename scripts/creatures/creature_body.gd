@@ -1613,13 +1613,15 @@ func add_extras(list: Array) -> int:
 				var qy: float = torso.position.y if torso else 1.0
 				var qg := _sh("girth")
 				var ql := _sh("len")
-				for row in 6:
-					for k in 5:
-						var qa := -1.1 + 2.2 * float(k) / 4.0
-						var qp := BoxMesh.new()
-						qp.size = Vector3(0.24, 0.06, 0.24) * qg
-						var qm := _part(qp, _accent, Vector3(sin(qa) * 0.42 * qg, qy + cos(qa) * 0.38 * qg, (0.55 - row * 0.22) * ql))
-						qm.rotation = Vector3(0.25, 0, -qa)
+				# Overlapping shingles: each row tilts back over the next, offset half a plate.
+				for row in 8:
+					var rk := 6 if row % 2 == 0 else 5
+					for k in rk:
+						var qa := -1.25 + 2.5 * (float(k) + (0.0 if row % 2 == 0 else 0.5)) / 5.0
+						var qp := PrismMesh.new()
+						qp.size = Vector3(0.3, 0.07, 0.34) * qg
+						var qm := _part(qp, _accent, Vector3(sin(qa) * 0.45 * qg, qy + cos(qa) * 0.41 * qg, (0.7 - row * 0.2) * ql))
+						qm.rotation = Vector3(0.35, 0, -qa)
 			"bristles":   # S38: a crest of stiff dark hackles along the spine (boars, wolves)
 				var bty: float = torso.position.y if torso else 1.0
 				var bg := _sh("girth")
