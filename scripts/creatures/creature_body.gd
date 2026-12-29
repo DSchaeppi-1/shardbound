@@ -783,22 +783,61 @@ func _wing(side: float, at: Vector3, span: float) -> Node3D:
 	pivot.position = at
 	pivot.scale = Vector3.ONE * span
 	add_child(pivot)
-	_part(_capsule(0.045, 0.9), _accent, Vector3(side * 0.42, 0.02, 0), pivot).rotation.z = PI / 2
-	_part(_wing_membrane(side, 0.84, [0.0, -0.75, -0.85, -0.7], 0.0), _membrane_material(), Vector3.ZERO, pivot)
+	var feathered: bool = body_type == "flyer" and not shape.get("accent_wings", false)
+	_part(_capsule(0.045, 0.9), _mat if feathered else _accent, Vector3(side * 0.42, 0.02, 0), pivot).rotation.z = PI / 2
+	if feathered:
+		_feathers(pivot, side, 0.84, 6, 0.42, 0.62)      # secondaries along the arm
+	else:
+		_part(_wing_membrane(side, 0.84, [0.0, -0.75, -0.85, -0.7], 0.0), _membrane_material(), Vector3.ZERO, pivot)
 	var outer_j := Node3D.new()
 	outer_j.name = "Outer"
 	outer_j.position = Vector3(side * 0.84, 0, 0)
 	pivot.add_child(outer_j)
-	_part(_capsule(0.035, 0.85), _accent, Vector3(side * 0.4, 0.02, 0.03), outer_j).rotation.z = PI / 2 - side * 0.15
-	for f in 3:
-		var strut := _part(_capsule(0.018, 0.85), _accent, Vector3.ZERO, outer_j)
-		var fa := -0.35 - f * 0.42
-		strut.position = Vector3(side * cos(fa) * 0.4, 0.015, sin(fa) * 0.4)
-		strut.rotation = Vector3(0, -side * fa, PI / 2)
-	_part(_wing_membrane(side, 0.82, [-0.7, -0.62, -0.42, -0.05], 0.06), _membrane_material(), Vector3.ZERO, outer_j)
+	_part(_capsule(0.035, 0.85), _mat if feathered else _accent, Vector3(side * 0.4, 0.02, 0.03), outer_j).rotation.z = PI / 2 - side * 0.15
+	if feathered:
+		_feathers(outer_j, side, 0.82, 7, 0.62, 0.95, true)   # primaries fan out at the tip
+	else:
+		for f in 3:
+			var strut := _part(_capsule(0.018, 0.85), _accent, Vector3.ZERO, outer_j)
+			var fa := -0.35 - f * 0.42
+			strut.position = Vector3(side * cos(fa) * 0.4, 0.015, sin(fa) * 0.4)
+			strut.rotation = Vector3(0, -side * fa, PI / 2)
+		_part(_wing_membrane(side, 0.82, [-0.7, -0.62, -0.42, -0.05], 0.06), _membrane_material(), Vector3.ZERO, outer_j)
 	pivot.set_meta("outer", outer_j)
 	wings.append(pivot)
 	return pivot
+
+
+var _feather_mat: StandardMaterial3D = null
+
+
+## S38 bird wings: a row of overlapping flight feathers (flattened tapered
+## blades) hanging back from a wing bone; `fan` spreads the primaries at the tip.
+func _feathers(parent: Node3D, side: float, span: float, n: int, l0: float, l1: float, fan: bool = false) -> void:
+	if _feather_mat == null:
+		_feather_mat = StandardMaterial3D.new()
+		_feather_mat.vertex_color_use_as_albedo = true
+		_feather_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		_feather_mat.roughness = 0.75
+	var base := _mat.albedo_color if _mat.albedo_texture == null else skin_color()
+	if skin_base.r >= 0.0:
+		base = skin_base
+	var tipc := base.darkened(0.45)
+	if shape.has("feather_tip"):
+		tipc = Color.html(str(shape["feather_tip"]))
+	for k in n:
+		var t := (float(k) + 0.5) / float(n)
+		var x := side * span * t
+		var ln := lerpf(l0, l1, t if fan else 0.5)
+		var ang := (-0.15 - 0.55 * t) if fan else -0.1      # primaries rake back toward the tip
+		var dirv := Vector3(side * sin(-ang) * 0.6, -0.02, -cos(ang))
+		var w := 0.11 * (1.0 - 0.3 * t)
+		var pts := [Vector3(x, 0.0, 0.0), Vector3(x, -0.005, 0.0) + dirv * ln * 0.35, Vector3(x, -0.01, 0.0) + dirv * ln * 0.75, Vector3(x, -0.02, 0.0) + dirv * ln]
+		var fm := MeshInstance3D.new()
+		fm.mesh = horn_mesh(pts, w, base, tipc, 8, 6)
+		fm.scale = Vector3(1.0, 0.12, 1.0)                    # flattened into a blade
+		fm.material_override = _feather_mat
+		parent.add_child(fm)
 
 
 ## M21: flat glide membranes along the ribs (kite lizards); they flap with the wings.
@@ -1550,6 +1589,27 @@ func add_extras(list: Array) -> int:
 					bm.mesh = horn_mesh(bp2, 0.035 * bg, bc, bc.lightened(0.25), 6, 5)
 					bm.material_override = _horn_material()
 					add_child(bm)
+			"rags":   # S38: torn cloth strips hanging from the shoulders and waist (the forgotten)
+				var rty: float = torso.position.y if torso else 1.4
+				var rm := StandardMaterial3D.new()
+				rm.albedo_color = Color.html(str(shape.get("rag_color", "#3a3734")))
+				rm.roughness = 0.95
+				rm.cull_mode = BaseMaterial3D.CULL_DISABLED
+				var rrng := RandomNumberGenerator.new()
+				rrng.seed = 404
+				for i in 14:
+					var ra := TAU * float(i) / 14.0 + rrng.randf_range(-0.15, 0.15)
+					var rlen := rrng.randf_range(0.35, 0.8)
+					var strip := BoxMesh.new()
+					strip.size = Vector3(rrng.randf_range(0.08, 0.16), rlen, 0.012)
+					var rr2 := 0.46 * _sh("girth") + 0.03   # just outside the body surface
+					var ry := rty + (0.35 if i % 2 == 0 else -0.25)
+					var st2 := MeshInstance3D.new()
+					st2.mesh = strip
+					st2.material_override = rm
+					st2.position = Vector3(cos(ra) * rr2, ry - rlen * 0.5, sin(ra) * rr2)
+					st2.rotation = Vector3(rrng.randf_range(-0.12, 0.12), -ra + PI / 2, rrng.randf_range(-0.1, 0.1))
+					add_child(st2)
 			"spine_dome":   # M21: a hedgehog's dome of spines over the back
 				var dy: float = torso.position.y if torso else 1.0
 				var rng := RandomNumberGenerator.new()
