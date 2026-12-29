@@ -1923,6 +1923,7 @@ func run(m: Node) -> void:
 	check(GameState.lore_read.size() == lr0 + 1, "each shard is read once")
 
 	await _explorer_notes(p)
+	await _town_life(p)
 
 	# Element-touched breeding: a newborn beside a full ley spring carries its element
 	var ets: Node3D = main.ley_springs[0]
@@ -2609,6 +2610,78 @@ func _make_tame(id: String, male: bool, at: Vector3) -> Creature:
 
 
 ## Explorer notes: the data, where they stand, reading, the journal and saves.
+## Named residents: the Azure Concord's people keep their planned day.
+func _town_life(p: Node3D) -> void:
+	var tl: Node3D = main.town_life
+	var t: Dictionary = tl.towns[0]
+	var by := {}
+	var lines_ok := true
+	for q: Dictionary in t["people"]:
+		by[q["id"]] = q
+		lines_ok = lines_ok and (q["lines"] as Array).size() >= 2 and not GameData.guilds.any(func(g): return g["npc"] == q["name"])
+	check(by.size() == 30 and lines_ok, "the Azure Concord has 30 named residents, each with lines of their own (%d)" % by.size())
+	# Timetable: the headmaster is on the road at 7:26 and minds his door from 7:30.
+	var w1: Dictionary = tl.at(t, by["corwin_thwaite"], 7 * 60 + 26)
+	var w2: Dictionary = tl.at(t, by["corwin_thwaite"], 7 * 60 + 31)
+	var w3: Dictionary = tl.at(t, by["corwin_thwaite"], 3 * 60)
+	var w4: Dictionary = tl.at(t, by["dot_hale"], 8 * 60 + 13)
+	check(w1["walk"] and w2["place"] == "school" and w2["out"] and not w3["out"] and w4["run"] and w4["place"] == "school", "the school opens at 7:30 and Dot runs there late")
+	# Nobody jumps: from one second to the next they move no faster than a run.
+	var jump := 0.0
+	var dash := 0.0
+	for q: Dictionary in t["people"]:
+		var was: Dictionary = tl.at(t, q, 0.0)
+		for i in range(1, 2880):
+			var w: Dictionary = tl.at(t, q, i * 0.5)
+			if w["run"] or was["run"]:
+				dash = maxf(dash, was["pos"].distance_to(w["pos"]))
+			else:
+				jump = maxf(jump, was["pos"].distance_to(w["pos"]))
+			was = w
+	check(jump < 3.2 and dash < 6.5, "residents walk their routes without jumping (fastest second %.1f m, running %.1f m)" % [jump, dash])
+	# In the street: bodies near the player, a talk, and the walk waits for it.
+	var keep: Array = [p.global_position, main.time_of_day, GameState.people_met.duplicate(true)]
+	GameState.people_met = {}
+	main.time_of_day = (7 * 60 + 24.5) / 1440.0
+	var cp: Array = t["centre"]
+	p.global_position = Vector3(cp[0], GameData.height(cp[0], cp[1]) + 1.0, cp[1])
+	main.streamer.ensure_loaded(p.global_position)
+	for i in 60:
+		tl.tick(0.13)
+	var c: Node3D = tl.people.get("corwin_thwaite")
+	check(c != null and c.out_now and c.interact_label() == "Talk to Corwin Thwaite", "residents near the player are in the street (%d)" % tl.people.size())
+	if c:
+		c.interact(p)
+		p.global_position = c.global_position + Vector3(1.5, 0.5, 0)
+		var at0: Vector3 = c.global_position
+		main.time_of_day += 4.0 / 1440.0
+		c.lag += 4.0
+		tl.tick(0.1)
+		check(main.hud.panel.visible and c.global_position.distance_to(at0) < 0.3 and c.lag > 4.0, "a resident stops to talk")
+		var first: Dictionary = {"n": GameState.people_met["corwin_thwaite"][0]}
+		var again: Dictionary = tl.next_line(c)
+		main.time_of_day += 61.0 / 1440.0
+		var second: Dictionary = tl.next_line(c)
+		check(int(first["n"]) == 1 and again["again"] and again["text"] == c.info["lines"][0] and second["text"] == c.info["lines"][1], "each visit brings the next line, not the same visit twice")
+		main.hud.close_panel()
+		tl.tick(0.1)
+		check(tl.talking == null, "saying goodbye lets them go on")
+	p.global_position = Vector3(0, GameData.height(0, 8) + 1.0, 8)
+	tl.tick(0.1)
+	await frames(2)
+	check(tl.people.is_empty(), "residents have bodies only near the player")
+	GameState.people_met = {"dot_hale": [2, 500.0]}
+	GameState.save_game("smoke_town")
+	GameState.people_met = {}
+	GameState.load_game("smoke_town")
+	check(int(GameState.people_met.get("dot_hale", [0])[0]) == 2, "who you have met survives a save")
+	GameState.delete_save("smoke_town")
+	GameState.people_met = keep[2]
+	main.time_of_day = keep[1]
+	p.global_position = keep[0]
+	main.streamer.ensure_loaded(keep[0])
+
+
 func _explorer_notes(p: Node3D) -> void:
 	var all: Array = GameData.notes_cfg.get("notes", [])
 	var ids := {}

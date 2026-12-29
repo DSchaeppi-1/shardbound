@@ -1263,6 +1263,21 @@ func open_npc(npc: Node) -> void:
 	_fill_npc(npc)
 
 
+## A resident of a town: one line per conversation (town_life.gd picks it).
+func open_person(c: Node, said: Dictionary) -> void:
+	_panel_mode = "npc"
+	panel.visible = true
+	_set_mouse(false)
+	_clear_panel(str(c.info["name"]))
+	panel_body.add_child(_label("%s\n%s" % [c.info["job"], c.town.describe(c)], 14, Color(0.75, 0.8, 0.88)))
+	var l := _label("\n\"%s\"\n" % said["text"], 17, Color(0.95, 0.9, 0.75))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2(600, 0)
+	panel_body.add_child(l)
+	if int(said["left"]) > 0:
+		panel_body.add_child(_label("Has more to tell you. Come back in a while.", 13, Color(0.7, 0.7, 0.7)))
+
+
 func _greet_async(label: Label, g: Dictionary) -> void:
 	var txt: String = await DialogueBridge.greeting(get_tree(), g["npc"], g)
 	if is_instance_valid(label):

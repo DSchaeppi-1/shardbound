@@ -1,0 +1,3351 @@
+{
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work.",
+	"guild": "azure_concord",
+	"centre": [
+		-204,
+		-66
+	],
+	"places": {
+		"court": {
+			"name": "The Court of Nine",
+			"x": -203.0,
+			"z": -31.0,
+			"door": [
+				-198.95,
+				-31.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"school": {
+			"name": "The Plumb School",
+			"x": -243.0,
+			"z": -95.0,
+			"door": [
+				-238.3,
+				-95.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"table": {
+			"name": "The Level Table",
+			"x": -223.0,
+			"z": -51.0,
+			"door": [
+				-218.95,
+				-51.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"inn": {
+			"name": "The Ninth Bell",
+			"x": -203.0,
+			"z": -75.0,
+			"door": [
+				-197.1,
+				-75.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"forge": {
+			"name": "True Edge",
+			"x": -179.0,
+			"z": -95.0,
+			"door": [
+				-174.3,
+				-95.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"clock": {
+			"name": "The Water Clock",
+			"x": -243.0,
+			"z": -31.0,
+			"door": [
+				-236.95,
+				-31.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"index": {
+			"name": "The Index",
+			"x": -223.0,
+			"z": -31.0,
+			"door": [
+				-218.1,
+				-31.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"landing": {
+			"name": "The High Landing",
+			"x": -203.0,
+			"z": -95.0,
+			"door": [
+				-196.45,
+				-95.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"seam": {
+			"name": "Straight Seam",
+			"x": -179.0,
+			"z": -31.0,
+			"door": [
+				-173.0,
+				-31.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"measure": {
+			"name": "Measure for Measure",
+			"x": -159.0,
+			"z": -75.0,
+			"door": [
+				-155.25,
+				-75.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"bellcot": {
+			"name": "Bell Cottage",
+			"x": -179.0,
+			"z": -51.0,
+			"door": [
+				-173.95,
+				-51.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"hinge": {
+			"name": "Hinge Row",
+			"x": -223.0,
+			"z": -95.0,
+			"door": [
+				-216.8,
+				-95.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"head": {
+			"name": "Headmaster's house",
+			"x": -243.0,
+			"z": -75.0,
+			"door": [
+				-238.6,
+				-75.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"gate": {
+			"name": "Gatehouse",
+			"x": -267.0,
+			"z": -75.0,
+			"door": [
+				-260.5,
+				-75.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"rooms": {
+			"name": "Clerks' Rooms",
+			"x": -223.0,
+			"z": -11.0,
+			"door": [
+				-218.1,
+				-11.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
+		"steps": {
+			"name": "Lower Steps fountain",
+			"x": -179,
+			"z": -75
+		},
+		"lines": {
+			"name": "The Drying Terrace",
+			"x": -203,
+			"z": -51
+		},
+		"heath": {
+			"name": "Heron Heath",
+			"x": -294.8,
+			"z": -95.8
+		}
+	},
+	"paths": {
+		"bellcot>head": [
+			[
+				-172.0,
+				-52.0
+			],
+			[
+				-172.0,
+				-60.0
+			],
+			[
+				-234.0,
+				-74.0
+			],
+			[
+				-236.0,
+				-76.0
+			]
+		],
+		"bellcot>lines": [
+			[
+				-172.0,
+				-52.0
+			],
+			[
+				-172.0,
+				-60.0
+			],
+			[
+				-186.0,
+				-60.0
+			],
+			[
+				-204.0,
+				-52.0
+			]
+		],
+		"bellcot>steps": [
+			[
+				-172.0,
+				-52.0
+			],
+			[
+				-174.0,
+				-70.0
+			],
+			[
+				-180.0,
+				-76.0
+			]
+		],
+		"clock>gate": [
+			[
+				-236.0,
+				-32.0
+			],
+			[
+				-240.0,
+				-44.0
+			],
+			[
+				-258.0,
+				-76.0
+			]
+		],
+		"clock>head": [
+			[
+				-236.0,
+				-32.0
+			],
+			[
+				-236.0,
+				-76.0
+			]
+		],
+		"clock>heath": [
+			[
+				-236.0,
+				-32.0
+			],
+			[
+				-238.0,
+				-38.0
+			],
+			[
+				-260.0,
+				-58.0
+			],
+			[
+				-276.0,
+				-70.0
+			],
+			[
+				-278.0,
+				-82.0
+			],
+			[
+				-294.0,
+				-88.0
+			],
+			[
+				-294.0,
+				-96.0
+			]
+		],
+		"clock>landing": [
+			[
+				-236.0,
+				-32.0
+			],
+			[
+				-200.0,
+				-64.0
+			],
+			[
+				-196.0,
+				-70.0
+			],
+			[
+				-194.0,
+				-96.0
+			]
+		],
+		"clock>steps": [
+			[
+				-236.0,
+				-32.0
+			],
+			[
+				-180.0,
+				-76.0
+			]
+		],
+		"court>forge": [
+			[
+				-198.0,
+				-30.0
+			],
+			[
+				-172.0,
+				-90.0
+			],
+			[
+				-172.0,
+				-96.0
+			]
+		],
+		"court>gate": [
+			[
+				-198.0,
+				-30.0
+			],
+			[
+				-198.0,
+				-40.0
+			],
+			[
+				-220.0,
+				-56.0
+			],
+			[
+				-250.0,
+				-66.0
+			],
+			[
+				-258.0,
+				-76.0
+			]
+		],
+		"court>hinge": [
+			[
+				-198.0,
+				-30.0
+			],
+			[
+				-200.0,
+				-48.0
+			],
+			[
+				-210.0,
+				-70.0
+			],
+			[
+				-216.0,
+				-96.0
+			]
+		],
+		"court>index": [
+			[
+				-198.0,
+				-30.0
+			],
+			[
+				-198.0,
+				-22.0
+			],
+			[
+				-208.0,
+				-22.0
+			],
+			[
+				-216.0,
+				-32.0
+			]
+		],
+		"court>inn": [
+			[
+				-198.0,
+				-30.0
+			],
+			[
+				-196.0,
+				-76.0
+			]
+		],
+		"court>rooms": [
+			[
+				-198.0,
+				-30.0
+			],
+			[
+				-198.0,
+				-22.0
+			],
+			[
+				-212.0,
+				-18.0
+			],
+			[
+				-216.0,
+				-12.0
+			]
+		],
+		"court>table": [
+			[
+				-198.0,
+				-30.0
+			],
+			[
+				-198.0,
+				-40.0
+			],
+			[
+				-218.0,
+				-52.0
+			]
+		],
+		"forge>clock": [
+			[
+				-172.0,
+				-96.0
+			],
+			[
+				-172.0,
+				-88.0
+			],
+			[
+				-236.0,
+				-32.0
+			]
+		],
+		"forge>gate": [
+			[
+				-172.0,
+				-96.0
+			],
+			[
+				-172.0,
+				-88.0
+			],
+			[
+				-250.0,
+				-84.0
+			],
+			[
+				-258.0,
+				-76.0
+			]
+		],
+		"forge>seam": [
+			[
+				-172.0,
+				-96.0
+			],
+			[
+				-172.0,
+				-32.0
+			]
+		],
+		"forge>steps": [
+			[
+				-172.0,
+				-96.0
+			],
+			[
+				-174.0,
+				-82.0
+			],
+			[
+				-180.0,
+				-76.0
+			]
+		],
+		"gate>heath": [
+			[
+				-258.0,
+				-76.0
+			],
+			[
+				-258.0,
+				-80.0
+			],
+			[
+				-294.0,
+				-88.0
+			],
+			[
+				-294.0,
+				-96.0
+			]
+		],
+		"gate>steps": [
+			[
+				-258.0,
+				-76.0
+			],
+			[
+				-248.0,
+				-84.0
+			],
+			[
+				-186.0,
+				-82.0
+			],
+			[
+				-180.0,
+				-76.0
+			]
+		],
+		"head>heath": [
+			[
+				-236.0,
+				-76.0
+			],
+			[
+				-236.0,
+				-84.0
+			],
+			[
+				-294.0,
+				-88.0
+			],
+			[
+				-294.0,
+				-96.0
+			]
+		],
+		"head>lines": [
+			[
+				-236.0,
+				-76.0
+			],
+			[
+				-204.0,
+				-52.0
+			]
+		],
+		"head>steps": [
+			[
+				-236.0,
+				-76.0
+			],
+			[
+				-204.0,
+				-82.0
+			],
+			[
+				-184.0,
+				-80.0
+			],
+			[
+				-180.0,
+				-76.0
+			]
+		],
+		"hinge>head": [
+			[
+				-216.0,
+				-96.0
+			],
+			[
+				-216.0,
+				-90.0
+			],
+			[
+				-236.0,
+				-76.0
+			]
+		],
+		"hinge>steps": [
+			[
+				-216.0,
+				-96.0
+			],
+			[
+				-212.0,
+				-88.0
+			],
+			[
+				-180.0,
+				-76.0
+			]
+		],
+		"index>bellcot": [
+			[
+				-216.0,
+				-32.0
+			],
+			[
+				-206.0,
+				-40.0
+			],
+			[
+				-172.0,
+				-42.0
+			],
+			[
+				-172.0,
+				-52.0
+			]
+		],
+		"index>head": [
+			[
+				-216.0,
+				-32.0
+			],
+			[
+				-218.0,
+				-56.0
+			],
+			[
+				-236.0,
+				-76.0
+			]
+		],
+		"index>landing": [
+			[
+				-216.0,
+				-32.0
+			],
+			[
+				-196.0,
+				-70.0
+			],
+			[
+				-194.0,
+				-96.0
+			]
+		],
+		"index>lines": [
+			[
+				-216.0,
+				-32.0
+			],
+			[
+				-204.0,
+				-52.0
+			]
+		],
+		"index>measure": [
+			[
+				-216.0,
+				-32.0
+			],
+			[
+				-184.0,
+				-60.0
+			],
+			[
+				-154.0,
+				-68.0
+			],
+			[
+				-154.0,
+				-76.0
+			]
+		],
+		"index>rooms": [
+			[
+				-216.0,
+				-32.0
+			],
+			[
+				-216.0,
+				-12.0
+			]
+		],
+		"index>steps": [
+			[
+				-216.0,
+				-32.0
+			],
+			[
+				-180.0,
+				-76.0
+			]
+		],
+		"inn>bellcot": [
+			[
+				-196.0,
+				-76.0
+			],
+			[
+				-172.0,
+				-60.0
+			],
+			[
+				-172.0,
+				-52.0
+			]
+		],
+		"inn>forge": [
+			[
+				-196.0,
+				-76.0
+			],
+			[
+				-172.0,
+				-88.0
+			],
+			[
+				-172.0,
+				-96.0
+			]
+		],
+		"inn>head": [
+			[
+				-196.0,
+				-76.0
+			],
+			[
+				-196.0,
+				-82.0
+			],
+			[
+				-212.0,
+				-82.0
+			],
+			[
+				-236.0,
+				-76.0
+			]
+		],
+		"inn>landing": [
+			[
+				-196.0,
+				-76.0
+			],
+			[
+				-194.0,
+				-96.0
+			]
+		],
+		"inn>lines": [
+			[
+				-196.0,
+				-76.0
+			],
+			[
+				-198.0,
+				-58.0
+			],
+			[
+				-204.0,
+				-52.0
+			]
+		],
+		"inn>measure": [
+			[
+				-196.0,
+				-76.0
+			],
+			[
+				-158.0,
+				-82.0
+			],
+			[
+				-154.0,
+				-82.0
+			],
+			[
+				-154.0,
+				-76.0
+			]
+		],
+		"inn>seam": [
+			[
+				-196.0,
+				-76.0
+			],
+			[
+				-172.0,
+				-60.0
+			],
+			[
+				-172.0,
+				-32.0
+			]
+		],
+		"inn>steps": [
+			[
+				-196.0,
+				-76.0
+			],
+			[
+				-180.0,
+				-76.0
+			]
+		],
+		"landing>head": [
+			[
+				-194.0,
+				-96.0
+			],
+			[
+				-194.0,
+				-88.0
+			],
+			[
+				-236.0,
+				-76.0
+			]
+		],
+		"landing>hinge": [
+			[
+				-194.0,
+				-96.0
+			],
+			[
+				-194.0,
+				-102.0
+			],
+			[
+				-212.0,
+				-102.0
+			],
+			[
+				-216.0,
+				-96.0
+			]
+		],
+		"landing>rooms": [
+			[
+				-194.0,
+				-96.0
+			],
+			[
+				-198.0,
+				-50.0
+			],
+			[
+				-208.0,
+				-38.0
+			],
+			[
+				-216.0,
+				-12.0
+			]
+		],
+		"landing>steps": [
+			[
+				-194.0,
+				-96.0
+			],
+			[
+				-180.0,
+				-76.0
+			]
+		],
+		"school>head": [
+			[
+				-236.0,
+				-96.0
+			],
+			[
+				-236.0,
+				-76.0
+			]
+		],
+		"school>heath": [
+			[
+				-236.0,
+				-96.0
+			],
+			[
+				-236.0,
+				-104.0
+			],
+			[
+				-294.0,
+				-102.0
+			],
+			[
+				-294.0,
+				-96.0
+			]
+		],
+		"school>hinge": [
+			[
+				-236.0,
+				-96.0
+			],
+			[
+				-228.0,
+				-100.0
+			],
+			[
+				-216.0,
+				-100.0
+			],
+			[
+				-216.0,
+				-96.0
+			]
+		],
+		"school>inn": [
+			[
+				-236.0,
+				-96.0
+			],
+			[
+				-228.0,
+				-90.0
+			],
+			[
+				-196.0,
+				-82.0
+			],
+			[
+				-196.0,
+				-76.0
+			]
+		],
+		"school>landing": [
+			[
+				-236.0,
+				-96.0
+			],
+			[
+				-228.0,
+				-100.0
+			],
+			[
+				-194.0,
+				-102.0
+			],
+			[
+				-194.0,
+				-96.0
+			]
+		],
+		"school>seam": [
+			[
+				-236.0,
+				-96.0
+			],
+			[
+				-184.0,
+				-42.0
+			],
+			[
+				-172.0,
+				-40.0
+			],
+			[
+				-172.0,
+				-32.0
+			]
+		],
+		"school>table": [
+			[
+				-236.0,
+				-96.0
+			],
+			[
+				-218.0,
+				-54.0
+			],
+			[
+				-218.0,
+				-52.0
+			]
+		],
+		"seam>bellcot": [
+			[
+				-172.0,
+				-32.0
+			],
+			[
+				-172.0,
+				-52.0
+			]
+		],
+		"seam>hinge": [
+			[
+				-172.0,
+				-32.0
+			],
+			[
+				-172.0,
+				-60.0
+			],
+			[
+				-198.0,
+				-82.0
+			],
+			[
+				-212.0,
+				-88.0
+			],
+			[
+				-216.0,
+				-96.0
+			]
+		],
+		"steps>lines": [
+			[
+				-180.0,
+				-76.0
+			],
+			[
+				-204.0,
+				-52.0
+			]
+		],
+		"table>clock": [
+			[
+				-218.0,
+				-52.0
+			],
+			[
+				-218.0,
+				-46.0
+			],
+			[
+				-236.0,
+				-32.0
+			]
+		],
+		"table>forge": [
+			[
+				-218.0,
+				-52.0
+			],
+			[
+				-172.0,
+				-88.0
+			],
+			[
+				-172.0,
+				-96.0
+			]
+		],
+		"table>gate": [
+			[
+				-218.0,
+				-52.0
+			],
+			[
+				-218.0,
+				-56.0
+			],
+			[
+				-250.0,
+				-66.0
+			],
+			[
+				-258.0,
+				-76.0
+			]
+		],
+		"table>head": [
+			[
+				-218.0,
+				-52.0
+			],
+			[
+				-220.0,
+				-60.0
+			],
+			[
+				-236.0,
+				-76.0
+			]
+		],
+		"table>index": [
+			[
+				-218.0,
+				-52.0
+			],
+			[
+				-216.0,
+				-32.0
+			]
+		],
+		"table>inn": [
+			[
+				-218.0,
+				-52.0
+			],
+			[
+				-196.0,
+				-68.0
+			],
+			[
+				-196.0,
+				-76.0
+			]
+		],
+		"table>landing": [
+			[
+				-218.0,
+				-52.0
+			],
+			[
+				-196.0,
+				-68.0
+			],
+			[
+				-194.0,
+				-96.0
+			]
+		],
+		"table>lines": [
+			[
+				-218.0,
+				-52.0
+			],
+			[
+				-204.0,
+				-52.0
+			]
+		],
+		"table>seam": [
+			[
+				-218.0,
+				-52.0
+			],
+			[
+				-176.0,
+				-40.0
+			],
+			[
+				-172.0,
+				-40.0
+			],
+			[
+				-172.0,
+				-32.0
+			]
+		],
+		"table>steps": [
+			[
+				-218.0,
+				-52.0
+			],
+			[
+				-180.0,
+				-76.0
+			]
+		]
+	},
+	"people": [
+		{
+			"npc": 2,
+			"id": "ansel_thwaite",
+			"name": "Ansel Thwaite",
+			"job": "Court clerk, evidence room",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#e6e2dc",
+				"tunic": "#d9d6cc",
+				"pants": "#3a3f4a"
+			},
+			"home": "rooms",
+			"lines": [
+				"Lost, found or disputed? Those are the three queues. You look like all of them.",
+				"Read the ruins and the camps both. The stones tell you what happened. The pages tell you who minded.",
+				"My wife Maud tied this. I am told it says 'milk'. I have never been certain enough to undo it.",
+				"Little Merrily held my blue cup by the bowl, not the handle, round the chip. Nobody had shown her. I had to step outside.",
+				"My papers say 'mother: not recorded'. Not 'unknown', you notice. Somebody chose that word.",
+				"The quiet twin, Abel, asked me how a record may be lawfully lost. I told him that nobody ever checks the bottom drawer.",
+				"That rigger at Skyforge, Nan Tolliver. We met once, over a boundary form. She scolded me for not eating. I went home and wept, and I couldn't tell you why."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "rooms"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "court",
+					"leave": 469,
+					"from": "rooms",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "table",
+					"leave": 708,
+					"from": "court",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "court",
+					"leave": 768,
+					"from": "table",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "read",
+					"place": "index",
+					"leave": 1009,
+					"from": "court",
+					"lane": 0
+				},
+				{
+					"at": 1110,
+					"act": "eat",
+					"place": "rooms",
+					"leave": 1103,
+					"from": "index",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "rooms"
+				}
+			]
+		},
+		{
+			"npc": 3,
+			"id": "corwin_thwaite",
+			"name": "Corwin Thwaite",
+			"job": "Headmaster of the Plumb School",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#4a2218",
+				"tunic": "#c9ced6",
+				"pants": "#2e3550"
+			},
+			"home": "head",
+			"lines": [
+				"Ah, a visitor. Quick, pretend to be an inspector, they sit up beautifully.",
+				"G tells a tame to stay, and a staying tame guards its spot. Children understand this at once. Magistrates need it explained.",
+				"I failed my bar examination by one mark. It takes real study to miss by exactly one.",
+				"Phoebe Hale teaches for me twice a day and is paid for once. I've tried to raise it. She says that I should be careful what I raise.",
+				"Oriel thinks I don't know she pays for the school's coal. Please go on not telling her that I know.",
+				"Basil thinks I don't know what he's really studying. The boy's essay on the Accord had a recipe on the back. It got the better mark.",
+				"Come by the kitchen after lamps-out. Bring slates. There are six of them, and one asks every night when her street is coming back."
+			],
+			"day": [
+				{
+					"at": 390,
+					"act": "eat",
+					"place": "head"
+				},
+				{
+					"at": 450,
+					"act": "work",
+					"place": "school",
+					"leave": 443,
+					"from": "head",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "school"
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "school"
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "inn",
+					"leave": 1002,
+					"from": "school",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "head",
+					"leave": 1123,
+					"from": "inn",
+					"lane": 0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "head"
+				}
+			],
+			"keeps": "school"
+		},
+		{
+			"npc": 4,
+			"id": "tilda_thwaite",
+			"name": "Tilda Thwaite",
+			"job": "Cook and grocer",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#3b2416",
+				"tunic": "#c9ced6",
+				"pants": "#4a4640"
+			},
+			"home": "head",
+			"lines": [
+				"Sit. Everyone here stands as if chairs cost extra. You've come a long way on not much breakfast.",
+				"One raw meat and one piece of wood at a campfire gives you a proper supper. Never eat it raw. My brother does, and look at him.",
+				"My mother talks to the dead. Mine was the only house where you had to ask who the extra places were for.",
+				"My Basil's got the nose. And Merrily stirs left to right and taps twice. Somebody's mother taught her that, and I'd like to shake her hand.",
+				"Odo writes that our eels are being stolen by a Rell. Again. My niece is marrying a Rell. Somebody will be stabbed with a cake fork.",
+				"There is a ring under my stairs. It ought to lean in. It leans toward the street, and on cold nights I leave the door on the latch."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "cook",
+					"place": "table",
+					"leave": 349,
+					"from": "head",
+					"lane": 0.8
+				},
+				{
+					"at": 810,
+					"act": "eat",
+					"place": "table"
+				},
+				{
+					"at": 870,
+					"act": "shop",
+					"place": "index",
+					"leave": 863,
+					"from": "table",
+					"lane": 0.8
+				},
+				{
+					"at": 930,
+					"act": "cook",
+					"place": "table",
+					"leave": 923,
+					"from": "index",
+					"lane": 0.8
+				},
+				{
+					"at": 1110,
+					"act": "teach",
+					"place": "head",
+					"leave": 1099,
+					"from": "table",
+					"lane": -0.2
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "head"
+				}
+			],
+			"keeps": "table"
+		},
+		{
+			"npc": 5,
+			"id": "osric_hale",
+			"name": "Osric Hale",
+			"job": "Innkeeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#9a9a9a",
+				"tunic": "#5f7690",
+				"pants": "#4a4640"
+			},
+			"home": "inn",
+			"lines": [
+				"Rooms are clean, beds are straight, breakfast is at the ninth bell. The bell is slightly wrong. We've all agreed to it.",
+				"Night hunters keep out of the cities. If you must be outside after dark, be near a light and a wall, with a tame at the door.",
+				"My sister Greta builds armor at Skyforge. She once mailed me a door. Just the door. It's the best door I've got.",
+				"Jem came with nothing but an appetite. If he tells you I'm not tired, he's a liar and a good lad.",
+				"You've met the magistrate. She lives four hundred steps up. I've counted, with a tray.",
+				"My aunt Nettie does the sheets. She's never asked about the canal-smelling one. That's not politeness, that's love.",
+				"A guest signed a name that wasn't hers, and Oriel saw. One of us chose the law and one chose the guest. We each think we were the kind one."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "cook",
+					"place": "inn"
+				},
+				{
+					"at": 450,
+					"act": "eat",
+					"place": "inn"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "inn"
+				},
+				{
+					"at": 945,
+					"act": "shop",
+					"place": "table",
+					"leave": 932,
+					"from": "inn",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "work",
+					"place": "inn",
+					"leave": 1008,
+					"from": "table",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "inn"
+				}
+			],
+			"keeps": "inn"
+		},
+		{
+			"npc": 6,
+			"id": "constance_hale",
+			"name": "Constance Hale",
+			"job": "Clothier",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#5f7690",
+				"pants": "#3a3f4a"
+			},
+			"home": "seam",
+			"lines": [
+				"Arms out. You've been dressed by someone in a hurry. I expect it was you.",
+				"Once a guild trusts you, its envoy will let you wear its colours. Do. People talk to a coat before they talk to you.",
+				"I taught Greta to sew. She went and did it in steel. I'm told it is the same stitch. It is not.",
+				"Dot threads my needles. She believes it's a secret. I believe that she's eight, and I'll have one person in this family who can keep one.",
+				"The Stroud boys learned at a table like mine. One pattern book, two sons. I'd have cut it in half and made them both ashamed.",
+				"Everard rang that bell late for forty years. My brother. I set my own clock by him, so I've been wrong all my life, and never once missed supper.",
+				"This one has been on the form for fifty years. Nobody ordered it. I let the waist out last spring, because it seemed likely."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "seam"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "seam"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "table",
+					"leave": 695,
+					"from": "seam",
+					"lane": -0.4
+				},
+				{
+					"at": 810,
+					"act": "work",
+					"place": "seam",
+					"leave": 785,
+					"from": "table",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "seam"
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "seam"
+				}
+			],
+			"keeps": "seam"
+		},
+		{
+			"npc": 7,
+			"id": "ivo_hale",
+			"name": "Ivo Hale",
+			"job": "Weaponsmith",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#b9c2cc",
+				"pants": "#2e3550"
+			},
+			"home": "forge",
+			"lines": [
+				"Everything on the wall has been tested. Twice nine times. Please don't swing it to see.",
+				"A spear takes three wood, four thorns and ten fiber. It keeps things farther away than a club does, which is the whole of my philosophy.",
+				"I used to run notes between my parents, up and down four hundred steps. That is why I'm fit, and why I'm like this.",
+				"Linnet makes things that break, and sleeps like a stone. And Benno keeps his hands in his pockets, and that's my doing. I'd like him to break something.",
+				"My cousin Rook at Skyforge says a weapon should have personality. I say it should have a guard.",
+				"My father-in-law was on the gate that night. Josiah. He looks at me sometimes as if he's got a parcel for me. I haven't been brave enough to sign for it.",
+				"They read the maker's mark aloud in court. Mine. I'd like you to find him, the man who bought it. I don't want him punished. I want to know if he was frightened."
+			],
+			"day": [
+				{
+					"at": 390,
+					"act": "eat",
+					"place": "forge"
+				},
+				{
+					"at": 450,
+					"act": "work",
+					"place": "forge"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "inn",
+					"leave": 708,
+					"from": "forge",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "forge",
+					"leave": 768,
+					"from": "inn",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "play",
+					"place": "steps",
+					"leave": 1072,
+					"from": "forge",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "forge",
+					"leave": 1132,
+					"from": "steps",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "forge"
+				}
+			],
+			"keeps": "forge"
+		},
+		{
+			"npc": 8,
+			"id": "selwyn_thwaite",
+			"name": "Selwyn Thwaite",
+			"job": "Magic shop, instruments and spells",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9a27c",
+				"hair": "#6b4a2a",
+				"tunic": "#c9ced6",
+				"pants": "#4a4640"
+			},
+			"home": "clock",
+			"lines": [
+				"Mind the drip. That drip is Tuesday.",
+				"At ten standing with us the Concord teaches Plumbfall, and at thirty Stay of Harm. Press R to cast and K to change between them.",
+				"Grandmother Lisk taught me to smell rain. Grandfather Ansel taught me to write down that I had. Between them I'm nearly a scientist.",
+				"Lavinia counts herons for me. Nine and a gap, eleven months running. That isn't an error. An error would wander about.",
+				"Dad expelled me himself. He cried. I was right about the sundial, though, and he's never had it recut.",
+				"Percy Hale wants me to teach him how to get expelled. I told him to be right in public.",
+				"Eleven minutes are missing. Everyone's clocks jumped the same night, and nobody noticed because everyone's clocks jumped. I think someone is still in there."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "work",
+					"place": "clock"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "table",
+					"leave": 710,
+					"from": "clock",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "clock",
+					"leave": 770,
+					"from": "table",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "head",
+					"leave": 1124,
+					"from": "clock",
+					"lane": 0.4
+				},
+				{
+					"at": 1230,
+					"act": "work",
+					"place": "clock",
+					"leave": 1214,
+					"from": "head",
+					"lane": 0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "clock"
+				}
+			]
+		},
+		{
+			"npc": 9,
+			"id": "lettice_quarrie",
+			"name": "Lettice Quarrie",
+			"job": "Card shop and registry",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#8fa0b4",
+				"pants": "#4a4640"
+			},
+			"home": "index",
+			"lines": [
+				"Name? Don't tell me. Yes, I have you. No, you may not see.",
+				"Your journal keeps a page for every species you've met: what it eats, where it lives, how it behaves. Read it before you swing anything.",
+				"My sister Honor keeps bees at the Tally. We share everything except opinions on her husband.",
+				"Ida's drawer has a scarf, a sandwich and a drawing of a street. It's the emptiest I own, and I open it the most.",
+				"You've met my Pip? Was he eating? Was he taller? Don't answer in front of Barnaby, he'll pretend not to listen.",
+				"The laundry twins. Fen's looked at forty-one judges. Abel's looked at one. I do hope that nobody asks me directly, because I'd have to say.",
+				"Ten printers. Ten sets. The tenth card blank each time, and every one of them billed me for the ink."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "index"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "index"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "table",
+					"leave": 713,
+					"from": "index",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "index",
+					"leave": 773,
+					"from": "table",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "index"
+				},
+				{
+					"at": 1200,
+					"act": "read",
+					"place": "index"
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "index"
+				}
+			],
+			"keeps": "index"
+		},
+		{
+			"npc": 10,
+			"id": "barnaby_stroud",
+			"name": "Barnaby Stroud",
+			"job": "Armorer of court plate",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#9a9a9a",
+				"tunic": "#5f7690",
+				"pants": "#3a3f4a"
+			},
+			"home": "index",
+			"lines": [
+				"Chest, thirty-eight. Shoulders, uneven. Conscience, I don't measure.",
+				"Roll with Alt when a heavy blow winds up. For a moment nothing can touch you. No plate I sell is as good as not being there.",
+				"I came from the Tally with one shirt and one book. The shirt wore out.",
+				"I'd not cut a coat that small since Pip's. Ida stood so still for it. I left four inches in the hem.",
+				"My brother makes a very fine breastplate. You may tell him I said it was adequate. He'll know.",
+				"Rufus Hale has a row of pinholes in his shirt from someone else's debt. I offered to mend it. He said no, he's keeping them, for the receipt.",
+				"She wrote a name on page one, our mother. It isn't mine. I've had nineteen years to read past it, and I haven't yet."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "index"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "measure",
+					"leave": 451,
+					"from": "index",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "inn",
+					"leave": 703,
+					"from": "measure",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "measure",
+					"leave": 763,
+					"from": "inn",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "index",
+					"leave": 1051,
+					"from": "measure",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "index"
+				}
+			],
+			"keeps": "measure"
+		},
+		{
+			"npc": 11,
+			"id": "juno_stroud",
+			"name": "Juno Stroud",
+			"job": "Ornithopter ferry pilot",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#2c2c3a",
+				"tunic": "#8fa0b4",
+				"pants": "#2e2622"
+			},
+			"home": "rooms",
+			"lines": [
+				"Two minutes to the bell. Sit in the middle, please. No, the other middle.",
+				"Storm fronts show on the horizon as rain curtains before they arrive. Land first and admire them second.",
+				"My first wings were made of recipe cards. I got as far as 'fold in the eggs'.",
+				"Gideon keeps us in the air. He's guessed about my ballast. The sandwiches have started having the crusts cut off.",
+				"If you see Pip, this is his glove. Tell him I'm keeping it until he comes to get it.",
+				"Crispin's going to ask me to supper. The whole landing knows. I've delayed the noon ferry nine times to give him a run at it.",
+				"Ballast, forty pounds, that's what I write. She was seven. She'd come from a street that isn't on my chart, and I have very good charts."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "landing",
+					"leave": 328,
+					"from": "rooms",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "inn",
+					"leave": 713,
+					"from": "landing",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "landing",
+					"leave": 773,
+					"from": "inn",
+					"lane": -0.4
+				},
+				{
+					"at": 1110,
+					"act": "eat",
+					"place": "index",
+					"leave": 1085,
+					"from": "landing",
+					"lane": -0.4
+				},
+				{
+					"at": 1230,
+					"act": "rest",
+					"place": "rooms",
+					"leave": 1223,
+					"from": "index",
+					"lane": -0.4
+				},
+				{
+					"at": 1290,
+					"act": "sleep",
+					"place": "rooms"
+				}
+			]
+		},
+		{
+			"npc": 102,
+			"id": "everard_hale",
+			"name": "Everard Hale",
+			"job": "Retired bell-ringer",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#c9ced6",
+				"pants": "#4a4640"
+			},
+			"home": "bellcot",
+			"lines": [
+				"Speak to the left ear. The right one's still at work.",
+				"My sister Constance says a hem should be straight. I say a bell should be kind. We had one mother and two educations."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "walk",
+					"place": "steps",
+					"leave": 288,
+					"from": "bellcot",
+					"lane": 0
+				},
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "table",
+					"leave": 400,
+					"from": "steps",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "shop",
+					"place": "table"
+				},
+				{
+					"at": 630,
+					"act": "shop",
+					"place": "seam",
+					"leave": 605,
+					"from": "table",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "inn",
+					"leave": 694,
+					"from": "seam",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "rest",
+					"place": "bellcot",
+					"leave": 823,
+					"from": "inn",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "seam",
+					"leave": 951,
+					"from": "bellcot",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "bellcot",
+					"leave": 1071,
+					"from": "seam",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "bellcot"
+				}
+			]
+		},
+		{
+			"npc": 103,
+			"id": "nettie_hale",
+			"name": "Nettie Hale",
+			"job": "Head laundress",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#cbbfa6",
+				"pants": "#2e2622"
+			},
+			"home": "bellcot",
+			"lines": [
+				"That's soup on Judge Pym's cuff, and ink on Ansel's, and jam on nobody's, they all swear.",
+				"Osric brings me his sheets himself. There's always one pillowcase that smells of canal water. I wash it separately and I don't say a word."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "lines",
+					"leave": 285,
+					"from": "bellcot",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "bellcot",
+					"leave": 525,
+					"from": "lines",
+					"lane": 0.4
+				},
+				{
+					"at": 600,
+					"act": "laundry",
+					"place": "lines",
+					"leave": 585,
+					"from": "bellcot",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "shop",
+					"place": "table",
+					"leave": 775,
+					"from": "lines",
+					"lane": 0.4
+				},
+				{
+					"at": 900,
+					"act": "laundry",
+					"place": "lines",
+					"leave": 895,
+					"from": "table",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "cook",
+					"place": "bellcot",
+					"leave": 1065,
+					"from": "lines",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "bellcot"
+				}
+			]
+		},
+		{
+			"npc": 104,
+			"id": "gideon_hale",
+			"name": "Gideon Hale",
+			"job": "Ferry mechanic",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#d9d6cc",
+				"pants": "#2e3550"
+			},
+			"home": "hinge",
+			"lines": [
+				"If it squeaks, it doesn't fly. Juno says that rules her out as well.",
+				"There's a weight in the ballast log most weeks that eats sandwiches. I've started leaving sandwiches."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "work",
+					"place": "landing",
+					"leave": 229,
+					"from": "hinge",
+					"lane": 0.8
+				},
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "landing"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "landing"
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "table",
+					"leave": 760,
+					"from": "landing",
+					"lane": 0.8
+				},
+				{
+					"at": 840,
+					"act": "work",
+					"place": "landing",
+					"leave": 820,
+					"from": "table",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "play",
+					"place": "steps",
+					"leave": 1071,
+					"from": "landing",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "hinge",
+					"leave": 1245,
+					"from": "steps",
+					"lane": 0.8
+				}
+			],
+			"keeps": "landing"
+		},
+		{
+			"npc": 105,
+			"id": "phoebe_hale",
+			"name": "Phoebe Hale",
+			"job": "Teacher of measures",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#5f7690",
+				"pants": "#4a4640"
+			},
+			"home": "hinge",
+			"lines": [
+				"Corwin's the kindest headmaster in the city. He's also the worst liar, so please don't ask him where I go after supper.",
+				"Six pupils and six slates. The charter says that they aren't there. Their handwriting's coming on beautifully."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "cook",
+					"place": "hinge"
+				},
+				{
+					"at": 480,
+					"act": "teach",
+					"place": "school",
+					"leave": 471,
+					"from": "hinge",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "school"
+				},
+				{
+					"at": 780,
+					"act": "teach",
+					"place": "school"
+				},
+				{
+					"at": 1020,
+					"act": "shop",
+					"place": "table",
+					"leave": 1003,
+					"from": "school",
+					"lane": -0.2
+				},
+				{
+					"at": 1140,
+					"act": "teach",
+					"place": "head",
+					"leave": 1129,
+					"from": "table",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "hinge",
+					"leave": 1309,
+					"from": "head",
+					"lane": -0.8
+				}
+			]
+		},
+		{
+			"npc": 106,
+			"id": "percy_hale",
+			"name": "Percy Hale",
+			"job": "Pupil",
+			"size": 0.84,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#cbbfa6",
+				"pants": "#2e2622"
+			},
+			"home": "hinge",
+			"lines": [
+				"Rule four hundred and six says no child may fly a ferry. It doesn't say anything about sitting very near the front.",
+				"Selwyn got expelled for being right about the sundial. That's the best thing that's ever happened to anybody."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "hinge"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "school",
+					"leave": 471,
+					"from": "hinge",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "play",
+					"place": "school"
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school"
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "landing",
+					"leave": 942,
+					"from": "school",
+					"lane": -0.2
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "hinge",
+					"leave": 1129,
+					"from": "landing",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "hinge"
+				}
+			]
+		},
+		{
+			"npc": 107,
+			"id": "dot_hale",
+			"name": "Dot Hale",
+			"job": "Pupil",
+			"size": 0.73,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#c9ced6",
+				"pants": "#2e2622"
+			},
+			"home": "hinge",
+			"lines": [
+				"I do Aunt Constance's needles. It's because I like it. It's not because of anything else.",
+				"She's making a coat for a lady who's not come yet. I put a biscuit in the pocket, so that she'll know we were expecting her."
+			],
+			"day": [
+				{
+					"at": 495,
+					"act": "school",
+					"place": "school",
+					"leave": 492,
+					"from": "hinge",
+					"lane": 0,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "school"
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school"
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "seam",
+					"leave": 926,
+					"from": "school",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "hinge",
+					"leave": 1049,
+					"from": "seam",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "work",
+					"place": "hinge"
+				},
+				{
+					"at": 1230,
+					"act": "sleep",
+					"place": "hinge"
+				}
+			]
+		},
+		{
+			"npc": 108,
+			"id": "merrily",
+			"name": "Merrily Thwaite",
+			"job": "Night-school pupil",
+			"size": 0.81,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#4a2218",
+				"tunic": "#c9ced6",
+				"pants": "#3a3f4a"
+			},
+			"home": "head",
+			"lines": [
+				"Is it back yet? My street. It's got lamps. You'd have noticed.",
+				"Tilda lets me stir. She says I do it like somebody who was taught. I don't remember who by.",
+				"Mr. Ansel gave me tea in a blue cup, and then he had to go and stand in the corridor."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "cook",
+					"place": "table",
+					"leave": 409,
+					"from": "head",
+					"lane": 0.4
+				},
+				{
+					"at": 600,
+					"act": "deliver",
+					"place": "court",
+					"leave": 588,
+					"from": "table",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "table",
+					"leave": 708,
+					"from": "court",
+					"lane": 0.4
+				},
+				{
+					"at": 840,
+					"act": "play",
+					"place": "steps",
+					"leave": 824,
+					"from": "table",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "walk",
+					"place": "index",
+					"leave": 1000,
+					"from": "steps",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "school",
+					"place": "head",
+					"leave": 1122,
+					"from": "index",
+					"lane": 0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "head"
+				}
+			]
+		},
+		{
+			"npc": 109,
+			"id": "fen_hale",
+			"name": "Fen Hale",
+			"job": "Night-school pupil, laundry boy",
+			"size": 0.76,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#b9c2cc",
+				"pants": "#2e3550"
+			},
+			"home": "bellcot",
+			"lines": [
+				"Me and Abel are evidence. That's what Oriel said. She said it nicely, and then she gave us a pear.",
+				"I've checked forty-one judges. None of them's got my ears."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "laundry",
+					"place": "lines",
+					"leave": 355,
+					"from": "bellcot",
+					"lane": 0.8,
+					"run": true
+				},
+				{
+					"at": 600,
+					"act": "deliver",
+					"place": "inn",
+					"leave": 597,
+					"from": "lines",
+					"lane": 0.2,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "bellcot",
+					"leave": 715,
+					"from": "inn",
+					"lane": 0.8,
+					"run": true
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "steps",
+					"leave": 777,
+					"from": "bellcot",
+					"lane": 0.8,
+					"run": true
+				},
+				{
+					"at": 960,
+					"act": "laundry",
+					"place": "lines",
+					"leave": 956,
+					"from": "steps",
+					"lane": 0.8,
+					"run": true
+				},
+				{
+					"at": 1140,
+					"act": "school",
+					"place": "head",
+					"leave": 1135,
+					"from": "lines",
+					"lane": 0.8,
+					"run": true
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "bellcot",
+					"leave": 1251,
+					"from": "head",
+					"lane": 0.8,
+					"run": true
+				}
+			]
+		},
+		{
+			"npc": 110,
+			"id": "abel_hale",
+			"name": "Abel Hale",
+			"job": "Night-school pupil, laundry boy",
+			"size": 0.76,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#8fa0b4",
+				"pants": "#2e3550"
+			},
+			"home": "bellcot",
+			"lines": [
+				"Fen's looking for our judge. I'm helping. I'm helping him look in the wrong places.",
+				"Lettice let me see one drawer. I only needed one. Don't tell Fen, please. We've got a good house."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "laundry",
+					"place": "lines",
+					"leave": 345,
+					"from": "bellcot",
+					"lane": -0.8
+				},
+				{
+					"at": 600,
+					"act": "read",
+					"place": "index",
+					"leave": 592,
+					"from": "lines",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "bellcot",
+					"leave": 700,
+					"from": "index",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "read",
+					"place": "steps",
+					"leave": 770,
+					"from": "bellcot",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "laundry",
+					"place": "lines",
+					"leave": 948,
+					"from": "steps",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "school",
+					"place": "head",
+					"leave": 1126,
+					"from": "lines",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "bellcot",
+					"leave": 1234,
+					"from": "head",
+					"lane": -0.8
+				}
+			]
+		},
+		{
+			"npc": 111,
+			"id": "jem_hale",
+			"name": "Jem Hale",
+			"job": "Inn boy",
+			"size": 0.9,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#3b2416",
+				"tunic": "#c9ced6",
+				"pants": "#4a4640"
+			},
+			"home": "inn",
+			"lines": [
+				"I'm the tray. That's my whole job. I'm four hundred steps of tray.",
+				"Oriel always asks if he looked tired. Osric always asks if she ate the egg. I say yes to both, whatever happened."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "inn"
+				},
+				{
+					"at": 540,
+					"act": "deliver",
+					"place": "court",
+					"leave": 534,
+					"from": "inn",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "inn",
+					"leave": 714,
+					"from": "court",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "inn"
+				},
+				{
+					"at": 1020,
+					"act": "rest",
+					"place": "steps",
+					"leave": 1018,
+					"from": "inn",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 1140,
+					"act": "school",
+					"place": "head",
+					"leave": 1133,
+					"from": "steps",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "inn",
+					"leave": 1314,
+					"from": "head",
+					"lane": -0.4,
+					"run": true
+				}
+			]
+		},
+		{
+			"npc": 112,
+			"id": "ida_stroud",
+			"name": "Ida Stroud",
+			"job": "Night-school pupil",
+			"size": 0.7,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9b8a0",
+				"hair": "#6b4a2a",
+				"tunic": "#8fa0b4",
+				"pants": "#4a4640"
+			},
+			"home": "index",
+			"lines": [
+				"I'm ballast. It means that the whole ship would fall over without me.",
+				"Barnaby measured me for a coat, and then he measured me again, and he said, 'Room to grow,' and blew his nose."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "index"
+				},
+				{
+					"at": 540,
+					"act": "play",
+					"place": "index"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "table",
+					"leave": 713,
+					"from": "index",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "landing",
+					"leave": 760,
+					"from": "table",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "steps",
+					"leave": 1011,
+					"from": "landing",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "school",
+					"place": "head",
+					"leave": 1119,
+					"from": "steps",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "index",
+					"leave": 1182,
+					"from": "head",
+					"lane": 0
+				}
+			]
+		},
+		{
+			"npc": 113,
+			"id": "rufus_hale",
+			"name": "Rufus Hale",
+			"job": "Night-school pupil, message runner",
+			"size": 0.87,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#b5452a",
+				"tunic": "#d9d6cc",
+				"pants": "#4a4640"
+			},
+			"home": "hinge",
+			"lines": [
+				"Message for you. No? I'll just say it to someone else, then. It's 'mind the third step'.",
+				"Ivo pays me to test his scabbards by falling over in them. Best job in the city."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "deliver",
+					"place": "court",
+					"leave": 351,
+					"from": "hinge",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 540,
+					"act": "deliver",
+					"place": "forge",
+					"leave": 531,
+					"from": "court",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "table",
+					"leave": 712,
+					"from": "forge",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 780,
+					"act": "deliver",
+					"place": "clock",
+					"leave": 776,
+					"from": "table",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "landing",
+					"leave": 950,
+					"from": "clock",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 1140,
+					"act": "school",
+					"place": "head",
+					"leave": 1134,
+					"from": "landing",
+					"lane": 0.4,
+					"run": true
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "hinge",
+					"leave": 1316,
+					"from": "head",
+					"lane": 0.4,
+					"run": true
+				}
+			]
+		},
+		{
+			"npc": 114,
+			"id": "wren_hale",
+			"name": "Wren Hale",
+			"job": "Law student",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#c9ced6",
+				"pants": "#3a3f4a"
+			},
+			"home": "inn",
+			"lines": [
+				"I'm going to be an advocate. I've had two clients since I was nine, and they're both impossible.",
+				"Dad wrote, 'The roof leaks.' I put, 'The roof leaks and I thought of you.' Mother went and looked at the roof. The great Magistrate Oriel, on a ladder, for an hour."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "inn"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "court",
+					"leave": 464,
+					"from": "inn",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "table",
+					"leave": 708,
+					"from": "court",
+					"lane": 0.6
+				},
+				{
+					"at": 780,
+					"act": "read",
+					"place": "index",
+					"leave": 773,
+					"from": "table",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "school",
+					"place": "court",
+					"leave": 949,
+					"from": "index",
+					"lane": 0.6
+				},
+				{
+					"at": 1140,
+					"act": "work",
+					"place": "inn",
+					"leave": 1124,
+					"from": "court",
+					"lane": 0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "inn"
+				}
+			]
+		},
+		{
+			"npc": 115,
+			"id": "basil_thwaite",
+			"name": "Basil Thwaite",
+			"job": "Pupil, secret cook",
+			"size": 0.96,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d9a27c",
+				"hair": "#3b2416",
+				"tunic": "#b9c2cc",
+				"pants": "#2e3550"
+			},
+			"home": "head",
+			"lines": [
+				"Dad thinks I'm studying. I am. I'm studying shallots.",
+				"Tilda's my mum, and she's got something growing under the pantry stairs. It leans. I put a saucer of milk out, and it's leaning a bit less sadly."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "cook",
+					"place": "table",
+					"leave": 349,
+					"from": "head",
+					"lane": 0.2
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "school",
+					"leave": 463,
+					"from": "table",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "table",
+					"leave": 703,
+					"from": "school",
+					"lane": -0.2
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 763,
+					"from": "table",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "gather",
+					"place": "heath",
+					"leave": 934,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "cook",
+					"place": "head",
+					"leave": 1114,
+					"from": "heath",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "head"
+				}
+			]
+		},
+		{
+			"npc": 116,
+			"id": "linnet_hale",
+			"name": "Linnet Hale",
+			"job": "Glassblower",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#3b2416",
+				"tunic": "#cbbfa6",
+				"pants": "#4a4640"
+			},
+			"home": "forge",
+			"lines": [
+				"Everything I make breaks, sooner or later. It's very restful. I wish that Ivo could try it.",
+				"He gets up at night to check the swords on the wall. I get up and check him. That's ten."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "forge"
+				},
+				{
+					"at": 420,
+					"act": "work",
+					"place": "clock",
+					"leave": 387,
+					"from": "forge",
+					"lane": 0.2
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "table",
+					"leave": 710,
+					"from": "clock",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "clock",
+					"leave": 770,
+					"from": "table",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "steps",
+					"leave": 995,
+					"from": "clock",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "chat",
+					"place": "forge",
+					"leave": 1132,
+					"from": "steps",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "forge"
+				}
+			],
+			"keeps": "clock"
+		},
+		{
+			"npc": 117,
+			"id": "benno_hale",
+			"name": "Benno Hale",
+			"job": "Small child",
+			"size": 0.61,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#6b4a2a",
+				"tunic": "#c9ced6",
+				"pants": "#2e3550"
+			},
+			"home": "forge",
+			"lines": [
+				"I'm not touching it.",
+				"Grandpa Osric lets me ring the bell. It goes wrong. That's the good bit."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "forge"
+				},
+				{
+					"at": 540,
+					"act": "play",
+					"place": "seam",
+					"leave": 511,
+					"from": "forge",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "inn",
+					"leave": 694,
+					"from": "seam",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "inn"
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "steps",
+					"leave": 893,
+					"from": "inn",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "forge",
+					"leave": 1070,
+					"from": "steps",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "forge"
+				}
+			]
+		},
+		{
+			"npc": 118,
+			"id": "josiah_penn",
+			"name": "Josiah Penn",
+			"job": "Gate warden",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#9a9a9a",
+				"tunic": "#cbbfa6",
+				"pants": "#2e3550"
+			},
+			"home": "gate",
+			"lines": [
+				"In or out? Either's fine. It's the standing in the middle that wants a form.",
+				"Ivo's my son-in-law. He's never asked me about that night. I've got it all written out for when he does."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "watch",
+					"place": "heath",
+					"leave": 282,
+					"from": "gate",
+					"lane": 0.4
+				},
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "gate",
+					"leave": 462,
+					"from": "heath",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "watch",
+					"place": "steps",
+					"leave": 510,
+					"from": "gate",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "inn",
+					"leave": 774,
+					"from": "steps",
+					"lane": 0.4
+				},
+				{
+					"at": 840,
+					"act": "watch",
+					"place": "steps",
+					"leave": 834,
+					"from": "inn",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "chat",
+					"place": "forge",
+					"leave": 1072,
+					"from": "steps",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "gate",
+					"leave": 1225,
+					"from": "forge",
+					"lane": 0.4
+				}
+			]
+		},
+		{
+			"npc": 119,
+			"id": "agatha_penn",
+			"name": "Agatha Penn",
+			"job": "Court usher",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8d5a3b",
+				"hair": "#9a9a9a",
+				"tunic": "#b9c2cc",
+				"pants": "#2e3550"
+			},
+			"home": "gate",
+			"lines": [
+				"All rise. Force of habit. Sit down again.",
+				"Oriel looks at that spare cushion before each session. She has never asked me to move it. I've never asked her why."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "gate"
+				},
+				{
+					"at": 420,
+					"act": "work",
+					"place": "court",
+					"leave": 391,
+					"from": "gate",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "court"
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "court"
+				},
+				{
+					"at": 1020,
+					"act": "shop",
+					"place": "table",
+					"leave": 1008,
+					"from": "court",
+					"lane": 0.6
+				},
+				{
+					"at": 1140,
+					"act": "rest",
+					"place": "gate",
+					"leave": 1122,
+					"from": "table",
+					"lane": 0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "gate"
+				}
+			],
+			"keeps": "court"
+		},
+		{
+			"npc": 120,
+			"id": "crispin_penn",
+			"name": "Crispin Penn",
+			"job": "Ferry conductor",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#3b2416",
+				"tunic": "#5f7690",
+				"pants": "#2e3550"
+			},
+			"home": "landing",
+			"lines": [
+				"Tickets, please. Have you, er, has the pilot said anything? About anything?",
+				"Lettice stopped me in the street and told me that Juno likes ginger cake. I didn't ask. She says that there's a card."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "landing"
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "landing"
+				},
+				{
+					"at": 660,
+					"act": "work",
+					"place": "landing"
+				},
+				{
+					"at": 900,
+					"act": "rest",
+					"place": "steps",
+					"leave": 891,
+					"from": "landing",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "work",
+					"place": "landing",
+					"leave": 1011,
+					"from": "steps",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "inn",
+					"leave": 1193,
+					"from": "landing",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "landing",
+					"leave": 1313,
+					"from": "inn",
+					"lane": -0.8
+				}
+			]
+		},
+		{
+			"npc": 121,
+			"id": "lavinia_penn",
+			"name": "Lavinia Penn",
+			"job": "Pupil, heron-watcher",
+			"size": 0.98,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8d5a3b",
+				"hair": "#3b2416",
+				"tunic": "#d9d6cc",
+				"pants": "#2e3550"
+			},
+			"home": "gate",
+			"lines": [
+				"Nine herons and a gap. Every morning. They're leaving room for somebody.",
+				"Selwyn says to write down what you see and not what you'd like. So I've written down 'gap', and I've underlined it."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "watch",
+					"place": "heath",
+					"leave": 282,
+					"from": "gate",
+					"lane": -0.4
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "school",
+					"leave": 454,
+					"from": "heath",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "school"
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school"
+				},
+				{
+					"at": 960,
+					"act": "gather",
+					"place": "heath",
+					"leave": 934,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "read",
+					"place": "clock",
+					"leave": 1107,
+					"from": "heath",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "gate",
+					"leave": 1242,
+					"from": "clock",
+					"lane": -0.4
+				}
+			]
+		}
+	]
+}

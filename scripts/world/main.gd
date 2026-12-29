@@ -73,6 +73,9 @@ func _ready() -> void:
 	add_child(grass)
 	citizens = preload("res://scripts/world/citizens.gd").new()
 	add_child(citizens)
+	town_life = preload("res://scripts/world/town_life.gd").new()
+	town_life.main = self
+	add_child(town_life)
 	night_hunt = preload("res://scripts/creatures/night_hunt.gd").new()
 	night_hunt.name = "NightHunt"
 	night_hunt.main = self
@@ -222,6 +225,7 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	spawner.target = player
 	keeper.player = player
 	citizens.player = player
+	town_life.player = player
 	citizens.spawner = spawner
 	grass.player = player
 	grass.streamer = streamer
@@ -612,6 +616,7 @@ var vol_tint := Color(0.85, 0.88, 0.95)
 var sun_tint := Color.WHITE           # per-district sun colour (lighting.json guilds.*.sun_tint)
 var world_env: WorldEnvironment = null
 var citizens: Node3D = null
+var town_life: Node3D = null        # named residents and their daily routines
 var night_hunt: Node = null
 var far_terrain: MeshInstance3D = null
 
