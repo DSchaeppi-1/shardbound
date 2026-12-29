@@ -225,11 +225,13 @@ var _membrane_mat: StandardMaterial3D = null
 func _membrane_material() -> StandardMaterial3D:
 	if _membrane_mat == null:
 		_membrane_mat = StandardMaterial3D.new()
-		_membrane_mat.albedo_color = _accent.albedo_color.darkened(0.15)
+		# Birds (flyer body) wear their body colour on the wing; dragons and bats the accent.
+		var wc: Color = _mat.albedo_color if body_type == "flyer" and not shape.get("accent_wings", false) else _accent.albedo_color
+		_membrane_mat.albedo_color = wc.darkened(0.15)
 		_membrane_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		_membrane_mat.roughness = 0.6
 		_membrane_mat.backlight_enabled = true
-		_membrane_mat.backlight = _accent.albedo_color.lightened(0.2)
+		_membrane_mat.backlight = wc.lightened(0.2)
 		_membrane_mat.rim_enabled = true
 		_membrane_mat.rim = 0.3
 	return _membrane_mat
@@ -483,7 +485,10 @@ func _build_quad() -> void:
 ## M19: legless serpent / eel - a low body, a long segmented tail that the
 ## tail sway turns into a slither, a flat head with a jaw, a dorsal fin row.
 func _build_serpent() -> void:
-	torso = _part(_capsule(0.3, 1.3), _mat, Vector3(0, 0.32, 0.1))
+	# Proportions (M21): girth, len (tail length + segment count), fins (0 = none).
+	var gr := _sh("girth")
+	var ln := _sh("len")
+	torso = _part(_capsule(0.3 * gr, 1.3), _mat, Vector3(0, 0.32 * gr, 0.1))
 	torso.rotation.x = PI / 2
 	head = Node3D.new()
 	head.position = Vector3(0, 0.42, 0.95)
@@ -493,13 +498,13 @@ func _build_serpent() -> void:
 	_jaw(head, Vector3(0, -0.1, 0.08), 0.38, 0.1)
 	_eye(head, Vector3(0.15, 0.08, 0.18), 0.06)
 	_eye(head, Vector3(-0.15, 0.08, 0.18), 0.06)
-	for i in 5:
+	for i in int(5 * _sh("fins")):
 		var fin := PrismMesh.new()
 		fin.size = Vector3(0.03, 0.22, 0.3)
 		_part(fin, _accent, Vector3(0, 0.62, 0.55 - i * 0.28))
-	tail = _part(_capsule(0.26, 1.0), _mat, Vector3(0, 0.3, -0.9))
+	tail = _part(_capsule(0.26 * gr, 1.0), _mat, Vector3(0, 0.3 * gr, -0.9))
 	tail.rotation.x = PI / 2
-	_segment_tail(1.1, 0.26, 5, 0.85)
+	_segment_tail(1.1 * ln, 0.26 * gr, int(round(5 * ln)), lerpf(0.85, 0.92, clampf(ln - 1.0, 0.0, 1.0)))
 
 
 func _build_biped() -> void:
@@ -576,22 +581,31 @@ func _build_biped() -> void:
 
 
 func _build_flyer() -> void:
-	torso = _part(_capsule(0.35, 1.2), _mat, Vector3(0, 0.9, 0))
-	torso.rotation.x = PI / 2
+	# Proportions (M21): girth, upright (0 level .. 1 standing tall like an
+	# owl), head, beak (length; hook bends it down), tail, legs.
+	var gr := _sh("girth")
+	var up := clampf(_sh("upright", 0.0), 0.0, 1.0)
+	torso = _part(_capsule(0.35 * gr, 1.2), _mat, Vector3(0, 0.9 + up * 0.2, -up * 0.2))
+	torso.rotation.x = PI / 2 * (1.0 - up * 0.75)
 	head = Node3D.new()
-	head.position = Vector3(0, 1.15, 0.75)
+	head.position = Vector3(0, 1.15 + up * 0.55, 0.75 - up * 0.6)
 	add_child(head)
-	_part(_sphere(0.26), _mat, Vector3.ZERO, head)
-	_eye(head, Vector3(0.14, 0.08, 0.14), 0.06)
-	_eye(head, Vector3(-0.14, 0.08, 0.14), 0.06)
+	var hs := _sh("head")
+	_hs = hs
+	_part(_sphere(0.26 * hs), _mat, Vector3.ZERO, head)
+	_eye(head, Vector3(0.14 * hs, 0.08 * hs, 0.14 * hs), 0.06 * hs * _sh("eyes"))
+	_eye(head, Vector3(-0.14 * hs, 0.08 * hs, 0.14 * hs), 0.06 * hs * _sh("eyes"))
+	var bk := _sh("beak")
 	var beak := PrismMesh.new()
-	beak.size = Vector3(0.15, 0.35, 0.15)
-	_part(beak, _accent, Vector3(0, -0.05, 0.3), head).rotation.x = PI / 2
+	beak.size = Vector3(0.15 * hs, 0.35 * hs * bk, 0.15 * hs)
+	var bm := _part(beak, _accent, Vector3(0, -0.05 * hs, (0.2 + 0.1 * bk) * hs), head)
+	bm.rotation.x = PI / 2 + _sh("hook", 0.0)
 	for side in [-1.0, 1.0]:
 		_wing(side, Vector3(side * 0.3, 1.05, 0.05), 1.0)
 	var tail := BoxMesh.new()
-	tail.size = Vector3(0.5, 0.04, 0.6)
-	_part(tail, _accent, Vector3(0, 0.9, -0.85))
+	tail.size = Vector3(0.5, 0.04, 0.6) * Vector3(1.0, 1.0, _sh("tail"))
+	var tm := _part(tail, _accent, Vector3(0, 0.9 - up * 0.3, -0.85 - 0.3 * (_sh("tail") - 1.0) + up * 0.3))
+	tm.rotation.x = -up * 0.9
 	for x in [-0.15, 0.15]:
 		_leg(Vector3(x, 0.6, 0.0), 0.55, 0.06)
 
@@ -1302,6 +1316,16 @@ func add_extras(list: Array) -> int:
 					wt.position = Vector3(0, -0.24 * _hs, f3)
 					wt.rotation.x = PI
 					head.add_child(wt)
+			"throat_sac":   # M21: a red throat sac it booms with (Bellthroat Vulture)
+				if head:
+					var ts := _part(_sphere(0.2 * _hs), _accent, Vector3(0, -0.26 * _hs, 0.08 * _hs), head)
+					ts.scale = Vector3(0.9, 1.1, 0.8)
+			"gill_ruff":   # M21: gill fronds behind the head (Gill Otter)
+				if head:
+					for i in 10:
+						var ga2 := -PI * 0.5 + PI * float(i) / 9.0
+						var fr := _part(_capsule(0.03 * _hs, 0.3 * _hs), _accent, Vector3(cos(ga2) * 0.26 * _hs, sin(ga2) * 0.2 * _hs + 0.04, -0.12 * _hs), head)
+						fr.rotation = Vector3(-0.9, 0, -cos(ga2) * 0.9)
 			"spine_dome":   # M21: a hedgehog's dome of spines over the back
 				var dy: float = torso.position.y if torso else 1.0
 				var rng := RandomNumberGenerator.new()
