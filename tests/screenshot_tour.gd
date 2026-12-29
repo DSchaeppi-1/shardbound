@@ -1140,6 +1140,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	# Guild architecture: a street view, the first public hall and sundial court, a night view.
 	if only.contains("arch_azure"):          # or one view: arch_azure_hall, ..._night
 		await _arch_shots("arch_azure", 0, out_dir, only)
+	if only.contains("village"):
+		await _village_shots(out_dir, only)
 	if only.contains("arch_skyforge"):
 		await _arch_shots("arch_skyforge", 2, out_dir, only)
 	# Story: a guardian's last words on screen, then the journal page.
@@ -1352,6 +1354,51 @@ func _dry(p: Vector3) -> Vector3:
 			if ok:
 				return q
 	return p
+
+
+## Thornwild's planned town: one view of each plot named, or "village" for a chosen few.
+func _village_shots(out_dir: String, only: String) -> void:
+	var cam := Camera3D.new()
+	cam.fov = 65.0
+	cam.far = 4500.0
+	main.add_child(cam)
+	main.hud.visible = false
+	var all: Array = main.Village.plots()
+	main.player.global_position = Vector3(-88, GameData.height(-88, -160) + 1.0, -160)
+	for p: Dictionary in all:
+		main.streamer.ensure_loaded(Vector3(p["x"], 0, p["z"]))
+	RenderingServer.render_loop_enabled = false
+	cam.current = true
+	var want: Array = only.split(",")
+	for p: Dictionary in all:
+		var behind: bool = want.has("village_behind") and p["id"] == "den"
+		if not behind and not (want.has("village_over") and p["id"] == "ring") and not want.has("village_" + p["id"]) and not (want.has("village") and p["id"] in ["hall", "den", "anvil", "vat", "stump", "ring", "story", "ford"]):
+			continue
+		var f: Vector3 = main.Village.facing(p)
+		var side := Vector3(f.z, 0, -f.x)
+		var over: bool = want.has("village_over") and p["id"] == "ring"
+		if behind:
+			f = (side - f * 0.7).normalized()
+		var c := Vector3(p["x"], 0, p["z"])
+		var eye := c + f * 13.5 + side * 6.0
+		eye.y = maxf(GameData.height(eye.x, eye.z), GameData.height(c.x, c.z)) + 2.8
+		c.y = GameData.height(c.x, c.z) + 2.6
+		if over:
+			eye = Vector3(-58, 34, -98)
+			c = Vector3(-104, -4, -176)
+		cam.global_position = eye
+		cam.look_at(c)
+		# Draw only the frames that count: software rendering takes about a second each.
+		RenderingServer.render_loop_enabled = true
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		RenderingServer.render_loop_enabled = false
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("village_%s.png" % p["id"]))
+		print("saved village_%s" % p["id"])
+	RenderingServer.render_loop_enabled = true
+	main.hud.visible = true
+	cam.queue_free()
+	main.player.camera.current = true
 
 
 func _arch_shots(name: String, district: int, out_dir: String, only: String) -> void:

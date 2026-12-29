@@ -122,8 +122,9 @@ func flush(root: Node3D, cfg: Dictionary) -> void:
 		mmi.multimesh = mm
 		mmi.material_override = _mat(id[1], cfg)
 		mmi.set_meta("arch_part", id[0])
-		if DETAIL_RANGE.has(id[0]):
-			_streamer.set_range(mmi, DETAIL_RANGE[id[0]])
+		var far := float(cfg.get("detail_range", {}).get(id[0], DETAIL_RANGE.get(id[0], 0.0)))
+		if far > 0.0:
+			_streamer.set_range(mmi, far)
 		if id[0] in ["cord", "disc"]:
 			mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(mmi)

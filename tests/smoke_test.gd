@@ -1049,6 +1049,28 @@ func run(m: Node) -> void:
 	check(sf["inside"], "Skyforge buildings stay inside the lots kept clear for them")
 	check(sf["horn"] > 0 and sf["horn"] == int(fk.get("crane", 0)) and sf["aim"] > 0.9999, "every crane's storm horn points at the crack in the sky (%d horns, worst aim %.5f)" % [sf["horn"], sf["aim"]])
 
+	# Thornwild's planned town (data/villages.json): grown homes, shops and yards
+	var vil := _village_survey()
+	check(vil["houses"] == 15 and vil["yards"] == 3, "Thornwild's 15 homes and shops and 3 yards are grown (worst chunk %.1f ms)" % vil["ms"])
+	check(vil["inside"], "Thornwild buildings stay inside their plots")
+	check(vil["wild"] == 0, "no tree or rock grows on a plot or a footpath (%d)" % vil["wild"])
+	check(vil["doors"] == 15, "every door in Thornwild opens above ground, onto clear ground (%d)" % vil["doors"])
+	var vp: Dictionary = main.Village.plots()[0]
+	var vat := Vector3(vp["x"], GameData.height(vp["x"], vp["z"]) + 0.5, vp["z"])
+	check(main.Village.step_out(vat).distance_to(vat) > 4.0, "somebody saved where a house now stands wakes up at its door")
+	var squat := Node3D.new()
+	main.add_child(squat)
+	squat.global_position = vat
+	GameState.structures.append(squat)
+	main.streamer.ensure_loaded(vat)
+	main.streamer.clear_claimed_plots()
+	var still := 0
+	for n in get_tree().get_nodes_in_group("nav_obstacle"):
+		still += int(str(n.get_meta("plot", "")) == str(vp["id"]) and not n.get_parent().is_queued_for_deletion())
+	check(main.Village.claimed(vp) and still == 0 and main.Village.step_out(vat) == vat, "a plot with a player's base on it is left to them")
+	GameState.structures.erase(squat)
+	squat.free()
+
 	# Day/night life: windows, street lamps, station fires, moonlight
 	var cityp := GameData.district_center(0, 300.0)
 	cityp.x = floorf(cityp.x / 64.0) * 64.0 + 3.0
@@ -2866,6 +2888,42 @@ func _explorer_notes(p: Node3D) -> void:
 	main.hud.close_panel()
 	GameState.notes_read = kept
 	get_tree().call_group("explorer_note", "refresh")
+
+
+## Loads Thornwild's town and tallies what stands on its plots.
+func _village_survey() -> Dictionary:
+	var out := {"houses": 0, "yards": 0, "inside": true, "wild": 0, "doors": 0, "ms": 0.0}
+	var V: GDScript = main.Village
+	var seen := {}
+	for p: Dictionary in V.plots():
+		seen[main.streamer.chunk_of(Vector3(p["x"], 0, p["z"]))] = true
+	for key: Vector2i in seen:
+		var root := Node3D.new()
+		root.position = Vector3(key.x * 64.0, 0, key.y * 64.0)
+		var t0 := Time.get_ticks_usec()
+		main.streamer.village().build_chunk(root, 64.0)
+		out["ms"] = maxf(out["ms"], (Time.get_ticks_usec() - t0) / 1000.0)
+		for n in root.get_children():
+			out["yards"] += int(n.has_meta("yard"))
+			if not n.has_meta("plot"):
+				continue
+			out["houses"] += 1
+			var plot: Dictionary = V.plots().filter(func(q: Dictionary) -> bool: return q["id"] == n.get_meta("plot"))[0]
+			var t: Transform3D = root.transform * n.transform
+			for cs in n.get_children():
+				if cs is CollisionShape3D and cs.shape is ConvexPolygonShape3D:
+					for v: Vector3 in cs.shape.points:
+						var w: Vector3 = t * cs.transform * v
+						out["inside"] = out["inside"] and (plot["rect"] as Rect2).grow(0.01).has_point(Vector2(w.x, w.z))
+			var sz: Vector3 = n.get_meta("nav_size")
+			var door: Vector3 = t * Vector3(0, 0, sz.z * 0.5)
+			var step: Vector3 = door + V.facing(plot) * 1.5
+			out["doors"] += int(GameData.fluid_at(step.x, step.z).is_empty() and absf(GameData.height(step.x, step.z) - GameData.height(door.x, door.z)) < 1.2 and t.origin.y + sz.y > GameData.height(door.x, door.z) + 4.0)
+		root.free()
+		main.streamer.ensure_loaded(Vector3(key.x * 64.0 + 32.0, 0, key.y * 64.0 + 32.0))
+	for b in get_tree().get_nodes_in_group("harvestable"):
+		out["wild"] += int(V.blocks(b.global_position.x, b.global_position.z))
+	return out
 
 
 ## Builds the city chunks around a styled guild's district and tallies what came out.

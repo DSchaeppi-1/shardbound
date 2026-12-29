@@ -131,6 +131,7 @@ func _welcome(seed_value: int, tod: float, pieces: Array) -> void:
 		world.time_of_day = tod
 		for d: Dictionary in pieces:
 			_apply_piece(d)
+		world.streamer.clear_claimed_plots()
 	received_pieces += pieces.size()
 	_status("Joined the host's world (%d structures)" % pieces.size())
 
