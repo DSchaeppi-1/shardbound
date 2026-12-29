@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work.",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
 	"guild": "azure_concord",
 	"centre": [
 		-204,
@@ -1264,7 +1264,8 @@
 					"act": "sleep",
 					"place": "rooms"
 				}
-			]
+			],
+			"keeps": "court"
 		},
 		{
 			"npc": 3,
@@ -1671,7 +1672,8 @@
 					"act": "sleep",
 					"place": "clock"
 				}
-			]
+			],
+			"keeps": "clock"
 		},
 		{
 			"npc": 9,
@@ -1879,7 +1881,8 @@
 					"act": "sleep",
 					"place": "rooms"
 				}
-			]
+			],
+			"keeps": "landing"
 		},
 		{
 			"npc": 102,
@@ -2112,7 +2115,8 @@
 					"lane": 0.8
 				}
 			],
-			"keeps": "landing"
+			"keeps": "landing",
+			"side": -1
 		},
 		{
 			"npc": 105,
@@ -2995,7 +2999,8 @@
 					"place": "forge"
 				}
 			],
-			"keeps": "clock"
+			"keeps": "clock",
+			"side": -1
 		},
 		{
 			"npc": 117,
@@ -3206,7 +3211,8 @@
 					"place": "gate"
 				}
 			],
-			"keeps": "court"
+			"keeps": "court",
+			"side": -1
 		},
 		{
 			"npc": 120,

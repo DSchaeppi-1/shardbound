@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work.",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
 	"guild": "skyforge",
 	"centre": [
 		0,
@@ -1330,7 +1330,8 @@
 					"from": "bunk",
 					"lane": 0.4
 				}
-			]
+			],
+			"keeps": "eleven"
 		},
 		{
 			"npc": 24,
@@ -1531,7 +1532,8 @@
 					"act": "sleep",
 					"place": "shed"
 				}
-			]
+			],
+			"keeps": "shed"
 		},
 		{
 			"npc": 27,
@@ -1855,7 +1857,7 @@
 					"place": "tram",
 					"leave": 290,
 					"from": "cage",
-					"lane": 0
+					"lane": 0.2
 				},
 				{
 					"at": 720,
@@ -1879,7 +1881,7 @@
 					"place": "cage",
 					"leave": 1070,
 					"from": "tram",
-					"lane": 0
+					"lane": -0.2
 				},
 				{
 					"at": 1170,
@@ -2254,7 +2256,8 @@
 					"place": "hook"
 				}
 			],
-			"keeps": "eleven"
+			"keeps": "eleven",
+			"side": -1
 		},
 		{
 			"npc": 147,
@@ -2828,7 +2831,8 @@
 					"place": "mangle"
 				}
 			],
-			"keeps": "shed"
+			"keeps": "shed",
+			"side": -1
 		},
 		{
 			"npc": 155,
