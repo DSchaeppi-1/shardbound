@@ -549,6 +549,8 @@ func _build_biped() -> void:
 		for sx in [-1.0, 1.0]:
 			_wing(sx, top + Vector3(sx * shoulder_r, 0.0, 0.0), _sh("wing_arms", 0.0) * 1.7)
 		return
+	if _sh("arms") <= 0.0:                              # plant monsters on a stem: no arms
+		return
 	# Arms hang from shoulder pivots, hands slightly forward; arm_raise lifts
 	# them toward the front (1.4 = reaching straight out, like a shambling walker).
 	for sx in [-1.0, 1.0]:
@@ -620,22 +622,38 @@ func _gliders(y: float, ln: float, gr: float) -> void:
 
 
 func _build_insect() -> void:
-	torso = _part(_sphere(0.5), _mat, Vector3(0, 0.7, -0.3))
-	torso.scale = Vector3(1.0, 0.7, 1.4)
-	_part(_sphere(0.35), _accent, Vector3(0, 0.65, 0.45))
+	# Proportions: girth, abdomen (rear segment), thorax, head, legs_n (6 / 8),
+	# legs (length), stance (spread), insect_wings (bees, flies).
+	var gr := _sh("girth")
+	var ab := _sh("abdomen")
+	torso = _part(_sphere(0.5 * gr), _mat, Vector3(0, 0.7, -0.3 - 0.2 * (ab - 1.0)))
+	torso.scale = Vector3(1.0, 0.7, 1.4) * ab
+	_part(_sphere(0.35 * gr * _sh("thorax")), _accent, Vector3(0, 0.65, 0.45))
 	head = Node3D.new()
-	head.position = Vector3(0, 0.7, 0.85)
+	head.position = Vector3(0, 0.7, 0.85 + 0.1 * (_sh("thorax") - 1.0))
 	add_child(head)
-	_part(_sphere(0.22), _mat, Vector3.ZERO, head)
-	_eye(head, Vector3(0.13, 0.06, 0.13), 0.08)
-	_eye(head, Vector3(-0.13, 0.06, 0.13), 0.08)
+	var hs := _sh("head")
+	_hs = hs
+	_part(_sphere(0.22 * hs), _mat, Vector3.ZERO, head)
+	_eye(head, Vector3(0.13 * hs, 0.06 * hs, 0.13 * hs), 0.08 * hs * _sh("eyes"))
+	_eye(head, Vector3(-0.13 * hs, 0.06 * hs, 0.13 * hs), 0.08 * hs * _sh("eyes"))
 	for x in [-0.12, 0.12]:
-		var ant := _part(_capsule(0.02, 0.5), _accent, Vector3(x, 0.25, 0.15), head)
+		var ant := _part(_capsule(0.02, 0.5), _accent, Vector3(x * hs, 0.25 * hs, 0.15 * hs), head)
 		ant.rotation.x = -0.6
-	for x in [-0.4, 0.4]:
-		for z in [0.5, 0.1, -0.3]:
-			var l := _leg(Vector3(x, 0.65, z), 0.7, 0.05)
+	var zs := [0.5, 0.1, -0.3] if int(_sh("legs_n", 6.0)) <= 6 else [0.55, 0.25, -0.05, -0.35]
+	var lx := 0.4 * gr * _sh("stance")
+	for x in [-lx, lx]:
+		for z in zs:
+			var l := _leg(Vector3(x, 0.65, z), 0.7, 0.05 * _sh("leg_r"))
 			l.rotation.z = signf(x) * 0.6
+	if _sh("insect_wings", 0.0) > 0.0:
+		for side in [-1.0, 1.0]:
+			var pv := Node3D.new()
+			pv.position = Vector3(side * 0.2 * gr, 0.95, 0.35)
+			add_child(pv)
+			var wm := _part(_sphere(0.5 * _sh("insect_wings", 0.0)), _membrane_material(), Vector3(side * 0.45 * _sh("insect_wings", 0.0), 0, -0.15), pv)
+			wm.scale = Vector3(1.0, 0.04, 0.45)
+			wings.append(pv)
 
 
 ## speed01: 0 idle .. 1 full run; unconscious lays the body on its side.
@@ -1101,6 +1119,58 @@ func add_extras(list: Array) -> int:
 					gp.size = Vector3(0.05, 0.34 - i * 0.02, 0.3)
 					var gpm := _part(gp, _glass_material(), Vector3(0, ty5 + 0.44 * _sh("girth"), (0.55 - i * 0.24) * _sh("len")))
 					gpm.rotation.z = (0.18 if i % 2 == 0 else -0.18)
+			"gill_cap":   # M21: a walking mushroom's wide cap, gills underneath (Bloomshroom)
+				var cr := 0.62 * _hs * _sh("cap", 1.0)
+				var cap := CylinderMesh.new()
+				cap.top_radius = cr * 0.35
+				cap.bottom_radius = cr
+				cap.height = 0.34 * cr
+				cap.radial_segments = 20
+				var cp := _part(cap, _mat, Vector3(0, 0.2 * _hs, -0.04), head)
+				var dome := _part(_sphere(cr * 0.62), _mat, Vector3(0, 0.14 * cr, 0), cp)
+				dome.scale = Vector3(1.0, 0.55, 1.0)
+				for i in 18:
+					var ga := TAU * float(i) / 18.0
+					var gl := BoxMesh.new()
+					gl.size = Vector3(0.02, 0.07 * cr, cr * 0.85)
+					var g := _part(gl, _accent, Vector3(sin(ga) * cr * 0.5, -0.17 * cr, cos(ga) * cr * 0.5), cp)
+					g.rotation.y = ga
+			"leaf_crown":   # M21: a treant's crown of leaf cards on the head and shoulders (Archroot)
+				var TS := preload("res://scripts/world/terrain_streamer.gd")
+				var lm := ShaderMaterial.new()
+				lm.shader = preload("res://assets/shaders/foliage_cards.gdshader")
+				lm.set_shader_parameter("leaf_tex", load("res://assets/textures/foliage/leaf_card.png"))
+				lm.set_shader_parameter("albedo", _accent.albedo_color)
+				lm.set_shader_parameter("sway", 0.05)
+				var crown := MeshInstance3D.new()
+				var cs := _sh("crown", 1.0)
+				crown.mesh = TS.card_crown(0.9 * _hs * cs, 0.6 * _hs * cs, int(70 * cs * cs), 5, 0.6 * _hs)
+				crown.material_override = lm
+				crown.position = Vector3(0, 0.5 * _hs, -0.15)
+				head.add_child(crown)
+			"flower_head":   # M21: a glass flower head around a toothed maw (Glassbloom)
+				var gmat := _glass_material()
+				for i in 9:
+					var pa := TAU * float(i) / 9.0
+					var pet := _part(_sphere(0.26 * _hs), gmat, Vector3(sin(pa) * 0.3 * _hs, cos(pa) * 0.3 * _hs, 0.02), head)
+					pet.scale = Vector3(0.55, 1.0, 0.18)
+					pet.rotation = Vector3(0.35, 0, -pa)
+				_part(_sphere(0.14 * _hs), _accent, Vector3(0, 0, 0.12 * _hs), head)
+			"root_feet":   # M21: roots spreading from each foot
+				for lg in legs:
+					var kn2: Node3D = lg.get_meta("knee", null)
+					if kn2:
+						var rl2: float = float(lg.get_meta("rest_len", 1.0))
+						for k in 4:
+							var ra := TAU * float(k) / 4.0 + 0.4
+							var rp := [Vector3(0, -rl2 * 0.5 + 0.05, 0), Vector3(sin(ra) * 0.12, -rl2 * 0.5 - 0.02, cos(ra) * 0.12), Vector3(sin(ra) * 0.24, -rl2 * 0.5 - 0.06, cos(ra) * 0.24), Vector3(sin(ra) * 0.34, -rl2 * 0.5 - 0.08, cos(ra) * 0.34)]
+							var rt := MeshInstance3D.new()
+							rt.mesh = horn_mesh(rp, 0.05, _mat.albedo_color.darkened(0.2), _mat.albedo_color.darkened(0.45), 8, 7)
+							rt.material_override = _horn_material()
+							kn2.add_child(rt)
+			"seed_ball":   # M21: a seed ball pushed ahead (Loam Roller)
+				var sb := _part(_sphere(0.55 * _sh("ball", 1.0)), _stone_material(), Vector3(0, 0.55 * _sh("ball", 1.0), 1.55))
+				sb.scale = Vector3(1.0, 0.95, 1.0)
 			"spine_dome":   # M21: a hedgehog's dome of spines over the back
 				var dy: float = torso.position.y if torso else 1.0
 				var rng := RandomNumberGenerator.new()

@@ -3274,6 +3274,406 @@
         "hands": 1.0
       },
       "note": "Riggers time their lifts by its swing."
+    },
+    "bloomshroom": {
+      "name": "Bloomshroom",
+      "body": "biped",
+      "size": 1.1,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.55,
+          0.32,
+          0.5
+        ],
+        "marking": [
+          0.9,
+          0.82,
+          0.7
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.93,
+          0.86,
+          0.74
+        ]
+      },
+      "color": [
+        0.55,
+        0.32,
+        0.5
+      ],
+      "accent": [
+        0.93,
+        0.86,
+        0.74
+      ],
+      "hp": 140,
+      "damage": 8,
+      "speed": 3.0,
+      "torpor": 200,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "mushroom",
+      "rideable": false,
+      "carry": 40,
+      "harvest": {
+        "mushroom": 4,
+        "spores": 4
+      },
+      "extras": [
+        "gill_cap",
+        "root_feet"
+      ],
+      "shape": {
+        "_reads": "walking mushroom (plant monster)",
+        "pitch": 0.2,
+        "girth": 0.75,
+        "head": 0.9,
+        "snout": 0.0,
+        "eyes": 0.9,
+        "cap": 1.5,
+        "tail": 0.0,
+        "leg_r": 1.2,
+        "legs": 0.55,
+        "arms": 0.0
+      },
+      "note": "It walks to where it will be needed and waits."
+    },
+    "archroot": {
+      "name": "Archroot",
+      "body": "biped",
+      "size": 3.2,
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.36,
+          0.26,
+          0.17
+        ],
+        "marking": [
+          0.22,
+          0.16,
+          0.1
+        ],
+        "coverage": 0.5,
+        "accent": [
+          0.3,
+          0.5,
+          0.2
+        ]
+      },
+      "color": [
+        0.36,
+        0.26,
+        0.17
+      ],
+      "accent": [
+        0.3,
+        0.5,
+        0.2
+      ],
+      "hp": 1400,
+      "damage": 60,
+      "speed": 3.5,
+      "torpor": 1100,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 400,
+      "harvest": {
+        "wood": 20,
+        "fiber": 8,
+        "thatch": 6
+      },
+      "extras": [
+        "leaf_crown",
+        "root_feet"
+      ],
+      "shape": {
+        "_reads": "treant (walking tree)",
+        "pitch": 0.15,
+        "girth": 0.75,
+        "chest": 1.0,
+        "head": 0.8,
+        "snout": 0.0,
+        "eyes": 0.8,
+        "tail": 0.0,
+        "leg_r": 1.7,
+        "legs": 1.1,
+        "arm_r": 1.3,
+        "arm_len": 1.9,
+        "hands": 0.8,
+        "crown": 1.8
+      },
+      "note": "It stands over a sleeping herd until the frost is gone."
+    },
+    "glassbloom": {
+      "name": "Glassbloom",
+      "body": "biped",
+      "size": 1.8,
+      "skin": {
+        "pattern": "veins",
+        "base": [
+          0.28,
+          0.45,
+          0.25
+        ],
+        "marking": [
+          0.18,
+          0.3,
+          0.16
+        ],
+        "coverage": 0.4,
+        "glow": [
+          0.6,
+          0.9,
+          1.0
+        ],
+        "glow_energy": 0.8,
+        "accent": [
+          0.5,
+          0.15,
+          0.2
+        ]
+      },
+      "color": [
+        0.28,
+        0.45,
+        0.25
+      ],
+      "accent": [
+        0.5,
+        0.15,
+        0.2
+      ],
+      "hp": 300,
+      "damage": 34,
+      "speed": 2.0,
+      "torpor": 260,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 40,
+      "harvest": {
+        "fiber": 6,
+        "glowdust": 3,
+        "aether_shard": 1
+      },
+      "extras": [
+        "flower_head",
+        "root_feet"
+      ],
+      "shape": {
+        "_reads": "carnivorous glass flower (plant monster)",
+        "pitch": 0.1,
+        "girth": 0.55,
+        "head": 1.3,
+        "snout": 0.0,
+        "eyes": 0.0,
+        "tail": 0.0,
+        "leg_r": 1.3,
+        "legs": 0.55,
+        "arms": 0.0,
+        "glass_color": "#d9b8ff"
+      },
+      "note": "It opens to the moon. Do not be the moon."
+    },
+    "loam_roller": {
+      "name": "Loam Roller",
+      "body": "insect",
+      "size": 1.0,
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.12,
+          0.2,
+          0.14
+        ],
+        "marking": [
+          0.2,
+          0.36,
+          0.22
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.08,
+          0.12,
+          0.1
+        ]
+      },
+      "color": [
+        0.12,
+        0.2,
+        0.14
+      ],
+      "accent": [
+        0.08,
+        0.12,
+        0.1
+      ],
+      "hp": 160,
+      "damage": 10,
+      "speed": 4.0,
+      "torpor": 150,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 80,
+      "harvest": {
+        "chitin": 3,
+        "fiber": 4
+      },
+      "extras": [
+        "horns",
+        "seed_ball"
+      ],
+      "shape": {
+        "_reads": "dung beetle",
+        "girth": 1.1,
+        "abdomen": 1.15,
+        "thorax": 1.2,
+        "head": 1.0,
+        "stance": 1.15,
+        "horn_style": "up",
+        "horn_len": 0.6,
+        "ball": 1.1
+      },
+      "note": "Every ball it rolls sprouts in spring."
+    },
+    "wax_bee": {
+      "name": "Waxwarden Bee",
+      "body": "insect",
+      "size": 0.9,
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.88,
+          0.62,
+          0.12
+        ],
+        "marking": [
+          0.12,
+          0.1,
+          0.08
+        ],
+        "coverage": 0.5,
+        "accent": [
+          0.15,
+          0.12,
+          0.08
+        ]
+      },
+      "color": [
+        0.88,
+        0.62,
+        0.12
+      ],
+      "accent": [
+        0.15,
+        0.12,
+        0.08
+      ],
+      "fur": 0.03,
+      "hp": 120,
+      "damage": 16,
+      "speed": 9.0,
+      "torpor": 100,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 30,
+      "harvest": {
+        "nectar": 3,
+        "chitin": 1
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "giant bee",
+        "girth": 1.0,
+        "abdomen": 1.3,
+        "thorax": 1.1,
+        "head": 1.0,
+        "eyes": 1.4,
+        "insect_wings": 1.0,
+        "legs": 0.8
+      },
+      "note": "A Tally contract is sealed in its wax."
+    },
+    "shardweaver": {
+      "name": "Shardweaver",
+      "body": "insect",
+      "size": 1.6,
+      "skin": {
+        "pattern": "cracks",
+        "base": [
+          0.16,
+          0.16,
+          0.2
+        ],
+        "marking": [
+          0.1,
+          0.1,
+          0.12
+        ],
+        "coverage": 0.4,
+        "glow": [
+          0.6,
+          0.85,
+          1.0
+        ],
+        "glow_energy": 1.2,
+        "accent": [
+          0.25,
+          0.28,
+          0.35
+        ]
+      },
+      "color": [
+        0.16,
+        0.16,
+        0.2
+      ],
+      "accent": [
+        0.25,
+        0.28,
+        0.35
+      ],
+      "hp": 340,
+      "damage": 30,
+      "speed": 8.0,
+      "torpor": 280,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 60,
+      "harvest": {
+        "chitin": 4,
+        "glowdust": 3,
+        "aether_shard": 1
+      },
+      "extras": [
+        "glass_plates"
+      ],
+      "shape": {
+        "_reads": "giant spider",
+        "girth": 0.9,
+        "abdomen": 1.35,
+        "thorax": 0.9,
+        "head": 0.8,
+        "eyes": 1.2,
+        "legs_n": 8,
+        "legs": 1.7,
+        "stance": 1.2,
+        "leg_r": 0.9,
+        "glass_color": "#9fd0ff"
+      },
+      "note": "Its web is the only map of the cracks."
     }
   },
   "bosses": {
@@ -4177,7 +4577,9 @@
       "ids": [
         "the_faded",
         "hollow_walker",
-        "glass_hound"
+        "glass_hound",
+        "glassbloom",
+        "shardweaver"
       ]
     }
   }
