@@ -2210,6 +2210,15 @@ func run(m: Node) -> void:
 		smc.smooth_skin._update()
 		var sm_leg: Node3D = smc.body.legs[0]
 		sm_ok = sm_ok and smc.smooth_skin.skel.get_bone_pose(0) != Transform3D() or sm_leg != null
+	var hn := Creature.new()
+	hn.setup("tuskmaul", 3)
+	var hn_n := 0
+	for hm in hn.body.head.get_children():
+		if hm is MeshInstance3D and hm.material_override == hn.body._horn_mat:
+			hn_n += 1
+	var hn_mesh: Mesh = preload("res://scripts/creatures/creature_body.gd").horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0), Vector3(0, 0.6, 0.2), Vector3(0, 0.8, 0.5)], 0.08, Color.BROWN, Color.WHITE)
+	check(hn_n == 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks)" % hn_n)
+	hn.free()
 	check(sm_ok and sm_hidden, "creatures wear one smooth skinned surface (baked per species) that follows the animated body")
 	smc.queue_free()
 	# M20 combat nameplate

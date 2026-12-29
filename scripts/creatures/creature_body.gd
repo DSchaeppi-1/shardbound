@@ -38,6 +38,10 @@ func _sh(k: String, d: float = 1.0) -> float:
 	return float(shape.get(k, d))
 
 
+var _hs := 1.0             # head scale the builder used (horns / tusks size from it)
+var _snout_front := 0.45   # head-local z of the snout tip (at _hs = 1)
+
+
 func setup(kind: String, color: Color, accent: Color, size: float) -> void:
 	body_type = kind
 	_mat = StandardMaterial3D.new()
@@ -418,10 +422,12 @@ func _build_quad() -> void:
 	head.position = head_at
 	add_child(head)
 	var hs := _sh("head") * 1.2                          # stylised: bigger heads
+	_hs = hs
 	var skull := _part(_sphere(0.32 * hs), _mat, Vector3.ZERO, head)
 	skull.scale = Vector3(0.95, 0.9, 1.1)
 	var sn := _sh("snout")
 	var snr := _sh("snout_r")
+	_snout_front = (0.3 * (0.5 + 0.5 * sn) + 0.25 * sn) if sn > 0.05 else 0.3
 	if sn > 0.05:
 		_part(_capsule(0.15 * hs * snr, 0.5 * hs * sn), _mat, Vector3(0, -0.02 * hs, 0.3 * hs * (0.5 + 0.5 * sn)), head).rotation.x = PI / 2   # snout
 	_jaw(head, Vector3(0, -0.14 * hs, 0.1 * hs), 0.42 * hs * maxf(sn, 0.5), 0.11 * hs * snr)
@@ -496,8 +502,10 @@ func _build_biped() -> void:
 	head.position = top + Vector3(0, 0.35 + 0.1 * (1.0 - pitch) + 0.3 * maxf(chs * gr - 1.0, 0.0), 0.3 + 0.15 * maxf(chs * gr - 1.0, 0.0))
 	add_child(head)
 	var hs := _sh("head") * 1.2                          # stylised: bigger heads
+	_hs = hs
 	_part(_sphere(0.28 * hs), _mat, Vector3.ZERO, head)
 	var sn := _sh("snout")
+	_snout_front = (0.25 * (0.5 + 0.5 * sn) + 0.22 * sn) if sn > 0.05 else 0.28
 	if sn > 0.05:
 		_part(_capsule(0.12 * hs * _sh("snout_r"), 0.45 * hs * sn), _mat, Vector3(0, -0.02 * hs, 0.25 * hs * (0.5 + 0.5 * sn)), head).rotation.x = PI / 2
 	_jaw(head, Vector3(0, -0.12 * hs, 0.08 * hs), 0.36 * hs * maxf(sn, 0.5), 0.09 * hs * _sh("snout_r"))
@@ -785,6 +793,105 @@ func dissolve(duration: float = 0.9) -> ShaderMaterial:
 var extras_built: Array = []
 
 
+# ------------------------------------------------------------------ horns (S37)
+
+var _horn_mat: StandardMaterial3D = null
+
+## Horn / tusk curves per style: 4 bezier control points in head-local units
+## (x = the right-hand side; mirrored for the left), at head scale 1.
+const HORN_STYLES := {
+	"sweep": [Vector3(0.14, 0.2, 0.02), Vector3(0.3, 0.46, -0.08), Vector3(0.34, 0.58, -0.38), Vector3(0.28, 0.52, -0.66)],
+	"curl": [Vector3(0.16, 0.18, 0.0), Vector3(0.46, 0.38, -0.24), Vector3(0.6, -0.16, -0.3), Vector3(0.38, -0.22, 0.14)],
+	"bull": [Vector3(0.2, 0.17, 0.02), Vector3(0.52, 0.2, 0.06), Vector3(0.64, 0.4, 0.16), Vector3(0.56, 0.62, 0.26)],
+	"hooks": [Vector3(0.1, 0.24, 0.0), Vector3(0.15, 0.56, -0.15), Vector3(0.22, 0.62, -0.46), Vector3(0.26, 0.36, -0.52)],
+	"up": [Vector3(0.12, 0.22, 0.04), Vector3(0.18, 0.5, 0.02), Vector3(0.2, 0.7, -0.04), Vector3(0.16, 0.86, -0.1)],
+}
+
+
+func _horn_material() -> StandardMaterial3D:
+	if _horn_mat == null:
+		_horn_mat = StandardMaterial3D.new()
+		_horn_mat.vertex_color_use_as_albedo = true
+		_horn_mat.roughness = 0.42
+		_horn_mat.specular = 0.6
+		_horn_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return _horn_mat
+
+
+## A pair of horns (or tusks, or one nose horn) on the head, sized from the head
+## scale and shape keys horn_len / horn_r; root in the accent colour fading to
+## ivory at the tip.
+func _horn_pair(style: String) -> void:
+	var L := _hs * _sh("horn_len")
+	var r0 := 0.07 * _hs * _sh("horn_r")
+	var root := (_accent.albedo_color if _accent else Color(0.4, 0.35, 0.3)).darkened(0.35)
+	var tip := Color(0.93, 0.89, 0.78)
+	var pts: Array = []
+	var sides := [-1.0, 1.0]
+	if style == "nose":
+		var f := _snout_front * _hs
+		pts = [Vector3(0, 0.05 * _hs, f - 0.12 * _hs), Vector3(0, 0.32 * L, f + 0.02 * _hs), Vector3(0, 0.55 * L, f - 0.04 * _hs), Vector3(0, 0.7 * L, f - 0.16 * _hs)]
+		sides = [1.0]
+		r0 *= 1.5
+	elif style == "tusks":
+		var f2 := _snout_front * _hs
+		pts = [Vector3(0.1 * _hs, -0.14 * _hs, f2 - 0.15 * _hs), Vector3(0.2 * L, -0.24 * L, f2 + 0.12 * L), Vector3(0.26 * L, 0.02 * L, f2 + 0.3 * L), Vector3(0.16 * L, 0.26 * L, f2 + 0.28 * L)]
+		r0 *= 1.15
+		tip = Color(0.96, 0.94, 0.86)
+		root = tip.darkened(0.15)
+	else:
+		for c: Vector3 in HORN_STYLES.get(style, HORN_STYLES["sweep"]):
+			pts.append(c * L)
+		pts[0] = HORN_STYLES.get(style, HORN_STYLES["sweep"])[0] * _hs   # root stays on the skull
+	for sx in sides:
+		var mp: Array = []
+		for c: Vector3 in pts:
+			mp.append(Vector3(c.x * sx, c.y, c.z))
+		var mi := MeshInstance3D.new()
+		mi.mesh = horn_mesh(mp, r0, root, tip)
+		mi.material_override = _horn_material()
+		head.add_child(mi)
+
+
+static func _bez(p: Array, t: float) -> Vector3:
+	var u := 1.0 - t
+	return p[0] * u * u * u + p[1] * 3.0 * u * u * t + p[2] * 3.0 * u * t * t + p[3] * t * t * t
+
+
+## Tapered tube along a cubic bezier, closed to a point; vertex colour fades
+## root -> tip (ridged a little for a horn's growth rings).
+static func horn_mesh(p: Array, r0: float, root: Color, tip: Color, segs: int = 14, sides: int = 9) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings: Array = []
+	var prev_n := Vector3.ZERO
+	for i in segs + 1:
+		var t := float(i) / float(segs)
+		var c := _bez(p, t)
+		var tan := (_bez(p, minf(t + 0.01, 1.0)) - _bez(p, maxf(t - 0.01, 0.0))).normalized()
+		var n := prev_n
+		if n == Vector3.ZERO or absf(n.dot(tan)) > 0.95:
+			n = tan.cross(Vector3.UP if absf(tan.y) < 0.9 else Vector3.RIGHT).normalized()
+		n = (n - tan * n.dot(tan)).normalized()       # parallel transport (no twisting)
+		prev_n = n
+		var b := tan.cross(n)
+		var r := r0 * pow(1.0 - t, 0.8) * (1.0 + 0.06 * sin(t * 40.0)) + 0.003
+		var ring: Array = []
+		for k in sides:
+			var a := TAU * float(k) / float(sides)
+			var dir := n * cos(a) + b * sin(a)
+			ring.append([c + dir * r, dir, root.lerp(tip, pow(t, 0.7))])
+		rings.append(ring)
+	for i in segs:
+		for k in sides:
+			var k2 := (k + 1) % sides
+			for v in [rings[i][k], rings[i + 1][k], rings[i + 1][k2], rings[i][k], rings[i + 1][k2], rings[i][k2]]:
+				st.set_color(v[2])
+				st.set_normal(v[1])
+				st.add_vertex(v[0])
+	return st.commit()
+
+
 ## Species-specific parts from creatures.json "extras" (horns, horn, antlers,
 ## frill, crest, mane, tail_club, tail_spikes, wing_tips). Accent material.
 func add_extras(list: Array) -> int:
@@ -792,18 +899,17 @@ func add_extras(list: Array) -> int:
 		var ok := true
 		match str(e):
 			"horns":
-				for x in [-0.16, 0.16]:
-					var h := PrismMesh.new()
-					h.size = Vector3(0.1, 0.42, 0.1)
-					var m := _part(h, _accent, Vector3(x, 0.3, 0.05), head) if head else null
-					if m: m.rotation = Vector3(-0.5, 0, -signf(x) * 0.45)
+				ok = head != null
+				if ok:
+					_horn_pair(str(shape.get("horn_style", "sweep")))
+			"tusks":
+				ok = head != null
+				if ok:
+					_horn_pair("tusks")
 			"horn":
-				var hm := CylinderMesh.new()
-				hm.top_radius = 0.0
-				hm.bottom_radius = 0.1
-				hm.height = 0.55
-				var m2 := _part(hm, _accent, Vector3(0, 0.12, 0.42), head) if head else null
-				if m2: m2.rotation.x = 1.0
+				ok = head != null
+				if ok:
+					_horn_pair("nose")
 			"antlers":
 				for x in [-0.14, 0.14]:
 					var a := _part(_capsule(0.025, 0.5), _accent, Vector3(x, 0.38, -0.02), head) if head else null

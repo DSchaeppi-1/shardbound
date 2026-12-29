@@ -125,7 +125,9 @@
         "tail": 1.3,
         "tail_r": 0.6,
         "leg_r": 1.05,
-        "ears": 0.6
+        "ears": 0.6,
+        "horn_style": "sweep",
+        "horn_len": 0.8
       }
     },
     "mosshulk": {
@@ -636,7 +638,8 @@
         "tail_r": 0.55,
         "leg_r": 0.9,
         "legs": 1.1,
-        "ears": 1.0
+        "ears": 1.0,
+        "horn_len": 0.6
       }
     },
     "ash_rhino": {
@@ -688,8 +691,7 @@
         "stone": 10
       },
       "extras": [
-        "horn",
-        "tail_club"
+        "horn"
       ],
       "shape": {
         "_reads": "rhinoceros",
@@ -705,7 +707,9 @@
         "tail_r": 0.5,
         "leg_r": 1.7,
         "legs": 0.85,
-        "ears": 0.5
+        "ears": 0.5,
+        "horn_len": 1.1,
+        "horn_r": 1.2
       }
     },
     "thunder_strider": {
@@ -1186,7 +1190,10 @@
         "tail": 0.18,
         "leg_r": 0.95,
         "legs": 1.05,
-        "ears": 0.7
+        "ears": 0.7,
+        "horn_style": "curl",
+        "horn_len": 1.0,
+        "horn_r": 1.5
       }
     },
     "echo_eel": {
@@ -1305,7 +1312,10 @@
         "tail": 0.15,
         "leg_r": 0.8,
         "legs": 0.85,
-        "ears": 0.85
+        "ears": 0.85,
+        "horn_style": "curl",
+        "horn_len": 0.6,
+        "horn_r": 1.1
       }
     },
     "patchling": {
@@ -1375,7 +1385,8 @@
         "tail_r": 1.25,
         "leg_r": 0.9,
         "legs": 0.8,
-        "ears": 1.5
+        "ears": 1.5,
+        "horn_len": 0.5
       }
     },
     "quill_lion": {
@@ -1494,8 +1505,7 @@
         "thorn": 4
       },
       "extras": [
-        "horns",
-        "tail_club",
+        "tusks",
         "mane"
       ],
       "shape": {
@@ -1512,7 +1522,9 @@
         "tail": 0.25,
         "tail_r": 0.5,
         "leg_r": 1.65,
-        "ears": 1.1
+        "ears": 1.1,
+        "horn_len": 1.6,
+        "horn_r": 1.4
       }
     },
     "sparkwyrm": {
@@ -1631,7 +1643,9 @@
         "leg_r": 1.5,
         "legs": 0.85,
         "arm_r": 1.9,
-        "arm_len": 1.4
+        "arm_len": 1.4,
+        "horn_style": "hooks",
+        "horn_len": 0.7
       }
     },
     "ledger_bat": {
@@ -1749,7 +1763,10 @@
         "tail": 0.4,
         "leg_r": 1.5,
         "arm_r": 1.8,
-        "arm_len": 1.2
+        "arm_len": 1.2,
+        "horn_style": "bull",
+        "horn_len": 1.1,
+        "horn_r": 1.4
       }
     },
     "thunderhoof_bull": {
@@ -1800,8 +1817,7 @@
         "storm_crystal": 2
       },
       "extras": [
-        "horns",
-        "tail_club"
+        "horns"
       ],
       "shape": {
         "_reads": "bull",
@@ -1818,7 +1834,10 @@
         "tail": 0.6,
         "tail_r": 0.45,
         "leg_r": 1.25,
-        "ears": 0.6
+        "ears": 0.6,
+        "horn_style": "bull",
+        "horn_len": 1.0,
+        "horn_r": 1.3
       }
     },
     "hush_wisp": {
