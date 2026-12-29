@@ -71,7 +71,7 @@ func run(m: Node) -> void:
 	var mmi_count := 0
 	for ch in main.streamer.get_children():
 		for n in ch.get_children():
-			if n is MultiMeshInstance3D: mmi_count += 1
+			if n is MultiMeshInstance3D and not n.has_meta("plant_kind") and n.name != "Props": mmi_count += 1   # harvestable batches only (decoration has its own budget)
 	check(mmi_count > 0 and mmi_count < nodes.size() / 2, "scatter batched: %d MultiMesh draws for %d nodes" % [mmi_count, nodes.size()])
 
 	# Crafting
