@@ -604,7 +604,9 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			["last", ["halfmask_fox", "gapshell_snail", "market_cat", "bell_hare", "brood_moa", "quilt_pangolin"], 8.0],
 			["claws", ["ridge_bear", "boulder_troll", "thorn_raptor", "highland_elk"], 5.5],
 			["faces", ["greycoat_wolf", "quill_lion", "thorn_raptor", "boulder_troll", "glass_hound"], 4.5],
-			["faces_night", ["greycoat_wolf", "dire_lynx", "the_faded", "glass_hound", "choir_wolf"], 4.5, 0.97]]:
+			["faces_night", ["greycoat_wolf", "dire_lynx", "the_faded", "glass_hound", "choir_wolf"], 4.5, 0.97],
+			["guardians", ["the_arbiter", "worldroot_behemoth", "the_colossus_engine", "the_rot_queen", "the_hollow_mind"], 48.0],
+			["guardians2", ["the_ledger_wraith", "the_cinder_tyrant", "the_tempest_wyrm", "the_grove_titan", "the_chimera_prime"], 52.0]]:
 		if not only.split(",").has(mg[0]):
 			continue
 		if mg.size() > 3:
@@ -622,7 +624,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			var mcr := Creature.new()
 			mcr.setup(mid, 1)
 			main.spawner.add_child(mcr)
-			var msz := float(GameData.species[mid].get("size", 1.0))
+			var msz := float(GameData.species.get(mid, GameData.bosses.get(mid, {})).get("size", 1.0))
 			mx += msz * 1.3
 			var mz: float = mc.z - (float(mg[2]) if mg.size() > 2 else 13.0)
 			mcr.global_position = Vector3(mc.x + mx, GameData.height(mc.x + mx, mz) + 0.2, mz)
