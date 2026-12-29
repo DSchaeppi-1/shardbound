@@ -382,6 +382,15 @@ func _build_environment() -> void:
 	env.adjustment_contrast = 1.1
 	env.adjustment_brightness = 1.0
 	we.environment = env
+	# Gameplay depth of field: a soft far blur (the reference's painterly
+	# background); photo mode uses its own camera attributes.
+	var ca := CameraAttributesPractical.new()
+	ca.dof_blur_far_enabled = true
+	ca.dof_blur_far_distance = 85.0
+	ca.dof_blur_far_transition = 70.0
+	ca.dof_blur_amount = 0.045
+	we.camera_attributes = ca
+	world_env = we
 	add_child(we)
 	sun = DirectionalLight3D.new()
 	sun.add_to_group("sun")
@@ -429,6 +438,8 @@ func apply_quality(q: int) -> void:
 	env.ssao_enabled = quality >= 1
 	env.volumetric_fog_enabled = quality >= 1
 	env.ssil_enabled = quality >= 2
+	if world_env and world_env.camera_attributes is CameraAttributesPractical:
+		(world_env.camera_attributes as CameraAttributesPractical).dof_blur_far_enabled = quality >= 2
 	env.ssr_enabled = quality >= 2
 	env.sdfgi_enabled = quality >= 3
 	env.glow_enabled = true
@@ -486,7 +497,10 @@ func _update_sun() -> void:
 	var day := clampf(sin(angle) * 1.5 + 0.2, 0.0, 1.0)
 	sun.light_energy = lerpf(0.05, 2.1, day)
 	sun.light_color = Color(1.0, 0.62, 0.38).lerp(Color(1.0, 0.94, 0.84), day) * sun_tint
-	env.ambient_light_energy = lerpf(0.3, 0.55, day)
+	# Golden hour: lift the fill so the shadow side stays warm and readable
+	# instead of crushing to black (the low sun is mostly behind the camera's subject).
+	var golden := clampf(1.0 - absf(sin(angle)) * 2.5, 0.0, 1.0) * float(sin(angle) > -0.05)
+	env.ambient_light_energy = lerpf(0.3, 0.55, day) + 0.35 * golden
 	env.background_energy_multiplier = lerpf(0.35, 1.0, day)
 	if sky_mat:
 		sky_mat.set_shader_parameter("day", day)
@@ -560,6 +574,11 @@ func _on_district(g: Dictionary) -> void:
 	tw.tween_property(env, "fog_sun_scatter", float(prof.get("sun_scatter", 0.25)), 3.0)
 	var st: Array = prof.get("sun_tint", [1.0, 1.0, 1.0])
 	tw.tween_property(self, "sun_tint", Color(st[0], st[1], st[2]), 3.0)
+	# Colour grade per district (art pass): saturation / contrast / glow / bloom.
+	tw.tween_property(env, "adjustment_saturation", float(prof.get("saturation", 1.16)), 3.0)
+	tw.tween_property(env, "adjustment_contrast", float(prof.get("contrast", 1.1)), 3.0)
+	tw.tween_property(env, "glow_intensity", float(prof.get("glow", 0.55)), 3.0)
+	tw.tween_property(env, "glow_bloom", float(prof.get("bloom", 0.06)), 3.0)
 	var vc: Array = prof.get("volumetric_color", [0.85, 0.88, 0.95])
 	tw.tween_property(self, "vol_tint", Color(vc[0], vc[1], vc[2]), 3.0)
 	if sky_mat:
@@ -591,6 +610,7 @@ var plaza: Node3D = null
 var sun_scale := 1.0                 # per-biome sun strength (lighting.json "sun"; the swamp is gloomy)
 var vol_tint := Color(0.85, 0.88, 0.95)
 var sun_tint := Color.WHITE           # per-district sun colour (lighting.json guilds.*.sun_tint)
+var world_env: WorldEnvironment = null
 var citizens: Node3D = null
 var night_hunt: Node = null
 var far_terrain: MeshInstance3D = null
