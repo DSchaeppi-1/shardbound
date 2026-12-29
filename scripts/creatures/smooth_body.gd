@@ -156,6 +156,8 @@ static func bake(b: Node3D) -> ArrayMesh:
 	var normals := PackedVector3Array()
 	var bones := PackedInt32Array()
 	var weights := PackedFloat32Array()
+	var colors := PackedColorArray()
+	colors.resize(verts.size())
 	normals.resize(verts.size())
 	bones.resize(verts.size() * 4)
 	weights.resize(verts.size() * 4)
@@ -172,6 +174,15 @@ static func bake(b: Node3D) -> ArrayMesh:
 			_sdf(near, p + Vector3(0, e, 0)) - _sdf(near, p - Vector3(0, e, 0)),
 			_sdf(near, p + Vector3(0, 0, e)) - _sdf(near, p - Vector3(0, 0, e)))
 		normals[vi] = g.normalized() if g.length() > 0.0 else Vector3.UP
+		# Baked shading (S38): ambient occlusion from the field (creases between legs
+		# and body go dark) x countershading (darker back, lighter belly, as animals are).
+		var nv := normals[vi]
+		var occ := 0.0
+		for dk: float in [0.05, 0.12, 0.25]:
+			occ += maxf(0.0, dk - _sdf(P, p + nv * dk)) / dk * (0.5 if dk > 0.2 else 0.35)
+		var ao := clampf(1.0 - occ * 0.9, 0.42, 1.0)
+		var cs := lerpf(1.0, 0.8, smoothstep(-0.2, 0.9, nv.y))
+		colors[vi] = Color(ao * cs, ao * cs, ao * cs)
 		var ds: Array = []
 		for pi in P.size():
 			ds.append([_prim(P[pi], p), pi])
@@ -190,12 +201,14 @@ static func bake(b: Node3D) -> ArrayMesh:
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = verts
 	arrays[Mesh.ARRAY_NORMAL] = normals
+	arrays[Mesh.ARRAY_COLOR] = colors
 	arrays[Mesh.ARRAY_BONES] = bones
 	arrays[Mesh.ARRAY_WEIGHTS] = weights
 	arrays[Mesh.ARRAY_INDEX] = idx
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 	mesh.set_meta("signature", signature(list))
+	mesh.set_meta("baked_shading", true)
 	var rests: Array = []
 	for mi in list:
 		rests.append(rel(mi, b))
@@ -252,6 +265,9 @@ static func attach(b: Node3D, species: String) -> Node:
 	mi.mesh = mesh
 	mi.skin = skin
 	mi.material_override = b.get("_mat")
+	var bm = b.get("_mat")
+	if bm is StandardMaterial3D and mesh.get_meta("baked_shading", false):
+		(bm as StandardMaterial3D).vertex_color_use_as_albedo = true   # AO + countershading
 	sk.add_child(mi)
 	mi.skeleton = NodePath("..")
 	node.skel = sk

@@ -81,7 +81,7 @@ void fragment() {
 	float ao = mix(0.38, 1.0, t);
 	vec3 col = base * ao * (0.88 + 0.24 * h31(id + 1.3));
 	col = mix(col, col * (1.0 + tip_light) + vec3(max(tip_light, 0.0) * 0.08), smoothstep(0.6, 1.0, t));
-	ALBEDO = col;
+	ALBEDO = col * COLOR.rgb;     // baked AO + countershading from the smooth body
 	ROUGHNESS = 0.92;
 	BACKLIGHT = base * 0.3 * shell_t;
 }
