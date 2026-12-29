@@ -24,11 +24,60 @@ var _n := 0                      # ticks: people behind doors are looked up ever
 
 func _ready() -> void:
 	name = "TownLife"
-	for f in ["azure_concord", "skyforge"]:
+	for f in ["azure_concord", "skyforge", "gilded_accord"]:
 		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/towns/%s.json" % f))
 		if d is Dictionary:
 			towns.append(d)
 			_prepare(d)
+			if d.has("doors"):
+				_hang_doors(d)
+
+
+## Front doors for a guild whose towers are still plain boxes: a panel in a
+## frame with a knotted cord on it. Two draw calls for the whole town.
+func _hang_doors(t: Dictionary) -> void:
+	var c: Array = t["doors"]
+	var boxes: Array = []        # [Transform3D, Color]
+	var knots: Array = []
+	for k in t["places"]:
+		var pl: Dictionary = t["places"][k]
+		if not pl.has("door"):
+			continue
+		var d := _v2(pl["door"])
+		var f := _v2(pl["front"])
+		var side := f.orthogonal()
+		var y := GameData.height(d.x + f.x * 0.4, d.y + f.y * 0.4)
+		var o := Transform3D(Basis(Vector3.UP, atan2(f.x, f.y)), Vector3(d.x, y, d.y))
+		var drop := maxf(0.2, y - minf(GameData.height(d.x + side.x, d.y + side.y), GameData.height(d.x - side.x, d.y - side.y)) + 0.1)
+		for b in [[Vector3(0, 1.35 - drop * 0.5, 0.04), Vector3(1.5, 2.7 + drop, 0.12), c[0]], [Vector3(-0.85, 1.4 - drop * 0.5, 0.06), Vector3(0.2, 2.8 + drop, 0.24), c[1]],
+				[Vector3(0.85, 1.4 - drop * 0.5, 0.06), Vector3(0.2, 2.8 + drop, 0.24), c[1]], [Vector3(0, 2.85, 0.08), Vector3(2.1, 0.24, 0.34), c[1]],
+				[Vector3(-0.09, 1.3, 0.13), Vector3(0.06, 0.6, 0.06), c[2]], [Vector3(0.09, 1.25, 0.13), Vector3(0.06, 0.7, 0.06), c[2]]]:
+			boxes.append([o * Transform3D(Basis().scaled(b[1]), b[0]), Color.html(b[2])])
+		for sx in [-0.09, 0.09]:
+			knots.append([o * Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(sx, 1.72, 0.14)), Color.html(c[2])])
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.1
+	ring.outer_radius = 0.17
+	ring.rings = 14
+	ring.ring_segments = 6
+	for part in [[BoxMesh.new(), boxes], [ring, knots]]:
+		var m := StandardMaterial3D.new()
+		m.vertex_color_use_as_albedo = true
+		m.roughness = 0.45
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_colors = true
+		mm.mesh = part[0]
+		mm.instance_count = part[1].size()
+		for i in mm.instance_count:
+			mm.set_instance_transform(i, part[1][i][0])
+			mm.set_instance_color(i, part[1][i][1])
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = mm
+		mi.material_override = m
+		mi.visibility_range_end = 220.0
+		mi.add_to_group("town_doors")
+		add_child(mi)
 
 
 ## Every walk as a list of points from door to door, with its length.
@@ -119,9 +168,9 @@ static func _staying(t: Dictionary, s: Dictionary, p: Dictionary, minute: float)
 		var front := _v2(pl["front"])
 		r["pos"] = _v2(pl["door"])
 		r["face"] = front
-		if str(p.get("keeps", "")) == str(s["place"]) and str(s["act"]) in ["work", "teach", "cook", "laundry"]:
+		if str(p.get("keeps", "")) == str(s["place"]) and str(s["act"]) in ["work", "teach", "cook", "laundry", "tend"]:
 			r["out"] = true            # minding the shop: beside the open door
-			r["pos"] += front * 1.0 + front.orthogonal() * 1.5
+			r["pos"] += front * 1.0 + front.orthogonal() * 1.5 * float(p.get("side", 1))
 		return r
 	r["out"] = str(s["act"]) != "sleep"
 	var n := float(p["npc"])

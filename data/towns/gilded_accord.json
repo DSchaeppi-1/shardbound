@@ -1,0 +1,3246 @@
+{
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
+	"guild": "gilded_accord",
+	"centre": [
+		204,
+		-66
+	],
+	"places": {
+		"comb": {
+			"name": "The Comb",
+			"x": 225.0,
+			"z": -31.0,
+			"door": [
+				220.8,
+				-31.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"cell": {
+			"name": "Cell 4,112 and the lower corridors",
+			"x": 225.0,
+			"z": -51.0,
+			"door": [
+				218.4,
+				-51.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"clause": {
+			"name": "The Sweet Clause",
+			"x": 245.0,
+			"z": -75.0,
+			"door": [
+				240.9,
+				-75.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"word": {
+			"name": "The Kept Word",
+			"x": 269.0,
+			"z": -95.0,
+			"door": [
+				263.5,
+				-95.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"accounts": {
+			"name": "Settled Accounts",
+			"x": 205.0,
+			"z": -51.0,
+			"door": [
+				199.55,
+				-51.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"knotted": {
+			"name": "The Knotted Room",
+			"x": 245.0,
+			"z": -31.0,
+			"door": [
+				240.35,
+				-31.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"tables": {
+			"name": "Double or Nothing",
+			"x": 225.0,
+			"z": -115.0,
+			"door": [
+				221.5,
+				-115.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"coats": {
+			"name": "Nine Coats",
+			"x": 269.0,
+			"z": -75.0,
+			"door": [
+				263.05,
+				-75.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"loop": {
+			"name": "The Last Loop",
+			"x": 245.0,
+			"z": -115.0,
+			"door": [
+				238.75,
+				-115.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"kennel": {
+			"name": "The Kennel Stair",
+			"x": 269.0,
+			"z": -51.0,
+			"door": [
+				264.35,
+				-51.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"sums": {
+			"name": "The Sum House",
+			"x": 245.0,
+			"z": -51.0,
+			"door": [
+				240.65,
+				-51.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"vats": {
+			"name": "The Ledger Laundry",
+			"x": 205.0,
+			"z": -11.0,
+			"door": [
+				199.15,
+				-11.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"oakes": {
+			"name": "Oakes apartments",
+			"x": 245.0,
+			"z": -11.0,
+			"door": [
+				238.55,
+				-11.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"selvage": {
+			"name": "Selvage House",
+			"x": 205.0,
+			"z": -115.0,
+			"door": [
+				200.65,
+				-115.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"seal": {
+			"name": "Seal Street",
+			"x": 225.0,
+			"z": -11.0,
+			"door": [
+				218.95,
+				-11.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"under": {
+			"name": "Under-stair",
+			"x": 181.0,
+			"z": -31.0,
+			"door": [
+				177.45,
+				-31.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"hut": {
+			"name": "Terrace hut",
+			"x": 205.0,
+			"z": -139.0,
+			"door": [
+				201.05,
+				-139.0
+			],
+			"front": [
+				-1,
+				0
+			]
+		},
+		"market": {
+			"name": "Comb market",
+			"x": 225,
+			"z": -75
+		},
+		"terrace": {
+			"name": "The Bee Terraces",
+			"x": 291.4,
+			"z": -104.7
+		}
+	},
+	"paths": {
+		"accounts>market": [
+			[
+				198.0,
+				-52.0
+			],
+			[
+				198.0,
+				-58.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"accounts>oakes": [
+			[
+				198.0,
+				-52.0
+			],
+			[
+				198.0,
+				-44.0
+			],
+			[
+				236.0,
+				-12.0
+			]
+		],
+		"accounts>under": [
+			[
+				198.0,
+				-52.0
+			],
+			[
+				176.0,
+				-38.0
+			],
+			[
+				176.0,
+				-32.0
+			]
+		],
+		"cell>market": [
+			[
+				216.0,
+				-52.0
+			],
+			[
+				218.0,
+				-70.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"cell>seal": [
+			[
+				216.0,
+				-52.0
+			],
+			[
+				218.0,
+				-12.0
+			]
+		],
+		"cell>selvage": [
+			[
+				216.0,
+				-52.0
+			],
+			[
+				198.0,
+				-112.0
+			],
+			[
+				198.0,
+				-116.0
+			]
+		],
+		"cell>sums": [
+			[
+				216.0,
+				-52.0
+			],
+			[
+				216.0,
+				-60.0
+			],
+			[
+				234.0,
+				-60.0
+			],
+			[
+				238.0,
+				-52.0
+			]
+		],
+		"cell>tables": [
+			[
+				216.0,
+				-52.0
+			],
+			[
+				220.0,
+				-116.0
+			]
+		],
+		"cell>word": [
+			[
+				216.0,
+				-52.0
+			],
+			[
+				216.0,
+				-60.0
+			],
+			[
+				262.0,
+				-96.0
+			]
+		],
+		"clause>accounts": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				198.0,
+				-58.0
+			],
+			[
+				198.0,
+				-52.0
+			]
+		],
+		"clause>knotted": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				238.0,
+				-42.0
+			],
+			[
+				238.0,
+				-32.0
+			]
+		],
+		"clause>loop": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				238.0,
+				-112.0
+			],
+			[
+				238.0,
+				-116.0
+			]
+		],
+		"clause>market": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"clause>sums": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				238.0,
+				-52.0
+			]
+		],
+		"clause>tables": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				220.0,
+				-110.0
+			],
+			[
+				220.0,
+				-116.0
+			]
+		],
+		"clause>terrace": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				240.0,
+				-80.0
+			],
+			[
+				264.0,
+				-102.0
+			],
+			[
+				292.0,
+				-104.0
+			]
+		],
+		"clause>under": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				198.0,
+				-58.0
+			],
+			[
+				188.0,
+				-44.0
+			],
+			[
+				176.0,
+				-38.0
+			],
+			[
+				176.0,
+				-32.0
+			]
+		],
+		"clause>vats": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				216.0,
+				-60.0
+			],
+			[
+				204.0,
+				-24.0
+			],
+			[
+				198.0,
+				-16.0
+			],
+			[
+				198.0,
+				-12.0
+			]
+		],
+		"clause>word": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				240.0,
+				-80.0
+			],
+			[
+				262.0,
+				-96.0
+			]
+		],
+		"coats>kennel": [
+			[
+				262.0,
+				-76.0
+			],
+			[
+				262.0,
+				-52.0
+			]
+		],
+		"coats>loop": [
+			[
+				262.0,
+				-76.0
+			],
+			[
+				238.0,
+				-108.0
+			],
+			[
+				238.0,
+				-116.0
+			]
+		],
+		"coats>market": [
+			[
+				262.0,
+				-76.0
+			],
+			[
+				246.0,
+				-80.0
+			],
+			[
+				238.0,
+				-80.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"coats>selvage": [
+			[
+				262.0,
+				-76.0
+			],
+			[
+				198.0,
+				-108.0
+			],
+			[
+				198.0,
+				-116.0
+			]
+		],
+		"coats>sums": [
+			[
+				262.0,
+				-76.0
+			],
+			[
+				238.0,
+				-60.0
+			],
+			[
+				238.0,
+				-52.0
+			]
+		],
+		"comb>cell": [
+			[
+				220.0,
+				-32.0
+			],
+			[
+				216.0,
+				-46.0
+			],
+			[
+				216.0,
+				-52.0
+			]
+		],
+		"comb>market": [
+			[
+				220.0,
+				-32.0
+			],
+			[
+				216.0,
+				-46.0
+			],
+			[
+				216.0,
+				-62.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"comb>oakes": [
+			[
+				220.0,
+				-32.0
+			],
+			[
+				220.0,
+				-26.0
+			],
+			[
+				236.0,
+				-12.0
+			]
+		],
+		"comb>seal": [
+			[
+				220.0,
+				-32.0
+			],
+			[
+				218.0,
+				-12.0
+			]
+		],
+		"comb>sums": [
+			[
+				220.0,
+				-32.0
+			],
+			[
+				220.0,
+				-36.0
+			],
+			[
+				234.0,
+				-42.0
+			],
+			[
+				238.0,
+				-52.0
+			]
+		],
+		"comb>word": [
+			[
+				220.0,
+				-32.0
+			],
+			[
+				220.0,
+				-36.0
+			],
+			[
+				234.0,
+				-42.0
+			],
+			[
+				238.0,
+				-60.0
+			],
+			[
+				250.0,
+				-70.0
+			],
+			[
+				262.0,
+				-96.0
+			]
+		],
+		"hut>terrace": [
+			[
+				200.0,
+				-140.0
+			],
+			[
+				200.0,
+				-134.0
+			],
+			[
+				252.0,
+				-124.0
+			],
+			[
+				262.0,
+				-110.0
+			],
+			[
+				292.0,
+				-104.0
+			]
+		],
+		"kennel>hut": [
+			[
+				262.0,
+				-52.0
+			],
+			[
+				250.0,
+				-80.0
+			],
+			[
+				220.0,
+				-110.0
+			],
+			[
+				200.0,
+				-134.0
+			],
+			[
+				200.0,
+				-140.0
+			]
+		],
+		"kennel>market": [
+			[
+				262.0,
+				-52.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"kennel>seal": [
+			[
+				262.0,
+				-52.0
+			],
+			[
+				250.0,
+				-42.0
+			],
+			[
+				238.0,
+				-38.0
+			],
+			[
+				230.0,
+				-26.0
+			],
+			[
+				218.0,
+				-16.0
+			],
+			[
+				218.0,
+				-12.0
+			]
+		],
+		"kennel>sums": [
+			[
+				262.0,
+				-52.0
+			],
+			[
+				250.0,
+				-60.0
+			],
+			[
+				238.0,
+				-60.0
+			],
+			[
+				238.0,
+				-52.0
+			]
+		],
+		"kennel>terrace": [
+			[
+				262.0,
+				-52.0
+			],
+			[
+				262.0,
+				-60.0
+			],
+			[
+				276.0,
+				-68.0
+			],
+			[
+				282.0,
+				-102.0
+			],
+			[
+				292.0,
+				-104.0
+			]
+		],
+		"knotted>market": [
+			[
+				238.0,
+				-32.0
+			],
+			[
+				232.0,
+				-68.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"knotted>oakes": [
+			[
+				238.0,
+				-32.0
+			],
+			[
+				236.0,
+				-12.0
+			]
+		],
+		"loop>market": [
+			[
+				238.0,
+				-116.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"loop>selvage": [
+			[
+				238.0,
+				-116.0
+			],
+			[
+				228.0,
+				-122.0
+			],
+			[
+				198.0,
+				-122.0
+			],
+			[
+				198.0,
+				-116.0
+			]
+		],
+		"loop>sums": [
+			[
+				238.0,
+				-116.0
+			],
+			[
+				238.0,
+				-52.0
+			]
+		],
+		"market>terrace": [
+			[
+				224.0,
+				-76.0
+			],
+			[
+				264.0,
+				-102.0
+			],
+			[
+				292.0,
+				-104.0
+			]
+		],
+		"oakes>market": [
+			[
+				236.0,
+				-12.0
+			],
+			[
+				234.0,
+				-66.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"seal>market": [
+			[
+				218.0,
+				-12.0
+			],
+			[
+				216.0,
+				-68.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"selvage>market": [
+			[
+				198.0,
+				-116.0
+			],
+			[
+				198.0,
+				-108.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"sums>market": [
+			[
+				238.0,
+				-52.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"sums>oakes": [
+			[
+				238.0,
+				-52.0
+			],
+			[
+				236.0,
+				-12.0
+			]
+		],
+		"sums>seal": [
+			[
+				238.0,
+				-52.0
+			],
+			[
+				230.0,
+				-26.0
+			],
+			[
+				218.0,
+				-16.0
+			],
+			[
+				218.0,
+				-12.0
+			]
+		],
+		"sums>terrace": [
+			[
+				238.0,
+				-52.0
+			],
+			[
+				238.0,
+				-60.0
+			],
+			[
+				264.0,
+				-82.0
+			],
+			[
+				276.0,
+				-88.0
+			],
+			[
+				282.0,
+				-102.0
+			],
+			[
+				292.0,
+				-104.0
+			]
+		],
+		"tables>market": [
+			[
+				220.0,
+				-116.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"tables>seal": [
+			[
+				220.0,
+				-116.0
+			],
+			[
+				216.0,
+				-40.0
+			],
+			[
+				218.0,
+				-12.0
+			]
+		],
+		"under>market": [
+			[
+				176.0,
+				-32.0
+			],
+			[
+				176.0,
+				-38.0
+			],
+			[
+				188.0,
+				-44.0
+			],
+			[
+				198.0,
+				-58.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"vats>seal": [
+			[
+				198.0,
+				-12.0
+			],
+			[
+				198.0,
+				-18.0
+			],
+			[
+				212.0,
+				-18.0
+			],
+			[
+				218.0,
+				-12.0
+			]
+		],
+		"word>hut": [
+			[
+				262.0,
+				-96.0
+			],
+			[
+				220.0,
+				-108.0
+			],
+			[
+				206.0,
+				-128.0
+			],
+			[
+				200.0,
+				-134.0
+			],
+			[
+				200.0,
+				-140.0
+			]
+		],
+		"word>loop": [
+			[
+				262.0,
+				-96.0
+			],
+			[
+				238.0,
+				-106.0
+			],
+			[
+				238.0,
+				-116.0
+			]
+		],
+		"word>market": [
+			[
+				262.0,
+				-96.0
+			],
+			[
+				224.0,
+				-76.0
+			]
+		],
+		"word>tables": [
+			[
+				262.0,
+				-96.0
+			],
+			[
+				220.0,
+				-108.0
+			],
+			[
+				220.0,
+				-116.0
+			]
+		],
+		"word>terrace": [
+			[
+				262.0,
+				-96.0
+			],
+			[
+				262.0,
+				-102.0
+			],
+			[
+				292.0,
+				-104.0
+			]
+		],
+		"word>under": [
+			[
+				262.0,
+				-96.0
+			],
+			[
+				198.0,
+				-58.0
+			],
+			[
+				188.0,
+				-44.0
+			],
+			[
+				176.0,
+				-38.0
+			],
+			[
+				176.0,
+				-32.0
+			]
+		]
+	},
+	"people": [
+		{
+			"npc": 43,
+			"id": "bram_oakes",
+			"name": "Bram Oakes",
+			"job": "Teller, still technically junior",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d9b8a0",
+				"hair": "#e6e2dc",
+				"tunic": "#23222a",
+				"pants": "#4a4238"
+			},
+			"home": "cell",
+			"lines": [
+				"I'm only the junior teller. I've been the junior teller since before the stairs were built.",
+				"A tally magpie will come down for nectar. So will a moth. Shiny things don't work. That's a slander.",
+				"Silas designed vaults. Maud kept the books. I dusted. Families need all sorts.",
+				"I asked for a lamp. They sent Wilfred. If the audit ever catches it, I shall tell them that I've never seen so well in my life.",
+				"Ansel still has one of her cords? On his keys? Oh. Oh dear. Has he ever... no, he wouldn't have. He thinks it says 'milk'.",
+				"Estelle's washed that account nineteen times. She apologizes to me when it comes back. My dear girl. It's I who can't get it out.",
+				"It says 'ask Bram about the bread'. I've known for twelve years. I haven't gone, because then he'd ask me."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "cell"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "cell"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "market",
+					"leave": 708,
+					"from": "cell",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "cell",
+					"leave": 768,
+					"from": "market",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "chat",
+					"place": "word",
+					"leave": 1050,
+					"from": "cell",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "cell",
+					"leave": 1170,
+					"from": "word",
+					"lane": 0.2
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "cell"
+				}
+			],
+			"keeps": "cell"
+		},
+		{
+			"npc": 44,
+			"id": "honor_vane",
+			"name": "Honor Vane",
+			"job": "Honey-cook and grocer",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#d8c89a",
+				"pants": "#23222a"
+			},
+			"home": "word",
+			"lines": [
+				"Take one. You owe me a favor. I'll never remember what, so it's quite safe.",
+				"Nectar's the thing for moths, magpies and wisps. Nothing else will do. Move slowly, and don't hum. I know I hum.",
+				"Lettice and I had one bedroom and a line of chalk. She drew it. I kept my bees on it.",
+				"Vera knows where my spectacles are. And Penny owes me a favor, or I owe her one. It's been nine weeks. We've agreed it's a nice one.",
+				"Lucan doesn't talk about the canals. He talks in his sleep, though, and he's ever so polite.",
+				"Marcus tells the bees all his troubles. I know, because they've been so gentle with him.",
+				"Bees build six-sided, always. This spring they've gone round the edge and started on something else. And it's warm, this comb. It smells like a kitchen."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "cook",
+					"place": "clause",
+					"leave": 289,
+					"from": "word",
+					"lane": 0.6
+				},
+				{
+					"at": 900,
+					"act": "visit",
+					"place": "terrace",
+					"leave": 877,
+					"from": "clause",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "cook",
+					"place": "clause",
+					"leave": 997,
+					"from": "terrace",
+					"lane": 0.6
+				},
+				{
+					"at": 1170,
+					"act": "eat",
+					"place": "word",
+					"leave": 1159,
+					"from": "clause",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "word"
+				}
+			],
+			"keeps": "clause"
+		},
+		{
+			"npc": 45,
+			"id": "lucan_vane",
+			"name": "Lucan Vane",
+			"job": "Innkeeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#9a9a9a",
+				"tunic": "#e9ddb8",
+				"pants": "#6e5a48"
+			},
+			"home": "word",
+			"lines": [
+				"Best room, second-best room, or the one with two exits? You looked at the exits. Take the third.",
+				"Rarity shows in the light. When a guardian falls, the taller the glow over its cache, the faster I'd open it.",
+				"I stole one jar. She made me sign for it. The interest has been considerable. We have two children.",
+				"Beatrix has moved the hives across the back door. She hasn't said why. She's fourteen, and she's the only one in this house who's cased the place properly.",
+				"Odette sent you? Then you're either very honest or very interesting. She only sends me those two.",
+				"Lionel sits by the door for me and lets me think it's my idea. Forty years a porter. He knows when somebody's carrying something.",
+				"It came this morning, same paper, same hand. I've done this for twenty-two years so that they'd never ask about Felix. They're asking about Felix."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "word"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 709,
+					"from": "word",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "word",
+					"leave": 769,
+					"from": "clause",
+					"lane": -0.6
+				},
+				{
+					"at": 900,
+					"act": "shop",
+					"place": "loop",
+					"leave": 887,
+					"from": "word",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "word",
+					"leave": 947,
+					"from": "loop",
+					"lane": -0.8
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "word"
+				}
+			],
+			"keeps": "word"
+		},
+		{
+			"npc": 46,
+			"id": "sabine_oakes",
+			"name": "Sabine Oakes",
+			"job": "Weaponsmith",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#2c2c3a",
+				"tunic": "#23222a",
+				"pants": "#6e5a48"
+			},
+			"home": "oakes",
+			"lines": [
+				"Weapons are leased. You return it, or you return in it.",
+				"Paid in Full takes a quarter of your health and hits harder than anything. We teach it at thirty standing. I'd rather you never needed it.",
+				"I had a promise for a nursery rhyme. 'One for the lender, two for the lent.' I still sing it when I sharpen.",
+				"Adrian leaves ledgers on my chair. He says he's 'mislaying' them. Last week he mislaid a tinderbox on top.",
+				"Mother says that debt is what holds people together. Mama says so does rope, and to mind where you put it.",
+				"Rosamund hears someone say good night in the vault wall. I've stood there with her. And Tully carries my rounding errors. That boy's never lost one. He's lost two of my purses.",
+				"Smell my hands. It isn't charcoal. That was a widow in the fen, eleven years' interest. It burned a lovely green."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "oakes"
+				},
+				{
+					"at": 510,
+					"act": "work",
+					"place": "accounts",
+					"leave": 489,
+					"from": "oakes",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 701,
+					"from": "accounts",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "accounts",
+					"leave": 761,
+					"from": "clause",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "play",
+					"place": "market",
+					"leave": 1066,
+					"from": "accounts",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "oakes",
+					"leave": 1116,
+					"from": "market",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "oakes"
+				}
+			],
+			"keeps": "accounts"
+		},
+		{
+			"npc": 47,
+			"id": "theodora_oakes",
+			"name": "Theodora Oakes",
+			"job": "Magic shop, binder of promises",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#9a9a9a",
+				"tunic": "#e9ddb8",
+				"pants": "#23222a"
+			},
+			"home": "oakes",
+			"lines": [
+				"Hold out your wrist. Now say something you mean. ...No, that was manners. Try again.",
+				"Compound Interest grows with each hit in a row. Don't stop to admire it. That goes for most things.",
+				"Four of us in one tree. Eamon had the high branch. He's still got it, the old goat.",
+				"Julius witnesses for me. He cries at every wedding, and he's cross if you see. I tied him a cord for it. It's never gone dim for a second.",
+				"Dremm proposed with a contract. I sent it back with corrections. It took us three drafts, and it's the best thing either of us has written.",
+				"Cordelia asked what the dim cord's for. I said, 'My sister.' She said, 'Then why's it here and not at her house?' I've written the envelope.",
+				"This is Saffi's. It should be as bright as the rest. I sent a letter with the wrong date on it, that's all, one wrong date, and she sold the good hide. And then there was Dagny."
+			],
+			"day": [
+				{
+					"at": 390,
+					"act": "eat",
+					"place": "oakes"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "knotted",
+					"leave": 473,
+					"from": "oakes",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 704,
+					"from": "knotted",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "knotted",
+					"leave": 764,
+					"from": "clause",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "oakes",
+					"leave": 1133,
+					"from": "knotted",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "oakes"
+				}
+			],
+			"keeps": "knotted"
+		},
+		{
+			"npc": 48,
+			"id": "felix_vane",
+			"name": "Felix Vane",
+			"job": "Card shop, debts and curiosities",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#3a3238",
+				"pants": "#4a4238"
+			},
+			"home": "word",
+			"lines": [
+				"Pick a card. Good. Now, is that the card, or is it just the one I wanted you to have?",
+				"Fight what's near your own level. The number over its head isn't a dare. I used to think it was a dare.",
+				"Dad taught me the lift, the palm and the pass. Then he made me put everything back. All of it. It took a week.",
+				"Tibalt's lost to me eleven weeks running and thinks he's learning cards. He's learning faces. And don't play my sister Beatrix. She remembers every card you've ever held.",
+				"Pip and I are going to write a book. They'll do the true bits.",
+				"They played beautifully. Lovely voice. I lost, and they said, 'Never mind, I'll take something you won't miss.' I've been through all my pockets. What wouldn't I miss?"
+			],
+			"day": [
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "word"
+				},
+				{
+					"at": 600,
+					"act": "work",
+					"place": "tables",
+					"leave": 581,
+					"from": "word",
+					"lane": 0.4
+				},
+				{
+					"at": 840,
+					"act": "eat",
+					"place": "market",
+					"leave": 826,
+					"from": "tables",
+					"lane": 0.4
+				},
+				{
+					"at": 900,
+					"act": "work",
+					"place": "tables",
+					"leave": 886,
+					"from": "market",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "eat",
+					"place": "word",
+					"leave": 1241,
+					"from": "tables",
+					"lane": 0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "word"
+				}
+			],
+			"keeps": "tables"
+		},
+		{
+			"npc": 49,
+			"id": "casimir_stroud",
+			"name": "Casimir Stroud",
+			"job": "Armorer in lacquer",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#2c2c3a",
+				"tunic": "#23222a",
+				"pants": "#4a4238"
+			},
+			"home": "coats",
+			"lines": [
+				"Nine coats. You can see your face in it. You can see your intentions, if the light's right.",
+				"Heavier foes shrug off single hits but break if you keep on at them. Watch for the sparks. That's the plate going.",
+				"The third pattern I had wrong. It wants a dart at the shoulder. Mine has two. It's better. I'd like that known.",
+				"Mirabel writes to Pip. She thinks that I believe it's about beetles. There was charcoal on the envelope, and I know a sleeve-head when I see one.",
+				"Adequate. He said 'adequate'? In what tone? No, don't tell me. Tell me.",
+				"Lorenz's hound sleeps beneath my drying rack. There's one hair in every breastplate I sell. I tell the customers that it's a signature.",
+				"I came down to breakfast to say, 'let's both have it'. I'd even laid his place. Nineteen years I've been about to tell him that."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "coats"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "coats"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "market",
+					"leave": 706,
+					"from": "coats",
+					"lane": 0.2
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "coats",
+					"leave": 766,
+					"from": "market",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "visit",
+					"place": "kennel",
+					"leave": 1071,
+					"from": "coats",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "coats",
+					"leave": 1131,
+					"from": "kennel",
+					"lane": 0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "coats"
+				}
+			],
+			"keeps": "coats"
+		},
+		{
+			"npc": 50,
+			"id": "perpetua_stroud",
+			"name": "Perpetua Stroud",
+			"job": "Clothier, knotwork",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#e6e2dc",
+				"tunic": "#d8c89a",
+				"pants": "#4a4238"
+			},
+			"home": "loop",
+			"lines": [
+				"Stand still. You're a slip knot. Most travelers are. I'd have you as a bowline by winter.",
+				"Outfits aren't armor, dear, but wear a guild's colours in its own streets and watch how much sooner they smile.",
+				"I have two sons. They have one quarrel. I'd have preferred it the other way about.",
+				"Henrietta says that she laughed. I say she had warm hands. My sister's memory has holes, but then, that's her trade. Her Ambrose just stares at a wall and says, 'She did both.' I've asked him what he means. He doesn't know.",
+				"Pip has a cord from me. It says 'come home'. They think that it says 'eggs'. I did not raise that child's mother, but I have notes.",
+				"Mirabel's been drawing with Pip behind both fathers' backs. I taught them the code. Naturally I taught them the code.",
+				"There were three names on that page. Two boys who never looked, and hers. She taught me the running loop. Big warm hands, and she always smelled of... now, what do you smell of when you're up before everybody?"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "loop"
+				},
+				{
+					"at": 420,
+					"act": "work",
+					"place": "loop"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "selvage",
+					"leave": 698,
+					"from": "loop",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "loop",
+					"leave": 758,
+					"from": "selvage",
+					"lane": -0.6
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "loop"
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "loop"
+				}
+			],
+			"keeps": "loop"
+		},
+		{
+			"npc": 51,
+			"id": "thea_orrin",
+			"name": "Thea Orrin",
+			"job": "Hound-keeper and bank courier",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#4a2218",
+				"tunic": "#2e2b33",
+				"pants": "#3a3530"
+			},
+			"home": "coats",
+			"lines": [
+				"Don't stare at him. Let him do you first. ...There. He says that you've told one lie today, a small one.",
+				"Raw meat for a hound. Give it, then look away. They'd rather you didn't see them being grateful.",
+				"Mother sang to an empty chair. Every night, before she'd sing to us. I was jealous of a chair.",
+				"Lorenz held the gate. I said, 'What a lovely moon.' He said, 'Yes, Mam.' There wasn't one. And the dogs have told little Clara everything, I'm sure of it.",
+				"My brother Wynn makes cheese. My husband makes armor. I come home smelling of both and the dogs are beside themselves.",
+				"Ines takes my two saddest dogs round the whole land, and they come back happier. Then they turn that corner. I'd run too.",
+				"They sit down at that wall and cry. All of them, the same wall. You can call that a fault in the breed. I opened the gate."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "kennel",
+					"leave": 291,
+					"from": "coats",
+					"lane": -0.4
+				},
+				{
+					"at": 480,
+					"act": "deliver",
+					"place": "market",
+					"leave": 464,
+					"from": "kennel",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 714,
+					"from": "market",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "deliver",
+					"place": "terrace",
+					"leave": 757,
+					"from": "clause",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "tend",
+					"place": "kennel",
+					"leave": 995,
+					"from": "terrace",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "coats",
+					"leave": 1191,
+					"from": "kennel",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "coats"
+				}
+			],
+			"keeps": "kennel"
+		},
+		{
+			"npc": 182,
+			"id": "adrian_oakes",
+			"name": "Adrian Oakes",
+			"job": "Clerk of small promises",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#4a2218",
+				"tunic": "#d8c89a",
+				"pants": "#4a4238"
+			},
+			"home": "oakes",
+			"lines": [
+				"'I'll be back in a minute.' That's the commonest one we hold. You'd be amazed how many are outstanding.",
+				"Sabine comes home smelling of smoke. I've stopped asking. I've started leaving the window open, and the odd ledger where she'd find it."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "oakes"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "comb",
+					"leave": 470,
+					"from": "oakes",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "market",
+					"leave": 703,
+					"from": "comb",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "comb",
+					"leave": 763,
+					"from": "market",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "market",
+					"leave": 1003,
+					"from": "comb",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "cook",
+					"place": "oakes",
+					"leave": 1116,
+					"from": "market",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "oakes"
+				}
+			]
+		},
+		{
+			"npc": 183,
+			"id": "cordelia_oakes",
+			"name": "Cordelia Oakes",
+			"job": "Child",
+			"size": 0.67,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#23222a",
+				"pants": "#23222a"
+			},
+			"home": "oakes",
+			"lines": [
+				"You said hello. So now you owe me one. That's how it works.",
+				"Grandma Dremm paid me nine biscuits, and then she stopped. She said, 'I don't like to think about ten.'"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "oakes"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "sums",
+					"leave": 526,
+					"from": "oakes",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 711,
+					"from": "sums",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "market",
+					"leave": 774,
+					"from": "clause",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "knotted",
+					"leave": 943,
+					"from": "market",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "oakes",
+					"leave": 1073,
+					"from": "knotted",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "oakes"
+				}
+			]
+		},
+		{
+			"npc": 184,
+			"id": "beatrix_vane",
+			"name": "Beatrix Vane",
+			"job": "Pupil and beekeeper",
+			"size": 0.9,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9a27c",
+				"hair": "#6b4a2a",
+				"tunic": "#e9ddb8",
+				"pants": "#23222a"
+			},
+			"home": "word",
+			"lines": [
+				"You've been here before. In the rain. You had a different hat and you were lying about something.",
+				"Dad's scared. He laughs the same, but he sits nearer the door. I've moved my hives, so anyone who comes for Felix has to walk through them."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "terrace",
+					"leave": 347,
+					"from": "word",
+					"lane": 0.8
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "sums",
+					"leave": 451,
+					"from": "terrace",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 711,
+					"from": "sums",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "sums",
+					"leave": 771,
+					"from": "clause",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "tend",
+					"place": "terrace",
+					"leave": 931,
+					"from": "sums",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "work",
+					"place": "word",
+					"leave": 1127,
+					"from": "terrace",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "word"
+				}
+			]
+		},
+		{
+			"npc": 185,
+			"id": "lorenz_stroud",
+			"name": "Lorenz Stroud",
+			"job": "Kennel hand",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#23222a",
+				"pants": "#3a3530"
+			},
+			"home": "kennel",
+			"lines": [
+				"They got out. That's what the report says. I wrote it. It's a very good report.",
+				"Dad says that hair in the lacquer ruins it. Then he lets the old one sleep under the drying rack. Thea's side of the family always wins."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "kennel"
+				},
+				{
+					"at": 540,
+					"act": "deliver",
+					"place": "market",
+					"leave": 524,
+					"from": "kennel",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 714,
+					"from": "market",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "train",
+					"place": "terrace",
+					"leave": 757,
+					"from": "clause",
+					"lane": -0.6
+				},
+				{
+					"at": 1020,
+					"act": "tend",
+					"place": "kennel",
+					"leave": 995,
+					"from": "terrace",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "kennel"
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "kennel"
+				}
+			]
+		},
+		{
+			"npc": 186,
+			"id": "mirabel_stroud",
+			"name": "Mirabel Stroud",
+			"job": "Pupil and pattern-drawer",
+			"size": 0.93,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#4a2218",
+				"tunic": "#e9ddb8",
+				"pants": "#6e5a48"
+			},
+			"home": "coats",
+			"lines": [
+				"Uncle Barnaby cuts it with one dart. Dad cuts it with two. I've tried it with none, and it hangs beautifully, and I daren't tell either of them.",
+				"Granny Perpetua wants them both to supper. So do Pip and I. So does everybody. It's the best-kept secret in two cities, and we're all keeping it from each other."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "work",
+					"place": "coats"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "sums",
+					"leave": 467,
+					"from": "coats",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "market",
+					"leave": 710,
+					"from": "sums",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "sums",
+					"leave": 770,
+					"from": "market",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "loop",
+					"leave": 937,
+					"from": "sums",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "work",
+					"place": "coats",
+					"leave": 1063,
+					"from": "loop",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "coats"
+				}
+			],
+			"keeps": "coats",
+			"side": -1
+		},
+		{
+			"npc": 187,
+			"id": "henrietta_marsh",
+			"name": "Henrietta Marsh",
+			"job": "Lacemaker",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#e9ddb8",
+				"pants": "#6e5a48"
+			},
+			"home": "selvage",
+			"lines": [
+				"My sister does knots. I do holes. Lace is just a net that's been to school.",
+				"Perpetua remembers her hands. I remember her laughing, with her head right back. We had the same teacher, and neither of us can find the rest of her."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "work",
+					"place": "loop",
+					"leave": 403,
+					"from": "selvage",
+					"lane": 0
+				},
+				{
+					"at": 600,
+					"act": "shop",
+					"place": "market",
+					"leave": 585,
+					"from": "loop",
+					"lane": 0
+				},
+				{
+					"at": 660,
+					"act": "shop",
+					"place": "coats",
+					"leave": 646,
+					"from": "market",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "selvage",
+					"leave": 691,
+					"from": "coats",
+					"lane": 0
+				},
+				{
+					"at": 810,
+					"act": "shop",
+					"place": "loop",
+					"leave": 793,
+					"from": "selvage",
+					"lane": 0
+				},
+				{
+					"at": 870,
+					"act": "shop",
+					"place": "clause",
+					"leave": 856,
+					"from": "loop",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "shop",
+					"place": "market",
+					"leave": 954,
+					"from": "clause",
+					"lane": 0
+				},
+				{
+					"at": 1050,
+					"act": "rest",
+					"place": "selvage",
+					"leave": 1032,
+					"from": "market",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "selvage"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "selvage"
+				}
+			]
+		},
+		{
+			"npc": 188,
+			"id": "ambrose_marsh",
+			"name": "Ambrose Marsh",
+			"job": "Retired vault clerk",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#c9a55a",
+				"pants": "#3a3530"
+			},
+			"home": "selvage",
+			"lines": [
+				"I walk the corridors still. Habit. My feet turn left at a wall, and I've to talk them out of it.",
+				"Silas Oakes laid the last brick himself, and patted it. The way you'd pat a door when somebody's asleep behind it. I've never told Daisy or Dremm. Should I?"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "walk",
+					"place": "cell",
+					"leave": 330,
+					"from": "selvage",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "chat",
+					"place": "market",
+					"leave": 528,
+					"from": "cell",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 713,
+					"from": "market",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "tables",
+					"leave": 760,
+					"from": "clause",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "cell",
+					"leave": 931,
+					"from": "tables",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "selvage",
+					"leave": 1110,
+					"from": "cell",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "selvage"
+				}
+			]
+		},
+		{
+			"npc": 189,
+			"id": "julius_marsh",
+			"name": "Julius Marsh",
+			"job": "Notary",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#2c2c3a",
+				"tunic": "#d8c89a",
+				"pants": "#4a4238"
+			},
+			"home": "seal",
+			"lines": [
+				"Do you both mean it? I'm obliged to ask. I'm also just nosy.",
+				"Theodora's got one cord that's gone dim. She sits it on the sill for the light, like a plant. I haven't the heart to say it isn't that."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "seal"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "comb",
+					"leave": 473,
+					"from": "seal",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "market",
+					"leave": 703,
+					"from": "comb",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "knotted",
+					"leave": 763,
+					"from": "market",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "shop",
+					"place": "market",
+					"leave": 1003,
+					"from": "knotted",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "seal",
+					"leave": 1116,
+					"from": "market",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "seal"
+				}
+			]
+		},
+		{
+			"npc": 190,
+			"id": "estelle_marsh",
+			"name": "Estelle Marsh",
+			"job": "Ledger laundress",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#2c2c3a",
+				"tunic": "#23222a",
+				"pants": "#3a3530"
+			},
+			"home": "seal",
+			"lines": [
+				"Ink, wine, tears. Tears are the devil. They don't stain, they just make the rest run.",
+				"Account ten. I've boiled it nineteen times. It's gone at night, and in the morning there it is, in Bram's handwriting, bless him, with his little curl on the 'f'."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "vats",
+					"leave": 290,
+					"from": "seal",
+					"lane": -0.8
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "seal",
+					"leave": 530,
+					"from": "vats",
+					"lane": -0.8
+				},
+				{
+					"at": 600,
+					"act": "laundry",
+					"place": "vats",
+					"leave": 590,
+					"from": "seal",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "clause",
+					"leave": 751,
+					"from": "vats",
+					"lane": -0.2
+				},
+				{
+					"at": 840,
+					"act": "laundry",
+					"place": "vats",
+					"leave": 811,
+					"from": "clause",
+					"lane": -0.2
+				},
+				{
+					"at": 1080,
+					"act": "cook",
+					"place": "seal",
+					"leave": 1070,
+					"from": "vats",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "seal"
+				}
+			],
+			"keeps": "vats"
+		},
+		{
+			"npc": 191,
+			"id": "tibalt_marsh",
+			"name": "Tibalt Marsh",
+			"job": "Junior-junior teller",
+			"size": 0.96,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#2c2c3a",
+				"tunic": "#3a3238",
+				"pants": "#3a3530"
+			},
+			"home": "seal",
+			"lines": [
+				"I'm the junior teller's junior. If you've a complaint, I'm as far down as it goes.",
+				"Bram writes the same word on his blotter all day and scratches it out. I looked. It's 'bread'."
+			],
+			"day": [
+				{
+					"at": 435,
+					"act": "work",
+					"place": "cell",
+					"leave": 430,
+					"from": "seal",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "market",
+					"leave": 710,
+					"from": "cell",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "cell",
+					"leave": 770,
+					"from": "market",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "tables",
+					"leave": 997,
+					"from": "cell",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "seal",
+					"leave": 1163,
+					"from": "tables",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "seal"
+				}
+			],
+			"keeps": "cell",
+			"side": -1
+		},
+		{
+			"npc": 192,
+			"id": "clara_marsh",
+			"name": "Clara Marsh",
+			"job": "Pupil",
+			"size": 0.79,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#2c2c3a",
+				"tunic": "#e9ddb8",
+				"pants": "#4a4238"
+			},
+			"home": "seal",
+			"lines": [
+				"He's leaning on you. That's all right. If he sits on your foot, then you've promised something and forgotten.",
+				"Thea's oldest hound took me to the wall where they cry. I put my ear on it. It sounds like when you're in bed and there's people downstairs."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "seal"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "sums",
+					"leave": 463,
+					"from": "seal",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 711,
+					"from": "sums",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "sums",
+					"leave": 771,
+					"from": "clause",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "kennel",
+					"leave": 948,
+					"from": "sums",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "seal",
+					"leave": 1058,
+					"from": "kennel",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "seal"
+				}
+			]
+		},
+		{
+			"npc": 193,
+			"id": "adela_marsh",
+			"name": "Adela Marsh",
+			"job": "Teacher of sums",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#2c2c3a",
+				"tunic": "#3a3238",
+				"pants": "#6e5a48"
+			},
+			"home": "sums",
+			"lines": [
+				"Show your working. A right answer without any working is just a rumor.",
+				"Dremm was the best pupil this school ever had. She came back last week, sat in one of the little chairs, and asked if I'd check something. Then she thought better of it."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "read",
+					"place": "sums"
+				},
+				{
+					"at": 480,
+					"act": "teach",
+					"place": "sums"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "market",
+					"leave": 710,
+					"from": "sums",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "teach",
+					"place": "sums",
+					"leave": 770,
+					"from": "market",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "shop",
+					"place": "clause",
+					"leave": 1011,
+					"from": "sums",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "sums",
+					"leave": 1131,
+					"from": "clause",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "sums"
+				}
+			],
+			"keeps": "sums"
+		},
+		{
+			"npc": 194,
+			"id": "rosamund_marsh",
+			"name": "Rosamund Marsh",
+			"job": "Night guard",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#6b4430",
+				"hair": "#2c2c3a",
+				"tunic": "#3a3238",
+				"pants": "#23222a"
+			},
+			"home": "sums",
+			"lines": [
+				"Quiet night. They're all quiet. Nearly all.",
+				"I told Sabine about the voice. She didn't laugh. She asked which wall."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "sleep",
+					"place": "sums",
+					"leave": 409,
+					"from": "comb",
+					"lane": 0.8
+				},
+				{
+					"at": 840,
+					"act": "eat",
+					"place": "market",
+					"leave": 830,
+					"from": "sums",
+					"lane": 0.8
+				},
+				{
+					"at": 900,
+					"act": "train",
+					"place": "kennel",
+					"leave": 884,
+					"from": "market",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "sums",
+					"leave": 1068,
+					"from": "kennel",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "watch",
+					"place": "cell",
+					"leave": 1188,
+					"from": "sums",
+					"lane": 0.8
+				},
+				{
+					"at": 1380,
+					"act": "watch",
+					"place": "comb",
+					"leave": 1372,
+					"from": "cell",
+					"lane": 0.8
+				}
+			]
+		},
+		{
+			"npc": 195,
+			"id": "penny_marsh",
+			"name": "Penny Marsh",
+			"job": "Orphan, pupil",
+			"size": 0.76,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#b5452a",
+				"tunic": "#3a3238",
+				"pants": "#6e5a48"
+			},
+			"home": "sums",
+			"lines": [
+				"I was a deposit. Nobody came, so I'm theirs now. It's called interest.",
+				"Honor gives me the broken honeycomb. She says I owe her a favor. I've asked her nine times what it is, and she's no idea."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "sums"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "sums"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 711,
+					"from": "sums",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "sums",
+					"leave": 771,
+					"from": "clause",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "market",
+					"leave": 950,
+					"from": "sums",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "sums",
+					"leave": 1070,
+					"from": "market",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "sums"
+				}
+			]
+		},
+		{
+			"npc": 196,
+			"id": "wilfred_oakes",
+			"name": "Wilfred Oakes",
+			"job": "Orphan, corridor messenger",
+			"size": 0.84,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#3b2416",
+				"tunic": "#c9a55a",
+				"pants": "#23222a"
+			},
+			"home": "cell",
+			"lines": [
+				"I'm down as 'lamp, one'. It's all right. He says that I'm very bright.",
+				"He practices in the mirror. 'Ansel, there's something I should have said.' I do Ansel. I always say, 'It's all right, Bram.' He never gets past that bit."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "cell"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "sums",
+					"leave": 476,
+					"from": "cell",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "deliver",
+					"place": "market",
+					"leave": 716,
+					"from": "sums",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 780,
+					"act": "deliver",
+					"place": "comb",
+					"leave": 774,
+					"from": "market",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 960,
+					"act": "read",
+					"place": "cell",
+					"leave": 957,
+					"from": "comb",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "cell"
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "cell"
+				}
+			]
+		},
+		{
+			"npc": 197,
+			"id": "lionel_crane",
+			"name": "Lionel Crane",
+			"job": "Porter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#9a9a9a",
+				"tunic": "#3a3238",
+				"pants": "#23222a"
+			},
+			"home": "under",
+			"lines": [
+				"Mind your back, young lady, young sir, young whatever-you-are. Heavy promise coming through.",
+				"Lucan at the inn always gives me the chair facing the door. He can't sit with his back to it, so he stands behind mine. He thinks that I haven't noticed I'm furniture."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "market",
+					"leave": 276,
+					"from": "under",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "word",
+					"leave": 525,
+					"from": "market",
+					"lane": 0
+				},
+				{
+					"at": 600,
+					"act": "work",
+					"place": "comb",
+					"leave": 571,
+					"from": "word",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "market",
+					"leave": 763,
+					"from": "comb",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "work",
+					"place": "comb",
+					"leave": 823,
+					"from": "market",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "chat",
+					"place": "word",
+					"leave": 1051,
+					"from": "comb",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "under",
+					"leave": 1220,
+					"from": "word",
+					"lane": 0
+				}
+			]
+		},
+		{
+			"npc": 198,
+			"id": "vera_crane",
+			"name": "Vera Crane",
+			"job": "Honey-kitchen hand",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8d5a3b",
+				"hair": "#9a9a9a",
+				"tunic": "#23222a",
+				"pants": "#6e5a48"
+			},
+			"home": "under",
+			"lines": [
+				"She's lost her spectacles. They're in the oats. They're always in the oats.",
+				"The new comb smells of a kitchen, Honor says. She's right. It smells of my gran's, and I never had a gran that I knew of."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "cook",
+					"place": "clause",
+					"leave": 271,
+					"from": "under",
+					"lane": 0.4
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "clause"
+				},
+				{
+					"at": 720,
+					"act": "work",
+					"place": "clause"
+				},
+				{
+					"at": 960,
+					"act": "shop",
+					"place": "market",
+					"leave": 954,
+					"from": "clause",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "cook",
+					"place": "under",
+					"leave": 1056,
+					"from": "market",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "under"
+				}
+			]
+		},
+		{
+			"npc": 199,
+			"id": "marcus_crane",
+			"name": "Marcus Crane",
+			"job": "Bee-hand",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#4a2218",
+				"tunic": "#e9ddb8",
+				"pants": "#6e5a48"
+			},
+			"home": "hut",
+			"lines": [
+				"Tell the bees first. It's an old rule. Then you'll know if you want to tell anyone else.",
+				"One hive goes out at night. Honor and I followed. It went over the canal, down an alley and into a wall, and then we could hear it on the other side. Humming."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "tend",
+					"place": "terrace",
+					"leave": 262,
+					"from": "hut",
+					"lane": 0.8
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "clause",
+					"leave": 637,
+					"from": "terrace",
+					"lane": 0.6
+				},
+				{
+					"at": 720,
+					"act": "tend",
+					"place": "terrace",
+					"leave": 697,
+					"from": "clause",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "walk",
+					"place": "terrace"
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "word",
+					"leave": 1127,
+					"from": "terrace",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "hut",
+					"leave": 1230,
+					"from": "word",
+					"lane": 0.8
+				}
+			]
+		},
+		{
+			"npc": 200,
+			"id": "ines_crane",
+			"name": "Ines Crane",
+			"job": "Hound courier",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#2c2c3a",
+				"tunic": "#23222a",
+				"pants": "#3a3530"
+			},
+			"home": "hut",
+			"lines": [
+				"Can't stop! Well, I can. She can't.",
+				"Thea gave me the two that cried the least. They still pull toward that wall when we come home. I've started going round by the kitchens."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "deliver",
+					"place": "terrace",
+					"leave": 287,
+					"from": "hut",
+					"lane": -0.8,
+					"run": true
+				},
+				{
+					"at": 540,
+					"act": "deliver",
+					"place": "market",
+					"leave": 530,
+					"from": "terrace",
+					"lane": -0.8,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 718,
+					"from": "market",
+					"lane": -0.8,
+					"run": true
+				},
+				{
+					"at": 780,
+					"act": "deliver",
+					"place": "terrace",
+					"leave": 772,
+					"from": "clause",
+					"lane": -0.6,
+					"run": true
+				},
+				{
+					"at": 1080,
+					"act": "tend",
+					"place": "kennel",
+					"leave": 1071,
+					"from": "terrace",
+					"lane": -0.8,
+					"run": true
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "hut",
+					"leave": 1186,
+					"from": "kennel",
+					"lane": -0.2,
+					"run": true
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "hut"
+				}
+			]
+		},
+		{
+			"npc": 201,
+			"id": "tully_crane",
+			"name": "Tully Crane",
+			"job": "Orphan, market urchin",
+			"size": 0.81,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#23222a",
+				"pants": "#4a4238"
+			},
+			"home": "under",
+			"lines": [
+				"You've got one coin, a button and a very old biscuit. I'm not taking them. I'm just telling you.",
+				"Sabine sent me to deliver a paid-off slip to a widow. She said, 'If she asks who paid, say it was a rounding error.' She cried. The widow. Sabine, too, but don't say."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "clause",
+					"leave": 391,
+					"from": "under",
+					"lane": -0.4
+				},
+				{
+					"at": 540,
+					"act": "play",
+					"place": "market",
+					"leave": 534,
+					"from": "clause",
+					"lane": -0.4
+				},
+				{
+					"at": 660,
+					"act": "work",
+					"place": "tables",
+					"leave": 646,
+					"from": "market",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "market",
+					"leave": 766,
+					"from": "tables",
+					"lane": -0.4
+				},
+				{
+					"at": 840,
+					"act": "play",
+					"place": "market"
+				},
+				{
+					"at": 1020,
+					"act": "deliver",
+					"place": "accounts",
+					"leave": 1006,
+					"from": "market",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "under",
+					"leave": 1129,
+					"from": "accounts",
+					"lane": -0.2
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "under"
+				}
+			]
+		}
+	],
+	"doors": [
+		"#23222a",
+		"#c9a55a",
+		"#e9ddb8"
+	]
+}
