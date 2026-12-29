@@ -290,6 +290,30 @@
       "type": "saddle",
       "species": "thorn_raptor",
       "weight": 6.0
+    },
+    "saddle_plumb_ox": {
+      "name": "Plumbline Ox Saddle",
+      "type": "saddle",
+      "species": "plumb_ox",
+      "weight": 9.0
+    },
+    "saddle_hook_goat": {
+      "name": "Hookhorn Goat Saddle",
+      "type": "saddle",
+      "species": "hook_goat",
+      "weight": 5.0
+    },
+    "saddle_forkhorn_elk": {
+      "name": "Forkhorn Elk Saddle",
+      "type": "saddle",
+      "species": "forkhorn_elk",
+      "weight": 8.0
+    },
+    "saddle_shelter_bear": {
+      "name": "Shelter Bear Saddle",
+      "type": "saddle",
+      "species": "shelter_bear",
+      "weight": 9.5
     }
   }
 }

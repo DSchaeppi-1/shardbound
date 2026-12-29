@@ -2286,6 +2286,16 @@ func run(m: Node) -> void:
 	check(b5_g.body.orbit != null and b5_g.body.orbit.get_child_count() == 12 and b5_r.body._mat.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA and b5_y.body.body_type == "blob" and b5_y.body.legs.is_empty() and b5_e.can_fly(), "elementals: orbiting glass shards, a see-through rain body; the Yolkling is a legless blob; Sky Eels float")
 	for b5_x in [b5_g, b5_r, b5_y, b5_e]:
 		b5_x.free()
+	# M21 batch 6: guild hoofs and paws - every guild now lists 5+ creatures, all real species
+	var b6_ok := true
+	for b6_g in GameData.guilds:
+		for b6_id in b6_g["creatures"]:
+			b6_ok = b6_ok and GameData.species.has(b6_id)
+		b6_ok = b6_ok and b6_g["creatures"].size() >= 5
+	var b6_ox := Creature.new()
+	b6_ox.setup("plumb_ox", 3)
+	check(b6_ok and b6_ox.body.extras_built.has("dewlap") and b6_ox.body.extras_built.has("nose_weight"), "every guild lists 5+ real creatures; the Plumbline Ox hangs a dewlap and a brass nose weight")
+	b6_ox.free()
 	check(hn_n == 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks)" % hn_n)
 	hn.free()
 	check(sm_ok and sm_hidden, "creatures wear one smooth skinned surface (baked per species) that follows the animated body")

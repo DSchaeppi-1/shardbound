@@ -276,6 +276,46 @@
         "wood": 6
       },
       "level": 11
+    },
+    {
+      "out": "saddle_plumb_ox",
+      "count": 1,
+      "needs": {
+        "hide": 24,
+        "fiber": 20,
+        "wood": 10
+      },
+      "level": 12
+    },
+    {
+      "out": "saddle_hook_goat",
+      "count": 1,
+      "needs": {
+        "hide": 14,
+        "fiber": 12,
+        "wood": 4
+      },
+      "level": 8
+    },
+    {
+      "out": "saddle_forkhorn_elk",
+      "count": 1,
+      "needs": {
+        "hide": 22,
+        "fiber": 20,
+        "wood": 8
+      },
+      "level": 14
+    },
+    {
+      "out": "saddle_shelter_bear",
+      "count": 1,
+      "needs": {
+        "hide": 28,
+        "fiber": 22,
+        "wood": 10
+      },
+      "level": 17
     }
   ]
 }
