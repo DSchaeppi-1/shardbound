@@ -1167,7 +1167,18 @@ func run(m: Node) -> void:
 		var sk_run: String = p.body.clip
 		p.body.animate(0.05, 0.0, true)
 		var sk_grip: float = p.body.grip.global_position.distance_to(p.global_position)
-		var sk_tex: bool = p.body._mats["body"].albedo_texture != null and p.body._mats["body"].albedo_texture.resource_path.ends_with(GameState.riftwalker_id + ".png")
+		var sk_m = p.body._mats["body"]
+		var sk_look: Dictionary = GameData._load("walker_looks.json").get(GameState.riftwalker_id, {})
+		var sk_tex: bool = sk_m is ShaderMaterial and sk_m.get_shader_parameter("mask_tex") is Texture2D and (sk_m.get_shader_parameter("hair_col") as Color).is_equal_approx(Color.html(str(sk_look.get("hair", "#4a2218"))))
+		var sk_npcs := 0
+		var sk_npc_all := 0
+		for sn in get_tree().get_nodes_in_group("guild_npc"):
+			sk_npc_all += 1
+			if sn.body and sn.body.has_method("play"):
+				sk_npcs += 1
+		var sk_a: Dictionary = p.body.random_look(1)
+		var sk_b: Dictionary = p.body.random_look(1)
+		check(sk_npc_all > 0 and sk_npcs == sk_npc_all and sk_a == sk_b and p.body._lib != null, "guild envoys are skinned characters too (%d / %d), each with a stable look from the palette; one shared clip library" % [sk_npcs, sk_npc_all])
 		check(sk_clips >= 8 and sk_walk == "walk" and sk_run == "run" and p.body.clip == "idle" and sk_grip < 2.0 and sk_tex, "Riftwalker is a skinned character with %d animation clips (walk / run / idle switch with speed), the walker's own skin, tools in the hand" % sk_clips)
 	else:
 		check(false, "skinned Riftwalker model missing (assets/models/characters/kenney)")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjxmco5tg5xsm"
-path="res://.godot/imported/kaelis.png-a13f4af608a512f945e238cd9215fdef.ctex"
+uid="uid://ccgysrfyjejok"
+path="res://.godot/imported/adventurer_mask.png-905305869d7b500cca2df1fce7f545e9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/models/characters/kenney/skins/kaelis.png"
-dest_files=["res://.godot/imported/kaelis.png-a13f4af608a512f945e238cd9215fdef.ctex"]
+source_file="res://assets/models/characters/kenney/adventurer_mask.png"
+dest_files=["res://.godot/imported/adventurer_mask.png-905305869d7b500cca2df1fce7f545e9.ctex"]
 
 [params]
 

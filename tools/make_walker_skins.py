@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Per-Riftwalker skins for the Kenney CC0 character: recolours the CC0
+"""Recolour mask for the Kenney CC0 character (S35; earlier it baked one skin per
+walker): classifies the CC0
 'adventurer' texture (assets/models/characters/kenney/adventurer.png) by
 colour family - skin, hair, tunic (green), trousers (tan box) - keeping each
 pixel's shading. Colours come from data/walker_looks.json + riftwalkers.json.
@@ -44,6 +45,23 @@ def shade(target, c, ref):
 base = Image.open(BASE).convert("RGBA")
 w, h = base.size
 px = base.load()
+# Family mask for the runtime recolour shader (assets/shaders/char_recolor.gdshader):
+# R = skin, G = hair, B = tunic, A = trousers. Any NPC / citizen sets 4 colours.
+CH = {"skin": 0, "hair": 1, "tunic": 2, "pants": 3}
+mask = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+mp = mask.load()
+for y in range(h):
+    for x in range(w):
+        r, g, b, a = px[x, y]
+        f = family((r / 255.0, g / 255.0, b / 255.0), x, y, w, h)
+        if f:
+            v = [0, 0, 0, 0]
+            v[CH[f]] = 255
+            mp[x, y] = tuple(v)
+mask.save("assets/models/characters/kenney/adventurer_mask.png")
+print("wrote assets/models/characters/kenney/adventurer_mask.png")
+if True:
+    raise SystemExit(0)   # per-walker baked skins replaced by the shader (S35)
 for wid, look in looks.items():
     if wid.startswith("_"):
         continue

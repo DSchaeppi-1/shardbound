@@ -27,7 +27,7 @@ func setup(g: Dictionary) -> void:
 	var t: Array = g["tint"]
 	var col := Color(t[0], t[1], t[2])
 	# A Riftwalker-style rig in the guild's colours (idle, breathing).
-	body = preload("res://scripts/player/riftwalker_body.gd").new()
+	body = preload("res://scripts/player/skinned_body.gd").create(preload("res://scripts/player/skinned_body.gd").random_look(hash(str(g.get("id", "")))))   # art pass: skinned when available
 	body.name = "Body"
 	add_child(body)
 	body.build(col.darkened(0.1))

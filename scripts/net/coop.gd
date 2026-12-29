@@ -191,7 +191,7 @@ func _make_avatar(who: String) -> Node3D:
 	var a := Node3D.new()
 	a.name = "CoopAvatar"
 	a.add_to_group("coop_avatar")
-	var rig: Node3D = preload("res://scripts/player/riftwalker_body.gd").new()
+	var rig: Node3D = preload("res://scripts/player/skinned_body.gd").create(preload("res://scripts/player/skinned_body.gd").random_look(hash(who)))
 	rig.name = "Body"
 	a.add_child(rig)
 	rig.build(Color(0.35, 0.7, 1.0))     # allies wear blue
