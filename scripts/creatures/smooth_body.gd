@@ -61,6 +61,7 @@ static func bake(b: Node3D) -> ArrayMesh:
 		return null
 	# Primitive table: inverse rest transform, kind, radius, half segment, scale.
 	var P: Array = []
+	var PB: Array = []          # each primitive's bounds (grown by the blend): culling
 	var box := AABB()
 	for i in list.size():
 		var mi: MeshInstance3D = list[i]
@@ -71,6 +72,7 @@ static func bake(b: Node3D) -> ArrayMesh:
 		var sc := t.basis.get_scale()
 		P.append([t.affine_inverse(), r, half, minf(sc.x, minf(sc.y, sc.z))])
 		var ab := t * m.get_aabb()
+		PB.append(ab.grow(BLEND * 1.5 + CELL))
 		box = ab if i == 0 else box.merge(ab)
 	box = box.grow(BLEND * 2.0 + CELL * 2.0)
 	var n := Vector3i((box.size / CELL).ceil()) + Vector3i.ONE
@@ -79,10 +81,22 @@ static func bake(b: Node3D) -> ArrayMesh:
 	var nz := n.z
 	var field := PackedFloat32Array()
 	field.resize(nx * ny * nz)
-	for k in nz:
-		for j in ny:
-			for i in nx:
-				field[(k * ny + j) * nx + i] = _sdf(P, box.position + Vector3(i, j, k) * CELL)
+	# Blocks of BLK^3 samples evaluate only the primitives whose bounds reach
+	# them (everything else is far outside: 1.0). ~5-10x faster than all-prims.
+	const BLK := 6
+	for bk in range(0, nz, BLK):
+		for bj in range(0, ny, BLK):
+			for bi in range(0, nx, BLK):
+				var lo := box.position + Vector3(bi, bj, bk) * CELL
+				var bb := AABB(lo, Vector3(BLK, BLK, BLK) * CELL)
+				var sub_p: Array = []
+				for q in P.size():
+					if PB[q].intersects(bb):
+						sub_p.append(P[q])
+				for k in range(bk, mini(bk + BLK, nz)):
+					for j in range(bj, mini(bj + BLK, ny)):
+						for i in range(bi, mini(bi + BLK, nx)):
+							field[(k * ny + j) * nx + i] = _sdf(sub_p, box.position + Vector3(i, j, k) * CELL) if not sub_p.is_empty() else 1.0
 	# Surface nets: one vertex per sign-changing cell, at the mean edge crossing.
 	var cell_vert := {}
 	var verts := PackedVector3Array()
@@ -148,9 +162,15 @@ static func bake(b: Node3D) -> ArrayMesh:
 	var e := CELL * 0.5
 	for vi in verts.size():
 		var p := verts[vi]
-		var g := Vector3(_sdf(P, p + Vector3(e, 0, 0)) - _sdf(P, p - Vector3(e, 0, 0)),
-			_sdf(P, p + Vector3(0, e, 0)) - _sdf(P, p - Vector3(0, e, 0)),
-			_sdf(P, p + Vector3(0, 0, e)) - _sdf(P, p - Vector3(0, 0, e)))
+		var near: Array = []
+		for q in P.size():
+			if PB[q].has_point(p):
+				near.append(P[q])
+		if near.is_empty():
+			near = P
+		var g := Vector3(_sdf(near, p + Vector3(e, 0, 0)) - _sdf(near, p - Vector3(e, 0, 0)),
+			_sdf(near, p + Vector3(0, e, 0)) - _sdf(near, p - Vector3(0, e, 0)),
+			_sdf(near, p + Vector3(0, 0, e)) - _sdf(near, p - Vector3(0, 0, e)))
 		normals[vi] = g.normalized() if g.length() > 0.0 else Vector3.UP
 		var ds: Array = []
 		for pi in P.size():

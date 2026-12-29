@@ -64,7 +64,8 @@
         "tail_r": 1.35,
         "leg_r": 1.35,
         "legs": 0.9,
-        "feet": "talon"
+        "feet": "talon",
+        "pupil": "slit"
       },
       "active": "day"
     },
@@ -129,7 +130,8 @@
         "leg_r": 1.05,
         "ears": 0.6,
         "horn_style": "sweep",
-        "horn_len": 0.8
+        "horn_len": 0.8,
+        "pupil": "slit"
       },
       "active": "night"
     },
@@ -468,7 +470,8 @@
       ],
       "active": "day",
       "shape": {
-        "accent_wings": true
+        "accent_wings": true,
+        "pupil": "slit"
       }
     },
     "mire_crawler": {
@@ -654,7 +657,8 @@
         "leg_r": 0.9,
         "legs": 1.1,
         "ears": 1.0,
-        "horn_len": 0.6
+        "horn_len": 0.6,
+        "eye_glow": "#c8ff7a"
       },
       "active": "night"
     },
@@ -1280,7 +1284,10 @@
         "frill",
         "tail_spikes"
       ],
-      "active": "night"
+      "active": "night",
+      "shape": {
+        "pupil": "slit"
+      }
     },
     "bell_ewe": {
       "name": "Bell Ewe",
@@ -1492,7 +1499,8 @@
         "tail_r": 0.5,
         "leg_r": 1.2,
         "ears": 0.6,
-        "claws": 1.3
+        "claws": 1.3,
+        "pupil": "slit"
       },
       "active": "any"
     },
@@ -1626,7 +1634,8 @@
       ],
       "active": "day",
       "shape": {
-        "accent_wings": true
+        "accent_wings": true,
+        "pupil": "slit"
       }
     },
     "barkrot_troll": {
@@ -2151,7 +2160,8 @@
         "leg_r": 0.85,
         "legs": 1.15,
         "ears": 1.0,
-        "claws": 1.1
+        "claws": 1.1,
+        "eye_glow": "#c8ff7a"
       },
       "note": "They follow the herds between districts and belong to none.",
       "active": "night"
@@ -2438,7 +2448,9 @@
         "leg_r": 1.15,
         "legs": 1.15,
         "ears": 1.2,
-        "claws": 1.3
+        "claws": 1.3,
+        "pupil": "slit",
+        "eye_glow": "#c8ff7a"
       },
       "note": "You see the ear tufts last.",
       "active": "night"
@@ -2578,7 +2590,8 @@
         "wings": 1.15,
         "horn_style": "sweep",
         "horn_len": 0.9,
-        "feet": "talon"
+        "feet": "talon",
+        "pupil": "slit"
       },
       "note": "Older than the Accord, and unimpressed by it.",
       "active": "any"
@@ -2647,7 +2660,8 @@
         "wing_arms": 1.1,
         "horn_style": "sweep",
         "horn_len": 0.7,
-        "feet": "talon"
+        "feet": "talon",
+        "pupil": "slit"
       },
       "note": "It nests on the ruins of the old roads.",
       "active": "day"
@@ -2717,7 +2731,8 @@
         "legs": 0.6,
         "stance": 1.5,
         "gliders": 1.0,
-        "feet": "talon"
+        "feet": "talon",
+        "pupil": "slit"
       },
       "note": "Plated in what it eats; it eats rivets.",
       "active": "day"
@@ -2786,7 +2801,8 @@
         "leg_r": 1.0,
         "legs": 0.42,
         "stance": 1.45,
-        "feet": "talon"
+        "feet": "talon",
+        "pupil": "slit"
       },
       "note": "If its back is open, it is awake.",
       "active": "night"
@@ -2854,7 +2870,8 @@
         "legs": 1.1,
         "arm_r": 0.7,
         "arm_len": 0.7,
-        "feet": "talon"
+        "feet": "talon",
+        "pupil": "slit"
       },
       "note": "It hunts in pairs and keeps the promise of the pair.",
       "active": "day"
@@ -2923,7 +2940,8 @@
         "leg_r": 0.9,
         "legs": 0.55,
         "stance": 1.45,
-        "feet": "talon"
+        "feet": "talon",
+        "pupil": "slit"
       },
       "note": "Lightning finds the fork of its tail, and it lets it.",
       "active": "any"
@@ -3138,7 +3156,8 @@
         "arm_len": 1.5,
         "arm_raise": 0.35,
         "hands": 1.3,
-        "claws": 1.5
+        "claws": 1.5,
+        "eye_glow": "#9fdcff"
       },
       "note": "Not dead. Forgotten so completely that the shape is all that is left.",
       "active": "night"
@@ -3212,7 +3231,8 @@
         "arm_r": 0.85,
         "arm_len": 1.25,
         "arm_raise": 1.35,
-        "glass_color": "#bfe6ff"
+        "glass_color": "#bfe6ff",
+        "eye_glow": "#9fdcff"
       },
       "note": "It is walking home. It does not remember where home is.",
       "active": "night"
@@ -3289,7 +3309,8 @@
         "leg_r": 0.85,
         "legs": 1.15,
         "ears": 0.9,
-        "glass_color": "#7fc4ff"
+        "glass_color": "#7fc4ff",
+        "eye_glow": "#9fdcff"
       },
       "note": "Follow the ringing and you will find the rift.",
       "active": "night"
@@ -3573,7 +3594,8 @@
         "legs": 0.55,
         "arms": 0.0,
         "glass_color": "#d9b8ff",
-        "feet": "none"
+        "feet": "none",
+        "eye_glow": "#9fdcff"
       },
       "note": "It opens to the moon. Do not be the moon.",
       "active": "night"
@@ -3770,7 +3792,8 @@
         "legs": 1.7,
         "stance": 1.2,
         "leg_r": 0.9,
-        "glass_color": "#9fd0ff"
+        "glass_color": "#9fd0ff",
+        "eye_glow": "#9fdcff"
       },
       "note": "Its web is the only map of the cracks.",
       "active": "night"
@@ -3850,7 +3873,8 @@
         "hands": 1.2,
         "orbit": 12,
         "orbit_r": 1.3,
-        "glass_color": "#8fc8ff"
+        "glass_color": "#8fc8ff",
+        "eye_glow": "#9fdcff"
       },
       "note": "It is trying to put itself back into the shape of the sky."
     },
@@ -3926,7 +3950,8 @@
         "arm_len": 0.9,
         "orbit": 9,
         "orbit_r": 0.7,
-        "glass_color": "#ffb060"
+        "glass_color": "#ffb060",
+        "eye_glow": "#ffffff"
       },
       "note": "It cries glass when it sleeps."
     },
@@ -4133,7 +4158,8 @@
       "shape": {
         "_reads": "flying serpent",
         "hover": 1.0,
-        "glass_color": "#7fb4ff"
+        "glass_color": "#7fb4ff",
+        "eye_glow": "#9fdcff"
       },
       "note": "It fell with the sky and has been trying to swim back up."
     },
@@ -4563,24 +4589,24 @@
       "size": 1.2,
       "active": "night",
       "skin": {
-        "pattern": "mottled",
+        "pattern": "veins",
         "base": [
-          0.34,
-          0.33,
-          0.33
+          0.3,
+          0.29,
+          0.29
         ],
         "marking": [
-          0.18,
-          0.17,
-          0.17
+          0.2,
+          0.19,
+          0.19
         ],
-        "coverage": 0.2,
+        "coverage": 0.25,
         "glow": [
           1.0,
           0.45,
           0.15
         ],
-        "glow_energy": 0.25,
+        "glow_energy": 0.35,
         "accent": [
           0.8,
           0.3,
@@ -4630,7 +4656,8 @@
         "tail_r": 1.2,
         "leg_r": 0.85,
         "legs": 1.15,
-        "ears": 1.0
+        "ears": 1.0,
+        "eye_glow": "#ff9a40"
       },
       "note": "Each pack sings one chord. Two packs never share one."
     },
@@ -4829,7 +4856,8 @@
         "leg_r": 0.85,
         "legs": 0.45,
         "stance": 1.5,
-        "feet": "pad"
+        "feet": "pad",
+        "pupil": "slit"
       },
       "note": "Clerks polish the court steps around it rather than move it."
     },
@@ -4953,7 +4981,8 @@
         "_reads": "python",
         "girth": 0.7,
         "len": 1.9,
-        "fins": 0.0
+        "fins": 0.0,
+        "pupil": "slit"
       },
       "note": "Untie it and it will retie itself, the same knot."
     },
@@ -5028,7 +5057,9 @@
         "leg_r": 0.85,
         "legs": 0.45,
         "stance": 1.5,
-        "feet": "pad"
+        "feet": "pad",
+        "pupil": "slit",
+        "eye_glow": "#ffa040"
       },
       "note": "The choir keeps one in every drum to keep the skin taut."
     },
@@ -5219,7 +5250,8 @@
         "leg_r": 0.75,
         "legs": 0.95,
         "ears": 1.3,
-        "one_ear": true
+        "one_ear": true,
+        "eye_glow": "#c8ff7a"
       },
       "note": "Traders leave the left half of a meal out for it."
     },
@@ -5344,7 +5376,8 @@
         "tail_r": 0.55,
         "leg_r": 0.75,
         "legs": 0.75,
-        "ears": 1.0
+        "ears": 1.0,
+        "pupil": "slit"
       },
       "note": "No one owns it; every stall feeds it."
     },
@@ -5636,7 +5669,9 @@
         "snout": 0.3,
         "tail": 0.0,
         "arm_r": 1.2,
-        "arm_len": 1.3
+        "arm_len": 1.3,
+        "fierce": 1.0,
+        "eye_glow": "#ffb347"
       }
     },
     "worldroot_behemoth": {
@@ -5729,7 +5764,9 @@
         "snout_r": 1.2,
         "tail": 0.2,
         "leg_r": 1.7,
-        "stance": 1.1
+        "stance": 1.1,
+        "fierce": 1.0,
+        "eye_glow": "#ffb347"
       }
     },
     "the_colossus_engine": {
@@ -5819,7 +5856,9 @@
         "tail": 0.0,
         "leg_r": 1.8,
         "arm_r": 2.0,
-        "arm_len": 1.4
+        "arm_len": 1.4,
+        "fierce": 1.0,
+        "eye_glow": "#ffb347"
       }
     },
     "the_rot_queen": {
@@ -5906,7 +5945,11 @@
           "dmg": 1.0,
           "fx": "shadow_nova"
         }
-      ]
+      ],
+      "shape": {
+        "fierce": 1.0,
+        "eye_glow": "#ffb347"
+      }
     },
     "the_ledger_wraith": {
       "name": "The Ledger Wraith",
@@ -5982,7 +6025,9 @@
         }
       ],
       "shape": {
-        "accent_wings": true
+        "accent_wings": true,
+        "fierce": 1.0,
+        "eye_glow": "#ffb347"
       }
     },
     "the_cinder_tyrant": {
@@ -6072,7 +6117,9 @@
         }
       ],
       "shape": {
-        "accent_wings": true
+        "accent_wings": true,
+        "fierce": 1.0,
+        "eye_glow": "#ffb347"
       }
     },
     "the_tempest_wyrm": {
@@ -6154,7 +6201,9 @@
         }
       ],
       "shape": {
-        "accent_wings": true
+        "accent_wings": true,
+        "fierce": 1.0,
+        "eye_glow": "#ffb347"
       }
     },
     "the_hollow_mind": {
@@ -6243,7 +6292,9 @@
         "snout": 0.2,
         "tail": 0.0,
         "arm_r": 0.8,
-        "arm_len": 1.5
+        "arm_len": 1.5,
+        "fierce": 1.0,
+        "eye_glow": "#ffb347"
       }
     },
     "the_grove_titan": {
@@ -6332,7 +6383,9 @@
         "leg_r": 1.0,
         "legs": 1.35,
         "arm_r": 1.1,
-        "arm_len": 1.3
+        "arm_len": 1.3,
+        "fierce": 1.0,
+        "eye_glow": "#ffb347"
       }
     },
     "the_chimera_prime": {
@@ -6435,7 +6488,9 @@
         "tail": 1.3,
         "tail_r": 0.5,
         "leg_r": 1.2,
-        "ears": 0.6
+        "ears": 0.6,
+        "fierce": 1.0,
+        "eye_glow": "#ffb347"
       }
     }
   },

@@ -70,6 +70,8 @@ func setup(kind: String, color: Color, accent: Color, size: float) -> void:
 				(ch as Node3D).position.y += _leg_lift
 	scale = Vector3.ONE * size
 	_apply_translucent()
+	if _carnivore and head and body_type in ["quad", "biped", "serpent"] and _sh("fangs", 1.0) > 0.0 and _sh("snout") > 0.2:
+		_fangs()
 
 
 ## Elementals of rain / dust: a see-through body (re-applied after the skin).
@@ -236,6 +238,8 @@ func foot_style() -> String:
 
 
 var _carnivore := false      # set by the creature before setup (fangs, paws)
+var fierce := 0.0            # 0 gentle .. 1 a predator's glare (brows, lids, fangs); set before setup
+var night_eyes := false      # night hunters: eyes that glow in the dark
 
 
 ## A claw: a curved keratin hook (dark root, pale tip) along +Z, curling down.
@@ -297,6 +301,34 @@ func _foot(foot: Node3D, r: float) -> void:
 				var tp := Vector3(sin(ya3) * r * 1.05, -r * 0.35, r * 0.9 + cos(ya3) * r * 0.45)
 				_part(_sphere(r * 0.42), _mat, tp, foot)
 				_claw(foot, tp + Vector3(0, r * 0.08, r * 0.3), cl, r * 0.17, 1.4, ya3 * 0.6)
+
+
+## How fierce a species looks (brows, lids, eye colour): carnivores and
+## aggressive / territorial temperaments; shape "fierce" overrides.
+static func fierceness(d: Dictionary) -> float:
+	var shp: Dictionary = d.get("shape", {})
+	if shp.has("fierce"):
+		return float(shp["fierce"])
+	var f := 0.0
+	if str(d.get("diet", "")) == "carnivore":
+		f += 0.55
+	match str(d.get("temperament", "")):
+		"aggressive": f += 0.45
+		"territorial": f += 0.3
+	return clampf(f, 0.0, 1.0)
+
+
+## Two curved upper fangs at the front of the jaw, showing past the lip.
+func _fangs() -> void:
+	var f := _snout_front * _hs
+	var L := 0.15 * _hs * _sh("fangs", 1.0)
+	for sx in [-1.0, 1.0]:
+		var at := Vector3(sx * 0.07 * _hs * _sh("snout_r"), -0.08 * _hs, f - 0.09 * _hs)
+		var pts := [at, at + Vector3(sx * 0.005, -L * 0.45, 0.01), at + Vector3(0, -L * 0.85, -0.01), at + Vector3(0, -L, -0.04 * _hs)]
+		var mi := MeshInstance3D.new()
+		mi.mesh = horn_mesh(pts, 0.03 * _hs * _sh("fangs", 1.0), Color(0.9, 0.86, 0.74), Color(0.98, 0.97, 0.92), 8, 7)
+		mi.material_override = _horn_material()
+		head.add_child(mi)
 
 
 ## Biped hands: a palm, three curled fingers and a thumb, every one clawed.
@@ -476,10 +508,20 @@ var _pupil_mat: StandardMaterial3D = null
 ## Glossy eye with a dark pupil, looking along +Z of the parent.
 func _eye(parent: Node3D, pos: Vector3, r: float) -> void:
 	if _eye_mat == null:
+		# Predators: amber; grazers: dark and calm; override with shape eye_color.
+		var ec := Color(0.95, 0.68, 0.16) if fierce > 0.5 else Color(0.28, 0.18, 0.11)
+		if shape.has("eye_color"):
+			ec = Color.html(str(shape["eye_color"]))
 		_eye_mat = StandardMaterial3D.new()
-		_eye_mat.albedo_color = Color(0.95, 0.9, 0.7)
-		_eye_mat.roughness = 0.1
+		_eye_mat.albedo_color = ec
+		_eye_mat.roughness = 0.08
 		_eye_mat.clearcoat_enabled = true
+		_eye_mat.clearcoat = 1.0
+		if night_eyes or shape.has("eye_glow"):
+			var gc := Color.html(str(shape.get("eye_glow", ec.lightened(0.25).to_html())))
+			_eye_mat.emission_enabled = true
+			_eye_mat.emission = gc
+			_eye_mat.emission_energy_multiplier = 2.2   # reads as eyeshine in the dark, a glint by day
 		_pupil_mat = StandardMaterial3D.new()
 		_pupil_mat.albedo_color = Color(0.03, 0.02, 0.02)
 		_pupil_mat.roughness = 0.05
@@ -490,15 +532,15 @@ func _eye(parent: Node3D, pos: Vector3, r: float) -> void:
 	parent.add_child(piv)
 	_part(_sphere(r), _eye_mat, Vector3.ZERO, piv)
 	var pupil := _part(_sphere(r * 0.55), _pupil_mat, Vector3(signf(pos.x) * r * 0.15, r * 0.05, r * 0.62), piv)
-	pupil.scale = Vector3(0.8, 1.0, 0.5)
+	pupil.scale = Vector3(0.22, 1.15, 0.5) if str(shape.get("pupil", "")) == "slit" else Vector3(0.8, 1.0, 0.5)
 	eye_pivots.append(piv)
 	# Brow ridge in the body colour; tilts down over the eye when aggressive.
 	var bp := Node3D.new()
 	bp.name = "Brow"
 	bp.position = pos + Vector3(0, r * 0.95, -r * 0.05)
 	parent.add_child(bp)
-	var ridge := _part(_sphere(r * 1.05), _mat, Vector3.ZERO, bp)
-	ridge.scale = Vector3(1.35, 0.32, 0.9)
+	var ridge := _part(_sphere(r * (1.05 + 0.35 * fierce)), _mat, Vector3(-signf(pos.x) * r * 0.1 * fierce, -r * 0.12 * fierce, 0), bp)
+	ridge.scale = Vector3(1.35 + 0.35 * fierce, 0.32 + 0.16 * fierce, 0.9)
 	brow_pivots.append(bp)
 
 
@@ -1038,16 +1080,16 @@ func _animate_face(dt: float, unconscious: bool) -> void:
 		blink_count += 1
 		_blink_in = randf_range(2.0, 6.0)
 	_blink_t = maxf(0.0, _blink_t - dt)
-	var lid: float = {"calm": 1.0, "angry": 0.62, "pain": 0.3, "out": 0.08}[expression]
+	var lid: float = {"calm": 1.0 - 0.28 * fierce, "angry": 0.55, "pain": 0.3, "out": 0.08}[expression]
 	if _blink_t > 0.0:
 		lid = 0.1
 	var r := clampf(dt * 18.0, 0.0, 1.0)
 	for e in eye_pivots:
 		e.scale.y = lid if _blink_t > 0.0 else lerpf(e.scale.y, lid, r)
-	var tilt: float = {"calm": 0.0, "angry": 0.45, "pain": -0.3, "out": 0.0}[expression]
+	var tilt: float = {"calm": 0.32 * fierce, "angry": 0.55, "pain": -0.3, "out": 0.0}[expression]
 	for bp in brow_pivots:
 		bp.rotation.z = lerpf(bp.rotation.z, tilt * signf(bp.position.x), r)
-		bp.rotation.x = lerpf(bp.rotation.x, 0.25 if expression == "angry" else 0.0, r)
+		bp.rotation.x = lerpf(bp.rotation.x, 0.3 if expression == "angry" else 0.18 * fierce, r)
 
 
 ## Death: swap every part to the dissolve shader (keeping its colour) and burn it away.
@@ -1122,7 +1164,7 @@ func _horn_material() -> StandardMaterial3D:
 		_horn_mat = StandardMaterial3D.new()
 		_horn_mat.vertex_color_use_as_albedo = true
 		_horn_mat.roughness = 0.42
-		_horn_mat.specular = 0.6
+		_horn_mat.metallic_specular = 0.6
 		_horn_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return _horn_mat
 
@@ -1252,13 +1294,22 @@ func add_extras(list: Array) -> int:
 				ok = head != null
 				if ok:
 					_antlers()
-			"frill":
-				var fm := CylinderMesh.new()
-				fm.top_radius = 0.55
-				fm.bottom_radius = 0.55
-				fm.height = 0.04
-				var f := _part(fm, _accent, Vector3(0, 0.12, -0.2), head) if head else null
-				if f: f.rotation.x = PI / 2 - 0.35
+			"frill":   # a fan of curved spines behind the head (S38: was a flat disc)
+				ok = head != null
+				if ok:
+					var fr_n := 7
+					var fl := 0.42 * _hs * _sh("frill_len", 1.0)
+					var root := (_accent.albedo_color if _accent else Color.GRAY).darkened(0.2)
+					for k in fr_n:
+						var fa := lerpf(-1.15, 1.15, float(k) / float(fr_n - 1))
+						var base := Vector3(sin(fa) * 0.2 * _hs, 0.1 * _hs + cos(fa) * 0.16 * _hs, -0.12 * _hs)
+						var outd := Vector3(sin(fa), cos(fa) * 0.9 + 0.25, -0.55).normalized()
+						var ln2 := fl * (1.0 - 0.25 * absf(fa))
+						var pts := [base, base + outd * ln2 * 0.4, base + outd * ln2 * 0.8 + Vector3(0, 0, -0.04 * _hs), base + outd * ln2 + Vector3(0, -0.03 * _hs, -0.08 * _hs)]
+						var fm := MeshInstance3D.new()
+						fm.mesh = horn_mesh(pts, 0.03 * _hs, root, root.lightened(0.5), 8, 6)
+						fm.material_override = _horn_material()
+						head.add_child(fm)
 			"shell":   # M19: domed carapace over the back (tortoise-like); wears the skin
 				var ty: float = torso.position.y if torso else 1.0
 				var sh := _part(_sphere(0.8), _mat, Vector3(0, ty + 0.12, 0))
