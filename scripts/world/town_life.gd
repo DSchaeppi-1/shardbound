@@ -24,7 +24,7 @@ var _n := 0                      # ticks: people behind doors are looked up ever
 
 func _ready() -> void:
 	name = "TownLife"
-	for f in ["azure_concord"]:
+	for f in ["azure_concord", "skyforge"]:
 		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/towns/%s.json" % f))
 		if d is Dictionary:
 			towns.append(d)
@@ -119,7 +119,7 @@ static func _staying(t: Dictionary, s: Dictionary, p: Dictionary, minute: float)
 		var front := _v2(pl["front"])
 		r["pos"] = _v2(pl["door"])
 		r["face"] = front
-		if str(p.get("keeps", "")) == str(s["place"]) and str(s["act"]) in ["work", "teach", "cook"]:
+		if str(p.get("keeps", "")) == str(s["place"]) and str(s["act"]) in ["work", "teach", "cook", "laundry"]:
 			r["out"] = true            # minding the shop: beside the open door
 			r["pos"] += front * 1.0 + front.orthogonal() * 1.5
 		return r

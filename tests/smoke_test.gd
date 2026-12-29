@@ -2694,15 +2694,21 @@ func _town_life(p: Node3D) -> void:
 	# Nobody jumps: from one second to the next they move no faster than a run.
 	var jump := 0.0
 	var dash := 0.0
-	for q: Dictionary in t["people"]:
-		var was: Dictionary = tl.at(t, q, 0.0)
-		for i in range(1, 2880):
-			var w: Dictionary = tl.at(t, q, i * 0.5)
-			if w["run"] or was["run"]:
-				dash = maxf(dash, was["pos"].distance_to(w["pos"]))
-			else:
-				jump = maxf(jump, was["pos"].distance_to(w["pos"]))
-			was = w
+	var ids := {}
+	var total := 0
+	for u: Dictionary in tl.towns:
+		for q: Dictionary in u["people"]:
+			ids[q["id"]] = true
+			total += 1
+			var was: Dictionary = tl.at(u, q, 0.0)
+			for i in range(1, 2880):
+				var w: Dictionary = tl.at(u, q, i * 0.5)
+				if w["run"] or was["run"]:
+					dash = maxf(dash, was["pos"].distance_to(w["pos"]))
+				else:
+					jump = maxf(jump, was["pos"].distance_to(w["pos"]))
+				was = w
+	check(tl.towns.size() == 2 and total == 59 and ids.size() == total, "Skyforge's 29 residents live in the game too (%d in all)" % total)
 	check(jump < 3.2 and dash < 6.5, "residents walk their routes without jumping (fastest second %.1f m, running %.1f m)" % [jump, dash])
 	# In the street: bodies near the player, a talk, and the walk waits for it.
 	var keep: Array = [p.global_position, main.time_of_day, GameState.people_met.duplicate(true)]
