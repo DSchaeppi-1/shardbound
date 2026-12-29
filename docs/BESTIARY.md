@@ -11,9 +11,7 @@ Read `docs/GUILDS.md` first: the guild briefs decide every guild creature's look
   alone. That goes into `shape._reads` in `data/creatures.json`.
 - **One signature feature** that ties it to its home (the guild's shape rule, or
   the rift's cracked glass). Everything else stays simple.
-- Undead and monster types live in **the Wilds** or among **the Glassfallen**, not
-  in a guild: the briefs keep zombies off the Rotbloom, demons off the
-  Cinderhorde, vampires and gothic horror off the Veilmind.
+- **Creature types are never restricted** (owner rule): zombies, ghouls, goblins, dragons, demons, elves, merfolk... any type may live anywhere, guilds included. The Wilds and the Glassfallen are homes for variety, not a fence.
 
 **Homes.** Guild creatures spawn in their district (`guilds.json` creature list).
 **Wilds** roam every district at a low rate. **Glassfallen** came down with the sky
