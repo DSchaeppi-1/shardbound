@@ -2239,6 +2239,19 @@ func run(m: Node) -> void:
 	check(dr_ok and cr_low and not b2_cr.can_fly() and b2_rp.body.extras_built.has("sickle_claws"), "dragons fly on four legs and two wings; the croc lies low with back plates; raptors carry sickle claws")
 	for b2_x in [b2_dr, b2_cr, b2_rp]:
 		b2_x.free()
+	# M21 batch 3: folk and Glassfallen (night pool)
+	var b3_g := Creature.new()
+	b3_g.setup("snatchkin", 3)
+	var b3_f := Creature.new()
+	b3_f.setup("the_faded", 3)
+	var b3_eyes := 0
+	for ec in b3_f.body.head.get_children():
+		if ec is MeshInstance3D and ec.mesh is SphereMesh and ec.material_override != b3_f.body._mat:
+			b3_eyes += 1
+	var b3_gf: Dictionary = GameData.creature_pools.get("glassfallen", {})
+	check(b3_g.body.extras_built.has("sack") and b3_eyes == 0 and b3_gf.get("ids", []).has("hollow_walker") and float(b3_gf.get("night_chance", 0.0)) > 0.0, "goblin-like Snatchkin carry sacks; the Faded have no face; Glassfallen walk at night")
+	b3_g.free()
+	b3_f.free()
 	check(hn_n == 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks)" % hn_n)
 	hn.free()
 	check(sm_ok and sm_hidden, "creatures wear one smooth skinned surface (baked per species) that follows the animated body")

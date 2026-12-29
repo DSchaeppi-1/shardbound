@@ -508,7 +508,8 @@ func _build_biped() -> void:
 	var bneck := _part(_capsule(0.16 * gr, 0.5), _mat, top + Vector3(0, 0.2, 0.15))
 	bneck.rotation.x = 0.7
 	head = Node3D.new()
-	head.position = top + Vector3(0, 0.35 + 0.1 * (1.0 - pitch) + 0.3 * maxf(chs * gr - 1.0, 0.0), 0.3 + 0.15 * maxf(chs * gr - 1.0, 0.0))
+	var hunch := maxf(pitch - 0.6, 0.0)                 # hunched bodies carry the head forward, not up
+	head.position = top + Vector3(0, 0.35 + 0.1 * (1.0 - pitch) + 0.3 * maxf(chs * gr - 1.0, 0.0) * (1.0 - hunch * 2.0) - hunch * 0.35, 0.3 + 0.15 * maxf(chs * gr - 1.0, 0.0) + hunch * 0.5)
 	add_child(head)
 	var hs := _sh("head") * 1.2                          # stylised: bigger heads
 	_hs = hs
@@ -518,8 +519,19 @@ func _build_biped() -> void:
 	if sn > 0.05:
 		_part(_capsule(0.12 * hs * _sh("snout_r"), 0.45 * hs * sn), _mat, Vector3(0, -0.02 * hs, 0.25 * hs * (0.5 + 0.5 * sn)), head).rotation.x = PI / 2
 	_jaw(head, Vector3(0, -0.12 * hs, 0.08 * hs), 0.36 * hs * maxf(sn, 0.5), 0.09 * hs * _sh("snout_r"))
-	_eye(head, Vector3(0.14 * hs, 0.09 * hs, 0.18 * hs), 0.065 * hs)
-	_eye(head, Vector3(-0.14 * hs, 0.09 * hs, 0.18 * hs), 0.065 * hs)
+	if _sh("eyes") > 0.0:                               # eyes 0 = a smudged, faceless head (the Faded)
+		_eye(head, Vector3(0.14 * hs, 0.09 * hs, 0.18 * hs), 0.065 * hs * _sh("eyes"))
+		_eye(head, Vector3(-0.14 * hs, 0.09 * hs, 0.18 * hs), 0.065 * hs * _sh("eyes"))
+	if _sh("nose", 0.0) > 0.0:                         # long hooked nose (snatchkin)
+		var nz := _part(_capsule(0.05 * hs, 0.28 * hs * _sh("nose", 0.0)), _mat, Vector3(0, -0.02 * hs, 0.26 * hs), head)
+		nz.rotation.x = PI / 2 + 0.45
+	if _sh("ears", 0.0) > 0.0:                         # bipeds: ears out to the sides (goblin) or up
+		var es := _sh("ears", 0.0)
+		var side_out := _sh("ear_out", 1.0)
+		for sx in [-1.0, 1.0]:
+			var ear := _part(_capsule(0.055 * hs * es, 0.3 * hs * es), _mat, Vector3(sx * 0.27 * hs, 0.05 * hs, -0.02 * hs), head)
+			ear.rotation = Vector3(-0.25, 0, -sx * lerpf(0.4, 1.35, side_out))
+			ear.scale = Vector3(1.0, 1.0, 0.4)
 	var tlen := 1.3 * _sh("tail")
 	# Tail root at the base of the torso; short tails tuck in (they still sway).
 	var troot := Vector3(0, 1.5, 0) - fwd * 0.5
@@ -537,12 +549,16 @@ func _build_biped() -> void:
 		for sx in [-1.0, 1.0]:
 			_wing(sx, top + Vector3(sx * shoulder_r, 0.0, 0.0), _sh("wing_arms", 0.0) * 1.7)
 		return
-	# Arms hang from the shoulders, hands slightly forward.
+	# Arms hang from shoulder pivots, hands slightly forward; arm_raise lifts
+	# them toward the front (1.4 = reaching straight out, like a shambling walker).
 	for sx in [-1.0, 1.0]:
-		var sh := top + Vector3(sx * (shoulder_r + ar * 0.4), -0.05, 0.05)
-		var arm := _part(_capsule(ar, al + ar * 2.0), _mat, sh + Vector3(sx * 0.04, -al * 0.48, al * 0.12))
-		arm.rotation = Vector3(-0.25, 0, sx * 0.08)
-		_part(_sphere(ar * 1.3), _accent, Vector3(0, -(al * 0.5 + ar), 0), arm)   # hand
+		var sp := Node3D.new()
+		sp.name = "Shoulder"
+		sp.position = top + Vector3(sx * (shoulder_r + ar * 0.4), -0.05, 0.05)
+		sp.rotation = Vector3(-0.25 - _sh("arm_raise", 0.0), 0, sx * 0.08)
+		add_child(sp)
+		var arm := _part(_capsule(ar, al + ar * 2.0), _mat, Vector3(0, -(al * 0.5 + ar * 0.5), 0), sp)
+		_part(_sphere(minf(ar * 1.15, 0.16) * _sh("hands", 1.0)), _accent, Vector3(0, -(al * 0.5 + ar), 0), arm)   # hand
 
 
 func _build_flyer() -> void:
@@ -824,6 +840,35 @@ func dissolve(duration: float = 0.9) -> ShaderMaterial:
 var extras_built: Array = []
 
 
+var _stone_mat: StandardMaterial3D = null
+var _glass_mat: StandardMaterial3D = null
+
+
+func _stone_material() -> StandardMaterial3D:
+	if _stone_mat == null:
+		_stone_mat = StandardMaterial3D.new()
+		_stone_mat.albedo_color = Color(0.46, 0.47, 0.44).lerp(_accent.albedo_color if _accent else Color.GRAY, 0.25)
+		_stone_mat.roughness = 0.95
+		preload("res://scripts/fx/surface_detail.gd").apply(_stone_mat, "chitin", 3.0)
+	return _stone_mat
+
+
+## Glassfallen glass: pale, glossy, lit from inside (shape glass_color, hex).
+func _glass_material() -> StandardMaterial3D:
+	if _glass_mat == null:
+		var gc := Color.html(str(shape.get("glass_color", "#9fd8ff")))
+		_glass_mat = StandardMaterial3D.new()
+		_glass_mat.albedo_color = gc.lightened(0.3)
+		_glass_mat.roughness = 0.08
+		_glass_mat.metallic = 0.2
+		_glass_mat.emission_enabled = true
+		_glass_mat.emission = gc
+		_glass_mat.emission_energy_multiplier = 1.6
+		_glass_mat.rim_enabled = true
+		_glass_mat.rim = 0.6
+	return _glass_mat
+
+
 # ------------------------------------------------------------------ horns (S37)
 
 var _horn_mat: StandardMaterial3D = null
@@ -1027,6 +1072,35 @@ func add_extras(list: Array) -> int:
 						tt.add_child(fk)
 				else:
 					ok = false
+			"sack":   # M21: an oversized patched sack on the back (snatchkin)
+				var ty2: float = torso.position.y if torso else 1.0
+				var sk := _part(_sphere(0.42), _accent, Vector3(0, ty2 + 0.25, -0.38))
+				sk.scale = Vector3(1.0, 1.15, 0.85)
+				_part(_capsule(0.06, 0.25), _accent, Vector3(0, ty2 + 0.72, -0.4))
+			"stone_plates":   # M21: boulder plates on the shoulders and back (boulder troll)
+				var srng := RandomNumberGenerator.new()
+				srng.seed = 31
+				var ty3: float = torso.position.y if torso else 1.0
+				var sg := _sh("girth")
+				for i in 7:
+					var sx2 := -1.0 if i % 2 == 0 else 1.0
+					var at := Vector3(sx2 * srng.randf_range(0.2, 0.4) * sg, ty3 + srng.randf_range(0.25, 0.55) * sg, srng.randf_range(-0.35, 0.05))
+					if i == 6:
+						at.x = 0.0
+					var st := _part(_sphere(srng.randf_range(0.2, 0.3) * sg), _stone_material(), at)
+					st.scale = Vector3(1.1, 0.75, 1.0)
+					st.rotation = Vector3(srng.randf(), srng.randf(), srng.randf())
+			"glass_core":   # M21 Glassfallen: a lit glass heart showing through the chest
+				var ty4: float = torso.position.y if torso else 1.0
+				var tz := 0.32 if body_type == "biped" else 0.55
+				_part(_sphere(0.2 * _sh("girth")), _glass_material(), Vector3(0, ty4 + 0.18, tz))
+			"glass_plates":   # M21 Glassfallen: cracked glass plates down the back that glow
+				var ty5: float = torso.position.y if torso else 1.0
+				for i in 6:
+					var gp := PrismMesh.new()
+					gp.size = Vector3(0.05, 0.34 - i * 0.02, 0.3)
+					var gpm := _part(gp, _glass_material(), Vector3(0, ty5 + 0.44 * _sh("girth"), (0.55 - i * 0.24) * _sh("len")))
+					gpm.rotation.z = (0.18 if i % 2 == 0 else -0.18)
 			"spine_dome":   # M21: a hedgehog's dome of spines over the back
 				var dy: float = torso.position.y if torso else 1.0
 				var rng := RandomNumberGenerator.new()

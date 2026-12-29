@@ -2845,6 +2845,435 @@
         "stance": 1.45
       },
       "note": "Lightning finds the fork of its tail, and it lets it."
+    },
+    "snatchkin": {
+      "name": "Snatchkin",
+      "body": "biped",
+      "size": 0.85,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.46,
+          0.55,
+          0.38
+        ],
+        "marking": [
+          0.34,
+          0.42,
+          0.28
+        ],
+        "coverage": 0.35,
+        "accent": [
+          0.5,
+          0.38,
+          0.24
+        ]
+      },
+      "color": [
+        0.46,
+        0.55,
+        0.38
+      ],
+      "accent": [
+        0.5,
+        0.38,
+        0.24
+      ],
+      "hp": 110,
+      "damage": 9,
+      "speed": 9.5,
+      "torpor": 90,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 120,
+      "harvest": {
+        "raw_meat": 1,
+        "hide": 1,
+        "fiber": 3
+      },
+      "extras": [
+        "sack"
+      ],
+      "shape": {
+        "_reads": "goblin (small wild folk)",
+        "pitch": 0.55,
+        "girth": 0.8,
+        "head": 1.45,
+        "snout": 0.0,
+        "nose": 1.3,
+        "ears": 1.5,
+        "ear_out": 1.0,
+        "eyes": 1.3,
+        "tail": 0.0,
+        "leg_r": 0.8,
+        "legs": 0.6,
+        "arm_r": 0.8,
+        "arm_len": 1.1,
+        "hands": 1.2
+      },
+      "note": "They take what is dropped. Nobody has ever seen them drop anything."
+    },
+    "boulder_troll": {
+      "name": "Boulder Troll",
+      "body": "biped",
+      "size": 2.6,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.4,
+          0.46,
+          0.38
+        ],
+        "marking": [
+          0.55,
+          0.6,
+          0.38
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.38,
+          0.38,
+          0.36
+        ]
+      },
+      "color": [
+        0.4,
+        0.46,
+        0.38
+      ],
+      "accent": [
+        0.38,
+        0.38,
+        0.36
+      ],
+      "hp": 980,
+      "damage": 58,
+      "speed": 6.0,
+      "torpor": 760,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 300,
+      "harvest": {
+        "raw_meat": 8,
+        "hide": 5,
+        "stone": 10,
+        "metal_ore": 2
+      },
+      "extras": [
+        "stone_plates"
+      ],
+      "shape": {
+        "_reads": "troll",
+        "pitch": 0.85,
+        "girth": 1.35,
+        "chest": 1.45,
+        "head": 0.75,
+        "snout": 0.45,
+        "snout_r": 1.4,
+        "nose": 0.8,
+        "ears": 0.7,
+        "ear_out": 0.8,
+        "tail": 0.0,
+        "leg_r": 1.6,
+        "legs": 0.8,
+        "arm_r": 2.0,
+        "arm_len": 1.7,
+        "hands": 0.9
+      },
+      "note": "It sleeps as a rock. The moss gives it away."
+    },
+    "the_faded": {
+      "name": "The Faded",
+      "body": "biped",
+      "size": 1.15,
+      "skin": {
+        "pattern": "cracks",
+        "base": [
+          0.55,
+          0.56,
+          0.6
+        ],
+        "marking": [
+          0.4,
+          0.42,
+          0.48
+        ],
+        "coverage": 0.35,
+        "glow": [
+          0.55,
+          0.8,
+          1.0
+        ],
+        "glow_energy": 1.1,
+        "accent": [
+          0.45,
+          0.47,
+          0.52
+        ]
+      },
+      "color": [
+        0.55,
+        0.56,
+        0.6
+      ],
+      "accent": [
+        0.45,
+        0.47,
+        0.52
+      ],
+      "hp": 160,
+      "damage": 20,
+      "speed": 7.0,
+      "torpor": 140,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 40,
+      "harvest": {
+        "glowdust": 3,
+        "aether_shard": 1
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "ghoul (a forgotten person)",
+        "pitch": 0.95,
+        "girth": 0.7,
+        "head": 0.95,
+        "snout": 0.0,
+        "eyes": 0.0,
+        "tail": 0.0,
+        "leg_r": 0.75,
+        "legs": 0.9,
+        "arm_r": 0.75,
+        "arm_len": 1.5,
+        "arm_raise": 0.35,
+        "hands": 1.3
+      },
+      "note": "Not dead. Forgotten so completely that the shape is all that is left."
+    },
+    "hollow_walker": {
+      "name": "Hollow Walker",
+      "body": "biped",
+      "size": 1.25,
+      "skin": {
+        "pattern": "cracks",
+        "base": [
+          0.42,
+          0.42,
+          0.42
+        ],
+        "marking": [
+          0.3,
+          0.3,
+          0.32
+        ],
+        "coverage": 0.4,
+        "glow": [
+          0.7,
+          0.9,
+          1.0
+        ],
+        "glow_energy": 0.8,
+        "accent": [
+          0.36,
+          0.36,
+          0.38
+        ]
+      },
+      "color": [
+        0.42,
+        0.42,
+        0.42
+      ],
+      "accent": [
+        0.36,
+        0.36,
+        0.38
+      ],
+      "hp": 220,
+      "damage": 22,
+      "speed": 3.2,
+      "torpor": 200,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 40,
+      "harvest": {
+        "glowdust": 2,
+        "aether_shard": 1,
+        "fiber": 2
+      },
+      "extras": [
+        "glass_core"
+      ],
+      "shape": {
+        "_reads": "zombie (slow, shambling)",
+        "pitch": 0.6,
+        "girth": 0.85,
+        "head": 0.9,
+        "snout": 0.0,
+        "eyes": 0.7,
+        "tail": 0.0,
+        "leg_r": 0.85,
+        "legs": 0.95,
+        "arm_r": 0.85,
+        "arm_len": 1.25,
+        "arm_raise": 1.35,
+        "glass_color": "#bfe6ff"
+      },
+      "note": "It is walking home. It does not remember where home is."
+    },
+    "glass_hound": {
+      "name": "Glass Hound",
+      "body": "quad",
+      "size": 1.2,
+      "skin": {
+        "pattern": "cracks",
+        "base": [
+          0.12,
+          0.12,
+          0.15
+        ],
+        "marking": [
+          0.08,
+          0.08,
+          0.1
+        ],
+        "coverage": 0.4,
+        "glow": [
+          0.45,
+          0.75,
+          1.0
+        ],
+        "glow_energy": 1.4,
+        "accent": [
+          0.2,
+          0.22,
+          0.28
+        ]
+      },
+      "color": [
+        0.12,
+        0.12,
+        0.15
+      ],
+      "accent": [
+        0.2,
+        0.22,
+        0.28
+      ],
+      "hp": 240,
+      "damage": 26,
+      "speed": 11.0,
+      "torpor": 200,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 60,
+      "harvest": {
+        "raw_meat": 3,
+        "glowdust": 3,
+        "aether_shard": 1
+      },
+      "extras": [
+        "glass_plates"
+      ],
+      "shape": {
+        "_reads": "hound",
+        "len": 1.0,
+        "girth": 0.75,
+        "chest": 1.2,
+        "haunch": 0.85,
+        "neck": 0.85,
+        "neck_up": 0.7,
+        "head": 0.95,
+        "snout": 1.45,
+        "snout_r": 0.8,
+        "tail": 1.0,
+        "tail_r": 0.5,
+        "leg_r": 0.85,
+        "legs": 1.15,
+        "ears": 0.9,
+        "glass_color": "#7fc4ff"
+      },
+      "note": "Follow the ringing and you will find the rift."
+    },
+    "gantry_sloth": {
+      "name": "Gantry Sloth",
+      "body": "biped",
+      "size": 1.9,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.36,
+          0.36,
+          0.38
+        ],
+        "marking": [
+          0.24,
+          0.24,
+          0.26
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.3,
+          0.3,
+          0.32
+        ]
+      },
+      "color": [
+        0.36,
+        0.36,
+        0.38
+      ],
+      "accent": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "fur": 0.06,
+      "hp": 520,
+      "damage": 24,
+      "speed": 3.5,
+      "torpor": 420,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 420,
+      "harvest": {
+        "raw_meat": 5,
+        "hide": 5,
+        "metal_ore": 2
+      },
+      "extras": [
+        "tail_club"
+      ],
+      "shape": {
+        "_reads": "long-armed sloth / ape",
+        "pitch": 0.75,
+        "girth": 1.15,
+        "chest": 1.2,
+        "head": 0.85,
+        "snout": 0.45,
+        "snout_r": 1.2,
+        "ears": 0.4,
+        "ear_out": 0.2,
+        "tail": 0.8,
+        "leg_r": 1.1,
+        "legs": 0.65,
+        "arm_r": 1.5,
+        "arm_len": 2.0,
+        "hands": 1.0
+      },
+      "note": "Riggers time their lifts by its swing."
     }
   },
   "bosses": {
@@ -3737,13 +4166,19 @@
         "dire_lynx",
         "thornback_hog",
         "heath_drake",
-        "hill_wyvern"
+        "hill_wyvern",
+        "snatchkin",
+        "boulder_troll"
       ]
     },
     "glassfallen": {
       "chance": 0.0,
       "night_chance": 0.25,
-      "ids": []
+      "ids": [
+        "the_faded",
+        "hollow_walker",
+        "glass_hound"
+      ]
     }
   }
 }
