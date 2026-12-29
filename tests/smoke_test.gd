@@ -2340,6 +2340,12 @@ func run(m: Node) -> void:
 			fu_n += 1
 	check(fu_m != null and fu_l.body.fur_shells.size() == 7 and bool(fu_m.get_shader_parameter("use_skin")) and float(fu_m.get_shader_parameter("mane")) > 1.0 and fu_n >= 25, "hair-like fur on %d mammals: 7 shells coloured by the skin pattern, a mane on the lion" % fu_n)
 	fu_l.free()
+	var ao_m: ArrayMesh = load("res://assets/creatures/smooth/ridge_bear.res")
+	var ao_c: PackedColorArray = ao_m.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+	var ao_min := 1.0
+	for ao_col in ao_c:
+		ao_min = minf(ao_min, ao_col.r)
+	check(ao_c.size() > 0 and ao_min < 0.7 and ao_m.get_meta("baked_shading", false), "smooth bodies bake ambient occlusion + countershading into vertex colours (darkest %.2f)" % ao_min)
 	check(GameData.species.size() >= 80, "M21: the bestiary holds %d species (target 80)" % GameData.species.size())
 	check(hn_n >= 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks + fangs)" % hn_n)
 	hn.free()
