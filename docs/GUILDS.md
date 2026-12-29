@@ -47,6 +47,8 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 
 ## How to use the briefs
 
+- **Creature types are never restricted** (owner rule, 2026-12-29). Zombies, ghouls, goblins, dragons, demons, angels, vampires, elves, merfolk, ghosts, insects - no one owns a kind of creature, so any guild may have any type. **Avoid** lists only cover emblems, symbols and specific looks, never what kind of creature something is.
+
 - **Shape rule:** one silhouette idea per guild. If a building, a creature's armor and a spell all follow it, the guild reads at a distance, before color.
 - **Colors:** *main* covers most of a model, *second* supports it, and *glow* is for magic and windows only.
 - **Avoid** lists the look that would make the guild read as Ravnica. The two-color pairs already match Ravnica's ten guilds one for one, so shape, material and culture have to do the separating.
@@ -111,7 +113,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Guardian and relic:** the Colossus Engine is the maintenance rig that climbed up to stop the great engine and never came down. The Cog of Perpetual Motion is the part that should have been the brake.
 - **Questline:** Feed the Furnace → Feed the Bellows → Clockwork Pests. The cogbeetles are chewing the cables that keep the engine aimed at the sky. They are right to.
 - **Voice:** *"Don't touch that. Don't touch that either. Fine, hold this."*
-- **Avoid:** goggled goblins, brass gauntlets full of lightning, dragon patrons
+- **Avoid:** brass gauntlets full of lightning
 - **Mood board:** `forge`, `storm`
 - **Look (S31, from the art library; impressions only, nothing copied):** complementary light: electric cyan arcs against orange furnace glow; finned, frilled, iridescent creatures with copper tubes, glass tanks and gauges strapped on. **Skins:** blue-violet scales shading to red at the frills, copper plates, emissive cyan vein lines that flicker. *Skip:* creatures with tanks and gauges strapped on. Copper plating they grew themselves is fine.
 
@@ -131,7 +133,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Guardian and relic:** the Rot Queen carries every name and cannot put one down. The Mire Crown is the first flower that grew from them.
 - **Questline:** Spore Harvest → Mire Harvest → A Grove of Our Own. The spores are for ten thousand new rings.
 - **Voice:** *"Sit. You are standing on someone's grandmother. She doesn't mind."*
-- **Avoid:** zombies, insect swarms as an army, snake-haired or elven rot queens
+- **Avoid:** nothing beyond the shape rule (creature types are free to use)
 - **Mood board:** `fung`, `spore`, `garden`
 - **Look (S31, from the art library; impressions only, nothing copied):** olive and moss greens lit from below by amber or violet; gaunt, elongated, ragged silhouettes, chitin masks, rot, bark and fungal frills. **Skins:** mottled grey-green with lichen patches, small violet bioluminescent spots, fungal caps and shelf growths, matte and damp. *Skip:* gaunt, ragged silhouettes and chitin masks. The Circle are calm and well kept.
 
@@ -151,7 +153,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Guardian and relic:** the Ledger Wraith is the ledger-keeper, still hunting for the missing name. In the Ledger of Debts Owed, one page is gold and blank.
 - **Questline:** Collect the Debt → The Tithe of Hides → A Vault Worth Guarding. The escaped hounds carry the blank page, and the trail runs to the Veilmind canals.
 - **Voice:** *"I don't want your coin. I want your word. It's worth more, and it's harder to spend."*
-- **Avoid:** cathedrals, priests, ghosts of dead debtors, coins as decoration. **This is the guild closest to its Ravnica counterpart**, so see the suggested changes below.
+- **Avoid:** cathedrals, priests, coins as decoration. **This is the guild closest to its Ravnica counterpart**, so see the suggested changes below.
 - **Mood board:** `seal`, `bell`, `debt`
 - **Look (S31, from the art library; impressions only, nothing copied):** cold stone interiors under candle light and pale gold; heavy dark robes, gold filigree and bead strands, bells, pale spectral flame. **Skins:** ashen grey hide with fine gold line-work, a faint pale-blue ghost glow at the edges, polished dark horn. *Skip:* robes, bells, candles, bead strands and spectral flame or ghost glow. Use beeswax, black lacquer, gold wire and knotted cord, in warm light.
 
@@ -171,7 +173,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Guardian and relic:** the Cinder Tyrant is that singer, still going. The Ember Sigil of the Caldera is warm because the song is in it.
 - **Questline:** Trial by Ember → Horns of the Horde → War Forge. You ride a drake to the councils because the councils are choir practice.
 - **Voice:** *"Quietly! ...No. Quieter than that. Look at the mountain."*
-- **Avoid:** demon worship, spiked circus performers, chains and cruelty as fun
+- **Avoid:** spiked circus performers, chains and cruelty as fun
 - **Mood board:** `fire`, `song`, `dragon` with card type Creature
 - **Look (S31, from the art library; impressions only, nothing copied):** a near-monochrome of blood-orange and smoky red; spikes, chains, studs, striped tent cloth, hulking stitched brutes. **Skins:** charcoal hide with glowing ember cracks, iron studs, red and black banding, soot at the extremities. *Skip:* spikes, chains, studs, striped cloth and stitched brutes. Use felt, drumhide, slag iron and flared horn shapes.
 
@@ -191,7 +193,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Guardian and relic:** the Tempest Wyrm is the warning itself, repeating. The Stormglass Lens shows the sky one second ahead.
 - **Questline:** Ride the Storm → Catch the Lightning → Thinning the Flock. "The songs come back" once the wells are clear, and the first one is the old warning.
 - **Voice:** *"Eleven for, eleven against. We go again after rain."*
-- **Avoid:** legions, angels, military ranks, sun and fist emblems
+- **Avoid:** legions, military ranks, sun and fist emblems
 - **Mood board:** `lightning`, `tree`, `bird` with card type Creature
 - **Look (S31, from the art library; impressions only, nothing copied):** bright radiant daylight and hot beams; white feathers, polished silver plate over red cloth, horned armoured brutes. **Skins:** white feathering grading to crimson at the tips, silver plating, small gold spark emissives, high contrast and clean. *Skip:* white feathers, silver plate over red cloth and armored brutes. Use scorched pale wood, copper leaf, white rope and forks.
 
@@ -211,7 +213,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Guardian and relic:** the Hollow Mind is where the city's stolen memory is kept. The Quiet Mask lets you hear the land think, and it is thinking your name.
 - **Questline:** Glowing Secrets → Hounds in the Canals → A Quiet Messenger. The moth's dust holds one memory: a citizen, sitting at the table. It could be the player.
 - **Voice:** *"We've met. You were very polite about it."*
-- **Avoid:** hooded assassins, vampires, spider or eye emblems, evil for its own sake
+- **Avoid:** hooded assassins, spider or eye emblems, evil for its own sake
 - **Mood board:** `mask`, `memory`, `mist`
 - **Look (S31, from the art library; impressions only, nothing copied):** night blue and violet with a sickly teal glow; hooded, trailing ribbon-like cloth, skeletal and vaporous shapes, gothic arches. **Skins:** inky indigo with teal glow lines, misty half-transparent fins and trailing tatters, almost no specular. *Skip:* hoods, skeletal shapes and gothic arches. Use market cloth and pewter, with one expected part missing.
 
@@ -232,7 +234,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Questline:** Shepherd of Giants → Seeds of the Grove → The Herd Grows. The grove-ropes hold the Titan down.
 - **Their link to the Cinderhorde:** both guilds sing something to sleep. It is the *same song*. The Horde kept the low half and the Wardens the high half. Neither has heard it whole since the Sundering.
 - **Voice:** *"Speak softly. Not for me. For him."*
-- **Avoid:** a hive-minded tree cult, unity slogans, elves on wolves or elephants
+- **Avoid:** a hive-minded tree cult, unity slogans
 - **Mood board:** `grove`, `herd`, `elemental` with card type Creature
 - **Look (S31, from the art library; impressions only, nothing copied):** golden-green forest light in soft haze; twisting living wood, white robes, leaf-gold ornament, glowing green lantern-orbs, beasts with ivory armour plates. **Skins:** moss green and cream with leaf-vein patterns, ivory plates, soft green emissive spots. *Skip:* white robes and ivory armor plates. Use undyed wool, braided grass and silver bells.
 
@@ -252,7 +254,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 - **Guardian and relic:** the Chimera Prime was raised to sit in the tenth seat. It is not a failed weapon but a child given an impossible job. The Chimera Vial holds what was left over.
 - **Questline:** Mutation Study → Tissue Samples → Nutrient Synthesis. "Do not ask what it is for" has an answer: a second attempt.
 - **Voice:** *"She bites because she likes you. That one bites because of a filing error."*
-- **Avoid:** merfolk, crab and fish hybrids, cold body-horror surgery
+- **Avoid:** cold body-horror surgery
 - **Mood board:** `glass`, `experiment`, `mutant` with card type Creature
 - **Look (S31, from the art library; impressions only, nothing copied):** sickly ochre-green with aquatic teal; many eyes, blisters and lumps, glistening wet skin, frills, multi-headed and long-winged gliders, green-gold bio-machinery. **Skins:** wet speckled skin with glowing blisters, teal fins, high specular, the odd extra eye. *Skip:* many eyes, blisters, lumps and sickly light. Use smooth closed curves, green glass, white enamel and warm lamps.
 
