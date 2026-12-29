@@ -63,7 +63,8 @@
         "tail": 1.7,
         "tail_r": 1.35,
         "leg_r": 1.35,
-        "legs": 0.9
+        "legs": 0.9,
+        "feet": "talon"
       },
       "active": "day"
     },
@@ -581,7 +582,8 @@
         "snout_r": 1.2,
         "tail": 0.35,
         "leg_r": 1.35,
-        "legs": 0.75
+        "legs": 0.75,
+        "feet": "pad"
       },
       "active": "day"
     },
@@ -723,7 +725,8 @@
         "legs": 0.85,
         "ears": 0.5,
         "horn_len": 1.1,
-        "horn_r": 1.2
+        "horn_r": 1.2,
+        "feet": "hoof"
       },
       "active": "day"
     },
@@ -789,7 +792,8 @@
         "leg_r": 1.1,
         "legs": 1.15,
         "arm_r": 0.7,
-        "arm_len": 0.6
+        "arm_len": 0.6,
+        "feet": "talon"
       },
       "active": "day"
     },
@@ -911,7 +915,8 @@
         "legs": 1.3,
         "ears": 0.9,
         "antler_len": 1.1,
-        "antler_tines": 3
+        "antler_tines": 3,
+        "feet": "hoof"
       },
       "active": "day"
     },
@@ -1027,7 +1032,8 @@
         "tail": 0.0,
         "leg_r": 1.3,
         "legs": 0.6,
-        "stance": 1.25
+        "stance": 1.25,
+        "feet": "pad"
       },
       "active": "night"
     },
@@ -1146,7 +1152,8 @@
         "tail": 0.3,
         "leg_r": 1.55,
         "legs": 0.6,
-        "stance": 1.2
+        "stance": 1.2,
+        "feet": "pad"
       },
       "active": "any"
     },
@@ -1217,7 +1224,8 @@
         "ears": 0.7,
         "horn_style": "curl",
         "horn_len": 1.0,
-        "horn_r": 1.5
+        "horn_r": 1.5,
+        "feet": "hoof"
       },
       "active": "day"
     },
@@ -1341,7 +1349,8 @@
         "ears": 0.85,
         "horn_style": "curl",
         "horn_len": 0.6,
-        "horn_r": 1.1
+        "horn_r": 1.1,
+        "feet": "hoof"
       },
       "active": "day"
     },
@@ -1482,7 +1491,8 @@
         "tail": 1.3,
         "tail_r": 0.5,
         "leg_r": 1.2,
-        "ears": 0.6
+        "ears": 0.6,
+        "claws": 1.3
       },
       "active": "any"
     },
@@ -1553,7 +1563,8 @@
         "leg_r": 1.65,
         "ears": 1.1,
         "horn_len": 1.6,
-        "horn_r": 1.4
+        "horn_r": 1.4,
+        "feet": "pad"
       },
       "active": "any"
     },
@@ -1679,7 +1690,8 @@
         "arm_r": 1.9,
         "arm_len": 1.4,
         "horn_style": "hooks",
-        "horn_len": 0.7
+        "horn_len": 0.7,
+        "claws": 1.3
       },
       "active": "day"
     },
@@ -1805,7 +1817,8 @@
         "arm_len": 1.2,
         "horn_style": "bull",
         "horn_len": 1.1,
-        "horn_r": 1.4
+        "horn_r": 1.4,
+        "claws": 1.3
       },
       "active": "day"
     },
@@ -1877,7 +1890,8 @@
         "ears": 0.6,
         "horn_style": "bull",
         "horn_len": 1.0,
-        "horn_r": 1.3
+        "horn_r": 1.3,
+        "feet": "hoof"
       },
       "active": "day"
     },
@@ -2068,7 +2082,8 @@
         "snout_r": 1.35,
         "tail": 0.0,
         "leg_r": 1.1,
-        "stance": 1.3
+        "stance": 1.3,
+        "feet": "pad"
       },
       "active": "day"
     },
@@ -2135,7 +2150,8 @@
         "tail_r": 1.25,
         "leg_r": 0.85,
         "legs": 1.15,
-        "ears": 1.0
+        "ears": 1.0,
+        "claws": 1.1
       },
       "note": "They follow the herds between districts and belong to none.",
       "active": "night"
@@ -2204,7 +2220,8 @@
         "tail": 0.12,
         "leg_r": 1.6,
         "legs": 0.95,
-        "ears": 0.55
+        "ears": 0.55,
+        "claws": 1.5
       },
       "note": "It owns whatever ridge it is standing on.",
       "active": "any"
@@ -2276,7 +2293,8 @@
         "ears": 0.9,
         "antler_len": 1.5,
         "antler_tines": 4,
-        "horn_r": 1.2
+        "horn_r": 1.2,
+        "feet": "hoof"
       },
       "note": "The oldest bulls remember the roads before the districts.",
       "active": "day"
@@ -2419,7 +2437,8 @@
         "tail_r": 0.8,
         "leg_r": 1.15,
         "legs": 1.15,
-        "ears": 1.2
+        "ears": 1.2,
+        "claws": 1.3
       },
       "note": "You see the ear tufts last.",
       "active": "night"
@@ -2558,7 +2577,8 @@
         "legs": 1.0,
         "wings": 1.15,
         "horn_style": "sweep",
-        "horn_len": 0.9
+        "horn_len": 0.9,
+        "feet": "talon"
       },
       "note": "Older than the Accord, and unimpressed by it.",
       "active": "any"
@@ -2626,7 +2646,8 @@
         "legs": 0.95,
         "wing_arms": 1.1,
         "horn_style": "sweep",
-        "horn_len": 0.7
+        "horn_len": 0.7,
+        "feet": "talon"
       },
       "note": "It nests on the ruins of the old roads.",
       "active": "day"
@@ -2695,7 +2716,8 @@
         "leg_r": 0.75,
         "legs": 0.6,
         "stance": 1.5,
-        "gliders": 1.0
+        "gliders": 1.0,
+        "feet": "talon"
       },
       "note": "Plated in what it eats; it eats rivets.",
       "active": "day"
@@ -2763,7 +2785,8 @@
         "tail_r": 1.5,
         "leg_r": 1.0,
         "legs": 0.42,
-        "stance": 1.45
+        "stance": 1.45,
+        "feet": "talon"
       },
       "note": "If its back is open, it is awake.",
       "active": "night"
@@ -2830,7 +2853,8 @@
         "leg_r": 1.05,
         "legs": 1.1,
         "arm_r": 0.7,
-        "arm_len": 0.7
+        "arm_len": 0.7,
+        "feet": "talon"
       },
       "note": "It hunts in pairs and keeps the promise of the pair.",
       "active": "day"
@@ -2898,7 +2922,8 @@
         "tail_r": 1.0,
         "leg_r": 0.9,
         "legs": 0.55,
-        "stance": 1.45
+        "stance": 1.45,
+        "feet": "talon"
       },
       "note": "Lightning finds the fork of its tail, and it lets it.",
       "active": "any"
@@ -3040,7 +3065,8 @@
         "legs": 0.8,
         "arm_r": 2.0,
         "arm_len": 1.7,
-        "hands": 0.9
+        "hands": 0.9,
+        "claws": 1.4
       },
       "note": "It sleeps as a rock. The moss gives it away.",
       "active": "any"
@@ -3111,7 +3137,8 @@
         "arm_r": 0.75,
         "arm_len": 1.5,
         "arm_raise": 0.35,
-        "hands": 1.3
+        "hands": 1.3,
+        "claws": 1.5
       },
       "note": "Not dead. Forgotten so completely that the shape is all that is left.",
       "active": "night"
@@ -3399,7 +3426,8 @@
         "tail": 0.0,
         "leg_r": 1.2,
         "legs": 0.55,
-        "arms": 0.0
+        "arms": 0.0,
+        "feet": "none"
       },
       "note": "It walks to where it will be needed and waits.",
       "active": "any"
@@ -3469,7 +3497,9 @@
         "arm_r": 1.3,
         "arm_len": 1.9,
         "hands": 0.8,
-        "crown": 1.8
+        "crown": 1.8,
+        "feet": "none",
+        "blunt_hands": true
       },
       "note": "It stands over a sleeping herd until the frost is gone.",
       "active": "day"
@@ -3542,7 +3572,8 @@
         "leg_r": 1.3,
         "legs": 0.55,
         "arms": 0.0,
-        "glass_color": "#d9b8ff"
+        "glass_color": "#d9b8ff",
+        "feet": "none"
       },
       "note": "It opens to the moon. Do not be the moon.",
       "active": "night"
@@ -3964,7 +3995,9 @@
         "translucent": 0.45,
         "orbit": 24,
         "orbit_r": 0.75,
-        "orbit_h": 1.6
+        "orbit_h": 1.6,
+        "feet": "pad",
+        "blunt_hands": true
       },
       "note": "Where it walked, the grass is greener the next day."
     },
@@ -4034,7 +4067,9 @@
         "hover": 1.0,
         "orbit": 22,
         "orbit_r": 0.9,
-        "orbit_h": 1.3
+        "orbit_h": 1.3,
+        "feet": "pad",
+        "blunt_hands": true
       },
       "note": "You hear it first: like a breath held too long."
     },
@@ -4153,7 +4188,8 @@
       "shape": {
         "_reads": "slime",
         "girth": 1.0,
-        "translucent": 0.35
+        "translucent": 0.35,
+        "feet": "pad"
       },
       "note": "It is happiest in a warm hand."
     },
@@ -4227,7 +4263,8 @@
         "legs": 1.1,
         "ears": 0.6,
         "horn_style": "up",
-        "horn_len": 0.55
+        "horn_len": 0.55,
+        "feet": "hoof"
       },
       "note": "Surveyors trust its dewlap over their own levels."
     },
@@ -4298,7 +4335,8 @@
         "ears": 0.75,
         "horn_style": "hooks",
         "horn_len": 1.1,
-        "horn_r": 1.1
+        "horn_r": 1.1,
+        "feet": "hoof"
       },
       "note": "It will hang from a beam by its horns to sleep."
     },
@@ -4370,7 +4408,8 @@
         "ears": 0.9,
         "antler_len": 1.8,
         "antler_tines": 2,
-        "horn_r": 1.5
+        "horn_r": 1.5,
+        "feet": "hoof"
       },
       "note": "Voters touch its antler before a vote; it does not mind."
     },
@@ -4438,7 +4477,8 @@
         "tail": 0.1,
         "leg_r": 1.55,
         "legs": 1.15,
-        "ears": 0.6
+        "ears": 0.6,
+        "claws": 1.2
       },
       "note": "Shepherds sleep under it in storms."
     },
@@ -4788,7 +4828,8 @@
         "tail_r": 1.2,
         "leg_r": 0.85,
         "legs": 0.45,
-        "stance": 1.5
+        "stance": 1.5,
+        "feet": "pad"
       },
       "note": "Clerks polish the court steps around it rather than move it."
     },
@@ -4986,7 +5027,8 @@
         "tail_r": 1.1,
         "leg_r": 0.85,
         "legs": 0.45,
-        "stance": 1.5
+        "stance": 1.5,
+        "feet": "pad"
       },
       "note": "The choir keeps one in every drum to keep the skin taut."
     },
@@ -5437,7 +5479,9 @@
         "legs": 1.3,
         "arm_r": 0.7,
         "arm_len": 0.35,
-        "hands": 0.6
+        "hands": 0.6,
+        "feet": "talon",
+        "blunt_hands": true
       },
       "note": "It sits on any egg it finds, even stones."
     },
