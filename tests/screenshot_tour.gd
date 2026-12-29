@@ -594,7 +594,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			["plants", ["bloomshroom", "archroot", "glassbloom", "loam_roller", "wax_bee", "shardweaver"], 10.0],
 			["elementals", ["shard_golem", "cinderling", "rainwalker", "galeling", "sky_eel", "yolkling"], 10.0],
 			["hoofs", ["plumb_ox", "hook_goat", "forkhorn_elk", "shelter_bear", "scarline_boar", "choir_wolf", "tally_badger"]],
-			["small", ["stilt_owl", "marble_newt", "gill_otter", "knot_python", "kiln_newt", "bellthroat_vulture", "vote_crow"], 7.0]]:
+			["small", ["stilt_owl", "marble_newt", "gill_otter", "knot_python", "kiln_newt", "bellthroat_vulture", "vote_crow"], 7.0],
+			["last", ["halfmask_fox", "gapshell_snail", "market_cat", "bell_hare", "brood_moa", "quilt_pangolin"], 8.0]]:
 		if not only.split(",").has(mg[0]):
 			continue
 		var mc: Vector3 = Vector3(-14, 0, 112)

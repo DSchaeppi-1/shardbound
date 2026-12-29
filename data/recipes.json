@@ -316,6 +316,16 @@
         "wood": 10
       },
       "level": 17
+    },
+    {
+      "out": "saddle_brood_moa",
+      "count": 1,
+      "needs": {
+        "hide": 18,
+        "fiber": 18,
+        "feather": 8
+      },
+      "level": 10
     }
   ]
 }

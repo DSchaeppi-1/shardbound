@@ -453,7 +453,7 @@ func _build_quad() -> void:
 	_eye(head, Vector3(-0.17 * hs, 0.1 * hs, 0.2 * hs), 0.075 * hs)
 	if _sh("ears", 0.0) > 0.0:
 		var es := _sh("ears", 0.0)
-		for sx in [-1.0, 1.0]:
+		for sx in ([1.0] if shape.get("one_ear", false) else [-1.0, 1.0]):   # Veilmind: one piece missing
 			var ear := _part(_capsule(0.06 * hs * es, 0.26 * hs * es), _mat, Vector3(sx * 0.2 * hs, 0.24 * hs, -0.04 * hs), head)
 			ear.rotation = Vector3(-0.3, 0, -sx * 0.6)
 			ear.scale = Vector3(1.0, 1.0, 0.45)
@@ -1326,6 +1326,41 @@ func add_extras(list: Array) -> int:
 						var ga2 := -PI * 0.5 + PI * float(i) / 9.0
 						var fr := _part(_capsule(0.03 * _hs, 0.3 * _hs), _accent, Vector3(cos(ga2) * 0.26 * _hs, sin(ga2) * 0.2 * _hs + 0.04, -0.12 * _hs), head)
 						fr.rotation = Vector3(-0.9, 0, -cos(ga2) * 0.9)
+			"half_mask":   # M21: a dark patch over exactly half the face (Halfmask Fox)
+				if head:
+					var hm := StandardMaterial3D.new()
+					hm.albedo_color = Color(0.08, 0.07, 0.07)
+					hm.roughness = 0.8
+					var mk := _part(_sphere(0.3 * _hs), hm, Vector3(-0.06 * _hs, 0.04 * _hs, 0.07 * _hs), head)
+					mk.scale = Vector3(0.55, 0.82, 0.95)
+			"snail_shell":   # M21: a spiral shell with one clean piece missing (Gapshell Snail)
+				var sy: float = torso.position.y if torso else 0.4
+				var gap := int(_sh("shell_gap", 5.0))
+				for i in 14:
+					if i == gap:
+						continue
+					var t := float(i) / 13.0
+					var ang := t * TAU * 1.6
+					var rr := lerpf(0.55, 0.08, t)
+					var sc2 := _part(_sphere(lerpf(0.36, 0.08, t)), _accent, Vector3(0.0, sy + 0.55 + sin(ang) * rr, -0.1 + cos(ang) * rr))
+					sc2.scale = Vector3(1.4 - t * 0.6, 1.0, 1.0)
+			"eye_stalks":   # M21: two stalks with eyes on the ends (snails)
+				if head:
+					for sx in [-1.0, 1.0]:
+						var stalk := _part(_capsule(0.035 * _hs, 0.4 * _hs), _mat, Vector3(sx * 0.1 * _hs, 0.3 * _hs, 0.05 * _hs), head)
+						stalk.rotation = Vector3(-0.35, 0, -sx * 0.25)
+						_eye(stalk, Vector3(0, 0.22 * _hs, 0), 0.06 * _hs)
+			"quilt_scales":   # M21: rows of soft quilted plates over the back (Quilt Pangolin)
+				var qy: float = torso.position.y if torso else 1.0
+				var qg := _sh("girth")
+				var ql := _sh("len")
+				for row in 6:
+					for k in 5:
+						var qa := -1.1 + 2.2 * float(k) / 4.0
+						var qp := BoxMesh.new()
+						qp.size = Vector3(0.24, 0.06, 0.24) * qg
+						var qm := _part(qp, _accent, Vector3(sin(qa) * 0.42 * qg, qy + cos(qa) * 0.38 * qg, (0.55 - row * 0.22) * ql))
+						qm.rotation = Vector3(0.25, 0, -qa)
 			"spine_dome":   # M21: a hedgehog's dome of spines over the back
 				var dy: float = torso.position.y if torso else 1.0
 				var rng := RandomNumberGenerator.new()
