@@ -12,6 +12,7 @@ extends "res://scripts/world/architecture.gd"
 ## Trees and rocks stay off the plots and footpaths (see blocks). A plot where a
 ## player already had a base stays empty (see claimed).
 
+const Civic := preload("res://scripts/world/civic.gd")
 const CELL := 2.0
 const PATH_CLEAR := 1.5
 const LIP := 0.35                # the front wall sits this far inside the lot
@@ -45,6 +46,10 @@ static func _index() -> void:
 			_plots.append(p)
 
 
+	for p: Dictionary in Civic.plots():      # temples, halls and squares, the cities' too
+		_mark((p["rect"] as Rect2).grow(1.0), 1)
+
+
 static func _mark(r: Rect2, what: int) -> void:
 	for x in range(floori(r.position.x / CELL), floori(r.end.x / CELL) + 1):
 		for z in range(floori(r.position.y / CELL), floori(r.end.y / CELL) + 1):
@@ -75,6 +80,11 @@ static func step_out(at: Vector3) -> Vector3:
 			var out: Vector3 = Vector3(p["x"], 0, p["z"]) + facing(p) * ((p["w"] if absf(p["x"]) > absf(p["z"]) else p["d"]) * 0.5 + 2.0)
 			out.y = GameData.height(out.x, out.z) + 0.6
 			return out
+	for p: Dictionary in Civic.plots():
+		if p["id"] == "hall" and (p["rect"] as Rect2).grow(-2.0).has_point(Vector2(at.x, at.z)) and not claimed(p) and at.y < GameData.height(at.x, at.z) + 4.0:
+			var o := Vector3(p["x"], 0, p["z"]) + Civic.front(p) * 11.5
+			o.y = GameData.height(o.x, o.z) + 0.6
+			return o
 	return at
 
 

@@ -1201,6 +1201,32 @@ var note_text: RichTextLabel = null
 
 
 ## Reading page for one explorer note (or "closing"). *Stars* in the data are italics.
+## A temple window or a notice board: its picture and what it says.
+func open_reading(title: String, text: String, pic := "") -> void:
+	_panel_mode = "reading"
+	panel.visible = true
+	panel.move_to_front()
+	Sound.play("ui_open", null, 1.0, -6.0)
+	_set_mouse(false)
+	_clear_panel(title)
+	(panel_body.get_parent() as ScrollContainer).scroll_vertical = 0
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 22)
+	panel_body.add_child(row)
+	if pic != "":
+		var r := TextureRect.new()
+		r.texture = load(pic)
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		r.custom_minimum_size = Vector2(220, 440)
+		row.add_child(r)
+	var l := _label(text, 18, Color(0.93, 0.9, 0.82))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2(340 if pic != "" else 580, 0)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(l)
+
+
 func show_note(id: String) -> void:
 	var n := GameData.explorer_note(id)
 	if n.is_empty() or (id == "closing" and not GameState.all_notes_read()):

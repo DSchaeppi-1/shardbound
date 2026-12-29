@@ -37,6 +37,7 @@ var _tex_mats: Dictionary = {}
 
 const HarvestableScript := preload("res://scripts/world/harvestable.gd")
 const DistrictProps := preload("res://scripts/world/district_props.gd")
+const Civic := preload("res://scripts/world/civic.gd")
 const Village := preload("res://scripts/world/village.gd")
 const GroundPlants := preload("res://scripts/world/ground_plants.gd")
 var props_placed := 0
@@ -628,6 +629,8 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 		return
 	var g := GameData.guild_at(center.x, center.z)
 	if g.is_empty():
+		village().build_chunk(root, CHUNK)       # a town may reach into the Plaza's chunks
+		civic().build_chunk(root, CHUNK)
 		_scatter_plaza(root, rng)
 		return
 	var biome: String = g["biome"]
@@ -642,12 +645,15 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 		rng.state = int(root.get_meta("rng_state", rng.state))
 	elif biome == "city":
 		_city_block(root, key, rng, g, blocked)
+		village().build_chunk(root, CHUNK)
+		civic().build_chunk(root, CHUNK, blocked)
 		if phase == "city":
 			root.set_meta("blocked", blocked)
 			root.set_meta("rng_state", rng.state)
 			return
 	if biome != "city":
 		village().build_chunk(root, CHUNK)
+		civic().build_chunk(root, CHUNK, blocked)
 	for site: Vector3 in ExplorerNote.sites():
 		if chunk_of(site) == key:
 			blocked.append(Rect2(site.x, site.z, 0, 0).grow(ExplorerNote.CLEAR))
@@ -990,7 +996,14 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 
 
 var _arch: RefCounted = null
+var _civic: RefCounted = null
 var _village: RefCounted = null
+
+
+func civic() -> RefCounted:
+	if _civic == null:
+		_civic = Civic.new(self)
+	return _civic
 
 
 ## Guild building styles, created on first use.
@@ -1003,7 +1016,7 @@ func village() -> RefCounted:
 ## After a save or a host's world put its bases down: take away the planned
 ## buildings that stood in for them before they arrived.
 func clear_claimed_plots() -> void:
-	for p: Dictionary in Village.plots():
+	for p: Dictionary in Village.plots() + Civic.plots():
 		var key := chunk_of(Vector3(p["x"], 0, p["z"]))
 		if _chunks.has(key) and Village.claimed(p):
 			var old: Node3D = _chunks[key]
@@ -1040,6 +1053,9 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			if rng.randf() < 0.08:
 				floors = rng.randi_range(10, 18)   # landmark spire
 			if GameData.arena_at(cx, cz, maxf(w, d) * 0.75 + 2.0) >= 0:
+				continue
+			if Civic.clears(cx, cz, w, d):        # a temple, hall or square stands here instead
+				rng.randi(); rng.randf(); rng.randi()
 				continue
 			var hgt := floors * 3.5
 			var gy := minf(minf(GameData.height(cx - w / 2, cz - d / 2), GameData.height(cx + w / 2, cz + d / 2)),

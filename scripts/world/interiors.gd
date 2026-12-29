@@ -8,6 +8,7 @@ extends Node3D
 
 const Kit := preload("res://scripts/world/furniture.gd")
 const Style := preload("res://scripts/world/guild_style.gd")
+const Civic := preload("res://scripts/world/civic.gd")
 const Village := preload("res://scripts/world/village.gd")
 
 const DEPTH := -300.0
@@ -49,6 +50,11 @@ class Door extends Node3D:
 func _ready() -> void:
 	add_to_group("interiors")
 	towns = GameData._load("rooms.json").get("towns", {})
+	for p: Dictionary in Civic.plots():
+		if p["id"] == "hall" and towns.has(p["guild"]):      # the halls of government open too
+			var f := Civic.front(p)
+			towns[p["guild"]]["civic_hall"] = {"name": p["name"], "type": "public", "kind": "office", "means": 2, "sign": "", "x": p["x"], "z": p["z"], "w": 14.0, "d": 10.0,
+				"door": [p["x"] + f.x * 2.5, p["z"] + f.z * 2.5], "front": [int(f.x), int(f.z)], "live": [], "plot": p}
 	for gid: String in towns:
 		for id: String in towns[gid]:
 			towns[gid][id]["guild"] = gid
@@ -71,7 +77,9 @@ func _ready() -> void:
 ## The door as it stands: planned houses only where one was built.
 func open_to(r: Dictionary) -> bool:
 	if CITIES.has(r["guild"]):
-		return true
+		return not (r.has("plot") and Village.claimed(r["plot"]))
+	if r.has("plot"):
+		return not Village.claimed(r["plot"])
 	for p: Dictionary in Village.plots():
 		if p["guild"] == r["guild"] and p["id"] == r["id"]:
 			return not Village.claimed(p)
@@ -81,6 +89,8 @@ func open_to(r: Dictionary) -> bool:
 static func door_at(r: Dictionary) -> Vector3:
 	var x: float = r["door"][0] + r["front"][0] * 0.5
 	var z: float = r["door"][1] + r["front"][1] * 0.5
+	if r.has("plot"):
+		return Vector3(x, Civic.floor_of(r["plot"]), z)
 	return Vector3(x, GameData.height(x, z), z)
 
 
@@ -117,7 +127,7 @@ func _process(dt: float) -> void:
 			elif _signs.has(k) and d > SIGN_RANGE + 15.0:
 				_signs[k].queue_free()
 				_signs.erase(k)
-			if d < best and _signs.has(k) and not player.in_undercroft and absf(at.y - GameData.height(at.x, at.z)) < 3.0:
+			if d < best and _signs.has(k) and not player.in_undercroft and absf(at.y - door_at(r).y) < 3.0:
 				best = d
 				_door.global_position = door_at(r) + Vector3.UP
 				_door.label = "Enter " + str(r["name"])
@@ -138,6 +148,8 @@ static var _icon_mat: Array = []
 func _sign(r: Dictionary) -> Node3D:
 	var st := Style.of(r["guild"])
 	var n := Node3D.new()
+	if r.has("plot"):
+		return n                             # its name is over the porch
 	var f := Vector3(r["front"][0], 0, r["front"][1])
 	var side := f.cross(Vector3.UP)
 	var shop: bool = r["type"] != "home"
@@ -362,7 +374,7 @@ func build(r: Dictionary) -> void:
 	if home and r["live"].size() > 4:
 		w = maxf(w, 9.4)
 		d = maxf(d, 9.4)
-	if r["kind"] == "council":
+	if r["kind"] in ["council", "office"]:
 		w = maxf(w, 13.0)
 		d = maxf(d, 13.0)
 	var h: float = [3.3, 3.7, 4.3][means]
@@ -370,6 +382,7 @@ func build(r: Dictionary) -> void:
 	match str(r["kind"]):
 		"home": _home(st, r, w, d)
 		"council": _council(st, r, w, d, h)
+		"office": _office(st, r, w, d, h)
 		"school": _school(st, r, w, d)
 		"cook": _cook(st, r, w, d)
 		"inn": _inn(st, r, w, d)
@@ -1065,3 +1078,72 @@ static func glass_mat(guild: String, n: int) -> StandardMaterial3D:
 		m.cull_mode = BaseMaterial3D.CULL_DISABLED
 		_glass[k] = m
 	return _glass[k]
+
+
+## A hall of government: a long counter with three clerks' windows, desks
+## behind it, files to the ceiling, and benches for everyone who is waiting.
+func _office(st: Dictionary, r: Dictionary, w: float, d: float, h: float) -> void:
+	var hd := d * 0.5
+	var hw := w * 0.5
+	kit.box("wood", st["wood"], Vector3(w - 3.0, 1.05, 0.5), Vector3(-1.2, 0.525, 0.6))
+	kit.box("wood", (st["trim"] as Color), Vector3(w - 2.8, 0.08, 0.72), Vector3(-1.2, 1.09, 0.6))
+	kit.solid(Vector3(w - 3.0, 1.1, 0.6), Vector3(-1.2, 0.55, 0.6))
+	for i in 3:
+		var x := -4.6 + i * 3.4
+		for s: float in [-1.35, 1.35]:
+			kit.box("wood", st["trim"], Vector3(0.1, 1.5, 0.1), Vector3(x + s, 1.85, 0.6))
+		kit.box("wood", st["trim"], Vector3(2.8, 0.42, 0.12), Vector3(x, 2.75, 0.6))
+		for k in 6:                              # brass bars, with a gap to pass papers under
+			kit.rod("metal", st["metal"], 0.016, 1.1, Vector3(x - 1.1 + k * 0.44, 2.0, 0.6))
+		kit.box("plain", Kit.PALE, Vector3(0.34, 0.015, 0.44), Vector3(x - 0.3, 1.14, 0.62), Vector3(0, 0.2, 0))
+		kit.rod("metal", st["metal"], 0.05, 0.05, Vector3(x + 0.4, 1.15, 0.7))
+		kit.turned("bell", "metal", st["metal"], 0.13, 0.1, Vector3(x + 0.7, 1.13, 0.72))
+		var l := Label3D.new()
+		l.text = ["Complaints", "Permits", "Names and births"][i]
+		l.font_size = 64
+		l.pixel_size = 0.0035
+		l.outline_size = 0
+		l.modulate = st["linen"] if (st["trim"] as Color).get_luminance() < 0.5 else Color(0.12, 0.1, 0.1)
+		l.position = Vector3(x, 2.75, 0.67)
+		room.add_child(l)
+		kit.seat("stand", Vector3(x, 0, -0.2), 0.0)
+		kit.place(Vector3(x, 0, -2.5), 0.0, func() -> void:      # a clerk's desk, buried
+			kit.box("wood", (st["wood"] as Color) * 1.15, Vector3(1.9, 0.07, 0.95), Vector3(0, 0.76, 0))
+			for s: float in [-0.75, 0.75]:
+				kit.box("wood", st["wood"], Vector3(0.36, 0.74, 0.85), Vector3(s, 0.37, 0))
+			kit.solid(Vector3(1.9, 0.8, 0.95), Vector3(0, 0.4, 0))
+			for q in 4:
+				for z in 3 + int(kit.rng.randi() % 7):
+					kit.box("plain", Kit.PALE * kit.rng.randf_range(0.86, 1.02), Vector3(0.25, 0.03, 0.34), Vector3(-0.7 + q * 0.38, 0.81 + z * 0.031, -0.2 + 0.1 * (q % 2)), Vector3(0, kit.rng.randf_range(-0.2, 0.2), 0))
+			kit.candlestick(Vector3(0.78, 0.8, 0.1), st["metal"])
+			kit.place(Vector3(0, 0, -0.85), PI, kit.chair.bind(st, 1))
+			kit.seat("sit", Vector3(0, 0, -0.85), 0.0))
+	for i in 4:
+		kit.place(Vector3(-4.6 + i * 3.05, 0, -hd + 0.25), 0.0, kit.shelves.bind(st, 2.6, minf(h - 0.6, 3.4), "files"))
+	for s: float in [-1.0, 1.0]:
+		for z in 2:
+			kit.place(Vector3(s * 3.4, 0, 3.0 + z * 1.5), 0.0, kit.bench.bind(st, 3.2, true))
+	kit.place(Vector3(0, 0, 4.0), 0.0, kit.rug.bind(st, 1.8, 4.6))
+	var glass := MeshInstance3D.new()
+	glass.mesh = Kit.mesh("plane")
+	glass.material_override = glass_mat(str(r["guild"]), 3)
+	glass.scale = Vector3(1.6, 3.2, 1)
+	glass.position = Vector3(hw - 0.03, 2.2, 3.4)
+	glass.rotation.y = -PI * 0.5
+	room.add_child(glass)
+	for x: float in [-3.4, 3.4]:
+		kit.place(Vector3(x, h - 0.1, 2.6), 0.0, kit.hanging_lamp.bind(st, 0.9, true))
+	kit.light((st["glow"] as Color).lerp(Color(1, 0.9, 0.75), 0.6), 1.8, 8.0, Vector3(0, 2.8, -2.2))
+	kit.place(Vector3(hw - 0.7, 0, 0.4), 0.0, kit.plant)
+	# somebody's number came up long ago
+	kit.box("wood", st["wood"], Vector3(1.4, 0.75, 0.07), Vector3(4.9, 2.6, 0.6))
+	for x: float in [4.4, 5.4]:
+		kit.between("metal", Kit.IRON, Vector3(x, 2.9, 0.6), Vector3(x, h, 0.6), 0.012)
+	var num := Label3D.new()
+	num.text = "Now serving\n9"
+	num.font_size = 56
+	num.pixel_size = 0.0034
+	num.outline_size = 0
+	num.modulate = Color(1.0, 0.86, 0.5)
+	num.position = Vector3(4.9, 2.6, 0.65)
+	room.add_child(num)

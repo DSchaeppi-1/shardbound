@@ -7,6 +7,7 @@ extends Node3D
 
 const DAY_LENGTH := 2880.0   # real seconds per full day (48 min: one game hour = 2 min; NPC routines are timed to this)
 
+const Civic := preload("res://scripts/world/civic.gd")
 const Village := preload("res://scripts/world/village.gd")
 var env: Environment
 var sky_mat: ShaderMaterial
@@ -527,6 +528,7 @@ func _update_sun() -> void:
 		sky_mat.set_shader_parameter("moon", moon)
 		sky_mat.set_shader_parameter("moon_phase", moon_phase())
 	_night_lights(1.0 - day)
+	Civic.set_day(day)
 	if streamer and streamer.get("_shaft_mat"):
 		var sm: ShaderMaterial = streamer._shaft_mat
 		sm.set_shader_parameter("sun_dir", -sun.global_transform.basis.z)
