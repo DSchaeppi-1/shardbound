@@ -68,10 +68,12 @@ func run(m: Node) -> void:
 		var ref: Array = hv.visual_refs[0]
 		hv.harvest(99999.0, "")
 		check(hv.visuals_hidden and ref[0] is MultiMesh, "depleted node hides its MultiMesh instance")
-	var mmi_count := 0
-	for ch in main.streamer.get_children():
-		for n in ch.get_children():
-			if n is MultiMeshInstance3D and not n.has_meta("plant_kind") and n.name != "Props": mmi_count += 1   # harvestable batches only (decoration has its own budget)
+	var batches := {}                  # only what the harvestable nodes are drawn with; buildings have their own budget
+	for n in nodes:
+		if is_instance_valid(n):
+			for r: Array in n.visual_refs:
+				batches[r[0]] = true
+	var mmi_count := batches.size()
 	check(mmi_count > 0 and mmi_count < nodes.size() / 2, "scatter batched: %d MultiMesh draws for %d nodes" % [mmi_count, nodes.size()])
 
 	# Crafting
@@ -1051,13 +1053,13 @@ func run(m: Node) -> void:
 
 	# Thornwild's planned town (data/villages.json): grown homes, shops and yards
 	var vil := _village_survey()
-	check(vil["houses"] == 30 and vil["yards"] == 6, "Thornwild and Rotbloom grow 30 homes and shops and 6 yards (worst chunk %.1f ms)" % vil["ms"])
+	check(vil["houses"] == 81 and vil["yards"] == 10, "the five planned towns have 81 homes and shops and 10 yards: %d, %d (worst chunk %.1f ms)" % [vil["houses"], vil["yards"], vil["ms"]])
 	check(vil["inside"], "planned buildings stay inside their plots")
 	check(vil["wild"] == 0, "no tree or rock grows on a plot or a footpath (%d)" % vil["wild"])
 	var gill: GDScript = load("res://scripts/world/village_gill.gd")
 	var tip: Vector3 = gill.lean_at(108.6, -112.6) * Vector3.UP
 	check(Vector2(tip.x, tip.z).normalized().dot(Vector2(-108.6, 112.6).normalized()) > 0.9999, "Rotbloom's burial rings lean at the fountain")
-	check(vil["doors"] == 30, "every door in the planned towns opens above ground, onto clear ground (%d)" % vil["doors"])
+	check(vil["doors"] == 81, "every door in the planned towns opens above ground, onto clear ground (%d)" % vil["doors"])
 	var rms := await _rooms_survey(p)
 	check(rms["rooms"] == 176 and rms["shops"] == 71 and rms["homes"] == 58, "every named door has a room behind it: %d shops, %d homes, %d in all" % [rms["shops"], rms["homes"], rms["rooms"]])
 	check(rms["beds"] == "", "everybody has a bed at home (short: %s)" % rms["beds"])

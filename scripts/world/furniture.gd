@@ -162,6 +162,14 @@ static func mesh(id: String) -> Mesh:
 			c.radial_segments = 14
 			c.rings = 1
 			m = c
+		"round":                              # a rod seen close to
+			var c := CylinderMesh.new()
+			c.top_radius = 0.5
+			c.bottom_radius = 0.5
+			c.height = 1.0
+			c.radial_segments = 28
+			c.rings = 1
+			m = c
 		"cone":
 			var c := CylinderMesh.new()
 			c.top_radius = 0.0

@@ -7,7 +7,8 @@ extends "res://scripts/world/architecture.gd"
 ## a hide flap for a door between two horns. Each trade shows on its own shell.
 ##
 ## Other guilds' styles extend this file and replace _grow, _pieces, _mat and
-## _mesh: "gill" (Rotbloom Circle) is in village_gill.gd.
+## _mesh: "gill" (Rotbloom Circle) is in village_gill.gd; the camps of the
+## Cinderhorde, Stormroot and the Wardens are in village_camp.gd.
 ##
 ## Trees and rocks stay off the plots and footpaths (see blocks). A plot where a
 ## player already had a base stays empty (see claimed).
@@ -118,7 +119,7 @@ func _builder(style: String) -> RefCounted:
 	if style == "jaw":
 		return self
 	if not _styles.has(style):
-		_styles[style] = load("res://scripts/world/village_%s.gd" % style).new(_streamer)
+		_styles[style] = load("res://scripts/world/village_%s.gd" % ("camp" if style in ["mouth", "fork", "bow"] else style)).new(_streamer)
 	return _styles[style]
 
 
