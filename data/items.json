@@ -278,6 +278,18 @@
       "type": "saddle",
       "species": "highland_elk",
       "weight": 7.8
+    },
+    "saddle_heath_drake": {
+      "name": "Heath Drake Saddle",
+      "type": "saddle",
+      "species": "heath_drake",
+      "weight": 12.0
+    },
+    "saddle_thorn_raptor": {
+      "name": "Thorn Raptor Saddle",
+      "type": "saddle",
+      "species": "thorn_raptor",
+      "weight": 6.0
     }
   }
 }

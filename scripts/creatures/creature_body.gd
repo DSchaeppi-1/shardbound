@@ -39,6 +39,7 @@ func _sh(k: String, d: float = 1.0) -> float:
 
 
 var _hs := 1.0             # head scale the builder used (horns / tusks size from it)
+var wing_rest := -0.35     # wing angle on the ground (dragons hold theirs half raised)
 var _snout_front := 0.45   # head-local z of the snout tip (at _hs = 1)
 
 
@@ -61,7 +62,7 @@ func setup(kind: String, color: Color, accent: Color, size: float) -> void:
 		"insect": _build_insect()
 		"serpent": _build_serpent()
 		_: _build_quad()
-	if _leg_lift > 0.0:
+	if _leg_lift != 0.0:   # longer legs lift the body, shorter ones lower it (feet stay on the ground)
 		# Longer legs: lift everything that isn't a leg so the feet stay on the ground.
 		for ch in get_children():
 			if ch is Node3D and not legs.has(ch):
@@ -170,13 +171,15 @@ func _sphere(r: float) -> SphereMesh:
 ## rest_len is the full hip-to-sole length; _plant_feet stretches the hip pivot.
 var leg_mult := 1.0       # M19: species leg_scale (long wading / spider legs); set before setup()
 var _leg_lift := 0.0
+var _leg_lift_set := false
 
 
 func _leg(pos: Vector3, length: float, r: float) -> Node3D:
 	var lm := leg_mult * _sh("legs")
 	if lm != 1.0:
 		var lift := length * (lm - 1.0)
-		_leg_lift = maxf(_leg_lift, lift)
+		_leg_lift = lift if not _leg_lift_set else maxf(_leg_lift, lift)
+		_leg_lift_set = true
 		pos.y += lift
 		length *= lm
 	var pivot := Node3D.new()
@@ -457,6 +460,12 @@ func _build_quad() -> void:
 	for x in [-lx, lx]:
 		for z in [lz, -lz]:
 			_leg(Vector3(x, 0.85 + lift, z), 0.85 + lift, lr)
+	if _sh("wings", 0.0) > 0.0:                        # dragons: wings at the shoulders
+		wing_rest = 0.55
+		for side in [-1.0, 1.0]:
+			_wing(side, Vector3(side * 0.32 * gr, by + 0.36 * gr, 0.32 * ln), _sh("wings", 0.0) * 1.6)
+	if _sh("gliders", 0.0) > 0.0:
+		_gliders(by + 0.05, ln, gr)
 
 
 ## M19: legless serpent / eel - a low body, a long segmented tail that the
@@ -523,6 +532,11 @@ func _build_biped() -> void:
 		_leg(Vector3(x, 1.1, 0.0), 1.1, 0.14 * _sh("leg_r"))
 	var ar := 0.07 * _sh("arm_r")
 	var al := 0.5 * _sh("arm_len")
+	if _sh("wing_arms", 0.0) > 0.0:                    # wyverns: the wings are the arms
+		wing_rest = 0.35
+		for sx in [-1.0, 1.0]:
+			_wing(sx, top + Vector3(sx * shoulder_r, 0.0, 0.0), _sh("wing_arms", 0.0) * 1.7)
+		return
 	# Arms hang from the shoulders, hands slightly forward.
 	for sx in [-1.0, 1.0]:
 		var sh := top + Vector3(sx * (shoulder_r + ar * 0.4), -0.05, 0.05)
@@ -544,32 +558,49 @@ func _build_flyer() -> void:
 	beak.size = Vector3(0.15, 0.35, 0.15)
 	_part(beak, _accent, Vector3(0, -0.05, 0.3), head).rotation.x = PI / 2
 	for side in [-1.0, 1.0]:
-		var pivot := Node3D.new()
-		pivot.position = Vector3(side * 0.3, 1.05, 0.05)
-		add_child(pivot)
-		# Two-segment wing: inner panel + outer panel on its own joint, both tapered.
-		# Bat-style wing: arm bone along the leading edge, finger struts and a
-		# translucent membrane with a scalloped trailing edge (inner + outer panel).
-		_part(_capsule(0.045, 0.9), _accent, Vector3(side * 0.42, 0.02, 0), pivot).rotation.z = PI / 2
-		_part(_wing_membrane(side, 0.84, [0.0, -0.75, -0.85, -0.7], 0.0), _membrane_material(), Vector3.ZERO, pivot)
-		var outer_j := Node3D.new()
-		outer_j.name = "Outer"
-		outer_j.position = Vector3(side * 0.84, 0, 0)
-		pivot.add_child(outer_j)
-		_part(_capsule(0.035, 0.85), _accent, Vector3(side * 0.4, 0.02, 0.03), outer_j).rotation.z = PI / 2 - side * 0.15
-		for f in 3:
-			var strut := _part(_capsule(0.018, 0.85), _accent, Vector3.ZERO, outer_j)
-			var fa := -0.35 - f * 0.42
-			strut.position = Vector3(side * cos(fa) * 0.4, 0.015, sin(fa) * 0.4)
-			strut.rotation = Vector3(0, -side * fa, PI / 2)
-		_part(_wing_membrane(side, 0.82, [-0.7, -0.62, -0.42, -0.05], 0.06), _membrane_material(), Vector3.ZERO, outer_j)
-		pivot.set_meta("outer", outer_j)
-		wings.append(pivot)
+		_wing(side, Vector3(side * 0.3, 1.05, 0.05), 1.0)
 	var tail := BoxMesh.new()
 	tail.size = Vector3(0.5, 0.04, 0.6)
 	_part(tail, _accent, Vector3(0, 0.9, -0.85))
 	for x in [-0.15, 0.15]:
 		_leg(Vector3(x, 0.6, 0.0), 0.55, 0.06)
+
+
+## One bat-style wing (arm bone along the leading edge, finger struts, a
+## translucent scalloped membrane on an inner and an outer joint) at `at`,
+## `span` x the flyer's size. Used by flyers, winged quads and wyvern arms.
+func _wing(side: float, at: Vector3, span: float) -> Node3D:
+	var pivot := Node3D.new()
+	pivot.position = at
+	pivot.scale = Vector3.ONE * span
+	add_child(pivot)
+	_part(_capsule(0.045, 0.9), _accent, Vector3(side * 0.42, 0.02, 0), pivot).rotation.z = PI / 2
+	_part(_wing_membrane(side, 0.84, [0.0, -0.75, -0.85, -0.7], 0.0), _membrane_material(), Vector3.ZERO, pivot)
+	var outer_j := Node3D.new()
+	outer_j.name = "Outer"
+	outer_j.position = Vector3(side * 0.84, 0, 0)
+	pivot.add_child(outer_j)
+	_part(_capsule(0.035, 0.85), _accent, Vector3(side * 0.4, 0.02, 0.03), outer_j).rotation.z = PI / 2 - side * 0.15
+	for f in 3:
+		var strut := _part(_capsule(0.018, 0.85), _accent, Vector3.ZERO, outer_j)
+		var fa := -0.35 - f * 0.42
+		strut.position = Vector3(side * cos(fa) * 0.4, 0.015, sin(fa) * 0.4)
+		strut.rotation = Vector3(0, -side * fa, PI / 2)
+	_part(_wing_membrane(side, 0.82, [-0.7, -0.62, -0.42, -0.05], 0.06), _membrane_material(), Vector3.ZERO, outer_j)
+	pivot.set_meta("outer", outer_j)
+	wings.append(pivot)
+	return pivot
+
+
+## M21: flat glide membranes along the ribs (kite lizards); they flap with the wings.
+func _gliders(y: float, ln: float, gr: float) -> void:
+	for side in [-1.0, 1.0]:
+		var pivot := Node3D.new()
+		pivot.position = Vector3(side * 0.4 * gr, y, 0.0)
+		add_child(pivot)
+		var m := _part(_wing_membrane(side, 0.9 * _sh("gliders", 1.0), [0.55 * ln, 0.6 * ln, 0.1, -0.55 * ln], 0.0), _membrane_material(), Vector3(0, 0, 0.45 * ln), pivot)
+		m.scale = Vector3(1.0, 1.0, 1.0)
+		wings.append(pivot)
 
 
 func _build_insect() -> void:
@@ -634,7 +665,7 @@ func animate(dt: float, speed01: float, unconscious: bool, flying: bool) -> void
 		var side := -1.0 if i == 0 else 1.0
 		var wph := _phase * (1.6 if flying else 0.4)
 		var flap := sin(wph) * (0.9 if flying else 0.1)
-		wings[i].rotation.z = side * (flap + (0.0 if flying else -0.35))
+		wings[i].rotation.z = side * (flap + (0.0 if flying else wing_rest))
 		var oj: Node3D = wings[i].get_meta("outer", null)
 		if oj:
 			# Outer panel lags the stroke (curls on the downbeat); at rest it folds back over the body.
@@ -963,6 +994,39 @@ func add_extras(list: Array) -> int:
 				rim.position = Vector3(0, ty - 0.12, 0)
 				rim.scale = Vector3(1.0, 0.6, 1.25)
 				add_child(rim)
+			"back_plates":   # M21: two rows of flat scutes down the back (crocodilians)
+				var py: float = torso.position.y if torso else 1.0
+				var pg := _sh("girth")
+				var pl := _sh("len")
+				for i in 7:
+					for sx in [-1.0, 1.0]:
+						var sc := BoxMesh.new()
+						sc.size = Vector3(0.16, 0.07, 0.2) * pg
+						var pz := (0.6 - i * 0.22) * pl
+						var pc := _part(sc, _accent, Vector3(sx * 0.13 * pg, py + 0.4 * pg - absf(pz) * 0.05, pz))
+						pc.rotation = Vector3(0.1, 0, -sx * 0.25)
+			"sickle_claws":   # M21: one big curved claw on each foot (raptors)
+				for lg in legs:
+					var kn: Node3D = lg.get_meta("knee", null)
+					if kn:
+						var rl: float = float(lg.get_meta("rest_len", 1.0))
+						var cp := [Vector3(0.0, -rl * 0.5, 0.05), Vector3(0.0, -rl * 0.5 + 0.12, 0.18), Vector3(0.0, -rl * 0.5 + 0.06, 0.32), Vector3(0.0, -rl * 0.5 - 0.06, 0.34)]
+						var cl := MeshInstance3D.new()
+						cl.mesh = horn_mesh(cp, 0.045, Color(0.22, 0.18, 0.15), Color(0.85, 0.8, 0.7), 10, 7)
+						cl.material_override = _horn_material()
+						kn.add_child(cl)
+			"fork_tail":   # M21: a tail that splits into two tips
+				if tail:
+					var tt := tail_tip()
+					var tlen := 0.5 * _sh("tail")
+					for sx in [-1.0, 1.0]:
+						var fp := [Vector3(0, -0.35, 0), Vector3(sx * 0.12, -0.55, 0), Vector3(sx * 0.3, -0.75 - tlen * 0.3, 0), Vector3(sx * 0.38, -0.95 - tlen * 0.4, 0)]
+						var fk := MeshInstance3D.new()
+						fk.mesh = horn_mesh(fp, 0.07 * _sh("tail_r"), _mat.albedo_color, _accent.albedo_color, 10, 8)
+						fk.material_override = _horn_material()
+						tt.add_child(fk)
+				else:
+					ok = false
 			"spine_dome":   # M21: a hedgehog's dome of spines over the back
 				var dy: float = torso.position.y if torso else 1.0
 				var rng := RandomNumberGenerator.new()

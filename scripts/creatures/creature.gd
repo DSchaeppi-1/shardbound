@@ -181,6 +181,12 @@ func _apply_maturity_scale() -> void:
 
 
 ## Fur shell length (m at size 1): `fur` in creatures.json (0 / absent = bare).
+## Flyer body plan, or any body with wings in its shape (dragons, wyverns).
+func can_fly() -> bool:
+	var shp: Dictionary = def.get("shape", {})
+	return def.get("body", "") == "flyer" or float(shp.get("wings", 0.0)) > 0.0 or float(shp.get("wing_arms", 0.0)) > 0.0
+
+
 func fur_length() -> float:
 	return float(def.get("fur", 0.0))
 
@@ -318,7 +324,7 @@ func _physics_process(dt: float) -> void:
 		_decide()
 	var desired := _desired_velocity()
 	_move(desired, dt)
-	var flying: bool = def.get("body", "") == "flyer" and desired.length() > stat("speed") * 0.6
+	var flying: bool = can_fly() and desired.length() > stat("speed") * 0.6
 	_update_body_pose()
 	_tick_hp_bar(dt)
 	_creature_steps(dt)
@@ -415,7 +421,7 @@ var steps_taken := 0
 func _creature_steps(dt: float, on_floor: int = -1) -> void:
 	var size := float(def.get("size", 1.0))
 	var grounded: bool = is_on_floor() if on_floor < 0 else on_floor == 1
-	if size < 1.4 or not grounded or def.get("body", "") == "flyer":
+	if size < 1.4 or not grounded or can_fly():
 		return
 	var spd := Vector2(velocity.x, velocity.z).length()
 	if spd < 1.0:
@@ -563,7 +569,7 @@ static func is_night() -> bool:
 ## Pick something to do while standing: herbivores graze, everyone sniffs
 ## the ground; at night the calmer creatures lie down until dawn.
 func start_idle_action(force: String = "") -> bool:
-	if def.get("body", "") == "flyer" and not is_on_floor():
+	if can_fly() and not is_on_floor():
 		return false
 	var a := force
 	if a == "":
@@ -648,7 +654,7 @@ var _repath := 0.0
 
 func _nav_step(goal: Vector3) -> Vector3:
 	var nav := get_tree().get_first_node_in_group("nav_manager")
-	if nav == null or def.get("body", "") == "flyer" and not is_on_floor():
+	if nav == null or can_fly() and not is_on_floor():
 		return Vector3.INF
 	_repath -= get_physics_process_delta_time()
 	if _repath <= 0.0 or _nav_goal.distance_to(goal) > 3.0:
