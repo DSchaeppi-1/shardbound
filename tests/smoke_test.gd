@@ -1051,10 +1051,13 @@ func run(m: Node) -> void:
 
 	# Thornwild's planned town (data/villages.json): grown homes, shops and yards
 	var vil := _village_survey()
-	check(vil["houses"] == 15 and vil["yards"] == 3, "Thornwild's 15 homes and shops and 3 yards are grown (worst chunk %.1f ms)" % vil["ms"])
-	check(vil["inside"], "Thornwild buildings stay inside their plots")
+	check(vil["houses"] == 30 and vil["yards"] == 6, "Thornwild and Rotbloom grow 30 homes and shops and 6 yards (worst chunk %.1f ms)" % vil["ms"])
+	check(vil["inside"], "planned buildings stay inside their plots")
 	check(vil["wild"] == 0, "no tree or rock grows on a plot or a footpath (%d)" % vil["wild"])
-	check(vil["doors"] == 15, "every door in Thornwild opens above ground, onto clear ground (%d)" % vil["doors"])
+	var gill: GDScript = load("res://scripts/world/village_gill.gd")
+	var tip: Vector3 = gill.lean_at(108.6, -112.6) * Vector3.UP
+	check(Vector2(tip.x, tip.z).normalized().dot(Vector2(-108.6, 112.6).normalized()) > 0.9999, "Rotbloom's burial rings lean at the fountain")
+	check(vil["doors"] == 30, "every door in the planned towns opens above ground, onto clear ground (%d)" % vil["doors"])
 	var vp: Dictionary = main.Village.plots()[0]
 	var vat := Vector3(vp["x"], GameData.height(vp["x"], vp["z"]) + 0.5, vp["z"])
 	check(main.Village.step_out(vat).distance_to(vat) > 4.0, "somebody saved where a house now stands wakes up at its door")
@@ -1066,7 +1069,7 @@ func run(m: Node) -> void:
 	main.streamer.clear_claimed_plots()
 	var still := 0
 	for n in get_tree().get_nodes_in_group("nav_obstacle"):
-		still += int(str(n.get_meta("plot", "")) == str(vp["id"]) and not n.get_parent().is_queued_for_deletion())
+		still += int(str(n.get_meta("plot", "")) == str(vp["id"]) and n.get_meta("plot_guild") == vp["guild"] and not n.get_parent().is_queued_for_deletion())
 	check(main.Village.claimed(vp) and still == 0 and main.Village.step_out(vat) == vat, "a plot with a player's base on it is left to them")
 	GameState.structures.erase(squat)
 	squat.free()
@@ -2890,7 +2893,7 @@ func _explorer_notes(p: Node3D) -> void:
 	get_tree().call_group("explorer_note", "refresh")
 
 
-## Loads Thornwild's town and tallies what stands on its plots.
+## Loads the planned towns and tallies what stands on its plots.
 func _village_survey() -> Dictionary:
 	var out := {"houses": 0, "yards": 0, "inside": true, "wild": 0, "doors": 0, "ms": 0.0}
 	var V: GDScript = main.Village
@@ -2908,7 +2911,7 @@ func _village_survey() -> Dictionary:
 			if not n.has_meta("plot"):
 				continue
 			out["houses"] += 1
-			var plot: Dictionary = V.plots().filter(func(q: Dictionary) -> bool: return q["id"] == n.get_meta("plot"))[0]
+			var plot: Dictionary = V.plots().filter(func(q: Dictionary) -> bool: return q["id"] == n.get_meta("plot") and q["guild"] == n.get_meta("plot_guild"))[0]
 			var t: Transform3D = root.transform * n.transform
 			for cs in n.get_children():
 				if cs is CollisionShape3D and cs.shape is ConvexPolygonShape3D:
