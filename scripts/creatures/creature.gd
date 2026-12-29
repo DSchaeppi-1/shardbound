@@ -184,7 +184,7 @@ func _apply_maturity_scale() -> void:
 ## Flyer body plan, or any body with wings in its shape (dragons, wyverns).
 func can_fly() -> bool:
 	var shp: Dictionary = def.get("shape", {})
-	return def.get("body", "") == "flyer" or float(shp.get("wings", 0.0)) > 0.0 or float(shp.get("wing_arms", 0.0)) > 0.0
+	return def.get("body", "") == "flyer" or float(shp.get("wings", 0.0)) > 0.0 or float(shp.get("wing_arms", 0.0)) > 0.0 or float(shp.get("insect_wings", 0.0)) > 0.0
 
 
 func fur_length() -> float:

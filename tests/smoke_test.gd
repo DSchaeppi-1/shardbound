@@ -2253,6 +2253,16 @@ func run(m: Node) -> void:
 	check(b3_g.body.extras_built.has("sack") and b3_eyes == 0 and b3_gf.get("ids", []).has("hollow_walker") and float(b3_gf.get("night_chance", 0.0)) > 0.0, "goblin-like Snatchkin carry sacks; the Faded have no face; Glassfallen walk at night")
 	b3_g.free()
 	b3_f.free()
+	# M21 batch 4: plant monsters and insects
+	var b4_b := Creature.new()
+	b4_b.setup("wax_bee", 3)
+	var b4_s := Creature.new()
+	b4_s.setup("shardweaver", 3)
+	var b4_g := Creature.new()
+	b4_g.setup("glassbloom", 3)
+	check(b4_b.can_fly() and b4_b.body.wings.size() == 2 and b4_s.body.legs.size() == 8 and b4_g.body.extras_built.has("flower_head") and b4_g.body.extras_built.has("root_feet"), "bees fly on insect wings; the Shardweaver walks on eight legs; Glassbloom is a flower on roots")
+	for b4_x in [b4_b, b4_s, b4_g]:
+		b4_x.free()
 	check(hn_n == 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks)" % hn_n)
 	hn.free()
 	check(sm_ok and sm_hidden, "creatures wear one smooth skinned surface (baked per species) that follows the animated body")
