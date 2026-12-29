@@ -5,7 +5,7 @@ extends Node3D
 ##
 ## Run with `-- --smoke` to execute the automated gameplay smoke test headless.
 
-const DAY_LENGTH := 1200.0   # seconds per full day
+const DAY_LENGTH := 2880.0   # real seconds per full day (48 min: one game hour = 2 min; NPC routines are timed to this)
 
 var env: Environment
 var sky_mat: ShaderMaterial
