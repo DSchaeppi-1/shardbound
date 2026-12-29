@@ -678,8 +678,10 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 		_place_resource(root, key, idx, kind, p, rng, batch)
 		idx += 1
 	if biome in ["jungle", "swamp"]:
-		for kind in ["fallen_log", "stump"]:
-			for t in rng.randi_range(0 if biome == "jungle" or kind == "stump" else 1, 2 if biome == "jungle" else 1):
+		# One wood kind per chunk (logs or stumps): one draw batch, not two.
+		var wood_kind := "fallen_log" if biome == "swamp" or rng.randf() < 0.6 else "stump"
+		for kind in [wood_kind]:
+			for t in rng.randi_range(1, 3 if biome == "jungle" else 2):
 				var p := _rand_point(rng, ox, oz)
 				if _is_blocked(p, blocked) or not GameData.fluid_at(p.x, p.z).is_empty():
 					continue

@@ -21,7 +21,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		["hero_closeup", GameData.district_center(1, 345.0), -0.05, 5.0],
 		["canopy_thornwild", GameData.district_center(1, 250.0), 0.0, 2.6],
 		["volcanic_cinder", GameData.district_center(5, 300.0), -0.2, 1.0],
-		["jungle_stormroot", GameData.district_center(6, 400.0), -0.15, 2.0],
+		["jungle_stormroot", GameData.district_center(6, 320.0), -0.12, 1.0],
+		["jungle_verdant", GameData.district_center(8, 360.0), -0.12, 1.4],
 		["city_quickgene", GameData.district_center(9, 280.0), -0.12, 0.0],
 		["swamp_rotbloom", GameData.district_center(3, 420.0), -0.12, 1.2],
 	]
@@ -47,7 +48,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		if s[0] == "hero_closeup":
 			p.spring.spring_length = 3.4
 			p.model.rotation.y = s[3] + PI * 0.85    # three-quarter view of the face
-		if s[0].ends_with("thornwild") or s[0] == "hero_closeup":
+		if s[0].ends_with("thornwild") or s[0] == "hero_closeup" or s[0].begins_with("jungle") or s[0].begins_with("swamp"):
 			await get_tree().create_timer(3.5).timeout   # let the district grade blend in
 		if s[0] == "jungle_thornwild":
 			for id in ["ridgeback_saurid", "mosshulk", "thornmaw", "glidewing"]:
