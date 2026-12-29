@@ -19,7 +19,12 @@ volcanic badlands.
 | ![ley spring](docs/screenshots/ley_spring.png) | ![vent](docs/screenshots/vent.png) |
 | ![citizens and ward](docs/screenshots/citizens.png) | ![creatures](docs/screenshots/creature_closeup.png) |
 
-### What's new (sessions 31-33)
+### What's new (session 34: art pass)
+- The Riftwalker is a skinned, animated character (CC0 Kenney model, idle / walk / run / jump / attack / cast clips) with an original skin per walker
+- Trees have leaf-card crowns with an original leaf texture; jungles and swamps grow CC0 fern, reed and flower beds; boulders are scanned CC0 stones
+- Thornwild has its own warm colour grade, and the game camera softly blurs the far background
+
+## What's new (sessions 31-33)
 
 * **Every guild has its own look:** creature skins (stripes, plates, glowing cracks and veins...), guild outfits on the envoys (and on you, once a guild trusts you), district props, and per-district light and fog.
 * **33 creatures**, 20 of them new: tall wading herons, towering crane spiders, a legless eel, shelled tortoises, fungus-capped toads - plus five new mounts.

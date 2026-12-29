@@ -27,3 +27,5 @@ All third-party assets are CC0 (public domain). Source and licence recorded per 
 | `assets/models/wood/tree_stump_01/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/tree_stump_01 | CC0 |
 | `assets/models/wood/dead_tree_trunk/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/dead_tree_trunk | CC0 |
 | `assets/textures/foliage/leaf_card.png` | Original, drawn by `tools/make_leaf_card.py` | CC0 (project) |
+| `assets/models/characters/kenney/*.glb`, `anims/*.glb`, `adventurer.png` | Kenney — "Animated Characters Protagonists" 1.2, via https://opengameart.org/content/animated-characters-protagonists (licence copy: `assets/models/characters/kenney/License.txt`) | CC0 |
+| `assets/models/characters/kenney/skins/*.png` | Recoloured from Kenney's CC0 `adventurer.png` by `tools/make_walker_skins.py` (`data/walker_looks.json`) | CC0 (derivative) |
