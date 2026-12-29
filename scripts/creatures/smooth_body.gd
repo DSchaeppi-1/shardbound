@@ -178,8 +178,12 @@ static func bake(b: Node3D) -> ArrayMesh:
 		# and body go dark) x countershading (darker back, lighter belly, as animals are).
 		var nv := normals[vi]
 		var occ := 0.0
+		var near_ao: Array = []
+		for q in P.size():
+			if PB[q].grow(0.3).has_point(p):
+				near_ao.append(P[q])
 		for dk: float in [0.05, 0.12, 0.25]:
-			occ += maxf(0.0, dk - _sdf(P, p + nv * dk)) / dk * (0.5 if dk > 0.2 else 0.35)
+			occ += maxf(0.0, dk - _sdf(near_ao, p + nv * dk)) / dk * (0.5 if dk > 0.2 else 0.35)
 		var ao := clampf(1.0 - occ * 0.9, 0.42, 1.0)
 		var cs := lerpf(1.0, 0.8, smoothstep(-0.2, 0.9, nv.y))
 		colors[vi] = Color(ao * cs, ao * cs, ao * cs)
