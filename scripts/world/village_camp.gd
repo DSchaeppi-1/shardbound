@@ -359,9 +359,7 @@ func _tree_house(trade: Dictionary, kind: String, size: Vector2, lift: float, y:
 	var peak := 0.0
 	for tip: Vector3 in crown:
 		peak = maxf(peak, tip.y)
-		for i in 4:
-			var o := Vector3(rng.randf_range(-0.7, 0.7), rng.randf_range(-0.1, 0.5), rng.randf_range(-0.7, 0.7))
-			kit.ball("plain", (st["metal"] as Color).lerp([Color(0.95, 0.62, 0.3), Color(0.7, 0.3, 0.2), Color(0.98, 0.8, 0.5)][i % 3], 0.6), Vector3(1.5, 0.5, 1.3) * rng.randf_range(0.7, 1.1), tip + o)
+		kit.put("leaves", "leaf_copper", Color.WHITE, Vector3(2.7, 1.9, 2.7) * rng.randf_range(0.85, 1.15), tip + Vector3(0, 0.3, 0), Vector3(0, rng.randf() * TAU, 0))
 	# a sail between the tips, one curve from ridge to eaves
 	var sail: Color = [st["linen"], st["cloth"], (st["linen"] as Color).lerp(st["metal"], 0.35)][rng.randi() % 3]
 	for s: float in [-1.0, 1.0]:
@@ -550,8 +548,10 @@ func _in_a_tree(trade: Dictionary, size: Vector2, lift: float, y: float, rng: Ra
 		kit.between("bark", bark * 0.95, c + Vector3(cos(a) * w * 0.36, lift + 0.7, sin(a) * w * 0.36), c + Vector3(cos(a) * w * 0.55, lift - 0.6, sin(a) * w * 0.55), 0.3)
 		var out := c + Vector3(cos(a) * w * 0.55, h + 0.9 + 0.5 * (i % 2), sin(a) * w * 0.55)
 		kit.between("bark", bark, c + Vector3(0, h - 1.4, 0), out, 0.2)
-		kit.ball("plain", Color(0.42, 0.56, 0.3).lerp(Color(0.68, 0.76, 0.42), rng.randf()), Vector3(1, 0.62, 1) * rng.randf_range(2.6, 3.4) * (w / 6.5), out + Vector3(0, 0.4, 0))
-	kit.ball("plain", Color(0.5, 0.64, 0.34), Vector3(w * 0.85, w * 0.45, w * 0.85), c + Vector3(0, h + 1.7, 0))
+		kit.ball("plain", Color(0.42, 0.56, 0.3).lerp(Color(0.68, 0.76, 0.42), rng.randf()), Vector3(1, 0.62, 1) * rng.randf_range(2.0, 2.6) * (w / 6.5), out + Vector3(0, 0.4, 0))
+		kit.put("leaves", "leaf_wool", Color.WHITE, Vector3(1, 0.72, 1) * rng.randf_range(3.4, 4.3) * (w / 6.5), out + Vector3(0, 0.5, 0), Vector3(0, a * 3.0, 0))
+	kit.ball("plain", Color(0.5, 0.64, 0.34), Vector3(w * 0.7, w * 0.36, w * 0.7), c + Vector3(0, h + 1.7, 0))
+	kit.put("leaves", "leaf_wool", Color.WHITE, Vector3(w * 1.05, w * 0.62, w * 1.05), c + Vector3(0, h + 1.9, 0))
 	var z1 := c.z + w * 0.46
 	kit.put("round", "plain", Color(0.1, 0.08, 0.06), Vector3(1.5, 0.5, 4.8), Vector3(0, y, z1), Vector3(PI * 0.5, 0, 0))
 	for k in 10:

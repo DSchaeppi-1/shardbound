@@ -152,6 +152,8 @@ static func mesh(id: String) -> Mesh:
 		return _meshes[id]
 	var m: Mesh
 	match id:
+		"leaves":                                # a crown in a 1 x 1 x 1 box
+			m = load("res://scripts/world/terrain_streamer.gd").card_crown(0.5, 0.5, 46, 5, 0.42)
 		"box":
 			m = BoxMesh.new()
 		"rod":
@@ -229,9 +231,21 @@ static func _lathe(line: Array) -> ArrayMesh:
 
 
 ## Materials take their colour from each piece; "glow" goes past white on purpose.
+const LEAVES := {"leaf_wool": Color(0.38, 0.56, 0.22), "leaf_copper": Color(0.8, 0.34, 0.12)}
+
+
 static func mat(kind: String) -> Material:
 	if _mats.has(kind):
 		return _mats[kind]
+	if LEAVES.has(kind):                       # put these on the "leaves" mesh, in Color.WHITE
+		var lm := ShaderMaterial.new()
+		lm.shader = load("res://assets/shaders/foliage_cards.gdshader")
+		lm.set_shader_parameter("leaf_tex", load("res://assets/textures/foliage/leaf_card.png"))
+		lm.set_shader_parameter("albedo", LEAVES[kind])
+		lm.set_shader_parameter("backlight_col", (LEAVES[kind] as Color).lightened(0.2))
+		lm.set_shader_parameter("sway", 0.02)
+		_mats[kind] = lm
+		return lm
 	var m := StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo = true
 	m.vertex_color_is_srgb = kind != "glow"
