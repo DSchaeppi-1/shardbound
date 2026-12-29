@@ -131,9 +131,12 @@
         "ears": 0.6,
         "horn_style": "sweep",
         "horn_len": 0.8,
-        "pupil": "slit"
+        "pupil": "slit",
+        "mane_len": 1.0,
+        "fur_tips": -0.2
       },
-      "active": "night"
+      "active": "night",
+      "fur": 0.05
     },
     "mosshulk": {
       "name": "Mosshulk",
@@ -158,7 +161,7 @@
           0.72
         ]
       },
-      "fur": 0.07,
+      "fur": 0.1,
       "color": [
         0.35,
         0.5,
@@ -200,7 +203,9 @@
         "snout_r": 1.2,
         "tail": 0.2,
         "leg_r": 1.7,
-        "stance": 1.1
+        "stance": 1.1,
+        "mane_len": 0.6,
+        "fur_tips": 0.1
       },
       "active": "any"
     },
@@ -278,7 +283,7 @@
           0.3
         ]
       },
-      "fur": 0.03,
+      "fur": 0.05,
       "color": [
         0.92,
         0.88,
@@ -306,7 +311,11 @@
         "crest",
         "wing_tips"
       ],
-      "active": "day"
+      "active": "day",
+      "shape": {
+        "mane_len": 0.8,
+        "fur_tips": 0.3
+      }
     },
     "lantern_moth": {
       "name": "Lantern Moth",
@@ -613,7 +622,7 @@
         ],
         "glow_energy": 1.2
       },
-      "fur": 0.045,
+      "fur": 0.04,
       "color": [
         0.25,
         0.25,
@@ -658,7 +667,9 @@
         "legs": 1.1,
         "ears": 1.0,
         "horn_len": 0.6,
-        "eye_glow": "#c8ff7a"
+        "eye_glow": "#c8ff7a",
+        "mane_len": 0.6,
+        "fur_tips": 0.2
       },
       "active": "night"
     },
@@ -920,9 +931,12 @@
         "ears": 0.9,
         "antler_len": 1.1,
         "antler_tines": 3,
-        "feet": "hoof"
+        "feet": "hoof",
+        "mane_len": 0.4,
+        "fur_tips": 0.2
       },
-      "active": "day"
+      "active": "day",
+      "fur": 0.04
     },
     "crane_spider": {
       "name": "Crane Spider",
@@ -1211,7 +1225,7 @@
       "extras": [
         "horns"
       ],
-      "fur": 0.04,
+      "fur": 0.08,
       "shape": {
         "_reads": "mountain ram",
         "len": 0.95,
@@ -1229,7 +1243,9 @@
         "horn_style": "curl",
         "horn_len": 1.0,
         "horn_r": 1.5,
-        "feet": "hoof"
+        "feet": "hoof",
+        "mane_len": 0.5,
+        "fur_tips": 0.35
       },
       "active": "day"
     },
@@ -1338,7 +1354,7 @@
       "extras": [
         "horns"
       ],
-      "fur": 0.07,
+      "fur": 0.12,
       "shape": {
         "_reads": "woolly sheep",
         "len": 0.9,
@@ -1357,7 +1373,9 @@
         "horn_style": "curl",
         "horn_len": 0.6,
         "horn_r": 1.1,
-        "feet": "hoof"
+        "feet": "hoof",
+        "mane_len": 0.2,
+        "fur_tips": 0.4
       },
       "active": "day"
     },
@@ -1429,9 +1447,12 @@
         "leg_r": 0.9,
         "legs": 0.8,
         "ears": 1.5,
-        "horn_len": 0.5
+        "horn_len": 0.5,
+        "mane_len": 0.4,
+        "fur_tips": 0.3
       },
-      "active": "day"
+      "active": "day",
+      "fur": 0.05
     },
     "quill_lion": {
       "name": "Quill Lion",
@@ -1483,7 +1504,7 @@
         "mane",
         "frill"
       ],
-      "fur": 0.05,
+      "fur": 0.06,
       "shape": {
         "_reads": "lion",
         "len": 1.05,
@@ -1500,7 +1521,9 @@
         "leg_r": 1.2,
         "ears": 0.6,
         "claws": 1.3,
-        "pupil": "slit"
+        "pupil": "slit",
+        "mane_len": 2.2,
+        "fur_tips": 0.2
       },
       "active": "any"
     },
@@ -1572,9 +1595,12 @@
         "ears": 1.1,
         "horn_len": 1.6,
         "horn_r": 1.4,
-        "feet": "pad"
+        "feet": "pad",
+        "mane_len": 1.0,
+        "fur_tips": 0.15
       },
-      "active": "any"
+      "active": "any",
+      "fur": 0.1
     },
     "sparkwyrm": {
       "name": "Sparkwyrm",
@@ -1900,9 +1926,12 @@
         "horn_style": "bull",
         "horn_len": 1.0,
         "horn_r": 1.3,
-        "feet": "hoof"
+        "feet": "hoof",
+        "mane_len": 1.0,
+        "fur_tips": 0.1
       },
-      "active": "day"
+      "active": "day",
+      "fur": 0.05
     },
     "hush_wisp": {
       "name": "Hush Wisp",
@@ -2012,7 +2041,7 @@
       "extras": [
         "antlers"
       ],
-      "fur": 0.03,
+      "fur": 0.05,
       "shape": {
         "_reads": "long-legged forest walker",
         "pitch": 0.6,
@@ -2024,7 +2053,9 @@
         "leg_r": 1.0,
         "legs": 1.35,
         "arm_r": 1.1,
-        "arm_len": 1.3
+        "arm_len": 1.3,
+        "mane_len": 0.6,
+        "fur_tips": 0.2
       },
       "active": "day"
     },
@@ -2129,7 +2160,7 @@
         0.2,
         0.22
       ],
-      "fur": 0.05,
+      "fur": 0.07,
       "hp": 180,
       "damage": 20,
       "speed": 10.5,
@@ -2161,7 +2192,9 @@
         "legs": 1.15,
         "ears": 1.0,
         "claws": 1.1,
-        "eye_glow": "#c8ff7a"
+        "eye_glow": "#c8ff7a",
+        "mane_len": 1.2,
+        "fur_tips": 0.3
       },
       "note": "They follow the herds between districts and belong to none.",
       "active": "night"
@@ -2199,7 +2232,7 @@
         0.12,
         0.1
       ],
-      "fur": 0.07,
+      "fur": 0.09,
       "hp": 620,
       "damage": 42,
       "speed": 8.0,
@@ -2231,7 +2264,9 @@
         "leg_r": 1.6,
         "legs": 0.95,
         "ears": 0.55,
-        "claws": 1.5
+        "claws": 1.5,
+        "mane_len": 0.8,
+        "fur_tips": 0.35
       },
       "note": "It owns whatever ridge it is standing on.",
       "active": "any"
@@ -2269,7 +2304,7 @@
         0.74,
         0.6
       ],
-      "fur": 0.04,
+      "fur": 0.05,
       "hp": 420,
       "damage": 26,
       "speed": 10.0,
@@ -2304,7 +2339,9 @@
         "antler_len": 1.5,
         "antler_tines": 4,
         "horn_r": 1.2,
-        "feet": "hoof"
+        "feet": "hoof",
+        "mane_len": 1.6,
+        "fur_tips": 0.2
       },
       "note": "The oldest bulls remember the roads before the districts.",
       "active": "day"
@@ -2342,7 +2379,7 @@
         0.08,
         0.07
       ],
-      "fur": 0.04,
+      "fur": 0.06,
       "hp": 240,
       "damage": 24,
       "speed": 9.0,
@@ -2379,7 +2416,9 @@
         "legs": 0.75,
         "ears": 0.7,
         "horn_len": 0.8,
-        "horn_r": 0.9
+        "horn_r": 0.9,
+        "mane_len": 1.8,
+        "fur_tips": -0.2
       },
       "note": "Ugly, fast, and delicious.",
       "active": "day"
@@ -2417,7 +2456,7 @@
         0.92,
         0.85
       ],
-      "fur": 0.05,
+      "fur": 0.06,
       "hp": 230,
       "damage": 30,
       "speed": 11.0,
@@ -2450,7 +2489,9 @@
         "ears": 1.2,
         "claws": 1.3,
         "pupil": "slit",
-        "eye_glow": "#c8ff7a"
+        "eye_glow": "#c8ff7a",
+        "mane_len": 0.6,
+        "fur_tips": 0.3
       },
       "note": "You see the ear tufts last.",
       "active": "night"
@@ -3084,7 +3125,9 @@
         "arm_r": 2.0,
         "arm_len": 1.7,
         "hands": 0.9,
-        "claws": 1.4
+        "claws": 1.4,
+        "mane_len": 1.2,
+        "fur_tips": 0.1
       },
       "note": "It sleeps as a rock. The moss gives it away.",
       "active": "any"
@@ -3348,7 +3391,7 @@
         0.3,
         0.32
       ],
-      "fur": 0.06,
+      "fur": 0.1,
       "hp": 520,
       "damage": 24,
       "speed": 3.5,
@@ -3381,7 +3424,9 @@
         "legs": 0.65,
         "arm_r": 1.5,
         "arm_len": 2.0,
-        "hands": 1.0
+        "hands": 1.0,
+        "mane_len": 0.6,
+        "fur_tips": 0.25
       },
       "note": "Riggers time their lifts by its swing.",
       "active": "day"
@@ -4253,7 +4298,7 @@
         0.25,
         0.28
       ],
-      "fur": 0.03,
+      "fur": 0.05,
       "hp": 560,
       "damage": 30,
       "speed": 6.5,
@@ -4290,7 +4335,9 @@
         "ears": 0.6,
         "horn_style": "up",
         "horn_len": 0.55,
-        "feet": "hoof"
+        "feet": "hoof",
+        "mane_len": 0.6,
+        "fur_tips": 0.2
       },
       "note": "Surveyors trust its dewlap over their own levels."
     },
@@ -4328,7 +4375,7 @@
         0.18,
         0.16
       ],
-      "fur": 0.04,
+      "fur": 0.06,
       "hp": 200,
       "damage": 18,
       "speed": 9.5,
@@ -4362,7 +4409,9 @@
         "horn_style": "hooks",
         "horn_len": 1.1,
         "horn_r": 1.1,
-        "feet": "hoof"
+        "feet": "hoof",
+        "mane_len": 0.8,
+        "fur_tips": 0.3
       },
       "note": "It will hang from a beam by its horns to sleep."
     },
@@ -4400,7 +4449,7 @@
         0.5,
         0.3
       ],
-      "fur": 0.04,
+      "fur": 0.05,
       "hp": 480,
       "damage": 30,
       "speed": 10.0,
@@ -4435,7 +4484,9 @@
         "antler_len": 1.8,
         "antler_tines": 2,
         "horn_r": 1.5,
-        "feet": "hoof"
+        "feet": "hoof",
+        "mane_len": 0.8,
+        "fur_tips": 0.2
       },
       "note": "Voters touch its antler before a vote; it does not mind."
     },
@@ -4473,7 +4524,7 @@
         0.22,
         0.15
       ],
-      "fur": 0.07,
+      "fur": 0.09,
       "hp": 720,
       "damage": 40,
       "speed": 7.5,
@@ -4504,7 +4555,9 @@
         "leg_r": 1.55,
         "legs": 1.15,
         "ears": 0.6,
-        "claws": 1.2
+        "claws": 1.2,
+        "mane_len": 0.5,
+        "fur_tips": 0.25
       },
       "note": "Shepherds sleep under it in storms."
     },
@@ -4542,7 +4595,7 @@
         0.12,
         0.08
       ],
-      "fur": 0.04,
+      "fur": 0.06,
       "hp": 300,
       "damage": 28,
       "speed": 9.0,
@@ -4579,7 +4632,9 @@
         "legs": 0.8,
         "ears": 0.7,
         "horn_len": 0.75,
-        "horn_r": 1.0
+        "horn_r": 1.0,
+        "mane_len": 1.2,
+        "fur_tips": -0.2
       },
       "note": "Pact children are given the scar the boar has."
     },
@@ -4623,7 +4678,7 @@
         0.3,
         0.12
       ],
-      "fur": 0.05,
+      "fur": 0.07,
       "hp": 220,
       "damage": 24,
       "speed": 10.5,
@@ -4657,7 +4712,9 @@
         "leg_r": 0.85,
         "legs": 1.15,
         "ears": 1.0,
-        "eye_glow": "#ff9a40"
+        "eye_glow": "#ff9a40",
+        "mane_len": 1.4,
+        "fur_tips": -0.3
       },
       "note": "Each pack sings one chord. Two packs never share one."
     },
@@ -4695,7 +4752,7 @@
         0.92,
         0.9
       ],
-      "fur": 0.04,
+      "fur": 0.06,
       "hp": 160,
       "damage": 16,
       "speed": 6.5,
@@ -4726,7 +4783,9 @@
         "leg_r": 1.2,
         "legs": 0.5,
         "stance": 1.2,
-        "ears": 0.45
+        "ears": 0.45,
+        "mane_len": 0.4,
+        "fur_tips": 0.4
       },
       "note": "It counts its hoard every dusk and is never short."
     },
@@ -4895,7 +4954,7 @@
         0.55,
         0.62
       ],
-      "fur": 0.04,
+      "fur": 0.03,
       "hp": 100,
       "damage": 8,
       "speed": 8.0,
@@ -4925,7 +4984,9 @@
         "tail_r": 1.3,
         "leg_r": 0.8,
         "legs": 0.5,
-        "ears": 0.35
+        "ears": 0.35,
+        "mane_len": 0.2,
+        "fur_tips": 0.2
       },
       "note": "It brings the gardeners stones. Nobody knows why."
     },
@@ -5218,7 +5279,7 @@
         0.08,
         0.07
       ],
-      "fur": 0.05,
+      "fur": 0.07,
       "hp": 90,
       "damage": 10,
       "speed": 10.5,
@@ -5251,7 +5312,9 @@
         "legs": 0.95,
         "ears": 1.3,
         "one_ear": true,
-        "eye_glow": "#c8ff7a"
+        "eye_glow": "#c8ff7a",
+        "mane_len": 0.6,
+        "fur_tips": 0.35
       },
       "note": "Traders leave the left half of a meal out for it."
     },
@@ -5348,7 +5411,7 @@
         0.9,
         0.8
       ],
-      "fur": 0.04,
+      "fur": 0.05,
       "hp": 80,
       "damage": 8,
       "speed": 9.0,
@@ -5377,7 +5440,9 @@
         "leg_r": 0.75,
         "legs": 0.75,
         "ears": 1.0,
-        "pupil": "slit"
+        "pupil": "slit",
+        "mane_len": 0.3,
+        "fur_tips": 0.25
       },
       "note": "No one owns it; every stall feeds it."
     },
@@ -5415,7 +5480,7 @@
         0.92,
         0.86
       ],
-      "fur": 0.05,
+      "fur": 0.06,
       "hp": 50,
       "damage": 4,
       "speed": 12.0,
@@ -5444,7 +5509,9 @@
         "tail_r": 1.4,
         "leg_r": 0.85,
         "legs": 0.8,
-        "ears": 2.4
+        "ears": 2.4,
+        "mane_len": 0.3,
+        "fur_tips": 0.4
       },
       "note": "When the hares go quiet, the shepherds count the flock."
     },

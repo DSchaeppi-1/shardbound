@@ -114,7 +114,7 @@ func set_tint(color: Color) -> void:
 		(sh as ShaderMaterial).set_shader_parameter("fur_color", color.lightened(0.05))
 
 
-const FUR_SHELLS := 5
+const FUR_SHELLS := 7
 var fur_shells: Array = []
 
 
@@ -132,7 +132,17 @@ func add_fur(length: float) -> void:
 		m.shader = sh
 		m.set_shader_parameter("shell_t", float(i + 1) / float(FUR_SHELLS))
 		m.set_shader_parameter("fur_len", length)
-		m.set_shader_parameter("fur_color", skin_color().lightened(0.05))
+		# Coat colour from the skin pattern itself (stripes / spots carry into the fur).
+		if _mat.albedo_texture:
+			m.set_shader_parameter("skin_tex", _mat.albedo_texture)
+			m.set_shader_parameter("use_skin", true)
+			m.set_shader_parameter("skin_scale", _mat.uv1_scale)
+			m.set_shader_parameter("fur_color", Color.WHITE)
+		else:
+			m.set_shader_parameter("fur_color", skin_color().lightened(0.05))
+		m.set_shader_parameter("mane", _sh("mane_len", 0.0))
+		m.set_shader_parameter("tip_light", _sh("fur_tips", 0.25))
+		m.set_shader_parameter("density", 72.0 / maxf(_sh("fur_coarse", 1.0), 0.3))
 		prev.next_pass = m
 		prev = m
 		fur_shells.append(m)

@@ -2329,6 +2329,17 @@ func run(m: Node) -> void:
 	check(fc_w.body.fierce > 0.8 and fc_w.body._eye_mat.emission_enabled and fc_fangs == 2 and fc_s.body.fierce < 0.5 and not fc_s.body._eye_mat.emission_enabled, "predators glare: wolves have fangs and eyes that glow at night; stags keep calm dark eyes")
 	fc_w.free()
 	fc_s.free()
+	# Polish: hair-like fur on mammals - strands in object space (smooth bodies have no UVs), coloured by the skin pattern
+	var fu_l := Creature.new()
+	fu_l.setup("quill_lion", 3)
+	fu_l.body.add_fur(0.06)
+	var fu_m: ShaderMaterial = fu_l.body.fur_shells[0] if not fu_l.body.fur_shells.is_empty() else null
+	var fu_n := 0
+	for fid in GameData.species:
+		if float(GameData.species[fid].get("fur", 0.0)) > 0.0:
+			fu_n += 1
+	check(fu_m != null and fu_l.body.fur_shells.size() == 7 and bool(fu_m.get_shader_parameter("use_skin")) and float(fu_m.get_shader_parameter("mane")) > 1.0 and fu_n >= 25, "hair-like fur on %d mammals: 7 shells coloured by the skin pattern, a mane on the lion" % fu_n)
+	fu_l.free()
 	check(GameData.species.size() >= 80, "M21: the bestiary holds %d species (target 80)" % GameData.species.size())
 	check(hn_n >= 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks + fangs)" % hn_n)
 	hn.free()
