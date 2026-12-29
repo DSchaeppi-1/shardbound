@@ -78,11 +78,15 @@ func windup_time() -> float:
 	return clampf(0.3 + float(def.get("size", 1.0)) * 0.08, 0.3, 0.75)
 
 
-func start_windup() -> void:
-	var wt := windup_time()
+func start_windup(move_id: String = "") -> void:
+	if move_id == "":
+		move_id = str(moves()[0])
+	_move_id = move_id
+	var m := GameData.move_def(move_id)
+	var wt := windup_time() * float(m.get("windup", 1.0))
 	_windup_end = Time.get_ticks_msec() + int(wt * 1000.0)
 	windups += 1
-	body.windup(wt)
+	body.windup(wt, str(m.get("anim", "bite")))
 	if body.head:
 		FX.glint(body.head.global_position + Vector3.UP * 0.15 * float(def.get("size", 1.0)), Color(1.0, 0.9, 0.7), clampf(float(def.get("size", 1.0)), 0.6, 2.5))
 var _hurt_flash := 0.0
@@ -308,6 +312,7 @@ func _physics_process(dt: float) -> void:
 	_attack_cd = maxf(0.0, _attack_cd - dt)
 	_tick_spirit(dt)
 	_tick_gift(dt)
+	_tick_combat(dt)
 	if state == State.DEAD:
 		return
 	if _hurt_flash > 0.0:
@@ -338,6 +343,10 @@ func _physics_process(dt: float) -> void:
 		_think = randf_range(0.25, 0.5)
 		_decide()
 	var desired := _desired_velocity()
+	if root_t > 0.0:
+		desired = Vector3.ZERO
+	elif slow_t > 0.0:
+		desired *= 0.4
 	_move(desired, dt)
 	var flying: bool = can_fly() and desired.length() > stat("speed") * 0.6
 	_update_body_pose()
@@ -514,7 +523,12 @@ func bt_drop_target(_a = null) -> bool:
 
 func _player_dist() -> float:
 	var p := _player()
-	return global_position.distance_to(p.global_position) if p else 9999.0
+	if p == null:
+		return 9999.0
+	var dd := global_position.distance_to(p.global_position)
+	if not tamed and GameState.veil_t > 0.0:
+		dd /= GameState.veil_detect      # veiled: noticed only at a fraction of the range
+	return dd
 
 
 func bt_player_within(r) -> bool:
@@ -532,6 +546,8 @@ func bt_flee_player(_a = null) -> bool:
 
 
 func bt_chase_player(_a = null) -> bool:
+	if calm_t > 0.0:
+		return false     # lulled (Lullaby)
 	state = State.CHASE
 	target = _player()
 	Sound.call_for(self, "aggro")
@@ -688,28 +704,31 @@ func _nav_step(goal: Vector3) -> Vector3:
 func _attack_or_chase(spd: float) -> Vector3:
 	if target == null or not is_instance_valid(target):
 		return Vector3.ZERO
-	var reach := 1.8 + float(def.get("size", 1.0)) * 1.2
+	var reach := base_reach()
 	var d := global_position.distance_to(target.global_position)
 	if _windup_end > 0:
 		# Mid wind-up: hold still, then strike - it only lands if the target is
 		# still in reach, so stepping back or a timed roll avoids it.
+		_face(target.global_position)
 		if Time.get_ticks_msec() >= _windup_end:
 			_windup_end = 0
-			_attack_cd = 1.4
-			if d <= reach * 1.2 and target.has_method("take_damage"):
-				body.bite()
-				var dmg := stat("damage")
-				var rp := _player()
-				if tamed and rp and float(rp.get("rally_t")) > 0.0:
-					dmg *= float(rp.rally_boost)   # Scent of the Pack
-				target.take_damage(dmg, 0.0, self)
-			else:
-				body.bite()
+			_attack_cd = 0.9
+			if not perform_move(_move_id, target):
 				whiffs += 1
 		return Vector3.ZERO
+	# Combat ability (fire breath, lightning, spores ...): wild creatures use it
+	# for free; a tame fighting beside you draws on your mana while you have plenty.
+	if _ability_cd <= 0.0 and _attack_cd <= 0.0 and d <= ability_reach() and bool(ability().get("combat", false)):
+		var can := not tamed or (rider == null and GameState.mana >= GameState.max_mana() * 0.6)
+		if can and use_ability(tamed, target):
+			_attack_cd = 1.2
+			return Vector3.ZERO
+	if _attack_cd <= 0.0 and target.has_method("take_damage"):
+		var mv := pick_move(d)
+		if mv != "":
+			start_windup(mv)
+			return Vector3.ZERO
 	if d <= reach:
-		if _attack_cd <= 0.0 and target.has_method("take_damage"):
-			start_windup()
 		return Vector3.ZERO
 	return _toward(target.global_position, spd, reach * 0.8)
 
@@ -954,6 +973,8 @@ func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
 			body.flinch(clampf(amount / maxf(max_hp, 1.0) * 5.0, 0.25, 1.0))   # visual only; the host staggers
 		FX.damage_number(global_position + Vector3.UP * (2.0 * float(def.get("size", 1.0)) + 0.6), amount if amount >= 0.5 else torpor_amount, "deal" if amount >= 0.5 else "torpor")
 		return
+	if stone_hide_t > 0.0:
+		amount *= 1.0 - float(GameData.ability_def(str(def.get("ability", ""))).get("reduce", 0.6))
 	var dealt := minf(amount, maxf(hp, 0.0))   # numbers show real damage, not overkill
 	hp -= amount
 	torpor += torpor_amount
@@ -1011,7 +1032,8 @@ func _die(attacker: Node) -> void:
 	var by_player: bool = attacker != null and (attacker.is_in_group("player") or (attacker is Creature and attacker.tamed))
 	if by_player and not tamed:
 		for item in def.get("harvest", {}):
-			GameState.add_item(item, int(def["harvest"][item]) + level / 10, true)
+			var lm := GameState.companion_bonus("loot") * GameState.companion_bonus("loot_" + item)
+			GameState.add_item(item, int(round(float(int(def["harvest"][item]) + level / 10) * lm)), true)
 		GameState.gain_xp(10 + level * 4)
 		GameState.notify("slay", species_id)
 		Events.say("Defeated %s" % display_name())
@@ -1271,7 +1293,7 @@ func use_mount_stamina(amount: float) -> bool:
 
 
 func regen_mount_stamina(dt: float) -> void:
-	mount_stamina = minf(max_mount_stamina(), mount_stamina + dt * 10.0)
+	mount_stamina = minf(max_mount_stamina(), mount_stamina + dt * 10.0 * GameState.companion_bonus("stamina_regen"))
 
 
 # ------------------------------------------------------------------ inventory
@@ -1470,3 +1492,558 @@ func _apply_save(d: Dictionary) -> void:
 		guard_post = Vector3(gp[0], gp[1], gp[2])
 	if tamed:
 		state = State.STAY if int(d.get("state", State.FOLLOW)) == State.STAY else State.FOLLOW
+
+
+# ------------------------------------------------------------------ M23 moves
+
+var _move_id := ""
+var _move_cd: Dictionary = {}        # move id -> seconds until usable again
+var moves_used: Dictionary = {}      # move id -> count (tests)
+var dots: Array = []                 # [{dps, t, kind, src}] bleed / poison / burn
+var root_t := 0.0
+var slow_t := 0.0
+var calm_t := 0.0                    # Lullaby: won't start hunting the walker
+var stone_hide_t := 0.0
+var _rider_move_i := 0
+
+
+func base_reach() -> float:
+	return 1.8 + float(def.get("size", 1.0)) * 1.2
+
+
+## The species' attacks (creatures.json "moves"); bodies without a list bite.
+func moves() -> Array:
+	var m: Array = def.get("moves", [])
+	return m if not m.is_empty() else ["bite"]
+
+
+func _face(at: Vector3) -> void:
+	var to := at - global_position
+	if Vector2(to.x, to.z).length() > 0.2:
+		rotation.y = lerp_angle(rotation.y, atan2(to.x, to.z), 0.25)
+
+
+## Pick an attack for this distance: heavy moves (long cooldown) come up often
+## enough to matter but the basic strike carries the fight. "" = nothing in reach.
+func pick_move(d: float) -> String:
+	var reach := base_reach()
+	var basic := ""
+	var heavy: Array = []
+	for id in moves():
+		var m := GameData.move_def(str(id))
+		if m.is_empty() or float(_move_cd.get(id, 0.0)) > 0.0:
+			continue
+		var r := reach * float(m.get("reach", 1.0))
+		if d > r:
+			continue
+		if float(m.get("cd", 1.0)) >= 3.0:
+			heavy.append(id)
+		elif basic == "":
+			basic = str(id)
+	if not heavy.is_empty() and (basic == "" or randf() < 0.45):
+		return str(heavy[randi() % heavy.size()])
+	return basic
+
+
+## Who this creature may hit: wild creatures hit the walker and their tames;
+## tames hit wild creatures.
+func is_foe(n: Node) -> bool:
+	if n == self or not is_instance_valid(n):
+		return false
+	if n is Creature:
+		var c := n as Creature
+		if c.state == State.DEAD or c.rider != null:
+			return false
+		return c.tamed != tamed
+	return n.is_in_group("player") and not tamed
+
+
+func foes_near(at: Vector3, radius: float) -> Array:
+	var out: Array = []
+	for n in get_tree().get_nodes_in_group("creature"):
+		if is_foe(n) and (n as Node3D).global_position.distance_to(at) <= radius + float(n.def.get("size", 1.0)) * 0.5:
+			out.append(n)
+	if not tamed:
+		var p := _player()
+		if p and p.global_position.distance_to(at) <= radius:
+			out.append(p)
+	return out
+
+
+## Strike with a move now (the wind-up is over). Returns false on a whiff.
+func perform_move(id: String, victim: Node3D) -> bool:
+	var m := GameData.move_def(id)
+	if m.is_empty():
+		m = {"dmg": 1.0, "reach": 1.0, "cd": 1.4, "anim": "bite"}
+	_move_cd[id] = float(m.get("cd", 1.4))
+	moves_used[id] = int(moves_used.get(id, 0)) + 1
+	body.strike(str(m.get("anim", "bite")))
+	var fwd := global_transform.basis.z
+	fwd.y = 0.0
+	fwd = fwd.normalized()
+	if m.has("dash"):
+		velocity += fwd * float(m["dash"]) * clampf(float(def.get("size", 1.0)), 0.6, 1.5)
+	var reach := base_reach() * float(m.get("reach", 1.0)) * 1.2
+	var hit_any := false
+	if m.has("aoe"):
+		var r := float(m["aoe"]) * maxf(1.0, float(def.get("size", 1.0)) * 0.85)
+		var at := global_position if str(m.get("arc", "front")) == "all" else global_position + fwd * base_reach() * 0.7
+		for f in foes_near(at, r):
+			_land_move(f, m)
+			hit_any = true
+		if m.get("fx", "") == "shockwave":
+			FX.spell_ring(at, Color(0.85, 0.7, 0.5), r, 0.45)
+			FX.debris(at, "dirt", clampf(r * 0.4, 0.6, 2.5), r * 0.6)
+			FX.add_shake(clampf(r / 10.0, 0.1, 0.5))
+		elif m.get("fx", "") == "spores":
+			FX.puff(at + Vector3.UP, Color(0.7, 0.8, 0.4), r * 0.6)
+	elif victim and is_instance_valid(victim):
+		var vr := reach + (float(victim.def.get("size", 1.0)) * 0.5 if victim is Creature else 0.0)
+		if global_position.distance_to(victim.global_position) <= vr:
+			_land_move(victim, m)
+			hit_any = true
+	return hit_any
+
+
+func move_damage(m: Dictionary) -> float:
+	var dmg := stat("damage") * float(m.get("dmg", 1.0))
+	var rp := _player()
+	if tamed and rp and float(rp.get("rally_t")) > 0.0:
+		dmg *= float(rp.rally_boost)   # Scent of the Pack / War Cry
+	return dmg
+
+
+## Apply a move's damage and effects to one victim.
+func _land_move(v: Node3D, m: Dictionary) -> void:
+	if not is_instance_valid(v) or not v.has_method("take_damage"):
+		return
+	var dmg := move_damage(m)
+	v.take_damage(dmg, float(m.get("torpor", 0.0)), self)
+	var away := v.global_position - global_position
+	away.y = 0.0
+	away = away.normalized() if away.length() > 0.01 else global_transform.basis.z
+	var kn := float(m.get("knock", 0.0))
+	if v is Creature:
+		var c := v as Creature
+		if kn > 0.0 or m.has("stagger"):
+			c.stagger = maxf(c.stagger, float(m.get("stagger", 0.25)))
+			c.knock = away * kn / maxf(float(c.def.get("size", 1.0)), 0.6)
+		if m.has("slow"):
+			c.slow_t = maxf(c.slow_t, float(m["slow"]))
+	else:
+		if kn > 0.0 and v.get("shove") != null:
+			v.shove = away * kn * 1.4 + Vector3.UP * 0.0
+		if (m.has("slow") or m.has("stagger")) and v.get("slowed") != null:
+			v.slowed = maxf(float(v.slowed), float(m.get("slow", m.get("stagger", 0.0))))
+	for k in ["bleed", "poison", "burn"]:
+		if m.has(k):
+			add_dot(v, dmg * (0.18 if k == "bleed" else 0.22), float(m[k]), k)
+	if m.has("bleed") and v is Node3D:
+		FX.sparks(v.global_position + Vector3.UP * 1.0, -away, 0.6)
+
+
+## Damage over time on any victim (creature or walker).
+func add_dot(v: Node, dps: float, t: float, kind: String) -> void:
+	if v is Creature:
+		(v as Creature).dots.append({"dps": dps, "t": t, "kind": kind, "src": self})
+	elif v.has_method("add_dot"):
+		v.add_dot(dps, t, kind, self)
+
+
+func _tick_combat(dt: float) -> void:
+	for k in _move_cd.keys():
+		_move_cd[k] = float(_move_cd[k]) - dt
+		if float(_move_cd[k]) <= 0.0:
+			_move_cd.erase(k)
+	_ability_cd = maxf(0.0, _ability_cd - dt)
+	root_t = maxf(0.0, root_t - dt)
+	slow_t = maxf(0.0, slow_t - dt)
+	calm_t = maxf(0.0, calm_t - dt)
+	stone_hide_t = maxf(0.0, stone_hide_t - dt)
+	if veiled:
+		_tick_veil(dt)
+	if dots.is_empty() or state == State.DEAD:
+		return
+	var total := 0.0
+	for i in range(dots.size() - 1, -1, -1):
+		var dd: Dictionary = dots[i]
+		total += float(dd["dps"]) * minf(dt, float(dd["t"]))
+		dd["t"] = float(dd["t"]) - dt
+		if float(dd["t"]) <= 0.0:
+			dots.remove_at(i)
+	_dot_acc += total
+	if _dot_acc >= 1.0:
+		var src = dots[0]["src"] if not dots.is_empty() else null
+		var n := floorf(_dot_acc)
+		_dot_acc -= n
+		take_damage(n, 0.0, src if src != null and is_instance_valid(src) else null)
+
+
+var _dot_acc := 0.0
+
+
+## Ridden: the walker's attack button plays the mount's moves in turn (heavy
+## moves when they are ready). Hits every foe the move reaches; returns true
+## when something was hit (otherwise the walker's swing may harvest instead).
+func rider_attack(aim: Node3D) -> Dictionary:
+	var ms := moves()
+	var id := str(ms[_rider_move_i % ms.size()])
+	for k in ms.size():
+		var cand := str(ms[(_rider_move_i + k) % ms.size()])
+		if float(_move_cd.get(cand, 0.0)) <= 0.0:
+			id = cand
+			break
+	_rider_move_i += 1
+	var m := GameData.move_def(id)
+	var hit := false
+	if aim and is_instance_valid(aim) and aim is Creature and not (aim as Creature).tamed:
+		hit = perform_move(id, aim)
+	else:
+		_move_cd[id] = float(m.get("cd", 1.4))
+		moves_used[id] = int(moves_used.get(id, 0)) + 1
+		body.strike(str(m.get("anim", "bite")))
+	return {"id": id, "hit": hit, "dmg": stat("damage") * float(m.get("dmg", 1.0)), "cd": clampf(float(m.get("windup", 1.0)) * 0.45, 0.45, 1.2)}
+
+
+# ------------------------------------------------------------------ M23 abilities
+
+var _ability_cd := 4.0
+var abilities_used := 0              # tests
+var veiled := false
+
+
+func ability() -> Dictionary:
+	return GameData.ability_def(str(def.get("ability", "")))
+
+
+func ability_name() -> String:
+	return str(ability().get("name", ""))
+
+
+func ability_ready() -> bool:
+	return _ability_cd <= 0.0
+
+
+func ability_reach() -> float:
+	var a := ability()
+	match str(a.get("kind", "")):
+		"breath":
+			return float(a.get("range", 8.0)) * _fx_scale() * 0.8
+		"storm", "drain":
+			return float(a.get("range", a.get("radius", 12.0)))
+		"spores", "snare", "quake", "war_cry":
+			return float(a.get("radius", 7.0)) * 0.6
+	return 0.0
+
+
+func _fx_scale() -> float:
+	return clampf(float(def.get("size", 1.0)) * 0.7, 0.8, 1.6)
+
+
+## Use the species ability. by_walker = the walker pays mana (rider or owner);
+## wild creatures cast for free with a longer cooldown. Returns true if used.
+func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
+	var a := ability()
+	if a.is_empty() or state == State.DEAD:
+		return false
+	var kind := str(a.get("kind", ""))
+	if kind == "veil" and veiled:
+		set_veil(false)
+		return true
+	if _ability_cd > 0.0:
+		if by_walker:
+			Events.say("%s: %s recharging (%ds)" % [display_name(), a.get("name", ""), ceili(_ability_cd)])
+		return false
+	if by_walker:
+		var cost := float(a.get("mana", 0)) * GameState.walker_bonus("spell_cost")
+		if not GameState.spend_mana(cost):
+			Events.say("Not enough mana for %s (%d)" % [a.get("name", ""), int(cost)])
+			return false
+	_ability_cd = float(a.get("cd", 10.0)) * (1.0 if tamed else 2.0)
+	abilities_used += 1
+	var col := GameData.element_color(str(a.get("element", def.get("element", "aether"))))
+	var fwd := global_transform.basis.z
+	fwd.y = 0.0
+	fwd = fwd.normalized()
+	if aim and is_instance_valid(aim):
+		var to := aim.global_position - global_position
+		to.y = 0.0
+		if to.length() > 0.3:
+			fwd = to.normalized()
+			rotation.y = atan2(fwd.x, fwd.z)
+	var p := _player()
+	match kind:
+		"breath":
+			_ability_breath(a, fwd, col)
+		"kindle":
+			var lit := _ignite_hearths(global_position, float(a.get("range", 7.0)), Vector3.ZERO, -1.0)
+			FX.play("fire_bolt", global_position + Vector3.UP, 1.0)
+			Events.say("%s kindles %d fire%s" % [display_name(), lit, "" if lit == 1 else "s"] if lit > 0 else "%s breathes embers - no fire nearby to light" % display_name())
+		"veil":
+			set_veil(true)
+		"sense":
+			GameState.senses[str(a["sense"])] = {"t": float(a.get("duration", 40)), "range": float(a.get("range", 150))}
+			FX.spell_ring(global_position, col, 6.0, 0.8)
+			Events.say("%s: %s (%ds)" % [display_name(), a.get("name", ""), int(a.get("duration", 40))])
+		"mend":
+			var gain := float(a.get("restore", 30)) * (1.5 if GameState.walker_element() == str(def.get("element", "")) else 1.0)
+			GameState.mana = minf(GameState.max_mana(), GameState.mana + gain)
+			var healed := 0
+			for t in GameState.tames:
+				if is_instance_valid(t) and str(t.def.get("element", "")) == str(def.get("element", "")):
+					t.hp = minf(t.max_hp, t.hp + t.max_hp * float(a.get("heal", 0.3)))
+					healed += 1
+			FX.play("light_nova", global_position + Vector3.UP, 1.2)
+			Events.stats_changed.emit()
+			Events.say("%s mends: +%d mana, %d kin healed" % [display_name(), int(gain), healed])
+		"heal":
+			var r := float(a.get("radius", 12.0))
+			for t in GameState.tames + [self]:
+				if is_instance_valid(t) and t.global_position.distance_to(global_position) <= r:
+					t.hp = minf(t.max_hp, t.hp + t.max_hp * float(a.get("heal", 0.25)))
+			if p and p.global_position.distance_to(global_position) <= r:
+				GameState.health = minf(GameState.max_health, GameState.health + GameState.max_health * float(a.get("heal", 0.25)))
+				Events.stats_changed.emit()
+			FX.play("nature_nova", global_position + Vector3.UP, 1.5)
+			FX.spell_ring(global_position, col, r, 0.6)
+		"spores":
+			var r2 := float(a.get("radius", 7.0)) * _fx_scale()
+			for f in foes_near(global_position, r2):
+				if f is Creature:
+					f.take_damage(0.0, float(a.get("torpor", 80)) * (1.0 + level * 0.02), self)
+				elif f.get("slowed") != null:
+					f.slowed = maxf(float(f.slowed), 3.0)
+			FX.puff(global_position + Vector3.UP, Color(0.75, 0.85, 0.45), r2 * 0.6)
+			FX.spell_ring(global_position, Color(0.75, 0.85, 0.45), r2, 0.7)
+		"war_cry", "howl":
+			_ability_rally(a, kind == "howl")
+		"quake":
+			_ability_quake(a, col)
+		"stone_hide":
+			stone_hide_t = float(a.get("duration", 12))
+			FX.spell_aura(self, Color(0.7, 0.65, 0.55), stone_hide_t, 1.2 * float(def.get("size", 1.0)))
+			Events.say("%s: Stone Hide (%ds)" % [display_name(), int(stone_hide_t)])
+		"ward":
+			if p and p.get("ward_hp") != null:
+				p.ward_hp = maxf(float(p.ward_hp), float(a.get("absorb", 80)))
+				FX.spell_aura(p, col, 2.0, 1.2)
+			Events.say("%s wards you (%d)" % [display_name(), int(a.get("absorb", 80))])
+		"storm":
+			var foes := foes_near(global_position, float(a.get("radius", 16.0)))
+			foes.sort_custom(func(x, y): return x.global_position.distance_to(global_position) < y.global_position.distance_to(global_position))
+			for k in mini(int(a.get("count", 3)), foes.size()):
+				var f: Node3D = foes[k]
+				FX.spell_beam(f.global_position, col, 22.0, 0.5)
+				_land_move(f, {"dmg": float(a.get("dmg", 2.0)), "stagger": float(a.get("stagger", 1.0))})
+			FX.add_shake(0.25)
+		"drain":
+			var v: Node3D = aim if aim and is_instance_valid(aim) and is_foe(aim) else null
+			if v == null:
+				var fs := foes_near(global_position, float(a.get("range", 12.0)))
+				v = fs[0] if not fs.is_empty() else null
+			if v:
+				var dmg := stat("damage") * float(a.get("dmg", 1.8))
+				v.take_damage(dmg, 0.0, self)
+				hp = minf(max_hp, hp + dmg)
+				if tamed and p:
+					GameState.health = minf(GameState.max_health, GameState.health + dmg * 0.5)
+				FX.projectile("shadow_bolt", v.global_position + Vector3.UP, global_position + Vector3.UP, 30.0)
+		"snare":
+			var r3 := float(a.get("radius", 8.0))
+			for f in foes_near(global_position, r3):
+				if f is Creature:
+					f.root_t = maxf(f.root_t, float(a.get("root", 4.0)))
+				elif f.get("slowed") != null:
+					f.slowed = maxf(float(f.slowed), float(a.get("root", 4.0)) * 0.6)
+			FX.spell_ring(global_position, Color(0.85, 0.85, 0.75), r3, 0.8)
+		"leap":
+			var who: Node3D = self if rider != null else p
+			if who and who.has_method("leap"):
+				who.leap(fwd if rider == null else global_transform.basis.z, float(a.get("up", 14.0)), float(a.get("forward", 16.0)))
+			FX.puff(global_position, Color(0.8, 0.9, 1.0), 1.0)
+		"lantern":
+			if p and p.has_method("lantern"):
+				p.lantern(float(a.get("duration", 180)), col)
+		"rain":
+			for key in a.get("keys", []):
+				GameState.add_buff(str(key), float(a.get("boost", 1.5)), float(a.get("duration", 180)))
+			for t in GameState.tames:
+				if is_instance_valid(t):
+					t.hp = minf(t.max_hp, t.hp + t.max_hp * float(a.get("heal", 0.15)))
+			FX.play("mind_nova", global_position + Vector3.UP * 3.0, 2.0)
+			var w := get_tree().get_first_node_in_group("weather")
+			if w and w.has_method("force_rain"):
+				w.force_rain(float(a.get("duration", 180)))
+			Events.say("%s calls the rain: harvests +50%% for %d s" % [display_name(), int(a.get("duration", 180))])
+		"dig":
+			var got: Array = []
+			var loot: Dictionary = a.get("loot", {})
+			for item in loot:
+				var n := randi_range(int(loot[item][0]), int(loot[item][1]))
+				n = int(round(n * GameState.companion_bonus("harvest_" + str(item))))
+				if n > 0:
+					GameState.add_item(str(item), n, true)
+					got.append("+%d %s" % [n, GameData.item_name(str(item))])
+			FX.debris(global_position + fwd, "dirt", 1.0, 0.8)
+			Events.say("%s digs up %s" % [display_name(), "  ".join(got)])
+		"gather":
+			var got2 := _harvest_around(float(a.get("radius", 8.0)), a.get("kinds", []), 1.0)
+			Events.say("%s gathers %s" % [display_name(), _loot_text(got2)] if not got2.is_empty() else "%s finds nothing to gather here" % display_name())
+		"lullaby":
+			var calmed := 0
+			for n in get_tree().get_nodes_in_group("creature"):
+				var c := n as Creature
+				if c and not c.tamed and c.state != State.DEAD and c.global_position.distance_to(global_position) <= float(a.get("radius", 14.0)):
+					c.calm_t = float(a.get("duration", 30))
+					if c.state == State.CHASE:
+						c.state = State.WANDER
+						c.target = null
+					calmed += 1
+			FX.spell_ring(global_position, Color(1.0, 0.85, 0.95), float(a.get("radius", 14.0)), 1.0)
+			Events.say("%s's lullaby calms %d creature%s" % [display_name(), calmed, "" if calmed == 1 else "s"])
+	body.strike("roar" if kind in ["war_cry", "howl", "lullaby", "storm", "sense"] else ("breath" if kind in ["breath", "kindle"] else "bite"))
+	return true
+
+
+func _ability_breath(a: Dictionary, fwd: Vector3, col: Color) -> void:
+	var rng := float(a.get("range", 9.0)) * _fx_scale()
+	var half := float(a.get("width", 0.55))
+	var from := global_position + Vector3.UP * float(def.get("size", 1.0)) * 1.2
+	if body.head and is_instance_valid(body.head):
+		from = body.head.global_position
+	var hits := 0
+	for f in foes_near(global_position + fwd * rng * 0.5, rng * 0.6):
+		var to: Vector3 = (f as Node3D).global_position - global_position
+		to.y = 0.0
+		if to.length() <= rng and (to.length() < 1.5 or fwd.dot(to.normalized()) >= cos(half)):
+			var m := {"dmg": float(a.get("dmg", 2.0))}
+			for k in ["burn", "poison", "stagger"]:
+				if a.has(k):
+					m[k] = a[k]
+			_land_move(f, m)
+			hits += 1
+	var fxn: String = {"ember": "fire_bolt", "gloom": "shadow_bolt", "aether": "light_bolt", "verdance": "thorn_burst"}.get(str(a.get("element", "ember")), "fire_bolt")
+	for k in 5:
+		var t := float(k + 1) / 5.0
+		var side := global_transform.basis.x * randf_range(-1.0, 1.0) * tan(half) * rng * t * 0.6
+		FX.play(fxn, from + fwd * rng * t + side - Vector3.UP * t * 0.8, 0.6 + t * 0.9)
+	FX.projectile(fxn, from, from + fwd * rng, 40.0)
+	if str(a.get("element", "")) == "ember":
+		var lit := _ignite_hearths(global_position, rng, fwd, cos(maxf(half, 0.5)))
+		if lit > 0:
+			Events.say("%s's fire sets %d hearth%s blazing" % [display_name(), lit, "" if lit == 1 else "s"])
+		FX.scorch(global_position + fwd * rng * 0.6, col, rng * 0.25)
+	breaths += 1
+	breath_hits += hits
+
+
+var breaths := 0
+var breath_hits := 0
+
+
+## Light (and stoke) every campfire / forge within range; dir = cone (ZERO = all round).
+func _ignite_hearths(at: Vector3, rng: float, dir: Vector3, min_dot: float) -> int:
+	var n := 0
+	for h in get_tree().get_nodes_in_group("hearth"):
+		var to: Vector3 = (h as Node3D).global_position - at
+		to.y = 0.0
+		if to.length() > rng:
+			continue
+		if dir != Vector3.ZERO and to.length() > 1.5 and dir.dot(to.normalized()) < min_dot:
+			continue
+		h.ignite(true)
+		n += 1
+	return n
+
+
+func _ability_rally(a: Dictionary, howl: bool) -> void:
+	var p := _player()
+	if p and p.get("rally_t") != null:
+		p.rally_t = maxf(float(p.rally_t), float(a.get("duration", 15)))
+		p.rally_boost = maxf(float(p.rally_boost) if float(p.rally_t) > 0.0 else 1.0, float(a.get("boost", 1.3)))
+	if howl and p:
+		for t in GameState.tames:
+			if is_instance_valid(t) and t != self and t.rider == null and t.global_position.distance_to(p.global_position) <= 80.0:
+				if t.state == State.STAY or t.state == State.WANDER:
+					t.state = State.FOLLOW
+				if t.global_position.distance_to(p.global_position) > 20.0:
+					var off := Vector3(randf_range(-4, 4), 0, randf_range(-4, 4))
+					t.global_position = p.global_position + off + Vector3.UP * 0.5
+	else:
+		for f in foes_near(global_position, float(a.get("radius", 12.0))):
+			if f is Creature:
+				f.stagger = maxf(f.stagger, 0.8)
+		FX.add_shake(0.35)
+	FX.spell_ring(global_position, Color(1.0, 0.6, 0.3), float(a.get("radius", 12.0)), 0.6)
+	Sound.call_for(self, "aggro")
+	Events.say("%s: %s - the pack hits harder (%ds)" % [display_name(), a.get("name", ""), int(a.get("duration", 15))])
+
+
+func _ability_quake(a: Dictionary, col: Color) -> void:
+	var r := float(a.get("radius", 7.0)) * _fx_scale()
+	for f in foes_near(global_position, r):
+		_land_move(f, {"dmg": float(a.get("dmg", 1.2)), "stagger": float(a.get("stagger", 1.5)), "knock": 4.0})
+	var got := _harvest_around(r, a.get("shatter", []), 3.0)
+	FX.spell_ring(global_position, Color(0.85, 0.7, 0.5), r, 0.5)
+	FX.debris(global_position, "dirt", clampf(r * 0.4, 0.8, 3.0), r * 0.7)
+	FX.add_shake(0.5)
+	if not got.is_empty():
+		Events.say("%s: %s  %s" % [display_name(), a.get("name", ""), _loot_text(got)])
+
+
+## Harvest (and break) every harvestable of these kinds (prefix match) within r.
+func _harvest_around(r: float, kinds: Array, mult: float) -> Dictionary:
+	var got := {}
+	for h in get_tree().get_nodes_in_group("harvestable"):
+		if not is_instance_valid(h) or (h as Node3D).global_position.distance_to(global_position) > r:
+			continue
+		var ok := false
+		for k in kinds:
+			if str(h.kind) == str(k) or str(h.kind).begins_with(str(k) + "_") or (str(k) == "tree" and str(h.kind).begins_with("tree")):
+				ok = true
+		if not ok:
+			continue
+		var g: Dictionary = h.harvest(float(h.hp) + 1.0, "", mult)
+		for item in g:
+			got[item] = int(got.get(item, 0)) + int(g[item])
+	return got
+
+
+func _loot_text(got: Dictionary) -> String:
+	var parts: Array = []
+	for k in got:
+		parts.append("+%d %s" % [got[k], GameData.item_name(k)])
+	return "  ".join(parts)
+
+
+## Shadow Veil: while on, the walker (riding this tame, or with it close by)
+## is noticed only at a fraction of the usual range; drains mana each second.
+func set_veil(on: bool) -> void:
+	veiled = on
+	body.set_veil(on)
+	Events.say("%s: %s %s" % [display_name(), ability_name(), "on - wild creatures will barely notice you" if on else "off"])
+
+
+func _tick_veil(dt: float) -> void:
+	var a := ability()
+	if not GameState.spend_mana(float(a.get("drain", 2.0)) * dt):
+		set_veil(false)
+		return
+	var p := _player()
+	if p and (rider == p or (state == State.FOLLOW and global_position.distance_to(p.global_position) < 12.0)):
+		GameState.veil_t = 0.25
+		GameState.veil_detect = float(a.get("detect", 0.3))
+
+
+# Updraft Leap while ridden: the rider's mount driver applies these.
+var leap_v := Vector3.ZERO
+var leap_up := 0.0
+var leap_t := 0.0
+
+
+func leap(dir: Vector3, up: float, forward: float) -> void:
+	dir.y = 0.0
+	var t := 2.0 * up / 22.0
+	leap_v = dir.normalized() * forward / maxf(t, 0.1)
+	leap_up = up
+	leap_t = t + 0.3

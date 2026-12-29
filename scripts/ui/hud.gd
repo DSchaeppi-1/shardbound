@@ -27,6 +27,7 @@ var status_panel: PanelContainer
 var layout: Node                 # scripts/ui/hud_layout.gd
 var prompt_box: PanelContainer
 var prompt_label: Label
+var tame_label: Label
 var _prompt_t := 0.0
 var icons: Dictionary = {}
 var value_labels: Dictionary = {}
@@ -182,6 +183,18 @@ func _build() -> void:
 	root.add_child(prompt_box)
 	prompt_box.offset_top = 40.0
 	prompt_box.offset_bottom = 70.0
+	# M23: the mount's / nearest tame's ability (N) and the active companion bonuses.
+	tame_label = _label("", 13, Color(0.95, 0.9, 0.75))
+	tame_label.name = "TameAbility"
+	tame_label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	tame_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	tame_label.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	tame_label.offset_left = -520.0
+	tame_label.offset_right = -16.0
+	tame_label.offset_top = -190.0
+	tame_label.offset_bottom = -120.0
+	tame_label.autowrap_mode = TextServer.AUTOWRAP_WORD
+	root.add_child(tame_label)
 	# District banner.
 	district_label = _label("", 34, Color(1, 1, 1))
 	district_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
@@ -262,11 +275,12 @@ func _set_help(full: bool) -> void:
 		return
 	help_label.text = """WASD move   Shift sprint   Space jump / fly up   Ctrl fly down
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
-1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame
+1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame   N tame / mount ability
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
 C crafting & inventory   J quest log   F2 settings   F3 co-op   F5 save   F9 load   R guild spell (K cycle)   MMB lock-on   M map   P photo mode   Tab mouse
 Taming: club or tranq it until unconscious, then E to feed.
-Breeding: tame a male + female, press H on both, keep them close."""
+Breeding: tame a male + female, press H on both, keep them close.
+Riding: LMB uses the mount's own attacks. Tames ridden or following give their companion bonus (bestiary, J)."""
 
 
 ## Health damage trail: on a drop it holds 0.45 s, then drains (fast at
@@ -535,6 +549,8 @@ func _update_prompt(dt: float) -> void:
 		return
 	_prompt_t = 0.12
 	var pl := get_tree().get_first_node_in_group("player")
+	if tame_label and pl:
+		tame_label.text = tame_text(pl)
 	var txt: String = pl.interact_prompt() if pl and pl.has_method("interact_prompt") and not (panel and panel.visible) else ""
 	prompt_box.visible = txt != ""
 	if txt != "" and prompt_label.text != txt:
@@ -1611,3 +1627,25 @@ func _fill_pause(page: String = "main") -> void:
 		_menu_sounds(b)
 		box.add_child(b)
 	_focus_first(box)
+
+
+
+## "[N] Fire Breath - ready" for the mount (or nearest tame), then the companion
+## bonuses in effect ("Companions: +60% fibre, +50% carry weight").
+func tame_text(pl: Node) -> String:
+	var lines: Array = []
+	var c = pl.get("riding")
+	if c == null and pl.has_method("_nearest_tame"):
+		c = pl._nearest_tame(15.0)
+	if c != null and is_instance_valid(c) and c.ability_name() != "":
+		var st := "ON" if c.veiled else ("ready" if c.ability_ready() else "%ds" % ceili(c._ability_cd))
+		lines.append("[N] %s: %s - %s" % [c.display_name(), c.ability_name(), st])
+	var parts: Array = []
+	var names: Dictionary = GameData.combat_cfg.get("synergy_names", {})
+	for k in GameState._companion:
+		var v := float(GameState._companion[k])
+		var lab := str(names.get(k, str(k).replace("loot_", "").replace("_", " ")))
+		parts.append("%s%d%% %s" % ["+" if v >= 1.0 else "-", int(round(absf(v - 1.0) * 100.0)), lab])
+	if not parts.is_empty():
+		lines.append("Companions: " + ", ".join(parts))
+	return "\n".join(lines)

@@ -270,12 +270,14 @@ func _physics_process(dt: float) -> void:
 	if sprinting:
 		GameState.stamina = maxf(0.0, GameState.stamina - dt * 15.0)
 	else:
-		GameState.stamina = minf(100.0, GameState.stamina + dt * 10.0)
+		GameState.stamina = minf(100.0, GameState.stamina + dt * 10.0 * GameState.companion_bonus("stamina_regen"))
 	if slowed > 0.0:
 		slowed -= dt
 		speed *= 0.45
-	velocity.x = dir.x * speed + shove.x
-	velocity.z = dir.z * speed + shove.z
+	velocity.x = dir.x * speed + shove.x + leap_v.x
+	velocity.z = dir.z * speed + shove.z + leap_v.z
+	if leap_v != Vector3.ZERO and is_on_floor() and velocity.y <= 0.0:
+		leap_v = Vector3.ZERO
 	invuln = maxf(0.0, invuln - dt)
 	if _dodge_t > 0.0:
 		_dodge_t -= dt
@@ -283,7 +285,10 @@ func _physics_process(dt: float) -> void:
 		velocity.z = _dodge_dir.z * DODGE_SPEED
 	shove = shove.move_toward(Vector3.ZERO, 28.0 * dt)
 	if is_on_floor():
-		if Input.is_action_just_pressed("jump") and not heavy:
+		if _leap_up > 0.0:
+			velocity.y = _leap_up
+			_leap_up = 0.0
+		elif Input.is_action_just_pressed("jump") and not heavy:
 			velocity.y = JUMP
 	else:
 		velocity.y -= GRAVITY * dt
@@ -325,8 +330,14 @@ func _drive_mount(dir: Vector3, dt: float) -> void:
 		riding.regen_mount_stamina(dt)
 	var spd := riding.stat("speed") * (1.5 if sprint else 1.0)
 	var tired := riding.mount_stamina <= 1.0
-	riding.velocity.x = lerpf(riding.velocity.x, dir.x * spd, dt * 5.0)
-	riding.velocity.z = lerpf(riding.velocity.z, dir.z * spd, dt * 5.0)
+	if riding.leap_t > 0.0:
+		# Mid-leap (Updraft Leap): the bound carries the mount; steering waits for the landing.
+		riding.leap_t -= dt
+		riding.velocity.x = riding.leap_v.x
+		riding.velocity.z = riding.leap_v.z
+	else:
+		riding.velocity.x = lerpf(riding.velocity.x, dir.x * spd, dt * 5.0)
+		riding.velocity.z = lerpf(riding.velocity.z, dir.z * spd, dt * 5.0)
 	if flyer:
 		var up := 0.0
 		if tired: up = -spd * 0.4   # exhausted flyers glide down
@@ -334,10 +345,15 @@ func _drive_mount(dir: Vector3, dt: float) -> void:
 		elif Input.is_action_pressed("descend"): up = -spd * 0.6
 		riding.velocity.y = lerpf(riding.velocity.y, up, dt * 4.0)
 	else:
-		if riding.is_on_floor():
+		if riding.leap_up > 0.0:
+			riding.velocity.y = riding.leap_up
+			riding.leap_up = 0.0
+		elif riding.is_on_floor() and riding.leap_t <= 0.0:
 			riding.velocity.y = JUMP if Input.is_action_just_pressed("jump") and riding.use_mount_stamina(MOUNT_JUMP_COST) else -1.0
 		else:
 			riding.velocity.y -= GRAVITY * dt
+			if riding.leap_t > 0.0 and riding.is_on_floor() and riding.velocity.y <= 0.0:
+				riding.leap_t = 0.0
 	if dir != Vector3.ZERO:
 		riding.rotation.y = lerp_angle(riding.rotation.y, atan2(dir.x, dir.z), dt * 6.0)
 	riding.move_and_slide()
@@ -447,7 +463,7 @@ func _fluid_check(dt: float) -> void:
 
 func _survival(dt: float) -> void:
 	GameState.mana = minf(GameState.max_mana(), GameState.mana + dt * GameState.mana_regen_at(global_position.x, global_position.z))
-	GameState.food = maxf(0.0, GameState.food - dt * 0.12)
+	GameState.food = maxf(0.0, GameState.food - dt * 0.12 * GameState.companion_bonus("food_drain"))
 	if GameState.food <= 0.0:
 		_starve_tick += dt
 		if _starve_tick > 1.0:
@@ -547,6 +563,8 @@ func _process(_dt: float) -> void:
 		dodge()
 	if Input.is_action_just_pressed("summon"):
 		summon()
+	if Input.is_action_just_pressed("creature_ability"):
+		creature_ability()
 	if Input.is_action_just_pressed("eat"):
 		_eat_best()
 	if Input.is_action_just_pressed("tame_follow"):
@@ -644,6 +662,7 @@ func attack() -> void:
 		return
 	var reach := 3.2 + (2.0 * float(riding.def.get("size", 1)) if riding else 0.0)
 	var origin := global_position + Vector3.UP
+	var rider_move := {}
 	if riding:
 		dmg = maxf(dmg, riding.stat("damage"))
 		origin = riding.global_position + Vector3.UP
@@ -657,6 +676,8 @@ func attack() -> void:
 			var node := n as Node3D
 			if node == riding or node == self:
 				continue
+			if riding and node is Creature and node.tamed:
+				continue   # a mount doesn't maul the rest of the pack
 			var to := node.global_position - origin
 			to.y = 0
 			var d := to.length() - (float(node.def.get("size", 1.0)) * 0.6 if node is Creature else 0.4)
@@ -666,6 +687,15 @@ func attack() -> void:
 	if best == null and in_undercroft:
 		_dig()
 		return
+	if riding:
+		# M23: the mount fights with its own moves (bite, claw, tail slam ...).
+		rider_move = riding.rider_attack(best if best is Creature else null)
+		_attack_cd = float(rider_move.get("cd", 0.55))
+		last_mount_move = str(rider_move.get("id", ""))
+		if best is Creature:
+			if not rider_move.get("hit", false):
+				_hit_creature(best, maxf(dmg, float(rider_move.get("dmg", dmg))), torp)
+			return
 	if best is Creature:
 		_hit_creature(best, dmg, torp)
 	elif best and best.has_method("harvest"):
@@ -910,6 +940,7 @@ func _tick_guild_spells(dt: float) -> void:
 	ward_t = maxf(0.0, ward_t - dt)
 	buff_t = maxf(0.0, buff_t - dt)
 	rally_t = maxf(0.0, rally_t - dt)
+	_tick_m23(dt)
 
 
 func cast_q() -> void:
@@ -969,6 +1000,13 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 		return    # rolled clear
 	if ward_t > 0.0:
 		amount *= 1.0 - ward_reduce
+	if ward_hp > 0.0:
+		var soak := minf(ward_hp, amount)
+		ward_hp -= soak
+		amount -= soak
+		FX.glint(global_position + Vector3.UP * 1.4, Color(0.7, 0.9, 1.0), 1.0)
+		if amount <= 0.0:
+			return
 	if body:
 		body.hurt(clampf(amount / 30.0, 0.3, 1.0))
 	GameState.health -= amount
@@ -1010,3 +1048,77 @@ func _respawn() -> void:
 	GameState.food = maxf(GameState.food, 40.0)
 	global_position = Vector3(0, GameData.height(0, 0) + 2.0, 8)
 	velocity = Vector3.ZERO
+
+
+# ------------------------------------------------------------------ M23 creature abilities
+
+var last_mount_move := ""          # tests / HUD
+var ward_hp := 0.0                 # Shell Ward: damage soaked before health
+var leap_v := Vector3.ZERO         # Updraft Leap: horizontal carry until landing
+var _leap_up := 0.0
+var _lantern: OmniLight3D = null
+var _lantern_t := 0.0
+var dots: Array = []               # bleed / poison / burn from creature moves
+var _dot_acc := 0.0
+
+
+## N: the mount's ability while riding, else the nearest tame's (within 15 m).
+func creature_ability() -> bool:
+	var c: Creature = riding if riding else _nearest_tame(15.0)
+	if c == null:
+		Events.say("No tame close enough to use an ability")
+		return false
+	var aim: Node3D = lock_target if lock_target and is_instance_valid(lock_target) else combat_target as Node3D
+	if aim and (not is_instance_valid(aim) or not (aim is Creature) or aim.tamed or aim.global_position.distance_to(c.global_position) > 30.0):
+		aim = null
+	return c.use_ability(true, aim)
+
+
+func leap(dir: Vector3, up: float, forward: float) -> void:
+	dir.y = 0.0
+	var t := 2.0 * up / GRAVITY
+	leap_v = dir.normalized() * forward / maxf(t, 0.1)
+	_leap_up = up
+
+
+func lantern(t: float, col: Color) -> void:
+	if _lantern == null:
+		_lantern = OmniLight3D.new()
+		_lantern.omni_range = 18.0
+		_lantern.light_energy = 2.2
+		_lantern.shadow_enabled = false
+		_lantern.position = Vector3(0, 2.6, 0)
+		add_child(_lantern)
+	_lantern.light_color = col.lerp(Color(1.0, 0.9, 0.7), 0.5)
+	_lantern.visible = true
+	_lantern_t = t
+
+
+func add_dot(dps: float, t: float, kind: String, src: Node) -> void:
+	dots.append({"dps": dps, "t": t, "kind": kind, "src": src})
+
+
+func _tick_m23(dt: float) -> void:
+	if _lantern and _lantern.visible:
+		_lantern_t -= dt
+		if _lantern_t <= 0.0:
+			_lantern.visible = false
+	if dots.is_empty():
+		return
+	var total := 0.0
+	for i in range(dots.size() - 1, -1, -1):
+		var dd: Dictionary = dots[i]
+		total += float(dd["dps"]) * minf(dt, float(dd["t"]))
+		dd["t"] = float(dd["t"]) - dt
+		if float(dd["t"]) <= 0.0:
+			dots.remove_at(i)
+	_dot_acc += total
+	if _dot_acc >= 1.0:
+		var n := floorf(_dot_acc)
+		_dot_acc -= n
+		GameState.health -= n
+		FX.damage_number(global_position + Vector3.UP * 2.3, n, "hurt")
+		Events.stats_changed.emit()
+		if GameState.health <= 0.0:
+			dots.clear()
+			_respawn()

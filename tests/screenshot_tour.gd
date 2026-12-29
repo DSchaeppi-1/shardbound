@@ -642,6 +642,53 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for mcr in mcs:
 			mcr.queue_free()
 		p.visible = true
+	# M23 attack poses: each creature frozen in its wind-up, then mid-strike.
+	if only.split(",").has("attacks"):
+		var ac: Vector3 = Vector3(-14, 0, 112)
+		ac.y = GameData.height(ac.x, ac.z) + 1.0
+		main.streamer.ensure_loaded(ac)
+		p.global_position = ac
+		p._yaw = 0.0
+		p._pitch = -0.12
+		p.spring.spring_length = 4.0
+		var acs: Array = []
+		var ax := -8.5
+		var pairs := [["brandhorn_brute", "pound"], ["ridgeback_saurid", "tail_slam"], ["quill_lion", "claw"], ["thorn_raptor", "pounce"], ["ash_rhino", "gore"], ["ember_drake", "breath"]]
+		for pr in pairs:
+			var acr := Creature.new()
+			acr.setup(pr[0], 1)
+			main.spawner.add_child(acr)
+			var asz := float(GameData.species[pr[0]].get("size", 1.0))
+			ax += asz * 1.7
+			acr.global_position = Vector3(ac.x + ax, GameData.height(ac.x + ax, ac.z - 12.0) + 0.2, ac.z - 12.0)
+			ax += asz * 1.7
+			acr.rotation.y = PI * 0.5
+			acr.set_physics_process(false)
+			acs.append(acr)
+		p.visible = false
+		for i in 20:
+			for acr in acs:
+				acr.body.animate(1.0 / 30.0, 0.0, false, false)
+			await get_tree().process_frame
+		for k in acs.size():
+			acs[k].body.windup(0.6, pairs[k][1])
+		for i in 16:
+			for acr in acs:
+				acr.body.animate(1.0 / 30.0, 0.0, false, false)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("attacks_windup.png"))
+		print("saved attacks_windup")
+		for k in acs.size():
+			acs[k].body.strike(pairs[k][1])
+		for i in 5:
+			for acr in acs:
+				acr.body.animate(1.0 / 30.0, 0.0, false, false)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("attacks_strike.png"))
+		print("saved attacks_strike")
+		for acr in acs:
+			acr.queue_free()
+		p.visible = true
 	if only.split(",").has("skins") or only.split(",").has("roster"):
 		var kc: Vector3 = Vector3(-14, 0, 112)
 		kc.y = GameData.height(kc.x, kc.z) + 1.0

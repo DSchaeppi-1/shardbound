@@ -32,6 +32,7 @@ var world_seed := 1337
 
 
 var mana_cfg: Dictionary = {}
+var combat_cfg: Dictionary = {}       # M23: creature_combat.json (moves, abilities, synergy names)
 var artifacts_cfg: Dictionary = {}
 var lore_cfg: Dictionary = {}
 var notes_cfg: Dictionary = {}      # explorer notes (data/explorer_notes.json)
@@ -42,6 +43,7 @@ var architecture: Dictionary = {}   # per-guild city building styles
 
 func _ready() -> void:
 	mana_cfg = _load("mana.json")
+	combat_cfg = _load("creature_combat.json")
 	artifacts_cfg = _load("artifacts.json")
 	lore_cfg = _load("lore.json")
 	var dprops := _load("district_props.json")
@@ -421,3 +423,12 @@ func _carve_river(x: float, z: float, raw: float) -> float:
 	var channel := bed + float(rv["depth"]) * pow(clampf(d / half, 0.0, 1.0), 2.0) + 0.4 * smoothstep(half, half * 1.2, d)
 	var carved := lerpf(channel, raw, smoothstep(half, half * 3.4, d))
 	return minf(raw, carved)
+
+
+## M23: a creature move / ability definition (data/creature_combat.json).
+func move_def(id: String) -> Dictionary:
+	return combat_cfg.get("moves", {}).get(id, {})
+
+
+func ability_def(id: String) -> Dictionary:
+	return combat_cfg.get("abilities", {}).get(id, {})

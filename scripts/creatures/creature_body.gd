@@ -464,18 +464,161 @@ func _eye_material_white() -> StandardMaterial3D:
 
 ## Open the jaw for a bite / roar.
 func bite() -> void:
-	bite_t = 0.35
-	windup_t = 0.0
+	strike("bite")
 
 
 var windup_t := 0.0
 var _windup_total := 0.4
+# M23 move poses: the wind-up gathers into the move's tell, strike() releases it.
+const STRIKE_TIME := {"bite": 0.35, "claw": 0.4, "pound": 0.5, "stomp": 0.55, "tail_slam": 0.6, "gore": 0.5,
+	"headbutt": 0.4, "kick": 0.4, "peck": 0.25, "dive": 0.55, "pounce": 0.55, "sting": 0.4, "lash": 0.4,
+	"coil": 0.7, "roll": 0.8, "wings": 0.6, "slam": 0.5, "breath": 1.0, "roar": 0.9}
+var move_anim := ""
+var strike_t := 0.0          # seconds into the strike (counts up to STRIKE_TIME)
+var _strike_total := 0.35
+var strikes := 0             # tests
+var arms: Array[Node3D] = [] # biped shoulder pivots (claw / pound)
+var _claw_side := 0
+var m_pose := {}             # last move pose offsets (tests)
 
 
-## Attack tell: rear back (nose up, weight on the hind legs), jaw parting.
-func windup(dur: float) -> void:
+## Attack tell: gather into the move's pose (rear back, arms up, tail cocked ...).
+func windup(dur: float, anim: String = "bite") -> void:
 	windup_t = dur
 	_windup_total = maxf(dur, 0.05)
+	move_anim = anim
+	strike_t = 0.0
+
+
+## Release the move: the pose plays out over STRIKE_TIME[anim].
+func strike(anim: String = "bite") -> void:
+	move_anim = anim
+	windup_t = 0.0
+	_strike_total = float(STRIKE_TIME.get(anim, 0.4))
+	strike_t = 0.0001
+	strikes += 1
+	if anim in ["bite", "breath", "roar", "pounce", "roll"] or jaw == null:
+		bite_t = 0.35 if anim == "bite" or anim == "pounce" else 0.6
+	if anim == "claw":
+		_claw_side = 1 - _claw_side
+	if anim in ["slam", "stomp", "pound"]:
+		squash = maxf(squash, 0.18)
+
+
+## Move pose for this frame: w = wind-up 0..1, s = strike envelope 0..1 (peaks early).
+func _move_pose(dt: float) -> Dictionary:
+	var w := 0.0
+	var s := 0.0
+	var sp := 0.0     # strike progress 0..1
+	if windup_t > 0.0:
+		w = smoothstep(0.0, 1.0, 1.0 - windup_t / _windup_total)
+	elif strike_t > 0.0:
+		strike_t += dt
+		sp = clampf(strike_t / _strike_total, 0.0, 1.0)
+		s = sin(minf(sp * 1.6, 1.0) * PI * 0.5) * (1.0 - smoothstep(0.55, 1.0, sp))
+		w = 1.0 - smoothstep(0.0, 0.25, sp)
+		if sp >= 1.0:
+			strike_t = 0.0
+			move_anim = ""
+	var o := {"head": 0.0, "pitch": 0.0, "lunge": 0.0, "yaw": 0.0, "w": w, "s": s, "sp": sp}
+	match move_anim:
+		"bite", "pounce":
+			o["head"] = -0.25 * w + 0.4 * s
+			o["pitch"] = -0.12 * w + 0.08 * s
+			o["lunge"] = (0.35 if move_anim == "bite" else 0.9) * s
+		"claw":
+			o["pitch"] = -0.1 * w
+			o["lunge"] = 0.2 * s
+		"pound", "stomp":
+			o["pitch"] = -0.42 * w + 0.22 * s
+			o["head"] = -0.2 * w + 0.15 * s
+		"tail_slam":
+			o["yaw"] = -0.5 * w + (sp * TAU if sp > 0.0 else 0.0)
+		"gore", "headbutt":
+			o["head"] = 0.45 * w + 0.25 * s
+			o["pitch"] = 0.1 * w
+			o["lunge"] = (0.9 if move_anim == "gore" else 0.5) * s
+		"kick":
+			o["pitch"] = 0.18 * w - 0.1 * s
+		"peck":
+			o["head"] = -0.3 * w + 0.9 * s
+			o["pitch"] = 0.1 * s
+		"dive":
+			o["pitch"] = -0.3 * w + 0.5 * s
+			o["lunge"] = 0.8 * s
+		"sting", "lash":
+			o["pitch"] = -0.2 * w + 0.15 * s
+		"coil", "roll":
+			o["yaw"] = sin(sp * TAU * 1.5) * 0.6 if move_anim == "coil" else 0.0
+			o["roll"] = sp * TAU if move_anim == "roll" else 0.0
+		"wings":
+			o["pitch"] = -0.25 * w
+		"slam":
+			o["pitch"] = -0.1 * w
+			o["hop"] = 0.6 * s
+		"breath", "roar":
+			o["head"] = -0.55 * w + (-0.25 + 0.35 * s if sp > 0.0 else 0.0)
+			o["pitch"] = -0.15 * w
+	m_pose = o
+	return o
+
+
+## Limb poses for the move (after the walk cycle has set legs / wings).
+func _apply_move_limbs(o: Dictionary) -> void:
+	if move_anim == "":
+		for a in arms:
+			a.rotation.x = lerp_angle(a.rotation.x, float(a.get_meta("rest_x", 0.0)), 0.2)
+		return
+	var w := float(o["w"])
+	var s := float(o["s"])
+	match move_anim:
+		"claw":
+			if not arms.is_empty():
+				var a: Node3D = arms[_claw_side % arms.size()]
+				a.rotation.x = float(a.get_meta("rest_x", 0.0)) - 2.3 * w + 2.6 * s
+			elif legs.size() >= 2:
+				var l: Node3D = legs[_claw_side % 2]
+				l.rotation.x = -1.2 * w + 0.5 * s
+		"pound":
+			for a in arms:
+				a.rotation.x = float(a.get_meta("rest_x", 0.0)) - 2.8 * w + 3.0 * s
+			if arms.is_empty() and legs.size() >= 2:
+				for i in 2:
+					legs[i].rotation.x = -1.0 * w + 0.3 * s
+		"stomp":
+			if legs.size() >= 4:
+				for i in 2:
+					legs[i].rotation.x = -1.1 * w + 0.4 * s
+			elif legs.size() >= 1:
+				legs[0].rotation.x = -1.2 * w + 0.4 * s
+		"kick":
+			if legs.size() >= 4:
+				for i in [2, 3]:
+					legs[i].rotation.x = 0.4 * w + 1.3 * s * (1.0 if body_type != "biped" else -1.0)
+			elif legs.size() >= 2:
+				legs[_claw_side % 2].rotation.x = 0.5 * w - 1.5 * s
+		"wings":
+			for i in wings.size():
+				var side := -1.0 if i == 0 else 1.0
+				wings[i].rotation.z = side * (0.9 * w - 1.1 * s)
+		"pounce", "dive":
+			for i in legs.size():
+				legs[i].rotation.x = (-0.9 if i < 2 else 0.6) * s
+	if tail and move_anim in ["tail_slam", "sting", "lash"]:
+		tail.rotation.x = _tail_base.x - (0.9 if move_anim == "sting" else 0.3) * w + 0.7 * s
+		tail.rotation.y = _tail_base.y + (1.2 * s if move_anim != "sting" else 0.0)
+		for k in tail_segs.size():
+			(tail_segs[k] as Node3D).rotation.z = (0.6 * w - 0.9 * s) * (1.0 if move_anim != "sting" else -0.6)
+
+
+var _veil_on := false
+
+
+## Shadow Veil: the body dims and turns half see-through.
+func set_veil(on: bool) -> void:
+	_veil_on = on
+	for mi in find_children("*", "MeshInstance3D", true, false):
+		(mi as GeometryInstance3D).transparency = 0.55 if on else 0.0
 
 
 ## Chain two tapering segments onto the tail so its sway ripples to the tip.
@@ -740,6 +883,8 @@ func _build_biped() -> void:
 		sp.name = "Shoulder"
 		sp.position = top + Vector3(sx * (shoulder_r + ar * 0.4), -0.05, 0.05)
 		sp.rotation = Vector3(-0.25 - _sh("arm_raise", 0.0), 0, sx * 0.08)
+		sp.set_meta("rest_x", sp.rotation.x)
+		arms.append(sp)
 		add_child(sp)
 		var arm := _part(_capsule(ar, al + ar * 2.0), _mat, Vector3(0, -(al * 0.5 + ar * 0.5), 0), sp)
 		_hand(arm, Vector3(0, -(al * 0.5 + ar), 0.02), ar)
@@ -1037,6 +1182,7 @@ func animate(dt: float, speed01: float, unconscious: bool, flying: bool) -> void
 				kn2.rotation.x = lerpf(kn2.rotation.x, -fold * 1.6 if i < 2 else 1.9, _idle_k)
 	if idle_pose != "":
 		_last_pose = idle_pose
+	_apply_move_limbs(m_pose if not m_pose.is_empty() else {"w": 0.0, "s": 0.0})
 
 
 var _last_pose := ""
@@ -1088,16 +1234,22 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 	var lean := 0.0 if (flying or unconscious) else 1.0
 	flinch_amt = move_toward(flinch_amt, 0.0, dt * 3.5)
 	windup_t = maxf(0.0, windup_t - dt)
+	var mo := _move_pose(dt)
 	var wk := 1.0 - windup_t / _windup_total if windup_t > 0.0 else 0.0
-	var rear := -smoothstep(0.0, 0.7, wk) * 0.22 if windup_t > 0.0 else 0.0
-	var recoil := -flinch_amt * 0.32 + rear    # rock back (nose up); wind-up rears too
-	rotation.x = lerp_angle(rotation.x, ground_pitch * lean + recoil, clampf(dt * (22.0 if flinch_amt > 0.05 else 6.0), 0.0, 1.0))
-	if not unconscious:
+	var rear := -smoothstep(0.0, 0.7, wk) * 0.22 if windup_t > 0.0 and move_anim == "" else 0.0
+	var recoil := -flinch_amt * 0.32 + rear + float(mo["pitch"])    # rock back (nose up); wind-up rears too
+	var mk := 14.0 if move_anim != "" else 6.0
+	rotation.x = lerp_angle(rotation.x, ground_pitch * lean + recoil, clampf(dt * (22.0 if flinch_amt > 0.05 else mk), 0.0, 1.0))
+	rotation.y = lerp_angle(rotation.y, float(mo["yaw"]), clampf(dt * (30.0 if move_anim == "tail_slam" else 8.0), 0.0, 1.0)) if move_anim != "tail_slam" else float(mo["yaw"])
+	position.z = lerpf(position.z, float(mo["lunge"]) * _hs * 0.8, clampf(dt * 16.0, 0.0, 1.0))
+	if mo.has("roll"):
+		rotation.z = float(mo["roll"])
+	if not unconscious and not mo.has("roll"):
 		rotation.z = lerp_angle(rotation.z, ground_roll * lean, clampf(dt * 6.0, 0.0, 1.0))
-	position.y = lerpf(position.y, -squash * 0.4 - sleep_drop(), clampf(dt * 10.0, 0.0, 1.0))
+	position.y = lerpf(position.y, -squash * 0.4 - sleep_drop() + float(mo.get("hop", 0.0)), clampf(dt * 10.0, 0.0, 1.0))
 	if head:
 		var yaw := 0.0
-		var pitch := sin(_phase * 0.5) * 0.05 + b * 0.02 - flinch_amt * 0.5
+		var pitch := sin(_phase * 0.5) * 0.05 + b * 0.02 - flinch_amt * 0.5 + float(mo["head"])
 		match _last_pose if _idle_k > 0.0 else "":
 			"graze":   # nose to the ground, chewing bob
 				pitch += _idle_k * (0.75 + sin(_breath * 3.0) * 0.06)
@@ -1112,8 +1264,8 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 		if _last_pose == "sniff" and _idle_k > 0.0:
 			yaw += sin(_breath * 0.9) * 0.5 * _idle_k
 		head.rotation.y = lerp_angle(head.rotation.y, yaw, clampf(dt * 5.0, 0.0, 1.0))
-		head.rotation.x = lerp_angle(head.rotation.x, pitch, clampf(dt * 5.0, 0.0, 1.0))
-	if tail:
+		head.rotation.x = lerp_angle(head.rotation.x, pitch, clampf(dt * (18.0 if move_anim != "" else 5.0), 0.0, 1.0))
+	if tail and not (move_anim in ["tail_slam", "sting", "lash"]):
 		tail.rotation.y = _tail_base.y + sin(_phase * 0.8 + 1.0) * lerpf(0.12, 0.35, speed01)
 		tail.rotation.x = _tail_base.x + b * 0.04
 		for k in tail_segs.size():
@@ -1124,6 +1276,8 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 		var open := (0.55 * sin(clampf(bite_t / 0.35, 0.0, 1.0) * PI)) + maxf(0.0, b) * 0.04
 		if windup_t > 0.0:
 			open = maxf(open, 0.22 * smoothstep(0.2, 1.0, 1.0 - windup_t / _windup_total))
+		if move_anim in ["breath", "roar"] and strike_t > 0.0:
+			open = maxf(open, 0.6)
 		jaw.rotation.x = lerpf(jaw.rotation.x, open, clampf(dt * 20.0, 0.0, 1.0))
 
 

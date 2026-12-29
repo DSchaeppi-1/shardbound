@@ -33,7 +33,76 @@ func walker() -> Dictionary:
 
 
 func walker_bonus(key: String, default_value: float = 1.0) -> float:
-	return float(walker().get("bonus", {}).get(key, default_value)) * artifact_bonus(key)
+	return float(walker().get("bonus", {}).get(key, default_value)) * artifact_bonus(key) * companion_bonus(key)
+
+
+# ---------------------------------------------------------------- M23 companions
+
+const COMPANION_RANGE := 30.0
+var _companion: Dictionary = {}     # synergy key -> best multiplier among active companions
+var _companion_src: Dictionary = {} # synergy key -> display name of the tame giving it
+var _companion_t := 0.0
+var senses: Dictionary = {}         # M23 creature senses: kind -> {"t": seconds left, "range": m}
+var buffs: Dictionary = {}          # M23 timed bonuses (Rain Call): key -> {"t": s, "mult": x}
+var veil_t := 0.0                   # M23 Shadow Veil active (refreshed by the veiling tame)
+var veil_detect := 1.0              # fraction of the usual range wild creatures notice the walker at
+
+
+## ARK-style companion bonus: tames give their species "synergy" while ridden
+## or following within 30 m. The best value of each key applies (values under
+## 1 - e.g. food_drain - are better when lower).
+func companion_bonus(key: String, default_value: float = 1.0) -> float:
+	var b := float(_companion.get(key, default_value))
+	if buffs.has(key):
+		b *= float(buffs[key]["mult"])
+	return b
+
+
+func add_buff(key: String, mult: float, t: float) -> void:
+	buffs[key] = {"t": t, "mult": mult}
+
+
+func companions() -> Array:
+	var out: Array = []
+	var p := get_tree().get_first_node_in_group("player") as Node3D if is_inside_tree() else null
+	if p == null:
+		return out
+	var mount = p.get("riding")
+	for t in tames:
+		if not is_instance_valid(t) or t.get("state") == 6:   # Creature.State.DEAD
+			continue
+		if t == mount or (t.get("state") == 4 and (t as Node3D).global_position.distance_to(p.global_position) <= COMPANION_RANGE):
+			out.append(t)
+	return out
+
+
+func refresh_companions() -> void:
+	_companion.clear()
+	_companion_src.clear()
+	for t in companions():
+		var syn: Dictionary = t.def.get("synergy", {})
+		for k in syn:
+			var v := float(syn[k])
+			var cur := float(_companion.get(k, 1.0))
+			if (v < 1.0 and v < cur) or (v > 1.0 and v > cur):
+				_companion[k] = v
+				_companion_src[k] = t.display_name()
+
+
+func _process(dt: float) -> void:
+	_companion_t -= dt
+	if _companion_t <= 0.0:
+		_companion_t = 0.5
+		refresh_companions()
+	veil_t = maxf(0.0, veil_t - dt)
+	for k in buffs.keys():
+		buffs[k]["t"] = float(buffs[k]["t"]) - dt
+		if float(buffs[k]["t"]) <= 0.0:
+			buffs.erase(k)
+	for k in senses.keys():
+		senses[k]["t"] = float(senses[k]["t"]) - dt
+		if float(senses[k]["t"]) <= 0.0:
+			senses.erase(k)
 
 
 # ---------------------------------------------------------------- artifacts
@@ -192,13 +261,23 @@ func craft(item_id: String) -> bool:
 		return false
 	var st: String = r.get("station", "")
 	if st != "" and not near_station(st):
-		Events.say("Needs a %s nearby" % GameData.building["pieces"].get(st, {}).get("name", st))
+		if station_node(st) != null:
+			Events.say("The %s is out - relight it (E) or have a fire-breathing tame light it" % GameData.building["pieces"].get(st, {}).get("name", st))
+		else:
+			Events.say("Needs a %s nearby" % GameData.building["pieces"].get(st, {}).get("name", st))
 		return false
 	if not pay(r["needs"]):
 		Events.say("Missing materials for " + GameData.item_name(item_id))
 		return false
-	add_item(item_id, int(r.get("count", 1)))
-	_progress_quests("craft", item_id, int(r.get("count", 1)))
+	var n := int(r.get("count", 1))
+	if st == "campfire" or st == "forge":
+		# M23: a fire-breathing companion's cooking / smelting bonus, and a
+		# blazing hearth (stoked by fire breath / Kindle), add extra output.
+		var y := companion_bonus("cook_yield" if st == "campfire" else "smelt_yield") * station_blaze(st)
+		var extra := float(n) * (y - 1.0)
+		n += int(extra) + (1 if randf() < extra - int(extra) else 0)
+	add_item(item_id, n)
+	_progress_quests("craft", item_id, n)
 	Sound.play("ui_click")
 	gain_xp(10)
 	return true
@@ -219,13 +298,27 @@ func tier_unlocked(tier_id: String) -> bool:
 
 ## True when a placed crafting station of this kind is within reach of the player.
 func near_station(kind: String) -> bool:
+	var s := station_node(kind)
+	return s != null and (not s.get("fire") or s.get("lit"))
+
+
+## The nearest placed station of this kind within reach (lit or not), or null.
+func station_node(kind: String) -> Node3D:
 	var p := get_tree().get_first_node_in_group("player") as Node3D
 	if p == null:
-		return false
+		return null
+	var best: Node3D = null
 	for s in get_tree().get_nodes_in_group("station"):
 		if s.get_meta("station", "") == kind and (s as Node3D).global_position.distance_to(p.global_position) <= STATION_RANGE:
-			return true
-	return false
+			if best == null or s.get("lit"):
+				best = s
+	return best
+
+
+## 1.5 while the nearby hearth of this kind is blazing (stoked by fire breath).
+func station_blaze(kind: String) -> float:
+	var s := station_node(kind)
+	return 1.5 if s != null and float(s.get("blaze_t") if s.get("blaze_t") != null else 0.0) > 0.0 else 1.0
 
 
 func eat(item_id: String) -> bool:
@@ -242,6 +335,7 @@ func eat(item_id: String) -> bool:
 # ---------------------------------------------------------------- progression
 
 func gain_xp(amount: int) -> void:
+	amount = int(round(amount * companion_bonus("xp")))
 	xp += amount
 	while xp >= GameData.xp_for_level(level):
 		xp -= GameData.xp_for_level(level)
@@ -479,6 +573,10 @@ func delete_save(slot: String) -> void:
 
 ## Fresh-run state (quit to title): the world scene is reloaded afterwards.
 func reset_state() -> void:
+	senses = {}
+	buffs = {}
+	_companion = {}
+	veil_t = 0.0
 	inventory = {}
 	equipped = ""
 	level = 1

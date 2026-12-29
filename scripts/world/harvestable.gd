@@ -21,13 +21,13 @@ func setup(id: String, k: String, y: Dictionary, h: float, s: Node) -> void:
 
 
 ## Returns the items granted for one hit.
-func harvest(damage: float, tool_id: String) -> Dictionary:
+func harvest(damage: float, tool_id: String, extra_mult: float = 1.0) -> Dictionary:
 	var tool: Dictionary = GameData.items.get(tool_id, {})
 	var mults: Dictionary = tool.get("harvest", {})
 	var bonus := GameState.walker_bonus("harvest")
 	var got := {}
 	for item in yields:
-		var m := float(mults.get(item, 1.0)) * bonus
+		var m := float(mults.get(item, 1.0)) * bonus * GameState.companion_bonus("harvest_" + item) * extra_mult
 		var n := int(round(float(yields[item]) * m * randf_range(0.7, 1.3)))
 		if n > 0:
 			got[item] = n
