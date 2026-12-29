@@ -149,6 +149,7 @@ func _build() -> void:
 	if color_shift != 0.0:
 		col.h = fposmod(col.h + color_shift, 1.0)
 	body.leg_mult = float(def.get("leg_scale", 1.0))
+	body.shape = def.get("shape", {})
 	body.setup(def.get("body", "quad"), col, Color(a[0], a[1], a[2]), size)
 	body.add_extras(def.get("extras", []))
 	if color_shift == 0.0:

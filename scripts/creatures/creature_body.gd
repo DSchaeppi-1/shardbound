@@ -29,6 +29,13 @@ const HEAD_YAW_MAX := 1.0             # ~57 degrees
 const HEAD_PITCH_MAX := 0.5
 var _mat: StandardMaterial3D
 var _accent: StandardMaterial3D
+## Art pass (S36): per-species proportions from creatures.json "shape" (set
+## before setup). Missing keys = 1.0 (or the default noted) - see _sh().
+var shape: Dictionary = {}
+
+
+func _sh(k: String, d: float = 1.0) -> float:
+	return float(shape.get(k, d))
 
 
 func setup(kind: String, color: Color, accent: Color, size: float) -> void:
@@ -162,11 +169,12 @@ var _leg_lift := 0.0
 
 
 func _leg(pos: Vector3, length: float, r: float) -> Node3D:
-	if leg_mult != 1.0:
-		var lift := length * (leg_mult - 1.0)
+	var lm := leg_mult * _sh("legs")
+	if lm != 1.0:
+		var lift := length * (lm - 1.0)
 		_leg_lift = maxf(_leg_lift, lift)
 		pos.y += lift
-		length *= leg_mult
+		length *= lm
 	var pivot := Node3D.new()
 	pivot.position = pos
 	add_child(pivot)
@@ -376,35 +384,73 @@ func _eye(parent: Node3D, pos: Vector3, r: float) -> void:
 
 
 func _build_quad() -> void:
-	torso = _part(_capsule(0.45, 1.6), _mat, Vector3(0, 1.0, 0))
+	# Proportions: len / girth (torso), chest / haunch, hump, neck (0 = none) +
+	# neck_up (radians), head, snout + snout_r, tail (0 = stub) + tail_r,
+	# legs (length) + leg_r + stance (x spread), ears.
+	var ln := _sh("len")
+	var gr := _sh("girth")
+	var lift := 0.42 * maxf(gr - 1.0, 0.0)            # wide bodies stand taller (belly off the ground)
+	var by := 1.0 + lift
+	torso = _part(_capsule(0.45 * gr, maxf(1.6 * ln, 0.9 * gr + 0.1)), _mat, Vector3(0, by, 0))
 	torso.rotation.x = PI / 2
-	var chest := _part(_sphere(0.5), _mat, Vector3(0, 0.42, -0.04), torso)   # torso-local: +Y is forward, +Z is down
-	chest.scale = Vector3(1.05, 1.1, 1.08)
-	var haunch := _part(_sphere(0.47), _mat, Vector3(0, -0.45, -0.03), torso)
-	haunch.scale = Vector3(1.08, 1.0, 1.0)
-	var neck := _part(_capsule(0.21, 0.75), _mat, Vector3(0, 1.2, 0.78))
-	neck.rotation.x = 0.9
+	var chest := _part(_sphere(0.5 * gr), _mat, Vector3(0, 0.42 * ln, -0.04), torso)   # torso-local: +Y is forward, +Z is down
+	var chs := lerpf(1.0, _sh("chest"), 0.6)            # toned down: chest / haunch scale on top of girth
+	chest.scale = Vector3(1.05, 1.1, 1.08) * chs
+	var haunch := _part(_sphere(0.47 * gr), _mat, Vector3(0, -0.45 * ln, -0.03), torso)
+	haunch.scale = Vector3(1.08, 1.0, 1.0) * lerpf(1.0, _sh("haunch"), 0.6)
+	if _sh("hump", 0.0) > 0.0:
+		var hump := _part(_sphere(0.38 * gr * _sh("hump", 0.0)), _mat, Vector3(0, 0.3 * ln, -0.32 * gr), torso)
+		hump.scale = Vector3(1.0, 1.3, 0.8)
+	var front := 0.42 * ln + 0.55 * gr * chs            # chest front edge, body units
+	var nk := _sh("neck")
+	var up := _sh("neck_up", 0.9)
+	var nlen := 0.75 * nk
+	var head_at: Vector3
+	if nk > 0.05:
+		var nbase := Vector3(0, by + 0.1 + 0.15 * (gr - 1.0), front - 0.18 * gr)
+		var ndir := Vector3(0, sin(up), cos(up))
+		var neck := _part(_capsule(0.21 * gr * lerpf(1.0, 0.8, clampf(nk - 1.0, 0.0, 1.0)), nlen + 0.42 * gr), _mat, nbase + ndir * nlen * 0.5)
+		neck.rotation.x = PI / 2 - up
+		head_at = nbase + ndir * (nlen + 0.12) + Vector3(0, 0, 0.12 * (gr - 1.0))
+	else:
+		head_at = Vector3(0, by + 0.08, front + 0.1)    # neckless: head sits on the chest (toads)
 	head = Node3D.new()
-	head.position = Vector3(0, 1.38, 1.02)
+	head.position = head_at
 	add_child(head)
-	var skull := _part(_sphere(0.32), _mat, Vector3.ZERO, head)
+	var hs := _sh("head") * 1.2                          # stylised: bigger heads
+	var skull := _part(_sphere(0.32 * hs), _mat, Vector3.ZERO, head)
 	skull.scale = Vector3(0.95, 0.9, 1.1)
-	_part(_capsule(0.15, 0.5), _mat, Vector3(0, -0.02, 0.3), head).rotation.x = PI / 2   # snout
-	_jaw(head, Vector3(0, -0.14, 0.1), 0.42, 0.11)
-	_part(_sphere(0.09), _accent, Vector3(0, -0.04, 0.55), head)                         # nose
-	_eye(head, Vector3(0.17, 0.1, 0.2), 0.075)
-	_eye(head, Vector3(-0.17, 0.1, 0.2), 0.075)
+	var sn := _sh("snout")
+	var snr := _sh("snout_r")
+	if sn > 0.05:
+		_part(_capsule(0.15 * hs * snr, 0.5 * hs * sn), _mat, Vector3(0, -0.02 * hs, 0.3 * hs * (0.5 + 0.5 * sn)), head).rotation.x = PI / 2   # snout
+	_jaw(head, Vector3(0, -0.14 * hs, 0.1 * hs), 0.42 * hs * maxf(sn, 0.5), 0.11 * hs * snr)
+	_part(_sphere(0.09 * hs * snr), _accent, Vector3(0, -0.04 * hs, 0.3 * hs + 0.25 * hs * maxf(sn, 0.4)), head)   # nose
+	_eye(head, Vector3(0.17 * hs, 0.1 * hs, 0.2 * hs), 0.075 * hs)
+	_eye(head, Vector3(-0.17 * hs, 0.1 * hs, 0.2 * hs), 0.075 * hs)
+	if _sh("ears", 0.0) > 0.0:
+		var es := _sh("ears", 0.0)
+		for sx in [-1.0, 1.0]:
+			var ear := _part(_capsule(0.06 * hs * es, 0.26 * hs * es), _mat, Vector3(sx * 0.2 * hs, 0.24 * hs, -0.04 * hs), head)
+			ear.rotation = Vector3(-0.3, 0, -sx * 0.6)
+			ear.scale = Vector3(1.0, 1.0, 0.45)
 	# Ridge spines along the back.
 	for i in 4:
 		var sp := PrismMesh.new()
 		sp.size = Vector3(0.05, 0.3, 0.25)
-		_part(sp, _accent, Vector3(0, 1.48, 0.5 - i * 0.33))
-	tail = _part(_capsule(0.16, 0.9), _mat, Vector3(0, 1.0, -1.1))
+		_part(sp, _accent, Vector3(0, by + 0.48 * gr, (0.5 - i * 0.33) * ln))
+	var tlen := 0.9 * _sh("tail")
+	var tr := 0.16 * _sh("tail_r")
+	tail = _part(_capsule(tr, maxf(tlen, tr * 2.0 + 0.05)), _mat, Vector3(0, by, -0.7 * ln - 0.4 * maxf(tlen / 0.9, 0.3)))
 	tail.rotation.x = PI / 2.6
-	_segment_tail(0.9, 0.16)
-	for x in [-0.3, 0.3]:
-		for z in [0.55, -0.55]:
-			_leg(Vector3(x, 0.85, z), 0.85, 0.12)
+	if tlen > 0.2:
+		_segment_tail(tlen, tr)
+	var lr := 0.12 * _sh("leg_r")
+	var lx := 0.3 * gr * _sh("stance")
+	var lz := 0.55 * ln
+	for x in [-lx, lx]:
+		for z in [lz, -lz]:
+			_leg(Vector3(x, 0.85 + lift, z), 0.85 + lift, lr)
 
 
 ## M19: legless serpent / eel - a low body, a long segmented tail that the
@@ -430,26 +476,44 @@ func _build_serpent() -> void:
 
 
 func _build_biped() -> void:
-	torso = _part(_capsule(0.4, 1.2), _mat, Vector3(0, 1.5, 0))
-	torso.rotation.x = 0.5
-	var bneck := _part(_capsule(0.16, 0.5), _mat, Vector3(0, 1.95, 0.32))
+	# Proportions: pitch (torso lean, 0.5 upright .. 1.3 level like a running
+	# dinosaur), girth, chest, head, snout + snout_r, tail, legs + leg_r,
+	# arm_r + arm_len.
+	var gr := _sh("girth")
+	var pitch := _sh("pitch", 0.5)
+	torso = _part(_capsule(0.4 * gr, 1.2), _mat, Vector3(0, 1.5, 0))
+	torso.rotation.x = pitch
+	var fwd := Vector3(0, cos(pitch), sin(pitch))       # torso axis (toward the head)
+	var top := Vector3(0, 1.5, 0) + fwd * 0.55
+	if _sh("chest") != 1.0:
+		var ch := _part(_sphere(0.42 * gr), _mat, top - fwd * 0.2 + Vector3(0, 0, 0.08))
+		ch.scale = Vector3(1.1, 1.0, 1.0) * _sh("chest")
+	var bneck := _part(_capsule(0.16 * gr, 0.5), _mat, top + Vector3(0, 0.2, 0.15))
 	bneck.rotation.x = 0.7
 	head = Node3D.new()
-	head.position = Vector3(0, 2.1, 0.45)
+	head.position = top + Vector3(0, 0.35 + 0.1 * (1.0 - pitch), 0.3)
 	add_child(head)
-	_part(_sphere(0.28), _mat, Vector3.ZERO, head)
-	_part(_capsule(0.12, 0.45), _mat, Vector3(0, -0.02, 0.25), head).rotation.x = PI / 2
-	_jaw(head, Vector3(0, -0.12, 0.08), 0.36, 0.09)
-	_eye(head, Vector3(0.14, 0.09, 0.18), 0.065)
-	_eye(head, Vector3(-0.14, 0.09, 0.18), 0.065)
-	tail = _part(_capsule(0.18, 1.3), _mat, Vector3(0, 1.3, -0.8))
+	var hs := _sh("head")
+	_part(_sphere(0.28 * hs), _mat, Vector3.ZERO, head)
+	var sn := _sh("snout")
+	if sn > 0.05:
+		_part(_capsule(0.12 * hs * _sh("snout_r"), 0.45 * hs * sn), _mat, Vector3(0, -0.02 * hs, 0.25 * hs * (0.5 + 0.5 * sn)), head).rotation.x = PI / 2
+	_jaw(head, Vector3(0, -0.12 * hs, 0.08 * hs), 0.36 * hs * maxf(sn, 0.5), 0.09 * hs * _sh("snout_r"))
+	_eye(head, Vector3(0.14 * hs, 0.09 * hs, 0.18 * hs), 0.065 * hs)
+	_eye(head, Vector3(-0.14 * hs, 0.09 * hs, 0.18 * hs), 0.065 * hs)
+	var tlen := 1.3 * _sh("tail")
+	tail = _part(_capsule(0.18 * gr, maxf(tlen, 0.4)), _mat, Vector3(0, 1.3, -0.8) - fwd * 0.1)
 	tail.rotation.x = PI / 2.4
-	_segment_tail(1.3, 0.18)
-	for x in [-0.25, 0.25]:
-		_leg(Vector3(x, 1.1, 0.0), 1.1, 0.14)
-	for x in [-0.35, 0.35]:
-		var arm := _part(_capsule(0.07, 0.5), _accent, Vector3(x, 1.6, 0.4))
+	if tlen > 0.3:
+		_segment_tail(tlen, 0.18 * gr)
+	for x in [-0.25 * gr, 0.25 * gr]:
+		_leg(Vector3(x, 1.1, 0.0), 1.1, 0.14 * _sh("leg_r"))
+	var ar := 0.07 * _sh("arm_r")
+	var al := 0.5 * _sh("arm_len")
+	for x in [-0.35 * gr, 0.35 * gr]:
+		var arm := _part(_capsule(ar, al + ar * 2.0), _mat, top + Vector3(x, -0.15 - al * 0.3, 0.2))
 		arm.rotation.x = 0.8
+		_part(_sphere(ar * 1.3), _accent, Vector3(0, -(al * 0.5 + ar), 0), arm)   # hand
 
 
 func _build_flyer() -> void:

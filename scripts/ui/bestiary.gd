@@ -101,12 +101,14 @@ static func _portrait(sid: String) -> Control:
 	var c: Array = d.get("color", [0.5, 0.5, 0.5])
 	var a: Array = d.get("accent", [0.8, 0.8, 0.8])
 	body.leg_mult = float(d.get("leg_scale", 1.0))
+	body.shape = d.get("shape", {})
 	body.setup(str(d.get("body", "quad")), Color(c[0], c[1], c[2]), Color(a[0], a[1], a[2]), 1.0)
 	body.add_extras(d.get("extras", []))
 	body.apply_skin(d.get("skin", {}), 1.0)
 	if float(d.get("fur", 0.0)) > 0.0:
 		body.add_fur(float(d["fur"]))
 	turn.add_child(body)
+	preload("res://scripts/creatures/smooth_body.gd").attach(body, sid)   # same smooth skin as in the world
 	var cam := Camera3D.new()
 	cam.fov = 40.0
 	cam.position = Vector3(0, 1.3, 3.9) * clampf(1.0 + (body.leg_mult - 1.0) * 0.5, 1.0, 1.6)

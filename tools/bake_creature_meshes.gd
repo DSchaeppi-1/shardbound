@@ -23,6 +23,7 @@ func _init() -> void:
 		var c: Array = def.get("color", [0.5, 0.5, 0.5])
 		var a: Array = def.get("accent", [0.8, 0.8, 0.8])
 		b.leg_mult = float(def.get("leg_scale", 1.0))
+		b.shape = def.get("shape", {})
 		b.setup(def.get("body", "quad"), Color(c[0], c[1], c[2]), Color(a[0], a[1], a[2]), float(def.get("size", 1.0)))
 		b.add_extras(def.get("extras", []))
 		var mesh: ArrayMesh = SB.bake(b)

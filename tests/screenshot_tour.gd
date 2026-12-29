@@ -530,6 +530,43 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for rig in rigs:
 			rig.queue_free()
 	# M19 skins line-up.
+	# Art pass: side-on line-ups of the reshaped species (silhouettes read as their animal)
+	for mg in [["menagerie", ["ridgeback_saurid", "ash_rhino", "thunderhoof_bull", "quill_lion", "snare_stag", "vault_hound"]],
+			["menagerie2", ["mourning_toad", "slag_tortoise", "bell_ewe", "canopy_ram", "patchling", "tuskmaul", "mosshulk"]],
+			["menagerie3", ["thunder_strider", "barkrot_troll", "brandhorn_brute", "grove_strider", "puddle_leaper", "sporeback"]]]:
+		if not only.split(",").has(mg[0]):
+			continue
+		var mc: Vector3 = Vector3(-14, 0, 112)
+		mc.y = GameData.height(mc.x, mc.z) + 1.0
+		main.streamer.ensure_loaded(mc)
+		p.global_position = mc
+		p._yaw = 0.0
+		p._pitch = -0.1
+		p.spring.spring_length = 4.0
+		var mcs: Array = []
+		var mx := -9.0
+		for mid: String in mg[1]:
+			var mcr := Creature.new()
+			mcr.setup(mid, 1)
+			main.spawner.add_child(mcr)
+			var msz := float(GameData.species[mid].get("size", 1.0))
+			mx += msz * 1.3
+			var mz: float = mc.z - 13.0
+			mcr.global_position = Vector3(mc.x + mx, GameData.height(mc.x + mx, mz) + 0.2, mz)
+			mx += msz * 1.3
+			mcr.rotation.y = PI * 0.5      # profile to the camera
+			mcr.set_physics_process(false)
+			mcs.append(mcr)
+		p.visible = false
+		for i in 30:
+			for mcr in mcs:
+				mcr.body.animate(1.0 / 30.0, 0.0, false, false)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(mg[0] + ".png"))
+		print("saved ", mg[0])
+		for mcr in mcs:
+			mcr.queue_free()
+		p.visible = true
 	if only.split(",").has("skins") or only.split(",").has("roster"):
 		var kc: Vector3 = Vector3(-14, 0, 112)
 		kc.y = GameData.height(kc.x, kc.z) + 1.0

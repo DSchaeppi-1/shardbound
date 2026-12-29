@@ -1,100 +1,2887 @@
 {
-  "_note": "Tameable species. body: quad | biped | flyer | insect. temperament: passive | skittish | territorial | aggressive. Stats are level-1 base values; each level adds ~5% to the stat it was rolled into.",
+  "_note": "Tameable species. body: quad | biped | flyer | insect. temperament: passive | skittish | territorial | aggressive. Stats are level-1 base values; each level adds ~5% to the stat it was rolled into. shape (S36): per-species proportions read by creature_body (_build_quad / _build_biped; keys documented there); _reads = the animal type it should look like. Re-bake tools/bake_creature_meshes.gd after changing it.",
   "species": {
-    "ridgeback_saurid": {"name": "Ridgeback Saurid", "body": "quad",   "size": 1.6, "skin": {"pattern": "stripes", "base": [0.58, 0.44, 0.26], "marking": [0.2, 0.14, 0.09], "coverage": 0.55, "accent": [0.8, 0.25, 0.15]}, "color": [0.45, 0.55, 0.30], "accent": [0.85, 0.40, 0.20], "hp": 260, "damage": 18, "speed": 7.5, "torpor": 220, "temperament": "territorial", "diet": "carnivore", "favorite_food": "raw_meat",   "rideable": true,  "carry": 250, "harvest": {"raw_meat": 6, "hide": 4}, "extras": ["crest", "tail_club"]},
-    "thornmaw":         {"name": "Thornmaw",         "body": "quad",   "size": 1.1, "skin": {"pattern": "rosettes", "base": [0.42, 0.4, 0.22], "marking": [0.45, 0.17, 0.08], "coverage": 0.5}, "color": [0.30, 0.42, 0.22], "accent": [0.60, 0.15, 0.15], "hp": 150, "damage": 22, "speed": 8.5, "torpor": 120, "temperament": "aggressive",  "diet": "carnivore", "favorite_food": "raw_meat",   "rideable": false, "carry": 120, "harvest": {"raw_meat": 3, "hide": 2, "thorn": 3}, "extras": ["horns", "mane"]},
-    "mosshulk":         {"name": "Mosshulk",         "body": "quad",   "size": 2.6, "skin": {"pattern": "mottled", "base": [0.33, 0.48, 0.25], "marking": [0.82, 0.8, 0.62], "coverage": 0.35, "accent": [0.9, 0.86, 0.72]}, "fur": 0.07, "color": [0.35, 0.50, 0.28], "accent": [0.55, 0.45, 0.30], "hp": 700, "damage": 30, "speed": 4.0, "torpor": 600, "temperament": "passive",     "diet": "herbivore", "favorite_food": "berries",    "rideable": true,  "carry": 600, "harvest": {"raw_meat": 14, "hide": 8, "fiber": 10}, "extras": ["frill", "mane"]},
-    "glidewing":        {"name": "Glidewing",        "body": "flyer",  "size": 0.9, "skin": {"pattern": "bands", "base": [0.86, 0.88, 0.92], "marking": [0.42, 0.5, 0.62], "coverage": 0.35, "accent": [0.72, 0.58, 0.3]}, "color": [0.55, 0.70, 0.90], "accent": [0.95, 0.95, 1.00], "hp": 110, "damage": 10, "speed": 11.0, "torpor": 90, "temperament": "skittish",    "diet": "herbivore", "favorite_food": "berries",    "rideable": false, "carry": 60,  "harvest": {"raw_meat": 2, "feather": 4}, "extras": ["wing_tips"]},
-    "spire_griffon":    {"name": "Spire Griffon",    "body": "flyer",  "size": 1.8, "skin": {"pattern": "bands", "base": [0.92, 0.89, 0.8], "marking": [0.5, 0.56, 0.68], "coverage": 0.3, "accent": [0.75, 0.6, 0.3]}, "fur": 0.03, "color": [0.92, 0.88, 0.75], "accent": [0.35, 0.50, 0.85], "hp": 320, "damage": 24, "speed": 12.0, "torpor": 260, "temperament": "territorial", "diet": "carnivore", "favorite_food": "prime_meat", "rideable": true,  "carry": 180, "harvest": {"raw_meat": 6, "feather": 8}, "extras": ["crest", "wing_tips"]},
-    "lantern_moth":     {"name": "Lantern Moth",     "body": "insect", "size": 0.6, "skin": {"pattern": "rosettes", "base": [0.9, 0.8, 0.48], "marking": [1.0, 0.95, 0.7], "glow": [1.0, 0.85, 0.45], "glow_energy": 1.6, "coverage": 0.45}, "color": [0.95, 0.85, 0.45], "accent": [1.00, 1.00, 0.70], "hp": 60,  "damage": 4,  "speed": 6.0, "torpor": 50,  "temperament": "passive",     "diet": "herbivore", "favorite_food": "nectar",     "rideable": false, "carry": 20,  "harvest": {"chitin": 2, "glowdust": 3}, "extras": ["crest"]},
-    "cogbeetle":        {"name": "Cogbeetle",        "body": "insect", "size": 1.0, "skin": {"pattern": "plates", "base": [0.62, 0.38, 0.22], "marking": [0.1, 0.35, 0.45], "glow": [0.2, 0.85, 1.0], "glow_energy": 1.4, "wet": 0.3}, "color": [0.55, 0.45, 0.30], "accent": [0.80, 0.65, 0.25], "hp": 200, "damage": 12, "speed": 5.0, "torpor": 160, "temperament": "passive",     "diet": "herbivore", "favorite_food": "metal_ore",  "rideable": false, "carry": 400, "harvest": {"chitin": 6, "metal_ore": 4}, "extras": ["horns"]},
-    "ember_drake":      {"name": "Ember Drake",      "body": "flyer",  "size": 2.2, "skin": {"pattern": "cracks", "base": [0.14, 0.11, 0.1], "marking": [1.0, 0.45, 0.1], "glow": [1.0, 0.4, 0.08], "glow_energy": 2.2, "accent": [0.55, 0.1, 0.07]}, "color": [0.70, 0.20, 0.12], "accent": [1.00, 0.60, 0.10], "hp": 480, "damage": 34, "speed": 13.0, "torpor": 380, "temperament": "aggressive",  "diet": "carnivore", "favorite_food": "prime_meat", "rideable": true,  "carry": 220, "harvest": {"prime_meat": 6, "hide": 6, "ember_scale": 3}, "extras": ["horns", "wing_tips"]},
-    "mire_crawler":     {"name": "Mire Crawler",     "body": "insect", "size": 1.3, "skin": {"pattern": "mottled", "base": [0.3, 0.33, 0.25], "marking": [0.48, 0.55, 0.32], "coverage": 0.55, "wet": 0.4}, "color": [0.25, 0.28, 0.20], "accent": [0.55, 0.70, 0.30], "hp": 230, "damage": 20, "speed": 6.5, "torpor": 200, "temperament": "aggressive",  "diet": "carnivore", "favorite_food": "raw_meat",   "rideable": false, "carry": 150, "harvest": {"chitin": 5, "raw_meat": 3}, "extras": ["horns"]},
-    "sporeback":        {"name": "Gillback",        "body": "quad",   "size": 1.4, "skin": {"pattern": "rosettes", "base": [0.4, 0.32, 0.4], "marking": [0.8, 0.45, 0.95], "glow": [0.7, 0.3, 1.0], "glow_energy": 1.3, "coverage": 0.5}, "color": [0.45, 0.35, 0.45], "accent": [0.85, 0.55, 0.85], "hp": 280, "damage": 12, "speed": 5.0, "torpor": 260, "temperament": "passive",     "diet": "herbivore", "favorite_food": "mushroom",   "rideable": true,  "carry": 300, "harvest": {"raw_meat": 5, "spores": 6}, "extras": ["mane", "frill", "fungal_caps"]},
-    "vault_hound":      {"name": "Vault Hound",      "body": "quad",   "size": 0.9, "skin": {"pattern": "veins", "base": [0.13, 0.13, 0.24], "marking": [0.2, 0.75, 0.7], "glow": [0.15, 0.9, 0.8], "glow_energy": 1.2}, "fur": 0.045, "color": [0.25, 0.25, 0.30], "accent": [0.95, 0.80, 0.30], "hp": 160, "damage": 16, "speed": 10.0, "torpor": 130, "temperament": "territorial", "diet": "carnivore", "favorite_food": "raw_meat",   "rideable": false, "carry": 90,  "harvest": {"raw_meat": 3, "hide": 3}, "extras": ["frill", "horn"]},
-    "ash_rhino":        {"name": "Ash Rhino",        "body": "quad",   "size": 2.2, "skin": {"pattern": "plates", "base": [0.3, 0.28, 0.27], "marking": [0.6, 0.16, 0.08], "glow": [0.9, 0.25, 0.05], "glow_energy": 0.8}, "hit_fx": "dust", "color": [0.40, 0.38, 0.36], "accent": [0.90, 0.40, 0.20], "hp": 600, "damage": 36, "speed": 7.0, "torpor": 500, "temperament": "territorial", "diet": "herbivore", "favorite_food": "berries",    "rideable": true,  "carry": 500, "harvest": {"raw_meat": 10, "hide": 8, "stone": 10}, "extras": ["horn", "tail_club"]},
-    "thunder_strider":  {"name": "Thunder Strider",  "body": "biped",  "size": 1.9, "skin": {"pattern": "bands", "base": [0.9, 0.9, 0.92], "marking": [0.7, 0.12, 0.12], "coverage": 0.3, "accent": [0.85, 0.82, 0.86]}, "color": [0.40, 0.45, 0.65], "accent": [0.80, 0.90, 1.00], "hp": 340, "damage": 20, "speed": 12.5, "torpor": 280, "temperament": "skittish",    "diet": "herbivore", "favorite_food": "berries",    "rideable": true,  "carry": 200, "harvest": {"raw_meat": 6, "feather": 4, "storm_crystal": 1}, "extras": ["crest", "antlers"]},
-    "writ_heron": {"name": "Writ Heron", "body": "flyer", "size": 1.3, "leg_scale": 2.2, "skin": {"pattern": "bands", "base": [0.88, 0.9, 0.93], "marking": [0.38, 0.46, 0.6], "coverage": 0.25, "accent": [0.78, 0.62, 0.3]}, "color": [0.88, 0.9, 0.93], "accent": [0.78, 0.62, 0.3], "hp": 140, "damage": 12, "speed": 9.0, "torpor": 110, "temperament": "skittish", "diet": "carnivore", "favorite_food": "raw_meat", "rideable": false, "carry": 70, "harvest": {"raw_meat": 2, "feather": 5}, "extras": ["crest"]},
-    "snare_stag": {"name": "Snare Stag", "body": "quad", "size": 1.7, "skin": {"pattern": "stripes", "base": [0.52, 0.38, 0.22], "marking": [0.22, 0.15, 0.09], "coverage": 0.35, "accent": [0.85, 0.78, 0.62]}, "color": [0.52, 0.38, 0.22], "accent": [0.85, 0.78, 0.62], "hp": 320, "damage": 24, "speed": 10.0, "torpor": 260, "temperament": "territorial", "diet": "herbivore", "favorite_food": "berries", "rideable": true, "carry": 220, "harvest": {"raw_meat": 6, "hide": 5, "thorn": 2}, "extras": ["antlers"]},
-    "crane_spider": {"name": "Crane Spider", "body": "insect", "size": 1.8, "leg_scale": 2.0, "skin": {"pattern": "plates", "base": [0.55, 0.36, 0.22], "marking": [0.12, 0.3, 0.38], "glow": [1.0, 0.65, 0.3], "glow_energy": 1.1, "wet": 0.25}, "color": [0.55, 0.36, 0.22], "accent": [0.3, 0.36, 0.4], "hp": 380, "damage": 14, "speed": 4.5, "torpor": 320, "temperament": "passive", "diet": "herbivore", "favorite_food": "metal_ore", "rideable": false, "carry": 550, "harvest": {"chitin": 8, "metal_ore": 5}, "extras": ["horns"]},
-    "mourning_toad": {"name": "Mourning Toad", "body": "quad", "size": 0.8, "skin": {"pattern": "mottled", "base": [0.3, 0.32, 0.24], "marking": [0.62, 0.58, 0.44], "coverage": 0.5, "wet": 0.6}, "color": [0.3, 0.32, 0.24], "accent": [0.62, 0.58, 0.44], "hp": 110, "damage": 6, "speed": 5.0, "torpor": 90, "temperament": "passive", "diet": "herbivore", "favorite_food": "mushroom", "rideable": false, "carry": 40, "harvest": {"raw_meat": 2, "spores": 3}, "extras": ["frill", "fungal_caps"]},
-    "tally_magpie": {"name": "Tally Magpie", "body": "flyer", "size": 0.6, "skin": {"pattern": "filigree", "base": [0.12, 0.12, 0.15], "marking": [0.9, 0.75, 0.35], "accent": [0.92, 0.88, 0.78]}, "color": [0.12, 0.12, 0.15], "accent": [0.92, 0.88, 0.78], "hp": 70, "damage": 6, "speed": 12.0, "torpor": 60, "temperament": "skittish", "diet": "herbivore", "favorite_food": "nectar", "rideable": false, "carry": 30, "harvest": {"feather": 3, "glowdust": 1}, "extras": ["crest", "wing_tips"]},
-    "slag_tortoise": {"name": "Slag Tortoise", "body": "quad", "size": 2.0, "skin": {"pattern": "plates", "base": [0.2, 0.17, 0.16], "marking": [0.85, 0.32, 0.08], "glow": [1.0, 0.42, 0.1], "glow_energy": 1.6}, "color": [0.2, 0.17, 0.16], "accent": [0.4, 0.32, 0.28], "hp": 800, "damage": 20, "speed": 3.0, "torpor": 700, "temperament": "passive", "diet": "herbivore", "favorite_food": "metal_ore", "rideable": false, "carry": 700, "harvest": {"stone": 12, "ember_scale": 2, "raw_meat": 6}, "extras": ["tail_spikes", "shell"], "hit_fx": "dust"},
-    "canopy_ram": {"name": "Canopy Ram", "body": "quad", "size": 1.3, "skin": {"pattern": "bands", "base": [0.9, 0.88, 0.84], "marking": [0.62, 0.18, 0.15], "coverage": 0.3, "accent": [0.82, 0.84, 0.88]}, "color": [0.9, 0.88, 0.84], "accent": [0.82, 0.84, 0.88], "hp": 240, "damage": 20, "speed": 9.5, "torpor": 200, "temperament": "territorial", "diet": "herbivore", "favorite_food": "berries", "rideable": false, "carry": 160, "harvest": {"raw_meat": 4, "hide": 3, "storm_crystal": 1}, "extras": ["horns"], "fur": 0.04},
-    "echo_eel": {"name": "Echo Eel", "body": "serpent", "size": 1.0, "skin": {"pattern": "veins", "base": [0.1, 0.11, 0.2], "marking": [0.4, 0.35, 0.85], "glow": [0.55, 0.45, 1.0], "glow_energy": 1.3, "wet": 0.7}, "color": [0.1, 0.11, 0.2], "accent": [0.45, 0.5, 0.7], "hp": 170, "damage": 20, "speed": 9.0, "torpor": 140, "temperament": "aggressive", "diet": "carnivore", "favorite_food": "raw_meat", "rideable": false, "carry": 60, "harvest": {"raw_meat": 3, "glowdust": 2}, "extras": ["frill", "tail_spikes"]},
-    "bell_ewe": {"name": "Bell Ewe", "body": "quad", "size": 1.0, "skin": {"pattern": "mottled", "base": [0.9, 0.88, 0.8], "marking": [0.55, 0.62, 0.42], "coverage": 0.2, "accent": [0.82, 0.72, 0.42]}, "color": [0.9, 0.88, 0.8], "accent": [0.82, 0.72, 0.42], "hp": 130, "damage": 5, "speed": 6.0, "torpor": 100, "temperament": "passive", "diet": "herbivore", "favorite_food": "berries", "rideable": false, "carry": 80, "harvest": {"raw_meat": 3, "fiber": 8}, "extras": ["horns"], "fur": 0.07},
-    "patchling": {"name": "Patchling", "body": "quad", "size": 0.7, "skin": {"pattern": "rosettes", "base": [0.78, 0.9, 0.86], "marking": [0.85, 0.38, 0.62], "glow": [1.0, 0.48, 0.75], "glow_energy": 0.9, "coverage": 0.6, "wet": 0.4}, "color": [0.78, 0.9, 0.86], "accent": [0.18, 0.5, 0.47], "hp": 90, "damage": 6, "speed": 7.0, "torpor": 70, "temperament": "passive", "diet": "herbivore", "favorite_food": "berries", "rideable": false, "carry": 50, "harvest": {"raw_meat": 1, "spores": 2, "glowdust": 1}, "extras": ["crest", "horn", "frill"]},
-    "quill_lion": {"name": "Quill Lion", "body": "quad", "size": 2.0, "skin": {"pattern": "bands", "base": [0.86, 0.8, 0.62], "marking": [0.55, 0.48, 0.32], "coverage": 0.2, "accent": [0.3, 0.42, 0.7]}, "color": [0.86, 0.8, 0.62], "accent": [0.3, 0.42, 0.7], "hp": 420, "damage": 30, "speed": 9.0, "torpor": 336, "temperament": "territorial", "diet": "carnivore", "favorite_food": "prime_meat", "rideable": true, "carry": 260, "harvest": {"prime_meat": 5, "hide": 6}, "extras": ["mane", "frill"], "fur": 0.05},
-    "tuskmaul": {"name": "Tuskmaul", "body": "quad", "size": 2.8, "skin": {"pattern": "stripes", "base": [0.5, 0.36, 0.22], "marking": [0.18, 0.12, 0.08], "coverage": 0.45, "accent": [0.88, 0.82, 0.68]}, "color": [0.5, 0.36, 0.22], "accent": [0.88, 0.82, 0.68], "hp": 900, "damage": 44, "speed": 7.0, "torpor": 720, "temperament": "aggressive", "diet": "carnivore", "favorite_food": "prime_meat", "rideable": true, "carry": 600, "harvest": {"prime_meat": 10, "hide": 10, "thorn": 4}, "extras": ["horns", "tail_club", "mane"]},
-    "sparkwyrm": {"name": "Sparkwyrm", "body": "flyer", "size": 1.4, "skin": {"pattern": "veins", "base": [0.25, 0.3, 0.55], "marking": [1.0, 0.6, 0.3], "glow": [0.4, 0.85, 1.0], "glow_energy": 1.5, "accent": [0.9, 0.45, 0.2]}, "color": [0.25, 0.3, 0.55], "accent": [0.9, 0.45, 0.2], "hp": 260, "damage": 26, "speed": 13.0, "torpor": 208, "temperament": "territorial", "diet": "carnivore", "favorite_food": "raw_meat", "rideable": false, "carry": 120, "harvest": {"raw_meat": 3, "ember_scale": 2, "storm_crystal": 1}, "extras": ["crest", "wing_tips"]},
-    "barkrot_troll": {"name": "Barkrot Troll", "body": "biped", "size": 2.2, "skin": {"pattern": "mottled", "base": [0.28, 0.3, 0.22], "marking": [0.48, 0.44, 0.34], "coverage": 0.55, "wet": 0.3}, "color": [0.28, 0.3, 0.22], "accent": [0.55, 0.5, 0.4], "hp": 620, "damage": 36, "speed": 6.0, "torpor": 496, "temperament": "aggressive", "diet": "carnivore", "favorite_food": "raw_meat", "rideable": false, "carry": 300, "harvest": {"raw_meat": 6, "spores": 6, "wood": 6}, "extras": ["fungal_caps", "horns"]},
-    "ledger_bat": {"name": "Ledger Bat", "body": "flyer", "size": 0.8, "skin": {"pattern": "filigree", "base": [0.1, 0.1, 0.12], "marking": [0.88, 0.72, 0.32], "accent": [0.35, 0.3, 0.32]}, "color": [0.1, 0.1, 0.12], "accent": [0.35, 0.3, 0.32], "hp": 90, "damage": 10, "speed": 12.5, "torpor": 72, "temperament": "skittish", "diet": "carnivore", "favorite_food": "raw_meat", "rideable": false, "carry": 30, "harvest": {"feather": 2, "glowdust": 2}, "extras": ["wing_tips"]},
-    "brandhorn_brute": {"name": "Brandhorn Brute", "body": "biped", "size": 2.4, "skin": {"pattern": "cracks", "base": [0.17, 0.13, 0.12], "marking": [1.0, 0.45, 0.12], "glow": [1.0, 0.4, 0.1], "glow_energy": 1.8, "accent": [0.4, 0.36, 0.34]}, "color": [0.17, 0.13, 0.12], "accent": [0.4, 0.36, 0.34], "hp": 700, "damage": 42, "speed": 6.5, "torpor": 560, "temperament": "aggressive", "diet": "carnivore", "favorite_food": "prime_meat", "rideable": false, "carry": 350, "harvest": {"prime_meat": 6, "hide": 5, "ember_scale": 3}, "extras": ["horns"]},
-    "thunderhoof_bull": {"name": "Thunderhoof Bull", "body": "quad", "size": 2.0, "skin": {"pattern": "bands", "base": [0.88, 0.86, 0.82], "marking": [0.6, 0.16, 0.14], "coverage": 0.25, "accent": [0.78, 0.8, 0.84]}, "color": [0.88, 0.86, 0.82], "accent": [0.78, 0.8, 0.84], "hp": 520, "damage": 32, "speed": 9.5, "torpor": 416, "temperament": "territorial", "diet": "herbivore", "favorite_food": "berries", "rideable": true, "carry": 400, "harvest": {"raw_meat": 8, "hide": 6, "storm_crystal": 2}, "extras": ["horns", "tail_club"]},
-    "hush_wisp": {"name": "Hush Wisp", "body": "flyer", "size": 0.7, "skin": {"pattern": "veins", "base": [0.16, 0.15, 0.3], "marking": [0.55, 0.45, 0.95], "glow": [0.6, 0.45, 1.0], "glow_energy": 1.6, "accent": [0.4, 0.42, 0.6]}, "color": [0.16, 0.15, 0.3], "accent": [0.4, 0.42, 0.6], "hp": 70, "damage": 8, "speed": 11.0, "torpor": 56, "temperament": "skittish", "diet": "herbivore", "favorite_food": "nectar", "rideable": false, "carry": 20, "harvest": {"glowdust": 3}, "extras": ["crest"]},
-    "grove_strider": {"name": "Grove Strider", "body": "biped", "size": 2.0, "skin": {"pattern": "mottled", "base": [0.42, 0.52, 0.32], "marking": [0.86, 0.84, 0.72], "coverage": 0.3, "accent": [0.86, 0.84, 0.72]}, "color": [0.42, 0.52, 0.32], "accent": [0.86, 0.84, 0.72], "hp": 460, "damage": 20, "speed": 8.0, "torpor": 368, "temperament": "passive", "diet": "herbivore", "favorite_food": "berries", "rideable": true, "carry": 320, "harvest": {"raw_meat": 4, "fiber": 8, "wood": 4}, "extras": ["antlers"], "fur": 0.03},
-    "puddle_leaper": {"name": "Puddle Leaper", "body": "quad", "size": 0.9, "skin": {"pattern": "rosettes", "base": [0.42, 0.66, 0.6], "marking": [0.95, 0.5, 0.75], "glow": [1.0, 0.5, 0.8], "glow_energy": 0.8, "wet": 0.7, "coverage": 0.55}, "color": [0.42, 0.66, 0.6], "accent": [0.18, 0.5, 0.47], "hp": 120, "damage": 10, "speed": 8.5, "torpor": 96, "temperament": "skittish", "diet": "herbivore", "favorite_food": "berries", "rideable": false, "carry": 50, "harvest": {"raw_meat": 2, "spores": 2}, "extras": ["frill"], "leg_scale": 0.7}
+    "ridgeback_saurid": {
+      "name": "Ridgeback Saurid",
+      "body": "quad",
+      "size": 1.6,
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.58,
+          0.44,
+          0.26
+        ],
+        "marking": [
+          0.2,
+          0.14,
+          0.09
+        ],
+        "coverage": 0.55,
+        "accent": [
+          0.8,
+          0.25,
+          0.15
+        ]
+      },
+      "color": [
+        0.45,
+        0.55,
+        0.3
+      ],
+      "accent": [
+        0.85,
+        0.4,
+        0.2
+      ],
+      "hp": 260,
+      "damage": 18,
+      "speed": 7.5,
+      "torpor": 220,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": true,
+      "carry": 250,
+      "harvest": {
+        "raw_meat": 6,
+        "hide": 4
+      },
+      "extras": [
+        "crest",
+        "tail_club"
+      ],
+      "shape": {
+        "_reads": "armoured dinosaur",
+        "len": 1.35,
+        "girth": 1.1,
+        "hump": 0.5,
+        "neck": 0.8,
+        "neck_up": 0.55,
+        "head": 0.9,
+        "snout": 1.2,
+        "tail": 1.7,
+        "tail_r": 1.35,
+        "leg_r": 1.35,
+        "legs": 0.9
+      }
+    },
+    "thornmaw": {
+      "name": "Thornmaw",
+      "body": "quad",
+      "size": 1.1,
+      "skin": {
+        "pattern": "rosettes",
+        "base": [
+          0.42,
+          0.4,
+          0.22
+        ],
+        "marking": [
+          0.45,
+          0.17,
+          0.08
+        ],
+        "coverage": 0.5
+      },
+      "color": [
+        0.3,
+        0.42,
+        0.22
+      ],
+      "accent": [
+        0.6,
+        0.15,
+        0.15
+      ],
+      "hp": 150,
+      "damage": 22,
+      "speed": 8.5,
+      "torpor": 120,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 120,
+      "harvest": {
+        "raw_meat": 3,
+        "hide": 2,
+        "thorn": 3
+      },
+      "extras": [
+        "horns",
+        "mane"
+      ],
+      "shape": {
+        "_reads": "stalking big cat",
+        "len": 1.1,
+        "girth": 0.85,
+        "chest": 1.1,
+        "neck": 0.55,
+        "neck_up": 0.6,
+        "head": 1.15,
+        "snout": 0.85,
+        "snout_r": 1.1,
+        "tail": 1.3,
+        "tail_r": 0.6,
+        "leg_r": 1.05,
+        "ears": 0.6
+      }
+    },
+    "mosshulk": {
+      "name": "Mosshulk",
+      "body": "quad",
+      "size": 2.6,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.33,
+          0.48,
+          0.25
+        ],
+        "marking": [
+          0.82,
+          0.8,
+          0.62
+        ],
+        "coverage": 0.35,
+        "accent": [
+          0.9,
+          0.86,
+          0.72
+        ]
+      },
+      "fur": 0.07,
+      "color": [
+        0.35,
+        0.5,
+        0.28
+      ],
+      "accent": [
+        0.55,
+        0.45,
+        0.3
+      ],
+      "hp": 700,
+      "damage": 30,
+      "speed": 4.0,
+      "torpor": 600,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 600,
+      "harvest": {
+        "raw_meat": 14,
+        "hide": 8,
+        "fiber": 10
+      },
+      "extras": [
+        "frill",
+        "mane"
+      ],
+      "shape": {
+        "_reads": "mossy ground-sloth giant",
+        "len": 1.0,
+        "girth": 1.35,
+        "chest": 1.3,
+        "hump": 0.9,
+        "neck": 0.3,
+        "neck_up": 0.5,
+        "head": 1.0,
+        "snout": 0.7,
+        "snout_r": 1.2,
+        "tail": 0.2,
+        "leg_r": 1.7,
+        "stance": 1.1
+      }
+    },
+    "glidewing": {
+      "name": "Glidewing",
+      "body": "flyer",
+      "size": 0.9,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.86,
+          0.88,
+          0.92
+        ],
+        "marking": [
+          0.42,
+          0.5,
+          0.62
+        ],
+        "coverage": 0.35,
+        "accent": [
+          0.72,
+          0.58,
+          0.3
+        ]
+      },
+      "color": [
+        0.55,
+        0.7,
+        0.9
+      ],
+      "accent": [
+        0.95,
+        0.95,
+        1.0
+      ],
+      "hp": 110,
+      "damage": 10,
+      "speed": 11.0,
+      "torpor": 90,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 60,
+      "harvest": {
+        "raw_meat": 2,
+        "feather": 4
+      },
+      "extras": [
+        "wing_tips"
+      ]
+    },
+    "spire_griffon": {
+      "name": "Spire Griffon",
+      "body": "flyer",
+      "size": 1.8,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.92,
+          0.89,
+          0.8
+        ],
+        "marking": [
+          0.5,
+          0.56,
+          0.68
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.75,
+          0.6,
+          0.3
+        ]
+      },
+      "fur": 0.03,
+      "color": [
+        0.92,
+        0.88,
+        0.75
+      ],
+      "accent": [
+        0.35,
+        0.5,
+        0.85
+      ],
+      "hp": 320,
+      "damage": 24,
+      "speed": 12.0,
+      "torpor": 260,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "prime_meat",
+      "rideable": true,
+      "carry": 180,
+      "harvest": {
+        "raw_meat": 6,
+        "feather": 8
+      },
+      "extras": [
+        "crest",
+        "wing_tips"
+      ]
+    },
+    "lantern_moth": {
+      "name": "Lantern Moth",
+      "body": "insect",
+      "size": 0.6,
+      "skin": {
+        "pattern": "rosettes",
+        "base": [
+          0.9,
+          0.8,
+          0.48
+        ],
+        "marking": [
+          1.0,
+          0.95,
+          0.7
+        ],
+        "glow": [
+          1.0,
+          0.85,
+          0.45
+        ],
+        "glow_energy": 1.6,
+        "coverage": 0.45
+      },
+      "color": [
+        0.95,
+        0.85,
+        0.45
+      ],
+      "accent": [
+        1.0,
+        1.0,
+        0.7
+      ],
+      "hp": 60,
+      "damage": 4,
+      "speed": 6.0,
+      "torpor": 50,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "nectar",
+      "rideable": false,
+      "carry": 20,
+      "harvest": {
+        "chitin": 2,
+        "glowdust": 3
+      },
+      "extras": [
+        "crest"
+      ]
+    },
+    "cogbeetle": {
+      "name": "Cogbeetle",
+      "body": "insect",
+      "size": 1.0,
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.62,
+          0.38,
+          0.22
+        ],
+        "marking": [
+          0.1,
+          0.35,
+          0.45
+        ],
+        "glow": [
+          0.2,
+          0.85,
+          1.0
+        ],
+        "glow_energy": 1.4,
+        "wet": 0.3
+      },
+      "color": [
+        0.55,
+        0.45,
+        0.3
+      ],
+      "accent": [
+        0.8,
+        0.65,
+        0.25
+      ],
+      "hp": 200,
+      "damage": 12,
+      "speed": 5.0,
+      "torpor": 160,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "metal_ore",
+      "rideable": false,
+      "carry": 400,
+      "harvest": {
+        "chitin": 6,
+        "metal_ore": 4
+      },
+      "extras": [
+        "horns"
+      ]
+    },
+    "ember_drake": {
+      "name": "Ember Drake",
+      "body": "flyer",
+      "size": 2.2,
+      "skin": {
+        "pattern": "cracks",
+        "base": [
+          0.14,
+          0.11,
+          0.1
+        ],
+        "marking": [
+          1.0,
+          0.45,
+          0.1
+        ],
+        "glow": [
+          1.0,
+          0.4,
+          0.08
+        ],
+        "glow_energy": 2.2,
+        "accent": [
+          0.55,
+          0.1,
+          0.07
+        ]
+      },
+      "color": [
+        0.7,
+        0.2,
+        0.12
+      ],
+      "accent": [
+        1.0,
+        0.6,
+        0.1
+      ],
+      "hp": 480,
+      "damage": 34,
+      "speed": 13.0,
+      "torpor": 380,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "prime_meat",
+      "rideable": true,
+      "carry": 220,
+      "harvest": {
+        "prime_meat": 6,
+        "hide": 6,
+        "ember_scale": 3
+      },
+      "extras": [
+        "horns",
+        "wing_tips"
+      ]
+    },
+    "mire_crawler": {
+      "name": "Mire Crawler",
+      "body": "insect",
+      "size": 1.3,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.3,
+          0.33,
+          0.25
+        ],
+        "marking": [
+          0.48,
+          0.55,
+          0.32
+        ],
+        "coverage": 0.55,
+        "wet": 0.4
+      },
+      "color": [
+        0.25,
+        0.28,
+        0.2
+      ],
+      "accent": [
+        0.55,
+        0.7,
+        0.3
+      ],
+      "hp": 230,
+      "damage": 20,
+      "speed": 6.5,
+      "torpor": 200,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 150,
+      "harvest": {
+        "chitin": 5,
+        "raw_meat": 3
+      },
+      "extras": [
+        "horns"
+      ]
+    },
+    "sporeback": {
+      "name": "Gillback",
+      "body": "quad",
+      "size": 1.4,
+      "skin": {
+        "pattern": "rosettes",
+        "base": [
+          0.4,
+          0.32,
+          0.4
+        ],
+        "marking": [
+          0.8,
+          0.45,
+          0.95
+        ],
+        "glow": [
+          0.7,
+          0.3,
+          1.0
+        ],
+        "glow_energy": 1.3,
+        "coverage": 0.5
+      },
+      "color": [
+        0.45,
+        0.35,
+        0.45
+      ],
+      "accent": [
+        0.85,
+        0.55,
+        0.85
+      ],
+      "hp": 280,
+      "damage": 12,
+      "speed": 5.0,
+      "torpor": 260,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "mushroom",
+      "rideable": true,
+      "carry": 300,
+      "harvest": {
+        "raw_meat": 5,
+        "spores": 6
+      },
+      "extras": [
+        "mane",
+        "frill",
+        "fungal_caps"
+      ],
+      "shape": {
+        "_reads": "fungus-backed tortoise-boar",
+        "len": 0.9,
+        "girth": 1.25,
+        "hump": 1.1,
+        "neck": 0.45,
+        "neck_up": 0.5,
+        "head": 0.85,
+        "snout": 0.6,
+        "snout_r": 1.2,
+        "tail": 0.35,
+        "leg_r": 1.35,
+        "legs": 0.75
+      }
+    },
+    "vault_hound": {
+      "name": "Vault Hound",
+      "body": "quad",
+      "size": 0.9,
+      "skin": {
+        "pattern": "veins",
+        "base": [
+          0.13,
+          0.13,
+          0.24
+        ],
+        "marking": [
+          0.2,
+          0.75,
+          0.7
+        ],
+        "glow": [
+          0.15,
+          0.9,
+          0.8
+        ],
+        "glow_energy": 1.2
+      },
+      "fur": 0.045,
+      "color": [
+        0.25,
+        0.25,
+        0.3
+      ],
+      "accent": [
+        0.95,
+        0.8,
+        0.3
+      ],
+      "hp": 160,
+      "damage": 16,
+      "speed": 10.0,
+      "torpor": 130,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 90,
+      "harvest": {
+        "raw_meat": 3,
+        "hide": 3
+      },
+      "extras": [
+        "frill",
+        "horn"
+      ],
+      "shape": {
+        "_reads": "lean guard hound",
+        "len": 0.95,
+        "girth": 0.75,
+        "chest": 1.2,
+        "haunch": 0.85,
+        "neck": 0.85,
+        "neck_up": 0.8,
+        "head": 0.95,
+        "snout": 1.45,
+        "snout_r": 0.8,
+        "tail": 1.0,
+        "tail_r": 0.55,
+        "leg_r": 0.9,
+        "legs": 1.1,
+        "ears": 1.0
+      }
+    },
+    "ash_rhino": {
+      "name": "Ash Rhino",
+      "body": "quad",
+      "size": 2.2,
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.3,
+          0.28,
+          0.27
+        ],
+        "marking": [
+          0.6,
+          0.16,
+          0.08
+        ],
+        "glow": [
+          0.9,
+          0.25,
+          0.05
+        ],
+        "glow_energy": 0.8
+      },
+      "hit_fx": "dust",
+      "color": [
+        0.4,
+        0.38,
+        0.36
+      ],
+      "accent": [
+        0.9,
+        0.4,
+        0.2
+      ],
+      "hp": 600,
+      "damage": 36,
+      "speed": 7.0,
+      "torpor": 500,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 500,
+      "harvest": {
+        "raw_meat": 10,
+        "hide": 8,
+        "stone": 10
+      },
+      "extras": [
+        "horn",
+        "tail_club"
+      ],
+      "shape": {
+        "_reads": "rhinoceros",
+        "len": 1.15,
+        "girth": 1.35,
+        "chest": 1.2,
+        "neck": 0.35,
+        "neck_up": 0.35,
+        "head": 1.25,
+        "snout": 1.3,
+        "snout_r": 1.45,
+        "tail": 0.3,
+        "tail_r": 0.5,
+        "leg_r": 1.7,
+        "legs": 0.85,
+        "ears": 0.5
+      }
+    },
+    "thunder_strider": {
+      "name": "Thunder Strider",
+      "body": "biped",
+      "size": 1.9,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.9,
+          0.9,
+          0.92
+        ],
+        "marking": [
+          0.7,
+          0.12,
+          0.12
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.85,
+          0.82,
+          0.86
+        ]
+      },
+      "color": [
+        0.4,
+        0.45,
+        0.65
+      ],
+      "accent": [
+        0.8,
+        0.9,
+        1.0
+      ],
+      "hp": 340,
+      "damage": 20,
+      "speed": 12.5,
+      "torpor": 280,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 200,
+      "harvest": {
+        "raw_meat": 6,
+        "feather": 4,
+        "storm_crystal": 1
+      },
+      "extras": [
+        "crest",
+        "antlers"
+      ],
+      "shape": {
+        "_reads": "running raptor-bird",
+        "pitch": 1.2,
+        "girth": 0.85,
+        "head": 0.9,
+        "snout": 1.3,
+        "snout_r": 0.8,
+        "tail": 1.2,
+        "leg_r": 1.1,
+        "legs": 1.15,
+        "arm_r": 0.7,
+        "arm_len": 0.6
+      }
+    },
+    "writ_heron": {
+      "name": "Writ Heron",
+      "body": "flyer",
+      "size": 1.3,
+      "leg_scale": 2.2,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.88,
+          0.9,
+          0.93
+        ],
+        "marking": [
+          0.38,
+          0.46,
+          0.6
+        ],
+        "coverage": 0.25,
+        "accent": [
+          0.78,
+          0.62,
+          0.3
+        ]
+      },
+      "color": [
+        0.88,
+        0.9,
+        0.93
+      ],
+      "accent": [
+        0.78,
+        0.62,
+        0.3
+      ],
+      "hp": 140,
+      "damage": 12,
+      "speed": 9.0,
+      "torpor": 110,
+      "temperament": "skittish",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 70,
+      "harvest": {
+        "raw_meat": 2,
+        "feather": 5
+      },
+      "extras": [
+        "crest"
+      ]
+    },
+    "snare_stag": {
+      "name": "Snare Stag",
+      "body": "quad",
+      "size": 1.7,
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.52,
+          0.38,
+          0.22
+        ],
+        "marking": [
+          0.22,
+          0.15,
+          0.09
+        ],
+        "coverage": 0.35,
+        "accent": [
+          0.85,
+          0.78,
+          0.62
+        ]
+      },
+      "color": [
+        0.52,
+        0.38,
+        0.22
+      ],
+      "accent": [
+        0.85,
+        0.78,
+        0.62
+      ],
+      "hp": 320,
+      "damage": 24,
+      "speed": 10.0,
+      "torpor": 260,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 220,
+      "harvest": {
+        "raw_meat": 6,
+        "hide": 5,
+        "thorn": 2
+      },
+      "extras": [
+        "antlers"
+      ],
+      "shape": {
+        "_reads": "deer",
+        "len": 0.95,
+        "girth": 0.72,
+        "chest": 1.1,
+        "neck": 1.35,
+        "neck_up": 1.15,
+        "head": 0.85,
+        "snout": 1.25,
+        "snout_r": 0.75,
+        "tail": 0.22,
+        "tail_r": 0.6,
+        "leg_r": 0.72,
+        "legs": 1.3,
+        "ears": 0.9
+      }
+    },
+    "crane_spider": {
+      "name": "Crane Spider",
+      "body": "insect",
+      "size": 1.8,
+      "leg_scale": 2.0,
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.55,
+          0.36,
+          0.22
+        ],
+        "marking": [
+          0.12,
+          0.3,
+          0.38
+        ],
+        "glow": [
+          1.0,
+          0.65,
+          0.3
+        ],
+        "glow_energy": 1.1,
+        "wet": 0.25
+      },
+      "color": [
+        0.55,
+        0.36,
+        0.22
+      ],
+      "accent": [
+        0.3,
+        0.36,
+        0.4
+      ],
+      "hp": 380,
+      "damage": 14,
+      "speed": 4.5,
+      "torpor": 320,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "metal_ore",
+      "rideable": false,
+      "carry": 550,
+      "harvest": {
+        "chitin": 8,
+        "metal_ore": 5
+      },
+      "extras": [
+        "horns"
+      ]
+    },
+    "mourning_toad": {
+      "name": "Mourning Toad",
+      "body": "quad",
+      "size": 0.8,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.3,
+          0.32,
+          0.24
+        ],
+        "marking": [
+          0.62,
+          0.58,
+          0.44
+        ],
+        "coverage": 0.5,
+        "wet": 0.6
+      },
+      "color": [
+        0.3,
+        0.32,
+        0.24
+      ],
+      "accent": [
+        0.62,
+        0.58,
+        0.44
+      ],
+      "hp": 110,
+      "damage": 6,
+      "speed": 5.0,
+      "torpor": 90,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "mushroom",
+      "rideable": false,
+      "carry": 40,
+      "harvest": {
+        "raw_meat": 2,
+        "spores": 3
+      },
+      "extras": [
+        "frill",
+        "fungal_caps"
+      ],
+      "shape": {
+        "_reads": "toad",
+        "len": 0.75,
+        "girth": 1.4,
+        "chest": 1.2,
+        "haunch": 1.35,
+        "neck": 0.0,
+        "head": 1.4,
+        "snout": 0.35,
+        "snout_r": 1.6,
+        "tail": 0.0,
+        "leg_r": 1.3,
+        "legs": 0.6,
+        "stance": 1.25
+      }
+    },
+    "tally_magpie": {
+      "name": "Tally Magpie",
+      "body": "flyer",
+      "size": 0.6,
+      "skin": {
+        "pattern": "filigree",
+        "base": [
+          0.12,
+          0.12,
+          0.15
+        ],
+        "marking": [
+          0.9,
+          0.75,
+          0.35
+        ],
+        "accent": [
+          0.92,
+          0.88,
+          0.78
+        ]
+      },
+      "color": [
+        0.12,
+        0.12,
+        0.15
+      ],
+      "accent": [
+        0.92,
+        0.88,
+        0.78
+      ],
+      "hp": 70,
+      "damage": 6,
+      "speed": 12.0,
+      "torpor": 60,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "nectar",
+      "rideable": false,
+      "carry": 30,
+      "harvest": {
+        "feather": 3,
+        "glowdust": 1
+      },
+      "extras": [
+        "crest",
+        "wing_tips"
+      ]
+    },
+    "slag_tortoise": {
+      "name": "Slag Tortoise",
+      "body": "quad",
+      "size": 2.0,
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.2,
+          0.17,
+          0.16
+        ],
+        "marking": [
+          0.85,
+          0.32,
+          0.08
+        ],
+        "glow": [
+          1.0,
+          0.42,
+          0.1
+        ],
+        "glow_energy": 1.6
+      },
+      "color": [
+        0.2,
+        0.17,
+        0.16
+      ],
+      "accent": [
+        0.4,
+        0.32,
+        0.28
+      ],
+      "hp": 800,
+      "damage": 20,
+      "speed": 3.0,
+      "torpor": 700,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "metal_ore",
+      "rideable": false,
+      "carry": 700,
+      "harvest": {
+        "stone": 12,
+        "ember_scale": 2,
+        "raw_meat": 6
+      },
+      "extras": [
+        "tail_spikes",
+        "shell"
+      ],
+      "hit_fx": "dust",
+      "shape": {
+        "_reads": "tortoise",
+        "len": 1.0,
+        "girth": 1.3,
+        "neck": 0.9,
+        "neck_up": 0.35,
+        "head": 0.8,
+        "snout": 0.6,
+        "snout_r": 1.1,
+        "tail": 0.3,
+        "leg_r": 1.55,
+        "legs": 0.6,
+        "stance": 1.2
+      }
+    },
+    "canopy_ram": {
+      "name": "Canopy Ram",
+      "body": "quad",
+      "size": 1.3,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.9,
+          0.88,
+          0.84
+        ],
+        "marking": [
+          0.62,
+          0.18,
+          0.15
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.82,
+          0.84,
+          0.88
+        ]
+      },
+      "color": [
+        0.9,
+        0.88,
+        0.84
+      ],
+      "accent": [
+        0.82,
+        0.84,
+        0.88
+      ],
+      "hp": 240,
+      "damage": 20,
+      "speed": 9.5,
+      "torpor": 200,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 160,
+      "harvest": {
+        "raw_meat": 4,
+        "hide": 3,
+        "storm_crystal": 1
+      },
+      "extras": [
+        "horns"
+      ],
+      "fur": 0.04,
+      "shape": {
+        "_reads": "mountain ram",
+        "len": 0.95,
+        "girth": 1.0,
+        "chest": 1.15,
+        "neck": 0.7,
+        "neck_up": 0.8,
+        "head": 0.95,
+        "snout": 0.9,
+        "snout_r": 0.95,
+        "tail": 0.18,
+        "leg_r": 0.95,
+        "legs": 1.05,
+        "ears": 0.7
+      }
+    },
+    "echo_eel": {
+      "name": "Echo Eel",
+      "body": "serpent",
+      "size": 1.0,
+      "skin": {
+        "pattern": "veins",
+        "base": [
+          0.1,
+          0.11,
+          0.2
+        ],
+        "marking": [
+          0.4,
+          0.35,
+          0.85
+        ],
+        "glow": [
+          0.55,
+          0.45,
+          1.0
+        ],
+        "glow_energy": 1.3,
+        "wet": 0.7
+      },
+      "color": [
+        0.1,
+        0.11,
+        0.2
+      ],
+      "accent": [
+        0.45,
+        0.5,
+        0.7
+      ],
+      "hp": 170,
+      "damage": 20,
+      "speed": 9.0,
+      "torpor": 140,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 60,
+      "harvest": {
+        "raw_meat": 3,
+        "glowdust": 2
+      },
+      "extras": [
+        "frill",
+        "tail_spikes"
+      ]
+    },
+    "bell_ewe": {
+      "name": "Bell Ewe",
+      "body": "quad",
+      "size": 1.0,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.9,
+          0.88,
+          0.8
+        ],
+        "marking": [
+          0.55,
+          0.62,
+          0.42
+        ],
+        "coverage": 0.2,
+        "accent": [
+          0.82,
+          0.72,
+          0.42
+        ]
+      },
+      "color": [
+        0.9,
+        0.88,
+        0.8
+      ],
+      "accent": [
+        0.82,
+        0.72,
+        0.42
+      ],
+      "hp": 130,
+      "damage": 5,
+      "speed": 6.0,
+      "torpor": 100,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 80,
+      "harvest": {
+        "raw_meat": 3,
+        "fiber": 8
+      },
+      "extras": [
+        "horns"
+      ],
+      "fur": 0.07,
+      "shape": {
+        "_reads": "woolly sheep",
+        "len": 0.9,
+        "girth": 1.25,
+        "chest": 1.2,
+        "haunch": 1.15,
+        "neck": 0.5,
+        "neck_up": 0.75,
+        "head": 0.85,
+        "snout": 0.8,
+        "snout_r": 0.9,
+        "tail": 0.15,
+        "leg_r": 0.8,
+        "legs": 0.85,
+        "ears": 0.85
+      }
+    },
+    "patchling": {
+      "name": "Patchling",
+      "body": "quad",
+      "size": 0.7,
+      "skin": {
+        "pattern": "rosettes",
+        "base": [
+          0.78,
+          0.9,
+          0.86
+        ],
+        "marking": [
+          0.85,
+          0.38,
+          0.62
+        ],
+        "glow": [
+          1.0,
+          0.48,
+          0.75
+        ],
+        "glow_energy": 0.9,
+        "coverage": 0.6,
+        "wet": 0.4
+      },
+      "color": [
+        0.78,
+        0.9,
+        0.86
+      ],
+      "accent": [
+        0.18,
+        0.5,
+        0.47
+      ],
+      "hp": 90,
+      "damage": 6,
+      "speed": 7.0,
+      "torpor": 70,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 50,
+      "harvest": {
+        "raw_meat": 1,
+        "spores": 2,
+        "glowdust": 1
+      },
+      "extras": [
+        "crest",
+        "horn",
+        "frill"
+      ],
+      "shape": {
+        "_reads": "small long-eared critter",
+        "len": 0.85,
+        "girth": 0.95,
+        "neck": 0.45,
+        "neck_up": 0.9,
+        "head": 1.35,
+        "snout": 0.6,
+        "snout_r": 0.9,
+        "tail": 1.1,
+        "tail_r": 1.25,
+        "leg_r": 0.9,
+        "legs": 0.8,
+        "ears": 1.5
+      }
+    },
+    "quill_lion": {
+      "name": "Quill Lion",
+      "body": "quad",
+      "size": 2.0,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.86,
+          0.8,
+          0.62
+        ],
+        "marking": [
+          0.55,
+          0.48,
+          0.32
+        ],
+        "coverage": 0.2,
+        "accent": [
+          0.3,
+          0.42,
+          0.7
+        ]
+      },
+      "color": [
+        0.86,
+        0.8,
+        0.62
+      ],
+      "accent": [
+        0.3,
+        0.42,
+        0.7
+      ],
+      "hp": 420,
+      "damage": 30,
+      "speed": 9.0,
+      "torpor": 336,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "prime_meat",
+      "rideable": true,
+      "carry": 260,
+      "harvest": {
+        "prime_meat": 5,
+        "hide": 6
+      },
+      "extras": [
+        "mane",
+        "frill"
+      ],
+      "fur": 0.05,
+      "shape": {
+        "_reads": "lion",
+        "len": 1.05,
+        "girth": 0.95,
+        "chest": 1.25,
+        "haunch": 0.9,
+        "neck": 0.6,
+        "neck_up": 0.7,
+        "head": 1.2,
+        "snout": 0.8,
+        "snout_r": 1.2,
+        "tail": 1.3,
+        "tail_r": 0.5,
+        "leg_r": 1.2,
+        "ears": 0.6
+      }
+    },
+    "tuskmaul": {
+      "name": "Tuskmaul",
+      "body": "quad",
+      "size": 2.8,
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.5,
+          0.36,
+          0.22
+        ],
+        "marking": [
+          0.18,
+          0.12,
+          0.08
+        ],
+        "coverage": 0.45,
+        "accent": [
+          0.88,
+          0.82,
+          0.68
+        ]
+      },
+      "color": [
+        0.5,
+        0.36,
+        0.22
+      ],
+      "accent": [
+        0.88,
+        0.82,
+        0.68
+      ],
+      "hp": 900,
+      "damage": 44,
+      "speed": 7.0,
+      "torpor": 720,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "prime_meat",
+      "rideable": true,
+      "carry": 600,
+      "harvest": {
+        "prime_meat": 10,
+        "hide": 10,
+        "thorn": 4
+      },
+      "extras": [
+        "horns",
+        "tail_club",
+        "mane"
+      ],
+      "shape": {
+        "_reads": "mammoth-boar",
+        "len": 1.1,
+        "girth": 1.4,
+        "chest": 1.35,
+        "hump": 1.0,
+        "neck": 0.3,
+        "neck_up": 0.45,
+        "head": 1.2,
+        "snout": 1.15,
+        "snout_r": 1.3,
+        "tail": 0.25,
+        "tail_r": 0.5,
+        "leg_r": 1.65,
+        "ears": 1.1
+      }
+    },
+    "sparkwyrm": {
+      "name": "Sparkwyrm",
+      "body": "flyer",
+      "size": 1.4,
+      "skin": {
+        "pattern": "veins",
+        "base": [
+          0.25,
+          0.3,
+          0.55
+        ],
+        "marking": [
+          1.0,
+          0.6,
+          0.3
+        ],
+        "glow": [
+          0.4,
+          0.85,
+          1.0
+        ],
+        "glow_energy": 1.5,
+        "accent": [
+          0.9,
+          0.45,
+          0.2
+        ]
+      },
+      "color": [
+        0.25,
+        0.3,
+        0.55
+      ],
+      "accent": [
+        0.9,
+        0.45,
+        0.2
+      ],
+      "hp": 260,
+      "damage": 26,
+      "speed": 13.0,
+      "torpor": 208,
+      "temperament": "territorial",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 120,
+      "harvest": {
+        "raw_meat": 3,
+        "ember_scale": 2,
+        "storm_crystal": 1
+      },
+      "extras": [
+        "crest",
+        "wing_tips"
+      ]
+    },
+    "barkrot_troll": {
+      "name": "Barkrot Troll",
+      "body": "biped",
+      "size": 2.2,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.28,
+          0.3,
+          0.22
+        ],
+        "marking": [
+          0.48,
+          0.44,
+          0.34
+        ],
+        "coverage": 0.55,
+        "wet": 0.3
+      },
+      "color": [
+        0.28,
+        0.3,
+        0.22
+      ],
+      "accent": [
+        0.55,
+        0.5,
+        0.4
+      ],
+      "hp": 620,
+      "damage": 36,
+      "speed": 6.0,
+      "torpor": 496,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 300,
+      "harvest": {
+        "raw_meat": 6,
+        "spores": 6,
+        "wood": 6
+      },
+      "extras": [
+        "fungal_caps",
+        "horns"
+      ],
+      "shape": {
+        "_reads": "hunched gardener troll",
+        "pitch": 0.75,
+        "girth": 1.25,
+        "chest": 1.3,
+        "head": 0.95,
+        "snout": 0.5,
+        "snout_r": 1.3,
+        "tail": 0.0,
+        "leg_r": 1.5,
+        "legs": 0.85,
+        "arm_r": 1.9,
+        "arm_len": 1.4
+      }
+    },
+    "ledger_bat": {
+      "name": "Ledger Bat",
+      "body": "flyer",
+      "size": 0.8,
+      "skin": {
+        "pattern": "filigree",
+        "base": [
+          0.1,
+          0.1,
+          0.12
+        ],
+        "marking": [
+          0.88,
+          0.72,
+          0.32
+        ],
+        "accent": [
+          0.35,
+          0.3,
+          0.32
+        ]
+      },
+      "color": [
+        0.1,
+        0.1,
+        0.12
+      ],
+      "accent": [
+        0.35,
+        0.3,
+        0.32
+      ],
+      "hp": 90,
+      "damage": 10,
+      "speed": 12.5,
+      "torpor": 72,
+      "temperament": "skittish",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 30,
+      "harvest": {
+        "feather": 2,
+        "glowdust": 2
+      },
+      "extras": [
+        "wing_tips"
+      ]
+    },
+    "brandhorn_brute": {
+      "name": "Brandhorn Brute",
+      "body": "biped",
+      "size": 2.4,
+      "skin": {
+        "pattern": "cracks",
+        "base": [
+          0.17,
+          0.13,
+          0.12
+        ],
+        "marking": [
+          1.0,
+          0.45,
+          0.12
+        ],
+        "glow": [
+          1.0,
+          0.4,
+          0.1
+        ],
+        "glow_energy": 1.8,
+        "accent": [
+          0.4,
+          0.36,
+          0.34
+        ]
+      },
+      "color": [
+        0.17,
+        0.13,
+        0.12
+      ],
+      "accent": [
+        0.4,
+        0.36,
+        0.34
+      ],
+      "hp": 700,
+      "damage": 42,
+      "speed": 6.5,
+      "torpor": 560,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "prime_meat",
+      "rideable": false,
+      "carry": 350,
+      "harvest": {
+        "prime_meat": 6,
+        "hide": 5,
+        "ember_scale": 3
+      },
+      "extras": [
+        "horns"
+      ],
+      "shape": {
+        "_reads": "broad-muzzled drum-chested beast (brief)",
+        "pitch": 0.55,
+        "girth": 1.3,
+        "chest": 1.5,
+        "head": 1.1,
+        "snout": 0.9,
+        "snout_r": 1.7,
+        "tail": 0.4,
+        "leg_r": 1.5,
+        "arm_r": 1.8,
+        "arm_len": 1.2
+      }
+    },
+    "thunderhoof_bull": {
+      "name": "Thunderhoof Bull",
+      "body": "quad",
+      "size": 2.0,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.88,
+          0.86,
+          0.82
+        ],
+        "marking": [
+          0.6,
+          0.16,
+          0.14
+        ],
+        "coverage": 0.25,
+        "accent": [
+          0.78,
+          0.8,
+          0.84
+        ]
+      },
+      "color": [
+        0.88,
+        0.86,
+        0.82
+      ],
+      "accent": [
+        0.78,
+        0.8,
+        0.84
+      ],
+      "hp": 520,
+      "damage": 32,
+      "speed": 9.5,
+      "torpor": 416,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 400,
+      "harvest": {
+        "raw_meat": 8,
+        "hide": 6,
+        "storm_crystal": 2
+      },
+      "extras": [
+        "horns",
+        "tail_club"
+      ],
+      "shape": {
+        "_reads": "bull",
+        "len": 1.1,
+        "girth": 1.25,
+        "chest": 1.4,
+        "hump": 0.7,
+        "haunch": 0.95,
+        "neck": 0.45,
+        "neck_up": 0.5,
+        "head": 1.1,
+        "snout": 0.9,
+        "snout_r": 1.25,
+        "tail": 0.6,
+        "tail_r": 0.45,
+        "leg_r": 1.25,
+        "ears": 0.6
+      }
+    },
+    "hush_wisp": {
+      "name": "Hush Wisp",
+      "body": "flyer",
+      "size": 0.7,
+      "skin": {
+        "pattern": "veins",
+        "base": [
+          0.16,
+          0.15,
+          0.3
+        ],
+        "marking": [
+          0.55,
+          0.45,
+          0.95
+        ],
+        "glow": [
+          0.6,
+          0.45,
+          1.0
+        ],
+        "glow_energy": 1.6,
+        "accent": [
+          0.4,
+          0.42,
+          0.6
+        ]
+      },
+      "color": [
+        0.16,
+        0.15,
+        0.3
+      ],
+      "accent": [
+        0.4,
+        0.42,
+        0.6
+      ],
+      "hp": 70,
+      "damage": 8,
+      "speed": 11.0,
+      "torpor": 56,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "nectar",
+      "rideable": false,
+      "carry": 20,
+      "harvest": {
+        "glowdust": 3
+      },
+      "extras": [
+        "crest"
+      ]
+    },
+    "grove_strider": {
+      "name": "Grove Strider",
+      "body": "biped",
+      "size": 2.0,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.42,
+          0.52,
+          0.32
+        ],
+        "marking": [
+          0.86,
+          0.84,
+          0.72
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.86,
+          0.84,
+          0.72
+        ]
+      },
+      "color": [
+        0.42,
+        0.52,
+        0.32
+      ],
+      "accent": [
+        0.86,
+        0.84,
+        0.72
+      ],
+      "hp": 460,
+      "damage": 20,
+      "speed": 8.0,
+      "torpor": 368,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 320,
+      "harvest": {
+        "raw_meat": 4,
+        "fiber": 8,
+        "wood": 4
+      },
+      "extras": [
+        "antlers"
+      ],
+      "fur": 0.03,
+      "shape": {
+        "_reads": "long-legged forest walker",
+        "pitch": 0.6,
+        "girth": 0.85,
+        "head": 0.9,
+        "snout": 0.8,
+        "snout_r": 0.9,
+        "tail": 0.5,
+        "leg_r": 1.0,
+        "legs": 1.35,
+        "arm_r": 1.1,
+        "arm_len": 1.3
+      }
+    },
+    "puddle_leaper": {
+      "name": "Puddle Leaper",
+      "body": "quad",
+      "size": 0.9,
+      "skin": {
+        "pattern": "rosettes",
+        "base": [
+          0.42,
+          0.66,
+          0.6
+        ],
+        "marking": [
+          0.95,
+          0.5,
+          0.75
+        ],
+        "glow": [
+          1.0,
+          0.5,
+          0.8
+        ],
+        "glow_energy": 0.8,
+        "wet": 0.7,
+        "coverage": 0.55
+      },
+      "color": [
+        0.42,
+        0.66,
+        0.6
+      ],
+      "accent": [
+        0.18,
+        0.5,
+        0.47
+      ],
+      "hp": 120,
+      "damage": 10,
+      "speed": 8.5,
+      "torpor": 96,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 50,
+      "harvest": {
+        "raw_meat": 2,
+        "spores": 2
+      },
+      "extras": [
+        "frill"
+      ],
+      "leg_scale": 0.7,
+      "shape": {
+        "_reads": "frog",
+        "len": 0.8,
+        "girth": 1.1,
+        "haunch": 1.4,
+        "neck": 0.0,
+        "head": 1.25,
+        "snout": 0.45,
+        "snout_r": 1.35,
+        "tail": 0.0,
+        "leg_r": 1.1,
+        "stance": 1.3
+      }
+    }
   },
   "bosses": {
-    "the_arbiter":          {"name": "The Arbiter",          "body": "biped",  "size": 6.0, "skin": {"pattern": "filigree", "base": [0.88, 0.9, 0.95], "marking": [0.75, 0.62, 0.32], "glow": [0.6, 0.78, 1.0], "glow_energy": 1.2}, "color": [0.90, 0.92, 1.00], "accent": [0.40, 0.60, 1.00], "hp": 12000, "damage": 80,  "speed": 6.0, "summon_item": "concord_sigil", "adds": "spire_griffon", "attacks": [
-        {"type": "volley", "cd": 7, "count": 5, "radius": 3.5, "spread": 9, "windup": 1.3, "dmg": 0.6, "fx": "light_bolt"},
-        {"type": "slam", "cd": 6, "radius": 6, "windup": 1.4, "dmg": 1.0, "fx": "light_nova"},
-        {"type": "shield", "cd": 22, "amount": 0.06, "phase": 2},
-        {"type": "nova", "cd": 12, "inner": 7, "outer": 20, "windup": 1.6, "dmg": 1.1, "fx": "light_nova", "phase": 3}
-      ]},
-    "worldroot_behemoth":   {"name": "Worldroot Behemoth",   "body": "quad",   "size": 8.0, "skin": {"pattern": "stripes", "base": [0.32, 0.4, 0.2], "marking": [0.16, 0.12, 0.08], "coverage": 0.5}, "color": [0.30, 0.40, 0.20], "accent": [0.70, 0.30, 0.15], "hp": 18000, "damage": 120, "speed": 5.0, "summon_item": "thornwild_sigil", "adds": "thornmaw", "attacks": [
-        {"type": "charge", "cd": 9, "length": 32, "width": 6, "windup": 1.2, "dmg": 1.3, "fx": "boss_slam"},
-        {"type": "quake", "cd": 8, "count": 6, "radius": 3.5, "windup": 1.0, "dmg": 0.8, "fx": "thorn_burst"},
-        {"type": "hazard", "cd": 12, "count": 3, "radius": 4.5, "duration": 9, "slow": 1.0, "windup": 1.0, "dmg": 0.6, "fx": "thorn_burst", "color": [0.35, 0.8, 0.2], "phase": 2},
-        {"type": "slam", "cd": 7, "radius": 7, "windup": 1.5, "dmg": 1.2}
-      ]},
-    "the_colossus_engine":  {"name": "The Colossus Engine",  "body": "biped",  "size": 7.0, "skin": {"pattern": "plates", "base": [0.55, 0.36, 0.22], "marking": [0.12, 0.3, 0.38], "glow": [1.0, 0.6, 0.2], "glow_energy": 1.6, "wet": 0.25}, "color": [0.55, 0.45, 0.35], "accent": [1.00, 0.55, 0.15], "hp": 15000, "damage": 100, "speed": 4.5, "summon_item": "skyforge_sigil", "adds": "cogbeetle", "attacks": [
-        {"type": "slam", "cd": 6, "radius": 8, "windup": 1.6, "dmg": 1.3},
-        {"type": "quake", "cd": 9, "count": 7, "radius": 3.0, "windup": 0.9, "dmg": 0.8, "fx": "fire_bolt"},
-        {"type": "pull", "cd": 14, "radius": 32, "strength": 16, "windup": 1.0, "dmg": 0.0, "fx": "mind_wave", "phase": 2},
-        {"type": "nova", "cd": 11, "inner": 6, "outer": 18, "windup": 1.4, "dmg": 1.0, "fx": "boss_slam", "phase": 2}
-      ]},
-    "the_rot_queen":        {"name": "The Rot Queen",        "body": "insect", "size": 6.0, "skin": {"pattern": "rosettes", "base": [0.22, 0.25, 0.16], "marking": [0.6, 0.35, 0.8], "glow": [0.65, 0.35, 0.95], "glow_energy": 1.4, "coverage": 0.45, "wet": 0.4}, "color": [0.20, 0.25, 0.15], "accent": [0.60, 0.80, 0.30], "hp": 14000, "damage": 90,  "speed": 6.5, "summon_item": "rotbloom_sigil", "adds": "mire_crawler", "attacks": [
-        {"type": "hazard", "cd": 9, "count": 4, "radius": 4.0, "duration": 10, "slow": 1.2, "windup": 1.0, "dmg": 0.7, "fx": "shadow_nova", "color": [0.55, 0.75, 0.2]},
-        {"type": "volley", "cd": 8, "count": 6, "radius": 3.0, "spread": 10, "windup": 1.2, "dmg": 0.5, "fx": "shadow_bolt"},
-        {"type": "blink", "cd": 12, "radius": 8, "windup": 1.0, "dmg": 1.0, "fx": "shadow_nova", "phase": 2},
-        {"type": "slam", "cd": 7, "radius": 6, "windup": 1.3, "dmg": 1.0, "fx": "shadow_nova"}
-      ]},
-    "the_ledger_wraith":    {"name": "The Ledger Wraith",    "body": "flyer",  "size": 5.0, "skin": {"pattern": "filigree", "base": [0.12, 0.12, 0.15], "marking": [0.92, 0.78, 0.38], "glow": [1.0, 0.85, 0.45], "glow_energy": 1.3}, "color": [0.95, 0.85, 0.50], "accent": [0.15, 0.15, 0.20], "hp": 13000, "damage": 85,  "speed": 9.0, "summon_item": "gilded_sigil", "adds": "lantern_moth", "attacks": [
-        {"type": "blink", "cd": 8, "radius": 7, "windup": 1.0, "dmg": 1.0, "fx": "light_nova"},
-        {"type": "volley", "cd": 7, "count": 7, "radius": 2.8, "spread": 12, "windup": 1.2, "dmg": 0.5, "fx": "light_bolt"},
-        {"type": "pull", "cd": 13, "radius": 30, "strength": 13, "windup": 0.9, "dmg": 0.3, "fx": "light_nova"},
-        {"type": "shield", "cd": 20, "amount": 0.08, "phase": 2}
-      ]},
-    "the_cinder_tyrant":    {"name": "The Cinder Tyrant",    "body": "flyer",  "size": 7.5, "skin": {"pattern": "cracks", "base": [0.16, 0.08, 0.06], "marking": [1.0, 0.5, 0.12], "glow": [1.0, 0.45, 0.1], "glow_energy": 2.4}, "color": [0.55, 0.10, 0.08], "accent": [1.00, 0.70, 0.10], "hp": 20000, "damage": 130, "speed": 10.0, "summon_item": "cinder_sigil", "adds": "ember_drake", "attacks": [
-        {"type": "volley", "cd": 7, "count": 6, "radius": 4.0, "spread": 10, "windup": 1.3, "dmg": 0.7, "fx": "meteor"},
-        {"type": "hazard", "cd": 10, "count": 3, "radius": 4.5, "duration": 8, "slow": 0.6, "windup": 1.1, "dmg": 0.9, "fx": "fire_bolt", "color": [1.0, 0.4, 0.1]},
-        {"type": "charge", "cd": 10, "length": 34, "width": 7, "windup": 1.1, "dmg": 1.3, "fx": "meteor", "phase": 2},
-        {"type": "nova", "cd": 13, "inner": 8, "outer": 24, "windup": 1.7, "dmg": 1.2, "fx": "meteor", "phase": 3}
-      ]},
-    "the_tempest_wyrm":     {"name": "The Tempest Wyrm",     "body": "flyer",  "size": 8.0, "skin": {"pattern": "veins", "base": [0.28, 0.32, 0.55], "marking": [0.8, 0.9, 1.0], "glow": [0.75, 0.9, 1.0], "glow_energy": 1.8}, "color": [0.30, 0.35, 0.60], "accent": [0.85, 0.95, 1.00], "hp": 19000, "damage": 110, "speed": 11.0, "summon_item": "storm_sigil", "adds": "glidewing", "attacks": [
-        {"type": "quake", "cd": 7, "count": 8, "radius": 3.0, "windup": 0.8, "dmg": 0.8, "fx": "light_bolt"},
-        {"type": "volley", "cd": 8, "count": 5, "radius": 3.5, "spread": 11, "windup": 1.0, "dmg": 0.6, "fx": "light_bolt"},
-        {"type": "charge", "cd": 9, "length": 36, "width": 6, "windup": 1.0, "dmg": 1.2, "fx": "light_nova"},
-        {"type": "pull", "cd": 12, "radius": 22, "strength": -18, "windup": 0.9, "dmg": 0.4, "fx": "nature_nova", "phase": 2}
-      ]},
-    "the_hollow_mind":      {"name": "The Hollow Mind",      "body": "biped",  "size": 5.5, "skin": {"pattern": "veins", "base": [0.14, 0.14, 0.28], "marking": [0.55, 0.45, 0.95], "glow": [0.6, 0.45, 1.0], "glow_energy": 1.6}, "color": [0.20, 0.20, 0.40], "accent": [0.60, 0.40, 1.00], "hp": 13000, "damage": 95,  "speed": 7.0, "summon_item": "veil_sigil", "adds": "vault_hound", "attacks": [
-        {"type": "blink", "cd": 9, "radius": 8, "windup": 1.1, "dmg": 1.0, "fx": "mind_nova"},
-        {"type": "nova", "cd": 10, "inner": 6, "outer": 20, "windup": 1.5, "dmg": 1.0, "fx": "mind_nova"},
-        {"type": "pull", "cd": 13, "radius": 30, "strength": 15, "windup": 0.9, "dmg": 0.0, "fx": "mind_wave", "phase": 2},
-        {"type": "volley", "cd": 8, "count": 6, "radius": 3.0, "spread": 10, "windup": 1.2, "dmg": 0.6, "fx": "mind_wave", "phase": 2}
-      ]},
-    "the_grove_titan":      {"name": "The Grove Titan",      "body": "biped",  "size": 8.5, "skin": {"pattern": "mottled", "base": [0.38, 0.5, 0.28], "marking": [0.86, 0.84, 0.7], "coverage": 0.3}, "color": [0.40, 0.55, 0.30], "accent": [0.95, 0.95, 0.70], "hp": 17000, "damage": 105, "speed": 4.0, "summon_item": "warden_sigil", "adds": "mosshulk", "attacks": [
-        {"type": "slam", "cd": 6, "radius": 8, "windup": 1.5, "dmg": 1.2, "fx": "nature_nova"},
-        {"type": "quake", "cd": 9, "count": 7, "radius": 3.5, "windup": 1.0, "dmg": 0.8, "fx": "thorn_burst"},
-        {"type": "shield", "cd": 24, "amount": 0.07, "phase": 2},
-        {"type": "hazard", "cd": 11, "count": 4, "radius": 4.0, "duration": 9, "slow": 1.5, "windup": 1.0, "dmg": 0.5, "fx": "nature_nova", "color": [0.4, 0.9, 0.3], "phase": 2}
-      ]},
-    "the_chimera_prime":    {"name": "The Chimera Prime",    "body": "quad",   "size": 7.0, "skin": {"pattern": "rosettes", "base": [0.32, 0.66, 0.6], "marking": [0.9, 0.35, 0.7], "glow": [1.0, 0.45, 0.75], "glow_energy": 1.1, "coverage": 0.5, "wet": 0.5}, "color": [0.30, 0.70, 0.65], "accent": [0.90, 0.30, 0.70], "hp": 22000, "damage": 125, "speed": 8.0, "summon_item": "quickgene_sigil", "adds": "sporeback", "attacks": [
-        {"type": "charge", "cd": 8, "length": 30, "width": 6, "windup": 1.0, "dmg": 1.2},
-        {"type": "volley", "cd": 7, "count": 5, "radius": 3.5, "spread": 9, "windup": 1.1, "dmg": 0.6, "fx": "fire_bolt"},
-        {"type": "hazard", "cd": 11, "count": 3, "radius": 4.0, "duration": 8, "slow": 1.0, "windup": 1.0, "dmg": 0.7, "fx": "thorn_burst", "color": [0.3, 1.0, 0.85], "phase": 2},
-        {"type": "blink", "cd": 12, "radius": 8, "windup": 1.0, "dmg": 1.0, "fx": "mind_nova", "phase": 3}
-      ]}
+    "the_arbiter": {
+      "name": "The Arbiter",
+      "body": "biped",
+      "size": 6.0,
+      "skin": {
+        "pattern": "filigree",
+        "base": [
+          0.88,
+          0.9,
+          0.95
+        ],
+        "marking": [
+          0.75,
+          0.62,
+          0.32
+        ],
+        "glow": [
+          0.6,
+          0.78,
+          1.0
+        ],
+        "glow_energy": 1.2
+      },
+      "color": [
+        0.9,
+        0.92,
+        1.0
+      ],
+      "accent": [
+        0.4,
+        0.6,
+        1.0
+      ],
+      "hp": 12000,
+      "damage": 80,
+      "speed": 6.0,
+      "summon_item": "concord_sigil",
+      "adds": "spire_griffon",
+      "attacks": [
+        {
+          "type": "volley",
+          "cd": 7,
+          "count": 5,
+          "radius": 3.5,
+          "spread": 9,
+          "windup": 1.3,
+          "dmg": 0.6,
+          "fx": "light_bolt"
+        },
+        {
+          "type": "slam",
+          "cd": 6,
+          "radius": 6,
+          "windup": 1.4,
+          "dmg": 1.0,
+          "fx": "light_nova"
+        },
+        {
+          "type": "shield",
+          "cd": 22,
+          "amount": 0.06,
+          "phase": 2
+        },
+        {
+          "type": "nova",
+          "cd": 12,
+          "inner": 7,
+          "outer": 20,
+          "windup": 1.6,
+          "dmg": 1.1,
+          "fx": "light_nova",
+          "phase": 3
+        }
+      ],
+      "shape": {
+        "_reads": "tall robed judge",
+        "pitch": 0.35,
+        "girth": 1.0,
+        "head": 0.9,
+        "snout": 0.3,
+        "tail": 0.0,
+        "arm_r": 1.2,
+        "arm_len": 1.3
+      }
+    },
+    "worldroot_behemoth": {
+      "name": "Worldroot Behemoth",
+      "body": "quad",
+      "size": 8.0,
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.32,
+          0.4,
+          0.2
+        ],
+        "marking": [
+          0.16,
+          0.12,
+          0.08
+        ],
+        "coverage": 0.5
+      },
+      "color": [
+        0.3,
+        0.4,
+        0.2
+      ],
+      "accent": [
+        0.7,
+        0.3,
+        0.15
+      ],
+      "hp": 18000,
+      "damage": 120,
+      "speed": 5.0,
+      "summon_item": "thornwild_sigil",
+      "adds": "thornmaw",
+      "attacks": [
+        {
+          "type": "charge",
+          "cd": 9,
+          "length": 32,
+          "width": 6,
+          "windup": 1.2,
+          "dmg": 1.3,
+          "fx": "boss_slam"
+        },
+        {
+          "type": "quake",
+          "cd": 8,
+          "count": 6,
+          "radius": 3.5,
+          "windup": 1.0,
+          "dmg": 0.8,
+          "fx": "thorn_burst"
+        },
+        {
+          "type": "hazard",
+          "cd": 12,
+          "count": 3,
+          "radius": 4.5,
+          "duration": 9,
+          "slow": 1.0,
+          "windup": 1.0,
+          "dmg": 0.6,
+          "fx": "thorn_burst",
+          "color": [
+            0.35,
+            0.8,
+            0.2
+          ],
+          "phase": 2
+        },
+        {
+          "type": "slam",
+          "cd": 7,
+          "radius": 7,
+          "windup": 1.5,
+          "dmg": 1.2
+        }
+      ],
+      "shape": {
+        "_reads": "mossy ground-sloth giant",
+        "len": 1.0,
+        "girth": 1.35,
+        "chest": 1.3,
+        "hump": 0.9,
+        "neck": 0.3,
+        "neck_up": 0.5,
+        "head": 1.0,
+        "snout": 0.7,
+        "snout_r": 1.2,
+        "tail": 0.2,
+        "leg_r": 1.7,
+        "stance": 1.1
+      }
+    },
+    "the_colossus_engine": {
+      "name": "The Colossus Engine",
+      "body": "biped",
+      "size": 7.0,
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.55,
+          0.36,
+          0.22
+        ],
+        "marking": [
+          0.12,
+          0.3,
+          0.38
+        ],
+        "glow": [
+          1.0,
+          0.6,
+          0.2
+        ],
+        "glow_energy": 1.6,
+        "wet": 0.25
+      },
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "accent": [
+        1.0,
+        0.55,
+        0.15
+      ],
+      "hp": 15000,
+      "damage": 100,
+      "speed": 4.5,
+      "summon_item": "skyforge_sigil",
+      "adds": "cogbeetle",
+      "attacks": [
+        {
+          "type": "slam",
+          "cd": 6,
+          "radius": 8,
+          "windup": 1.6,
+          "dmg": 1.3
+        },
+        {
+          "type": "quake",
+          "cd": 9,
+          "count": 7,
+          "radius": 3.0,
+          "windup": 0.9,
+          "dmg": 0.8,
+          "fx": "fire_bolt"
+        },
+        {
+          "type": "pull",
+          "cd": 14,
+          "radius": 32,
+          "strength": 16,
+          "windup": 1.0,
+          "dmg": 0.0,
+          "fx": "mind_wave",
+          "phase": 2
+        },
+        {
+          "type": "nova",
+          "cd": 11,
+          "inner": 6,
+          "outer": 18,
+          "windup": 1.4,
+          "dmg": 1.0,
+          "fx": "boss_slam",
+          "phase": 2
+        }
+      ],
+      "shape": {
+        "_reads": "walking engine",
+        "pitch": 0.45,
+        "girth": 1.45,
+        "chest": 1.5,
+        "head": 0.8,
+        "snout": 0.4,
+        "tail": 0.0,
+        "leg_r": 1.8,
+        "arm_r": 2.0,
+        "arm_len": 1.4
+      }
+    },
+    "the_rot_queen": {
+      "name": "The Rot Queen",
+      "body": "insect",
+      "size": 6.0,
+      "skin": {
+        "pattern": "rosettes",
+        "base": [
+          0.22,
+          0.25,
+          0.16
+        ],
+        "marking": [
+          0.6,
+          0.35,
+          0.8
+        ],
+        "glow": [
+          0.65,
+          0.35,
+          0.95
+        ],
+        "glow_energy": 1.4,
+        "coverage": 0.45,
+        "wet": 0.4
+      },
+      "color": [
+        0.2,
+        0.25,
+        0.15
+      ],
+      "accent": [
+        0.6,
+        0.8,
+        0.3
+      ],
+      "hp": 14000,
+      "damage": 90,
+      "speed": 6.5,
+      "summon_item": "rotbloom_sigil",
+      "adds": "mire_crawler",
+      "attacks": [
+        {
+          "type": "hazard",
+          "cd": 9,
+          "count": 4,
+          "radius": 4.0,
+          "duration": 10,
+          "slow": 1.2,
+          "windup": 1.0,
+          "dmg": 0.7,
+          "fx": "shadow_nova",
+          "color": [
+            0.55,
+            0.75,
+            0.2
+          ]
+        },
+        {
+          "type": "volley",
+          "cd": 8,
+          "count": 6,
+          "radius": 3.0,
+          "spread": 10,
+          "windup": 1.2,
+          "dmg": 0.5,
+          "fx": "shadow_bolt"
+        },
+        {
+          "type": "blink",
+          "cd": 12,
+          "radius": 8,
+          "windup": 1.0,
+          "dmg": 1.0,
+          "fx": "shadow_nova",
+          "phase": 2
+        },
+        {
+          "type": "slam",
+          "cd": 7,
+          "radius": 6,
+          "windup": 1.3,
+          "dmg": 1.0,
+          "fx": "shadow_nova"
+        }
+      ]
+    },
+    "the_ledger_wraith": {
+      "name": "The Ledger Wraith",
+      "body": "flyer",
+      "size": 5.0,
+      "skin": {
+        "pattern": "filigree",
+        "base": [
+          0.12,
+          0.12,
+          0.15
+        ],
+        "marking": [
+          0.92,
+          0.78,
+          0.38
+        ],
+        "glow": [
+          1.0,
+          0.85,
+          0.45
+        ],
+        "glow_energy": 1.3
+      },
+      "color": [
+        0.95,
+        0.85,
+        0.5
+      ],
+      "accent": [
+        0.15,
+        0.15,
+        0.2
+      ],
+      "hp": 13000,
+      "damage": 85,
+      "speed": 9.0,
+      "summon_item": "gilded_sigil",
+      "adds": "lantern_moth",
+      "attacks": [
+        {
+          "type": "blink",
+          "cd": 8,
+          "radius": 7,
+          "windup": 1.0,
+          "dmg": 1.0,
+          "fx": "light_nova"
+        },
+        {
+          "type": "volley",
+          "cd": 7,
+          "count": 7,
+          "radius": 2.8,
+          "spread": 12,
+          "windup": 1.2,
+          "dmg": 0.5,
+          "fx": "light_bolt"
+        },
+        {
+          "type": "pull",
+          "cd": 13,
+          "radius": 30,
+          "strength": 13,
+          "windup": 0.9,
+          "dmg": 0.3,
+          "fx": "light_nova"
+        },
+        {
+          "type": "shield",
+          "cd": 20,
+          "amount": 0.08,
+          "phase": 2
+        }
+      ]
+    },
+    "the_cinder_tyrant": {
+      "name": "The Cinder Tyrant",
+      "body": "flyer",
+      "size": 7.5,
+      "skin": {
+        "pattern": "cracks",
+        "base": [
+          0.16,
+          0.08,
+          0.06
+        ],
+        "marking": [
+          1.0,
+          0.5,
+          0.12
+        ],
+        "glow": [
+          1.0,
+          0.45,
+          0.1
+        ],
+        "glow_energy": 2.4
+      },
+      "color": [
+        0.55,
+        0.1,
+        0.08
+      ],
+      "accent": [
+        1.0,
+        0.7,
+        0.1
+      ],
+      "hp": 20000,
+      "damage": 130,
+      "speed": 10.0,
+      "summon_item": "cinder_sigil",
+      "adds": "ember_drake",
+      "attacks": [
+        {
+          "type": "volley",
+          "cd": 7,
+          "count": 6,
+          "radius": 4.0,
+          "spread": 10,
+          "windup": 1.3,
+          "dmg": 0.7,
+          "fx": "meteor"
+        },
+        {
+          "type": "hazard",
+          "cd": 10,
+          "count": 3,
+          "radius": 4.5,
+          "duration": 8,
+          "slow": 0.6,
+          "windup": 1.1,
+          "dmg": 0.9,
+          "fx": "fire_bolt",
+          "color": [
+            1.0,
+            0.4,
+            0.1
+          ]
+        },
+        {
+          "type": "charge",
+          "cd": 10,
+          "length": 34,
+          "width": 7,
+          "windup": 1.1,
+          "dmg": 1.3,
+          "fx": "meteor",
+          "phase": 2
+        },
+        {
+          "type": "nova",
+          "cd": 13,
+          "inner": 8,
+          "outer": 24,
+          "windup": 1.7,
+          "dmg": 1.2,
+          "fx": "meteor",
+          "phase": 3
+        }
+      ]
+    },
+    "the_tempest_wyrm": {
+      "name": "The Tempest Wyrm",
+      "body": "flyer",
+      "size": 8.0,
+      "skin": {
+        "pattern": "veins",
+        "base": [
+          0.28,
+          0.32,
+          0.55
+        ],
+        "marking": [
+          0.8,
+          0.9,
+          1.0
+        ],
+        "glow": [
+          0.75,
+          0.9,
+          1.0
+        ],
+        "glow_energy": 1.8
+      },
+      "color": [
+        0.3,
+        0.35,
+        0.6
+      ],
+      "accent": [
+        0.85,
+        0.95,
+        1.0
+      ],
+      "hp": 19000,
+      "damage": 110,
+      "speed": 11.0,
+      "summon_item": "storm_sigil",
+      "adds": "glidewing",
+      "attacks": [
+        {
+          "type": "quake",
+          "cd": 7,
+          "count": 8,
+          "radius": 3.0,
+          "windup": 0.8,
+          "dmg": 0.8,
+          "fx": "light_bolt"
+        },
+        {
+          "type": "volley",
+          "cd": 8,
+          "count": 5,
+          "radius": 3.5,
+          "spread": 11,
+          "windup": 1.0,
+          "dmg": 0.6,
+          "fx": "light_bolt"
+        },
+        {
+          "type": "charge",
+          "cd": 9,
+          "length": 36,
+          "width": 6,
+          "windup": 1.0,
+          "dmg": 1.2,
+          "fx": "light_nova"
+        },
+        {
+          "type": "pull",
+          "cd": 12,
+          "radius": 22,
+          "strength": -18,
+          "windup": 0.9,
+          "dmg": 0.4,
+          "fx": "nature_nova",
+          "phase": 2
+        }
+      ]
+    },
+    "the_hollow_mind": {
+      "name": "The Hollow Mind",
+      "body": "biped",
+      "size": 5.5,
+      "skin": {
+        "pattern": "veins",
+        "base": [
+          0.14,
+          0.14,
+          0.28
+        ],
+        "marking": [
+          0.55,
+          0.45,
+          0.95
+        ],
+        "glow": [
+          0.6,
+          0.45,
+          1.0
+        ],
+        "glow_energy": 1.6
+      },
+      "color": [
+        0.2,
+        0.2,
+        0.4
+      ],
+      "accent": [
+        0.6,
+        0.4,
+        1.0
+      ],
+      "hp": 13000,
+      "damage": 95,
+      "speed": 7.0,
+      "summon_item": "veil_sigil",
+      "adds": "vault_hound",
+      "attacks": [
+        {
+          "type": "blink",
+          "cd": 9,
+          "radius": 8,
+          "windup": 1.1,
+          "dmg": 1.0,
+          "fx": "mind_nova"
+        },
+        {
+          "type": "nova",
+          "cd": 10,
+          "inner": 6,
+          "outer": 20,
+          "windup": 1.5,
+          "dmg": 1.0,
+          "fx": "mind_nova"
+        },
+        {
+          "type": "pull",
+          "cd": 13,
+          "radius": 30,
+          "strength": 15,
+          "windup": 0.9,
+          "dmg": 0.0,
+          "fx": "mind_wave",
+          "phase": 2
+        },
+        {
+          "type": "volley",
+          "cd": 8,
+          "count": 6,
+          "radius": 3.0,
+          "spread": 10,
+          "windup": 1.2,
+          "dmg": 0.6,
+          "fx": "mind_wave",
+          "phase": 2
+        }
+      ],
+      "shape": {
+        "_reads": "thin hooded figure",
+        "pitch": 0.4,
+        "girth": 0.8,
+        "head": 1.3,
+        "snout": 0.2,
+        "tail": 0.0,
+        "arm_r": 0.8,
+        "arm_len": 1.5
+      }
+    },
+    "the_grove_titan": {
+      "name": "The Grove Titan",
+      "body": "biped",
+      "size": 8.5,
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.38,
+          0.5,
+          0.28
+        ],
+        "marking": [
+          0.86,
+          0.84,
+          0.7
+        ],
+        "coverage": 0.3
+      },
+      "color": [
+        0.4,
+        0.55,
+        0.3
+      ],
+      "accent": [
+        0.95,
+        0.95,
+        0.7
+      ],
+      "hp": 17000,
+      "damage": 105,
+      "speed": 4.0,
+      "summon_item": "warden_sigil",
+      "adds": "mosshulk",
+      "attacks": [
+        {
+          "type": "slam",
+          "cd": 6,
+          "radius": 8,
+          "windup": 1.5,
+          "dmg": 1.2,
+          "fx": "nature_nova"
+        },
+        {
+          "type": "quake",
+          "cd": 9,
+          "count": 7,
+          "radius": 3.5,
+          "windup": 1.0,
+          "dmg": 0.8,
+          "fx": "thorn_burst"
+        },
+        {
+          "type": "shield",
+          "cd": 24,
+          "amount": 0.07,
+          "phase": 2
+        },
+        {
+          "type": "hazard",
+          "cd": 11,
+          "count": 4,
+          "radius": 4.0,
+          "duration": 9,
+          "slow": 1.5,
+          "windup": 1.0,
+          "dmg": 0.5,
+          "fx": "nature_nova",
+          "color": [
+            0.4,
+            0.9,
+            0.3
+          ],
+          "phase": 2
+        }
+      ],
+      "shape": {
+        "_reads": "long-legged forest walker",
+        "pitch": 0.6,
+        "girth": 0.85,
+        "head": 0.9,
+        "snout": 0.8,
+        "snout_r": 0.9,
+        "tail": 0.5,
+        "leg_r": 1.0,
+        "legs": 1.35,
+        "arm_r": 1.1,
+        "arm_len": 1.3
+      }
+    },
+    "the_chimera_prime": {
+      "name": "The Chimera Prime",
+      "body": "quad",
+      "size": 7.0,
+      "skin": {
+        "pattern": "rosettes",
+        "base": [
+          0.32,
+          0.66,
+          0.6
+        ],
+        "marking": [
+          0.9,
+          0.35,
+          0.7
+        ],
+        "glow": [
+          1.0,
+          0.45,
+          0.75
+        ],
+        "glow_energy": 1.1,
+        "coverage": 0.5,
+        "wet": 0.5
+      },
+      "color": [
+        0.3,
+        0.7,
+        0.65
+      ],
+      "accent": [
+        0.9,
+        0.3,
+        0.7
+      ],
+      "hp": 22000,
+      "damage": 125,
+      "speed": 8.0,
+      "summon_item": "quickgene_sigil",
+      "adds": "sporeback",
+      "attacks": [
+        {
+          "type": "charge",
+          "cd": 8,
+          "length": 30,
+          "width": 6,
+          "windup": 1.0,
+          "dmg": 1.2
+        },
+        {
+          "type": "volley",
+          "cd": 7,
+          "count": 5,
+          "radius": 3.5,
+          "spread": 9,
+          "windup": 1.1,
+          "dmg": 0.6,
+          "fx": "fire_bolt"
+        },
+        {
+          "type": "hazard",
+          "cd": 11,
+          "count": 3,
+          "radius": 4.0,
+          "duration": 8,
+          "slow": 1.0,
+          "windup": 1.0,
+          "dmg": 0.7,
+          "fx": "thorn_burst",
+          "color": [
+            0.3,
+            1.0,
+            0.85
+          ],
+          "phase": 2
+        },
+        {
+          "type": "blink",
+          "cd": 12,
+          "radius": 8,
+          "windup": 1.0,
+          "dmg": 1.0,
+          "fx": "mind_nova",
+          "phase": 3
+        }
+      ],
+      "shape": {
+        "_reads": "lion",
+        "len": 1.05,
+        "girth": 0.95,
+        "chest": 1.25,
+        "haunch": 0.9,
+        "neck": 0.6,
+        "neck_up": 0.7,
+        "head": 1.2,
+        "snout": 0.8,
+        "snout_r": 1.2,
+        "tail": 1.3,
+        "tail_r": 0.5,
+        "leg_r": 1.2,
+        "ears": 0.6
+      }
+    }
   }
 }
