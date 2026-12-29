@@ -216,7 +216,9 @@ func _leg(pos: Vector3, length: float, r: float) -> Node3D:
 	knee.position = Vector3(0, -upper, 0)
 	pivot.add_child(knee)
 	_part(_sphere(r * 1.15), _mat, Vector3.ZERO, knee)
-	_part(_capsule(r * 0.9, upper + r * 0.5), _mat, Vector3(0, -upper * 0.5, 0), knee)
+	# Shin tapers to a slim ankle (sinewy, not a column); heavy bodies keep it thick.
+	var shin := _part(_capsule(r * lerpf(0.9, 0.72, clampf(1.6 - _sh("leg_r"), 0.0, 1.0)), upper + r * 0.5), _mat, Vector3(0, -upper * 0.5, 0), knee)
+	shin.scale = Vector3(1.0, 1.0, 1.0)
 	var foot := Node3D.new()        # container: _plant_feet keeps it unsquashed
 	foot.name = "Foot"
 	foot.position = Vector3(0, -upper, 0.04)
@@ -574,7 +576,7 @@ func _build_quad() -> void:
 		hump.scale = Vector3(1.0, 1.3, 0.8)
 	var front := 0.42 * ln + 0.55 * gr * chs            # chest front edge, body units
 	var nk := _sh("neck")
-	var up := _sh("neck_up", 0.9)
+	var up := _sh("neck_up", 0.9) - 0.22 * fierce      # predators carry the head low
 	var nlen := 0.75 * nk
 	var head_at: Vector3
 	if nk > 0.05:
@@ -624,6 +626,14 @@ func _build_quad() -> void:
 	for x in [-lx, lx]:
 		for z in [lz, -lz]:
 			_leg(Vector3(x, 0.85 + lift, z), 0.85 + lift, lr)
+	# Muscle: shoulder and haunch masses on fierce / heavy bodies (definition, not a balloon).
+	var mu := maxf(fierce, _sh("muscle", 0.0))
+	if mu > 0.3:
+		for x2 in [-lx, lx]:
+			var sh_m := _part(_sphere(0.24 * gr * (0.8 + 0.4 * mu)), _mat, Vector3(x2 * 1.05, by + 0.08 * gr, lz * 0.95))
+			sh_m.scale = Vector3(0.75, 1.15, 1.0)
+			var th_m := _part(_sphere(0.22 * gr * (0.8 + 0.4 * mu)), _mat, Vector3(x2 * 1.05, by - 0.02 * gr, -lz * 0.95))
+			th_m.scale = Vector3(0.7, 1.1, 1.05)
 	if _sh("wings", 0.0) > 0.0:                        # dragons: wings at the shoulders
 		wing_rest = 0.55
 		for side in [-1.0, 1.0]:
@@ -718,6 +728,11 @@ func _build_biped() -> void:
 		return
 	if _sh("arms") <= 0.0:                              # plant monsters on a stem: no arms
 		return
+	var mu2 := maxf(fierce, _sh("muscle", 0.0))
+	if mu2 > 0.5 and ar > 0.09:                         # brutes: deltoids over the shoulders
+		for sx3 in [-1.0, 1.0]:
+			var dm := _part(_sphere(ar * 1.7), _mat, top + Vector3(sx3 * (shoulder_r + ar * 0.2), 0.02, 0.02))
+			dm.scale = Vector3(1.0, 0.85, 1.0)
 	# Arms hang from shoulder pivots, hands slightly forward; arm_raise lifts
 	# them toward the front (1.4 = reaching straight out, like a shambling walker).
 	for sx in [-1.0, 1.0]:
@@ -1520,6 +1535,21 @@ func add_extras(list: Array) -> int:
 						qp.size = Vector3(0.24, 0.06, 0.24) * qg
 						var qm := _part(qp, _accent, Vector3(sin(qa) * 0.42 * qg, qy + cos(qa) * 0.38 * qg, (0.55 - row * 0.22) * ql))
 						qm.rotation = Vector3(0.25, 0, -qa)
+			"bristles":   # S38: a crest of stiff dark hackles along the spine (boars, wolves)
+				var bty: float = torso.position.y if torso else 1.0
+				var bg := _sh("girth")
+				var bl := _sh("len")
+				var bc := _mat.albedo_color.darkened(0.55)
+				for i in 11:
+					var t := float(i) / 10.0
+					var bz := lerpf(0.75, -0.55, t) * bl
+					var bh := 0.22 * bg * _sh("bristle_len", 1.0) * (1.0 - 0.6 * absf(t - 0.3))
+					var bb := Vector3(0, bty + 0.42 * bg + 0.06 * sin(t * PI), bz)
+					var bp2 := [bb, bb + Vector3(0, bh * 0.5, -bh * 0.1), bb + Vector3(0, bh * 0.85, -bh * 0.3), bb + Vector3(0, bh, -bh * 0.5)]
+					var bm := MeshInstance3D.new()
+					bm.mesh = horn_mesh(bp2, 0.035 * bg, bc, bc.lightened(0.25), 6, 5)
+					bm.material_override = _horn_material()
+					add_child(bm)
 			"spine_dome":   # M21: a hedgehog's dome of spines over the back
 				var dy: float = torso.position.y if torso else 1.0
 				var rng := RandomNumberGenerator.new()

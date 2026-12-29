@@ -12,7 +12,7 @@ extends Node
 ## matches (falls back to the primitives if the body plan changed).
 
 const DIR := "res://assets/creatures/smooth/"
-const BLEND := 0.09          # smooth-union radius (body units, size 1)
+const BLEND := 0.065         # smooth-union radius (body units, size 1); S38: 0.09 melted muscles into balloons
 const CELL := 0.05           # surface-nets cell size (body units)
 const WEIGHT_FALLOFF := 0.07
 

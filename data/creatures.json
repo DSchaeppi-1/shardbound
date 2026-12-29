@@ -648,7 +648,8 @@
       },
       "extras": [
         "frill",
-        "horn"
+        "horn",
+        "bristles"
       ],
       "shape": {
         "_reads": "lean guard hound",
@@ -669,7 +670,8 @@
         "horn_len": 0.6,
         "eye_glow": "#c8ff7a",
         "mane_len": 0.6,
-        "fur_tips": 0.2
+        "fur_tips": 0.2,
+        "bristle_len": 0.5
       },
       "active": "night"
     },
@@ -741,7 +743,8 @@
         "ears": 0.5,
         "horn_len": 1.1,
         "horn_r": 1.2,
-        "feet": "hoof"
+        "feet": "hoof",
+        "muscle": 0.8
       },
       "active": "day"
     },
@@ -1576,7 +1579,8 @@
       },
       "extras": [
         "tusks",
-        "mane"
+        "mane",
+        "bristles"
       ],
       "shape": {
         "_reads": "mammoth-boar",
@@ -1597,7 +1601,9 @@
         "horn_r": 1.4,
         "feet": "pad",
         "mane_len": 1.0,
-        "fur_tips": 0.15
+        "fur_tips": 0.15,
+        "bristle_len": 0.8,
+        "muscle": 0.8
       },
       "active": "any",
       "fur": 0.1
@@ -1726,7 +1732,8 @@
         "arm_len": 1.4,
         "horn_style": "hooks",
         "horn_len": 0.7,
-        "claws": 1.3
+        "claws": 1.3,
+        "muscle": 0.8
       },
       "active": "day"
     },
@@ -1853,7 +1860,8 @@
         "horn_style": "bull",
         "horn_len": 1.1,
         "horn_r": 1.4,
-        "claws": 1.3
+        "claws": 1.3,
+        "muscle": 0.8
       },
       "active": "day"
     },
@@ -1928,7 +1936,8 @@
         "horn_r": 1.3,
         "feet": "hoof",
         "mane_len": 1.0,
-        "fur_tips": 0.1
+        "fur_tips": 0.1,
+        "muscle": 0.8
       },
       "active": "day",
       "fur": 0.05
@@ -2174,7 +2183,9 @@
         "raw_meat": 4,
         "hide": 3
       },
-      "extras": [],
+      "extras": [
+        "bristles"
+      ],
       "shape": {
         "_reads": "wolf",
         "len": 1.0,
@@ -2194,7 +2205,8 @@
         "claws": 1.1,
         "eye_glow": "#c8ff7a",
         "mane_len": 1.2,
-        "fur_tips": 0.3
+        "fur_tips": 0.3,
+        "bristle_len": 0.6
       },
       "note": "They follow the herds between districts and belong to none.",
       "active": "night"
@@ -2266,7 +2278,8 @@
         "ears": 0.55,
         "claws": 1.5,
         "mane_len": 0.8,
-        "fur_tips": 0.35
+        "fur_tips": 0.35,
+        "muscle": 0.8
       },
       "note": "It owns whatever ridge it is standing on.",
       "active": "any"
@@ -2396,7 +2409,8 @@
       },
       "extras": [
         "tusks",
-        "mane"
+        "mane",
+        "bristles"
       ],
       "shape": {
         "_reads": "wild boar",
@@ -2418,7 +2432,8 @@
         "horn_len": 0.8,
         "horn_r": 0.9,
         "mane_len": 1.8,
-        "fur_tips": -0.2
+        "fur_tips": -0.2,
+        "bristle_len": 1.3
       },
       "note": "Ugly, fast, and delicious.",
       "active": "day"
@@ -3127,7 +3142,8 @@
         "hands": 0.9,
         "claws": 1.4,
         "mane_len": 1.2,
-        "fur_tips": 0.1
+        "fur_tips": 0.1,
+        "muscle": 0.8
       },
       "note": "It sleeps as a rock. The moss gives it away.",
       "active": "any"
@@ -3426,7 +3442,8 @@
         "arm_len": 2.0,
         "hands": 1.0,
         "mane_len": 0.6,
-        "fur_tips": 0.25
+        "fur_tips": 0.25,
+        "muscle": 0.8
       },
       "note": "Riggers time their lifts by its swing.",
       "active": "day"
@@ -3919,7 +3936,8 @@
         "orbit": 12,
         "orbit_r": 1.3,
         "glass_color": "#8fc8ff",
-        "eye_glow": "#9fdcff"
+        "eye_glow": "#9fdcff",
+        "muscle": 0.8
       },
       "note": "It is trying to put itself back into the shape of the sky."
     },
@@ -4612,7 +4630,8 @@
       },
       "extras": [
         "tusks",
-        "mane"
+        "mane",
+        "bristles"
       ],
       "shape": {
         "_reads": "boar",
@@ -4634,7 +4653,8 @@
         "horn_len": 0.75,
         "horn_r": 1.0,
         "mane_len": 1.2,
-        "fur_tips": -0.2
+        "fur_tips": -0.2,
+        "bristle_len": 1.0
       },
       "note": "Pact children are given the scar the boar has."
     },
@@ -4694,7 +4714,8 @@
         "ember_scale": 1
       },
       "extras": [
-        "mane"
+        "mane",
+        "bristles"
       ],
       "shape": {
         "_reads": "wolf",
@@ -4714,7 +4735,8 @@
         "ears": 1.0,
         "eye_glow": "#ff9a40",
         "mane_len": 1.4,
-        "fur_tips": -0.3
+        "fur_tips": -0.3,
+        "bristle_len": 0.8
       },
       "note": "Each pack sings one chord. Two packs never share one."
     },
