@@ -90,6 +90,39 @@
 				"stilt": {"stilts": true},
 				"school": {"stilts": true, "lamps": 4}
 			}
+		},
+		"cinderhorde": {
+			"_note": "Planned town (scripts/world/village_camp.gd): round felt tents that open at the top like a bell. tower = the horn tower; bells, drum, harp, stack = what stands on or by it.",
+			"style": "mouth",
+			"trades": {
+				"tower": {"tower": true},
+				"bells": {"bells": true},
+				"drum": {"drum": true, "harp": true},
+				"hush": {"harp": true},
+				"kitchen": {"stack": true}
+			}
+		},
+		"stormroot": {
+			"_note": "Planned town (scripts/world/village_camp.gd): a pale trunk that forks and forks again over a deck, hanging rope instead of walls. tall = metres more tree.",
+			"style": "fork",
+			"trades": {
+				"platform": {"tall": 3.0, "lamps": 4},
+				"rod": {"rod": true},
+				"works": {"wheel": true},
+				"axle": {"wheel": true},
+				"school": {"lamps": 3},
+				"stones": {"tall": 1.5}
+			}
+		},
+		"verdant_wardens": {
+			"_note": "Planned town (scripts/world/village_camp.gd): undyed wool over bent bows, a bell on every line. tree = lives inside a living tree.",
+			"style": "bow",
+			"trades": {
+				"bell": {"bell": true, "taller": 0.6},
+				"tree": {"tree": true},
+				"notice": {"tree": true, "notes": true},
+				"warden": {"taller": 0.8}
+			}
 		}
 	}
 }

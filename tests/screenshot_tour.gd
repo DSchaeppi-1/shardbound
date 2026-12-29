@@ -1522,7 +1522,7 @@ func _village_shots(out_dir: String, only: String) -> void:
 		main._update_sun()
 	for p: Dictionary in all:
 		var behind: bool = want.has("village_behind") and p["id"] in ["den", "turf"]
-		var over: bool = want.has("village_over") and p["id"] in ["ring", "rings"]
+		var over: bool = want.has("village_over") and p["type"] == "yard" and p["id"] != "ford"
 		if not behind and not over and not want.has("village_" + p["id"]) and not (want.has("village") and p["id"] in ["hall", "den", "anvil", "vat", "stump", "ring", "story", "ford"]):
 			continue
 		var f: Vector3 = main.Village.facing(p)
