@@ -421,10 +421,48 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		print("saved spell")
 		Engine.time_scale = 1.0
 		main.time_of_day = 0.36
+	# Envoys: "envoy_<guild>@<hour>" looks at them (or at their board, if they are behind a door), "+" opens the panel.
+	for ev: String in only.split(","):
+		if not ev.begins_with("envoy_"):
+			continue
+		var en: Node3D = main.npcs.filter(func(q: Node3D) -> bool: return q.guild["id"] == ev.substr(6).get_slice("@", 0))[0]
+		main.weather.force("clear")
+		main.time_of_day = float(ev.get_slice("@", 1).trim_suffix("+")) / 24.0
+		p.visible = false
+		for i in 60:
+			main.town_life.tick(0.13)
+		var look: Node3D = en if en.out_now else en.post
+		p.global_position = look.global_position + Vector3.UP
+		main.streamer.ensure_loaded(look.global_position)
+		for i in 60:
+			main.town_life.tick(0.13)
+		var ef := Vector3(sin(look.rotation.y), 0, cos(look.rotation.y))
+		var ecam := Camera3D.new()
+		main.add_child(ecam)
+		ecam.global_position = look.global_position + ef * 5.0 + ef.cross(Vector3.UP) * 1.4
+		ecam.global_position.y = maxf(look.global_position.y, GameData.height(ecam.global_position.x, ecam.global_position.z)) + 1.9
+		ecam.look_at(look.global_position + Vector3.UP * 1.6)
+		ecam.current = true
+		main._update_sun()
+		main.hud.visible = ev.ends_with("+")
+		if ev.ends_with("+"):
+			look.interact(p)
+		for i in 12:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("village_%s.png" % ev))
+		print("saved ", ev, " ", main.town_life.describe(en))
+		main.hud.close_panel()
+		main.hud.visible = true
+		p.visible = true
+		p.camera.current = true
+		ecam.queue_free()
 	# Guild quest-giver with its banner.
 	if only.split(",").has("npc"):
 		var npc: Node3D = main.npcs[1]
-		var nfwd: Vector3 = npc.global_transform.basis.z
+		main.time_of_day = 11.0 / 24.0         # his hours at the post
+		for i in 45:
+			main.town_life.tick(0.1)
+		var nfwd: Vector3 = -npc.global_transform.basis.z
 		var nfrom: Vector3 = npc.global_position - nfwd * 3.5   # inside E reach so the "Talk to" prompt shows
 		nfrom.y = GameData.height(nfrom.x, nfrom.z) + 1.0
 		main.streamer.ensure_loaded(nfrom)

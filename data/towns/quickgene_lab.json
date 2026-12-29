@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. seat = which pew or bench they take (civic.gd seats()).",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. envoy = the guild's envoy. seat = which pew or bench they take (civic.gd seats()).",
 	"guild": "quickgene_lab",
 	"centre": [
 		-204,
@@ -162,6 +162,19 @@
 				0
 			]
 		},
+		"director": {
+			"name": "The Director's flat",
+			"x": -159.0,
+			"z": 33.0,
+			"door": [
+				-154.4,
+				33.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
 		"sister": {
 			"name": "Sister's Lodge",
 			"x": -159.0,
@@ -232,6 +245,11 @@
 			"x": -287.5,
 			"z": 84.5,
 			"ring": 4.7
+		},
+		"post": {
+			"name": "The Plaza road post",
+			"x": -140.7,
+			"z": 40.4
 		},
 		"temple": {
 			"name": "The First Shell",
@@ -351,6 +369,20 @@
 			[
 				-288.0,
 				84.0
+			]
+		],
+		"boil>post": [
+			[
+				-218.0,
+				96.0
+			],
+			[
+				-164.0,
+				48.0
+			],
+			[
+				-140.7,
+				40.4
 			]
 		],
 		"boil>rack": [
@@ -517,6 +549,16 @@
 				96.0
 			]
 		],
+		"egg>director": [
+			[
+				-152.0,
+				52.0
+			],
+			[
+				-152.0,
+				32.0
+			]
+		],
 		"egg>pictures": [
 			[
 				-152.0,
@@ -529,6 +571,16 @@
 			[
 				-172.0,
 				116.0
+			]
+		],
+		"egg>post": [
+			[
+				-152.0,
+				52.0
+			],
+			[
+				-140.7,
+				40.4
 			]
 		],
 		"egg>tide": [
@@ -1265,6 +1317,100 @@
 		]
 	},
 	"people": [
+		{
+			"npc": 92,
+			"id": "ilsa_venn",
+			"name": "Dr. Ilsa Venn",
+			"job": "Director, guild leader",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9b8a0",
+				"hair": "#2c2c3a",
+				"tunic": "#e08a78",
+				"pants": "#4a4640"
+			},
+			"home": "director",
+			"lines": [
+				"She bites because she likes you. That one bites because of a filing error.",
+				"Breed for one thing at a time. The young more often take the better parent's trait, and about one in fourteen brings something new.",
+				"Bertil's my son. He's a very tall... he's a very good man. I'm told that he has an almanac.",
+				"Beryl dries the photograph in pocket thirty-one. She's never mentioned it. I've never mentioned it. I've started leaving her a boiled sweet in thirty-two.",
+				"Mother goes to sit with it at night. She thinks I don't know. I had the lock taken off years ago.",
+				"My granddaughter Sprig was under the bed when I apologized to bed six. I saw her shoe. I went on, though. I thought that somebody ought to hear me do it.",
+				"Specimen for a vacancy. My father wrote that. We never asked it if it wanted to be a person. It was asked to be ten thousand of them. If you're going up there... take a blanket. Ottoline will know which."
+			],
+			"day": [
+				{
+					"at": 390,
+					"act": "eat",
+					"place": "director"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "egg",
+					"leave": 473,
+					"from": "director",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "boil",
+					"leave": 690,
+					"from": "egg",
+					"lane": 0
+				},
+				{
+					"at": 810,
+					"act": "meet",
+					"place": "post",
+					"leave": 776,
+					"from": "boil",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "egg",
+					"leave": 956,
+					"from": "post",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "director",
+					"leave": 1193,
+					"from": "egg",
+					"lane": 0
+				},
+				{
+					"at": 1281,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1240,
+					"from": "director",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1377,
+					"act": "rest",
+					"place": "director",
+					"leave": 1336,
+					"from": "temple",
+					"lane": 0
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "director"
+				}
+			],
+			"envoy": true
+		},
 		{
 			"npc": 93,
 			"id": "philippa_dace",

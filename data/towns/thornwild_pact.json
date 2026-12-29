@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. seat = which pew or bench they take (civic.gd seats()).",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. envoy = the guild's envoy. seat = which pew or bench they take (civic.gd seats()).",
 	"guild": "thornwild_pact",
 	"centre": [
 		-84,
@@ -220,6 +220,11 @@
 			"name": "The outer jungle",
 			"x": -132.0,
 			"z": -267.1
+		},
+		"post": {
+			"name": "The Plaza road post",
+			"x": -88.2,
+			"z": -121.4
 		},
 		"temple": {
 			"name": "The Closing Grove",
@@ -693,6 +698,20 @@
 				-195.6
 			]
 		],
+		"hall>gate": [
+			[
+				-71.8,
+				-153.5
+			],
+			[
+				-97.3,
+				-177.5
+			],
+			[
+				-114.6,
+				-178.8
+			]
+		],
 		"hall>pit": [
 			[
 				-71.8,
@@ -767,6 +786,16 @@
 			[
 				-114.6,
 				-178.8
+			]
+		],
+		"pit>post": [
+			[
+				-96.7,
+				-171.5
+			],
+			[
+				-88.2,
+				-121.4
 			]
 		],
 		"pit>ring": [
@@ -1275,6 +1304,106 @@
 		]
 	},
 	"people": [
+		{
+			"npc": 12,
+			"id": "grask",
+			"name": "Grask",
+			"job": "Chieftain, guild leader",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#9a9a9a",
+				"tunic": "#6e4a30",
+				"pants": "#5a4a34"
+			},
+			"home": "hall",
+			"lines": [
+				"Words blow away. Show me where it hurt.",
+				"Take a ridgeback with a club and raw meat. Knock it down, feed it while it sleeps, and be there when it wakes. That last part is the promise.",
+				"This one is for my wife, this one for my son. This one is for a goat. I was young, and I had promised the goat.",
+				"Little Ketta has no scars, and people tease her. I showed her mine that's missing. A chief ought to be able to stand next to a child and be the same.",
+				"Vell at Skyforge is my cousin. My father cursed that marriage. I send them a ham at midwinter, and we don't discuss it.",
+				"Bo smelled the seed sack and asked me what I was sorry for. He was six. I've had to be careful around that boy.",
+				"My father said that the roots were starving. I was seven. I had been playing in the roots. Help me carry a sack."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "train",
+					"place": "gate",
+					"leave": 341,
+					"from": "hall",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "pit",
+					"leave": 532,
+					"from": "gate",
+					"lane": 0
+				},
+				{
+					"at": 600,
+					"act": "meet",
+					"place": "post",
+					"leave": 582,
+					"from": "pit",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "pit",
+					"leave": 762,
+					"from": "post",
+					"lane": 0
+				},
+				{
+					"at": 870,
+					"act": "work",
+					"place": "hall",
+					"leave": 858,
+					"from": "pit",
+					"lane": 0
+				},
+				{
+					"at": 1110,
+					"act": "eat",
+					"place": "pit",
+					"leave": 1098,
+					"from": "hall",
+					"lane": 0
+				},
+				{
+					"at": 1186,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1152,
+					"from": "pit",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1245,
+					"act": "rest",
+					"place": "pit",
+					"leave": 1211,
+					"from": "temple",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "hall",
+					"leave": 1248,
+					"from": "pit",
+					"lane": 0
+				}
+			],
+			"envoy": true
+		},
 		{
 			"npc": 13,
 			"id": "hesk",

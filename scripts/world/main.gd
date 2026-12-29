@@ -726,8 +726,15 @@ func _place_guild_sites() -> void:
 		add_child(npc)
 		npc.setup(g)
 		npc.global_position = np
-		npc.look_at(Vector3(0, np.y, 0), Vector3.UP)
+		npc.rotation.y = atan2(-np.x, -np.z)       # toward the Plaza
 		npcs.append(npc)
+		var post := preload("res://scripts/npc/envoy_post.gd").new()
+		add_child(post)
+		post.setup(g, npc)
+		post.global_position = np
+		post.rotation.y = npc.rotation.y
+		post.settle()
+		npc.post = post
 		# Boss altar deep in the district.
 		var ap := GameData.district_center(i, 1050.0)
 		var altar := preload("res://scripts/boss/altar.gd").new()

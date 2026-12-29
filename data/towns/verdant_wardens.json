@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. seat = which pew or bench they take (civic.gd seats()).",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. envoy = the guild's envoy. seat = which pew or bench they take (civic.gd seats()).",
 	"guild": "verdant_wardens",
 	"centre": [
 		-97,
@@ -223,6 +223,11 @@
 			"name": "The deep jungle edge",
 			"x": -158.7,
 			"z": 218.4
+		},
+		"post": {
+			"name": "The Plaza road post",
+			"x": -88.2,
+			"z": 121.4
 		},
 		"temple": {
 			"name": "The Shelter",
@@ -672,6 +677,16 @@
 			[
 				-99.6,
 				162.8
+			]
+		],
+		"pail>post": [
+			[
+				-117.0,
+				154.4
+			],
+			[
+				-88.2,
+				121.4
 			]
 		],
 		"pail>school": [
@@ -1240,6 +1255,102 @@
 		]
 	},
 	"people": [
+		{
+			"npc": 82,
+			"id": "thalen_orrin",
+			"name": "Thalen Orrin",
+			"job": "Elder, guild leader",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d9a27c",
+				"hair": "#e6e2dc",
+				"tunic": "#7f9b62",
+				"pants": "#8a7a5a"
+			},
+			"home": "bell",
+			"lines": [
+				"Speak softly. Not for me. For him.",
+				"A bell ewe stops ringing when something's near. Berries will win one. After that, listen for the quiet.",
+				"My sister Petra makes felt on a volcano. She sends me slippers. I can't wear them. They're too comfortable.",
+				"Little Lotte tied a bell to my sleeve. I've carried thirty for other people. I didn't know what to do with my arm. I've been holding it very still.",
+				"Three of us on one hill, taking turns. I haven't had anyone to say 'your watch' to in thirty years.",
+				"Edith sings for the Titan every night, right outside. Good of her. And Ezra made a joke, and I laughed, and I was frightened by how much it felt like sleep.",
+				"Did you hear that? ...No. There's nothing. That's what I'm hearing. I can't recall when I last heard nothing. Would you sit there? Just there. And say that it's your watch."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "watch",
+					"place": "bell"
+				},
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "pail",
+					"leave": 468,
+					"from": "bell",
+					"lane": 0
+				},
+				{
+					"at": 570,
+					"act": "meet",
+					"place": "post",
+					"leave": 554,
+					"from": "pail",
+					"lane": 0
+				},
+				{
+					"at": 750,
+					"act": "eat",
+					"place": "pail",
+					"leave": 734,
+					"from": "post",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "work",
+					"place": "bell",
+					"leave": 828,
+					"from": "pail",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "bell"
+				},
+				{
+					"at": 1196,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1160,
+					"from": "bell",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1257,
+					"act": "rest",
+					"place": "bell",
+					"leave": 1221,
+					"from": "temple",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "watch",
+					"place": "bell"
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "bell"
+				}
+			],
+			"envoy": true
+		},
 		{
 			"npc": 83,
 			"id": "liesl_orrin",

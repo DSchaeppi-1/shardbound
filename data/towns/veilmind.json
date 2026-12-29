@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. seat = which pew or bench they take (civic.gd seats()).",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. envoy = the guild's envoy. seat = which pew or bench they take (civic.gd seats()).",
 	"guild": "veilmind",
 	"centre": [
 		0,
@@ -224,6 +224,11 @@
 			"x": 0.0,
 			"z": 320.0
 		},
+		"post": {
+			"name": "The Plaza road post",
+			"x": 0.0,
+			"z": 150.0
+		},
 		"temple": {
 			"name": "The Still Water",
 			"x": -50.0,
@@ -314,6 +319,20 @@
 			[
 				32.0,
 				174.0
+			]
+		],
+		"handle>post": [
+			[
+				12.0,
+				132.0
+			],
+			[
+				6.0,
+				132.0
+			],
+			[
+				0.0,
+				150.0
 			]
 		],
 		"handle>rinse": [
@@ -1496,6 +1515,69 @@
 		]
 	},
 	"people": [
+		{
+			"npc": 72,
+			"id": "the_whisper",
+			"name": "The Whisper",
+			"job": "Keeper of what was taken, guild leader",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#2b2d4a",
+				"pants": "#2e3550"
+			},
+			"home": "handle",
+			"lines": [
+				"We've met. You were very polite about it.",
+				"Small Forgetting makes an enemy lose you. It lasts only a few breaths. All forgetting does, if you wait at the edge of it.",
+				"I had a sister who sat with people in their pain. I thought it was cruel. She thought I was. We were young, and only one of us was wrong.",
+				"Cosima dusts round my clues. Yesterday one had been moved nearer to the door. I taught her nothing, and she's learned it. I find that I'm frightened of being caught by somebody who makes my soup.",
+				"Fifty letters. I've read them all. She has never once asked. That's how I know that she knows.",
+				"That little boy, Taddeo, shouts every secret in the city and nobody listens. I've envied few people so much.",
+				"You keep coming back. Good. There's a question that you haven't asked me, and I am not allowed to hint. I have left the door open. It has no handle, you see. It never could be shut."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "handle"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "handle"
+				},
+				{
+					"at": 780,
+					"act": "meet",
+					"place": "post",
+					"leave": 771,
+					"from": "handle",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "handle",
+					"leave": 951,
+					"from": "post",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "handle"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "handle"
+				}
+			],
+			"envoy": true
+		},
 		{
 			"npc": 73,
 			"id": "mask_seller",
