@@ -37,6 +37,7 @@ var _tex_mats: Dictionary = {}
 
 const HarvestableScript := preload("res://scripts/world/harvestable.gd")
 const DistrictProps := preload("res://scripts/world/district_props.gd")
+const Village := preload("res://scripts/world/village.gd")
 const GroundPlants := preload("res://scripts/world/ground_plants.gd")
 var props_placed := 0
 
@@ -645,6 +646,8 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 			root.set_meta("blocked", blocked)
 			root.set_meta("rng_state", rng.state)
 			return
+	if biome != "city":
+		village().build_chunk(root, CHUNK)
 	for site: Vector3 in ExplorerNote.sites():
 		if chunk_of(site) == key:
 			blocked.append(Rect2(site.x, site.z, 0, 0).grow(ExplorerNote.CLEAR))
@@ -906,6 +909,8 @@ func _rand_point(rng: RandomNumberGenerator, ox: float, oz: float) -> Vector3:
 
 
 func _is_blocked(p: Vector3, blocked: Array) -> bool:
+	if Village.blocks(p.x, p.z):
+		return true   # plots and footpaths of the planned towns
 	if GameData.arena_at(p.x, p.z, 3.0) >= 0:
 		return true   # keep boss arenas clear
 	for b in blocked:
@@ -985,9 +990,29 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 
 
 var _arch: RefCounted = null
+var _village: RefCounted = null
 
 
 ## Guild building styles, created on first use.
+func village() -> RefCounted:
+	if _village == null:
+		_village = Village.new(self)
+	return _village
+
+
+## After a save or a host's world put its bases down: take away the planned
+## buildings that stood in for them before they arrived.
+func clear_claimed_plots() -> void:
+	for p: Dictionary in Village.plots():
+		var key := chunk_of(Vector3(p["x"], 0, p["z"]))
+		if _chunks.has(key) and Village.claimed(p):
+			var old: Node3D = _chunks[key]
+			_chunks.erase(key)
+			remove_child(old)
+			old.queue_free()
+			ensure_loaded(Vector3(p["x"], 0, p["z"]))
+
+
 func architecture() -> RefCounted:
 	if _arch == null:
 		_arch = load("res://scripts/world/architecture.gd").new(self)

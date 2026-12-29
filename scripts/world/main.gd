@@ -7,6 +7,7 @@ extends Node3D
 
 const DAY_LENGTH := 2880.0   # real seconds per full day (48 min: one game hour = 2 min; NPC routines are timed to this)
 
+const Village := preload("res://scripts/world/village.gd")
 var env: Environment
 var sky_mat: ShaderMaterial
 var lighting: Dictionary = {}
@@ -261,6 +262,7 @@ func _restore_world(save: Dictionary) -> void:
 	BS.clear_all()
 	for s in save.get("structures", []):
 		spawn_saved_piece(s)
+	streamer.clear_claimed_plots()
 	for t in GameState.tames:
 		if is_instance_valid(t):
 			t.queue_free()
@@ -271,7 +273,7 @@ func _restore_world(save: Dictionary) -> void:
 		spawner.add_child(cr)
 		var p: Array = d["pos"]
 		streamer.ensure_loaded(Vector3(p[0], p[1], p[2]))
-		cr.global_position = Vector3(p[0], p[1] + 0.5, p[2])
+		cr.global_position = Village.step_out(Vector3(p[0], p[1] + 0.5, p[2]))
 		if cr.owner_name != "":
 			cr.state = Creature.State.STAY   # an ally's tame: waits for its owner to rejoin
 			cr._update_label()
@@ -311,7 +313,7 @@ func _process(dt: float) -> void:
 	if player and Input.is_action_just_pressed("load") and GameState.has_save():
 		var save := GameState.load_game()
 		var pp: Array = save.get("player_pos", [0, 5, 0])
-		player.global_position = Vector3(pp[0], pp[1] + 1.0, pp[2])
+		player.global_position = Village.step_out(Vector3(pp[0], pp[1] + 1.0, pp[2]))
 		_restore_world(save)
 		Events.say("Game loaded")
 	if player and not smoke:
