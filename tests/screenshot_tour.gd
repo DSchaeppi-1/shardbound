@@ -598,9 +598,13 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			["hoofs", ["plumb_ox", "hook_goat", "forkhorn_elk", "shelter_bear", "scarline_boar", "choir_wolf", "tally_badger"]],
 			["small", ["stilt_owl", "marble_newt", "gill_otter", "knot_python", "kiln_newt", "bellthroat_vulture", "vote_crow"], 7.0],
 			["last", ["halfmask_fox", "gapshell_snail", "market_cat", "bell_hare", "brood_moa", "quilt_pangolin"], 8.0],
-			["claws", ["ridge_bear", "boulder_troll", "thorn_raptor", "highland_elk"], 5.5]]:
+			["claws", ["ridge_bear", "boulder_troll", "thorn_raptor", "highland_elk"], 5.5],
+			["faces", ["greycoat_wolf", "quill_lion", "thorn_raptor", "boulder_troll", "glass_hound"], 4.5],
+			["faces_night", ["greycoat_wolf", "dire_lynx", "the_faded", "glass_hound", "choir_wolf"], 4.5, 0.97]]:
 		if not only.split(",").has(mg[0]):
 			continue
+		if mg.size() > 3:
+			main.time_of_day = float(mg[3])     # night line-ups: eyeshine
 		var mc: Vector3 = Vector3(-14, 0, 112)
 		mc.y = GameData.height(mc.x, mc.z) + 1.0
 		main.streamer.ensure_loaded(mc)

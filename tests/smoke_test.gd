@@ -2317,8 +2317,20 @@ func run(m: Node) -> void:
 	check(ft_b.body.foot_style() == "paw" and ft_e.body.foot_style() == "hoof" and ft_hand != null and ft_hand.get_child_count() >= 6, "feet by kind: bear paws with claws, elk hooves; troll hands have clawed fingers")
 	for ft_x in [ft_b, ft_e, ft_t]:
 		ft_x.free()
+	# Polish: predators glare (fierce brows, amber eyes, fangs); night hunters' eyes glow
+	var fc_w := Creature.new()
+	fc_w.setup("greycoat_wolf", 3)
+	var fc_s := Creature.new()
+	fc_s.setup("snare_stag", 3)
+	var fc_fangs := 0
+	for fh in fc_w.body.head.get_children():
+		if fh is MeshInstance3D and fh.material_override == fc_w.body._horn_mat:
+			fc_fangs += 1
+	check(fc_w.body.fierce > 0.8 and fc_w.body._eye_mat.emission_enabled and fc_fangs == 2 and fc_s.body.fierce < 0.5 and not fc_s.body._eye_mat.emission_enabled, "predators glare: wolves have fangs and eyes that glow at night; stags keep calm dark eyes")
+	fc_w.free()
+	fc_s.free()
 	check(GameData.species.size() >= 80, "M21: the bestiary holds %d species (target 80)" % GameData.species.size())
-	check(hn_n == 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks)" % hn_n)
+	check(hn_n >= 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks + fangs)" % hn_n)
 	hn.free()
 	check(sm_ok and sm_hidden, "creatures wear one smooth skinned surface (baked per species) that follows the animated body")
 	smc.queue_free()
