@@ -2217,6 +2217,16 @@ func run(m: Node) -> void:
 		if hm is MeshInstance3D and hm.material_override == hn.body._horn_mat:
 			hn_n += 1
 	var hn_mesh: Mesh = preload("res://scripts/creatures/creature_body.gd").horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0), Vector3(0, 0.6, 0.2), Vector3(0, 0.8, 0.5)], 0.08, Color.BROWN, Color.WHITE)
+	# M21 Bestiary: Wilds pool spawns in every district; designs carry a field note
+	var wl: Dictionary = GameData.creature_pools.get("wilds", {})
+	var wl_ok: bool = wl.get("ids", []).size() >= 6
+	for wid in wl.get("ids", []):
+		wl_ok = wl_ok and GameData.species.has(wid) and GameData.species[wid].has("note") and GameData.species[wid].has("shape") and ResourceLoader.exists("res://assets/creatures/smooth/%s.res" % wid)
+	var wl_keep: float = float(wl.get("chance", 0.0))
+	wl["chance"] = 1.0
+	var wl_pick: String = main.spawner.pick_species(GameData.guilds[0])
+	wl["chance"] = wl_keep
+	check(wl_ok and wl.get("ids", []).has(wl_pick) and GameData.species.size() >= 39, "Wilds creatures (%d) roam every district: designed, shaped, baked, with a field note (%d species)" % [wl.get("ids", []).size(), GameData.species.size()])
 	check(hn_n == 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks)" % hn_n)
 	hn.free()
 	check(sm_ok and sm_hidden, "creatures wear one smooth skinned surface (baked per species) that follows the animated body")

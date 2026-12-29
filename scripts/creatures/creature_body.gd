@@ -853,6 +853,35 @@ func _horn_pair(style: String) -> void:
 		head.add_child(mi)
 
 
+## Branching antlers: a main beam per side (up and back) with tines that
+## fork forward off it; shape keys antler_len / antler_tines.
+func _antlers() -> void:
+	var L := _hs * _sh("antler_len")
+	var r0 := 0.05 * _hs * _sh("horn_r")
+	var col := (_accent.albedo_color if _accent else Color(0.8, 0.72, 0.58)).lerp(Color(0.72, 0.6, 0.44), 0.5)
+	var tipc := col.lightened(0.35)
+	var beam := [Vector3(0.12, 0.24, -0.02), Vector3(0.34, 0.6, -0.16), Vector3(0.5, 0.88, -0.3), Vector3(0.56, 1.08, -0.22)]
+	var tines := int(_sh("antler_tines", 3.0))
+	for sx in [-1.0, 1.0]:
+		var bp: Array = []
+		for i in 4:
+			var c: Vector3 = beam[i] * (L if i > 0 else _hs)
+			bp.append(Vector3(c.x * sx, c.y, c.z))
+		var mi := MeshInstance3D.new()
+		mi.mesh = horn_mesh(bp, r0, col, tipc)
+		mi.material_override = _horn_material()
+		head.add_child(mi)
+		for k in tines:
+			var t := 0.35 + 0.55 * float(k) / float(maxi(tines - 1, 1))
+			var o := _bez(bp, t)
+			var tl := 0.32 * L * (1.0 - 0.3 * t)
+			var tp := [o, o + Vector3(0.04 * sx, 0.1, 0.12) * tl * 3.0, o + Vector3(0.06 * sx, 0.3, 0.2) * tl * 3.0, o + Vector3(0.05 * sx, 0.42, 0.14) * tl * 3.0]
+			var ti := MeshInstance3D.new()
+			ti.mesh = horn_mesh(tp, r0 * 0.6, col, tipc, 8, 7)
+			ti.material_override = _horn_material()
+			head.add_child(ti)
+
+
 static func _bez(p: Array, t: float) -> Vector3:
 	var u := 1.0 - t
 	return p[0] * u * u * u + p[1] * 3.0 * u * u * t + p[2] * 3.0 * u * t * t + p[3] * t * t * t
@@ -911,12 +940,9 @@ func add_extras(list: Array) -> int:
 				if ok:
 					_horn_pair("nose")
 			"antlers":
-				for x in [-0.14, 0.14]:
-					var a := _part(_capsule(0.025, 0.5), _accent, Vector3(x, 0.38, -0.02), head) if head else null
-					if a:
-						a.rotation.z = -signf(x) * 0.5
-						var tine := _part(_capsule(0.02, 0.26), _accent, Vector3(0, 0.12, 0.06), a)
-						tine.rotation.x = 0.9
+				ok = head != null
+				if ok:
+					_antlers()
 			"frill":
 				var fm := CylinderMesh.new()
 				fm.top_radius = 0.55
@@ -937,6 +963,18 @@ func add_extras(list: Array) -> int:
 				rim.position = Vector3(0, ty - 0.12, 0)
 				rim.scale = Vector3(1.0, 0.6, 1.25)
 				add_child(rim)
+			"spine_dome":   # M21: a hedgehog's dome of spines over the back
+				var dy: float = torso.position.y if torso else 1.0
+				var rng := RandomNumberGenerator.new()
+				rng.seed = 77
+				var gr := _sh("girth")
+				for i in 90:
+					var u := rng.randf()
+					var az := rng.randf() * TAU
+					var el := acos(1.0 - u * 1.1)          # upper dome, a little past the sides
+					var dir := Vector3(sin(el) * cos(az), cos(el), sin(el) * sin(az) * 1.25)
+					var spn := _part(_cone(0.075, 0.55 * rng.randf_range(0.8, 1.2)), _accent, Vector3(0, dy, 0) + dir * Vector3(0.5, 0.48, 0.75) * gr)
+					spn.basis = Basis(Quaternion(Vector3.UP, (dir + Vector3(0, 0, -0.35)).normalized()))   # point out, raked back
 			"fungal_caps":   # M19: shelf mushrooms growing from the back
 				var fy: float = torso.position.y if torso else 1.0
 				for i in 4:
