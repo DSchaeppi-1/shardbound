@@ -2725,6 +2725,7 @@ func run(m: Node) -> void:
 	GameState.reset_state()
 	check(GameState.inventory.is_empty() and GameState.level == 1 and GameState.tames.is_empty(), "quit to title resets the run state (was level %d)" % menu_lvl)
 
+	await _m23(p)
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
 		print("FAILED: ", f)
@@ -2742,6 +2743,7 @@ func _make_tame(id: String, male: bool, at: Vector3) -> Creature:
 	c.global_position = at
 	c._become_tamed()
 	c.male = male
+	c._ability_cd = 0.0
 	return c
 
 
@@ -3112,3 +3114,205 @@ func _civic_survey(p: Node3D) -> Dictionary:
 	out["ms"] = main.streamer.civic().worst_ms
 	p.global_position = was
 	return out
+
+
+## M23: creature moves, mana abilities and companion (synergy) bonuses.
+func _m23(p: Node3D) -> void:
+	var sp: Dictionary = GameData.species
+	var mv_bad: Array = []
+	var ab_kinds := {}
+	for id in sp:
+		var d: Dictionary = sp[id]
+		var ms: Array = d.get("moves", [])
+		var ok: bool = not ms.is_empty() and not GameData.ability_def(str(d.get("ability", ""))).is_empty() and not (d.get("synergy", {}) as Dictionary).is_empty() \
+			and str(d.get("element", "")) in GameData.mana_cfg.get("elements", {})
+		for m in ms:
+			ok = ok and not GameData.move_def(str(m)).is_empty()
+		if not ok:
+			mv_bad.append(id)
+		ab_kinds[str(GameData.ability_def(str(d.get("ability", ""))).get("kind", ""))] = true
+	check(mv_bad.is_empty() and ab_kinds.size() >= 18, "every species has moves, a mana ability, an element and a companion bonus (%d ability kinds; bad: %s)" % [ab_kinds.size(), mv_bad])
+	var dragons_ok := true
+	for did in ["ember_drake", "heath_drake"]:
+		var dm: Array = sp[did]["moves"]
+		dragons_ok = dragons_ok and dm.has("bite") and dm.has("claw") and dm.has("tail_slam") and str(GameData.ability_def(sp[did]["ability"]).get("kind")) == "breath"
+	check(dragons_ok, "dragons bite, claw and tail-slam on top of their elemental breath")
+	var base := p.global_position + Vector3(30, 0, 30)
+	# A heavy move: Pound shoves, slows and hurts the walker; the body plays the pose.
+	var br := Creature.new()
+	br.setup("brandhorn_brute", 5)
+	main.spawner.add_child(br)
+	br.global_position = p.global_position + Vector3(1.5, 0, 0)
+	br.set_physics_process(false)
+	br.rotation.y = atan2(-1.0, 0.0)
+	var hp0: float = GameState.health
+	p.slowed = 0.0
+	var hit: bool = br.perform_move("pound", p)
+	var arm_moved := false
+	var arm0: float = br.body.arms[0].rotation.x if not br.body.arms.is_empty() else 0.0
+	for i in 6:
+		br.body.animate(1.0 / 30.0, 0.0, false, false)
+		if not br.body.arms.is_empty() and absf(br.body.arms[0].rotation.x - arm0) > 0.3:
+			arm_moved = true
+	check(hit and GameState.health < hp0 and p.slowed > 0.0 and p.shove.length() > 1.0 and br.body.strikes >= 1 and arm_moved, "Pound: hits, slows and shoves the walker; the brute's arms swing down (%.0f dmg)" % (hp0 - GameState.health))
+	GameState.health = GameState.max_health
+	p.shove = Vector3.ZERO
+	p.slowed = 0.0
+	br.queue_free()
+	# Claw rake bleeds a creature; a tame's tail slam hits everything around it.
+	var tm := _make_tame("ridgeback_saurid", true, base)
+	var v1 := Creature.new()
+	v1.setup("greycoat_wolf", 3)
+	main.spawner.add_child(v1)
+	v1.global_position = base + Vector3(1.6, 0, 0)
+	var v2 := Creature.new()
+	v2.setup("greycoat_wolf", 3)
+	main.spawner.add_child(v2)
+	v2.global_position = base + Vector3(-1.6, 0, 0.5)
+	for v in [v1, v2]:
+		v.set_physics_process(false)
+	var h1: float = v1.hp
+	var h2: float = v2.hp
+	var slam: bool = tm.perform_move("tail_slam", v1)
+	check(slam and v1.hp < h1 and v2.hp < h2 and v2.stagger > 0.0, "Tail Slam hits every foe around the tame (front and back)")
+	tm.perform_move("claw", v1)
+	var bleeding: bool = not v1.dots.is_empty()
+	var hb: float = v1.hp
+	for i in 60:
+		v1._tick_combat(1.0 / 30.0)
+	check(bleeding and v1.hp < hb, "Claw Rake leaves a bleed that keeps hurting (%.1f)" % (hb - v1.hp))
+	# The wild AI picks from the species' moves and respects their cooldowns.
+	var picked := {}
+	for i in 40:
+		var mvp: String = tm.pick_move(1.0)
+		if mvp != "":
+			picked[mvp] = true
+	tm._move_cd["bite"] = 5.0
+	check(picked.size() >= 2 and tm.pick_move(1.0) != "bite", "attack choice mixes the moveset and skips moves on cooldown (%s)" % [picked.keys()])
+	v1.queue_free()
+	v2.queue_free()
+	# Fire breath: burns what is in the cone and lights the campfire it touches.
+	GameState.mana = GameState.max_mana()
+	var BSc = preload("res://scripts/player/building_system.gd")
+	var fire_at := Transform3D(Basis(), base + Vector3(0, 0, 5))
+	var fp: Node = BSc.spawn_piece(main, "campfire", "thatch", fire_at, Vector2i(9960, 9960), 0, "9960,9960,0,campfire")
+	fp.lit = false
+	fp.fuel = 0.0
+	var drake := _make_tame("ember_drake", true, base)
+	drake.rotation.y = 0.0
+	var foe := Creature.new()
+	foe.setup("greycoat_wolf", 3)
+	main.spawner.add_child(foe)
+	foe.global_position = base + Vector3(0.5, 0, 3.0)
+	foe.set_physics_process(false)
+	var fh: float = foe.hp
+	var m0: float = GameState.mana
+	var used: bool = drake.use_ability(true, null)
+	check(used and fp.lit and fp.blaze_t > 0.0 and foe.hp < fh and GameState.mana < m0 and not foe.dots.is_empty(), "Fire Breath burns the foe in its cone and lights the campfire (blazing) for %d mana" % int(m0 - GameState.mana))
+	check(not drake.use_ability(true, null), "abilities have a cooldown")
+	foe.queue_free()
+	fp.lit = false
+	p.global_position = base + Vector3(0, 0, 5.5)
+	check(not GameState.near_station("campfire") and fp.interact_label().begins_with("Light"), "a burned-out campfire can't cook until relit (E with wood)")
+	GameState.add_item("wood", 4, true)
+	fp.interact(p)
+	GameState.add_item("raw_meat", 10, true)
+	GameState.add_item("wood", 10, true)
+	fp.blaze_t = 100.0
+	var ck0 := GameState.count("cooked_meat")
+	for i in 6:
+		GameState.craft("cooked_meat")
+	check(fp.lit and GameState.count("cooked_meat") - ck0 > 6, "a blazing hearth (plus the drake's cooking bonus) cooks extra (%d from 6)" % (GameState.count("cooked_meat") - ck0))
+	drake.queue_free()
+	GameState.tames.erase(drake)
+	fp.queue_free()
+	# Companion bonuses: a following mosshulk boosts fibre and carry weight.
+	var mh := _make_tame("mosshulk", true, p.global_position + Vector3(3, 0, 0))
+	mh.state = Creature.State.FOLLOW
+	var carry0 := GameState.max_carry()
+	GameState.refresh_companions()
+	check(is_equal_approx(GameState.companion_bonus("harvest_fiber"), 1.6) and GameState.max_carry() > carry0 * 1.4, "companion bonus: a following Mosshulk gives +60%% fibre and +50%% carry (%.0f -> %.0f)" % [carry0, GameState.max_carry()])
+	var HS = preload("res://scripts/world/harvestable.gd")
+	var bush := StaticBody3D.new()
+	bush.set_script(HS)
+	bush.setup("t_bush", "bush", {"fiber": 10}, 20.0, null)
+	main.add_child(bush)
+	bush.global_position = p.global_position + Vector3(2, 0, 2)
+	var fb0 := GameState.count("fiber")
+	bush.harvest(1.0, "")
+	check(GameState.count("fiber") - fb0 >= 11, "harvesting with the companion yields more fibre (%d from a 10-fibre bush)" % (GameState.count("fiber") - fb0))
+	mh.global_position = p.global_position + Vector3(80, 0, 0)
+	GameState.refresh_companions()
+	check(is_equal_approx(GameState.companion_bonus("harvest_fiber"), 1.0), "the bonus ends when the tame is out of range")
+	mh.queue_free()
+	GameState.tames.erase(mh)
+	bush.queue_free()
+	# Shadow Veil: wild creatures notice the walker at a third of the range.
+	var lynx := _make_tame("dire_lynx", true, p.global_position + Vector3(2, 0, 0))
+	lynx.state = Creature.State.FOLLOW
+	var wild := Creature.new()
+	wild.setup("greycoat_wolf", 3)
+	main.spawner.add_child(wild)
+	wild.global_position = p.global_position + Vector3(10, 0, 0)
+	wild.set_physics_process(false)
+	var d_plain: float = wild._player_dist()
+	GameState.mana = GameState.max_mana()
+	lynx.use_ability(true, null)
+	lynx._tick_combat(0.1)
+	var d_veil: float = wild._player_dist()
+	check(lynx.veiled and GameState.veil_t > 0.0 and d_veil > d_plain * 2.5, "Shadow Veil: wild creatures sense you at a third of the range (%.0f m reads as %.0f m)" % [d_plain, d_veil])
+	lynx.use_ability(true, null)
+	check(not lynx.veiled, "the veil toggles off")
+	var hud_t := get_tree().get_first_node_in_group("hud")
+	var tt: String = hud_t.tame_text(p) if hud_t else ""
+	check(tt.contains("[N]") and tt.contains("Shadow Veil"), "HUD shows the nearest tame's ability and key (%s)" % tt.replace("\n", " | "))
+	var bst = preload("res://scripts/ui/bestiary.gd")
+	check(bst.attacks_text(GameData.species["ember_drake"]).contains("Tail Slam") and bst.ability_text(GameData.species["ember_drake"]).contains("Fire Breath") and bst.synergy_text(GameData.species["mosshulk"]).contains("+60%"), "bestiary pages list attacks, the mana ability and the companion bonus")
+	# Senses, mend, leap, lullaby, dig.
+	var owl := _make_tame("stilt_owl", true, p.global_position + Vector3(2, 0, 1))
+	owl.use_ability(true, null)
+	check(GameState.senses.has("heartbeat") and float(GameState.senses["heartbeat"]["range"]) >= 150.0, "Heartbeat Sense shows every creature within %d m on the minimap" % int(GameState.senses.get("heartbeat", {}).get("range", 0)))
+	var mm := get_tree().get_first_node_in_group("minimap")
+	if mm:
+		mm.queue_redraw()
+	wild.calm_t = 0.0
+	wild.state = Creature.State.CHASE
+	wild.target = p
+	var cat := _make_tame("market_cat", true, p.global_position + Vector3(1, 0, 2))
+	cat.use_ability(true, null)
+	check(wild.calm_t > 0.0 and wild.state != Creature.State.CHASE and not wild.bt_chase_player(), "Lullaby: a hunting creature calms down and won't re-aggro")
+	var yk := _make_tame("yolkling", true, p.global_position + Vector3(-2, 0, 1))
+	GameState.mana = 10.0
+	yk.use_ability(true, null)
+	check(GameState.mana >= 39.0, "Mana Mend restores your mana (%.0f)" % GameState.mana)
+	var badger := _make_tame("tally_badger", true, p.global_position + Vector3(-2, 0, -1))
+	var st0 := GameState.count("stone")
+	GameState.mana = GameState.max_mana()
+	badger.use_ability(true, null)
+	check(GameState.count("stone") > st0, "Dig turns up buried stone (+%d)" % (GameState.count("stone") - st0))
+	var goat := _make_tame("hook_goat", true, p.global_position + Vector3(-1, 0, 2))
+	goat.use_ability(true, null)
+	check(p.leap_v.length() > 3.0 and p._leap_up > 5.0, "Updraft Leap launches you forward and up")
+	p.leap_v = Vector3.ZERO
+	p._leap_up = 0.0
+	# Riding: the attack button plays the mount's own moves.
+	var mount := _make_tame("quill_lion", true, p.global_position + Vector3(0, 0, 3))
+	GameState.add_item(mount.saddle_item(), 1, true)
+	p.mount(mount)
+	wild.calm_t = 0.0
+	var pf: Vector3 = p._forward()
+	pf.y = 0.0
+	wild.global_position = mount.global_position + pf.normalized() * 2.5
+	var wh: float = wild.hp
+	p._attack_cd = 0.0
+	p.attack()
+	check(p.riding == mount and mount.moves().has(p.last_mount_move) and wild.hp < wh, "riding: attacking uses the mount's moves (%s)" % p.last_mount_move)
+	p.dismount()
+	GameState.mana = GameState.max_mana()
+	for c in [lynx, owl, cat, yk, badger, goat, mount, tm, wild]:
+		if is_instance_valid(c):
+			GameState.tames.erase(c)
+			c.queue_free()
+	GameState.senses.clear()
+	GameState.refresh_companions()
+	await frames(2)

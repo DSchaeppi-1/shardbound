@@ -126,6 +126,7 @@ func _draw() -> void:
 			var cp := to_map(c.global_position)
 			if r.has_point(cp):
 				draw_circle(cp, 2.0, Color(1.0, 0.35, 0.3, 0.9))
+	_draw_senses(r)
 	# Player arrow, pointing along the camera heading.
 	var hd: float = compass.heading() if compass else 0.0
 	var dir := Vector2(sin(hd), -cos(hd))
@@ -134,3 +135,53 @@ func _draw() -> void:
 	draw_colored_polygon(PackedVector2Array([cpos + dir * 8.0, cpos - dir * 5.0 + side * 5.0, cpos - dir * 2.5, cpos - dir * 5.0 - side * 5.0]), Color(1.0, 0.85, 0.4))
 	draw_rect(r, Color(0.95, 0.78, 0.4, 0.6), false, 1.5)
 	draw_string(get_theme_default_font(), Vector2(w * 0.5 - 4, 13), "N", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1, 0.85, 0.45))
+
+
+
+const SENSE_GROUPS := {"treasure": ["loot_cache", "explorer_note", "ruin_site"]}
+const FORAGE_KINDS := ["bush", "berry_bush", "narco_bush", "mushroom"]
+const ORE_KINDS := ["ore", "crystal"]
+
+
+## M23 creature senses (Heartbeat, Ore, Forage, Glint Eye): extra markers while active.
+func _draw_senses(r: Rect2) -> void:
+	if GameState.senses.is_empty():
+		return
+	var pulse := 0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.008)
+	var pp := player.global_position
+	if GameState.senses.has("heartbeat"):
+		var hr := float(GameState.senses["heartbeat"]["range"])
+		for c in get_tree().get_nodes_in_group("creature"):
+			if not is_instance_valid(c) or c.get("tamed") or c.get("state") == 6:
+				continue
+			if (c as Node3D).global_position.distance_to(pp) > hr:
+				continue
+			var cp := to_map(c.global_position)
+			if r.has_point(cp):
+				var tmp := str(c.def.get("temperament", "passive"))
+				var col := Color(1.0, 0.25, 0.2) if tmp == "aggressive" else (Color(1.0, 0.65, 0.2) if tmp == "territorial" else Color(1.0, 0.95, 0.5))
+				var rad := 2.0 + clampf(float(c.def.get("size", 1.0)), 0.5, 3.0) * 1.2
+				draw_arc(cp, rad + 2.0 + pulse * 2.5, 0.0, TAU, 12, Color(col.r, col.g, col.b, 0.5 * (1.0 - pulse)), 1.2)
+				draw_circle(cp, rad, col)
+	for kind in ["ore", "forage"]:
+		if not GameState.senses.has(kind):
+			continue
+		var kr := float(GameState.senses[kind]["range"])
+		var kinds: Array = ORE_KINDS if kind == "ore" else FORAGE_KINDS
+		var col2 := Color(1.0, 0.55, 0.2) if kind == "ore" else Color(0.45, 1.0, 0.4)
+		for h in get_tree().get_nodes_in_group("harvestable"):
+			if not is_instance_valid(h) or not (str(h.get("kind")) in kinds) or (h as Node3D).global_position.distance_to(pp) > kr:
+				continue
+			var hp2 := to_map(h.global_position)
+			if r.has_point(hp2):
+				draw_colored_polygon(PackedVector2Array([hp2 + Vector2(0, -3), hp2 + Vector2(3, 0), hp2 + Vector2(0, 3), hp2 + Vector2(-3, 0)]), col2)
+	if GameState.senses.has("treasure"):
+		var tr := float(GameState.senses["treasure"]["range"])
+		for g in SENSE_GROUPS["treasure"]:
+			for n in get_tree().get_nodes_in_group(g):
+				if not is_instance_valid(n) or (n as Node3D).global_position.distance_to(pp) > tr:
+					continue
+				var tp := to_map((n as Node3D).global_position)
+				tp = Vector2(clampf(tp.x, 4.0, size.x - 4.0), clampf(tp.y, 4.0, size.y - 4.0))
+				draw_circle(tp, 4.0 + pulse * 1.5, Color(1.0, 0.85, 0.3, 0.9))
+				draw_circle(tp, 2.0, Color(1, 1, 1))

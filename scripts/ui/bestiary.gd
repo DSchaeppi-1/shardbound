@@ -59,6 +59,10 @@ static func fill(hud: Node, body: Control, sel: String) -> void:
 		["Size", "%.1f" % float(d.get("size", 1.0))],
 		["Rideable", "yes - craft a %s" % GameData.item_name("saddle_" + sel) if d.get("rideable", false) else "no"],
 		["Yields", ", ".join((d.get("harvest", {}) as Dictionary).keys().map(func(k): return GameData.item_name(k)))],
+		["Element", str(GameData.mana_cfg.get("elements", {}).get(str(d.get("element", "")), {}).get("name", "-"))],
+		["Attacks", attacks_text(d)],
+		["Ability", ability_text(d)],
+		["Companion bonus", synergy_text(d)],
 		["Tamed by you", str(tamed_count(sel))],
 	]
 	for f in facts:
@@ -125,3 +129,39 @@ static func _portrait(sid: String) -> Control:
 	var tw := turn.create_tween().set_loops()
 	tw.tween_property(turn, "rotation:y", TAU, 12.0).from(0.0)
 	return box
+
+
+
+## M23: "Bite, Claw Rake, Tail Slam".
+static func attacks_text(d: Dictionary) -> String:
+	var names: Array = []
+	for m in d.get("moves", []):
+		names.append(str(GameData.move_def(str(m)).get("name", m)))
+	return ", ".join(names) if not names.is_empty() else "Bite"
+
+
+## "Fire Breath (25 mana, N) - a cone of flame ..."
+static func ability_text(d: Dictionary) -> String:
+	var a := GameData.ability_def(str(d.get("ability", "")))
+	if a.is_empty():
+		return "-"
+	var cost := "%d mana" % int(a.get("mana", 0)) if int(a.get("mana", 0)) > 0 else "free"
+	if a.has("drain"):
+		cost += " + %.0f/s" % float(a["drain"])
+	return "%s (%s, N) - %s" % [a.get("name", ""), cost, a.get("desc", "")]
+
+
+## "+60% fibre, +50% carry weight (ridden or following)".
+static func synergy_text(d: Dictionary) -> String:
+	var names: Dictionary = GameData.combat_cfg.get("synergy_names", {})
+	var parts: Array = []
+	var syn: Dictionary = d.get("synergy", {})
+	for k in syn:
+		var v := float(syn[k])
+		var label := str(names.get(k, ""))
+		if label == "" and str(k).begins_with("loot_"):
+			label = GameData.item_name(str(k).substr(5)) + " from kills"
+		elif label == "" and str(k).begins_with("harvest_"):
+			label = GameData.item_name(str(k).substr(8))
+		parts.append("%s%d%% %s" % ["+" if v >= 1.0 else "-", int(round(absf(v - 1.0) * 100.0)), label if label != "" else k])
+	return (", ".join(parts) + " (ridden or following)") if not parts.is_empty() else "-"

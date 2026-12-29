@@ -17,6 +17,14 @@ var ward_mana := 0.0         # ward stone: stored mana that shields nearby struc
 var ward_absorbed := 0.0     # stat (tests)
 var _ward_dome: MeshInstance3D = null
 var _ward_gem_mat: StandardMaterial3D = null
+# M23 hearths: campfires and forges burn fuel and go out; E relights them for
+# wood, or a fire-breathing tame lights them for free and stokes a blaze.
+const FIRE_FUEL := 900.0
+var fire := false
+var lit := true
+var fuel := FIRE_FUEL
+var blaze_t := 0.0
+var _fire_light: OmniLight3D = null
 
 static var _mats: Dictionary = {}
 
@@ -120,6 +128,11 @@ func init(pid: String, t: String, c: Vector2i, lvl: int, s: String) -> void:
 			ol.omni_range = 9.0
 			ol.position.y = 0.8
 			add_child(ol)
+			fire = true
+			_fire_light = ol
+			add_to_group("hearth")
+			add_to_group("interactable")
+			set_process(true)
 	if p.has("storage"):
 		add_to_group("storage")
 		add_to_group("interactable")
@@ -258,6 +271,8 @@ func is_trough() -> bool:
 ## E on a trough: deposit every tame-edible food from the player's inventory.
 ## Prompt text for E ("" = nothing to do here).
 func interact_label() -> String:
+	if fire and not lit:
+		return "Light the %s (%d wood)" % [GameData.building["pieces"].get(piece_id, {}).get("name", piece_id), RELIGHT_WOOD]
 	if is_ward():
 		return "Charge the ward stone"
 	if _pivot != null:
@@ -270,6 +285,12 @@ func interact_label() -> String:
 
 
 func interact(_player: Node) -> void:
+	if fire and not lit:
+		if GameState.remove_item("wood", RELIGHT_WOOD):
+			ignite(false)
+		else:
+			Events.say("Needs %d wood to relight - or a fire-breathing tame" % RELIGHT_WOOD)
+		return
 	if is_ward():
 		ward_charge_from_player()
 		return
@@ -389,3 +410,51 @@ func to_save() -> Dictionary:
 	return {"piece": piece_id, "tier": tier_id, "cell": [cell.x, cell.y], "level": level, "slot": slot, "hp": hp,
 		"stock": stock, "ward_mana": ward_mana, "open": is_open, "idle": idle, "origin": [t.origin.x, t.origin.y, t.origin.z],
 		"basis": [t.basis.x.x, t.basis.x.y, t.basis.x.z, t.basis.y.x, t.basis.y.y, t.basis.y.z, t.basis.z.x, t.basis.z.y, t.basis.z.z]}
+
+
+# ------------------------------------------------------------------ M23 hearths
+
+const RELIGHT_WOOD := 2
+const BLAZE_TIME := 120.0
+var ignitions := 0                  # tests
+
+
+## Light (or refuel) the fire. blaze = stoked by dragonfire: extra output for a while.
+func ignite(blaze: bool) -> void:
+	if not fire:
+		return
+	lit = true
+	fuel = FIRE_FUEL
+	ignitions += 1
+	if blaze:
+		blaze_t = BLAZE_TIME
+	if _fire_light:
+		_fire_light.visible = true
+	FX.play("meteor" if blaze else "hit", global_position + Vector3.UP * 0.6, 0.6 if blaze else 0.4)
+
+
+func _process(dt: float) -> void:
+	if not fire:
+		set_process(false)
+		return
+	blaze_t = maxf(0.0, blaze_t - dt)
+	if lit:
+		fuel -= dt
+		if fuel <= 0.0:
+			lit = false
+			blaze_t = 0.0
+			Events.say("A %s burned out" % GameData.building["pieces"].get(piece_id, {}).get("name", piece_id))
+	if _fire_light:
+		_fire_light.visible = lit
+	if blaze_t > 0.0 and _blaze_light == null:
+		_blaze_light = OmniLight3D.new()
+		_blaze_light.light_color = Color(1.0, 0.5, 0.15)
+		_blaze_light.omni_range = 12.0
+		_blaze_light.position.y = 1.4
+		add_child(_blaze_light)
+	if _blaze_light:
+		_blaze_light.visible = blaze_t > 0.0
+		_blaze_light.light_energy = 2.0 + sin(Time.get_ticks_msec() * 0.02) * 0.6
+
+
+var _blaze_light: OmniLight3D = null

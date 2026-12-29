@@ -326,6 +326,48 @@
         "feather": 8
       },
       "level": 10
+    },
+    {
+      "out": "saddle_dire_lynx",
+      "count": 1,
+      "needs": {
+        "hide": 18,
+        "fiber": 14,
+        "wood": 6
+      },
+      "level": 14
+    },
+    {
+      "out": "saddle_jawback_croc",
+      "count": 1,
+      "needs": {
+        "hide": 24,
+        "fiber": 16,
+        "chitin": 6
+      },
+      "level": 18
+    },
+    {
+      "out": "saddle_hill_wyvern",
+      "count": 1,
+      "needs": {
+        "hide": 28,
+        "fiber": 20,
+        "ember_scale": 4,
+        "metal_ingot": 4
+      },
+      "level": 24
+    },
+    {
+      "out": "saddle_sky_eel",
+      "count": 1,
+      "needs": {
+        "hide": 24,
+        "fiber": 24,
+        "aether_shard": 3,
+        "metal_ingot": 4
+      },
+      "level": 26
     }
   ]
 }

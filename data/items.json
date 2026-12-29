@@ -320,6 +320,30 @@
       "type": "saddle",
       "species": "brood_moa",
       "weight": 6.5
+    },
+    "saddle_dire_lynx": {
+      "name": "Dire Lynx Saddle",
+      "type": "saddle",
+      "species": "dire_lynx",
+      "weight": 5.5
+    },
+    "saddle_jawback_croc": {
+      "name": "Jawback Croc Saddle",
+      "type": "saddle",
+      "species": "jawback_croc",
+      "weight": 8.0
+    },
+    "saddle_hill_wyvern": {
+      "name": "Hill Wyvern Saddle",
+      "type": "saddle",
+      "species": "hill_wyvern",
+      "weight": 7.0
+    },
+    "saddle_sky_eel": {
+      "name": "Sky Eel Saddle",
+      "type": "saddle",
+      "species": "sky_eel",
+      "weight": 6.0
     }
   }
 }
