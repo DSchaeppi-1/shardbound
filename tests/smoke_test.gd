@@ -2253,6 +2253,17 @@ func run(m: Node) -> void:
 	check(b3_g.body.extras_built.has("sack") and b3_eyes == 0 and b3_gf.get("ids", []).has("hollow_walker") and float(b3_gf.get("night_chance", 0.0)) > 0.0, "goblin-like Snatchkin carry sacks; the Faded have no face; Glassfallen walk at night")
 	b3_g.free()
 	b3_f.free()
+	# M21: day / night activity - only what is awake spawns; off-hours creatures sleep
+	var dn_day: bool = Creature.awake(GameData.species["greycoat_wolf"], true) and not Creature.awake(GameData.species["greycoat_wolf"], false)
+	var dn_any: bool = Creature.awake(GameData.species["ridge_bear"], true) and Creature.awake(GameData.species["ridge_bear"], false)
+	var dn_tod: float = main.time_of_day
+	main.time_of_day = 0.5        # noon
+	var dn_ok := true
+	for dn_i in 40:
+		var dn_id: String = main.spawner.pick_species(GameData.guilds[1])
+		dn_ok = dn_ok and Creature.awake(GameData.species[dn_id], false)
+	main.time_of_day = dn_tod
+	check(dn_day and dn_any and dn_ok, "creatures keep hours: night hunters spawn at night, day grazers by day (40 noon spawns all awake)")
 	# M21 batch 4: plant monsters and insects
 	var b4_b := Creature.new()
 	b4_b.setup("wax_bee", 3)
