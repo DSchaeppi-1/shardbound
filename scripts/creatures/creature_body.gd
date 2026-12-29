@@ -1907,3 +1907,175 @@ func mutation_glow(mutations: int) -> void:
 	_accent.emission_enabled = true
 	_accent.emission = Color.from_hsv(fposmod(0.08 * mutations, 1.0), 0.8, 1.0)
 	_accent.emission_energy_multiplier = clampf(0.25 + 0.15 * mutations, 0.25, 1.2)
+
+
+# ------------------------------------------------------------------ saddle (M23)
+
+var saddle: Node3D = null
+var saddle_seat_h := 0.0      # saddle-local height of the seat top
+
+
+## A fitted riding saddle: a cloth blanket draped over the back (follows the
+## torso's cross-section, element-coloured with a gold hem), a girth strap
+## round the belly, a leather seat with pommel and cantle, stirrups, buckles.
+## Blanket and strap scale with the creature; the seat is rider-sized.
+func add_saddle(cloth: Color, lift: float = 0.0) -> Node3D:
+	remove_saddle()
+	if torso == null:
+		return null
+	var ab: AABB = torso.transform * torso.get_aabb()
+	var hw := ab.size.x * 0.5
+	var hh := ab.size.y * 0.5
+	var cy := ab.get_center().y
+	var cz := ab.get_center().z + (ab.size.z * 0.06 if body_type == "quad" else 0.0)
+	var sz := maxf(scale.x, 0.05)
+	var rs := clampf(sqrt(sz), 0.9, 1.35) / sz          # body-local units per rider metre
+	# Fit to the visible surface: the smooth skin's back (muscle, humps, chest)
+	# is above and wider than the inner torso capsule.
+	var band := maxf(ab.size.z, ab.size.y) * 0.12
+	var prof := _back_profile(cz, band, cy)
+	var tilt := 0.0
+	if not prof.is_empty():
+		var bottom := cy - hh
+		var top_y := float(prof["top"])
+		hw = clampf(float(prof["hw"]), hw, hw * 1.6)       # wings / arms don't widen the strap
+		cy = (top_y + bottom) * 0.5
+		hh = (top_y - bottom) * 0.5
+		var pf := _back_profile(cz + band * 1.5, band * 0.6, cy - hh * 0.2)
+		var pb := _back_profile(cz - band * 1.5, band * 0.6, cy - hh * 0.2)
+		if not pf.is_empty() and not pb.is_empty():
+			tilt = clampf(-atan2(float(pf["top"]) - float(pb["top"]), band * 3.0), -0.6, 0.6)
+	saddle = Node3D.new()
+	saddle.name = "Saddle"
+	saddle.position = Vector3(0, cy, cz)
+	saddle.rotation.x = tilt
+	add_child(saddle)
+	var out := 0.025 / sz + lift * 0.6                    # sit just outside the skin / fur
+	var blanket_l := minf(0.95 * rs, ab.size.z * 0.55) if body_type != "biped" else minf(0.85 * rs, ab.size.y * 0.5)
+	var cloth_m := StandardMaterial3D.new()
+	cloth_m.albedo_color = cloth
+	cloth_m.roughness = 0.85
+	cloth_m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var hem_m := StandardMaterial3D.new()
+	hem_m.albedo_color = Color(0.85, 0.66, 0.28)
+	hem_m.metallic = 0.6
+	hem_m.roughness = 0.4
+	hem_m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var leather := StandardMaterial3D.new()
+	leather.albedo_color = Color(0.3, 0.17, 0.09)
+	leather.roughness = 0.55
+	leather.metallic_specular = 0.6
+	var dark_leather := StandardMaterial3D.new()
+	dark_leather.albedo_color = Color(0.16, 0.09, 0.05)
+	dark_leather.roughness = 0.6
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color(0.8, 0.62, 0.3)
+	brass.metallic = 0.9
+	brass.roughness = 0.3
+	# Blanket: a sheet bent over the back, down to ~55 % of the flank.
+	var drape := 1.15
+	_arc_sheet(saddle, hw + out, hh + out, -drape, drape, blanket_l, cloth_m)
+	for side in [-1.0, 1.0]:                              # gold hem along the lower edges
+		var a0: float = side * drape
+		_arc_sheet(saddle, hw + out * 1.6, hh + out * 1.6, minf(a0, a0 - side * 0.09), maxf(a0, a0 - side * 0.09), blanket_l * 1.02, hem_m)
+	# Girth strap round the belly + a breast strap for quads.
+	var strap_w := 0.07 * rs
+	_arc_sheet(saddle, hw + out * 2.0, hh + out * 2.0, -PI, PI, strap_w, dark_leather, Vector3(0, 0, -blanket_l * 0.18))
+	# Seat (rider-sized), sitting on the top of the back.
+	var top := hh + out * 2.5
+	var seat := Node3D.new()
+	seat.position = Vector3(0, top, 0)
+	seat.scale = Vector3.ONE * rs
+	saddle.add_child(seat)
+	var base := BoxMesh.new()
+	base.size = Vector3(0.46, 0.08, 0.62)
+	_part(base, leather, Vector3(0, 0.04, 0), seat)
+	var pad := _capsule(0.2, 0.62)
+	var pm := _part(pad, leather, Vector3(0, 0.08, 0), seat)
+	pm.rotation.x = PI / 2
+	pm.scale = Vector3(1.05, 0.45, 1.0)
+	var cantle := _capsule(0.06, 0.42)
+	var cm := _part(cantle, leather, Vector3(0, 0.17, -0.28), seat)
+	cm.rotation = Vector3(0.35, 0, PI / 2)
+	var pommel := CylinderMesh.new()
+	pommel.top_radius = 0.035
+	pommel.bottom_radius = 0.06
+	pommel.height = 0.2
+	_part(pommel, dark_leather, Vector3(0, 0.18, 0.3), seat).rotation.x = -0.35
+	var knob := _sphere(0.045)
+	_part(knob, brass, Vector3(0, 0.29, 0.34), seat)
+	for side in [-1.0, 1.0]:
+		var skirt := BoxMesh.new()                        # leather skirt flaps
+		skirt.size = Vector3(0.025, 0.3, 0.42)
+		var sk := _part(skirt, leather, Vector3(side * 0.25, -0.08, 0), seat)
+		sk.rotation.z = side * 0.32
+		var strap := BoxMesh.new()                        # stirrup leathers
+		strap.size = Vector3(0.02, 0.55, 0.05)
+		var st := _part(strap, dark_leather, Vector3(side * 0.31, -0.32, 0.06), seat)
+		st.rotation.z = side * 0.14
+		var ring := TorusMesh.new()                       # stirrup iron
+		ring.inner_radius = 0.06
+		ring.outer_radius = 0.085
+		var rm := _part(ring, brass, Vector3(side * 0.35, -0.62, 0.06), seat)
+		rm.rotation.z = PI / 2
+		var buckle := BoxMesh.new()
+		buckle.size = Vector3(0.012, 0.06, 0.06)
+		_part(buckle, brass, Vector3(side * 0.27, -0.12, 0.06), seat)
+	saddle_seat_h = top + 0.16 * rs
+	return saddle
+
+
+func remove_saddle() -> void:
+	if saddle and is_instance_valid(saddle):
+		saddle.queue_free()
+	saddle = null
+
+
+## A sheet bent along the ellipse (rx, ry) around the saddle origin from angle
+## a0 to a1 (0 = top, +x side positive), `length` along z.
+func _arc_sheet(parent: Node3D, rx: float, ry: float, a0: float, a1: float, length: float, mat: Material, off: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n := maxi(4, int(absf(a1 - a0) * 8.0))
+	var pts: Array = []
+	for i in n + 1:
+		var a := lerpf(a0, a1, float(i) / n)
+		pts.append(Vector3(sin(a) * rx, cos(a) * ry, 0.0))
+	for i in n:
+		var p0: Vector3 = pts[i]
+		var p1: Vector3 = pts[i + 1]
+		var nrm := Vector3(p0.x / maxf(rx * rx, 1e-4), p0.y / maxf(ry * ry, 1e-4), 0).normalized()
+		var hz := length * 0.5
+		var q := [p0 + Vector3(0, 0, -hz), p1 + Vector3(0, 0, -hz), p1 + Vector3(0, 0, hz), p0 + Vector3(0, 0, hz)]
+		for k in [0, 1, 2, 0, 2, 3]:
+			st.set_normal(nrm)
+			st.add_vertex(q[k] + off)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	parent.add_child(mi)
+	return mi
+
+
+
+## Highest point and half-width of the smooth skin in a slice around z = cz
+## (only vertices above y_min, so hanging limbs don't count). {} = no skin.
+func _back_profile(cz: float, band: float, y_min: float) -> Dictionary:
+	for sk in get_children():
+		if not (sk is Skeleton3D):
+			continue
+		for mi in sk.get_children():
+			if not (mi is MeshInstance3D) or (mi as MeshInstance3D).mesh == null:
+				continue
+			var verts: PackedVector3Array = (mi as MeshInstance3D).mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+			var top := -INF
+			var hw := 0.0
+			for v in verts:
+				if absf(v.z - cz) > band or v.y < y_min:
+					continue
+				if absf(v.x) < band:
+					top = maxf(top, v.y)
+				hw = maxf(hw, absf(v.x))
+			if top > -INF:
+				return {"top": top, "hw": hw}
+	return {}

@@ -3314,6 +3314,29 @@ func _m23(p: Node3D) -> void:
 	check(p.leap_v.length() > 3.0 and p._leap_up > 5.0, "Updraft Leap launches you forward and up")
 	p.leap_v = Vector3.ZERO
 	p._leap_up = 0.0
+	# Every rideable species has a craftable saddle and wears a fitted one.
+	var sd_bad: Array = []
+	var sd_n := 0
+	for sid in GameData.species:
+		if not GameData.species[sid].get("rideable", false):
+			continue
+		sd_n += 1
+		var has_rec := not GameData.recipe_for("saddle_" + sid).is_empty() and GameData.items.has("saddle_" + sid)
+		var sc := Creature.new()
+		sc.setup(sid, 1)
+		main.spawner.add_child(sc)
+		sc.global_position = base + Vector3(0, 0, -20)
+		sc.set_physics_process(false)
+		sc.saddled = true
+		sc.update_saddle()
+		var seat_y: float = sc.saddle_seat().y - sc.global_position.y
+		var parts: int = sc.body.saddle.find_children("*", "MeshInstance3D", true, false).size() if sc.body.saddle else 0
+		if not has_rec or parts < 10 or seat_y < 0.5 * float(GameData.species[sid].get("size", 1.0)):
+			sd_bad.append(sid)
+		sc.saddled = false
+		sc.update_saddle()
+		sc.free()
+	check(sd_n >= 25 and sd_bad.is_empty(), "all %d rideable species have a craftable saddle and wear a fitted one (blanket, girth, seat, stirrups); bad: %s" % [sd_n, sd_bad])
 	# Riding: the attack button plays the mount's own moves.
 	var mount := _make_tame("quill_lion", true, p.global_position + Vector3(0, 0, 3))
 	GameState.add_item(mount.saddle_item(), 1, true)
