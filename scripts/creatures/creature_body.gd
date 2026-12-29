@@ -1297,6 +1297,39 @@ func _antlers() -> void:
 			head.add_child(ti)
 
 
+## A tube along a polyline with a radius per point (snail shells); vertex
+## colour fades `c0` -> `c1` along it. Ends are left open (they sit in the body).
+static func tube_mesh(path: PackedVector3Array, radii: PackedFloat32Array, c0: Color, c1: Color, sides: int = 12) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rings: Array = []
+	var prev_n := Vector3.ZERO
+	var n_pts := path.size()
+	for i in n_pts:
+		var tan := (path[mini(i + 1, n_pts - 1)] - path[maxi(i - 1, 0)]).normalized()
+		var n := prev_n
+		if n == Vector3.ZERO or absf(n.dot(tan)) > 0.95:
+			n = tan.cross(Vector3.RIGHT if absf(tan.x) < 0.9 else Vector3.UP).normalized()
+		n = (n - tan * n.dot(tan)).normalized()
+		prev_n = n
+		var b := tan.cross(n)
+		var ring: Array = []
+		var t := float(i) / float(maxi(n_pts - 1, 1))
+		for k in sides:
+			var a := TAU * float(k) / float(sides)
+			var dirv := n * cos(a) + b * sin(a)
+			ring.append([path[i] + dirv * radii[i] * (1.0 + 0.05 * sin(t * 90.0)), dirv, c0.lerp(c1, t)])
+		rings.append(ring)
+	for i in n_pts - 1:
+		for k in sides:
+			var k2 := (k + 1) % sides
+			for v in [rings[i][k], rings[i + 1][k], rings[i + 1][k2], rings[i][k], rings[i + 1][k2], rings[i][k2]]:
+				st.set_color(v[2])
+				st.set_normal(v[1])
+				st.add_vertex(v[0])
+	return st.commit()
+
+
 static func _bez(p: Array, t: float) -> Vector3:
 	var u := 1.0 - t
 	return p[0] * u * u * u + p[1] * 3.0 * u * u * t + p[2] * 3.0 * u * t * t + p[3] * t * t * t
@@ -1546,17 +1579,30 @@ func add_extras(list: Array) -> int:
 					hm.roughness = 0.8
 					var mk := _part(_sphere(0.3 * _hs), hm, Vector3(-0.06 * _hs, 0.04 * _hs, 0.07 * _hs), head)
 					mk.scale = Vector3(0.55, 0.82, 0.95)
-			"snail_shell":   # M21: a spiral shell with one clean piece missing (Gapshell Snail)
+			"snail_shell":   # a coiled shell tube with one clean piece missing (Gapshell Snail)
 				var sy: float = torso.position.y if torso else 0.4
-				var gap := int(_sh("shell_gap", 5.0))
-				for i in 14:
-					if i == gap:
-						continue
-					var t := float(i) / 13.0
-					var ang := t * TAU * 1.6
-					var rr := lerpf(0.55, 0.08, t)
-					var sc2 := _part(_sphere(lerpf(0.36, 0.08, t)), _accent, Vector3(0.0, sy + 0.55 + sin(ang) * rr, -0.1 + cos(ang) * rr))
-					sc2.scale = Vector3(1.4 - t * 0.6, 1.0, 1.0)
+				var gap := clampf(_sh("shell_gap", 0.45), 0.0, 1.0)
+				var c0 := Vector3(0.0, sy + 0.62, -0.05)
+				var pts_a := PackedVector3Array()
+				var pts_b := PackedVector3Array()
+				var rad_a := PackedFloat32Array()
+				var rad_b := PackedFloat32Array()
+				for i in 61:
+					var t := float(i) / 60.0
+					var ang := t * TAU * 2.2
+					var rr := lerpf(0.5, 0.04, pow(t, 0.8))
+					var pt := c0 + Vector3(lerpf(0.0, 0.16, t), sin(ang) * rr, cos(ang) * rr)
+					var tr := lerpf(0.3, 0.03, pow(t, 0.75))
+					if t < gap - 0.04:
+						pts_a.append(pt); rad_a.append(tr)
+					elif t > gap + 0.04:
+						pts_b.append(pt); rad_b.append(tr)
+				for pr in [[pts_a, rad_a], [pts_b, rad_b]]:
+					if (pr[0] as PackedVector3Array).size() >= 2:
+						var shm := MeshInstance3D.new()
+						shm.mesh = tube_mesh(pr[0], pr[1], _accent.albedo_color.darkened(0.2), _accent.albedo_color.lightened(0.25))
+						shm.material_override = _horn_material()
+						add_child(shm)
 			"eye_stalks":   # M21: two stalks with eyes on the ends (snails)
 				if head:
 					for sx in [-1.0, 1.0]:
@@ -1607,7 +1653,9 @@ func add_extras(list: Array) -> int:
 					var st2 := MeshInstance3D.new()
 					st2.mesh = strip
 					st2.material_override = rm
-					st2.position = Vector3(cos(ra) * rr2, ry - rlen * 0.5, sin(ra) * rr2)
+					# Placed through the torso's transform, so a hunched body keeps its rags on.
+					var tpos := torso.transform * Vector3(cos(ra) * rr2 / torso.scale.x, (ry - rty) / torso.scale.y, sin(ra) * rr2 / torso.scale.z) if torso else Vector3(cos(ra) * rr2, ry, sin(ra) * rr2)
+					st2.position = tpos - Vector3(0, rlen * 0.5, 0)
 					st2.rotation = Vector3(rrng.randf_range(-0.12, 0.12), -ra + PI / 2, rrng.randf_range(-0.1, 0.1))
 					add_child(st2)
 			"back_grove":   # S38: small trees growing along the back (Worldroot Behemoth)
