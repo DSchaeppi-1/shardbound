@@ -191,6 +191,13 @@ Design for all 50 new creatures is in `docs/BESTIARY.md` (read it first, with `d
 - [x] Batch 7 (S38): stilt_owl, marble_newt -> Azure; gill_otter -> Rotbloom; knot_python -> Gilded; kiln_newt, bellthroat_vulture (`throat_sac`) -> Cinderhorde; vote_crow -> Stormroot. Flyer shape keys (girth, upright, head, eyes, beak, hook, tail), serpent keys (girth, len, fins), `gill_ruff`; birds' wing membranes take the body colour (`accent_wings` keeps the old look for bats / drakes). 1 smoke check; tour shot `small`. 77 species. Polish: birds still have bat-style wings - give them feathered wings
 - [x] Batch 8 (S38): halfmask_fox (`one_ear`, `half_mask`), gapshell_snail (`snail_shell` with a gap, `eye_stalks`), market_cat -> Veilmind; bell_hare -> Verdant; brood_moa (+ saddle), quilt_pangolin (`quilt_scales`) -> Quickgene. 2 smoke checks (6+ creatures per guild, 80+ species); tour shot `last`. **83 species - M21 complete.** Polish list: snail shell reads as bubbles not a spiral; hare ears and pangolin plates small at line-up distance
 
+### M22 — Creature polish (owner, 2026-12-29: claws not spheres, glowing eyes, formidable not teddy bears, hair-like fur; "give me the best you can")
+- [x] Feet and hands: `foot_style()` paw (pad, 4 toes, curved claws) / hoof (split) / talon (3 + 1 toes, hooked claws) / pad (webbed) / none, from shape `feet` or inferred; biped hands = palm + 3 curled fingers + thumb, clawed (`blunt_hands` for elementals / treant / moa); `_claw()` keratin hooks via horn_mesh (shape `claws`, `claw_color`). Tour shot `claws`. 1 smoke check
+- [ ] Formidable faces: heavy lowered brows, slit pupils, fangs on carnivores, glowing eyes at night (shape `eye_glow`)
+- [ ] Hair-like fur: strand pattern + fur shells on mammals, darker tips / clumps
+- [ ] Leaner, meaner silhouettes: less blob (blend), muscle masses on predators, heads carried low, bristle crests
+- [ ] Re-review every line-up (`menagerie*`, `wilds`, `dragons`, `folk`, `plants`, `elementals`, `hoofs`, `small`, `last`) and fix the worst ten
+
 ### M15 — Story & guild identity (follow `docs/GUILDS.md`)
 Read `docs/GUILDS.md` (and `docs/LORE.md` for any story text) before adding any guild, creature, spell, building or quest content: it holds the main story, one shape rule per guild and what to avoid.
 - [x] Guardians' last words: `guardian_truths` in lore.json, shown by `hud.show_guardian_truth` on `boss_defeated`; journal section derived from `bosses_defeated` (no new save field). 3 smoke checks, tour shot `guardian_truth`

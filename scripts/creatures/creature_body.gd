@@ -205,12 +205,11 @@ func _leg(pos: Vector3, length: float, r: float) -> Node3D:
 	pivot.add_child(knee)
 	_part(_sphere(r * 1.15), _mat, Vector3.ZERO, knee)
 	_part(_capsule(r * 0.9, upper + r * 0.5), _mat, Vector3(0, -upper * 0.5, 0), knee)
-	var foot := _part(_sphere(r * 1.25), _accent, Vector3(0, -upper, 0.06), knee)
-	foot.scale = Vector3(1.0, 0.7, 1.35)
-	if body_type != "insect":
-		for cx in [-0.6, 0.0, 0.6]:
-			var claw := _part(_cone(r * 0.28, r * 0.9), _claw_material(), Vector3(cx * r, -upper - r * 0.55, 0.06 + r * 1.45), knee)
-			claw.rotation.x = PI / 2 + 0.35
+	var foot := Node3D.new()        # container: _plant_feet keeps it unsquashed
+	foot.name = "Foot"
+	foot.position = Vector3(0, -upper, 0.04)
+	knee.add_child(foot)
+	_foot(foot, r)
 	pivot.set_meta("rest_len", length)
 	pivot.set_meta("foot", foot)
 	pivot.set_meta("knee", knee)
@@ -219,6 +218,105 @@ func _leg(pos: Vector3, length: float, r: float) -> Node3D:
 
 
 var _claw_mat: StandardMaterial3D = null
+var _hoof_mat: StandardMaterial3D = null
+
+
+## Foot style: shape "feet" = paw / hoof / talon / pad / none; otherwise chosen
+## from the body: insects none, birds talons, raptors talons, ungulates hooves.
+func foot_style() -> String:
+	if shape.has("feet"):
+		return str(shape["feet"])
+	match body_type:
+		"insect": return "none"
+		"flyer": return "talon"
+		"biped": return "talon" if _sh("pitch", 0.5) >= 1.0 else "paw"
+	if _sh("legs") >= 0.95 and _sh("neck") >= 0.5 and not _carnivore:
+		return "hoof"
+	return "paw"
+
+
+var _carnivore := false      # set by the creature before setup (fangs, paws)
+
+
+## A claw: a curved keratin hook (dark root, pale tip) along +Z, curling down.
+func _claw(parent: Node3D, at: Vector3, length: float, r0: float, curl: float = 1.0, yaw: float = 0.0) -> void:
+	var dirv := Vector3(sin(yaw), 0, cos(yaw))
+	var pts := [at, at + dirv * length * 0.45 + Vector3(0, length * 0.08, 0), at + dirv * length * 0.85 - Vector3(0, length * 0.1 * curl, 0), at + dirv * length - Vector3(0, length * 0.42 * curl, 0)]
+	var mi := MeshInstance3D.new()
+	var kc := Color.html(str(shape.get("claw_color", "#2a221c")))
+	mi.mesh = horn_mesh(pts, r0, kc, kc.lerp(Color(0.86, 0.8, 0.68), 0.75), 8, 7)
+	mi.material_override = _horn_material()
+	parent.add_child(mi)
+
+
+func _foot(foot: Node3D, r: float) -> void:
+	match foot_style():
+		"none":
+			pass
+		"hoof":
+			if _hoof_mat == null:
+				_hoof_mat = StandardMaterial3D.new()
+				_hoof_mat.albedo_color = Color(0.12, 0.1, 0.09)
+				_hoof_mat.roughness = 0.5
+			for sx in [-1.0, 1.0]:              # split hoof: two toes
+				var h := CylinderMesh.new()
+				h.top_radius = r * 0.62
+				h.bottom_radius = r * 0.78
+				h.height = r * 0.95
+				h.radial_segments = 10
+				var hm := MeshInstance3D.new()
+				hm.mesh = h
+				hm.material_override = _hoof_mat
+				hm.position = Vector3(sx * r * 0.42, -r * 0.1, r * 0.18)
+				hm.scale = Vector3(0.85, 1.0, 1.2)
+				foot.add_child(hm)
+			_part(_sphere(r * 1.0), _mat, Vector3(0, r * 0.45, 0), foot)    # fetlock
+		"talon":
+			_part(_sphere(r * 0.9), _mat, Vector3(0, r * 0.1, 0), foot)
+			var tl := r * 1.9 * _sh("talon", 1.0)
+			for k in 3:
+				var ya := (float(k) - 1.0) * 0.42
+				var toe := _part(_capsule(r * 0.32, tl), _mat, Vector3(sin(ya) * tl * 0.45, -r * 0.35, cos(ya) * tl * 0.45), foot)
+				toe.rotation = Vector3(PI / 2, ya, 0)
+				_claw(foot, Vector3(sin(ya) * tl * 0.9, -r * 0.35, cos(ya) * tl * 0.9), tl * 0.55, r * 0.26, 1.3, ya)
+			var back := _part(_capsule(r * 0.28, tl * 0.6), _mat, Vector3(0, -r * 0.3, -tl * 0.28), foot)
+			back.rotation.x = PI / 2
+			_claw(foot, Vector3(0, -r * 0.3, -tl * 0.55), tl * 0.4, r * 0.22, 1.2, PI)
+		"pad":                                 # webbed: four spread flat toes, no claws
+			for k in 4:
+				var ya2 := (float(k) - 1.5) * 0.45
+				var pt := _part(_sphere(r * 0.55), _mat, Vector3(sin(ya2) * r * 1.1, -r * 0.45, cos(ya2) * r * 1.1), foot)
+				pt.scale = Vector3(1.0, 0.35, 1.0)
+			_part(_sphere(r * 1.05), _mat, Vector3(0, -r * 0.2, r * 0.2), foot).scale = Vector3(1.0, 0.5, 1.2)
+		_:                                     # paw: pad, four toes, curved claws
+			var pad := _part(_sphere(r * 1.15), _mat, Vector3(0, -r * 0.15, r * 0.25), foot)
+			pad.scale = Vector3(1.05, 0.62, 1.3)
+			var cl := r * 0.95 * _sh("claws", 1.0)
+			for k in 4:
+				var ya3 := (float(k) - 1.5) * 0.32
+				var tp := Vector3(sin(ya3) * r * 1.05, -r * 0.35, r * 0.9 + cos(ya3) * r * 0.45)
+				_part(_sphere(r * 0.42), _mat, tp, foot)
+				_claw(foot, tp + Vector3(0, r * 0.08, r * 0.3), cl, r * 0.17, 1.4, ya3 * 0.6)
+
+
+## Biped hands: a palm, three curled fingers and a thumb, every one clawed.
+func _hand(arm: Node3D, at: Vector3, ar: float) -> void:
+	var hs2 := _sh("hands", 1.0)
+	var hr := minf(ar * 1.0, 0.15) * hs2
+	var hand := Node3D.new()
+	hand.name = "Hand"
+	hand.position = at
+	arm.add_child(hand)
+	_part(_sphere(hr), _mat, Vector3.ZERO, hand).scale = Vector3(1.0, 1.1, 0.75)
+	var fl := hr * 1.6 * _sh("fingers", 1.0)
+	for k in 3:
+		var fx := (float(k) - 1.0) * hr * 0.55
+		var fing := _part(_capsule(hr * 0.24, fl), _mat, Vector3(fx, -hr * 0.6 - fl * 0.4, hr * 0.25), hand)
+		fing.rotation.x = 0.45
+		if not shape.get("blunt_hands", false):
+			_claw(hand, Vector3(fx, -hr * 0.55 - fl * 0.85, hr * 0.45 + fl * 0.3), fl * 0.55, hr * 0.18, 1.6, 0.0)
+	var th := _part(_capsule(hr * 0.24, fl * 0.7), _mat, Vector3(hr * 0.75, -hr * 0.35, hr * 0.35), hand)
+	th.rotation = Vector3(0.5, 0, 0.7)
 var _membrane_mat: StandardMaterial3D = null
 
 
@@ -577,7 +675,7 @@ func _build_biped() -> void:
 		sp.rotation = Vector3(-0.25 - _sh("arm_raise", 0.0), 0, sx * 0.08)
 		add_child(sp)
 		var arm := _part(_capsule(ar, al + ar * 2.0), _mat, Vector3(0, -(al * 0.5 + ar * 0.5), 0), sp)
-		_part(_sphere(minf(ar * 1.15, 0.16) * _sh("hands", 1.0)), _accent, Vector3(0, -(al * 0.5 + ar), 0), arm)   # hand
+		_hand(arm, Vector3(0, -(al * 0.5 + ar), 0.02), ar)
 
 
 func _build_flyer() -> void:

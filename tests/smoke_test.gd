@@ -2306,6 +2306,17 @@ func run(m: Node) -> void:
 	check(b7_o.body.head.position.y > 1.5 and b7_p.body.tail_segs.size() >= 9 and b7_v.body.extras_built.has("throat_sac"), "the Stilt Owl stands tall, the Knotted Python is long (%d segments), the vulture has its throat sac" % b7_p.body.tail_segs.size())
 	for b7_x in [b7_o, b7_p, b7_v]:
 		b7_x.free()
+	# Polish: feet by kind (paws with claws, hooves, talons, webbed pads) and clawed hands
+	var ft_b := Creature.new()
+	ft_b.setup("ridge_bear", 3)
+	var ft_e := Creature.new()
+	ft_e.setup("highland_elk", 3)
+	var ft_t := Creature.new()
+	ft_t.setup("boulder_troll", 3)
+	var ft_hand := ft_t.body.find_child("Hand", true, false)
+	check(ft_b.body.foot_style() == "paw" and ft_e.body.foot_style() == "hoof" and ft_hand != null and ft_hand.get_child_count() >= 6, "feet by kind: bear paws with claws, elk hooves; troll hands have clawed fingers")
+	for ft_x in [ft_b, ft_e, ft_t]:
+		ft_x.free()
 	check(GameData.species.size() >= 80, "M21: the bestiary holds %d species (target 80)" % GameData.species.size())
 	check(hn_n == 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks)" % hn_n)
 	hn.free()
