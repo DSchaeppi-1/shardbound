@@ -24,7 +24,7 @@ var _n := 0                      # ticks: people behind doors are looked up ever
 
 func _ready() -> void:
 	name = "TownLife"
-	for f in ["azure_concord", "skyforge", "gilded_accord"]:
+	for f in ["azure_concord", "skyforge", "gilded_accord", "veilmind"]:
 		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/towns/%s.json" % f))
 		if d is Dictionary:
 			towns.append(d)
@@ -34,9 +34,12 @@ func _ready() -> void:
 
 
 ## Front doors for a guild whose towers are still plain boxes: a panel in a
-## frame with a knotted cord on it. Two draw calls for the whole town.
+## frame, after the guild's shape rule. "knot": a knotted cord hangs on it.
+## "gap": one post is missing, and so is the handle. At most two draw calls a town.
 func _hang_doors(t: Dictionary) -> void:
-	var c: Array = t["doors"]
+	var c: Array = t["doors"]["colors"]
+	var knot := str(t["doors"]["style"]) == "knot"
+	var hung := 0
 	var boxes: Array = []        # [Transform3D, Color]
 	var knots: Array = []
 	for k in t["places"]:
@@ -49,18 +52,26 @@ func _hang_doors(t: Dictionary) -> void:
 		var y := GameData.height(d.x + f.x * 0.4, d.y + f.y * 0.4)
 		var o := Transform3D(Basis(Vector3.UP, atan2(f.x, f.y)), Vector3(d.x, y, d.y))
 		var drop := maxf(0.2, y - minf(GameData.height(d.x + side.x, d.y + side.y), GameData.height(d.x - side.x, d.y - side.y)) + 0.1)
-		for b in [[Vector3(0, 1.35 - drop * 0.5, 0.04), Vector3(1.5, 2.7 + drop, 0.12), c[0]], [Vector3(-0.85, 1.4 - drop * 0.5, 0.06), Vector3(0.2, 2.8 + drop, 0.24), c[1]],
-				[Vector3(0.85, 1.4 - drop * 0.5, 0.06), Vector3(0.2, 2.8 + drop, 0.24), c[1]], [Vector3(0, 2.85, 0.08), Vector3(2.1, 0.24, 0.34), c[1]],
-				[Vector3(-0.09, 1.3, 0.13), Vector3(0.06, 0.6, 0.06), c[2]], [Vector3(0.09, 1.25, 0.13), Vector3(0.06, 0.7, 0.06), c[2]]]:
+		hung += 1
+		var low := drop * 0.5
+		var parts := [[Vector3(0, 1.35 - low, 0.04), Vector3(1.5, 2.7 + drop, 0.12), c[0]], [Vector3(0.85, 1.4 - low, 0.06), Vector3(0.2, 2.8 + drop, 0.24), c[1]]]
+		if knot:
+			parts.append_array([[Vector3(-0.85, 1.4 - low, 0.06), Vector3(0.2, 2.8 + drop, 0.24), c[1]], [Vector3(0, 2.85, 0.08), Vector3(2.1, 0.24, 0.34), c[1]],
+				[Vector3(-0.09, 1.3, 0.13), Vector3(0.06, 0.6, 0.06), c[2]], [Vector3(0.09, 1.25, 0.13), Vector3(0.06, 0.7, 0.06), c[2]]])
+			for sx in [-0.09, 0.09]:
+				knots.append([o * Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(sx, 1.72, 0.14)), Color.html(c[2])])
+		else:       # the lintel stops short, and a bare plate marks where a handle was
+			parts.append_array([[Vector3(0.3, 2.85, 0.08), Vector3(1.5, 0.24, 0.34), c[1]], [Vector3(-0.5, 1.25, 0.11), Vector3(0.16, 0.42, 0.04), c[1]], [Vector3(-0.5, 1.25, 0.135), Vector3(0.06, 0.06, 0.02), c[2]]])
+		for b in parts:
 			boxes.append([o * Transform3D(Basis().scaled(b[1]), b[0]), Color.html(b[2])])
-		for sx in [-0.09, 0.09]:
-			knots.append([o * Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(sx, 1.72, 0.14)), Color.html(c[2])])
 	var ring := TorusMesh.new()
 	ring.inner_radius = 0.1
 	ring.outer_radius = 0.17
 	ring.rings = 14
 	ring.ring_segments = 6
 	for part in [[BoxMesh.new(), boxes], [ring, knots]]:
+		if part[1].is_empty():
+			continue
 		var m := StandardMaterial3D.new()
 		m.vertex_color_use_as_albedo = true
 		m.roughness = 0.45
@@ -76,6 +87,8 @@ func _hang_doors(t: Dictionary) -> void:
 		mi.multimesh = mm
 		mi.material_override = m
 		mi.visibility_range_end = 220.0
+		mi.set_meta("doors", hung)
+		hung = 0
 		mi.add_to_group("town_doors")
 		add_child(mi)
 
