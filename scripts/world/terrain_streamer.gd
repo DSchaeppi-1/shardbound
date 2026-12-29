@@ -372,8 +372,11 @@ func _build_shared_meshes() -> void:
 	var trunk := CylinderMesh.new()
 	trunk.top_radius = 0.25; trunk.bottom_radius = 0.4; trunk.height = 6.0
 	_meshes["trunk"] = trunk
-	_meshes["canopy"] = lumpy_crown(2.6, 2.1, 7, 11)
-	_meshes["palm"] = lumpy_crown(3.4, 1.0, 8, 23)
+	# Crowns = a darker lumpy core (fills the gaps) + alpha-cut leaf cards around it.
+	_meshes["canopy"] = lumpy_crown(2.6 * 0.8, 2.1 * 0.8, 7, 11)
+	_meshes["palm"] = lumpy_crown(3.4 * 0.8, 1.0 * 0.8, 8, 23)
+	_meshes["canopy_cards"] = card_crown(2.6, 2.1, 150, 12, 1.5)
+	_meshes["palm_cards"] = card_crown(3.4, 1.0, 190, 24, 1.6)
 	_meshes["bush"] = lumpy_crown(0.9, 0.6, 5, 37)
 	_meshes["rock"] = lumpy_crown(1.15, 0.7, 4, 51)     # boulder cluster
 	var crystal := PrismMesh.new()
@@ -411,6 +414,25 @@ func _build_shared_meshes() -> void:
 		sm.set_shader_parameter("albedo", cols[k])
 		sm.set_shader_parameter("sway", float(sway[k]))
 		_mats[k] = sm
+	# Leaf-card crowns (same sway as their cores).
+	var leaf_tex = load("res://assets/textures/foliage/leaf_card.png")
+	for k in ["leaf", "jungle_leaf"]:
+		var cmat := ShaderMaterial.new()
+		cmat.shader = load("res://assets/shaders/foliage_cards.gdshader")
+		cmat.set_shader_parameter("leaf_tex", leaf_tex)
+		cmat.set_shader_parameter("albedo", (cols[k] as Color).lightened(0.1))
+		cmat.set_shader_parameter("sway", float(sway.get(k, 0.12)))
+		_mats["leaf_cards" if k == "leaf" else "jungle_cards"] = cmat
+		if _mats[k] is ShaderMaterial:   # the core sits inside: darker, no rim
+			_mats[k].set_shader_parameter("albedo", (cols[k] as Color).darkened(0.25))
+	# Core + cards in one two-surface mesh: one MultiMesh (draw batch) per crown
+	# kind, materials on the surfaces (scatter mat "*" = no override).
+	for pair in [["canopy", "leaf", "leaf_cards"], ["palm", "jungle_leaf", "jungle_cards"]]:
+		var both := ArrayMesh.new()
+		for part in [[_meshes[pair[0]], pair[1]], [_meshes[pair[0] + "_cards"], pair[2]]]:
+			both.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, (part[0] as ArrayMesh).surface_get_arrays(0))
+			both.surface_set_material(both.get_surface_count() - 1, _mats[part[1]])
+		_meshes[pair[0]] = both
 	var cm := StandardMaterial3D.new()
 	cm.albedo_color = Color(0.4, 0.85, 1.0, 0.85)
 	cm.emission_enabled = true
@@ -444,6 +466,46 @@ static func _moss_mesh(r: float, len: float) -> ArrayMesh:
 			st.set_color(Color(v[1], 0, 0))
 			st.set_normal(-n)
 			st.add_vertex(v[0])
+	return st.commit()
+
+
+## Leaf cards for a crown of radius r / half-height hh: `n` alpha-cut quads of
+## leaf-cluster texture spread over the crown shell, each leaning outward from
+## its twig base. Normals point out from the crown centre (soft, rounded
+## shading); COLOR.r = occlusion (dark below / inside), COLOR.g = per-card random.
+static func card_crown(r: float, hh: float, n: int, seed_v: int, size: float) -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var made := 0
+	var tries := 0
+	while made < n and tries < n * 4:
+		tries += 1
+		var dir := Vector3(rng.randfn(), rng.randfn(), rng.randfn()).normalized()
+		if dir.y < -0.45 and rng.randf() < 0.6:
+			continue   # fewer cards underneath
+		var shell := rng.randf_range(0.72, 1.04)
+		var e := Vector3(dir.x * r, dir.y * hh, dir.z * r) * shell
+		var shade_n := (Vector3(e.x / (r * r), e.y / (hh * hh), e.z / (r * r)).normalized() + Vector3.UP * 0.25).normalized()
+		var out := (Vector3(dir.x, dir.y * 0.6 + 0.35, dir.z) + Vector3(rng.randfn(), rng.randfn(), rng.randfn()) * 0.3).normalized()
+		var side := out.cross(Vector3(rng.randfn(), rng.randfn(), rng.randfn()).normalized())
+		if side.length() < 0.1:
+			continue
+		side = side.normalized()
+		var sz := size * rng.randf_range(0.75, 1.2)
+		var b := e - out * sz * 0.3
+		var t := e + out * sz * 0.7
+		var hw := side * sz * 0.5
+		var ao := clampf(0.25 + 0.75 * (dir.y * 0.5 + 0.5) * remap(shell, 0.72, 1.04, 0.6, 1.0), 0.0, 1.0)
+		var cr := rng.randf()
+		var quad := [[b - hw, Vector2(0, 1)], [b + hw, Vector2(1, 1)], [t + hw, Vector2(1, 0)], [t - hw, Vector2(0, 0)]]
+		for k in [0, 1, 2, 0, 2, 3]:
+			st.set_color(Color(ao, cr, 0))
+			st.set_normal(shade_n)
+			st.set_uv(quad[k][1])
+			st.add_vertex(quad[k][0])
+		made += 1
 	return st.commit()
 
 
@@ -745,7 +807,8 @@ func _flush_batch(root: Node3D, batch: Dictionary) -> void:
 			owners[i].visual_refs.append([mm, i])
 		var mmi := MultiMeshInstance3D.new()
 		mmi.multimesh = mm
-		mmi.material_override = _mat(parts[1])
+		if parts[1] != "*":
+			mmi.material_override = _mat(parts[1])
 		apply_lod(mmi, parts[0])
 		root.add_child(mmi)
 
@@ -813,8 +876,8 @@ func _is_blocked(p: Vector3, blocked: Array) -> bool:
 
 
 const RESOURCE_DEFS := {
-	"tree_jungle":  {"yield": {"wood": 3, "thatch": 4}, "hp": 120, "mesh": ["trunk", "palm"], "mat": ["bark", "jungle_leaf"], "scale": [1.3, 2.2]},
-	"tree_city":    {"yield": {"wood": 2, "thatch": 3}, "hp": 80,  "mesh": ["trunk", "canopy"], "mat": ["bark", "leaf"], "scale": [0.6, 0.9]},
+	"tree_jungle":  {"yield": {"wood": 3, "thatch": 4}, "hp": 120, "mesh": ["trunk", "palm"], "mat": ["bark", "*"], "scale": [1.3, 2.2]},
+	"tree_city":    {"yield": {"wood": 2, "thatch": 3}, "hp": 80,  "mesh": ["trunk", "canopy"], "mat": ["bark", "*"], "scale": [0.6, 0.9]},
 	"tree_swamp":   {"yield": {"wood": 2, "thatch": 2, "fiber": 2}, "hp": 90, "mesh": ["trunk", "mushcap", "moss"], "mat": ["bark", "spore", "moss"], "scale": [0.9, 1.5]},
 	"tree_volcanic":{"yield": {"wood": 2}, "hp": 70, "mesh": ["trunk"], "mat": ["ash"], "scale": [0.8, 1.2]},
 	"bush":         {"yield": {"fiber": 3, "thatch": 1}, "hp": 20, "mesh": ["bush"], "mat": ["bush"], "scale": [0.8, 1.3]},

@@ -17,6 +17,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		["plaza", Vector3(0, 0, 26), -0.12, 0.25],
 		["city_azure", GameData.district_center(0, 300.0), -0.12, PI],
 		["jungle_thornwild", GameData.district_center(1, 320.0), -0.25, 0.5],
+		["canopy_thornwild", GameData.district_center(1, 250.0), 0.0, 2.6],
 		["volcanic_cinder", GameData.district_center(5, 300.0), -0.2, 1.0],
 		["jungle_stormroot", GameData.district_center(6, 400.0), -0.15, 2.0],
 		["city_quickgene", GameData.district_center(9, 280.0), -0.12, 0.0],

@@ -2219,6 +2219,11 @@ func run(m: Node) -> void:
 			if not dp_cfg["props"].has(dk):
 				dp_parts_ok = false
 	check(main.streamer.props_placed > 0 and dp_cfg["guilds"].size() == 10 and dp_parts_ok, "district props scatter on open ground (%d placed so far), every guild has its own kinds" % main.streamer.props_placed)
+	# Leaf-card tree crowns (original leaf texture from tools/make_leaf_card.py)
+	var lc_mesh: Mesh = main.streamer._meshes.get("palm_cards")
+	var lc_mat = main.streamer._mats.get("jungle_cards")
+	var lc_ok: bool = lc_mesh != null and lc_mesh.get_faces().size() / 3 >= 300 and lc_mat is ShaderMaterial and lc_mat.get_shader_parameter("leaf_tex") is Texture2D
+	check(lc_ok and main.streamer._meshes["palm"].get_surface_count() == 2 and main.streamer._meshes["palm"].surface_get_material(1) == lc_mat, "tree crowns: leaf cards around a darker core (%d card triangles)" % (lc_mesh.get_faces().size() / 3 if lc_mesh else 0))
 	# Real CC0 ground plants (Poly Haven glTF)
 	var GP := preload("res://scripts/world/ground_plants.gd")
 	var gp_root := Node3D.new()
