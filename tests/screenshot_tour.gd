@@ -17,6 +17,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		["plaza", Vector3(0, 0, 26), -0.12, 0.25],
 		["city_azure", GameData.district_center(0, 300.0), -0.12, PI],
 		["jungle_thornwild", GameData.district_center(1, 320.0), -0.25, 0.5],
+		["golden_thornwild", GameData.district_center(1, 345.0), -0.12, 5.0],
 		["canopy_thornwild", GameData.district_center(1, 250.0), 0.0, 2.6],
 		["volcanic_cinder", GameData.district_center(5, 300.0), -0.2, 1.0],
 		["jungle_stormroot", GameData.district_center(6, 400.0), -0.15, 2.0],
@@ -41,6 +42,9 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p._pitch = s[2]
 		p._yaw = s[3]
 		p.spring.spring_length = 9.0
+		main.time_of_day = 0.67 if s[0] == "golden_thornwild" else 0.36   # late-afternoon backlight
+		if s[0].ends_with("thornwild"):
+			await get_tree().create_timer(3.5).timeout   # let the district grade blend in
 		if s[0] == "jungle_thornwild":
 			for id in ["ridgeback_saurid", "mosshulk", "thornmaw", "glidewing"]:
 				var c := Creature.new()

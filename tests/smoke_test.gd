@@ -2224,6 +2224,11 @@ func run(m: Node) -> void:
 	var lc_mat = main.streamer._mats.get("jungle_cards")
 	var lc_ok: bool = lc_mesh != null and lc_mesh.get_faces().size() / 3 >= 300 and lc_mat is ShaderMaterial and lc_mat.get_shader_parameter("leaf_tex") is Texture2D
 	check(lc_ok and main.streamer._meshes["palm"].get_surface_count() == 2 and main.streamer._meshes["palm"].surface_get_material(1) == lc_mat, "tree crowns: leaf cards around a darker core (%d card triangles)" % (lc_mesh.get_faces().size() / 3 if lc_mesh else 0))
+	# Art pass grade: per-district saturation / glow + gameplay far DOF
+	var gr_prof: Dictionary = main.lighting_profile("jungle")
+	gr_prof.merge(main.lighting.get("guilds", {}).get("thornwild_pact", {}), true)
+	var gr_ca = main.world_env.camera_attributes
+	check(float(gr_prof.get("saturation", 0)) > 1.2 and float(gr_prof.get("glow", 0)) > 0.6 and gr_ca is CameraAttributesPractical and gr_ca.dof_blur_far_distance > 50.0, "Thornwild colour grade (saturation %.2f, glow %.2f) and a soft far blur in gameplay" % [float(gr_prof.get("saturation", 0)), float(gr_prof.get("glow", 0))])
 	# Real CC0 ground plants (Poly Haven glTF)
 	var GP := preload("res://scripts/world/ground_plants.gd")
 	var gp_root := Node3D.new()
