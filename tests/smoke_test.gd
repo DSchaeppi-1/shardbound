@@ -2291,10 +2291,10 @@ func run(m: Node) -> void:
 	for b6_g in GameData.guilds:
 		for b6_id in b6_g["creatures"]:
 			b6_ok = b6_ok and GameData.species.has(b6_id)
-		b6_ok = b6_ok and b6_g["creatures"].size() >= 5
+		b6_ok = b6_ok and b6_g["creatures"].size() >= 6
 	var b6_ox := Creature.new()
 	b6_ox.setup("plumb_ox", 3)
-	check(b6_ok and b6_ox.body.extras_built.has("dewlap") and b6_ox.body.extras_built.has("nose_weight"), "every guild lists 5+ real creatures; the Plumbline Ox hangs a dewlap and a brass nose weight")
+	check(b6_ok and b6_ox.body.extras_built.has("dewlap") and b6_ox.body.extras_built.has("nose_weight"), "every guild lists 6+ real creatures; the Plumbline Ox hangs a dewlap and a brass nose weight")
 	b6_ox.free()
 	# M21 batch 7: owls stand tall, pythons are long, vultures boom
 	var b7_o := Creature.new()
@@ -2306,6 +2306,7 @@ func run(m: Node) -> void:
 	check(b7_o.body.head.position.y > 1.5 and b7_p.body.tail_segs.size() >= 9 and b7_v.body.extras_built.has("throat_sac"), "the Stilt Owl stands tall, the Knotted Python is long (%d segments), the vulture has its throat sac" % b7_p.body.tail_segs.size())
 	for b7_x in [b7_o, b7_p, b7_v]:
 		b7_x.free()
+	check(GameData.species.size() >= 80, "M21: the bestiary holds %d species (target 80)" % GameData.species.size())
 	check(hn_n == 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks)" % hn_n)
 	hn.free()
 	check(sm_ok and sm_hidden, "creatures wear one smooth skinned surface (baked per species) that follows the animated body")

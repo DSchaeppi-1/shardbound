@@ -5110,6 +5110,403 @@
         "legs": 0.9
       },
       "note": "Count them. It is always odd."
+    },
+    "halfmask_fox": {
+      "name": "Halfmask Fox",
+      "body": "quad",
+      "size": 0.8,
+      "active": "night",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.8,
+          0.38,
+          0.15
+        ],
+        "marking": [
+          0.95,
+          0.88,
+          0.78
+        ],
+        "coverage": 0.2,
+        "accent": [
+          0.1,
+          0.08,
+          0.07
+        ]
+      },
+      "color": [
+        0.8,
+        0.38,
+        0.15
+      ],
+      "accent": [
+        0.1,
+        0.08,
+        0.07
+      ],
+      "fur": 0.05,
+      "hp": 90,
+      "damage": 10,
+      "speed": 10.5,
+      "torpor": 80,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 30,
+      "harvest": {
+        "hide": 2,
+        "raw_meat": 2
+      },
+      "extras": [
+        "half_mask"
+      ],
+      "shape": {
+        "_reads": "fox",
+        "len": 0.9,
+        "girth": 0.68,
+        "chest": 1.05,
+        "neck": 0.6,
+        "neck_up": 0.6,
+        "head": 0.95,
+        "snout": 1.35,
+        "snout_r": 0.75,
+        "tail": 1.2,
+        "tail_r": 1.5,
+        "leg_r": 0.75,
+        "legs": 0.95,
+        "ears": 1.3,
+        "one_ear": true
+      },
+      "note": "Traders leave the left half of a meal out for it."
+    },
+    "gapshell_snail": {
+      "name": "Gapshell Snail",
+      "body": "serpent",
+      "size": 1.2,
+      "active": "night",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.55,
+          0.56,
+          0.58
+        ],
+        "marking": [
+          0.4,
+          0.4,
+          0.44
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.72,
+          0.6,
+          0.85
+        ]
+      },
+      "color": [
+        0.55,
+        0.56,
+        0.58
+      ],
+      "accent": [
+        0.72,
+        0.6,
+        0.85
+      ],
+      "hp": 200,
+      "damage": 6,
+      "speed": 2.0,
+      "torpor": 180,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "mushroom",
+      "rideable": false,
+      "carry": 60,
+      "harvest": {
+        "raw_meat": 2,
+        "chitin": 3
+      },
+      "extras": [
+        "snail_shell",
+        "eye_stalks"
+      ],
+      "shape": {
+        "_reads": "giant snail",
+        "girth": 0.9,
+        "len": 0.5,
+        "fins": 0.0
+      },
+      "note": "Look through the gap and you see what it remembers."
+    },
+    "market_cat": {
+      "name": "Market Cat",
+      "body": "quad",
+      "size": 0.75,
+      "active": "any",
+      "skin": {
+        "pattern": "stripes",
+        "base": [
+          0.78,
+          0.55,
+          0.28
+        ],
+        "marking": [
+          0.45,
+          0.28,
+          0.12
+        ],
+        "coverage": 0.35,
+        "accent": [
+          0.95,
+          0.9,
+          0.8
+        ]
+      },
+      "color": [
+        0.78,
+        0.55,
+        0.28
+      ],
+      "accent": [
+        0.95,
+        0.9,
+        0.8
+      ],
+      "fur": 0.04,
+      "hp": 80,
+      "damage": 8,
+      "speed": 9.0,
+      "torpor": 70,
+      "temperament": "passive",
+      "diet": "carnivore",
+      "favorite_food": "raw_meat",
+      "rideable": false,
+      "carry": 20,
+      "harvest": {
+        "hide": 1,
+        "raw_meat": 1
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "long cat",
+        "len": 1.35,
+        "girth": 0.62,
+        "neck": 0.45,
+        "neck_up": 0.6,
+        "head": 1.0,
+        "snout": 0.5,
+        "snout_r": 1.0,
+        "tail": 0.65,
+        "tail_r": 0.55,
+        "leg_r": 0.75,
+        "legs": 0.75,
+        "ears": 1.0
+      },
+      "note": "No one owns it; every stall feeds it."
+    },
+    "bell_hare": {
+      "name": "Bell Hare",
+      "body": "quad",
+      "size": 0.6,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.76,
+          0.66,
+          0.48
+        ],
+        "marking": [
+          0.95,
+          0.92,
+          0.86
+        ],
+        "coverage": 0.2,
+        "accent": [
+          0.95,
+          0.92,
+          0.86
+        ]
+      },
+      "color": [
+        0.76,
+        0.66,
+        0.48
+      ],
+      "accent": [
+        0.95,
+        0.92,
+        0.86
+      ],
+      "fur": 0.05,
+      "hp": 50,
+      "damage": 4,
+      "speed": 12.0,
+      "torpor": 50,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 10,
+      "harvest": {
+        "hide": 1,
+        "raw_meat": 1
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "hare",
+        "len": 0.7,
+        "girth": 0.85,
+        "haunch": 1.35,
+        "neck": 0.3,
+        "neck_up": 0.9,
+        "head": 1.1,
+        "snout": 0.45,
+        "snout_r": 1.0,
+        "tail": 0.12,
+        "tail_r": 1.4,
+        "leg_r": 0.85,
+        "legs": 0.8,
+        "ears": 2.4
+      },
+      "note": "When the hares go quiet, the shepherds count the flock."
+    },
+    "brood_moa": {
+      "name": "Brood Moa",
+      "body": "biped",
+      "size": 2.1,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.88,
+          0.84,
+          0.74
+        ],
+        "marking": [
+          0.45,
+          0.4,
+          0.32
+        ],
+        "coverage": 0.35,
+        "accent": [
+          0.2,
+          0.55,
+          0.55
+        ]
+      },
+      "color": [
+        0.88,
+        0.84,
+        0.74
+      ],
+      "accent": [
+        0.2,
+        0.55,
+        0.55
+      ],
+      "fur": 0.04,
+      "hp": 420,
+      "damage": 18,
+      "speed": 10.0,
+      "torpor": 340,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": true,
+      "carry": 260,
+      "harvest": {
+        "raw_meat": 6,
+        "feather": 6
+      },
+      "extras": [
+        "crest"
+      ],
+      "shape": {
+        "_reads": "giant flightless bird",
+        "pitch": 0.85,
+        "girth": 1.35,
+        "chest": 1.4,
+        "head": 0.75,
+        "snout": 1.0,
+        "snout_r": 0.55,
+        "tail": 0.35,
+        "leg_r": 0.9,
+        "legs": 1.3,
+        "arm_r": 0.7,
+        "arm_len": 0.35,
+        "hands": 0.6
+      },
+      "note": "It sits on any egg it finds, even stones."
+    },
+    "quilt_pangolin": {
+      "name": "Quilt Pangolin",
+      "body": "quad",
+      "size": 1.0,
+      "active": "night",
+      "skin": {
+        "pattern": "plates",
+        "base": [
+          0.4,
+          0.6,
+          0.58
+        ],
+        "marking": [
+          0.86,
+          0.86,
+          0.8
+        ],
+        "coverage": 0.25,
+        "accent": [
+          0.5,
+          0.72,
+          0.7
+        ]
+      },
+      "color": [
+        0.4,
+        0.6,
+        0.58
+      ],
+      "accent": [
+        0.5,
+        0.72,
+        0.7
+      ],
+      "hp": 180,
+      "damage": 8,
+      "speed": 4.5,
+      "torpor": 160,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 40,
+      "harvest": {
+        "chitin": 4,
+        "hide": 2
+      },
+      "extras": [
+        "quilt_scales"
+      ],
+      "shape": {
+        "_reads": "pangolin",
+        "len": 1.1,
+        "girth": 0.95,
+        "hump": 0.6,
+        "neck": 0.3,
+        "neck_up": 0.2,
+        "head": 0.75,
+        "snout": 1.0,
+        "snout_r": 0.7,
+        "tail": 1.3,
+        "tail_r": 1.4,
+        "leg_r": 0.9,
+        "legs": 0.5
+      },
+      "note": "The nurses stitched their coats after its scales."
     }
   },
   "bosses": {

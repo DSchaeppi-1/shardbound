@@ -314,6 +314,12 @@
       "type": "saddle",
       "species": "shelter_bear",
       "weight": 9.5
+    },
+    "saddle_brood_moa": {
+      "name": "Brood Moa Saddle",
+      "type": "saddle",
+      "species": "brood_moa",
+      "weight": 6.5
     }
   }
 }
