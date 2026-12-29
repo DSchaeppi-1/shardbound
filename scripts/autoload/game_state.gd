@@ -39,6 +39,7 @@ func walker_bonus(key: String, default_value: float = 1.0) -> float:
 # ---------------------------------------------------------------- artifacts
 
 var artifacts: Array = []          # guardian relics owned (boss species ids)
+var candles: Dictionary = {}       # guild -> the last day a candle was lit in its temple
 var notes_read: Array = []         # explorer note ids read (data/explorer_notes.json)
 var lore_read: Array = []          # memory shard indices read (data/lore.json)
 const EXPLORE_CELL := 80.0
@@ -417,7 +418,7 @@ func save_game(slot: String = "") -> bool:
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
-		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen, "people_met": people_met,
+		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "candles": candles, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen, "people_met": people_met,
 		"time_of_day": float(get_tree().current_scene.get("time_of_day")) if get_tree().current_scene and get_tree().current_scene.get("time_of_day") != null else 0.3,
 		"day_count": int(get_tree().current_scene.get("day_count")) if get_tree().current_scene and get_tree().current_scene.get("day_count") != null else 0, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
@@ -491,6 +492,7 @@ func reset_state() -> void:
 	artifacts = []
 	lore_read = []
 	notes_read = []
+	candles = {}
 	people_met = {}
 	get_tree().call_group("explorer_note", "refresh")
 	explored = {}
@@ -531,6 +533,9 @@ func load_game(slot: String = "") -> Dictionary:
 	lore_read = []
 	for li in d.get("lore_read", []):
 		lore_read.append(int(li))
+	candles = {}
+	for cg: String in d.get("candles", {}):
+		candles[cg] = int(d["candles"][cg])
 	notes_read = []
 	for ni in d.get("notes_read", []):
 		if not GameData.explorer_note(str(ni)).is_empty() and not notes_read.has(str(ni)):

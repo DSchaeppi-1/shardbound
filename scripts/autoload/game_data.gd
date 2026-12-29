@@ -35,6 +35,7 @@ var mana_cfg: Dictionary = {}
 var artifacts_cfg: Dictionary = {}
 var lore_cfg: Dictionary = {}
 var notes_cfg: Dictionary = {}      # explorer notes (data/explorer_notes.json)
+var civic: Dictionary = {}          # each guild's temple, hall of government and square
 var villages: Dictionary = {}       # planned guild towns: plots and footpaths
 var architecture: Dictionary = {}   # per-guild city building styles
 
@@ -58,6 +59,7 @@ func _ready() -> void:
 	building = _load("building.json")
 	architecture = _load("architecture.json")
 	villages = _load("villages.json").get("villages", {})
+	civic = _load("civic.json").get("towns", {})
 	riftwalkers = _load("riftwalkers.json").get("riftwalkers", {})
 	quests = _load("quests.json").get("quests", [])
 	arenas = _load("arenas.json").get("arenas", {})

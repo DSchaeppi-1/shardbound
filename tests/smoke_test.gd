@@ -1059,7 +1059,7 @@ func run(m: Node) -> void:
 	check(Vector2(tip.x, tip.z).normalized().dot(Vector2(-108.6, 112.6).normalized()) > 0.9999, "Rotbloom's burial rings lean at the fountain")
 	check(vil["doors"] == 30, "every door in the planned towns opens above ground, onto clear ground (%d)" % vil["doors"])
 	var rms := await _rooms_survey(p)
-	check(rms["rooms"] == 166 and rms["shops"] == 71 and rms["homes"] == 58, "every named door has a room behind it: %d shops, %d homes, %d in all" % [rms["shops"], rms["homes"], rms["rooms"]])
+	check(rms["rooms"] == 176 and rms["shops"] == 71 and rms["homes"] == 58, "every named door has a room behind it: %d shops, %d homes, %d in all" % [rms["shops"], rms["homes"], rms["rooms"]])
 	check(rms["beds"] == "", "everybody has a bed at home (short: %s)" % rms["beds"])
 	check(rms["table"] == "", "poor homes have bread and a bare table, rich ones a cloth and wine (wrong: %s)" % rms["table"])
 	check(rms["stuck"] == "", "you never step in on top of the furniture (%s)" % rms["stuck"])
@@ -1068,6 +1068,13 @@ func run(m: Node) -> void:
 	check(rms["saved"] < 4.0, "saving indoors puts you on the doorstep (%.1f m from the door)" % rms["saved"])
 	check(rms["in"] > 0 and rms["asleep"] > 0, "at night the people who live there are in, asleep (%d of %d)" % [rms["asleep"], rms["in"]])
 	check(rms["out"], "the way out leads back to the street")
+	var civ := await _civic_survey(p)
+	check(civ["built"] == 30, "a temple, a hall of government and a square stand in all ten towns (%d)" % civ["built"])
+	check(civ["temples"] == "", "every temple has benches for thirty, stained glass, three windows to read and a candle (wrong: %s)" % civ["temples"])
+	check(civ["aisle"] == "", "you can walk from the street through the door to the altar (blocked: %s)" % civ["aisle"])
+	check(civ["wild"] == 0, "nothing wild grows in a temple, a hall or a square (%d)" % civ["wild"])
+	check(civ["candle"], "a candle heals once a day in each temple")
+	check(civ["ms"] < 120.0, "the largest of them is put up in %.0f ms" % civ["ms"])
 	var vp: Dictionary = main.Village.plots()[0]
 	var vat := Vector3(vp["x"], GameData.height(vp["x"], vp["z"]) + 0.5, vp["z"])
 	check(main.Village.step_out(vat).distance_to(vat) > 4.0, "somebody saved where a house now stands wakes up at its door")
@@ -3042,4 +3049,66 @@ func _arch_survey(gi: int) -> Dictionary:
 						out[part] += n.multimesh.instance_count
 			out["inside"] = out["inside"] and n_built == blocked.size()
 			root.free()
+	return out
+
+
+## Walks up the steps and the aisle of every temple, and counts what is there.
+func _civic_survey(p: Node3D) -> Dictionary:
+	var out := {"built": 0, "temples": "", "aisle": "", "wild": 0, "candle": false, "ms": 0.0}
+	var was := p.global_position
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.4
+	capsule.height = 1.7
+	var ask := PhysicsShapeQueryParameters3D.new()
+	ask.shape = capsule
+	var C: GDScript = load("res://scripts/world/civic.gd")
+	for q: Dictionary in C.plots():
+		var o := Vector3(q["x"], C.floor_of(q), q["z"])
+		p.global_position = o + Vector3(0, 60, 0)
+		main.streamer.ensure_loaded(o)
+		main.streamer.ensure_loaded(o + C.front(q) * 18.0)
+		var chunk: Node3D = main.streamer._chunks[main.streamer.chunk_of(o)]
+		var at: Array = chunk.get_children().filter(func(n: Node) -> bool: return n.has_meta("civic") and n.get_meta("civic") == q["id"] and n.get_meta("civic_guild") == q["guild"])
+		out["built"] += at.size()
+		var wild: Rect2 = q["rect"]
+		for n: Node in get_tree().get_nodes_in_group("harvestable"):
+			out["wild"] += int(wild.has_point(Vector2((n as Node3D).global_position.x, (n as Node3D).global_position.z)))
+		if q["id"] != "temple" or at.is_empty():
+			continue
+		var t: Node3D = at[0]
+		var name := str(q["guild"]) + " "
+		var reads := 0
+		var panes := 0
+		for n: Node in t.get_children():
+			reads += int(n.is_in_group("interactable"))
+			if n is MeshInstance3D and n.material_override is ShaderMaterial and n.material_override.shader.resource_path.ends_with("stained_glass.gdshader"):
+				panes += 1
+		if reads != 4 or panes < 3 or t.get_meta("seats", 0) < 30:
+			out["temples"] += "%s(%d to read, %d panes, %d seats) " % [name, reads, panes, t.get_meta("seats", 0)]
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		for z in range(20, 3 if C.TEMPLES.get(q["guild"], {}).get("form", "") == "round" else -7, -1):
+			var spot: Vector3 = t.global_transform * Vector3(0, 0, z)
+			var ray := PhysicsRayQueryParameters3D.create(spot + Vector3.UP * 3.0, spot - Vector3.UP * 9.0)
+			var hit: Dictionary = main.get_world_3d().direct_space_state.intersect_ray(ray)
+			if hit.is_empty():
+				out["aisle"] += name + "hole %d " % z
+				break
+			ask.transform = Transform3D(Basis.IDENTITY, hit["position"] + Vector3.UP * 1.35)
+			if not main.get_world_3d().direct_space_state.intersect_shape(ask, 1).is_empty():
+				out["aisle"] += name + "%d " % z
+				break
+		if q["guild"] == "skyforge":
+			var c: Node = t.get_children().filter(func(n: Node) -> bool: return n.get("candle") == true)[0]
+			GameState.candles = {}
+			GameState.health = 5.0
+			c.interact(p)
+			var healed: bool = GameState.health == GameState.max_health
+			GameState.health = 5.0
+			c.interact(p)
+			out["candle"] = healed and GameState.health == 5.0
+			GameState.health = GameState.max_health
+			GameState.candles = {}
+	out["ms"] = main.streamer.civic().worst_ms
+	p.global_position = was
 	return out

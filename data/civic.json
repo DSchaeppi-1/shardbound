@@ -1,0 +1,265 @@
+{
+	"_note": "Written by characters/towns/civic.py in the reference library: each town's temple, hall of government and square. yaw turns the front (+z) round; clear = lots left empty for them.",
+	"towns": {
+		"azure_concord": {
+			"temple": {
+				"name": "The House of the Level",
+				"x": -216.0,
+				"z": -116.0,
+				"w": 34,
+				"d": 22,
+				"yaw": 90
+			},
+			"hall": {
+				"name": "The Registry of Weights",
+				"x": -160.0,
+				"z": -30.0,
+				"w": 18,
+				"d": 18,
+				"yaw": 180
+			},
+			"square": {
+				"name": "Plumb Square",
+				"x": -184.0,
+				"z": -6.0,
+				"w": 16,
+				"d": 16,
+				"yaw": 180
+			}
+		},
+		"cinderhorde": {
+			"temple": {
+				"name": "The Low Note",
+				"x": 199.0,
+				"z": 15.0,
+				"w": 34,
+				"d": 22,
+				"yaw": 270
+			},
+			"hall": {
+				"name": "The Ring Watch",
+				"x": 121.0,
+				"z": 9.0,
+				"w": 18,
+				"d": 18,
+				"yaw": 0
+			},
+			"square": {
+				"name": "The Ember Round",
+				"x": 183.0,
+				"z": 115.0,
+				"w": 16,
+				"d": 16,
+				"yaw": 270
+			}
+		},
+		"gilded_accord": {
+			"temple": {
+				"name": "The Hall of Kept Promises",
+				"x": 188.0,
+				"z": -84.0,
+				"w": 22,
+				"d": 34,
+				"yaw": 0
+			},
+			"hall": {
+				"name": "The Clearing House",
+				"x": 158.0,
+				"z": -76.0,
+				"w": 18,
+				"d": 18,
+				"yaw": 90
+			},
+			"square": {
+				"name": "The Knot Garden",
+				"x": 166.0,
+				"z": -16.0,
+				"w": 16,
+				"d": 16,
+				"yaw": 180
+			}
+		},
+		"quickgene_lab": {
+			"temple": {
+				"name": "The First Shell",
+				"x": -194.0,
+				"z": 44.0,
+				"w": 34,
+				"d": 22,
+				"yaw": 270
+			},
+			"hall": {
+				"name": "The Board of Small Things",
+				"x": -224.0,
+				"z": 42.0,
+				"w": 18,
+				"d": 18,
+				"yaw": 0
+			},
+			"square": {
+				"name": "The Nursery Garden",
+				"x": -180.0,
+				"z": 12.0,
+				"w": 16,
+				"d": 16,
+				"yaw": 0
+			}
+		},
+		"rotbloom_circle": {
+			"temple": {
+				"name": "The Under-Gill",
+				"x": 82.0,
+				"z": -204.0,
+				"w": 22,
+				"d": 34,
+				"yaw": 0
+			},
+			"hall": {
+				"name": "The Book of the Fen",
+				"x": 56.0,
+				"z": -122.0,
+				"w": 18,
+				"d": 18,
+				"yaw": 90
+			},
+			"square": {
+				"name": "The Mourners' Green",
+				"x": 60.0,
+				"z": -152.0,
+				"w": 16,
+				"d": 16,
+				"yaw": 90
+			}
+		},
+		"skyforge": {
+			"temple": {
+				"name": "The Counterpoise",
+				"x": 52.0,
+				"z": -243.0,
+				"w": 34,
+				"d": 22,
+				"yaw": 270
+			},
+			"hall": {
+				"name": "The Shift Office",
+				"x": 44.0,
+				"z": -181.0,
+				"w": 18,
+				"d": 18,
+				"yaw": 270
+			},
+			"square": {
+				"name": "Anvil Yard",
+				"x": -56.0,
+				"z": -209.0,
+				"w": 16,
+				"d": 16,
+				"yaw": 90
+			}
+		},
+		"stormroot": {
+			"temple": {
+				"name": "The Open Crown",
+				"x": 67.0,
+				"z": 111.0,
+				"w": 34,
+				"d": 22,
+				"yaw": 90
+			},
+			"hall": {
+				"name": "The Rope Board",
+				"x": 83.0,
+				"z": 87.0,
+				"w": 18,
+				"d": 18,
+				"yaw": 90
+			},
+			"square": {
+				"name": "The Meeting Fork",
+				"x": 65.0,
+				"z": 159.0,
+				"w": 16,
+				"d": 16,
+				"yaw": 90
+			}
+		},
+		"thornwild_pact": {
+			"temple": {
+				"name": "The Closing Grove",
+				"x": -86.0,
+				"z": -98.0,
+				"w": 22,
+				"d": 34,
+				"yaw": 180
+			},
+			"hall": {
+				"name": "The Tithe Lodge",
+				"x": -48.0,
+				"z": -112.0,
+				"w": 18,
+				"d": 18,
+				"yaw": 270
+			},
+			"square": {
+				"name": "The Heartwood Ring",
+				"x": -110.0,
+				"z": -110.0,
+				"w": 16,
+				"d": 16,
+				"yaw": 180
+			}
+		},
+		"veilmind": {
+			"temple": {
+				"name": "The Still Water",
+				"x": -50.0,
+				"z": 225.0,
+				"w": 34,
+				"d": 22,
+				"yaw": 90
+			},
+			"hall": {
+				"name": "The Office of Nothing Taken",
+				"x": -36.0,
+				"z": 179.0,
+				"w": 18,
+				"d": 18,
+				"yaw": 0
+			},
+			"square": {
+				"name": "Half Moon Court",
+				"x": 56.0,
+				"z": 223.0,
+				"w": 16,
+				"d": 16,
+				"yaw": 270
+			}
+		},
+		"verdant_wardens": {
+			"temple": {
+				"name": "The Shelter",
+				"x": -67.0,
+				"z": 111.0,
+				"w": 34,
+				"d": 22,
+				"yaw": 270
+			},
+			"hall": {
+				"name": "The Shepherds' Table",
+				"x": -69.0,
+				"z": 135.0,
+				"w": 18,
+				"d": 18,
+				"yaw": 270
+			},
+			"square": {
+				"name": "The Bell Green",
+				"x": -89.0,
+				"z": 85.0,
+				"w": 16,
+				"d": 16,
+				"yaw": 0
+			}
+		}
+	}
+}

@@ -4,6 +4,7 @@ extends Node3D
 ## Patches are built when they enter the ring and freed when they leave;
 ## blades skip water/lava, steep slopes, the Undercroft and arenas' edges.
 
+const Civic := preload("res://scripts/world/civic.gd")
 const PATCH := 12.0
 const GRID := 2.0                 # matches the terrain's vertex spacing
 const RING := 3                 # patches each side of the player's patch
@@ -174,11 +175,14 @@ func _build_patch(k: Vector2i) -> MultiMeshInstance3D:
 			var gz := oz + gj * GRID
 			hg[gj * gn + gi] = GameData.height(gx, gz)
 			wetg[gj * gn + gi] = 0 if GameData.fluid_at(gx, gz).is_empty() else 1
+	var floors: Array = Civic.plots().filter(func(p: Dictionary) -> bool: return p["id"] != "square" and (p["rect"] as Rect2).intersects(Rect2(ox, oz, PATCH, PATCH)))
 	for i in n:
 		var fx := rng.randf() * PATCH
 		var fz := rng.randf() * PATCH
 		var x := ox + fx
 		var z := oz + fz
+		if floors.any(func(p: Dictionary) -> bool: return (p["rect"] as Rect2).has_point(Vector2(x, z))):
+			continue                              # no grass through a temple floor
 		var ci := mini(int(fx / GRID), gn - 2)
 		var cj := mini(int(fz / GRID), gn - 2)
 		var a := cj * gn + ci

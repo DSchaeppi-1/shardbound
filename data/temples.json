@@ -1,0 +1,195 @@
+{
+ "_note": "What the temples' windows and the squares' notice boards say (scripts/world/civic.gd). Window order = assets/textures/glass/<guild>_<1-3>.jpg.",
+ "temples": {
+  "azure_concord": {
+   "windows": [
+    [
+     "The One Who Holds the Line",
+     "A figure in blue holds two pans level while a brass line falls straight past their head. In the Azure Concord they say justice is easy: hang a weight on a string and see who is leaning."
+    ],
+    [
+     "The Judge",
+     "A tall judge with a blank face and a cracked gavel. Under it, in letters nobody dusts:\n\n\"I was asked to rule on an empty chair, and I ruled that it had always been empty.\""
+    ],
+    [
+     "Nine Banners and a Tenth",
+     "Nine figures stand under nine coloured banners. The tenth banner is plain white, and below it a small gold chair sits alone on a very large step. The guide says the glazier ran out of colours."
+    ]
+   ],
+   "candle_label": "Light a candle",
+   "candle": "You set your candle in line with the others. You feel mended.",
+   "notice": "WEIGHTS TESTED on the first of the month. Bring your own string.\n\nLOST: one level, brass. It will be the only straight thing in the room.\n\nTHE REGISTRY REMINDS CITIZENS that a complaint must be shorter than the thing complained of."
+  },
+  "thornwild_pact": {
+   "windows": [
+    [
+     "Two Under the Ribs",
+     "Two people clasp hands where the ribs nearly close. That is the whole of the law here: grow what you like, but leave a gap for the light, and shake on it."
+    ],
+    [
+     "The Mouth of the Forest",
+     "Green eyes, tusks, roots for a beard, and one red berry held gently in its teeth. Scratched low, where a child could reach:\n\n\"We stopped paying first. We told the others the forest was hungry.\""
+    ],
+    [
+     "What Was Planted",
+     "A seed the colour of a coal, under a whole tree. Look low, between the roots, and there is a chair no bigger than your thumb."
+    ]
+   ],
+   "candle_label": "Light a candle",
+   "candle": "The tree over the altar drops one leaf on your shoulder. You feel mended.",
+   "notice": "DO NOT PRUNE THE BENCH. It is thinking.\n\nTHE TITHE LODGE is open from first bird to last. Nobody has brought the tenth in some years. We sit here anyway.\n\nWANTED: someone small, to get a goat out of a hedge. The hedge has asked."
+  },
+  "skyforge": {
+   "windows": [
+    [
+     "Up and Down",
+     "One of them goes up because the other goes down. Every child of Skyforge learns the names of both, and which of them had to trust the rope first."
+    ],
+    [
+     "The Engine",
+     "Copper shoulders, a gear for a heart, and both arms raised to a sky full of lightning. Stamped on the frame, very small:\n\n\"I was built to drink a storm. They pointed me at the sky.\""
+    ],
+    [
+     "The Hammer Let Go",
+     "The great hammer has fallen over and its gears have rolled away. Beside it somebody has set out a chair, as if for a visitor who was told the wrong day."
+    ]
+   ],
+   "candle_label": "Light a lamp",
+   "candle": "You hang a small lamp and something above you rises to meet it. You feel mended.",
+   "notice": "NO RIDING ON THE COUNTERWEIGHTS. This means you, Pell.\n\nSECOND SHIFT now begins when the first shift says so.\n\nTHE GEAR IN THE COUNTERPOISE has a spoke missing. It is meant to. Please stop bringing us spokes."
+  },
+  "rotbloom_circle": {
+   "windows": [
+    [
+     "The Ring Keeper",
+     "A keeper in a wide hat stands in the middle of the rings, and the mushrooms bow a little as they pass. Nothing here is a circle by accident."
+    ],
+    [
+     "The Queen Beneath",
+     "Pale face, seven caps for a crown, and a robe made of threads. Each thread is somebody. The label reads:\n\n\"They sent me ten thousand names to bury, and not one body.\""
+    ],
+    [
+     "Names in the Wind",
+     "A full moon, and slips of paper blowing over the fen. Nine caps lean toward a plain chair in the grass. All of them lean the same way, whichever side of the glass you stand on."
+    ]
+   ],
+   "candle_label": "Say a name",
+   "candle": "You say a name you had not thought of in a long time. The cap overhead glows. You feel mended.",
+   "notice": "PLEASE WALK ROUND, NOT ACROSS.\n\nTHE BOOK OF THE FEN is read aloud every evening. We are on the letter H. Everyone is welcome to correct us.\n\nFOUND: one left boot, growing nicely."
+  },
+  "gilded_accord": {
+   "windows": [
+    [
+     "Two Parties, One Knot",
+     "Two traders shake hands under a red cord. In the Gilded Tally the handshake is only for show. It is the knot between them that remembers."
+    ],
+    [
+     "The Bookkeeper",
+     "A grey shape with no hands to speak of holds up a ledger: three black lines on one page, plain gold on the other. The caption is in very small print:\n\n\"There was one account I could not write. It had no owner, and it was owed everything.\""
+    ],
+    [
+     "The Empty Cell",
+     "Five people point up into a wall of full honeycomb. They are pointing at one cell with no honey in it. Somebody has left a chair there."
+    ]
+   ],
+   "candle_label": "Tie a knot",
+   "candle": "You tie a small knot in the gold wire, and promise something you meant to do anyway. You feel mended.",
+   "notice": "TODAY'S RATE for a promise: one promise.\n\nTHE CLEARING HOUSE cannot untie a knot you tied yourself. Please stop asking at the window marked GENERAL.\n\nLOST: a blank page. Reward on return, no questions, several forms."
+  },
+  "cinderhorde": {
+   "windows": [
+    [
+     "Round the Vent",
+     "Five singers stand round a mountain with its mouth open. The rings above them are notes. The mountain is not angry; it is listening."
+    ],
+    [
+     "The One Who Sang",
+     "A singer with both arms up, wrapped in fire, while ice comes down from the top of the frame. Burned into the lead:\n\n\"I sang the falling sky to ash, and I could not find the end of the song.\""
+    ],
+    [
+     "The Roof of Sound",
+     "The sky is falling in pieces on a street of small red houses, and a gold arch holds it off. Outside the arch stand one singer and one empty chair."
+    ]
+   ],
+   "candle_label": "Hum the low note",
+   "candle": "You hum, and the coal in the middle hums back half a tune. You feel mended.",
+   "notice": "QUIET AFTER THE THIRD BELL. Something is asleep.\n\nDRUMS RE-SKINNED while you wait. Bring the drum.\n\nIF YOU KNOW THE SECOND HALF OF THE LULLABY please tell the Ring Watch. We have only ever had the low half."
+  },
+  "stormroot": {
+   "windows": [
+    [
+     "Everyone in the Tree",
+     "One trunk, then two, then four, and somebody waving from every branch. When a Stormroot household splits, it is not a quarrel. It is how the tree gets wider."
+    ],
+    [
+     "The Red Wyrm",
+     "A long red wyrm with copper antlers climbs through nine strokes of lightning. Painted along its back:\n\n\"I told them the day and the hour. They voted on it until it came.\""
+    ],
+    [
+     "The Vote",
+     "Nine people argue behind a long table under a clock that has nearly run out. A chair has been set on the other side. Nobody is looking at it."
+    ]
+   ],
+   "candle_label": "Light a storm glass",
+   "candle": "The glass fork crackles, picks a branch, and settles. You feel mended.",
+   "notice": "MEETING TONIGHT to decide the time of tomorrow's meeting.\n\nROPES CHECKED every morning. If yours has a red thread in it, do not use it, and shout.\n\nTHE OPEN CROWN HAS NO WALLS. Please do not complain about the draught."
+  },
+  "veilmind": {
+   "windows": [
+    [
+     "The Lending",
+     "One person hands another a small light, and moths go up from it. In Veilmind you may lend a memory to a friend. You are expected to want it back."
+    ],
+    [
+     "The Face in the Middle",
+     "A pale mask among five smaller ones. None of them is wearing anybody. In the corner:\n\n\"I kept every memory they gave me. I am so full, and none of it is mine.\""
+    ],
+    [
+     "Something Cut Out",
+     "Nine chairs round a table, half a face above it, and a black square where a pane should be. The glazier insists that the window was delivered like this, and paid for."
+    ]
+   ],
+   "candle_label": "Set down a light",
+   "candle": "You set a light on the water. For a moment you remember something kind. You feel mended.",
+   "notice": "IF YOU HAVE FORGOTTEN WHY YOU CAME, ask at the Office of Nothing Taken. We have a list.\n\nTHE FIFTH WALL is not missing. It has been noticed less.\n\nREMINDER:"
+  },
+  "verdant_wardens": {
+   "windows": [
+    [
+     "The Arch and the Flock",
+     "A shepherd under a great white arch with bells on it. The sheep are looking at the shepherd, and the shepherd is looking at the weather."
+    ],
+    [
+     "The Tree That Stood Up",
+     "A giant with leaves for hair and three bands of bark across its chest. Someone has carved into the frame:\n\n\"They planted me on the table so that no one would find the chairs.\""
+    ],
+    [
+     "The Table in the Grove",
+     "A round table with a tree growing through the middle, and chairs all round it. Count them. Most people count nine, and then go quiet."
+    ]
+   ],
+   "candle_label": "Light a candle",
+   "candle": "A bell you cannot see rings once, a long way up. You feel mended.",
+   "notice": "SHEARING on the next dry day. Bring your own lunch and somebody patient.\n\nIF A BELL RINGS AND THERE IS NO WIND, walk to the Shelter. Do not run. Hold a hand.\n\nTHE HIGH HALF OF THE LULLABY is sung on the green at dusk. We are told there is another half."
+  },
+  "quickgene_lab": {
+   "windows": [
+    [
+     "Somebody New",
+     "Two keepers wave at an egg with a window in it, and the one inside looks back. It is on every nursery wall in Quickgene. Nobody has ever agreed on what hatched."
+    ],
+    [
+     "The Four Voices",
+     "Four long necks, four different faces, one shell, and in the shell a small pink chair. The label says:\n\n\"They made me to sit in the seat. I have every voice but one.\""
+    ],
+    [
+     "Ten Eggs",
+     "Ten eggs in ten colours, and a keeper showing one of them to a chair. The tenth egg in the row is the same green as the wall. You have to look for it."
+    ]
+   ],
+   "candle_label": "Warm the egg",
+   "candle": "You put both hands on the shell, and something inside turns over. You feel mended.",
+   "notice": "HATCHINGS are announced by bell. Please do not ring the bell to see what happens.\n\nTHE BOARD OF SMALL THINGS meets sitting on the floor.\n\nMISSING: one tail. It may come back without its owner."
+  }
+ }
+}
