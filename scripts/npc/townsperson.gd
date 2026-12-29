@@ -43,6 +43,23 @@ func show_out(v: bool) -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT if v else Node.PROCESS_MODE_DISABLED
 
 
+## Indoors: sits on a chair, lies in bed, or stands about.
+func settle(how: String) -> void:
+	body.animate(0.0, 0.0, true)
+	if how == "sleep":
+		body.rotation.x = -PI * 0.5              # flat on the back, head on the pillow
+		body.position = Vector3(0, 0.12, 0.82 * float(info["size"]))
+		body.anim.pause()
+	elif how == "sit" and body.skel:
+		body.anim.advance(0.0)
+		body.anim.pause()
+		for s: String in ["Left", "Right"]:
+			for b: Array in [["UpLeg", -1.45], ["Leg", 1.45], ["Arm", 0.0]]:
+				var i: int = body.skel.find_bone(s + str(b[0]))
+				body.skel.set_bone_pose_rotation(i, body.skel.get_bone_pose_rotation(i) * Quaternion(Vector3.RIGHT, float(b[1])))
+		body.position.y = -0.38 * float(info["size"])
+
+
 func interact_label() -> String:
 	return "Talk to %s" % info["name"] if out_now else ""
 

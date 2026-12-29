@@ -191,6 +191,9 @@ func _slot_key(pid: String, cell: Vector2i, level: int) -> String:
 
 
 func place() -> void:
+	if player.in_room:
+		Events.say("Not in somebody's house")
+		return
 	if not _valid:
 		Events.say("Can't place here (needs foundation / materials / level)")
 		return

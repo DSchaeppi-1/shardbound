@@ -77,6 +77,10 @@ func _ready() -> void:
 	town_life = preload("res://scripts/world/town_life.gd").new()
 	town_life.main = self
 	add_child(town_life)
+	interiors = preload("res://scripts/world/interiors.gd").new()
+	interiors.name = "Interiors"
+	interiors.main = self
+	add_child(interiors)
 	night_hunt = preload("res://scripts/creatures/night_hunt.gd").new()
 	night_hunt.name = "NightHunt"
 	night_hunt.main = self
@@ -227,6 +231,7 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	keeper.player = player
 	citizens.player = player
 	town_life.player = player
+	interiors.player = player
 	citizens.spawner = spawner
 	grass.player = player
 	grass.streamer = streamer
@@ -541,6 +546,15 @@ func _update_sun() -> void:
 		# Underground: only the glowing fungus lights the Undercroft.
 		sun.light_energy = 0.02
 		env.ambient_light_energy = 0.14
+	var indoors: bool = player != null and player.in_room
+	env.ambient_light_sky_contribution = 0.0 if indoors else 0.85
+	env.ambient_light_color = Color(0.95, 0.88, 0.8) if indoors else Color.BLACK
+	if indoors:
+		# Indoors: lamps, the fire and what comes in at the windows.
+		sun.light_energy = 0.0
+		env.ambient_light_energy = 0.5
+		env.background_energy_multiplier = 1.0
+		env.fog_density = 0.0
 		env.background_energy_multiplier = 0.02
 
 
@@ -618,6 +632,7 @@ var vol_tint := Color(0.85, 0.88, 0.95)
 var sun_tint := Color.WHITE           # per-district sun colour (lighting.json guilds.*.sun_tint)
 var world_env: WorldEnvironment = null
 var citizens: Node3D = null
+var interiors: Node3D = null        # the rooms behind town doors, and the signs outside
 var town_life: Node3D = null        # named residents and their daily routines
 var night_hunt: Node = null
 var far_terrain: MeshInstance3D = null

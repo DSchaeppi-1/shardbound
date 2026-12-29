@@ -1144,6 +1144,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		await _arch_shots("arch_azure", 0, out_dir, only)
 	if only.contains("village"):
 		await _village_shots(out_dir, only)
+	if only.contains("room_") or only.contains("sign_"):
+		await _room_shots(out_dir, only)
 	if only.contains("arch_skyforge"):
 		await _arch_shots("arch_skyforge", 2, out_dir, only)
 	# Story: a guardian's last words on screen, then the journal page.
@@ -1359,6 +1361,61 @@ func _dry(p: Vector3) -> Vector3:
 
 
 ## Thornwild's planned town: one view of each plot named, or "village" for a chosen few.
+## "room_<guild>-<place>": inside, from the door corner. "sign_<guild>-<place>": the street front.
+func _room_shots(out_dir: String, only: String) -> void:
+	var cam := Camera3D.new()
+	cam.fov = 78.0
+	main.add_child(cam)
+	main.hud.visible = false
+	RenderingServer.render_loop_enabled = false
+	if only.contains("room_night"):
+		main.time_of_day = 0.02
+	for k: String in only.split(","):
+		var bits := k.split("_", true, 1)
+		if bits.size() < 2 or not bits[0] in ["room", "sign", "close"] or not bits[1].contains("-"):
+			continue
+		var r: Dictionary = main.interiors.towns[bits[1].split("-")[0]][bits[1].split("-")[1]]
+		if bits[0] == "sign":
+			var f := Vector3(r["front"][0], 0, r["front"][1])
+			var at: Vector3 = main.interiors.door_at(r)
+			main.streamer.ensure_loaded(at)
+			main.player.global_position = at + f * 9.0 + Vector3.UP
+			for i in 40:
+				main.interiors._t = 0.0
+				main.interiors._process(0.0)
+			cam.global_position = at + f * 6.5 + f.cross(Vector3.UP) * 2.6 + Vector3.UP * 2.2
+			cam.look_at(at + f.cross(Vector3.UP) * 0.7 + Vector3.UP * 2.0)
+		else:
+			main.interiors._t = 0.0
+			main.interiors._go_in(r)
+			main.interiors._t = 0.0
+			main.interiors._live(0.0)
+			main._update_sun()
+			var o: Vector3 = main.interiors.room.global_position
+			var e: Vector3 = main.interiors._exit.position
+			cam.global_position = o + Vector3(minf(2.6, e.z * 0.45), 2.75, e.z - 0.5)
+			cam.look_at(o + Vector3(-0.6, 0.7, -e.z * 0.35))
+			if bits[0] == "close":            # over the shoulder of whoever sits nearest the door
+				cam.global_position = o + Vector3(1.9, 1.75, 2.5)
+				cam.look_at(o + Vector3(0.2, 0.75, 0.6))
+			main.player.visible = false
+			print("in the room: ", main.interiors.people.map(func(c: Node) -> String: return "%s (%s)" % [c.info["name"], c.get_meta("act")]))
+		cam.current = true
+		RenderingServer.render_loop_enabled = true
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		RenderingServer.render_loop_enabled = false
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("village_%s.png" % k))
+		print("saved " + k)
+		if bits[0] != "sign":
+			main.interiors._go_out()
+	RenderingServer.render_loop_enabled = true
+	main.player.visible = true
+	main.hud.visible = true
+	cam.queue_free()
+	main.player.camera.current = true
+
+
 func _village_shots(out_dir: String, only: String) -> void:
 	var cam := Camera3D.new()
 	cam.fov = 65.0

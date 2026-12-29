@@ -408,6 +408,9 @@ func save_game(slot: String = "") -> bool:
 		slot = current_slot
 	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 	var player := get_tree().get_first_node_in_group("player") as Node3D
+	var stands := player.global_position if player else Vector3(0, 5, 0)
+	if player and player.get("in_room"):          # saved on the doorstep: rooms are only built on entering
+		stands = get_tree().get_first_node_in_group("interiors").out_at
 	var data := {
 		"version": 1,
 		"saved_at": int(Time.get_unix_time_from_system()),
@@ -420,7 +423,7 @@ func save_game(slot: String = "") -> bool:
 		"reputation": reputation, "sigils": sigils,
 		"active_quests": active_quests, "done_quests": done_quests,
 		"bosses_defeated": bosses_defeated,
-		"player_pos": _v3(player.global_position) if player else [0, 5, 0],
+		"player_pos": _v3(stands),
 		"structures": [], "tames": [],
 	}
 	for s in structures:

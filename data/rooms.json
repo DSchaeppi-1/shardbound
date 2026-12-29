@@ -1,0 +1,4725 @@
+{
+	"_note": "Written by characters/tools/export_rooms.py in the reference library: what is behind every named door. scripts/world/interiors.gd builds the rooms.",
+	"towns": {
+		"azure_concord": {
+			"court": {
+				"name": "The Court of Nine",
+				"type": "public",
+				"kind": "council",
+				"means": 2,
+				"sign": "Seat of the guild",
+				"x": -203.0,
+				"z": -31.0,
+				"w": 8.1,
+				"d": 12.6,
+				"door": [
+					-198.95,
+					-31.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": []
+			},
+			"school": {
+				"name": "The Plumb School",
+				"type": "public",
+				"kind": "school",
+				"means": 1,
+				"sign": "School",
+				"x": -243.0,
+				"z": -95.0,
+				"w": 9.4,
+				"d": 13.2,
+				"door": [
+					-238.3,
+					-95.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": []
+			},
+			"table": {
+				"name": "The Level Table",
+				"type": "shop",
+				"kind": "cook",
+				"means": 1,
+				"sign": "Cook shop",
+				"x": -223.0,
+				"z": -51.0,
+				"w": 8.1,
+				"d": 7.7,
+				"door": [
+					-218.95,
+					-51.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": []
+			},
+			"inn": {
+				"name": "The Ninth Bell",
+				"type": "shop",
+				"kind": "inn",
+				"means": 2,
+				"sign": "Inn",
+				"x": -203.0,
+				"z": -75.0,
+				"w": 11.8,
+				"d": 9.6,
+				"door": [
+					-197.1,
+					-75.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "osric_hale",
+						"age": 55
+					},
+					{
+						"id": "jem_hale",
+						"age": 14
+					},
+					{
+						"id": "wren_hale",
+						"age": 19
+					}
+				]
+			},
+			"forge": {
+				"name": "True Edge",
+				"type": "shop",
+				"kind": "smith",
+				"means": 1,
+				"sign": "Weapons",
+				"x": -179.0,
+				"z": -95.0,
+				"w": 9.4,
+				"d": 10.8,
+				"door": [
+					-174.3,
+					-95.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "ivo_hale",
+						"age": 27
+					},
+					{
+						"id": "linnet_hale",
+						"age": 26
+					},
+					{
+						"id": "benno_hale",
+						"age": 4
+					}
+				]
+			},
+			"clock": {
+				"name": "The Water Clock",
+				"type": "shop",
+				"kind": "magic",
+				"means": 2,
+				"sign": "Magic",
+				"x": -243.0,
+				"z": -31.0,
+				"w": 12.1,
+				"d": 7.7,
+				"door": [
+					-236.95,
+					-31.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "selwyn_thwaite",
+						"age": 24
+					}
+				]
+			},
+			"index": {
+				"name": "The Index",
+				"type": "shop",
+				"kind": "cards",
+				"means": 1,
+				"sign": "Cards",
+				"x": -223.0,
+				"z": -31.0,
+				"w": 9.8,
+				"d": 10.5,
+				"door": [
+					-218.1,
+					-31.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "lettice_quarrie",
+						"age": 50
+					},
+					{
+						"id": "barnaby_stroud",
+						"age": 52
+					},
+					{
+						"id": "ida_stroud",
+						"age": 7
+					}
+				]
+			},
+			"landing": {
+				"name": "The High Landing",
+				"type": "public",
+				"kind": "dock",
+				"means": 1,
+				"sign": "Landing",
+				"x": -203.0,
+				"z": -95.0,
+				"w": 13.1,
+				"d": 11.1,
+				"door": [
+					-196.45,
+					-95.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "crispin_penn",
+						"age": 22
+					}
+				]
+			},
+			"seam": {
+				"name": "Straight Seam",
+				"type": "shop",
+				"kind": "tailor",
+				"means": 1,
+				"sign": "Clothes",
+				"x": -179.0,
+				"z": -31.0,
+				"w": 12.0,
+				"d": 13.5,
+				"door": [
+					-173.0,
+					-31.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "constance_hale",
+						"age": 80
+					}
+				]
+			},
+			"measure": {
+				"name": "Measure for Measure",
+				"type": "shop",
+				"kind": "armor",
+				"means": 2,
+				"sign": "Armor",
+				"x": -159.0,
+				"z": -75.0,
+				"w": 7.5,
+				"d": 8.7,
+				"door": [
+					-155.25,
+					-75.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": []
+			},
+			"bellcot": {
+				"name": "Bell Cottage",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -179.0,
+				"z": -51.0,
+				"w": 10.1,
+				"d": 14.0,
+				"door": [
+					-173.95,
+					-51.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "everard_hale",
+						"age": 74
+					},
+					{
+						"id": "nettie_hale",
+						"age": 70
+					},
+					{
+						"id": "fen_hale",
+						"age": 9
+					},
+					{
+						"id": "abel_hale",
+						"age": 9
+					}
+				],
+				"number": 1
+			},
+			"hinge": {
+				"name": "Hinge Row",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -223.0,
+				"z": -95.0,
+				"w": 12.4,
+				"d": 7.5,
+				"door": [
+					-216.8,
+					-95.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "gideon_hale",
+						"age": 46
+					},
+					{
+						"id": "phoebe_hale",
+						"age": 43
+					},
+					{
+						"id": "percy_hale",
+						"age": 12
+					},
+					{
+						"id": "dot_hale",
+						"age": 8
+					},
+					{
+						"id": "rufus_hale",
+						"age": 13
+					}
+				],
+				"number": 2
+			},
+			"head": {
+				"name": "Headmaster's house",
+				"type": "home",
+				"kind": "home",
+				"means": 2,
+				"sign": "",
+				"x": -243.0,
+				"z": -75.0,
+				"w": 8.8,
+				"d": 13.6,
+				"door": [
+					-238.6,
+					-75.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "corwin_thwaite",
+						"age": 48
+					},
+					{
+						"id": "tilda_thwaite",
+						"age": 45
+					},
+					{
+						"id": "merrily",
+						"age": 11
+					},
+					{
+						"id": "basil_thwaite",
+						"age": 16
+					}
+				],
+				"number": 3
+			},
+			"gate": {
+				"name": "Gatehouse",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -267.0,
+				"z": -75.0,
+				"w": 13.0,
+				"d": 7.1,
+				"door": [
+					-260.5,
+					-75.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "josiah_penn",
+						"age": 57
+					},
+					{
+						"id": "agatha_penn",
+						"age": 55
+					},
+					{
+						"id": "lavinia_penn",
+						"age": 17
+					}
+				],
+				"number": 4
+			},
+			"magist": {
+				"name": "Magistrate's house",
+				"type": "home",
+				"kind": "home",
+				"means": 2,
+				"sign": "",
+				"x": -203.0,
+				"z": -11.0,
+				"w": 13.7,
+				"d": 10.1,
+				"door": [
+					-196.15,
+					-11.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "oriel_thwaite",
+						"age": 52
+					}
+				],
+				"number": 5
+			},
+			"rooms": {
+				"name": "Clerks' Rooms",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -223.0,
+				"z": -11.0,
+				"w": 9.8,
+				"d": 7.6,
+				"door": [
+					-218.1,
+					-11.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "ansel_thwaite",
+						"age": 71
+					},
+					{
+						"id": "juno_stroud",
+						"age": 26
+					}
+				],
+				"number": 6
+			}
+		},
+		"thornwild_pact": {
+			"hall": {
+				"name": "The Ribbed Hall",
+				"type": "public",
+				"kind": "council",
+				"means": 1,
+				"sign": "Seat of the guild",
+				"x": -64.2,
+				"z": -153.5,
+				"w": 12,
+				"d": 10,
+				"door": [
+					-64.2,
+					-148.5
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "grask",
+						"age": 57
+					},
+					{
+						"id": "brynja",
+						"age": 55
+					},
+					{
+						"id": "bo",
+						"age": 12
+					}
+				]
+			},
+			"pit": {
+				"name": "The Smoke Pit",
+				"type": "shop",
+				"kind": "cook",
+				"means": 1,
+				"sign": "Cook shop",
+				"x": -104.3,
+				"z": -171.5,
+				"w": 12,
+				"d": 10,
+				"door": [
+					-104.3,
+					-166.5
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"den": {
+				"name": "The Open Den",
+				"type": "shop",
+				"kind": "inn",
+				"means": 1,
+				"sign": "Inn",
+				"x": -88.5,
+				"z": -202.2,
+				"w": 12,
+				"d": 10,
+				"door": [
+					-88.5,
+					-197.2
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "tovi",
+						"age": 33
+					},
+					{
+						"id": "eska",
+						"age": 31
+					},
+					{
+						"id": "runi",
+						"age": 7
+					},
+					{
+						"id": "hob",
+						"age": 4
+					}
+				]
+			},
+			"anvil": {
+				"name": "The Horn Anvil",
+				"type": "shop",
+				"kind": "smith",
+				"means": 1,
+				"sign": "Weapons",
+				"x": -116.6,
+				"z": -139.0,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-116.6,
+					-135.0
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "brannoc",
+						"age": 54
+					},
+					{
+						"id": "saffi",
+						"age": 50
+					},
+					{
+						"id": "kettil",
+						"age": 15
+					}
+				]
+			},
+			"briar": {
+				"name": "The Listening Briar",
+				"type": "shop",
+				"kind": "magic",
+				"means": 1,
+				"sign": "Magic",
+				"x": -75.9,
+				"z": -122.7,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-75.9,
+					-118.7
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "ysra",
+						"age": 62
+					}
+				]
+			},
+			"stump": {
+				"name": "Porter's Stump",
+				"type": "shop",
+				"kind": "cards",
+				"means": 0,
+				"sign": "Cards",
+				"x": -66.4,
+				"z": -175.4,
+				"w": 6,
+				"d": 6,
+				"door": [
+					-66.4,
+					-172.4
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "pip_stroud",
+						"age": 22
+					}
+				]
+			},
+			"skin": {
+				"name": "The Second Skin",
+				"type": "shop",
+				"kind": "armor",
+				"means": 1,
+				"sign": "Armor",
+				"x": -133.2,
+				"z": -186.2,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-133.2,
+					-182.2
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "dagny",
+						"age": 29
+					}
+				]
+			},
+			"vat": {
+				"name": "The Blue Vat",
+				"type": "shop",
+				"kind": "tailor",
+				"means": 1,
+				"sign": "Clothes",
+				"x": -124.0,
+				"z": -158.3,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-124.0,
+					-154.3
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"gate": {
+				"name": "The Saddle Gate",
+				"type": "public",
+				"kind": "stable",
+				"means": 1,
+				"sign": "Stable",
+				"x": -120.7,
+				"z": -178.8,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-120.7,
+					-174.8
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "ulla",
+						"age": 24
+					},
+					{
+						"id": "sten",
+						"age": 25
+					}
+				]
+			},
+			"ringhut": {
+				"name": "Hesk's hut",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -53.7,
+				"z": -140.1,
+				"w": 6,
+				"d": 6,
+				"door": [
+					-53.7,
+					-137.1
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "hesk",
+						"age": 84
+					}
+				],
+				"number": 1
+			},
+			"fordhut": {
+				"name": "Ford hut",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -68.0,
+				"z": -199.0,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-68.0,
+					-195.0
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "marra",
+						"age": 44
+					},
+					{
+						"id": "stig",
+						"age": 46
+					},
+					{
+						"id": "linna",
+						"age": 13
+					},
+					{
+						"id": "torv",
+						"age": 9
+					}
+				],
+				"number": 2
+			},
+			"girth": {
+				"name": "Girth Lodge",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -137.8,
+				"z": -169.5,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-137.8,
+					-165.5
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "arni",
+						"age": 51
+					},
+					{
+						"id": "gerda",
+						"age": 48
+					},
+					{
+						"id": "frida",
+						"age": 21
+					},
+					{
+						"id": "ketta",
+						"age": 10
+					}
+				],
+				"number": 3
+			},
+			"halfway": {
+				"name": "Halfway House",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -100.5,
+				"z": -125.9,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-100.5,
+					-121.9
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "rasmus",
+						"age": 26
+					},
+					{
+						"id": "halla",
+						"age": 25
+					},
+					{
+						"id": "nils",
+						"age": 5
+					}
+				],
+				"number": 4
+			},
+			"stonehut": {
+				"name": "Story Stone hut",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -50.4,
+				"z": -160.6,
+				"w": 6,
+				"d": 6,
+				"door": [
+					-50.4,
+					-157.6
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "torunn",
+						"age": 79
+					}
+				],
+				"number": 5
+			},
+			"clearing": {
+				"name": "Charcoal Clearing",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -90.5,
+				"z": -220.1,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-90.5,
+					-216.1
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "ivar",
+						"age": 55
+					},
+					{
+						"id": "signe",
+						"age": 18
+					}
+				],
+				"number": 6
+			}
+		},
+		"skyforge": {
+			"switch": {
+				"name": "The Switch House",
+				"type": "public",
+				"kind": "council",
+				"means": 1,
+				"sign": "Seat of the guild",
+				"x": 33.0,
+				"z": -203.0,
+				"w": 10.7,
+				"d": 13.9,
+				"door": [
+					33.0,
+					-196.05
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"eleven": {
+				"name": "Crane Eleven",
+				"type": "public",
+				"kind": "lookout",
+				"means": 0,
+				"sign": "Lookout",
+				"x": -31.0,
+				"z": -179.0,
+				"w": 12.8,
+				"d": 7.2,
+				"door": [
+					-31.0,
+					-175.4
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "nan_tolliver",
+						"age": 78
+					}
+				]
+			},
+			"canteen": {
+				"name": "Third Shift",
+				"type": "shop",
+				"kind": "cook",
+				"means": 1,
+				"sign": "Cook shop",
+				"x": -11.0,
+				"z": -223.0,
+				"w": 10.9,
+				"d": 8.1,
+				"door": [
+					-11.0,
+					-218.95
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"bunk": {
+				"name": "The Swinging Bunk",
+				"type": "shop",
+				"kind": "inn",
+				"means": 1,
+				"sign": "Inn",
+				"x": -31.0,
+				"z": -223.0,
+				"w": 13.8,
+				"d": 12.0,
+				"door": [
+					-31.0,
+					-217.0
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "dunstan_pike",
+						"age": 41
+					},
+					{
+						"id": "ottoline_pike",
+						"age": 44
+					},
+					{
+						"id": "minnow_pike",
+						"age": 19
+					},
+					{
+						"id": "toggle_pike",
+						"age": 11
+					},
+					{
+						"id": "bess_pike",
+						"age": 8
+					}
+				]
+			},
+			"shed": {
+				"name": "The Loud Shed",
+				"type": "shop",
+				"kind": "smith",
+				"means": 1,
+				"sign": "Weapons",
+				"x": -11.0,
+				"z": -267.0,
+				"w": 12.7,
+				"d": 13.1,
+				"door": [
+					-11.0,
+					-260.45
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "rook_tolliver",
+						"age": 23
+					}
+				]
+			},
+			"weather": {
+				"name": "Bottled Weather",
+				"type": "shop",
+				"kind": "magic",
+				"means": 1,
+				"sign": "Magic",
+				"x": -51.0,
+				"z": -287.0,
+				"w": 10.8,
+				"d": 11.2,
+				"door": [
+					-51.0,
+					-281.4
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "ignace_farrow",
+						"age": 58
+					}
+				]
+			},
+			"board": {
+				"name": "The Tally Board",
+				"type": "shop",
+				"kind": "cards",
+				"means": 0,
+				"sign": "Cards",
+				"x": 13.0,
+				"z": -203.0,
+				"w": 7.3,
+				"d": 9.2,
+				"door": [
+					13.0,
+					-198.4
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"wall": {
+				"name": "The Wall",
+				"type": "shop",
+				"kind": "armor",
+				"means": 1,
+				"sign": "Armor",
+				"x": 13.0,
+				"z": -243.0,
+				"w": 8.1,
+				"d": 12.6,
+				"door": [
+					13.0,
+					-236.7
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"knots": {
+				"name": "Good Knots",
+				"type": "shop",
+				"kind": "tailor",
+				"means": 1,
+				"sign": "Clothes",
+				"x": -11.0,
+				"z": -179.0,
+				"w": 7.7,
+				"d": 8.5,
+				"door": [
+					-11.0,
+					-174.75
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"tram": {
+				"name": "The Signal Cage",
+				"type": "public",
+				"kind": "dock",
+				"means": 1,
+				"sign": "Landing",
+				"x": 13.0,
+				"z": -179.0,
+				"w": 9.9,
+				"d": 8.7,
+				"door": [
+					13.0,
+					-174.65
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"class": {
+				"name": "The Boiler Room School",
+				"type": "public",
+				"kind": "school",
+				"means": 0,
+				"sign": "School",
+				"x": 13.0,
+				"z": -223.0,
+				"w": 8.9,
+				"d": 12.7,
+				"door": [
+					13.0,
+					-216.65
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "elspeth_voss",
+						"age": 44
+					},
+					{
+						"id": "pim_voss",
+						"age": 14
+					}
+				]
+			},
+			"tubs": {
+				"name": "The Steam Laundry",
+				"type": "public",
+				"kind": "laundry",
+				"means": 0,
+				"sign": "Laundry",
+				"x": -11.0,
+				"z": -243.0,
+				"w": 10.5,
+				"d": 9.2,
+				"door": [
+					-11.0,
+					-238.4
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"riveters": {
+				"name": "Riveters' Row",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -31.0,
+				"z": -203.0,
+				"w": 9.5,
+				"d": 12.2,
+				"door": [
+					-31.0,
+					-196.9
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "hester_voss",
+						"age": 52
+					},
+					{
+						"id": "albrecht_voss",
+						"age": 55
+					},
+					{
+						"id": "karin_voss",
+						"age": 20
+					},
+					{
+						"id": "emil_voss",
+						"age": 10
+					},
+					{
+						"id": "tuck_voss",
+						"age": 12
+					},
+					{
+						"id": "gus_voss",
+						"age": 80
+					}
+				],
+				"number": 1
+			},
+			"hook": {
+				"name": "Hook Lane",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -51.0,
+				"z": -267.0,
+				"w": 9.6,
+				"d": 10.8,
+				"door": [
+					-51.0,
+					-261.6
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "dieter_voss",
+						"age": 27
+					},
+					{
+						"id": "anneke_voss",
+						"age": 26
+					},
+					{
+						"id": "otto_voss",
+						"age": 5
+					}
+				],
+				"number": 2
+			},
+			"mangle": {
+				"name": "Mangle Court",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -31.0,
+				"z": -287.0,
+				"w": 9.7,
+				"d": 12.3,
+				"door": [
+					-31.0,
+					-280.85
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "winifred_bell",
+						"age": 46
+					},
+					{
+						"id": "cyrus_bell",
+						"age": 48
+					},
+					{
+						"id": "alfie_bell",
+						"age": 16
+					},
+					{
+						"id": "posy_bell",
+						"age": 6
+					}
+				],
+				"number": 3
+			},
+			"spark": {
+				"name": "Spark Loft",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -11.0,
+				"z": -287.0,
+				"w": 13.6,
+				"d": 12.2,
+				"door": [
+					-11.0,
+					-280.9
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "nora_bell",
+						"age": 23
+					},
+					{
+						"id": "jasper_bell",
+						"age": 25
+					}
+				],
+				"number": 4
+			},
+			"door": {
+				"name": "The house with the door",
+				"type": "home",
+				"kind": "home",
+				"means": 2,
+				"sign": "",
+				"x": 53.0,
+				"z": -203.0,
+				"w": 13.8,
+				"d": 12.3,
+				"door": [
+					53.0,
+					-196.85
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "vell_tolliver",
+						"age": 50
+					},
+					{
+						"id": "greta_hale",
+						"age": 51
+					},
+					{
+						"id": "jilly_tolliver",
+						"age": 9
+					}
+				],
+				"number": 5
+			},
+			"cage": {
+				"name": "The Counterweight",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": 33.0,
+				"z": -159.0,
+				"w": 7.4,
+				"d": 8.5,
+				"door": [
+					33.0,
+					-154.75
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "halloran_tolliver",
+						"age": 45
+					},
+					{
+						"id": "mina_crook",
+						"age": 39
+					}
+				],
+				"number": 6
+			}
+		},
+		"rotbloom_circle": {
+			"kitchen": {
+				"name": "The Mushroom Kitchen",
+				"type": "shop",
+				"kind": "cook",
+				"means": 1,
+				"sign": "Cook shop",
+				"x": 101.4,
+				"z": -125.4,
+				"w": 12,
+				"d": 10,
+				"door": [
+					101.4,
+					-120.4
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"lamp": {
+				"name": "The Low Lamp",
+				"type": "shop",
+				"kind": "inn",
+				"means": 1,
+				"sign": "Inn",
+				"x": 85.7,
+				"z": -154.6,
+				"w": 12,
+				"d": 10,
+				"door": [
+					85.7,
+					-149.6
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "odo_lisk",
+						"age": 50
+					},
+					{
+						"id": "daisy_lisk",
+						"age": 48
+					},
+					{
+						"id": "hazel_lisk",
+						"age": 12
+					}
+				]
+			},
+			"forge": {
+				"name": "The Drowned Forge",
+				"type": "shop",
+				"kind": "smith",
+				"means": 1,
+				"sign": "Weapons",
+				"x": 123.7,
+				"z": -99.8,
+				"w": 9,
+				"d": 8,
+				"door": [
+					119.2,
+					-99.8
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "moss_pike",
+						"age": 37
+					},
+					{
+						"id": "fenella_tull",
+						"age": 40
+					},
+					{
+						"id": "reed_pike",
+						"age": 8
+					}
+				]
+			},
+			"door": {
+				"name": "The Soft Door",
+				"type": "shop",
+				"kind": "magic",
+				"means": 1,
+				"sign": "Magic",
+				"x": 133.6,
+				"z": -111.4,
+				"w": 9,
+				"d": 8,
+				"door": [
+					129.1,
+					-111.4
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"cards": {
+				"name": "Pressed Flat",
+				"type": "shop",
+				"kind": "cards",
+				"means": 0,
+				"sign": "Cards",
+				"x": 74.6,
+				"z": -144.8,
+				"w": 6,
+				"d": 6,
+				"door": [
+					74.6,
+					-141.8
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "linus_lisk",
+						"age": 21
+					}
+				]
+			},
+			"shell": {
+				"name": "The Shell House",
+				"type": "shop",
+				"kind": "armor",
+				"means": 1,
+				"sign": "Armor",
+				"x": 96.3,
+				"z": -175.6,
+				"w": 9,
+				"d": 8,
+				"door": [
+					96.3,
+					-171.6
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "agnes_rell",
+						"age": 57
+					},
+					{
+						"id": "kit_rell",
+						"age": 13
+					}
+				]
+			},
+			"brim": {
+				"name": "Under the Brim",
+				"type": "shop",
+				"kind": "tailor",
+				"means": 1,
+				"sign": "Clothes",
+				"x": 100.2,
+				"z": -151.9,
+				"w": 9,
+				"d": 8,
+				"door": [
+					100.2,
+					-147.9
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "clementine_lisk",
+						"age": 26
+					},
+					{
+						"id": "tobiah_rell",
+						"age": 30
+					}
+				]
+			},
+			"landing": {
+				"name": "The Quiet Landing",
+				"type": "public",
+				"kind": "dock",
+				"means": 1,
+				"sign": "Landing",
+				"x": 106.2,
+				"z": -165.7,
+				"w": 9,
+				"d": 8,
+				"door": [
+					106.2,
+					-161.7
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": []
+			},
+			"school": {
+				"name": "The Reed School raft",
+				"type": "public",
+				"kind": "school",
+				"means": 0,
+				"sign": "School",
+				"x": 107.2,
+				"z": -138.9,
+				"w": 9,
+				"d": 8,
+				"door": [
+					107.2,
+					-134.9
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "olwen_lisk",
+						"age": 27
+					}
+				]
+			},
+			"lisk": {
+				"name": "The Ring-mother's house",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": 80.1,
+				"z": -104.7,
+				"w": 9,
+				"d": 8,
+				"door": [
+					80.1,
+					-100.7
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "mother_lisk",
+						"age": 79
+					}
+				],
+				"number": 1
+			},
+			"pebble": {
+				"name": "Pebble Cottage",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 110.9,
+				"z": -91.6,
+				"w": 6,
+				"d": 6,
+				"door": [
+					107.9,
+					-91.6
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "ismay_tull",
+						"age": 70
+					}
+				],
+				"number": 2
+			},
+			"turf": {
+				"name": "Turf End",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 121.5,
+				"z": -120.8,
+				"w": 12,
+				"d": 10,
+				"door": [
+					115.5,
+					-120.8
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "rushton_tull",
+						"age": 66
+					},
+					{
+						"id": "dilys_tull",
+						"age": 64
+					},
+					{
+						"id": "lorna_tull",
+						"age": 36
+					},
+					{
+						"id": "gwil_tull",
+						"age": 38
+					},
+					{
+						"id": "sedge_tull",
+						"age": 9
+					}
+				],
+				"number": 3
+			},
+			"keel": {
+				"name": "Keel House",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": 120.1,
+				"z": -150.3,
+				"w": 9,
+				"d": 8,
+				"door": [
+					120.1,
+					-146.3
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "cuthbert_tull",
+						"age": 42
+					},
+					{
+						"id": "iris_tull",
+						"age": 40
+					},
+					{
+						"id": "fern_tull",
+						"age": 15
+					},
+					{
+						"id": "newt_tull",
+						"age": 11
+					},
+					{
+						"id": "pippa_tull",
+						"age": 6
+					}
+				],
+				"number": 4
+			},
+			"wet": {
+				"name": "The Wet Step",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": 95.2,
+				"z": -105.4,
+				"w": 9,
+				"d": 8,
+				"door": [
+					95.2,
+					-101.4
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "morwen_lisk",
+						"age": 56
+					},
+					{
+						"id": "gethin_lisk",
+						"age": 58
+					},
+					{
+						"id": "bartle",
+						"age": 83
+					}
+				],
+				"number": 5
+			},
+			"stilt": {
+				"name": "Stilt House",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 81.1,
+				"z": -170.9,
+				"w": 9,
+				"d": 8,
+				"door": [
+					81.1,
+					-166.9
+				],
+				"front": [
+					0,
+					1
+				],
+				"live": [
+					{
+						"id": "rhys_lisk",
+						"age": 30
+					},
+					{
+						"id": "mabli_lisk",
+						"age": 29
+					},
+					{
+						"id": "twm_lisk",
+						"age": 7
+					}
+				],
+				"number": 6
+			}
+		},
+		"gilded_accord": {
+			"comb": {
+				"name": "The Comb",
+				"type": "public",
+				"kind": "council",
+				"means": 2,
+				"sign": "Seat of the guild",
+				"x": 225.0,
+				"z": -31.0,
+				"w": 8.4,
+				"d": 8.3,
+				"door": [
+					220.8,
+					-31.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"cell": {
+				"name": "Cell 4,112 and the lower corridors",
+				"type": "public",
+				"kind": "archive",
+				"means": 1,
+				"sign": "Archive",
+				"x": 225.0,
+				"z": -51.0,
+				"w": 13.2,
+				"d": 13.1,
+				"door": [
+					218.4,
+					-51.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "bram_oakes",
+						"age": 70
+					},
+					{
+						"id": "wilfred_oakes",
+						"age": 12
+					}
+				]
+			},
+			"clause": {
+				"name": "The Sweet Clause",
+				"type": "shop",
+				"kind": "cook",
+				"means": 2,
+				"sign": "Cook shop",
+				"x": 245.0,
+				"z": -75.0,
+				"w": 8.2,
+				"d": 7.4,
+				"door": [
+					240.9,
+					-75.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"word": {
+				"name": "The Kept Word",
+				"type": "shop",
+				"kind": "inn",
+				"means": 2,
+				"sign": "Inn",
+				"x": 269.0,
+				"z": -95.0,
+				"w": 11.0,
+				"d": 9.5,
+				"door": [
+					263.5,
+					-95.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "honor_vane",
+						"age": 46
+					},
+					{
+						"id": "lucan_vane",
+						"age": 48
+					},
+					{
+						"id": "felix_vane",
+						"age": 20
+					},
+					{
+						"id": "beatrix_vane",
+						"age": 14
+					}
+				]
+			},
+			"accounts": {
+				"name": "Settled Accounts",
+				"type": "shop",
+				"kind": "smith",
+				"means": 2,
+				"sign": "Weapons",
+				"x": 205.0,
+				"z": -51.0,
+				"w": 10.9,
+				"d": 11.2,
+				"door": [
+					199.55,
+					-51.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"knotted": {
+				"name": "The Knotted Room",
+				"type": "shop",
+				"kind": "magic",
+				"means": 2,
+				"sign": "Magic",
+				"x": 245.0,
+				"z": -31.0,
+				"w": 9.3,
+				"d": 9.6,
+				"door": [
+					240.35,
+					-31.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"tables": {
+				"name": "Double or Nothing",
+				"type": "shop",
+				"kind": "cards",
+				"means": 2,
+				"sign": "Cards",
+				"x": 225.0,
+				"z": -115.0,
+				"w": 7.0,
+				"d": 11.2,
+				"door": [
+					221.5,
+					-115.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"coats": {
+				"name": "Nine Coats",
+				"type": "shop",
+				"kind": "armor",
+				"means": 2,
+				"sign": "Armor",
+				"x": 269.0,
+				"z": -75.0,
+				"w": 11.9,
+				"d": 9.2,
+				"door": [
+					263.05,
+					-75.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "casimir_stroud",
+						"age": 47
+					},
+					{
+						"id": "thea_orrin",
+						"age": 47
+					},
+					{
+						"id": "mirabel_stroud",
+						"age": 15
+					}
+				]
+			},
+			"loop": {
+				"name": "The Last Loop",
+				"type": "shop",
+				"kind": "tailor",
+				"means": 2,
+				"sign": "Clothes",
+				"x": 245.0,
+				"z": -115.0,
+				"w": 12.5,
+				"d": 13.8,
+				"door": [
+					238.75,
+					-115.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "perpetua_stroud",
+						"age": 74
+					}
+				]
+			},
+			"kennel": {
+				"name": "The Kennel Stair",
+				"type": "public",
+				"kind": "stable",
+				"means": 1,
+				"sign": "Stable",
+				"x": 269.0,
+				"z": -51.0,
+				"w": 9.3,
+				"d": 12.6,
+				"door": [
+					264.35,
+					-51.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "lorenz_stroud",
+						"age": 18
+					}
+				]
+			},
+			"sums": {
+				"name": "The Sum House",
+				"type": "public",
+				"kind": "school",
+				"means": 2,
+				"sign": "School",
+				"x": 245.0,
+				"z": -51.0,
+				"w": 8.7,
+				"d": 13.9,
+				"door": [
+					240.65,
+					-51.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "adela_marsh",
+						"age": 38
+					},
+					{
+						"id": "rosamund_marsh",
+						"age": 37
+					},
+					{
+						"id": "penny_marsh",
+						"age": 9
+					}
+				]
+			},
+			"vats": {
+				"name": "The Ledger Laundry",
+				"type": "public",
+				"kind": "laundry",
+				"means": 1,
+				"sign": "Laundry",
+				"x": 205.0,
+				"z": -11.0,
+				"w": 11.7,
+				"d": 11.3,
+				"door": [
+					199.15,
+					-11.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"oakes": {
+				"name": "Oakes apartments",
+				"type": "home",
+				"kind": "home",
+				"means": 2,
+				"sign": "",
+				"x": 245.0,
+				"z": -11.0,
+				"w": 12.9,
+				"d": 8.8,
+				"door": [
+					238.55,
+					-11.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "dremm_oakes",
+						"age": 56
+					},
+					{
+						"id": "sabine_oakes",
+						"age": 31
+					},
+					{
+						"id": "theodora_oakes",
+						"age": 54
+					},
+					{
+						"id": "adrian_oakes",
+						"age": 33
+					},
+					{
+						"id": "cordelia_oakes",
+						"age": 6
+					}
+				],
+				"number": 1
+			},
+			"selvage": {
+				"name": "Selvage House",
+				"type": "home",
+				"kind": "home",
+				"means": 2,
+				"sign": "",
+				"x": 205.0,
+				"z": -115.0,
+				"w": 8.7,
+				"d": 9.5,
+				"door": [
+					200.65,
+					-115.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "henrietta_marsh",
+						"age": 69
+					},
+					{
+						"id": "ambrose_marsh",
+						"age": 71
+					}
+				],
+				"number": 2
+			},
+			"seal": {
+				"name": "Seal Street",
+				"type": "home",
+				"kind": "home",
+				"means": 2,
+				"sign": "",
+				"x": 225.0,
+				"z": -11.0,
+				"w": 12.1,
+				"d": 7.2,
+				"door": [
+					218.95,
+					-11.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "julius_marsh",
+						"age": 42
+					},
+					{
+						"id": "estelle_marsh",
+						"age": 40
+					},
+					{
+						"id": "tibalt_marsh",
+						"age": 16
+					},
+					{
+						"id": "clara_marsh",
+						"age": 10
+					}
+				],
+				"number": 3
+			},
+			"under": {
+				"name": "Under-stair",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 181.0,
+				"z": -31.0,
+				"w": 7.1,
+				"d": 11.6,
+				"door": [
+					177.45,
+					-31.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "lionel_crane",
+						"age": 60
+					},
+					{
+						"id": "vera_crane",
+						"age": 58
+					},
+					{
+						"id": "tully_crane",
+						"age": 11
+					}
+				],
+				"number": 4
+			},
+			"hut": {
+				"name": "Terrace hut",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 205.0,
+				"z": -139.0,
+				"w": 7.9,
+				"d": 7.6,
+				"door": [
+					201.05,
+					-139.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "marcus_crane",
+						"age": 27
+					},
+					{
+						"id": "ines_crane",
+						"age": 26
+					}
+				],
+				"number": 5
+			}
+		},
+		"cinderhorde": {
+			"drum": {
+				"name": "The Quiet Drum",
+				"type": "public",
+				"kind": "council",
+				"means": 1,
+				"sign": "Seat of the guild",
+				"x": 187.5,
+				"z": 80.5,
+				"w": 12,
+				"d": 10,
+				"door": [
+					181.5,
+					80.5
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "kesh_coll",
+						"age": 47
+					},
+					{
+						"id": "marta_gault",
+						"age": 49
+					},
+					{
+						"id": "gale_coll",
+						"age": 13
+					}
+				]
+			},
+			"kitchen": {
+				"name": "The Vent Kitchen",
+				"type": "shop",
+				"kind": "cook",
+				"means": 1,
+				"sign": "Cook shop",
+				"x": 144.2,
+				"z": 65.6,
+				"w": 12,
+				"d": 10,
+				"door": [
+					138.2,
+					65.6
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"tents": {
+				"name": "The Ring of Tents",
+				"type": "shop",
+				"kind": "inn",
+				"means": 1,
+				"sign": "Inn",
+				"x": 152.4,
+				"z": 28.1,
+				"w": 12,
+				"d": 10,
+				"door": [
+					146.4,
+					28.1
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "juna_crook",
+						"age": 36
+					},
+					{
+						"id": "tarn_coll",
+						"age": 45
+					},
+					{
+						"id": "zeb_crook",
+						"age": 17
+					},
+					{
+						"id": "embla_korrunson",
+						"age": 22
+					},
+					{
+						"id": "dove_crook",
+						"age": 10
+					}
+				]
+			},
+			"stone": {
+				"name": "The Cooling Stone",
+				"type": "shop",
+				"kind": "smith",
+				"means": 1,
+				"sign": "Weapons",
+				"x": 110.6,
+				"z": 72.4,
+				"w": 9,
+				"d": 8,
+				"door": [
+					106.1,
+					72.4
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"bells": {
+				"name": "The Bell Mouth",
+				"type": "shop",
+				"kind": "magic",
+				"means": 1,
+				"sign": "Magic",
+				"x": 156.9,
+				"z": 72.9,
+				"w": 9,
+				"d": 8,
+				"door": [
+					152.4,
+					72.9
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "ash_coll",
+						"age": 22
+					}
+				]
+			},
+			"box": {
+				"name": "The Ammo Box",
+				"type": "shop",
+				"kind": "cards",
+				"means": 0,
+				"sign": "Cards",
+				"x": 160.0,
+				"z": 13.1,
+				"w": 6,
+				"d": 6,
+				"door": [
+					157.0,
+					13.1
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"anvil": {
+				"name": "The Patient Anvil",
+				"type": "shop",
+				"kind": "armor",
+				"means": 1,
+				"sign": "Armor",
+				"x": 168.9,
+				"z": 82.8,
+				"w": 9,
+				"d": 8,
+				"door": [
+					164.4,
+					82.8
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"bolt": {
+				"name": "The Grey Bolt",
+				"type": "shop",
+				"kind": "tailor",
+				"means": 1,
+				"sign": "Clothes",
+				"x": 124.6,
+				"z": 40.5,
+				"w": 9,
+				"d": 8,
+				"door": [
+					120.1,
+					40.5
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "espen_stoor",
+						"age": 46
+					}
+				]
+			},
+			"tower": {
+				"name": "Tower One",
+				"type": "public",
+				"kind": "lookout",
+				"means": 1,
+				"sign": "Lookout",
+				"x": 144.8,
+				"z": 96.5,
+				"w": 9,
+				"d": 8,
+				"door": [
+					140.3,
+					96.5
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "osk_korrunson",
+						"age": 52
+					},
+					{
+						"id": "hilda_korrunson",
+						"age": 50
+					},
+					{
+						"id": "korri_korrunson",
+						"age": 11
+					},
+					{
+						"id": "halvard",
+						"age": 82
+					}
+				]
+			},
+			"hush": {
+				"name": "The Hush School",
+				"type": "public",
+				"kind": "school",
+				"means": 0,
+				"sign": "School",
+				"x": 128.5,
+				"z": 69.7,
+				"w": 9,
+				"d": 8,
+				"door": [
+					124.0,
+					69.7
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"yevat": {
+				"name": "Yeva's tent",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 195.3,
+				"z": 55.5,
+				"w": 6,
+				"d": 6,
+				"door": [
+					192.3,
+					55.5
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "yeva_coll",
+						"age": 69
+					}
+				],
+				"number": 1
+			},
+			"crook": {
+				"name": "The Crook tent",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": 145.0,
+				"z": 15.2,
+				"w": 9,
+				"d": 8,
+				"door": [
+					140.5,
+					15.2
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "bero_crook",
+						"age": 66
+					},
+					{
+						"id": "petra_crook",
+						"age": 63
+					}
+				],
+				"number": 2
+			},
+			"low": {
+				"name": "Low Tent",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 132.3,
+				"z": 27.5,
+				"w": 9,
+				"d": 8,
+				"door": [
+					127.8,
+					27.5
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "magnus_crook",
+						"age": 61
+					},
+					{
+						"id": "wilda_crook",
+						"age": 59
+					},
+					{
+						"id": "nessa_crook",
+						"age": 8
+					}
+				],
+				"number": 3
+			},
+			"hoop": {
+				"name": "Hoop Tent",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": 139.5,
+				"z": 80.2,
+				"w": 9,
+				"d": 8,
+				"door": [
+					135.0,
+					80.2
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "anders_crook",
+						"age": 35
+					},
+					{
+						"id": "katla_crook",
+						"age": 33
+					},
+					{
+						"id": "smidge_crook",
+						"age": 9
+					},
+					{
+						"id": "rolf_crook",
+						"age": 6
+					}
+				],
+				"number": 4
+			},
+			"ridgehut": {
+				"name": "Ridge hut",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 174.8,
+				"z": 98.7,
+				"w": 9,
+				"d": 8,
+				"door": [
+					170.3,
+					98.7
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "brand_korrunson",
+						"age": 26
+					},
+					{
+						"id": "liv_korrunson",
+						"age": 25
+					},
+					{
+						"id": "olli_korrunson",
+						"age": 5
+					}
+				],
+				"number": 5
+			},
+			"herders": {
+				"name": "Herders' tent",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 188.1,
+				"z": 95.3,
+				"w": 9,
+				"d": 8,
+				"door": [
+					183.6,
+					95.3
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "solveig_crook",
+						"age": 30
+					},
+					{
+						"id": "torben_crook",
+						"age": 32
+					},
+					{
+						"id": "grit_crook",
+						"age": 14
+					}
+				],
+				"number": 6
+			}
+		},
+		"stormroot": {
+			"platform": {
+				"name": "The Forked Platform",
+				"type": "public",
+				"kind": "council",
+				"means": 1,
+				"sign": "Seat of the guild",
+				"x": 115.8,
+				"z": 144.6,
+				"w": 12,
+				"d": 10,
+				"door": [
+					115.8,
+					139.6
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"stones": {
+				"name": "The voting branch",
+				"type": "public",
+				"kind": "council",
+				"means": 0,
+				"sign": "Seat of the guild",
+				"x": 162.2,
+				"z": 142.5,
+				"w": 9,
+				"d": 8,
+				"door": [
+					157.7,
+					142.5
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"rod": {
+				"name": "The Grounding Post",
+				"type": "shop",
+				"kind": "armor",
+				"means": 1,
+				"sign": "Armor",
+				"x": 144.1,
+				"z": 142.0,
+				"w": 9,
+				"d": 8,
+				"door": [
+					139.6,
+					142.0
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": []
+			},
+			"spoon": {
+				"name": "The Long Spoon",
+				"type": "shop",
+				"kind": "cook",
+				"means": 1,
+				"sign": "Cook shop",
+				"x": 112.9,
+				"z": 194.8,
+				"w": 12,
+				"d": 10,
+				"door": [
+					112.9,
+					189.8
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"loft": {
+				"name": "The Hammock Loft",
+				"type": "shop",
+				"kind": "inn",
+				"means": 1,
+				"sign": "Inn",
+				"x": 79.4,
+				"z": 192.3,
+				"w": 12,
+				"d": 10,
+				"door": [
+					79.4,
+					187.3
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "tansy_farrow",
+						"age": 32
+					},
+					{
+						"id": "bertil_dace",
+						"age": 35
+					},
+					{
+						"id": "rosie_farrow",
+						"age": 7
+					}
+				]
+			},
+			"drop": {
+				"name": "The Drop",
+				"type": "public",
+				"kind": "lookout",
+				"means": 1,
+				"sign": "Lookout",
+				"x": 112.3,
+				"z": 171.7,
+				"w": 9,
+				"d": 8,
+				"door": [
+					112.3,
+					167.7
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"works": {
+				"name": "The Many Hands Works",
+				"type": "shop",
+				"kind": "smith",
+				"means": 1,
+				"sign": "Weapons",
+				"x": 123.3,
+				"z": 209.6,
+				"w": 12,
+				"d": 10,
+				"door": [
+					123.3,
+					204.6
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "nell_farrow",
+						"age": 34
+					}
+				]
+			},
+			"glass": {
+				"name": "The Second Ahead",
+				"type": "shop",
+				"kind": "magic",
+				"means": 1,
+				"sign": "Magic",
+				"x": 174.4,
+				"z": 173.4,
+				"w": 9,
+				"d": 8,
+				"door": [
+					169.9,
+					173.4
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "corin_sallow",
+						"age": 25
+					},
+					{
+						"id": "ailsa_sallow",
+						"age": 24
+					}
+				]
+			},
+			"twig": {
+				"name": "The Tally Twig",
+				"type": "shop",
+				"kind": "cards",
+				"means": 0,
+				"sign": "Cards",
+				"x": 66.0,
+				"z": 175.4,
+				"w": 6,
+				"d": 6,
+				"door": [
+					66.0,
+					172.4
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"rope": {
+				"name": "White Rope",
+				"type": "shop",
+				"kind": "tailor",
+				"means": 1,
+				"sign": "Clothes",
+				"x": 108.4,
+				"z": 212.3,
+				"w": 9,
+				"d": 8,
+				"door": [
+					108.4,
+					208.3
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"school": {
+				"name": "The Raised Hand",
+				"type": "public",
+				"kind": "school",
+				"means": 0,
+				"sign": "School",
+				"x": 126.8,
+				"z": 188.8,
+				"w": 9,
+				"d": 8,
+				"door": [
+					126.8,
+					184.8
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"splint": {
+				"name": "The Splint",
+				"type": "public",
+				"kind": "infirmary",
+				"means": 1,
+				"sign": "Infirmary",
+				"x": 160.9,
+				"z": 172.5,
+				"w": 9,
+				"d": 8,
+				"door": [
+					160.9,
+					168.5
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "moira_blythe",
+						"age": 40
+					},
+					{
+						"id": "hamish_blythe",
+						"age": 41
+					},
+					{
+						"id": "skerry_blythe",
+						"age": 12
+					},
+					{
+						"id": "lark_blythe",
+						"age": 12
+					}
+				]
+			},
+			"sallow": {
+				"name": "The Forked Platform house",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": 112.8,
+				"z": 127.9,
+				"w": 9,
+				"d": 8,
+				"door": [
+					112.8,
+					123.9
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "aru_sallow",
+						"age": 46
+					},
+					{
+						"id": "joss_farrow",
+						"age": 47
+					},
+					{
+						"id": "elowen_sallow",
+						"age": 17
+					}
+				],
+				"number": 1
+			},
+			"imre": {
+				"name": "Pebble Loft",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 156.2,
+				"z": 128.5,
+				"w": 6,
+				"d": 6,
+				"door": [
+					153.2,
+					128.5
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "imre_sallow",
+						"age": 74
+					}
+				],
+				"number": 2
+			},
+			"farrow": {
+				"name": "Farrow Landing",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": 136.8,
+				"z": 202.6,
+				"w": 9,
+				"d": 8,
+				"door": [
+					136.8,
+					198.6
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "eamon_farrow",
+						"age": 63
+					},
+					{
+						"id": "hettie_farrow",
+						"age": 60
+					}
+				],
+				"number": 3
+			},
+			"bough": {
+				"name": "Split Bough",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": 99.3,
+				"z": 200.5,
+				"w": 9,
+				"d": 8,
+				"door": [
+					99.3,
+					196.5
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "rory_farrow",
+						"age": 37
+					},
+					{
+						"id": "maeve_farrow",
+						"age": 36
+					},
+					{
+						"id": "declan_farrow",
+						"age": 13
+					},
+					{
+						"id": "orla_farrow",
+						"age": 10
+					},
+					{
+						"id": "finn_farrow",
+						"age": 6
+					}
+				],
+				"number": 4
+			},
+			"perch": {
+				"name": "Perch",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 90.5,
+				"z": 180.9,
+				"w": 6,
+				"d": 6,
+				"door": [
+					90.5,
+					177.9
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "perrin_farrow",
+						"age": 28
+					},
+					{
+						"id": "shona_farrow",
+						"age": 29
+					}
+				],
+				"number": 5
+			},
+			"stead": {
+				"name": "Blythe stead",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": 175.8,
+				"z": 143.2,
+				"w": 9,
+				"d": 8,
+				"door": [
+					171.3,
+					143.2
+				],
+				"front": [
+					-1,
+					0
+				],
+				"live": [
+					{
+						"id": "dorcas_blythe",
+						"age": 71
+					},
+					{
+						"id": "fergus_blythe",
+						"age": 73
+					}
+				],
+				"number": 6
+			},
+			"axle": {
+				"name": "Axle Row",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 133.6,
+				"z": 223.9,
+				"w": 12,
+				"d": 10,
+				"door": [
+					133.6,
+					218.9
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "conall_blythe",
+						"age": 45
+					},
+					{
+						"id": "una_blythe",
+						"age": 44
+					},
+					{
+						"id": "niall_blythe",
+						"age": 20
+					},
+					{
+						"id": "tess_blythe",
+						"age": 15
+					},
+					{
+						"id": "padraig",
+						"age": 78
+					}
+				],
+				"number": 7
+			}
+		},
+		"veilmind": {
+			"handle": {
+				"name": "The House With No Handle",
+				"type": "public",
+				"kind": "council",
+				"means": 2,
+				"sign": "Seat of the guild",
+				"x": 13.0,
+				"z": 141.0,
+				"w": 10.8,
+				"d": 13.4,
+				"door": [
+					13.0,
+					134.3
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "the_whisper",
+						"age": 77
+					},
+					{
+						"id": "cosima",
+						"age": 16
+					}
+				]
+			},
+			"hook": {
+				"name": "The Empty Hook",
+				"type": "shop",
+				"kind": "armor",
+				"means": 1,
+				"sign": "Armor",
+				"x": -11.0,
+				"z": 181.0,
+				"w": 8.9,
+				"d": 8.3,
+				"door": [
+					-11.0,
+					176.85
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"spoon": {
+				"name": "The Borrowed Spoon",
+				"type": "shop",
+				"kind": "cook",
+				"means": 1,
+				"sign": "Cook shop",
+				"x": 33.0,
+				"z": 225.0,
+				"w": 11.5,
+				"d": 12.4,
+				"door": [
+					33.0,
+					218.8
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"jars": {
+				"name": "The Jar You Left",
+				"type": "shop",
+				"kind": "magic",
+				"means": 2,
+				"sign": "Magic",
+				"x": 53.0,
+				"z": 205.0,
+				"w": 9.6,
+				"d": 10.7,
+				"door": [
+					53.0,
+					199.65
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "silvio_rell",
+						"age": 55
+					},
+					{
+						"id": "imelda_rell",
+						"age": 53
+					}
+				]
+			},
+			"stair": {
+				"name": "The Stair That Stops",
+				"type": "shop",
+				"kind": "inn",
+				"means": 2,
+				"sign": "Inn",
+				"x": 13.0,
+				"z": 181.0,
+				"w": 10.7,
+				"d": 10.3,
+				"door": [
+					13.0,
+					175.85
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "odette_vane",
+						"age": 50
+					},
+					{
+						"id": "nico_sallow",
+						"age": 41
+					},
+					{
+						"id": "vesper_sallow",
+						"age": 19
+					},
+					{
+						"id": "ondine_sallow",
+						"age": 13
+					}
+				]
+			},
+			"sleeve": {
+				"name": "The Sewn Sleeve",
+				"type": "shop",
+				"kind": "tailor",
+				"means": 2,
+				"sign": "Clothes",
+				"x": 53.0,
+				"z": 181.0,
+				"w": 9.2,
+				"d": 10.6,
+				"door": [
+					53.0,
+					175.7
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"half": {
+				"name": "The Other Half",
+				"type": "shop",
+				"kind": "cards",
+				"means": 1,
+				"sign": "Cards",
+				"x": 33.0,
+				"z": 205.0,
+				"w": 13.0,
+				"d": 10.0,
+				"door": [
+					33.0,
+					200.0
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"pole": {
+				"name": "The Tenth Pole",
+				"type": "public",
+				"kind": "dock",
+				"means": 0,
+				"sign": "Landing",
+				"x": 13.0,
+				"z": 245.0,
+				"w": 9.6,
+				"d": 8.3,
+				"door": [
+					13.0,
+					240.85
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"edge": {
+				"name": "The Quiet Edge",
+				"type": "shop",
+				"kind": "smith",
+				"means": 1,
+				"sign": "Weapons",
+				"x": 33.0,
+				"z": 269.0,
+				"w": 12.7,
+				"d": 7.9,
+				"door": [
+					33.0,
+					265.05
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "wade_rell",
+						"age": 31
+					}
+				]
+			},
+			"lost": {
+				"name": "The Lost Property Office",
+				"type": "shop",
+				"kind": "archive",
+				"means": 1,
+				"sign": "Archive",
+				"x": -31.0,
+				"z": 245.0,
+				"w": 10.0,
+				"d": 11.6,
+				"door": [
+					-31.0,
+					239.2
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "sidony_vane",
+						"age": 35
+					}
+				]
+			},
+			"school": {
+				"name": "The School of Noticing",
+				"type": "public",
+				"kind": "school",
+				"means": 1,
+				"sign": "School",
+				"x": 13.0,
+				"z": 205.0,
+				"w": 8.0,
+				"d": 8.4,
+				"door": [
+					13.0,
+					200.8
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "ginevra_marl",
+						"age": 36
+					},
+					{
+						"id": "aurelio_marl",
+						"age": 37
+					},
+					{
+						"id": "taddeo_marl",
+						"age": 5
+					},
+					{
+						"id": "sylvie_marl",
+						"age": 10
+					}
+				]
+			},
+			"ladle": {
+				"name": "Ladle Court",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": 13.0,
+				"z": 269.0,
+				"w": 8.0,
+				"d": 11.3,
+				"door": [
+					13.0,
+					263.35
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "lucia_rell",
+						"age": 27
+					},
+					{
+						"id": "matteo_rell",
+						"age": 29
+					},
+					{
+						"id": "bianca_rell",
+						"age": 6
+					},
+					{
+						"id": "donata",
+						"age": 61
+					},
+					{
+						"id": "luca",
+						"age": 24
+					}
+				],
+				"number": 1
+			},
+			"wick": {
+				"name": "Wick House",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -11.0,
+				"z": 269.0,
+				"w": 13.7,
+				"d": 9.1,
+				"door": [
+					-11.0,
+					264.45
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "bryony_rell",
+						"age": 29
+					},
+					{
+						"id": "jarek_rell",
+						"age": 30
+					},
+					{
+						"id": "eddy_rell",
+						"age": 9
+					}
+				],
+				"number": 2
+			},
+			"three": {
+				"name": "Three Steps Down",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -31.0,
+				"z": 205.0,
+				"w": 9.2,
+				"d": 9.1,
+				"door": [
+					-31.0,
+					200.45
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "ottavia_marl",
+						"age": 66
+					},
+					{
+						"id": "renzo_marl",
+						"age": 68
+					},
+					{
+						"id": "gil_marl",
+						"age": 15
+					}
+				],
+				"number": 3
+			},
+			"unsil": {
+				"name": "Unsilvered Lane",
+				"type": "home",
+				"kind": "home",
+				"means": 2,
+				"sign": "",
+				"x": 33.0,
+				"z": 181.0,
+				"w": 12.0,
+				"d": 10.9,
+				"door": [
+					33.0,
+					175.55
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "dario_marl",
+						"age": 40
+					},
+					{
+						"id": "petronella_marl",
+						"age": 39
+					},
+					{
+						"id": "elio_marl",
+						"age": 14
+					},
+					{
+						"id": "nerissa_marl",
+						"age": 11
+					}
+				],
+				"number": 4
+			},
+			"maskh": {
+				"name": "The room with one mask",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -31.0,
+				"z": 161.0,
+				"w": 10.3,
+				"d": 10.2,
+				"door": [
+					-31.0,
+					155.9
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "mask_seller",
+						"age": 70
+					}
+				],
+				"number": 5
+			}
+		},
+		"verdant_wardens": {
+			"bell": {
+				"name": "The Bell Tent",
+				"type": "public",
+				"kind": "council",
+				"means": 1,
+				"sign": "Seat of the guild",
+				"x": -147.7,
+				"z": 138.4,
+				"w": 12,
+				"d": 10,
+				"door": [
+					-141.7,
+					138.4
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "thalen_orrin",
+						"age": 72
+					}
+				]
+			},
+			"line": {
+				"name": "The East Bell-line",
+				"type": "public",
+				"kind": "lookout",
+				"means": 0,
+				"sign": "Lookout",
+				"x": -57.2,
+				"z": 165.4,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-57.2,
+					161.4
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"pail": {
+				"name": "The Warm Pail",
+				"type": "shop",
+				"kind": "cook",
+				"means": 1,
+				"sign": "Cook shop",
+				"x": -117.0,
+				"z": 161.0,
+				"w": 12,
+				"d": 10,
+				"door": [
+					-117.0,
+					156.0
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "wynn_orrin",
+						"age": 52
+					},
+					{
+						"id": "alder_orrin",
+						"age": 51
+					},
+					{
+						"id": "barley_orrin",
+						"age": 10
+					}
+				]
+			},
+			"tents": {
+				"name": "The Leaning Tents",
+				"type": "shop",
+				"kind": "inn",
+				"means": 1,
+				"sign": "Inn",
+				"x": -95.2,
+				"z": 150.4,
+				"w": 12,
+				"d": 10,
+				"door": [
+					-95.2,
+					145.4
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"bough": {
+				"name": "The Bent Bough",
+				"type": "shop",
+				"kind": "smith",
+				"means": 1,
+				"sign": "Weapons",
+				"x": -102.2,
+				"z": 117.3,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-102.2,
+					113.3
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": []
+			},
+			"fleece": {
+				"name": "The Second Fleece",
+				"type": "shop",
+				"kind": "armor",
+				"means": 1,
+				"sign": "Armor",
+				"x": -130.6,
+				"z": 128.2,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-126.1,
+					128.2
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": []
+			},
+			"tree": {
+				"name": "The Hollow Tree",
+				"type": "shop",
+				"kind": "magic",
+				"means": 1,
+				"sign": "Magic",
+				"x": -122.8,
+				"z": 111.4,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-118.3,
+					111.4
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "robin_coll",
+						"age": 21
+					},
+					{
+						"id": "jesse_dunn",
+						"age": 23
+					}
+				]
+			},
+			"stable": {
+				"name": "The Moving Stable",
+				"type": "public",
+				"kind": "stable",
+				"means": 1,
+				"sign": "Stable",
+				"x": -103.1,
+				"z": 184.1,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-103.1,
+					180.1
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "clover_bramley",
+						"age": 66
+					}
+				]
+			},
+			"undyed": {
+				"name": "Undyed",
+				"type": "shop",
+				"kind": "tailor",
+				"means": 1,
+				"sign": "Clothes",
+				"x": -133.5,
+				"z": 169.1,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-133.5,
+					165.1
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "jonty_bramley",
+						"age": 30
+					},
+					{
+						"id": "selah_bramley",
+						"age": 29
+					}
+				]
+			},
+			"notice": {
+				"name": "The Notice Tree",
+				"type": "shop",
+				"kind": "cards",
+				"means": 0,
+				"sign": "Cards",
+				"x": -99.6,
+				"z": 167.4,
+				"w": 6,
+				"d": 6,
+				"door": [
+					-99.6,
+					164.4
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "marigold_bramley",
+						"age": 26
+					}
+				]
+			},
+			"school": {
+				"name": "The Lap",
+				"type": "public",
+				"kind": "school",
+				"means": 0,
+				"sign": "School",
+				"x": -128.4,
+				"z": 146.5,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-128.4,
+					142.5
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "naomi_dunn",
+						"age": 34
+					},
+					{
+						"id": "silvan_dunn",
+						"age": 36
+					},
+					{
+						"id": "asa_dunn",
+						"age": 12
+					},
+					{
+						"id": "lotte_dunn",
+						"age": 7
+					}
+				]
+			},
+			"easthut": {
+				"name": "East hill hut",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -70.1,
+				"z": 176.8,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-70.1,
+					172.8
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "liesl_orrin",
+						"age": 28
+					},
+					{
+						"id": "micah_orrin",
+						"age": 30
+					}
+				],
+				"number": 1
+			},
+			"cottage": {
+				"name": "West hill cottage",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -107.5,
+				"z": 101.1,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-103.0,
+					101.1
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "sorrel_coll",
+						"age": 43
+					},
+					{
+						"id": "aldis_orrin",
+						"age": 45
+					},
+					{
+						"id": "thistle_coll",
+						"age": 12
+					}
+				],
+				"number": 2
+			},
+			"fold": {
+				"name": "Fold House",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -113.6,
+				"z": 137.0,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-113.6,
+					133.0
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "ezra_dunn",
+						"age": 62
+					},
+					{
+						"id": "ruth_dunn",
+						"age": 60
+					}
+				],
+				"number": 3
+			},
+			"arch": {
+				"name": "Low Arch",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -143.2,
+				"z": 155.0,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-143.2,
+					151.0
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "edith_vale",
+						"age": 70
+					},
+					{
+						"id": "amos_vale",
+						"age": 44
+					},
+					{
+						"id": "judith_vale",
+						"age": 42
+					},
+					{
+						"id": "pilgrim_vale",
+						"age": 13
+					}
+				],
+				"number": 4
+			},
+			"warden": {
+				"name": "The third mosshulk",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -86.0,
+				"z": 183.3,
+				"w": 9,
+				"d": 8,
+				"door": [
+					-86.0,
+					179.3
+				],
+				"front": [
+					0,
+					-1
+				],
+				"live": [
+					{
+						"id": "reuben_bramley",
+						"age": 38
+					},
+					{
+						"id": "hanna_bramley",
+						"age": 37
+					},
+					{
+						"id": "junie_bramley",
+						"age": 14
+					},
+					{
+						"id": "caleb_bramley",
+						"age": 9
+					},
+					{
+						"id": "mabel_bramley",
+						"age": 5
+					}
+				],
+				"number": 5
+			}
+		},
+		"quickgene_lab": {
+			"egg": {
+				"name": "The Glass Egg",
+				"type": "public",
+				"kind": "council",
+				"means": 2,
+				"sign": "Seat of the guild",
+				"x": -159.0,
+				"z": 53.0,
+				"w": 10.7,
+				"d": 7.3,
+				"door": [
+					-153.65,
+					53.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": []
+			},
+			"ward": {
+				"name": "The Warm Ward",
+				"type": "public",
+				"kind": "infirmary",
+				"means": 2,
+				"sign": "Infirmary",
+				"x": -179.0,
+				"z": 97.0,
+				"w": 7.4,
+				"d": 13.9,
+				"door": [
+					-175.3,
+					97.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "winslow",
+						"age": 81
+					}
+				]
+			},
+			"boil": {
+				"name": "The Soft Boil",
+				"type": "shop",
+				"kind": "cook",
+				"means": 1,
+				"sign": "Cook shop",
+				"x": -223.0,
+				"z": 97.0,
+				"w": 8.2,
+				"d": 10.9,
+				"door": [
+					-218.9,
+					97.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "hugo_gault",
+						"age": 47
+					},
+					{
+						"id": "florian_gault",
+						"age": 13
+					}
+				]
+			},
+			"pocket": {
+				"name": "Bottle Pocket",
+				"type": "shop",
+				"kind": "tailor",
+				"means": 1,
+				"sign": "Clothes",
+				"x": -203.0,
+				"z": 117.0,
+				"w": 9.7,
+				"d": 9.4,
+				"door": [
+					-198.15,
+					117.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "dorothea_gault",
+						"age": 71
+					}
+				]
+			},
+			"nursery": {
+				"name": "The Night Nursery",
+				"type": "shop",
+				"kind": "inn",
+				"means": 2,
+				"sign": "Inn",
+				"x": -203.0,
+				"z": 141.0,
+				"w": 13.1,
+				"d": 13.4,
+				"door": [
+					-196.45,
+					141.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "tamsin_gault",
+						"age": 28
+					},
+					{
+						"id": "rafferty_gault",
+						"age": 30
+					}
+				]
+			},
+			"rack": {
+				"name": "The Growing Rack",
+				"type": "shop",
+				"kind": "smith",
+				"means": 1,
+				"sign": "Weapons",
+				"x": -287.0,
+				"z": 117.0,
+				"w": 13.8,
+				"d": 8.6,
+				"door": [
+					-280.1,
+					117.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "quill_pell",
+						"age": 24
+					},
+					{
+						"id": "poppy_pell",
+						"age": 23
+					}
+				]
+			},
+			"draft": {
+				"name": "The Second Draft",
+				"type": "shop",
+				"kind": "magic",
+				"means": 2,
+				"sign": "Magic",
+				"x": -159.0,
+				"z": 77.0,
+				"w": 10.4,
+				"d": 8.8,
+				"door": [
+					-153.8,
+					77.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": []
+			},
+			"pictures": {
+				"name": "The Baby Pictures",
+				"type": "shop",
+				"kind": "cards",
+				"means": 1,
+				"sign": "Cards",
+				"x": -179.0,
+				"z": 117.0,
+				"w": 11.5,
+				"d": 7.7,
+				"door": [
+					-173.25,
+					117.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "fitch_gault",
+						"age": 31
+					},
+					{
+						"id": "imogen_gault",
+						"age": 30
+					},
+					{
+						"id": "button_gault",
+						"age": 9
+					}
+				]
+			},
+			"shield": {
+				"name": "The Round Shield",
+				"type": "shop",
+				"kind": "armor",
+				"means": 2,
+				"sign": "Armor",
+				"x": -307.0,
+				"z": 97.0,
+				"w": 9.8,
+				"d": 11.2,
+				"door": [
+					-302.1,
+					97.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "rowena_pell",
+						"age": 58
+					}
+				]
+			},
+			"tide": {
+				"name": "The Tide Stair",
+				"type": "public",
+				"kind": "dock",
+				"means": 1,
+				"sign": "Landing",
+				"x": -243.0,
+				"z": 97.0,
+				"w": 11.7,
+				"d": 12.5,
+				"door": [
+					-237.15,
+					97.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": []
+			},
+			"suds": {
+				"name": "The Moss Laundry",
+				"type": "public",
+				"kind": "laundry",
+				"means": 1,
+				"sign": "Laundry",
+				"x": -243.0,
+				"z": 141.0,
+				"w": 10.7,
+				"d": 10.3,
+				"door": [
+					-237.65,
+					141.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": []
+			},
+			"school": {
+				"name": "The Hatchery School",
+				"type": "public",
+				"kind": "school",
+				"means": 1,
+				"sign": "School",
+				"x": -223.0,
+				"z": 117.0,
+				"w": 7.2,
+				"d": 7.8,
+				"door": [
+					-219.4,
+					117.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "verity_hythe",
+						"age": 33
+					},
+					{
+						"id": "tobin_hythe",
+						"age": 35
+					},
+					{
+						"id": "maisie_hythe",
+						"age": 11
+					},
+					{
+						"id": "wilf_hythe",
+						"age": 7
+					}
+				]
+			},
+			"director": {
+				"name": "The Director's flat",
+				"type": "home",
+				"kind": "home",
+				"means": 2,
+				"sign": "",
+				"x": -159.0,
+				"z": 33.0,
+				"w": 9.2,
+				"d": 7.9,
+				"door": [
+					-154.4,
+					33.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "ilsa_venn",
+						"age": 53
+					}
+				],
+				"number": 1
+			},
+			"sister": {
+				"name": "Sister's Lodge",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -159.0,
+				"z": 117.0,
+				"w": 8.3,
+				"d": 9.6,
+				"door": [
+					-154.85,
+					117.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "philippa_dace",
+						"age": 73
+					}
+				],
+				"number": 2
+			},
+			"label": {
+				"name": "Label Lane",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -179.0,
+				"z": 77.0,
+				"w": 7.9,
+				"d": 9.1,
+				"door": [
+					-175.05,
+					77.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "edda_venn",
+						"age": 34
+					},
+					{
+						"id": "lucian_venn",
+						"age": 36
+					},
+					{
+						"id": "sprig_venn",
+						"age": 6
+					}
+				],
+				"number": 3
+			},
+			"cottage": {
+				"name": "Stair Cottage",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -267.0,
+				"z": 97.0,
+				"w": 11.4,
+				"d": 8.7,
+				"door": [
+					-261.3,
+					97.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "osbert_pell",
+						"age": 33
+					},
+					{
+						"id": "maren_pell",
+						"age": 31
+					},
+					{
+						"id": "dabney_pell",
+						"age": 8
+					},
+					{
+						"id": "coral_pell",
+						"age": 5
+					}
+				],
+				"number": 4
+			},
+			"mulch": {
+				"name": "Mulch Row",
+				"type": "home",
+				"kind": "home",
+				"means": 1,
+				"sign": "",
+				"x": -267.0,
+				"z": 141.0,
+				"w": 8.7,
+				"d": 7.7,
+				"door": [
+					-262.65,
+					141.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "cedric_hythe",
+						"age": 63
+					},
+					{
+						"id": "beryl_hythe",
+						"age": 61
+					}
+				],
+				"number": 5
+			},
+			"net": {
+				"name": "Net Loft",
+				"type": "home",
+				"kind": "home",
+				"means": 0,
+				"sign": "",
+				"x": -243.0,
+				"z": 53.0,
+				"w": 8.4,
+				"d": 8.8,
+				"door": [
+					-238.8,
+					53.0
+				],
+				"front": [
+					1,
+					0
+				],
+				"live": [
+					{
+						"id": "horace_quay",
+						"age": 64
+					},
+					{
+						"id": "dexter_quay",
+						"age": 27
+					},
+					{
+						"id": "lumen_quay",
+						"age": 12
+					}
+				],
+				"number": 6
+			}
+		}
+	}
+}
