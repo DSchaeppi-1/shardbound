@@ -3,7 +3,7 @@ extends Node3D
 ## species list of whichever guild district they stand in. Wild creatures far
 ## from the player are despawned; tames are never touched.
 
-@export var max_wild := 36
+@export var max_wild := 30   # M21: was 36; day / night activity splits the roster too
 @export var spawn_min := 45.0
 @export var spawn_max := 150.0
 @export var despawn_dist := 230.0
@@ -70,9 +70,12 @@ func pick_species(g: Dictionary) -> String:
 	var night := Creature.is_night()
 	for pname in ["glassfallen", "wilds"]:
 		var pl: Dictionary = GameData.creature_pools.get(pname, {})
-		var ids: Array = pl.get("ids", []).filter(func(x): return GameData.species.has(x))
+		var ids: Array = pl.get("ids", []).filter(func(x): return GameData.species.has(x) and Creature.awake(GameData.species[x], night))
 		var ch := float(pl.get("night_chance" if night else "chance", 0.0))
 		if not ids.is_empty() and randf() < ch:
 			return ids[randi() % ids.size()]
 	var pool: Array = g["creatures"]
+	var awake: Array = pool.filter(func(x): return GameData.species.has(x) and Creature.awake(GameData.species[x], night))
+	if not awake.is_empty():
+		pool = awake      # only what is awake at this hour (fall back to all if none)
 	return pool[randi() % pool.size()]

@@ -1,5 +1,5 @@
 {
-  "_note": "Tameable species. body: quad | biped | flyer | insect. temperament: passive | skittish | territorial | aggressive. Stats are level-1 base values; each level adds ~5% to the stat it was rolled into. shape (S36): per-species proportions read by creature_body (_build_quad / _build_biped; keys documented there); _reads = the animal type it should look like. Re-bake tools/bake_creature_meshes.gd after changing it.",
+  "_note": "Tameable species. body: quad | biped | flyer | insect. temperament: passive | skittish | territorial | aggressive. Stats are level-1 base values; each level adds ~5% to the stat it was rolled into. shape (S36): per-species proportions read by creature_body (_build_quad / _build_biped; keys documented there); _reads = the animal type it should look like. Re-bake tools/bake_creature_meshes.gd after changing it. active (M21): day / night / any - spawner only picks what is awake; off-hours creatures sleep.",
   "species": {
     "ridgeback_saurid": {
       "name": "Ridgeback Saurid",
@@ -64,7 +64,8 @@
         "tail_r": 1.35,
         "leg_r": 1.35,
         "legs": 0.9
-      }
+      },
+      "active": "day"
     },
     "thornmaw": {
       "name": "Thornmaw",
@@ -128,7 +129,8 @@
         "ears": 0.6,
         "horn_style": "sweep",
         "horn_len": 0.8
-      }
+      },
+      "active": "night"
     },
     "mosshulk": {
       "name": "Mosshulk",
@@ -196,7 +198,8 @@
         "tail": 0.2,
         "leg_r": 1.7,
         "stance": 1.1
-      }
+      },
+      "active": "any"
     },
     "glidewing": {
       "name": "Glidewing",
@@ -246,7 +249,8 @@
       },
       "extras": [
         "wing_tips"
-      ]
+      ],
+      "active": "day"
     },
     "spire_griffon": {
       "name": "Spire Griffon",
@@ -298,7 +302,8 @@
       "extras": [
         "crest",
         "wing_tips"
-      ]
+      ],
+      "active": "day"
     },
     "lantern_moth": {
       "name": "Lantern Moth",
@@ -349,7 +354,8 @@
       },
       "extras": [
         "crest"
-      ]
+      ],
+      "active": "night"
     },
     "cogbeetle": {
       "name": "Cogbeetle",
@@ -400,7 +406,8 @@
       },
       "extras": [
         "horns"
-      ]
+      ],
+      "active": "day"
     },
     "ember_drake": {
       "name": "Ember Drake",
@@ -457,7 +464,8 @@
       "extras": [
         "horns",
         "wing_tips"
-      ]
+      ],
+      "active": "day"
     },
     "mire_crawler": {
       "name": "Mire Crawler",
@@ -503,7 +511,8 @@
       },
       "extras": [
         "horns"
-      ]
+      ],
+      "active": "night"
     },
     "sporeback": {
       "name": "Gillback",
@@ -570,7 +579,8 @@
         "tail": 0.35,
         "leg_r": 1.35,
         "legs": 0.75
-      }
+      },
+      "active": "day"
     },
     "vault_hound": {
       "name": "Vault Hound",
@@ -640,7 +650,8 @@
         "legs": 1.1,
         "ears": 1.0,
         "horn_len": 0.6
-      }
+      },
+      "active": "night"
     },
     "ash_rhino": {
       "name": "Ash Rhino",
@@ -710,7 +721,8 @@
         "ears": 0.5,
         "horn_len": 1.1,
         "horn_r": 1.2
-      }
+      },
+      "active": "day"
     },
     "thunder_strider": {
       "name": "Thunder Strider",
@@ -775,7 +787,8 @@
         "legs": 1.15,
         "arm_r": 0.7,
         "arm_len": 0.6
-      }
+      },
+      "active": "day"
     },
     "writ_heron": {
       "name": "Writ Heron",
@@ -826,7 +839,8 @@
       },
       "extras": [
         "crest"
-      ]
+      ],
+      "active": "day"
     },
     "snare_stag": {
       "name": "Snare Stag",
@@ -895,7 +909,8 @@
         "ears": 0.9,
         "antler_len": 1.1,
         "antler_tines": 3
-      }
+      },
+      "active": "day"
     },
     "crane_spider": {
       "name": "Crane Spider",
@@ -947,7 +962,8 @@
       },
       "extras": [
         "horns"
-      ]
+      ],
+      "active": "day"
     },
     "mourning_toad": {
       "name": "Mourning Toad",
@@ -1009,7 +1025,8 @@
         "leg_r": 1.3,
         "legs": 0.6,
         "stance": 1.25
-      }
+      },
+      "active": "night"
     },
     "tally_magpie": {
       "name": "Tally Magpie",
@@ -1059,7 +1076,8 @@
       "extras": [
         "crest",
         "wing_tips"
-      ]
+      ],
+      "active": "day"
     },
     "slag_tortoise": {
       "name": "Slag Tortoise",
@@ -1126,7 +1144,8 @@
         "leg_r": 1.55,
         "legs": 0.6,
         "stance": 1.2
-      }
+      },
+      "active": "any"
     },
     "canopy_ram": {
       "name": "Canopy Ram",
@@ -1196,7 +1215,8 @@
         "horn_style": "curl",
         "horn_len": 1.0,
         "horn_r": 1.5
-      }
+      },
+      "active": "day"
     },
     "echo_eel": {
       "name": "Echo Eel",
@@ -1248,7 +1268,8 @@
       "extras": [
         "frill",
         "tail_spikes"
-      ]
+      ],
+      "active": "night"
     },
     "bell_ewe": {
       "name": "Bell Ewe",
@@ -1318,7 +1339,8 @@
         "horn_style": "curl",
         "horn_len": 0.6,
         "horn_r": 1.1
-      }
+      },
+      "active": "day"
     },
     "patchling": {
       "name": "Patchling",
@@ -1389,7 +1411,8 @@
         "legs": 0.8,
         "ears": 1.5,
         "horn_len": 0.5
-      }
+      },
+      "active": "day"
     },
     "quill_lion": {
       "name": "Quill Lion",
@@ -1457,7 +1480,8 @@
         "tail_r": 0.5,
         "leg_r": 1.2,
         "ears": 0.6
-      }
+      },
+      "active": "any"
     },
     "tuskmaul": {
       "name": "Tuskmaul",
@@ -1527,7 +1551,8 @@
         "ears": 1.1,
         "horn_len": 1.6,
         "horn_r": 1.4
-      }
+      },
+      "active": "any"
     },
     "sparkwyrm": {
       "name": "Sparkwyrm",
@@ -1584,7 +1609,8 @@
       "extras": [
         "crest",
         "wing_tips"
-      ]
+      ],
+      "active": "day"
     },
     "barkrot_troll": {
       "name": "Barkrot Troll",
@@ -1648,7 +1674,8 @@
         "arm_len": 1.4,
         "horn_style": "hooks",
         "horn_len": 0.7
-      }
+      },
+      "active": "day"
     },
     "ledger_bat": {
       "name": "Ledger Bat",
@@ -1697,7 +1724,8 @@
       },
       "extras": [
         "wing_tips"
-      ]
+      ],
+      "active": "night"
     },
     "brandhorn_brute": {
       "name": "Brandhorn Brute",
@@ -1769,7 +1797,8 @@
         "horn_style": "bull",
         "horn_len": 1.1,
         "horn_r": 1.4
-      }
+      },
+      "active": "day"
     },
     "thunderhoof_bull": {
       "name": "Thunderhoof Bull",
@@ -1840,7 +1869,8 @@
         "horn_style": "bull",
         "horn_len": 1.0,
         "horn_r": 1.3
-      }
+      },
+      "active": "day"
     },
     "hush_wisp": {
       "name": "Hush Wisp",
@@ -1894,7 +1924,8 @@
       },
       "extras": [
         "crest"
-      ]
+      ],
+      "active": "night"
     },
     "grove_strider": {
       "name": "Grove Strider",
@@ -1959,7 +1990,8 @@
         "legs": 1.35,
         "arm_r": 1.1,
         "arm_len": 1.3
-      }
+      },
+      "active": "day"
     },
     "puddle_leaper": {
       "name": "Puddle Leaper",
@@ -2025,7 +2057,8 @@
         "tail": 0.0,
         "leg_r": 1.1,
         "stance": 1.3
-      }
+      },
+      "active": "day"
     },
     "greycoat_wolf": {
       "name": "Greycoat Wolf",
@@ -2092,7 +2125,8 @@
         "legs": 1.15,
         "ears": 1.0
       },
-      "note": "They follow the herds between districts and belong to none."
+      "note": "They follow the herds between districts and belong to none.",
+      "active": "night"
     },
     "ridge_bear": {
       "name": "Ridge Bear",
@@ -2160,7 +2194,8 @@
         "legs": 0.95,
         "ears": 0.55
       },
-      "note": "It owns whatever ridge it is standing on."
+      "note": "It owns whatever ridge it is standing on.",
+      "active": "any"
     },
     "highland_elk": {
       "name": "Highland Elk",
@@ -2231,7 +2266,8 @@
         "antler_tines": 4,
         "horn_r": 1.2
       },
-      "note": "The oldest bulls remember the roads before the districts."
+      "note": "The oldest bulls remember the roads before the districts.",
+      "active": "day"
     },
     "bristle_boar": {
       "name": "Bristle Boar",
@@ -2305,7 +2341,8 @@
         "horn_len": 0.8,
         "horn_r": 0.9
       },
-      "note": "Ugly, fast, and delicious."
+      "note": "Ugly, fast, and delicious.",
+      "active": "day"
     },
     "dire_lynx": {
       "name": "Dire Lynx",
@@ -2372,7 +2409,8 @@
         "legs": 1.15,
         "ears": 1.2
       },
-      "note": "You see the ear tufts last."
+      "note": "You see the ear tufts last.",
+      "active": "night"
     },
     "thornback_hog": {
       "name": "Thornback Hedgehog",
@@ -2437,7 +2475,8 @@
         "legs": 0.5,
         "ears": 0.5
       },
-      "note": "Pick it up exactly once."
+      "note": "Pick it up exactly once.",
+      "active": "day"
     },
     "heath_drake": {
       "name": "Heath Drake",
@@ -2509,7 +2548,8 @@
         "horn_style": "sweep",
         "horn_len": 0.9
       },
-      "note": "Older than the Accord, and unimpressed by it."
+      "note": "Older than the Accord, and unimpressed by it.",
+      "active": "any"
     },
     "hill_wyvern": {
       "name": "Hill Wyvern",
@@ -2576,7 +2616,8 @@
         "horn_style": "sweep",
         "horn_len": 0.7
       },
-      "note": "It nests on the ruins of the old roads."
+      "note": "It nests on the ruins of the old roads.",
+      "active": "day"
     },
     "kite_lizard": {
       "name": "Kite Lizard",
@@ -2644,7 +2685,8 @@
         "stance": 1.5,
         "gliders": 1.0
       },
-      "note": "Plated in what it eats; it eats rivets."
+      "note": "Plated in what it eats; it eats rivets.",
+      "active": "day"
     },
     "jawback_croc": {
       "name": "Jawback",
@@ -2711,7 +2753,8 @@
         "legs": 0.42,
         "stance": 1.45
       },
-      "note": "If its back is open, it is awake."
+      "note": "If its back is open, it is awake.",
+      "active": "night"
     },
     "thorn_raptor": {
       "name": "Thorn Raptor",
@@ -2777,7 +2820,8 @@
         "arm_r": 0.7,
         "arm_len": 0.7
       },
-      "note": "It hunts in pairs and keeps the promise of the pair."
+      "note": "It hunts in pairs and keeps the promise of the pair.",
+      "active": "day"
     },
     "rodtail_monitor": {
       "name": "Rodtail Monitor",
@@ -2844,7 +2888,8 @@
         "legs": 0.55,
         "stance": 1.45
       },
-      "note": "Lightning finds the fork of its tail, and it lets it."
+      "note": "Lightning finds the fork of its tail, and it lets it.",
+      "active": "any"
     },
     "snatchkin": {
       "name": "Snatchkin",
@@ -2913,7 +2958,8 @@
         "arm_len": 1.1,
         "hands": 1.2
       },
-      "note": "They take what is dropped. Nobody has ever seen them drop anything."
+      "note": "They take what is dropped. Nobody has ever seen them drop anything.",
+      "active": "night"
     },
     "boulder_troll": {
       "name": "Boulder Troll",
@@ -2984,7 +3030,8 @@
         "arm_len": 1.7,
         "hands": 0.9
       },
-      "note": "It sleeps as a rock. The moss gives it away."
+      "note": "It sleeps as a rock. The moss gives it away.",
+      "active": "any"
     },
     "the_faded": {
       "name": "The Faded",
@@ -3054,7 +3101,8 @@
         "arm_raise": 0.35,
         "hands": 1.3
       },
-      "note": "Not dead. Forgotten so completely that the shape is all that is left."
+      "note": "Not dead. Forgotten so completely that the shape is all that is left.",
+      "active": "night"
     },
     "hollow_walker": {
       "name": "Hollow Walker",
@@ -3127,7 +3175,8 @@
         "arm_raise": 1.35,
         "glass_color": "#bfe6ff"
       },
-      "note": "It is walking home. It does not remember where home is."
+      "note": "It is walking home. It does not remember where home is.",
+      "active": "night"
     },
     "glass_hound": {
       "name": "Glass Hound",
@@ -3203,7 +3252,8 @@
         "ears": 0.9,
         "glass_color": "#7fc4ff"
       },
-      "note": "Follow the ringing and you will find the rift."
+      "note": "Follow the ringing and you will find the rift.",
+      "active": "night"
     },
     "gantry_sloth": {
       "name": "Gantry Sloth",
@@ -3273,7 +3323,8 @@
         "arm_len": 2.0,
         "hands": 1.0
       },
-      "note": "Riggers time their lifts by its swing."
+      "note": "Riggers time their lifts by its swing.",
+      "active": "day"
     },
     "bloomshroom": {
       "name": "Bloomshroom",
@@ -3338,7 +3389,8 @@
         "legs": 0.55,
         "arms": 0.0
       },
-      "note": "It walks to where it will be needed and waits."
+      "note": "It walks to where it will be needed and waits.",
+      "active": "any"
     },
     "archroot": {
       "name": "Archroot",
@@ -3407,7 +3459,8 @@
         "hands": 0.8,
         "crown": 1.8
       },
-      "note": "It stands over a sleeping herd until the frost is gone."
+      "note": "It stands over a sleeping herd until the frost is gone.",
+      "active": "day"
     },
     "glassbloom": {
       "name": "Glassbloom",
@@ -3479,7 +3532,8 @@
         "arms": 0.0,
         "glass_color": "#d9b8ff"
       },
-      "note": "It opens to the moon. Do not be the moon."
+      "note": "It opens to the moon. Do not be the moon.",
+      "active": "night"
     },
     "loam_roller": {
       "name": "Loam Roller",
@@ -3542,7 +3596,8 @@
         "horn_len": 0.6,
         "ball": 1.1
       },
-      "note": "Every ball it rolls sprouts in spring."
+      "note": "Every ball it rolls sprouts in spring.",
+      "active": "day"
     },
     "wax_bee": {
       "name": "Waxwarden Bee",
@@ -3602,7 +3657,8 @@
         "insect_wings": 1.0,
         "legs": 0.8
       },
-      "note": "A Tally contract is sealed in its wax."
+      "note": "A Tally contract is sealed in its wax.",
+      "active": "day"
     },
     "shardweaver": {
       "name": "Shardweaver",
@@ -3673,7 +3729,8 @@
         "leg_r": 0.9,
         "glass_color": "#9fd0ff"
       },
-      "note": "Its web is the only map of the cracks."
+      "note": "Its web is the only map of the cracks.",
+      "active": "night"
     }
   },
   "bosses": {

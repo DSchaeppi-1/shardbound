@@ -181,6 +181,18 @@ func _apply_maturity_scale() -> void:
 
 
 ## Fur shell length (m at size 1): `fur` in creatures.json (0 / absent = bare).
+## M21: "active" in creatures.json - "day", "night" or "any" (default).
+func active_now() -> bool:
+	return Creature.awake(def, is_night())
+
+
+static func awake(d: Dictionary, night: bool) -> bool:
+	match str(d.get("active", "any")):
+		"day": return not night
+		"night": return night
+	return true
+
+
 ## Flyer body plan, or any body with wings in its shape (dragons, wyverns).
 func can_fly() -> bool:
 	var shp: Dictionary = def.get("shape", {})
@@ -574,7 +586,8 @@ func start_idle_action(force: String = "") -> bool:
 	var a := force
 	if a == "":
 		var calm: bool = str(def.get("temperament", "")) != "aggressive" or tamed
-		if is_night() and calm and randf() < 0.7:
+		var off_hours := not tamed and not active_now()      # nocturnal by day, diurnal by night
+		if off_hours and randf() < 0.85 or is_night() and calm and str(def.get("active", "any")) != "night" and randf() < 0.7:
 			a = "sleep"
 		elif str(def.get("diet", "")) == "herbivore" and randf() < 0.65:
 			a = "graze"
