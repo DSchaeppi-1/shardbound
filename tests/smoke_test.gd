@@ -1058,6 +1058,16 @@ func run(m: Node) -> void:
 	var tip: Vector3 = gill.lean_at(108.6, -112.6) * Vector3.UP
 	check(Vector2(tip.x, tip.z).normalized().dot(Vector2(-108.6, 112.6).normalized()) > 0.9999, "Rotbloom's burial rings lean at the fountain")
 	check(vil["doors"] == 30, "every door in the planned towns opens above ground, onto clear ground (%d)" % vil["doors"])
+	var rms := await _rooms_survey(p)
+	check(rms["rooms"] == 166 and rms["shops"] == 71 and rms["homes"] == 58, "every named door has a room behind it: %d shops, %d homes, %d in all" % [rms["shops"], rms["homes"], rms["rooms"]])
+	check(rms["beds"] == "", "everybody has a bed at home (short: %s)" % rms["beds"])
+	check(rms["table"] == "", "poor homes have bread and a bare table, rich ones a cloth and wine (wrong: %s)" % rms["table"])
+	check(rms["stuck"] == "", "you never step in on top of the furniture (%s)" % rms["stuck"])
+	check(rms["ms"] < 60.0, "a room is furnished in %.0f ms at worst" % rms["ms"])
+	check(rms["signs"] == 0 or rms["prompt"] == "Enter The Ninth Bell", "a sign and a prompt at the inn's door (%s)" % rms["prompt"])
+	check(rms["saved"] < 4.0, "saving indoors puts you on the doorstep (%.1f m from the door)" % rms["saved"])
+	check(rms["in"] > 0 and rms["asleep"] > 0, "at night the people who live there are in, asleep (%d of %d)" % [rms["asleep"], rms["in"]])
+	check(rms["out"], "the way out leads back to the street")
 	var vp: Dictionary = main.Village.plots()[0]
 	var vat := Vector3(vp["x"], GameData.height(vp["x"], vp["z"]) + 0.5, vp["z"])
 	check(main.Village.step_out(vat).distance_to(vat) > 4.0, "somebody saved where a house now stands wakes up at its door")
@@ -2891,6 +2901,68 @@ func _explorer_notes(p: Node3D) -> void:
 	main.hud.close_panel()
 	GameState.notes_read = kept
 	get_tree().call_group("explorer_note", "refresh")
+
+
+## Furnishes every room of every town, then walks into one inn.
+func _rooms_survey(p: Node3D) -> Dictionary:
+	var out := {"rooms": 0, "shops": 0, "homes": 0, "beds": "", "table": "", "stuck": "", "ms": 0.0, "signs": 0}
+	var I: Node3D = main.interiors
+	var was := p.global_position
+	var time: float = main.time_of_day
+	I.set_process(false)
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.4
+	capsule.height = 1.7
+	var ask := PhysicsShapeQueryParameters3D.new()
+	ask.shape = capsule
+	for gid: String in I.towns:
+		for id: String in I.towns[gid]:
+			var r: Dictionary = I.towns[gid][id]
+			var t0 := Time.get_ticks_usec()
+			I.here = r
+			I.build(r)
+			out["ms"] = maxf(out["ms"], (Time.get_ticks_usec() - t0) / 1000.0)
+			out["rooms"] += 1
+			out["shops"] += int(r["type"] == "shop")
+			var name := "%s/%s " % [gid, id]
+			if r["type"] == "home":
+				out["homes"] += 1
+				var beds: int = I.kit.seats.filter(func(s: Dictionary) -> bool: return s["act"] == "sleep").size()
+				if beds < r["live"].size():
+					out["beds"] += name
+				var s: Dictionary = I.kit.served
+				if not s.has("bread") and int(r["means"]) < 2 or s.has("cloth") != (int(r["means"]) == 2) or s.has("wine") != (int(r["means"]) == 2):
+					out["table"] += name
+			await get_tree().physics_frame
+			await get_tree().physics_frame
+			ask.transform = Transform3D(Basis.IDENTITY, I._exit.global_position + Vector3(0, 0.05, -1.5))
+			if not main.get_world_3d().direct_space_state.intersect_shape(ask, 1).is_empty():
+				out["stuck"] += name
+			I.room.free()
+			I.room = null
+	var inn: Dictionary = I.towns["azure_concord"]["inn"]
+	p.global_position = I.door_at(inn) + Vector3(inn["front"][0], 0.3, inn["front"][1]) * 1.5
+	for i in 40:
+		I._t = 0.0
+		I._process(0.0)
+	out["signs"] = I._signs.size()
+	out["prompt"] = I._door.interact_label()
+	main.time_of_day = 0.08
+	I._go_in(inn)
+	I._t = 0.0
+	I._live(0.0)
+	out["in"] = I.people.size()
+	out["asleep"] = I.people.filter(func(c: Node) -> bool: return c.get_meta("act") == "sleep").size()
+	GameState.save_game("roomtest")
+	var pp: Array = GameState.load_game("roomtest")["player_pos"]
+	DirAccess.remove_absolute(GameState.SAVE_DIR.path_join("roomtest.json"))
+	out["saved"] = Vector3(pp[0], pp[1], pp[2]).distance_to(I.door_at(inn))
+	I._go_out()
+	out["out"] = not p.in_room and not p.in_undercroft and absf(p.global_position.y - GameData.height(p.global_position.x, p.global_position.z)) < 1.5
+	main.time_of_day = time
+	p.global_position = was
+	I.set_process(true)
+	return out
 
 
 ## Loads the planned towns and tallies what stands on its plots.

@@ -2,8 +2,8 @@ extends Node3D
 ## Town life: the named residents of a town live their planned day around the
 ## player. Homes, jobs, timetables, paths and lines come from data/towns/*.json.
 ## Where somebody is depends only on the clock, so it survives saving, loading
-## and co-op. Buildings have no insides yet: people go in and out by the front
-## door, whoever keeps a shop minds its door, and yards are out in the open.
+## and co-op. People go in and out by the front door (interiors.gd seats them in
+## the room), whoever keeps a shop minds its door, and yards are in the open.
 
 const RADIUS := 85.0            # people have bodies this close to the player
 const NEW_LINE_AFTER := 60.0    # game minutes before somebody has something new to say

@@ -35,6 +35,7 @@ var builder: Node
 var combat_target: Node3D = null
 var riding: Creature = null
 var in_undercroft := false
+var in_room := false              # behind a town door (interiors.gd); also counts as underground
 var in_fluid := ""                  # "", "water" or "lava" (data/water.json)
 const WADE_SPEED := 0.55
 
