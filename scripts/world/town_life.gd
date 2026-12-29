@@ -7,10 +7,11 @@ extends Node3D
 
 const RADIUS := 85.0            # people have bodies this close to the player
 const NEW_LINE_AFTER := 60.0    # game minutes before somebody has something new to say
+const Civic := preload("res://scripts/world/civic.gd")
 const DOING := {"sleep": "Asleep at", "eat": "Eating at", "laundry": "Doing laundry at", "school": "At school in", "teach": "Teaching at",
 	"work": "Working at", "shop": "Shopping at", "play": "Playing at", "chat": "Chatting at", "visit": "Visiting", "walk": "Strolling at",
 	"sing": "Singing at", "watch": "Keeping watch at", "tend": "Tending", "cook": "Cooking at", "hunt": "Hunting at", "gather": "Gathering at",
-	"fish": "Fishing at", "train": "Training at", "read": "Reading at", "deliver": "Delivering to", "rest": "Resting at", "meet": "Meeting at"}
+	"fish": "Fishing at", "train": "Training at", "read": "Reading at", "deliver": "Delivering to", "rest": "Resting at", "quiet": "Sitting quietly in", "bench": "Taking the air in", "meet": "Meeting at"}
 
 var player: Node3D
 var main: Node
@@ -111,6 +112,10 @@ func _prepare(t: Dictionary) -> void:
 		var pl: Dictionary = t["places"][k]
 		if pl.has("door"):
 			pl["sill"] = _v2(pl["door"]) - _v2(pl["front"]) * deep
+	t["civic"] = {}
+	for q: Dictionary in Civic.plots():
+		if q["guild"] == t["guild"] and q["id"] != "hall":
+			t["civic"][q["id"]] = q
 	for p: Dictionary in t["people"]:
 		for di in p["day"].size():
 			var s: Dictionary = p["day"][di]
@@ -132,6 +137,16 @@ func _prepare(t: Dictionary) -> void:
 				if camp:
 					line.append(_v2(t["places"][b]["door"]) + _v2(t["places"][b]["front"]) * 1.6)
 				line.append(t["places"][b]["sill"])
+			if s.has("seat"):                  # up the steps, down the aisle and into the pew
+				var spot: Dictionary = Civic.seat(t["civic"][b], int(s["seat"]))
+				line.append_array(spot["way"])
+				s["spot"] = spot
+			var got: Dictionary = p["day"][di - 1].get("spot", {})
+			if not got.is_empty():
+				var back: PackedVector2Array = (got["way"] as PackedVector2Array).duplicate()
+				back.reverse()
+				back.append_array(line)
+				line = back
 			s["line"] = line
 			var m := 0.0
 			for i in range(1, line.size()):
@@ -199,11 +214,14 @@ static func _walking(t: Dictionary, before: Dictionary, s: Dictionary, p: Dictio
 	var near := minf(10.0 if t["guild"] in GameData.villages else 6.0, total * 0.5)
 	pos += (a["pos"] - line[0]) * clampf(1.0 - f * total / near, 0.0, 1.0)
 	pos += (b["pos"] - line[line.size() - 1]) * clampf(1.0 - (1.0 - f) * total / near, 0.0, 1.0)
-	return {"walk": true, "run": s.has("run"), "act": s["act"], "place": s["place"], "out": true, "pos": pos, "face": dir, "speed": float(s["m"]) / dur}
+	return {"walk": true, "run": s.has("run"), "act": s["act"], "place": s["place"], "from": s["from"], "out": true, "pos": pos, "face": dir, "speed": float(s["m"]) / dur}
 
 
 static func _staying(t: Dictionary, s: Dictionary, p: Dictionary, minute: float) -> Dictionary:
 	var pl: Dictionary = t["places"][s["place"]]
+	if s.has("spot"):
+		var way: PackedVector2Array = s["spot"]["way"]
+		return {"walk": false, "run": false, "act": s["act"], "place": s["place"], "out": true, "sit": true, "pos": way[way.size() - 1], "face": s["spot"]["face"], "speed": 0.0}
 	var r := {"walk": false, "run": false, "act": s["act"], "place": s["place"], "out": false, "pos": Vector2(pl["x"], pl["z"]), "face": Vector2.DOWN, "speed": 0.0}
 	if pl.has("door"):
 		var front := _v2(pl["front"])
@@ -268,6 +286,7 @@ func tick(dt: float) -> void:
 				c = preload("res://scripts/npc/townsperson.gd").new()
 				add_child(c)
 				c.setup(p, self)
+				c.temple = t["civic"].get("temple", {})
 				people[p["id"]] = c
 				c.rotation.y = atan2(w["face"].x, w["face"].y)
 			if show or talking == c:
@@ -279,12 +298,14 @@ func tick(dt: float) -> void:
 func _place(c: Node3D, w: Dictionary, dt: float, per_s: float) -> void:
 	if not c.out_now:
 		c.show_out(true)
+	c.sit(w.get("sit", false))
 	if c == talking:
 		# Stops and turns to the player; the rest of the day waits.
 		c.lag += dt * per_s
 		var to: Vector3 = player.global_position - c.global_position
-		c.rotation.y = lerp_angle(c.rotation.y, atan2(to.x, to.z), clampf(dt * 8.0, 0.0, 1.0))
-		c.body.animate(dt, 0.0, true)
+		if not c.sitting:
+			c.rotation.y = lerp_angle(c.rotation.y, atan2(to.x, to.z), clampf(dt * 8.0, 0.0, 1.0))
+			c.body.animate(dt, 0.0, true)
 		return
 	var hurry := 1.0
 	if c.lag > 0.0:                      # makes up the time at half as fast again
@@ -293,8 +314,13 @@ func _place(c: Node3D, w: Dictionary, dt: float, per_s: float) -> void:
 	var pos: Vector2 = w["pos"]
 	if absf(pos.x - c.position.x) + absf(pos.y - c.position.z) > 0.02:     # the ground is only looked up on the move
 		var wade := GameData.fluid_at(pos.x, pos.y)
-		c.position = Vector3(pos.x, maxf(GameData.height(pos.x, pos.y), float(wade.get("level", -INF)) - 0.6), pos.y)      # knee deep at a ford, never under
+		var y := GameData.height(pos.x, pos.y)
+		if str(w["place"]) == "temple" or str(w.get("from", "")) == "temple":
+			y = Civic.stand_y(c.temple, pos.x, pos.y)
+		c.position = Vector3(pos.x, maxf(y, float(wade.get("level", -INF)) - 0.6), pos.y)      # knee deep at a ford, never under
 	c.rotation.y = lerp_angle(c.rotation.y, atan2(w["face"].x, w["face"].y), clampf(dt * 8.0, 0.0, 1.0))
+	if c.sitting:
+		return
 	c.speed = float(w["speed"]) * per_s * hurry
 	# The run clip starts at 6 m/s; a late child should look it at 4.
 	c.body.animate(dt, 7.0 if w["run"] else c.speed, true)

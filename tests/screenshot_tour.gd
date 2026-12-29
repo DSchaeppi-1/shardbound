@@ -1446,6 +1446,8 @@ func _dry(p: Vector3) -> Vector3:
 ## Thornwild's planned town: one view of each plot named, or "village" for a chosen few.
 ## "room_<guild>-<place>": inside, from the door corner. "sign_<guild>-<place>": the street front.
 func _civic_cam(cam: Camera3D, guild: String, view: String) -> void:
+	var hour := view.get_slice("@", 1) if view.contains("@") else ""
+	view = view.get_slice("@", 0)
 	var p: Dictionary = GameData.civic[guild]["temple" if not view in ["hall", "square"] else view]
 	var o := Vector3(p["x"], main.Civic.floor_of(p), p["z"])
 	var turn := deg_to_rad(float(p["yaw"]))
@@ -1456,6 +1458,12 @@ func _civic_cam(cam: Camera3D, guild: String, view: String) -> void:
 			main.streamer.ensure_loaded(o + Vector3(x, 0, z))
 	main.player.set_physics_process(false)
 	main.player.visible = false
+	if hour != "":                           # civic_<guild>-in@18.2: with whoever sits there at that hour
+		main.time_of_day = float(hour) / 24.0
+		main.player.global_position = Vector3(p["x"], main.Civic.floor_of(p) + 6.0, p["z"])
+		for i in 80:
+			main.town_life.tick(0.13)
+		print("seated: ", main.town_life.people.values().filter(func(c: Node3D) -> bool: return c.sitting).map(func(c: Node3D) -> String: return "%s %s" % [c.name, c.position]))
 	main._update_sun()
 	var v: Array = {"out": [Vector3(10, 2.5, 25), Vector3(0, 6.0, 0)], "night": [Vector3(-9, 2.5, 25), Vector3(0, 6.0, 0)], "in": [Vector3(0.5, 3.0, 10.2), Vector3(0, 4.6, -12)],
 		"altar": [Vector3(3.0, 2.0, 1.5), Vector3(-1.0, 2.8, -14)], "back": [Vector3(-3.0, 2.2, -11.0), Vector3(1.5, 4.2, 9)], "hall": [Vector3(9, 3.0, 19), Vector3(0, 4.4, 0)], "square": [Vector3(6, 5.0, 11), Vector3(0, 0.8, 0)]}[view]
