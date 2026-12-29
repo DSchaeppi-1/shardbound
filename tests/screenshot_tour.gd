@@ -533,7 +533,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	# Art pass: side-on line-ups of the reshaped species (silhouettes read as their animal)
 	for mg in [["menagerie", ["ridgeback_saurid", "ash_rhino", "thunderhoof_bull", "quill_lion", "snare_stag", "vault_hound"]],
 			["menagerie2", ["mourning_toad", "slag_tortoise", "bell_ewe", "canopy_ram", "patchling", "tuskmaul", "mosshulk"]],
-			["menagerie3", ["thunder_strider", "barkrot_troll", "brandhorn_brute", "grove_strider", "puddle_leaper", "sporeback"]]]:
+			["menagerie3", ["thunder_strider", "barkrot_troll", "brandhorn_brute", "grove_strider", "puddle_leaper", "sporeback"]],
+			["horns", ["tuskmaul", "canopy_ram", "thunderhoof_bull", "ash_rhino", "brandhorn_brute"], 8.0]]:
 		if not only.split(",").has(mg[0]):
 			continue
 		var mc: Vector3 = Vector3(-14, 0, 112)
@@ -551,10 +552,10 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			main.spawner.add_child(mcr)
 			var msz := float(GameData.species[mid].get("size", 1.0))
 			mx += msz * 1.3
-			var mz: float = mc.z - 13.0
+			var mz: float = mc.z - (float(mg[2]) if mg.size() > 2 else 13.0)
 			mcr.global_position = Vector3(mc.x + mx, GameData.height(mc.x + mx, mz) + 0.2, mz)
 			mx += msz * 1.3
-			mcr.rotation.y = PI * 0.5      # profile to the camera
+			mcr.rotation.y = PI * 0.5 if mg.size() <= 2 else -PI * 0.22   # profile (line-ups) / three-quarter front (horns)
 			mcr.set_physics_process(false)
 			mcs.append(mcr)
 		p.visible = false

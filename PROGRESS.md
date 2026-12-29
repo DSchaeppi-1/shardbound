@@ -182,7 +182,7 @@ If a step overruns by more than 50 %, ship what works (tests green), note the re
 
 ### M21 — Bestiary 80 (owner request 2026-12-29: at least 80 creatures, each really designed)
 Design for all 50 new creatures is in `docs/BESTIARY.md` (read it first, with `docs/GUILDS.md`). One batch per session; each: the body-plan features it needs, data, `tools/bake_creature_meshes.gd`, review on `menagerie*` shots, smoke.
-- [ ] Batch 1: curved horns + tusks; spawner pools (Wilds, Glassfallen); greycoat_wolf, ridge_bear, highland_elk, bristle_boar, dire_lynx, thornback_hog
+- [ ] Batch 1: [done S37] curved horns + tusks (`horn_mesh` bezier tubes, styles sweep / curl / bull / hooks / up / tusks / nose, sized by head scale + `horn_len` / `horn_r`, ivory tips; tail clubs dropped from boar / bull / rhino; tour shot `horns`); spawner pools (Wilds, Glassfallen); greycoat_wolf, ridge_bear, highland_elk, bristle_boar, dire_lynx, thornback_hog
 - [ ] Batch 2: heath_drake, hill_wyvern, kite_lizard, jawback_croc, thorn_raptor, rodtail_monitor (quad wings, wing-arms, rib gliders)
 - [ ] Batch 3: snatchkin, boulder_troll, the_faded, hollow_walker, glass_hound, gantry_sloth (biped ears / nose, short bipeds, glass cracks)
 - [ ] Batch 4: bloomshroom, archroot, glassbloom, loam_roller, wax_bee, shardweaver (plant parts)
