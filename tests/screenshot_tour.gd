@@ -240,6 +240,59 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		print("saved summon")
 		if spc:
 			spc.queue_free()
+	# Town life: the Azure Concord's residents at three hours of their day.
+	if only.split(",").has("town_life"):
+		main.weather.force("clear")
+		main.hud.visible = false
+		for tl in [["morning", 7 * 60 + 53, Vector2(-216, -62), 2.6], ["yard", 15 * 60 + 40, Vector2(-168, -66), 0.9], ["evening", 17 * 60 + 50, Vector2(-196, -58), 2.8], ["door", 9 * 60, Vector2(-168, -88), 0.6]]:
+			var tp := Vector3(tl[2].x, 0, tl[2].y)
+			tp.y = GameData.height(tp.x, tp.z) + 1.0
+			main.streamer.ensure_loaded(tp)
+			p.global_position = tp
+			p._yaw = tl[3]
+			p._pitch = -0.15
+			p.spring.spring_length = 6.0
+			main.time_of_day = float(tl[1]) / 1440.0
+			for i in 40:
+				main.town_life.tick(0.13)
+			# Face the resident with the most company.
+			var best: Node3D = null
+			var bn := -1
+			for c in main.town_life.people.values():
+				if not c.out_now or c.global_position.distance_to(tp) > 60.0:
+					continue
+				var n := 0
+				for o in main.town_life.people.values():
+					if o.out_now and o.global_position.distance_to(c.global_position) < 9.0:
+						n += 1
+				if n > bn:
+					bn = n
+					best = c
+			if best:
+				var side := Vector3(5.0, 0, 3.5)
+				p.global_position = best.global_position + side
+				p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 0.5
+				p._yaw = atan2(side.x, side.z)
+			for i in 25:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("town_%s.png" % tl[0]))
+			print("saved town_", tl[0], " in the street ", main.town_life.people.values().filter(func(c): return c.out_now).size())
+		main.hud.visible = true
+		# Talking to the cook at her own door.
+		main.time_of_day = 8.5 * 60.0 / 1440.0
+		for i in 60:
+			main.town_life.tick(0.13)
+		var cook: Node3D = main.town_life.people.get("tilda_thwaite")
+		if cook:
+			p.global_position = cook.global_position + Vector3(2.4, 0.3, 0.6)
+			p._yaw = atan2(2.4, 0.6)
+			cook.interact(p)
+			for i in 25:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("town_talk.png"))
+			print("saved town_talk")
+			main.hud.close_panel()
+		main.time_of_day = 0.36
 	# City life: citizens along the street and a ward stone flaring its dome.
 	if only.split(",").has("citizens"):
 		var cpz := GameData.district_center(9, 280.0)

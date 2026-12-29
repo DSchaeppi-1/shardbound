@@ -42,6 +42,7 @@ var artifacts: Array = []          # guardian relics owned (boss species ids)
 var notes_read: Array = []         # explorer note ids read (data/explorer_notes.json)
 var lore_read: Array = []          # memory shard indices read (data/lore.json)
 const EXPLORE_CELL := 80.0
+var people_met: Dictionary = {}    # townsfolk: id -> [conversations had, game minute of the last new one]
 var species_seen: Array = []      # M20 bestiary: species ids met
 var hints_shown: Array = []       # M20 first-hour hints already shown
 var districts_seen: Array = []    # guild ids whose first-visit fly-over has played
@@ -413,7 +414,7 @@ func save_game(slot: String = "") -> bool:
 		"seed": GameData.world_seed,
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
-		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen,
+		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen, "people_met": people_met,
 		"time_of_day": float(get_tree().current_scene.get("time_of_day")) if get_tree().current_scene and get_tree().current_scene.get("time_of_day") != null else 0.3,
 		"day_count": int(get_tree().current_scene.get("day_count")) if get_tree().current_scene and get_tree().current_scene.get("day_count") != null else 0, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
@@ -487,6 +488,7 @@ func reset_state() -> void:
 	artifacts = []
 	lore_read = []
 	notes_read = []
+	people_met = {}
 	get_tree().call_group("explorer_note", "refresh")
 	explored = {}
 	incursions_cleared = 0
@@ -535,6 +537,7 @@ func load_game(slot: String = "") -> Dictionary:
 	districts_seen = (d.get("districts_seen", []) as Array).duplicate()
 	hints_shown = (d.get("hints_shown", []) as Array).duplicate()
 	species_seen = (d.get("species_seen", []) as Array).duplicate()
+	people_met = (d.get("people_met", {}) as Dictionary).duplicate(true)
 	explored = {}
 	for ek in d.get("explored", []):
 		explored[str(ek)] = true
