@@ -244,7 +244,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	if only.split(",").has("town_life") or only.contains("town_"):
 		main.weather.force("clear")
 		main.hud.visible = false
-		for tl in [["morning", 7 * 60 + 53, Vector2(-216, -62), 2.6], ["yard", 15 * 60 + 40, Vector2(-168, -66), 0.9], ["evening", 17 * 60 + 50, Vector2(-196, -58), 2.8], ["door", 9 * 60, Vector2(-168, -88), 0.6]] if only.split(",").has("town_life") else [["tally_shop", 10 * 60, Vector2(257, -73), 0.0], ["tally_noon", 11 * 60 + 55, Vector2(222, -40), 0.0]] if only.split(",").has("town_tally") else [["veil_shop", 10 * 60, Vector2(33, 212), 0.0], ["veil_yard", 16 * 60, Vector2(8, 214), 0.0]] if only.split(",").has("town_veilmind") else [["sky_dawn", 7 * 60 + 40, Vector2(-11, -203), 0.0], ["sky_yard", 15 * 60 + 40, Vector2(-11, -203), 0.0], ["sky_shift", 12 * 60, Vector2(5, -212), 0.0]]:
+		for tl in [["morning", 7 * 60 + 53, Vector2(-216, -62), 2.6], ["yard", 15 * 60 + 40, Vector2(-168, -66), 0.9], ["evening", 17 * 60 + 50, Vector2(-196, -58), 2.8], ["door", 9 * 60, Vector2(-168, -88), 0.6]] if only.split(",").has("town_life") else [["tally_shop", 10 * 60, Vector2(257, -73), 0.0], ["tally_noon", 11 * 60 + 55, Vector2(222, -40), 0.0]] if only.split(",").has("town_tally") else [["veil_shop", 10 * 60, Vector2(33, 212), 0.0], ["veil_yard", 16 * 60, Vector2(8, 214), 0.0]] if only.split(",").has("town_veilmind") else [["quick_shop", 9 * 60 + 40, Vector2(-196, 117), 0.0], ["quick_noon", 11 * 60 + 52, Vector2(-212, 104), 0.0]] if only.split(",").has("town_quickgene") else [["sky_dawn", 7 * 60 + 40, Vector2(-11, -203), 0.0], ["sky_yard", 15 * 60 + 40, Vector2(-11, -203), 0.0], ["sky_shift", 12 * 60, Vector2(5, -212), 0.0]]:
 			var tp := Vector3(tl[2].x, 0, tl[2].y)
 			tp.y = GameData.height(tp.x, tp.z) + 1.0
 			main.streamer.ensure_loaded(tp)
@@ -272,8 +272,10 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 				best = main.town_life.people.get("casimir_stroud")
 			elif tl[0] == "veil_shop":
 				best = main.town_life.people.get("vesper_sallow")
+			elif tl[0] == "quick_shop":
+				best = main.town_life.people.get("dorothea_gault")
 			if best:
-				var side := Vector3(3.5, 0, -5.0) if tp.z > 100.0 else Vector3(-5.0 if tp.x > 100.0 else 5.0, 0, 3.5)   # fronts face the Plaza
+				var side := Vector3(3.5, 0, -5.0) if tp.z > 150.0 else Vector3(-5.0 if tp.x > 100.0 else 5.0, 0, 3.5)   # fronts face the Plaza
 				p.global_position = best.global_position + side
 				p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 0.5
 				p._yaw = atan2(side.x, side.z)
