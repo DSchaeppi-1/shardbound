@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. seat = which pew or bench they take (civic.gd seats()).",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. envoy = the guild's envoy. seat = which pew or bench they take (civic.gd seats()).",
 	"guild": "stormroot",
 	"centre": [
 		113,
@@ -263,6 +263,11 @@
 			"name": "The highland ridges",
 			"x": 174.6,
 			"z": 240.3
+		},
+		"post": {
+			"name": "The Plaza road post",
+			"x": 88.2,
+			"z": 113.4
 		},
 		"temple": {
 			"name": "The Open Crown",
@@ -548,6 +553,20 @@
 			[
 				99.3,
 				194.9
+			]
+		],
+		"platform>post": [
+			[
+				115.8,
+				151.2
+			],
+			[
+				108.8,
+				150.6
+			],
+			[
+				88.2,
+				113.4
 			]
 		],
 		"platform>sallow": [
@@ -988,6 +1007,24 @@
 			[
 				90.5,
 				176.3
+			]
+		],
+		"spoon>post": [
+			[
+				112.9,
+				188.2
+			],
+			[
+				106.8,
+				176.7
+			],
+			[
+				98.0,
+				154.0
+			],
+			[
+				88.2,
+				113.4
 			]
 		],
 		"spoon>ridge": [
@@ -1458,6 +1495,100 @@
 		]
 	},
 	"people": [
+		{
+			"npc": 62,
+			"id": "aru_sallow",
+			"name": "Aru Sallow",
+			"job": "Storm-Singer, guild leader",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#8a3a1c",
+				"tunic": "#7a5a40",
+				"pants": "#3a3f44"
+			},
+			"home": "sallow",
+			"lines": [
+				"You'll be heard. It may take a while. There are forty before you, and one of them is Eamon.",
+				"Come down off the ridge when the storm's overhead. Third Strike hits one spot three times. The third is the one that matters.",
+				"My father counts everything twice. When I was small I thought that was how love worked. I still think so.",
+				"Elowen wrote me the best argument against my own rule. I asked her which side she was on. She's not slept. I'd rather a daughter who can't decide than one who can't doubt.",
+				"I buy a mask from her each spring. She asks if I've come far. I say yes. She says I've a kind face, and gives me a discount.",
+				"One of Maeve's infants told the Storm-Singer to wait her turn. I've never been so proud of this Assembly.",
+				"One voice, once, without a vote. That's all it says. If we'd had it on that night... Read it for me. Tell me who would misuse it. I keep thinking that it's me."
+			],
+			"day": [
+				{
+					"at": 390,
+					"act": "eat",
+					"place": "sallow"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "platform",
+					"leave": 472,
+					"from": "sallow",
+					"lane": 0
+				},
+				{
+					"at": 660,
+					"act": "meet",
+					"place": "post",
+					"leave": 631,
+					"from": "platform",
+					"lane": 0
+				},
+				{
+					"at": 840,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 811,
+					"from": "post",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "platform",
+					"leave": 934,
+					"from": "spoon",
+					"lane": 0
+				},
+				{
+					"at": 1170,
+					"act": "eat",
+					"place": "sallow",
+					"leave": 1162,
+					"from": "platform",
+					"lane": 0
+				},
+				{
+					"at": 1237,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1210,
+					"from": "sallow",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1317,
+					"act": "rest",
+					"place": "sallow",
+					"leave": 1290,
+					"from": "temple",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "sallow"
+				}
+			],
+			"envoy": true
+		},
 		{
 			"npc": 63,
 			"id": "imre_sallow",

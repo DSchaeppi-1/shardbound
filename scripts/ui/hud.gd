@@ -1298,11 +1298,42 @@ func _open_journal() -> void:
 	_fill_quests()
 
 
-func open_npc(npc: Node) -> void:
+## The guild's envoy, wherever they are; away = reading their board by the Plaza road.
+func open_npc(npc: Node, away := false) -> void:
 	_panel_mode = "npc"
 	panel.visible = true
 	_set_mouse(false)
+	_npc_away = away
+	_npc_said = {} if away or npc.town == null or npc.info.is_empty() else npc.town.next_line(npc)
 	_fill_npc(npc)
+
+
+var _npc_away := false
+var _npc_said: Dictionary = {}
+
+
+func _npc_where(npc: Node) -> void:
+	if npc.town == null or npc.info.is_empty():
+		return
+	var now: String = npc.town.describe(npc)
+	if _npc_away:
+		var l := _label("%s is not here: %s%s.\nReceives visitors here from %s.\nWork can be taken and handed in at this board." % [npc.guild["npc"], now[0].to_lower(), now.substr(1), npc.town.hours(npc.info)], 15, Color(0.95, 0.9, 0.75))
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(l)
+		return
+	panel_body.add_child(_label("%s\n%s" % [npc.info["job"], now], 14, Color(0.75, 0.8, 0.88)))
+
+
+func _npc_line() -> void:
+	if _npc_said.is_empty():
+		return
+	var l := _label("\"%s\"" % _npc_said["text"], 17, Color(0.95, 0.9, 0.75))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2(600, 0)
+	panel_body.add_child(l)
+	if int(_npc_said["left"]) > 0:
+		panel_body.add_child(_label("Has more to tell you. Come back in a while.", 13, Color(0.7, 0.7, 0.7)))
 
 
 ## A resident of a town: one line per conversation (town_life.gd picks it).
@@ -1332,9 +1363,14 @@ func _fill_npc(npc: Node) -> void:
 	var greet := _label(DialogueBridge.fallback_greeting(DialogueBridge.greeting_state(g["npc"], g)), 15, Color(0.95, 0.9, 0.75))
 	greet.autowrap_mode = TextServer.AUTOWRAP_WORD
 	greet.custom_minimum_size = Vector2(600, 0)
-	panel_body.add_child(greet)
-	if DialogueBridge.available():
-		_greet_async(greet, g)
+	_npc_where(npc)
+	if _npc_away:
+		greet.free()
+	else:
+		panel_body.add_child(greet)
+		if DialogueBridge.available():
+			_greet_async(greet, g)
+		_npc_line()
 	for key in npc.ready_quests():
 		var q := GameState.quest_def(GameState.active_quests[key]["id"])
 		var b := Button.new()

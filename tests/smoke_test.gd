@@ -2759,7 +2759,7 @@ func _town_life(p: Node3D) -> void:
 	for q: Dictionary in t["people"]:
 		by[q["id"]] = q
 		lines_ok = lines_ok and (q["lines"] as Array).size() >= 2 and not GameData.guilds.any(func(g): return g["npc"] == q["name"])
-	check(by.size() == 30 and lines_ok, "the Azure Concord has 30 named residents, each with lines of their own (%d)" % by.size())
+	check(by.size() == 31 and lines_ok, "the Azure Concord has 31 named residents, each with lines of their own (%d)" % by.size())
 	# Timetable: the headmaster is on the road at 7:26 and minds his door from 7:30.
 	var w1: Dictionary = tl.at(t, by["corwin_thwaite"], 7 * 60 + 26)
 	var w2: Dictionary = tl.at(t, by["corwin_thwaite"], 7 * 60 + 31)
@@ -2799,11 +2799,11 @@ func _town_life(p: Node3D) -> void:
 					for b: Array in close:
 						if (b[0] as Rect2).has_point(w["pos"]) and (b[2] as Vector2).distance_to(w["pos"]) > 2.0 and not (str(b[1]).ends_with("/temple") and "temple" in [w["place"], w.get("from", "")]):   # their own doorway is no wall
 							through["%s in %s" % [q["id"], b[1]]] = snappedf(i * 0.5 / 60.0, 0.1)
-	check(tl.towns.size() == 10 and total == 291 and ids.size() == total, "every town's residents are in the game, nobody twice (%d in %d towns)" % [total, tl.towns.size()])
+	check(tl.towns.size() == 10 and total == 301 and ids.size() == total, "every town's residents are in the game, nobody twice (%d in %d towns)" % [total, tl.towns.size()])
 	var hung := 0
 	for dm in get_tree().get_nodes_in_group("town_doors"):
 		hung += int(dm.get_meta("doors"))
-	check(hung == 50, "the plain towers of the Tally, Veilmind and Quickgene get front doors (%d)" % hung)
+	check(hung == 51, "the plain towers of the Tally, Veilmind and Quickgene get front doors (%d)" % hung)
 	# An hour out: everybody who sits in a temple or a square has a seat to themselves, on the floor, off the furniture.
 	var out_n := {"temple": 0, "square": 0}
 	var shared := []
@@ -2824,6 +2824,7 @@ func _town_life(p: Node3D) -> void:
 	check(out_n["temple"] >= 50 and out_n["square"] >= 40 and shared.is_empty(), "people with a free hour sit in the temples (%d) and the squares (%d), one to a seat %s" % [out_n["temple"], out_n["square"], shared])
 	check(through.is_empty(), "nobody walks through a planned house, a temple or a hall %s" % [through])
 	check(hops.is_empty() and jump < 3.2 and dash < 6.5, "residents walk their routes without jumping (fastest second %.1f m, running %.1f m) %s" % [jump, dash, hops])
+	await _envoys(p)
 	# In the street: bodies near the player, a talk, and the walk waits for it.
 	var keep: Array = [p.global_position, main.time_of_day, GameState.people_met.duplicate(true)]
 	GameState.people_met = {}
@@ -2867,6 +2868,60 @@ func _town_life(p: Node3D) -> void:
 	main.streamer.ensure_loaded(keep[0])
 
 
+## The ten envoys keep their hours by the Plaza road, and can be found the rest of the day.
+func _envoys(p: Node3D) -> void:
+	var tl: Node3D = main.town_life
+	var keep: Array = [p.global_position, main.time_of_day, GameState.people_met.duplicate(true)]
+	var named := 0
+	var posts := 0
+	var asleep := 0
+	var tracked := 0
+	for n: Node3D in main.npcs:
+		var t: Dictionary = tl.towns.filter(func(q: Dictionary) -> bool: return q["guild"] == n.guild["id"])[0]
+		named += int(n.info.has("envoy") and tl.envoy_of(n.info) == n and n.body != null)
+		for d: Dictionary in n.info["day"]:
+			if d["place"] == "post":
+				main.time_of_day = (float(d["at"]) + 20.0) / 1440.0
+		for i in 45:
+			tl.tick(0.1)
+		var home := Vector2(n.post.global_position.x, n.post.global_position.z)
+		posts += int(n.receiving and n.out_now and Vector2(n.position.x, n.position.z).distance_to(home) < 0.3 and n.post.interact_label() == "" and n.interact_label() != "" and not n.post.marker.visible)
+		main.time_of_day = 23.75 / 24.0
+		for i in 45:
+			tl.tick(0.1)
+		var w: Dictionary = tl.at(t, n.info, tl.clock())
+		asleep += int(w["act"] == "sleep" and not n.out_now and n.interact_label() == "" and n.post.interact_label() != "" and n.post.marker.visible)
+		tracked += int(Vector2(n.position.x, n.position.z).distance_to(w["pos"]) < 0.5)
+	check(named == 10 and posts == 10, "ten envoys receive by the Plaza road at their hours (%d of %d)" % [posts, named])
+	check(asleep == 10 and tracked == 10, "at a quarter to midnight they sleep at home, the board speaks for them and the compass finds their door (%d, %d)" % [asleep, tracked])
+	# The board: where they are, and work all the same.
+	var o: Node3D = main.npcs[0]
+	o.post.interact(p)
+	var said := ""
+	for l in main.hud.panel_body.find_children("*", "Label", true, false):
+		said += l.text + "\n"
+	var buttons: int = main.hud.panel_body.find_children("*", "Button", true, false).size()
+	check(said.contains("asleep at home, Magistrate's house") and said.contains("13:30 to 15:39") and (buttons > 0 or GameState.available_quests("azure_concord").is_empty()), "the board tells where the envoy is and hands out work (%d)" % buttons)
+	main.hud.close_panel()
+	# In her own room: the same envoy, dressed the same, with the same quests.
+	var I: Node3D = main.interiors
+	I._go_in(I.towns["azure_concord"]["magist"])
+	I._t = 0.0
+	I._live(0.0)
+	var her: Array = I.people.filter(func(c: Node3D) -> bool: return c.envoy == o)
+	GameState.people_met = {}
+	if her.size() == 1:
+		her[0].interact(p)
+	check(her.size() == 1 and her[0].interact_label() == "Talk to Magistrate Oriel" and int(her[0].body.outfit_parts) == int(o.body.outfit_parts) and main.hud.panel.visible and int(GameState.people_met.get("oriel_thwaite", [0])[0]) == 1, "an envoy at home is the envoy still")
+	main.hud.close_panel()
+	I._go_out()
+	tl.talking = null
+	GameState.people_met = keep[2]
+	main.time_of_day = keep[1]
+	p.global_position = keep[0]
+	main.streamer.ensure_loaded(keep[0])
+
+
 func _explorer_notes(p: Node3D) -> void:
 	var all: Array = GameData.notes_cfg.get("notes", [])
 	var ids := {}
@@ -2888,7 +2943,7 @@ func _explorer_notes(p: Node3D) -> void:
 		elif not EN._dry(at): why = "in water"
 		elif GameData.arena_at(at.x, at.z, 8.0) >= 0: why = "in an arena"
 		elif EN._slope(at) > 0.6: why = "too steep"
-		for o in main.ruins + main.ley_springs + main.npcs + main.altars:
+		for o in main.ruins + main.ley_springs + get_tree().get_nodes_in_group("envoy_post") + main.altars:
 			if (o as Node3D).global_position.distance_to(at) < 25.0: why = "on top of another site"
 		if why != "":
 			bad.append("%s: %s" % [all[i]["id"], why])

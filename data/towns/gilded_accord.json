@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. seat = which pew or bench they take (civic.gd seats()).",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. envoy = the guild's envoy. seat = which pew or bench they take (civic.gd seats()).",
 	"guild": "gilded_accord",
 	"centre": [
 		204,
@@ -237,6 +237,11 @@
 			"x": 291.4,
 			"z": -104.7
 		},
+		"post": {
+			"name": "The Plaza road post",
+			"x": 142.7,
+			"z": -58.4
+		},
 		"temple": {
 			"name": "The Hall of Kept Promises",
 			"x": 188.0,
@@ -425,6 +430,20 @@
 				-76.0
 			]
 		],
+		"clause>post": [
+			[
+				240.0,
+				-76.0
+			],
+			[
+				144.0,
+				-48.0
+			],
+			[
+				142.7,
+				-58.4
+			]
+		],
 		"clause>sums": [
 			[
 				240.0,
@@ -609,6 +628,24 @@
 				-52.0
 			]
 		],
+		"comb>clause": [
+			[
+				220.0,
+				-32.0
+			],
+			[
+				220.0,
+				-36.0
+			],
+			[
+				234.0,
+				-42.0
+			],
+			[
+				240.0,
+				-76.0
+			]
+		],
 		"comb>market": [
 			[
 				220.0,
@@ -639,6 +676,16 @@
 			[
 				236.0,
 				-12.0
+			]
+		],
+		"comb>post": [
+			[
+				220.0,
+				-32.0
+			],
+			[
+				142.7,
+				-58.4
 			]
 		],
 		"comb>seal": [
@@ -1337,6 +1384,83 @@
 		]
 	},
 	"people": [
+		{
+			"npc": 42,
+			"id": "dremm_oakes",
+			"name": "Dremm Oakes",
+			"job": "Comptroller, guild leader (title in the game today: Cardinal)",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9b8a0",
+				"hair": "#9a9a9a",
+				"tunic": "#c9a55a",
+				"pants": "#23222a"
+			},
+			"home": "oakes",
+			"lines": [
+				"I don't want your coin. I want your word. It's worth more, and it's harder to spend.",
+				"Store what you can't carry. A chest at your base costs you a few minutes. Losing it all in a ditch costs you a day.",
+				"My uncle Bram taught me to add. He would give me a sweet for each right answer. I have excellent figures and terrible teeth.",
+				"My granddaughter Cordelia had the entire comb in debt to her for biscuits. I paid nine. She held out her hand for the tenth, and I had to go and sit down.",
+				"Daisy keeps our father's 'recipe'. She thinks I don't know what it is. I have been waiting eighteen years for her to ask me to look at it with her.",
+				"Adela teaches from the book that I cut a page out of. I was top of the class. I solved it, you see. I wasn't supposed to be able to solve it.",
+				"I have the number. I wrote it once and burned the page. If I say it aloud, nine guilds are bankrupt by supper. Sit down. I'd like to say it to someone."
+			],
+			"day": [
+				{
+					"at": 390,
+					"act": "eat",
+					"place": "oakes"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "comb",
+					"leave": 470,
+					"from": "oakes",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "clause",
+					"leave": 701,
+					"from": "comb",
+					"lane": 0
+				},
+				{
+					"at": 810,
+					"act": "meet",
+					"place": "post",
+					"leave": 773,
+					"from": "clause",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "comb",
+					"leave": 932,
+					"from": "post",
+					"lane": -1.2
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "oakes",
+					"leave": 1190,
+					"from": "comb",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "oakes"
+				}
+			],
+			"envoy": true
+		},
 		{
 			"npc": 43,
 			"id": "bram_oakes",

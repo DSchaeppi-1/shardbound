@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. seat = which pew or bench they take (civic.gd seats()).",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. envoy = the guild's envoy. seat = which pew or bench they take (civic.gd seats()).",
 	"guild": "azure_concord",
 	"centre": [
 		-204,
@@ -188,6 +188,19 @@
 				0
 			]
 		},
+		"magist": {
+			"name": "Magistrate's house",
+			"x": -203.0,
+			"z": -11.0,
+			"door": [
+				-196.15,
+				-11.0
+			],
+			"front": [
+				1,
+				0
+			]
+		},
 		"rooms": {
 			"name": "Clerks' Rooms",
 			"x": -223.0,
@@ -215,6 +228,11 @@
 			"name": "Heron Heath",
 			"x": -294.8,
 			"z": -95.8
+		},
+		"post": {
+			"name": "The Plaza road post",
+			"x": -142.7,
+			"z": -42.0
 		},
 		"temple": {
 			"name": "The House of the Level",
@@ -442,6 +460,34 @@
 			[
 				-196.0,
 				-76.0
+			]
+		],
+		"court>magist": [
+			[
+				-198.0,
+				-30.0
+			],
+			[
+				-194.0,
+				-14.0
+			],
+			[
+				-194.0,
+				-12.0
+			]
+		],
+		"court>post": [
+			[
+				-198.0,
+				-30.0
+			],
+			[
+				-184.0,
+				-40.0
+			],
+			[
+				-142.7,
+				-42.0
 			]
 		],
 		"court>rooms": [
@@ -804,6 +850,16 @@
 			[
 				-204.0,
 				-52.0
+			]
+		],
+		"inn>magist": [
+			[
+				-196.0,
+				-76.0
+			],
+			[
+				-194.0,
+				-12.0
 			]
 		],
 		"inn>measure": [
@@ -1442,6 +1498,101 @@
 		]
 	},
 	"people": [
+		{
+			"npc": 1,
+			"id": "oriel_thwaite",
+			"name": "Oriel Thwaite",
+			"job": "Magistrate, guild leader",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#4a2218",
+				"tunic": "#c9ced6",
+				"pants": "#3a3f4a"
+			},
+			"home": "magist",
+			"lines": [
+				"State your name, your weight and your purpose. In that order. No, I am not joking, but I am told I look as if I might be.",
+				"A ward stone is only a promise while it holds charge. Feed it your mana before dusk, not after the raid.",
+				"My mother kept accounts in knots. I was nine before I learned other families wrote theirs down.",
+				"Jem carries my breakfast. I sentenced that boy to one hot meal, and I have never yet found the clause that ends it.",
+				"You have been to the Tally. Did my cousin Dremm ask after me? We correspond. It is mostly footnotes.",
+				"My daughter Wren believes that I don't know she rewrites the notes. Osric has never in his life thought of me while looking at a roof. I kept that one.",
+				"Agatha puts out ten cushions. In thirty years she's never miscounted anything else.",
+				"I was taught that an empty chair needs no lawyer. Lately I wonder who told the teacher. Would you carry something for me, quietly?"
+			],
+			"day": [
+				{
+					"at": 450,
+					"act": "eat",
+					"place": "inn",
+					"leave": 427,
+					"from": "magist",
+					"lane": -0.4
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "court",
+					"leave": 524,
+					"from": "inn",
+					"lane": -0.4
+				},
+				{
+					"at": 750,
+					"act": "eat",
+					"place": "court"
+				},
+				{
+					"at": 810,
+					"act": "meet",
+					"place": "post",
+					"leave": 789,
+					"from": "court",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "court",
+					"leave": 939,
+					"from": "post",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "magist",
+					"leave": 1134,
+					"from": "court",
+					"lane": -0.4
+				},
+				{
+					"at": 1230,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1180,
+					"from": "magist",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1317,
+					"act": "rest",
+					"place": "magist",
+					"leave": 1267,
+					"from": "temple",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "magist"
+				}
+			],
+			"envoy": true
+		},
 		{
 			"npc": 2,
 			"id": "ansel_thwaite",

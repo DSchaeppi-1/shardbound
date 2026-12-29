@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. seat = which pew or bench they take (civic.gd seats()).",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. envoy = the guild's envoy. seat = which pew or bench they take (civic.gd seats()).",
 	"guild": "cinderhorde",
 	"centre": [
 		157,
@@ -230,6 +230,11 @@
 			"name": "The ash flats",
 			"x": 256.8,
 			"z": 83.4
+		},
+		"post": {
+			"name": "The Plaza road post",
+			"x": 130.7,
+			"z": 38.4
 		},
 		"temple": {
 			"name": "The Low Note",
@@ -533,6 +538,20 @@
 				69.7
 			]
 		],
+		"drum>kitchen": [
+			[
+				179.9,
+				80.5
+			],
+			[
+				151.2,
+				59.6
+			],
+			[
+				144.2,
+				59.0
+			]
+		],
 		"drum>ridgehut": [
 			[
 				179.9,
@@ -793,6 +812,16 @@
 			[
 				130.0,
 				56.0
+			]
+		],
+		"kitchen>post": [
+			[
+				144.2,
+				59.0
+			],
+			[
+				130.7,
+				38.4
 			]
 		],
 		"kitchen>stone": [
@@ -1433,6 +1462,117 @@
 		]
 	},
 	"people": [
+		{
+			"npc": 52,
+			"id": "kesh_coll",
+			"name": "Kesh Coll",
+			"job": "Warlord, guild leader",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8a5b40",
+				"hair": "#2c2c3a",
+				"tunic": "#8a5a3a",
+				"pants": "#2e2624"
+			},
+			"home": "drum",
+			"lines": [
+				"Quietly! ...No. Quieter than that. Look at the mountain.",
+				"Lava doesn't care how brave you are. Go round. When a big beast winds up, there's a glint first. That's when you roll.",
+				"My father died of smoke when I was small. I remember his hands on the drum better than I remember his face.",
+				"Gale sits on that tortoise all afternoon. I've told them one thing that I shouldn't have. I believe they've been told by others as well. We're a loud family. We ought to be better at speaking.",
+				"Is Sorrel well? I ask for my mother. She doesn't know that I'm asking. Is she singing?",
+				"Liv mends my wrap and never asks. Last time she'd sewn a second layer in, under the jaw. It fits a hand exactly.",
+				"Listen. There, on the last note, it cracks. A year, perhaps. I haven't told Marta. The mountain noticed before I did."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "sing",
+					"place": "vent",
+					"leave": 345,
+					"from": "drum",
+					"lane": 0
+				},
+				{
+					"at": 477,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 452,
+					"from": "vent",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 527,
+					"act": "sing",
+					"place": "vent",
+					"leave": 502,
+					"from": "temple",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 530,
+					"from": "vent",
+					"lane": 0
+				},
+				{
+					"at": 600,
+					"act": "meet",
+					"place": "post",
+					"leave": 595,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "kitchen",
+					"leave": 775,
+					"from": "post",
+					"lane": 0
+				},
+				{
+					"at": 870,
+					"act": "work",
+					"place": "drum",
+					"leave": 855,
+					"from": "kitchen",
+					"lane": 0
+				},
+				{
+					"at": 1110,
+					"act": "eat",
+					"place": "drum"
+				},
+				{
+					"at": 1195,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1158,
+					"from": "drum",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1257,
+					"act": "rest",
+					"place": "drum",
+					"leave": 1220,
+					"from": "temple",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "drum"
+				}
+			],
+			"envoy": true
+		},
 		{
 			"npc": 53,
 			"id": "yeva_coll",

@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. seat = which pew or bench they take (civic.gd seats()).",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. envoy = the guild's envoy. seat = which pew or bench they take (civic.gd seats()).",
 	"guild": "skyforge",
 	"centre": [
 		0,
@@ -250,6 +250,11 @@
 			"x": 0.0,
 			"z": -320.0
 		},
+		"post": {
+			"name": "The Plaza road post",
+			"x": 0.0,
+			"z": -150.0
+		},
 		"temple": {
 			"name": "The Counterpoise",
 			"x": 52.0,
@@ -444,6 +449,16 @@
 			[
 				-12.0,
 				-174.0
+			]
+		],
+		"canteen>post": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				0.0,
+				-150.0
 			]
 		],
 		"canteen>ridge": [
@@ -1006,6 +1021,24 @@
 				-196.0
 			]
 		],
+		"switch>post": [
+			[
+				32.0,
+				-194.0
+			],
+			[
+				20.0,
+				-172.0
+			],
+			[
+				6.0,
+				-166.0
+			],
+			[
+				0.0,
+				-150.0
+			]
+		],
 		"switch>riveters": [
 			[
 				32.0,
@@ -1560,6 +1593,89 @@
 		]
 	},
 	"people": [
+		{
+			"npc": 22,
+			"id": "vell_tolliver",
+			"name": "Vell Tolliver",
+			"job": "Artificer, guild leader",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#4a2218",
+				"tunic": "#8a5534",
+				"pants": "#2b3f4c"
+			},
+			"home": "door",
+			"lines": [
+				"Don't touch that. Don't touch that either. Fine, hold this.",
+				"Two metal ore and one piece of wood in a forge make an ingot. Ore is only rock until somebody takes responsibility for it.",
+				"I was born up there, cab six. They finished the lift first. Mum says I came out holding a spanner. I didn't. It was a bolt.",
+				"Jilly's ninety-two. I signed. It was the easiest thing I've ever put my name to, and it's the only one that asks me how I slept.",
+				"Did Brannoc say anything besides 'busy'? ...He did? Say it again. Slowly. The bearing. Of course it's the bearing.",
+				"Albrecht hums number four from three till four. He's half a tone flat. I've never told him. It's a very good hour.",
+				"Four holes, evenly spaced. Somebody designed a stop, and somebody else decided we wouldn't need it. I would like it not to have been my mother."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "switch",
+					"leave": 353,
+					"from": "door",
+					"lane": 0
+				},
+				{
+					"at": 570,
+					"act": "meet",
+					"place": "post",
+					"leave": 550,
+					"from": "switch",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 695,
+					"from": "post",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "switch",
+					"leave": 761,
+					"from": "canteen",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "door",
+					"leave": 1133,
+					"from": "switch",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "work",
+					"place": "switch",
+					"leave": 1253,
+					"from": "door",
+					"lane": 0
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "door",
+					"leave": 1373,
+					"from": "switch",
+					"lane": 0
+				}
+			],
+			"envoy": true
+		},
 		{
 			"npc": 23,
 			"id": "nan_tolliver",

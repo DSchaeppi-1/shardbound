@@ -33,6 +33,23 @@ func _ready() -> void:
 			_prepare(d)
 			if d.has("doors"):
 				_hang_doors(d)
+	for n: Node3D in main.npcs:
+		var who := {}
+		for t in towns:
+			if t["guild"] == n.guild["id"]:
+				who = (t["people"] as Array).filter(func(p: Dictionary) -> bool: return p.has("envoy"))[0]
+				n.temple = t["civic"].get("temple", {})
+				var spot := _v2([t["places"]["post"]["x"], t["places"]["post"]["z"]])
+				n.post.global_position = Vector3(spot.x, GameData.height(spot.x, spot.y), spot.y)
+				n.post.settle()
+		n.embody(who, self)
+
+
+func envoy_of(p: Dictionary) -> Node3D:
+	for n: Node3D in main.npcs:
+		if n.info == p:
+			return n
+	return null
 
 
 ## Front doors for a guild whose towers are still plain boxes: a panel in a
@@ -232,6 +249,9 @@ static func _staying(t: Dictionary, s: Dictionary, p: Dictionary, minute: float)
 			r["pos"] = _v2(pl["door"]) + front * 1.0 + front.orthogonal() * 1.5 * float(p.get("side", 1))
 		return r
 	r["out"] = str(s["act"]) != "sleep"
+	if p.has("envoy") and str(s["place"]) == "post":        # beside the banner, looking toward the Plaza
+		r["face"] = -(r["pos"] as Vector2).normalized()
+		return r
 	var n := float(p["npc"])
 	var a := n * 2.4
 	var off: float = pl.get("ring", 1.6)      # what stands in the middle of the yard is walked round
@@ -268,6 +288,9 @@ func tick(dt: float) -> void:
 	for t in towns:
 		var near := not under and here.distance_to(_v2(t["centre"])) < RADIUS + 110.0
 		for p: Dictionary in t["people"]:
+			if p.has("envoy"):
+				_envoy(t, p, here, under, dt, per_s)
+				continue
 			var c: Node3D = people.get(p["id"])
 			if not near:
 				if c:
@@ -293,6 +316,42 @@ func tick(dt: float) -> void:
 				_place(c, w, dt, per_s)
 			elif c.out_now:
 				c.show_out(false)
+
+
+## The envoy always exists, near or far: the compass and the map point at them.
+func _envoy(t: Dictionary, p: Dictionary, here: Vector2, under: bool, dt: float, per_s: float) -> void:
+	var c := envoy_of(p)
+	if c == null:
+		return
+	var close: bool = not under and here.distance_to(Vector2(c.position.x, c.position.z)) < RADIUS + 25.0
+	if c != talking and not (close and c.out_now) and _n > 1 and (_n + int(p["npc"])) % (6 if close else 40) != 0:
+		return
+	var w := at(t, p, clock() - c.lag)
+	var receiving: bool = w["place"] == "post" and not w["walk"]
+	if receiving != c.receiving:
+		c.receiving = receiving
+		c.refresh()
+	if w["out"] or c == talking:
+		_place(c, w, dt, per_s)
+		return
+	c.lag = 0.0
+	var pos: Vector2 = w["pos"]
+	if c.out_now or absf(pos.x - c.position.x) + absf(pos.y - c.position.z) > 0.02:
+		c.sit(false)
+		c.show_out(false)
+		c.position = Vector3(pos.x, GameData.height(pos.x, pos.y), pos.y)
+
+
+## When an envoy next receives at the post: "10:00 to 12:40".
+func hours(p: Dictionary) -> String:
+	var day: Array = p["day"]
+	for i in day.size():
+		if day[i]["place"] == "post":
+			var nx: Dictionary = day[(i + 1) % day.size()]
+			var a := int(day[i]["at"])
+			var b := int(nx.get("leave", nx["at"]))
+			return "%d:%02d to %d:%02d" % [a / 60, a % 60, b / 60, b % 60]
+	return ""
 
 
 func _place(c: Node3D, w: Dictionary, dt: float, per_s: float) -> void:
@@ -334,8 +393,14 @@ func describe(c: Node3D) -> String:
 			t = u
 	var w := at(t, c.info, clock() - c.lag)
 	var pn := str(t["places"][w["place"]]["name"])
+	if w["walk"] and w["place"] == "post" and c.info.has("envoy"):
+		return "On the way to the Plaza road"
 	if w["walk"]:
 		return ("Running late for %s" if w["run"] else "On the way to %s") % pn
+	if w["place"] == "post" and c.info.has("envoy"):
+		return "Receiving visitors by the Plaza road"
+	if w["act"] == "sleep" and c.info["home"] == w["place"]:
+		return "Asleep at home, %s" % pn
 	return "%s %s" % [DOING.get(w["act"], "At"), pn]
 
 
