@@ -2274,6 +2274,18 @@ func run(m: Node) -> void:
 	check(b4_b.can_fly() and b4_b.body.wings.size() == 2 and b4_s.body.legs.size() == 8 and b4_g.body.extras_built.has("flower_head") and b4_g.body.extras_built.has("root_feet"), "bees fly on insect wings; the Shardweaver walks on eight legs; Glassbloom is a flower on roots")
 	for b4_x in [b4_b, b4_s, b4_g]:
 		b4_x.free()
+	# M21 batch 5: elementals and drifters
+	var b5_g := Creature.new()
+	b5_g.setup("shard_golem", 3)
+	var b5_r := Creature.new()
+	b5_r.setup("rainwalker", 3)
+	var b5_y := Creature.new()
+	b5_y.setup("yolkling", 3)
+	var b5_e := Creature.new()
+	b5_e.setup("sky_eel", 3)
+	check(b5_g.body.orbit != null and b5_g.body.orbit.get_child_count() == 12 and b5_r.body._mat.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA and b5_y.body.body_type == "blob" and b5_y.body.legs.is_empty() and b5_e.can_fly(), "elementals: orbiting glass shards, a see-through rain body; the Yolkling is a legless blob; Sky Eels float")
+	for b5_x in [b5_g, b5_r, b5_y, b5_e]:
+		b5_x.free()
 	check(hn_n == 2 and hn_mesh.get_faces().size() > 300, "curved horn / tusk meshes on the head (tuskmaul: %d tusks)" % hn_n)
 	hn.free()
 	check(sm_ok and sm_hidden, "creatures wear one smooth skinned surface (baked per species) that follows the animated body")

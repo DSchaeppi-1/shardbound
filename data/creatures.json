@@ -3731,6 +3731,419 @@
       },
       "note": "Its web is the only map of the cracks.",
       "active": "night"
+    },
+    "shard_golem": {
+      "name": "Shard Golem",
+      "body": "biped",
+      "size": 2.8,
+      "active": "night",
+      "skin": {
+        "pattern": "cracks",
+        "base": [
+          0.32,
+          0.34,
+          0.4
+        ],
+        "marking": [
+          0.2,
+          0.22,
+          0.28
+        ],
+        "coverage": 0.45,
+        "glow": [
+          0.45,
+          0.7,
+          1.0
+        ],
+        "glow_energy": 1.5,
+        "accent": [
+          0.3,
+          0.33,
+          0.4
+        ]
+      },
+      "color": [
+        0.32,
+        0.34,
+        0.4
+      ],
+      "accent": [
+        0.3,
+        0.33,
+        0.4
+      ],
+      "hp": 1200,
+      "damage": 55,
+      "speed": 4.5,
+      "torpor": 900,
+      "temperament": "territorial",
+      "diet": "herbivore",
+      "favorite_food": "aether_shard",
+      "rideable": false,
+      "carry": 200,
+      "harvest": {
+        "stone": 12,
+        "aether_shard": 3,
+        "glowdust": 4
+      },
+      "extras": [
+        "glass_core",
+        "stone_plates",
+        "orbit_shards"
+      ],
+      "shape": {
+        "_reads": "earth / glass elemental",
+        "pitch": 0.4,
+        "girth": 1.3,
+        "chest": 1.4,
+        "head": 0.7,
+        "snout": 0.0,
+        "eyes": 0.9,
+        "tail": 0.0,
+        "leg_r": 1.7,
+        "legs": 0.8,
+        "arm_r": 2.0,
+        "arm_len": 1.5,
+        "hands": 1.2,
+        "orbit": 12,
+        "orbit_r": 1.3,
+        "glass_color": "#8fc8ff"
+      },
+      "note": "It is trying to put itself back into the shape of the sky."
+    },
+    "cinderling": {
+      "name": "Cinderling",
+      "body": "biped",
+      "size": 0.9,
+      "active": "night",
+      "skin": {
+        "pattern": "cracks",
+        "base": [
+          0.15,
+          0.08,
+          0.05
+        ],
+        "marking": [
+          0.08,
+          0.05,
+          0.04
+        ],
+        "coverage": 0.6,
+        "glow": [
+          1.0,
+          0.55,
+          0.15
+        ],
+        "glow_energy": 3.0,
+        "accent": [
+          1.0,
+          0.6,
+          0.2
+        ]
+      },
+      "color": [
+        0.15,
+        0.08,
+        0.05
+      ],
+      "accent": [
+        1.0,
+        0.6,
+        0.2
+      ],
+      "hp": 120,
+      "damage": 18,
+      "speed": 8.0,
+      "torpor": 100,
+      "temperament": "aggressive",
+      "diet": "carnivore",
+      "favorite_food": "aether_shard",
+      "rideable": false,
+      "carry": 20,
+      "harvest": {
+        "ember_scale": 2,
+        "glowdust": 2,
+        "aether_shard": 1
+      },
+      "extras": [
+        "orbit_flames"
+      ],
+      "hit_fx": "fire",
+      "shape": {
+        "_reads": "fire elemental",
+        "pitch": 0.45,
+        "girth": 0.75,
+        "head": 1.25,
+        "snout": 0.0,
+        "eyes": 1.2,
+        "tail": 0.0,
+        "leg_r": 0.8,
+        "legs": 0.55,
+        "arm_r": 0.8,
+        "arm_len": 0.9,
+        "orbit": 9,
+        "orbit_r": 0.7,
+        "glass_color": "#ffb060"
+      },
+      "note": "It cries glass when it sleeps."
+    },
+    "rainwalker": {
+      "name": "Rainwalker",
+      "body": "biped",
+      "size": 2.4,
+      "active": "any",
+      "skin": {
+        "pattern": "veins",
+        "base": [
+          0.5,
+          0.62,
+          0.75
+        ],
+        "marking": [
+          0.75,
+          0.85,
+          0.95
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.7,
+          0.82,
+          0.95
+        ]
+      },
+      "color": [
+        0.5,
+        0.62,
+        0.75
+      ],
+      "accent": [
+        0.7,
+        0.82,
+        0.95
+      ],
+      "hp": 480,
+      "damage": 20,
+      "speed": 4.0,
+      "torpor": 400,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "aether_shard",
+      "rideable": false,
+      "carry": 60,
+      "harvest": {
+        "aether_shard": 2,
+        "glowdust": 2
+      },
+      "extras": [
+        "orbit_drops"
+      ],
+      "shape": {
+        "_reads": "water elemental",
+        "pitch": 0.2,
+        "girth": 0.8,
+        "head": 0.85,
+        "snout": 0.0,
+        "eyes": 0.7,
+        "tail": 0.0,
+        "leg_r": 1.0,
+        "legs": 1.15,
+        "arm_r": 1.0,
+        "arm_len": 1.5,
+        "translucent": 0.45,
+        "orbit": 24,
+        "orbit_r": 0.75,
+        "orbit_h": 1.6
+      },
+      "note": "Where it walked, the grass is greener the next day."
+    },
+    "galeling": {
+      "name": "Galeling",
+      "body": "biped",
+      "size": 1.0,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.85,
+          0.82,
+          0.72
+        ],
+        "marking": [
+          0.6,
+          0.52,
+          0.4
+        ],
+        "coverage": 0.3,
+        "accent": [
+          0.95,
+          0.95,
+          0.85
+        ]
+      },
+      "color": [
+        0.85,
+        0.82,
+        0.72
+      ],
+      "accent": [
+        0.95,
+        0.95,
+        0.85
+      ],
+      "hp": 100,
+      "damage": 10,
+      "speed": 10.0,
+      "torpor": 90,
+      "temperament": "skittish",
+      "diet": "herbivore",
+      "favorite_food": "aether_shard",
+      "rideable": false,
+      "carry": 20,
+      "harvest": {
+        "aether_shard": 1,
+        "fiber": 3
+      },
+      "extras": [
+        "orbit_leaves"
+      ],
+      "shape": {
+        "_reads": "air elemental",
+        "pitch": 0.3,
+        "girth": 0.55,
+        "head": 1.1,
+        "snout": 0.0,
+        "eyes": 1.3,
+        "tail": 0.6,
+        "leg_r": 0.5,
+        "legs": 0.45,
+        "arm_r": 0.6,
+        "arm_len": 0.8,
+        "translucent": 0.65,
+        "hover": 1.0,
+        "orbit": 22,
+        "orbit_r": 0.9,
+        "orbit_h": 1.3
+      },
+      "note": "You hear it first: like a breath held too long."
+    },
+    "sky_eel": {
+      "name": "Sky Eel",
+      "body": "serpent",
+      "size": 2.2,
+      "active": "night",
+      "skin": {
+        "pattern": "veins",
+        "base": [
+          0.12,
+          0.16,
+          0.32
+        ],
+        "marking": [
+          0.3,
+          0.5,
+          0.9
+        ],
+        "coverage": 0.35,
+        "glow": [
+          0.5,
+          0.75,
+          1.0
+        ],
+        "glow_energy": 1.4,
+        "accent": [
+          0.4,
+          0.6,
+          1.0
+        ]
+      },
+      "color": [
+        0.12,
+        0.16,
+        0.32
+      ],
+      "accent": [
+        0.4,
+        0.6,
+        1.0
+      ],
+      "hp": 360,
+      "damage": 16,
+      "speed": 7.0,
+      "torpor": 300,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "aether_shard",
+      "rideable": false,
+      "carry": 60,
+      "harvest": {
+        "hide": 4,
+        "glowdust": 3,
+        "aether_shard": 1
+      },
+      "extras": [
+        "glass_plates"
+      ],
+      "shape": {
+        "_reads": "flying serpent",
+        "hover": 1.0,
+        "glass_color": "#7fb4ff"
+      },
+      "note": "It fell with the sky and has been trying to swim back up."
+    },
+    "yolkling": {
+      "name": "Yolkling",
+      "body": "blob",
+      "size": 0.6,
+      "active": "day",
+      "skin": {
+        "pattern": "mottled",
+        "base": [
+          0.95,
+          0.75,
+          0.4
+        ],
+        "marking": [
+          1.0,
+          0.85,
+          0.55
+        ],
+        "coverage": 0.2,
+        "accent": [
+          1.0,
+          0.72,
+          0.2
+        ]
+      },
+      "color": [
+        0.95,
+        0.75,
+        0.4
+      ],
+      "accent": [
+        1.0,
+        0.72,
+        0.2
+      ],
+      "hp": 60,
+      "damage": 4,
+      "speed": 5.0,
+      "torpor": 60,
+      "temperament": "passive",
+      "diet": "herbivore",
+      "favorite_food": "berries",
+      "rideable": false,
+      "carry": 30,
+      "harvest": {
+        "nectar": 2,
+        "glowdust": 1
+      },
+      "extras": [],
+      "shape": {
+        "_reads": "slime",
+        "girth": 1.0,
+        "translucent": 0.35
+      },
+      "note": "It is happiest in a warm hand."
     }
   },
   "bosses": {
@@ -4625,7 +5038,9 @@
         "heath_drake",
         "hill_wyvern",
         "snatchkin",
-        "boulder_troll"
+        "boulder_troll",
+        "rainwalker",
+        "galeling"
       ]
     },
     "glassfallen": {
@@ -4636,7 +5051,10 @@
         "hollow_walker",
         "glass_hound",
         "glassbloom",
-        "shardweaver"
+        "shardweaver",
+        "shard_golem",
+        "cinderling",
+        "sky_eel"
       ]
     }
   }

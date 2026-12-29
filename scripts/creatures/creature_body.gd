@@ -61,6 +61,7 @@ func setup(kind: String, color: Color, accent: Color, size: float) -> void:
 		"flyer": _build_flyer()
 		"insect": _build_insect()
 		"serpent": _build_serpent()
+		"blob": _build_blob()
 		_: _build_quad()
 	if _leg_lift != 0.0:   # longer legs lift the body, shorter ones lower it (feet stay on the ground)
 		# Longer legs: lift everything that isn't a leg so the feet stay on the ground.
@@ -68,6 +69,16 @@ func setup(kind: String, color: Color, accent: Color, size: float) -> void:
 			if ch is Node3D and not legs.has(ch):
 				(ch as Node3D).position.y += _leg_lift
 	scale = Vector3.ONE * size
+	_apply_translucent()
+
+
+## Elementals of rain / dust: a see-through body (re-applied after the skin).
+func _apply_translucent() -> void:
+	if _sh("translucent", 0.0) > 0.0 and _mat:
+		_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_mat.albedo_color.a = 1.0 - _sh("translucent", 0.0)
+		_mat.rim_enabled = true
+		_mat.rim = 0.8
 
 
 var skin_base := Color(-1, 0, 0)     # base colour of an applied skin (r < 0 = none)
@@ -80,6 +91,7 @@ func apply_skin(spec: Dictionary, size: float) -> void:
 		return
 	skin_base = preload("res://scripts/fx/creature_skin.gd").apply(_mat, spec, _mat.albedo_color, size)
 	skin_glow = _mat.next_pass as ShaderMaterial
+	_apply_translucent()
 	if spec.has("accent"):
 		var a: Array = spec["accent"]
 		_accent.albedo_color = Color(a[0], a[1], a[2])
@@ -621,6 +633,94 @@ func _gliders(y: float, ln: float, gr: float) -> void:
 		wings.append(pivot)
 
 
+## M21 blob (Yolkling): one egg-shaped gel body with a lit yolk inside, eyes on
+## the front, no legs - it bounces (the squash on landing does the rest).
+func _build_blob() -> void:
+	var gr := _sh("girth")
+	torso = _part(_sphere(0.55 * gr), _mat, Vector3(0, 0.55 * gr, 0))
+	torso.scale = Vector3(1.0, 1.2, 1.0)
+	head = Node3D.new()
+	head.position = Vector3(0, 0.8 * gr, 0.42 * gr)
+	add_child(head)
+	_hs = gr
+	_eye(head, Vector3(0.15 * gr, 0.0, 0.02), 0.08 * gr)
+	_eye(head, Vector3(-0.15 * gr, 0.0, 0.02), 0.08 * gr)
+	var yolk := MeshInstance3D.new()
+	yolk.mesh = _sphere(0.24 * gr)
+	var ym := StandardMaterial3D.new()
+	ym.albedo_color = _accent.albedo_color
+	ym.emission_enabled = true
+	ym.emission = _accent.albedo_color
+	ym.emission_energy_multiplier = 1.4
+	yolk.material_override = ym
+	yolk.position = Vector3(0, 0.5 * gr, 0.05)
+	yolk.set_meta("smooth_skin", true)        # not part of the smoothed body
+	add_child(yolk)
+
+
+## M21 elementals: pieces circling the body (glass shards, flames, raindrops,
+## leaves) on a spinning ring; shape orbit = count, orbit_r = radius.
+var orbit: Node3D = null
+var orbit_speed := 0.8
+
+
+func _orbiters(kind: String) -> void:
+	var n := int(_sh("orbit", 10.0))
+	var rr := 0.8 * _sh("orbit_r", 1.0)
+	var y: float = (torso.position.y if torso else 1.0)
+	orbit = Node3D.new()
+	orbit.name = "Orbit"
+	orbit.position = Vector3(0, y, 0)
+	add_child(orbit)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 919
+	var m: Material
+	var mesh: Mesh
+	match kind:
+		"shards":
+			m = _glass_material()
+			var pm := PrismMesh.new()
+			pm.size = Vector3(0.12, 0.4, 0.08)
+			mesh = pm
+		"flames":
+			var fm := StandardMaterial3D.new()
+			fm.albedo_color = Color(1.0, 0.55, 0.15)
+			fm.emission_enabled = true
+			fm.emission = Color(1.0, 0.45, 0.1)
+			fm.emission_energy_multiplier = 3.0
+			m = fm
+			mesh = _sphere(0.09)
+			orbit_speed = 1.8
+		"drops":
+			var dm := StandardMaterial3D.new()
+			dm.albedo_color = Color(0.7, 0.85, 1.0, 0.7)
+			dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			dm.roughness = 0.05
+			m = dm
+			mesh = _sphere(0.06)
+			orbit_speed = 0.5
+		_:   # leaves
+			var lm := StandardMaterial3D.new()
+			lm.albedo_color = Color(0.62, 0.55, 0.3)
+			lm.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m = lm
+			var qm := QuadMesh.new()
+			qm.size = Vector2(0.16, 0.1)
+			mesh = qm
+			orbit_speed = 2.4
+	for i in n:
+		var a := TAU * float(i) / float(n) + rng.randf_range(-0.2, 0.2)
+		var r := rr * rng.randf_range(0.75, 1.15)
+		var pc := MeshInstance3D.new()
+		pc.mesh = mesh
+		pc.material_override = m
+		pc.position = Vector3(cos(a) * r, rng.randf_range(-0.5, 0.7) * _sh("orbit_h", 1.0), sin(a) * r)
+		pc.rotation = Vector3(rng.randf() * TAU, rng.randf() * TAU, rng.randf() * TAU)
+		if kind == "flames":
+			pc.scale = Vector3(1.0, 1.8, 1.0)
+		orbit.add_child(pc)
+
+
 func _build_insect() -> void:
 	# Proportions: girth, abdomen (rear segment), thorax, head, legs_n (6 / 8),
 	# legs (length), stance (spread), insect_wings (bees, flies).
@@ -763,6 +863,9 @@ func _animate_extras(dt: float, speed01: float, unconscious: bool, flying: bool)
 		var sq := 1.0 - squash
 		torso.scale = Vector3(_torso_scale.x * k * (1.0 + squash * 0.5), _torso_scale.y * k * sq, _torso_scale.z * k)
 	squash = move_toward(squash, 0.0, dt * 1.2)
+	if orbit:
+		orbit.rotation.y += dt * orbit_speed * (1.0 + speed01)
+		orbit.position.y += sin(_breath * 0.7) * dt * 0.05
 	# Lean into the slope (not while flying or knocked out).
 	var lean := 0.0 if (flying or unconscious) else 1.0
 	flinch_amt = move_toward(flinch_amt, 0.0, dt * 3.5)
@@ -1171,6 +1274,8 @@ func add_extras(list: Array) -> int:
 			"seed_ball":   # M21: a seed ball pushed ahead (Loam Roller)
 				var sb := _part(_sphere(0.55 * _sh("ball", 1.0)), _stone_material(), Vector3(0, 0.55 * _sh("ball", 1.0), 1.55))
 				sb.scale = Vector3(1.0, 0.95, 1.0)
+			"orbit_shards", "orbit_flames", "orbit_drops", "orbit_leaves":
+				_orbiters(str(e).trim_prefix("orbit_"))
 			"spine_dome":   # M21: a hedgehog's dome of spines over the back
 				var dy: float = torso.position.y if torso else 1.0
 				var rng := RandomNumberGenerator.new()
