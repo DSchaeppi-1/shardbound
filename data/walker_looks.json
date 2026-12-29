@@ -1,0 +1,38 @@
+{
+  "_doc": "Skinned Riftwalker looks (Kenney CC0 character, skins recoloured by tools/make_walker_skins.py from the CC0 'adventurer' base). Colours are hex; model = which base mesh. tunic defaults to the walker's colour from riftwalkers.json, darkened to a fabric tone. tunic = walker colour x tunic_mix blended toward charcoal so it doesn't glow.",
+  "kaelis": {
+    "model": "character-medium",
+    "skin": "#e3a982",
+    "hair": "#4a2218",
+    "pants": "#2e2622",
+    "tunic_mix": 0.62
+  },
+  "seren": {
+    "model": "character-feminine",
+    "skin": "#f0b996",
+    "hair": "#2c2c3a",
+    "pants": "#2e3550",
+    "tunic_mix": 0.62
+  },
+  "morvane": {
+    "model": "character-medium",
+    "skin": "#d9c8c0",
+    "hair": "#e6e2dc",
+    "pants": "#2a2230",
+    "tunic_mix": 0.72
+  },
+  "thessa": {
+    "model": "character-feminine",
+    "skin": "#8d5a3b",
+    "hair": "#3b2416",
+    "pants": "#4b5230",
+    "tunic_mix": 0.58
+  },
+  "auren": {
+    "model": "character-medium",
+    "skin": "#e8b48e",
+    "hair": "#d9b25a",
+    "pants": "#3e3a46",
+    "tunic_mix": 0.6
+  }
+}

@@ -20,6 +20,17 @@ var camera: Camera3D
 var model: Node3D
 var body: Node3D                    # riftwalker_body.gd rig inside model
 const RIFTWALKER_BODY := preload("res://scripts/player/riftwalker_body.gd")
+const SKINNED_BODY := preload("res://scripts/player/skinned_body.gd")
+
+
+## The Riftwalker's body: the skinned CC0 character (art pass) unless Settings
+## "character_model" is "classic" or the model files are missing.
+func _new_body() -> Node3D:
+	if str(Settings.get_value("character_model")) != "classic" and SKINNED_BODY.available():
+		var sb = SKINNED_BODY.new()
+		sb.walker_id = GameState.riftwalker_id
+		return sb
+	return RIFTWALKER_BODY.new()
 var builder: Node
 var combat_target: Node3D = null
 var riding: Creature = null
@@ -83,7 +94,7 @@ func _build_model() -> void:
 	add_child(model)
 	var w := GameState.walker()
 	var c: Array = w.get("color", [0.8, 0.8, 0.8])
-	body = RIFTWALKER_BODY.new()
+	body = _new_body()
 	body.name = "Body"
 	model.add_child(body)
 	body.build(Color(c[0], c[1], c[2]))
@@ -93,7 +104,7 @@ func _build_model() -> void:
 	# A glowing spark marks every Riftwalker.
 	var spark := OmniLight3D.new()
 	spark.light_color = Color(c[0], c[1], c[2])
-	spark.light_energy = 0.45
+	spark.light_energy = 0.45 if not body.has_method("play") else 0.2   # the skinned body has its own colours
 	spark.omni_range = 3.0
 	spark.omni_attenuation = 2.0
 	spark.position = Vector3(0, 1.3, 0.7)
@@ -854,7 +865,7 @@ func wear_outfit(gid: String) -> bool:
 	var old := body
 	var w := GameState.walker()
 	var c: Array = w.get("color", [0.8, 0.8, 0.8])
-	body = RIFTWALKER_BODY.new()
+	body = _new_body()
 	body.name = "Body"
 	old.name = "OldBody"
 	model.add_child(body)

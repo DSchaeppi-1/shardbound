@@ -18,6 +18,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		["city_azure", GameData.district_center(0, 300.0), -0.12, PI],
 		["jungle_thornwild", GameData.district_center(1, 320.0), -0.25, 0.5],
 		["golden_thornwild", GameData.district_center(1, 345.0), -0.12, 5.0],
+		["hero_closeup", GameData.district_center(1, 345.0), -0.05, 5.0],
 		["canopy_thornwild", GameData.district_center(1, 250.0), 0.0, 2.6],
 		["volcanic_cinder", GameData.district_center(5, 300.0), -0.2, 1.0],
 		["jungle_stormroot", GameData.district_center(6, 400.0), -0.15, 2.0],
@@ -42,8 +43,11 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p._pitch = s[2]
 		p._yaw = s[3]
 		p.spring.spring_length = 9.0
-		main.time_of_day = 0.67 if s[0] == "golden_thornwild" else 0.36   # late-afternoon backlight
-		if s[0].ends_with("thornwild"):
+		main.time_of_day = 0.67 if s[0] in ["golden_thornwild", "hero_closeup"] else 0.36   # late-afternoon backlight
+		if s[0] == "hero_closeup":
+			p.spring.spring_length = 3.4
+			p.model.rotation.y = s[3] + PI * 0.85    # three-quarter view of the face
+		if s[0].ends_with("thornwild") or s[0] == "hero_closeup":
 			await get_tree().create_timer(3.5).timeout   # let the district grade blend in
 		if s[0] == "jungle_thornwild":
 			for id in ["ridgeback_saurid", "mosshulk", "thornmaw", "glidewing"]:
@@ -52,6 +56,8 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 				main.spawner.add_child(c)
 				c.global_position = pos + Vector3(randf_range(-8, 8), 2, randf_range(-14, -6)).rotated(Vector3.UP, s[3])
 		for i in 45:
+			if s[0] == "hero_closeup":
+				p.model.rotation.y = s[3] + PI * 0.85   # hold the three-quarter view
 			await get_tree().process_frame
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(out_dir.path_join(s[0] + ".png"))

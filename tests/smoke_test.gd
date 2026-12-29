@@ -1158,6 +1158,19 @@ func run(m: Node) -> void:
 		if (pmi as MeshInstance3D).mesh is CapsuleMesh and (pmi as MeshInstance3D).mesh.height > 1.0:
 			pcaps += 1
 	check(p.body != null and p.body.leg_l != null and p.body.arm_r != null and p.body.head != null and pcaps == 0, "player is an articulated rig (head, arms, legs), not a capsule")
+	# Art pass: skinned CC0 character with real animation clips
+	if p.body.has_method("play"):
+		var sk_clips: int = p.body.anim.get_animation_list().size()
+		p.body.animate(0.05, 3.0, true)
+		var sk_walk: String = p.body.clip
+		p.body.animate(0.05, 9.0, true)
+		var sk_run: String = p.body.clip
+		p.body.animate(0.05, 0.0, true)
+		var sk_grip: float = p.body.grip.global_position.distance_to(p.global_position)
+		var sk_tex: bool = p.body._mats["body"].albedo_texture != null and p.body._mats["body"].albedo_texture.resource_path.ends_with(GameState.riftwalker_id + ".png")
+		check(sk_clips >= 8 and sk_walk == "walk" and sk_run == "run" and p.body.clip == "idle" and sk_grip < 2.0 and sk_tex, "Riftwalker is a skinned character with %d animation clips (walk / run / idle switch with speed), the walker's own skin, tools in the hand" % sk_clips)
+	else:
+		check(false, "skinned Riftwalker model missing (assets/models/characters/kenney)")
 	var rig: Node3D = preload("res://scripts/player/riftwalker_body.gd").new()
 	add_child(rig)
 	rig.build(Color(0.8, 0.3, 0.2))
