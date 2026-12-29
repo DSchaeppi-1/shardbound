@@ -2737,12 +2737,11 @@ func _town_life(p: Node3D) -> void:
 				else:
 					jump = maxf(jump, was["pos"].distance_to(w["pos"]))
 				was = w
-	check(tl.towns.size() == 3 and total == 88 and ids.size() == total, "every town's residents are in the game, nobody twice (%d in %d towns)" % [total, tl.towns.size()])
+	check(tl.towns.size() == 4 and total == 117 and ids.size() == total, "every town's residents are in the game, nobody twice (%d in %d towns)" % [total, tl.towns.size()])
 	var hung := 0
 	for dm in get_tree().get_nodes_in_group("town_doors"):
-		if dm.multimesh.mesh is BoxMesh:
-			hung += dm.multimesh.instance_count / 6
-	check(hung == 17, "the Tally's plain towers get front doors (%d)" % hung)
+		hung += int(dm.get_meta("doors"))
+	check(hung == 33, "the plain towers of the Tally and Veilmind get front doors (%d)" % hung)
 	check(jump < 3.2 and dash < 6.5, "residents walk their routes without jumping (fastest second %.1f m, running %.1f m)" % [jump, dash])
 	# In the street: bodies near the player, a talk, and the walk waits for it.
 	var keep: Array = [p.global_position, main.time_of_day, GameState.people_met.duplicate(true)]

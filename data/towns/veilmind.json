@@ -1,0 +1,3277 @@
+{
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
+	"guild": "veilmind",
+	"centre": [
+		0,
+		215
+	],
+	"places": {
+		"handle": {
+			"name": "The House With No Handle",
+			"x": 13.0,
+			"z": 141.0,
+			"door": [
+				13.0,
+				134.3
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"hook": {
+			"name": "The Empty Hook",
+			"x": -11.0,
+			"z": 181.0,
+			"door": [
+				-11.0,
+				176.85
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"spoon": {
+			"name": "The Borrowed Spoon",
+			"x": 33.0,
+			"z": 225.0,
+			"door": [
+				33.0,
+				218.8
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"jars": {
+			"name": "The Jar You Left",
+			"x": 53.0,
+			"z": 205.0,
+			"door": [
+				53.0,
+				199.65
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"stair": {
+			"name": "The Stair That Stops",
+			"x": 13.0,
+			"z": 181.0,
+			"door": [
+				13.0,
+				175.85
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"sleeve": {
+			"name": "The Sewn Sleeve",
+			"x": 53.0,
+			"z": 181.0,
+			"door": [
+				53.0,
+				175.7
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"half": {
+			"name": "The Other Half",
+			"x": 33.0,
+			"z": 205.0,
+			"door": [
+				33.0,
+				200.0
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"pole": {
+			"name": "The Tenth Pole",
+			"x": 13.0,
+			"z": 245.0,
+			"door": [
+				13.0,
+				240.85
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"edge": {
+			"name": "The Quiet Edge",
+			"x": 33.0,
+			"z": 269.0,
+			"door": [
+				33.0,
+				265.05
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"lost": {
+			"name": "The Lost Property Office",
+			"x": -31.0,
+			"z": 245.0,
+			"door": [
+				-31.0,
+				239.2
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"school": {
+			"name": "The School of Noticing",
+			"x": 13.0,
+			"z": 205.0,
+			"door": [
+				13.0,
+				200.8
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"ladle": {
+			"name": "Ladle Court",
+			"x": 13.0,
+			"z": 269.0,
+			"door": [
+				13.0,
+				263.35
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"wick": {
+			"name": "Wick House",
+			"x": -11.0,
+			"z": 269.0,
+			"door": [
+				-11.0,
+				264.45
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"three": {
+			"name": "Three Steps Down",
+			"x": -31.0,
+			"z": 205.0,
+			"door": [
+				-31.0,
+				200.45
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"unsil": {
+			"name": "Unsilvered Lane",
+			"x": 33.0,
+			"z": 181.0,
+			"door": [
+				33.0,
+				175.55
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"maskh": {
+			"name": "The room with one mask",
+			"x": -31.0,
+			"z": 161.0,
+			"door": [
+				-31.0,
+				155.9
+			],
+			"front": [
+				0,
+				-1
+			]
+		},
+		"rinse": {
+			"name": "The Rinse",
+			"x": 13,
+			"z": 225
+		},
+		"marsh": {
+			"name": "The slack water",
+			"x": 0.0,
+			"z": 320.0
+		}
+	},
+	"paths": {
+		"edge>unsil": [
+			[
+				32.0,
+				264.0
+			],
+			[
+				24.0,
+				212.0
+			],
+			[
+				26.0,
+				174.0
+			],
+			[
+				32.0,
+				174.0
+			]
+		],
+		"half>marsh": [
+			[
+				32.0,
+				198.0
+			],
+			[
+				24.0,
+				198.0
+			],
+			[
+				16.0,
+				304.0
+			],
+			[
+				0.0,
+				320.0
+			]
+		],
+		"half>rinse": [
+			[
+				32.0,
+				198.0
+			],
+			[
+				24.0,
+				198.0
+			],
+			[
+				12.0,
+				224.0
+			]
+		],
+		"half>school": [
+			[
+				32.0,
+				198.0
+			],
+			[
+				12.0,
+				200.0
+			]
+		],
+		"half>unsil": [
+			[
+				32.0,
+				198.0
+			],
+			[
+				26.0,
+				186.0
+			],
+			[
+				26.0,
+				174.0
+			],
+			[
+				32.0,
+				174.0
+			]
+		],
+		"handle>rinse": [
+			[
+				12.0,
+				132.0
+			],
+			[
+				6.0,
+				132.0
+			],
+			[
+				6.0,
+				218.0
+			],
+			[
+				12.0,
+				224.0
+			]
+		],
+		"handle>school": [
+			[
+				12.0,
+				132.0
+			],
+			[
+				6.0,
+				132.0
+			],
+			[
+				6.0,
+				194.0
+			],
+			[
+				12.0,
+				200.0
+			]
+		],
+		"hook>jars": [
+			[
+				-12.0,
+				176.0
+			],
+			[
+				-4.0,
+				176.0
+			],
+			[
+				8.0,
+				188.0
+			],
+			[
+				52.0,
+				198.0
+			]
+		],
+		"hook>lost": [
+			[
+				-12.0,
+				176.0
+			],
+			[
+				-18.0,
+				176.0
+			],
+			[
+				-30.0,
+				238.0
+			]
+		],
+		"hook>marsh": [
+			[
+				-12.0,
+				176.0
+			],
+			[
+				-4.0,
+				176.0
+			],
+			[
+				0.0,
+				320.0
+			]
+		],
+		"hook>maskh": [
+			[
+				-12.0,
+				176.0
+			],
+			[
+				-24.0,
+				154.0
+			],
+			[
+				-30.0,
+				154.0
+			]
+		],
+		"hook>school": [
+			[
+				-12.0,
+				176.0
+			],
+			[
+				-4.0,
+				176.0
+			],
+			[
+				12.0,
+				200.0
+			]
+		],
+		"hook>sleeve": [
+			[
+				-12.0,
+				176.0
+			],
+			[
+				26.0,
+				174.0
+			],
+			[
+				52.0,
+				174.0
+			]
+		],
+		"hook>spoon": [
+			[
+				-12.0,
+				176.0
+			],
+			[
+				-4.0,
+				176.0
+			],
+			[
+				18.0,
+				202.0
+			],
+			[
+				24.0,
+				212.0
+			],
+			[
+				32.0,
+				218.0
+			]
+		],
+		"hook>stair": [
+			[
+				-12.0,
+				176.0
+			],
+			[
+				12.0,
+				174.0
+			]
+		],
+		"hook>three": [
+			[
+				-12.0,
+				176.0
+			],
+			[
+				-18.0,
+				176.0
+			],
+			[
+				-30.0,
+				198.0
+			]
+		],
+		"hook>unsil": [
+			[
+				-12.0,
+				176.0
+			],
+			[
+				26.0,
+				174.0
+			],
+			[
+				32.0,
+				174.0
+			]
+		],
+		"jars>half": [
+			[
+				52.0,
+				198.0
+			],
+			[
+				32.0,
+				198.0
+			]
+		],
+		"jars>ladle": [
+			[
+				52.0,
+				198.0
+			],
+			[
+				46.0,
+				198.0
+			],
+			[
+				38.0,
+				236.0
+			],
+			[
+				12.0,
+				262.0
+			]
+		],
+		"jars>lost": [
+			[
+				52.0,
+				198.0
+			],
+			[
+				10.0,
+				198.0
+			],
+			[
+				-30.0,
+				238.0
+			]
+		],
+		"jars>pole": [
+			[
+				52.0,
+				198.0
+			],
+			[
+				46.0,
+				198.0
+			],
+			[
+				42.0,
+				212.0
+			],
+			[
+				26.0,
+				218.0
+			],
+			[
+				12.0,
+				240.0
+			]
+		],
+		"jars>school": [
+			[
+				52.0,
+				198.0
+			],
+			[
+				14.0,
+				198.0
+			],
+			[
+				12.0,
+				200.0
+			]
+		],
+		"ladle>marsh": [
+			[
+				12.0,
+				262.0
+			],
+			[
+				8.0,
+				262.0
+			],
+			[
+				0.0,
+				320.0
+			]
+		],
+		"lost>ladle": [
+			[
+				-30.0,
+				238.0
+			],
+			[
+				-20.0,
+				240.0
+			],
+			[
+				12.0,
+				262.0
+			]
+		],
+		"lost>rinse": [
+			[
+				-30.0,
+				238.0
+			],
+			[
+				12.0,
+				224.0
+			]
+		],
+		"lost>three": [
+			[
+				-30.0,
+				238.0
+			],
+			[
+				-24.0,
+				206.0
+			],
+			[
+				-24.0,
+				198.0
+			],
+			[
+				-30.0,
+				198.0
+			]
+		],
+		"pole>ladle": [
+			[
+				12.0,
+				240.0
+			],
+			[
+				6.0,
+				240.0
+			],
+			[
+				8.0,
+				258.0
+			],
+			[
+				12.0,
+				262.0
+			]
+		],
+		"pole>lost": [
+			[
+				12.0,
+				240.0
+			],
+			[
+				-30.0,
+				238.0
+			]
+		],
+		"pole>marsh": [
+			[
+				12.0,
+				240.0
+			],
+			[
+				6.0,
+				240.0
+			],
+			[
+				0.0,
+				320.0
+			]
+		],
+		"pole>rinse": [
+			[
+				12.0,
+				240.0
+			],
+			[
+				12.0,
+				224.0
+			]
+		],
+		"pole>school": [
+			[
+				12.0,
+				240.0
+			],
+			[
+				8.0,
+				200.0
+			],
+			[
+				12.0,
+				200.0
+			]
+		],
+		"pole>wick": [
+			[
+				12.0,
+				240.0
+			],
+			[
+				6.0,
+				240.0
+			],
+			[
+				-10.0,
+				262.0
+			]
+		],
+		"rinse>marsh": [
+			[
+				12.0,
+				224.0
+			],
+			[
+				6.0,
+				244.0
+			],
+			[
+				0.0,
+				320.0
+			]
+		],
+		"school>marsh": [
+			[
+				12.0,
+				200.0
+			],
+			[
+				8.0,
+				200.0
+			],
+			[
+				0.0,
+				320.0
+			]
+		],
+		"school>rinse": [
+			[
+				12.0,
+				200.0
+			],
+			[
+				8.0,
+				200.0
+			],
+			[
+				10.0,
+				222.0
+			],
+			[
+				12.0,
+				224.0
+			]
+		],
+		"school>unsil": [
+			[
+				12.0,
+				200.0
+			],
+			[
+				26.0,
+				174.0
+			],
+			[
+				32.0,
+				174.0
+			]
+		],
+		"sleeve>rinse": [
+			[
+				52.0,
+				174.0
+			],
+			[
+				46.0,
+				174.0
+			],
+			[
+				40.0,
+				188.0
+			],
+			[
+				24.0,
+				198.0
+			],
+			[
+				12.0,
+				224.0
+			]
+		],
+		"spoon>edge": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				26.0,
+				218.0
+			],
+			[
+				26.0,
+				234.0
+			],
+			[
+				32.0,
+				264.0
+			]
+		],
+		"spoon>half": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				24.0,
+				210.0
+			],
+			[
+				24.0,
+				198.0
+			],
+			[
+				32.0,
+				198.0
+			]
+		],
+		"spoon>jars": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				42.0,
+				212.0
+			],
+			[
+				46.0,
+				198.0
+			],
+			[
+				52.0,
+				198.0
+			]
+		],
+		"spoon>ladle": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				26.0,
+				218.0
+			],
+			[
+				18.0,
+				256.0
+			],
+			[
+				12.0,
+				262.0
+			]
+		],
+		"spoon>lost": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				12.0,
+				222.0
+			],
+			[
+				-30.0,
+				238.0
+			]
+		],
+		"spoon>marsh": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				26.0,
+				218.0
+			],
+			[
+				6.0,
+				242.0
+			],
+			[
+				0.0,
+				320.0
+			]
+		],
+		"spoon>maskh": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				24.0,
+				210.0
+			],
+			[
+				-6.0,
+				172.0
+			],
+			[
+				-26.0,
+				154.0
+			],
+			[
+				-30.0,
+				154.0
+			]
+		],
+		"spoon>pole": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				26.0,
+				218.0
+			],
+			[
+				12.0,
+				240.0
+			]
+		],
+		"spoon>rinse": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				16.0,
+				220.0
+			],
+			[
+				12.0,
+				224.0
+			]
+		],
+		"spoon>school": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				24.0,
+				210.0
+			],
+			[
+				18.0,
+				200.0
+			],
+			[
+				12.0,
+				200.0
+			]
+		],
+		"spoon>sleeve": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				42.0,
+				212.0
+			],
+			[
+				46.0,
+				174.0
+			],
+			[
+				52.0,
+				174.0
+			]
+		],
+		"spoon>stair": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				24.0,
+				210.0
+			],
+			[
+				20.0,
+				174.0
+			],
+			[
+				12.0,
+				174.0
+			]
+		],
+		"spoon>three": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				-28.0,
+				198.0
+			],
+			[
+				-30.0,
+				198.0
+			]
+		],
+		"spoon>wick": [
+			[
+				32.0,
+				218.0
+			],
+			[
+				26.0,
+				218.0
+			],
+			[
+				6.0,
+				242.0
+			],
+			[
+				-10.0,
+				262.0
+			]
+		],
+		"stair>half": [
+			[
+				12.0,
+				174.0
+			],
+			[
+				20.0,
+				174.0
+			],
+			[
+				32.0,
+				198.0
+			]
+		],
+		"stair>school": [
+			[
+				12.0,
+				174.0
+			],
+			[
+				6.0,
+				174.0
+			],
+			[
+				6.0,
+				190.0
+			],
+			[
+				12.0,
+				200.0
+			]
+		],
+		"stair>sleeve": [
+			[
+				12.0,
+				174.0
+			],
+			[
+				52.0,
+				174.0
+			]
+		],
+		"stair>three": [
+			[
+				12.0,
+				174.0
+			],
+			[
+				6.0,
+				174.0
+			],
+			[
+				-12.0,
+				192.0
+			],
+			[
+				-30.0,
+				198.0
+			]
+		],
+		"three>marsh": [
+			[
+				-30.0,
+				198.0
+			],
+			[
+				-24.0,
+				198.0
+			],
+			[
+				-2.0,
+				266.0
+			],
+			[
+				0.0,
+				320.0
+			]
+		],
+		"unsil>rinse": [
+			[
+				32.0,
+				174.0
+			],
+			[
+				26.0,
+				174.0
+			],
+			[
+				14.0,
+				222.0
+			],
+			[
+				12.0,
+				224.0
+			]
+		],
+		"wick>marsh": [
+			[
+				-10.0,
+				262.0
+			],
+			[
+				-2.0,
+				262.0
+			],
+			[
+				0.0,
+				320.0
+			]
+		],
+		"wick>rinse": [
+			[
+				-10.0,
+				262.0
+			],
+			[
+				12.0,
+				224.0
+			]
+		]
+	},
+	"people": [
+		{
+			"npc": 73,
+			"id": "mask_seller",
+			"name": "The Mask-Seller",
+			"job": "Mask-seller",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#7c86a8",
+				"pants": "#23243a"
+			},
+			"home": "maskh",
+			"lines": [
+				"Try it on! Everyone's braver from the nose down.",
+				"What you hear in the ruins won't match what you hear in the guild halls. That's not a mistake in the ruins, sweetheart.",
+				"My son says I do marvelous voices. A whole debate, both sides. I can't think where I'd have learned it.",
+				"Nerissa minds my stall. She does a funny old counting man, and I laugh until it hurts. It does actually hurt. Just here.",
+				"There's a woman who comes each spring, with copper in her hair. I always want to do up her collar. Isn't that odd? I've known her five minutes.",
+				"My sister Ottavia's been cross with me for forty years, and she won't say what I did. I must have done it beautifully.",
+				"An old man, at midsummer. He never buys. He counts my masks, twice, and he goes. And I'm cross all afternoon. I am so cross with him, and I don't know him. Why would I be cross?"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "maskh"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "hook",
+					"leave": 529,
+					"from": "maskh",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 757,
+					"from": "hook",
+					"lane": 0.4
+				},
+				{
+					"at": 870,
+					"act": "rest",
+					"place": "maskh",
+					"leave": 838,
+					"from": "spoon",
+					"lane": -0.6
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "hook",
+					"leave": 949,
+					"from": "maskh",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "maskh",
+					"leave": 1129,
+					"from": "hook",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "maskh"
+				}
+			],
+			"keeps": "hook"
+		},
+		{
+			"npc": 74,
+			"id": "silvio_rell",
+			"name": "Silvio Rell",
+			"job": "Cook",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#9a9a9a",
+				"tunic": "#4a4a5e",
+				"pants": "#23243a"
+			},
+			"home": "jars",
+			"lines": [
+				"You're hungry, you're lost, and somebody's told you not to trust me. Two out of three. Sit.",
+				"Echo eels don't come to noise. Raw meat, slack water, and look somewhere else. They'll wear your face if you stare.",
+				"Agnes had the coat Mondays, Wednesdays and Fridays. She has never told anybody that. She tells them I got Tuesdays.",
+				"Lucia worked it out. Bread. I've a palate that could find a grain of salt in a harbor, and my own daughter had to tell me that I'd never in my life served bread.",
+				"That Lisk fellow is a thief, a lout and a genius with a mushroom. If you repeat the last part, I'll deny it.",
+				"Aurelio throws back the good ones because they've got somebody's face on. I said, 'Whose?' and he said, 'Yours, once.' I've stopped asking for the big ones.",
+				"He drowned. Her man, Tobiah's father. She asked us to take it, and we took it, and she's shouted ever since, and she doesn't know what at. Don't you tell her. Or do. I've been trying to decide for twenty-eight years."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "shop",
+					"place": "pole",
+					"leave": 277,
+					"from": "jars",
+					"lane": 0.8
+				},
+				{
+					"at": 360,
+					"act": "cook",
+					"place": "spoon",
+					"leave": 349,
+					"from": "pole",
+					"lane": 0.8
+				},
+				{
+					"at": 900,
+					"act": "walk",
+					"place": "rinse",
+					"leave": 892,
+					"from": "spoon",
+					"lane": -0.2
+				},
+				{
+					"at": 960,
+					"act": "cook",
+					"place": "spoon",
+					"leave": 952,
+					"from": "rinse",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "eat",
+					"place": "jars",
+					"leave": 1249,
+					"from": "spoon",
+					"lane": 0.8
+				},
+				{
+					"at": 1350,
+					"act": "sleep",
+					"place": "jars"
+				}
+			],
+			"keeps": "spoon"
+		},
+		{
+			"npc": 75,
+			"id": "imelda_rell",
+			"name": "Imelda Rell",
+			"job": "Magic shop, moth-dust and memories",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#6b4a2a",
+				"tunic": "#5a6288",
+				"pants": "#2e2622"
+			},
+			"home": "jars",
+			"lines": [
+				"Collecting or leaving? If you don't know, you're collecting.",
+				"Lantern moths want nectar, and it counts double with them. Sit under them a while when they've eaten. What falls off them isn't dust.",
+				"Three Vanes. Lucan took things, Odette took people in, and I took notes.",
+				"I opened a jar, and it was a child. Sylvie. Eleven thousand jars, and I'd been stacking them. I walk past the shelves at night now, and I say, 'Not long.'",
+				"This jar's got Bram Oakes on it. The Tally man. It's only a small one. It smells like a pen.",
+				"Bianca waves at a lady in the canal. I told her for years that there's nobody there. I was very sure of it. I'm in the trade, I know what sure is worth.",
+				"I put one back last week, and she came round and slapped me, and then hugged me, and then slapped me. That's about average. Would you do the next one? They know my knock."
+			],
+			"day": [
+				{
+					"at": 450,
+					"act": "eat",
+					"place": "jars"
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "jars"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 709,
+					"from": "jars",
+					"lane": -0.8
+				},
+				{
+					"at": 810,
+					"act": "work",
+					"place": "jars",
+					"leave": 799,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 1129,
+					"from": "jars",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "work",
+					"place": "jars",
+					"leave": 1249,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "jars"
+				}
+			],
+			"keeps": "jars"
+		},
+		{
+			"npc": 76,
+			"id": "odette_vane",
+			"name": "Odette Vane",
+			"job": "Innkeeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#4a2218",
+				"tunic": "#7c86a8",
+				"pants": "#2e2622"
+			},
+			"home": "stair",
+			"lines": [
+				"No names. I'll call you Tuesday. You look like one.",
+				"Hounds follow what you're carrying, not who you are. If something tracks you, put it down and see what it stops for.",
+				"Lucan's people send me the honest ones. I keep them near the kitchen. They get upset by the rest.",
+				"Renzo once knocked at a door that wasn't there, and paid for a loaf. He told me and nobody else. That night the bed in room ten had been slept in by two.",
+				"Nico's mother and I get along perfectly. We're introduced about once a season.",
+				"Ondine puts things in people's pockets. A whole family of thieves, on my side, and I've raised one that runs backward.",
+				"Nine rooms. I count nine and I make up ten. Same dent in the pillow. And flour, a little bit, on the bannister, going up to where there isn't any more bannister."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "stair"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 700,
+					"from": "stair",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "stair",
+					"leave": 760,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 990,
+					"act": "shop",
+					"place": "hook",
+					"leave": 981,
+					"from": "stair",
+					"lane": -0.4
+				},
+				{
+					"at": 1050,
+					"act": "work",
+					"place": "stair",
+					"leave": 1041,
+					"from": "hook",
+					"lane": -0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "stair"
+				}
+			],
+			"keeps": "stair"
+		},
+		{
+			"npc": 77,
+			"id": "nico_sallow",
+			"name": "Nico Sallow",
+			"job": "Clothier and disguises",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d9b8a0",
+				"hair": "#2c2c3a",
+				"tunic": "#7c86a8",
+				"pants": "#3a3a48"
+			},
+			"home": "stair",
+			"lines": [
+				"Don't tell me what you want to look like. Tell me who you'd like not to be recognized by.",
+				"Once you've earned a guild's look you can put it over anything you own. The best armor is being taken for somebody's cousin.",
+				"Aru got the rules and I got the voices. We compare notes. It's like having half a map each.",
+				"Ondine got the white stone into Mother's apron. And Elio made two mistakes copying a certificate. He's fourteen, and he's kinder than I've been. I still have that letter.",
+				"Dad comes at midsummer. He stands on the bridge and rehearses. I've heard it. It's 'good afternoon'.",
+				"Petronella sews my button on, and I take it off. One of these days I'll leave it. I want to see her face.",
+				"She wasn't unhappy. That's what everyone supposes. It's all in here. She'd worked out what we had done to the city, she'd put it together again on her own, and he would've made her vote on it."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "stair"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "sleeve",
+					"leave": 466,
+					"from": "stair",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 700,
+					"from": "sleeve",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "sleeve",
+					"leave": 760,
+					"from": "spoon",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "hook",
+					"leave": 997,
+					"from": "sleeve",
+					"lane": 0
+				},
+				{
+					"at": 1110,
+					"act": "eat",
+					"place": "stair",
+					"leave": 1101,
+					"from": "hook",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "stair"
+				}
+			],
+			"keeps": "sleeve"
+		},
+		{
+			"npc": 78,
+			"id": "vesper_sallow",
+			"name": "Vesper Sallow",
+			"job": "Card shop and gossip exchange",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d9b8a0",
+				"hair": "#2c2c3a",
+				"tunic": "#3a3d63",
+				"pants": "#23243a"
+			},
+			"home": "stair",
+			"lines": [
+				"Half a card for half a price. The other half's out there somewhere. That's what gets you walking.",
+				"People will tell you a thing three times. First to be polite, next to be funny, and then because it's true. Come back three times.",
+				"Corin wrote that I'd enjoy his letter. I did, eventually.",
+				"Luca told me whose voice it was. I mean, he told me what it was like. I'd been hoping that I was wrong. I sell gossip, and I couldn't speak.",
+				"Grandmother tells me that I've got someone's ears. She says it every time, as if she'd just seen it. I say, 'whose?' And she looks at the hook.",
+				"Gil just asks people how they are. I've got a coat with sixty secrets in it, and that boy's got more. And he gives them all back.",
+				"Ginevra taught me to notice. Every morning, 'What's missing?' I put my hand up last week and said, 'A desk.' She hadn't moved a desk. We both looked at the floor, and there were four little dents.",
+				"I've had this one since I was ten. It's just a chin and a bit of collar. I didn't want to say on your first visit. Hold still a second. ...Yes. It's you. It's fifty years old, and it's you."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "stair"
+				},
+				{
+					"at": 545,
+					"act": "work",
+					"place": "half",
+					"leave": 532,
+					"from": "stair",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 709,
+					"from": "half",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "half",
+					"leave": 769,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "stair",
+					"leave": 1128,
+					"from": "half",
+					"lane": 0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "stair"
+				}
+			],
+			"keeps": "half"
+		},
+		{
+			"npc": 79,
+			"id": "bryony_rell",
+			"name": "Bryony Rell",
+			"job": "Canal boat captain, water-post",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#4a2218",
+				"tunic": "#3a3d63",
+				"pants": "#2e2622"
+			},
+			"home": "wick",
+			"lines": [
+				"Where to? Don't say it aloud. Point. Good.",
+				"Canal Pull drags them to the waterline. We teach it at thirty standing. Stand on the far side of the water before you use it. You'd be amazed who doesn't.",
+				"Tobiah won last week? He told you that it was the current? It was me. I let him. He'd had a sad one aboard.",
+				"Eddy came with a bun in his hand and the blanket tucked in twice. At pole ten. I don't ask. I've started leaving a clean blanket out, folded, on the mooring post. It goes.",
+				"Mam waves, and I act as if I don't know her. It's a joke. We've got the same laugh. I can hear her doing it all the way across.",
+				"Jarek lights nine and says nine, and he lies awake. And Matteo built me the boat with the spare seat. He never charged for the seat.",
+				"There's a street in the water by pole ten. Lamps, doors, everything. I put my hand in once, and it was warm. Somebody took hold of it. Not pulling. Just... the way that you'd take a child's hand to cross."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "pole",
+					"leave": 288,
+					"from": "wick",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 709,
+					"from": "pole",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "pole",
+					"leave": 769,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "wick",
+					"leave": 1068,
+					"from": "pole",
+					"lane": 0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "wick"
+				}
+			],
+			"keeps": "pole"
+		},
+		{
+			"npc": 80,
+			"id": "wade_rell",
+			"name": "Wade Rell",
+			"job": "Weaponsmith and reformed thief",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d9a27c",
+				"hair": "#6b4a2a",
+				"tunic": "#7c86a8",
+				"pants": "#2e2622"
+			},
+			"home": "edge",
+			"lines": [
+				"That one's a paperknife. That one's a paperknife. That one's a paperknife if you've got a lot of paper.",
+				"Come at a sleeping beast from behind and downwind, and have the food in your hand already. Most of theft is preparation. So's kindness.",
+				"Dad leaves one thing out of every recipe. Mum puts one thing back through every letterbox. I turned out quite balanced.",
+				"My sister Lucia found out what Dad leaves out. I went home and ate a sandwich with Nell, and thought about it. I'd had to marry out of the city to get bread.",
+				"She brought me a sandwich. I was stealing her wagon, and she asked if I wanted mustard.",
+				"Dario makes my blades' faces dull. He says that he's gone off mirrors. He asked me to stand behind him, just so there'd be somebody.",
+				"The note said 'you know how it works now'. I do. It works with twelve people who trust each other. I couldn't steal it again if I wanted to. How do you say that to someone like the Whisper?"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 401,
+					"from": "edge",
+					"lane": -0.4
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "edge",
+					"leave": 461,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 701,
+					"from": "edge",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "edge",
+					"leave": 761,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "visit",
+					"place": "spoon",
+					"leave": 1061,
+					"from": "edge",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "rest",
+					"place": "edge",
+					"leave": 1181,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "edge"
+				}
+			],
+			"keeps": "edge"
+		},
+		{
+			"npc": 81,
+			"id": "sidony_vane",
+			"name": "Sidony Vane",
+			"job": "Armorer, and head of the listeners",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9a27c",
+				"hair": "#6b4a2a",
+				"tunic": "#4a4a5e",
+				"pants": "#2e2622"
+			},
+			"home": "lost",
+			"lines": [
+				"Lost or found? ...Neither? Then you're a spy, or you're bored. We've leaflets for both.",
+				"Lock on with the middle mouse button and you can circle a thing without losing it. They always guard the front. Walk round.",
+				"I don't run assassins. People ask. I run eleven grandmothers and a boy who sells whelks.",
+				"I've eleven grandmothers. Ottavia knows something about an old man, and Donata knows something about an umbrella, and they've each told me that the other one's hiding something. They play cards together.",
+				"Mother puts memories back. I spend my mornings covering for her. She doesn't know that I know. We're a very ordinary family.",
+				"Gil thinks he's a master spy. He asked a grieving man how he was, and got me the whole harbor ledger. I put him down in the books as 'weather'.",
+				"Rafe left this here on a Thursday. He never forgot things. So he didn't forget it, did he? He left it. And I've sat beside it for fifteen years like a fool, waiting to be clever enough."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "lost"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "lost"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 697,
+					"from": "lost",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "lost",
+					"leave": 757,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "walk",
+					"place": "rinse",
+					"leave": 1064,
+					"from": "lost",
+					"lane": -0.4
+				},
+				{
+					"at": 1170,
+					"act": "eat",
+					"place": "lost",
+					"leave": 1154,
+					"from": "rinse",
+					"lane": -0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "lost"
+				}
+			],
+			"keeps": "lost"
+		},
+		{
+			"npc": 242,
+			"id": "lucia_rell",
+			"name": "Lucia Rell",
+			"job": "Second cook",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9a27c",
+				"hair": "#3b2416",
+				"tunic": "#7c86a8",
+				"pants": "#23243a"
+			},
+			"home": "ladle",
+			"lines": [
+				"Everyone guesses salt. It isn't salt.",
+				"Silvio's my father. I said, 'Papa, it's bread. There's never any bread.' He owns forty cookbooks, and there's no bread in any of them, and until I said it neither of us had noticed."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "shop",
+					"place": "pole",
+					"leave": 289,
+					"from": "ladle",
+					"lane": 0
+				},
+				{
+					"at": 420,
+					"act": "cook",
+					"place": "spoon",
+					"leave": 409,
+					"from": "pole",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon"
+				},
+				{
+					"at": 780,
+					"act": "cook",
+					"place": "spoon"
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "rinse",
+					"leave": 1012,
+					"from": "spoon",
+					"lane": -0.2
+				},
+				{
+					"at": 1140,
+					"act": "cook",
+					"place": "spoon",
+					"leave": 1132,
+					"from": "rinse",
+					"lane": 0.2
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "ladle",
+					"leave": 1301,
+					"from": "spoon",
+					"lane": 0
+				}
+			]
+		},
+		{
+			"npc": 243,
+			"id": "matteo_rell",
+			"name": "Matteo Rell",
+			"job": "Boatbuilder",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#3b2416",
+				"tunic": "#4a4a5e",
+				"pants": "#3a3a48"
+			},
+			"home": "ladle",
+			"lines": [
+				"They're all the same. That's the point. ...That one's Francesca.",
+				"Bryony asked me for a boat with an extra seat. I asked who for. She said, 'I don't know, I just keep feeling rude.'"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "pole",
+					"leave": 349,
+					"from": "ladle",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 709,
+					"from": "pole",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "pole",
+					"leave": 769,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "fish",
+					"place": "marsh",
+					"leave": 989,
+					"from": "pole",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "ladle",
+					"leave": 1118,
+					"from": "marsh",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "ladle"
+				}
+			]
+		},
+		{
+			"npc": 244,
+			"id": "bianca_rell",
+			"name": "Bianca Rell",
+			"job": "Child",
+			"size": 0.67,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#3b2416",
+				"tunic": "#8f8fa0",
+				"pants": "#2e2622"
+			},
+			"home": "ladle",
+			"lines": [
+				"There's a lady in the water with a basket. She always waves first.",
+				"Granny Imelda gave me an empty jar. She said, 'That's for something you want to keep.' All the others are the other way round."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 461,
+					"from": "ladle",
+					"lane": 0.8
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 530,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 710,
+					"from": "school",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "hook",
+					"leave": 757,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "jars",
+					"leave": 935,
+					"from": "hook",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "ladle",
+					"leave": 1051,
+					"from": "jars",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "ladle"
+				}
+			]
+		},
+		{
+			"npc": 245,
+			"id": "ondine_sallow",
+			"name": "Ondine Sallow",
+			"job": "Pupil and pickpocket-in-reverse",
+			"size": 0.87,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9b8a0",
+				"hair": "#2c2c3a",
+				"tunic": "#3a3d63",
+				"pants": "#3a3a48"
+			},
+			"home": "stair",
+			"lines": [
+				"Check your left pocket. No? Oh. Then I'm better than I thought. Check it later.",
+				"I got one of Grandad Imre's stones into Grandma's apron. She found it, and held it all day. She said, 'It's white. That's a yes, isn't it?' And then she asked me how she knew that."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "stair"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 528,
+					"from": "stair",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 710,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 770,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "walk",
+					"place": "hook",
+					"leave": 947,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "work",
+					"place": "stair",
+					"leave": 1131,
+					"from": "hook",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "stair"
+				}
+			]
+		},
+		{
+			"npc": 246,
+			"id": "jarek_rell",
+			"name": "Jarek Rell",
+			"job": "Lamplighter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#2c2c3a",
+				"tunic": "#2b2d4a",
+				"pants": "#2e2622"
+			},
+			"home": "wick",
+			"lines": [
+				"I light nine. I've been asked to say nine.",
+				"Bryony ties up by number ten, and I pretend I don't see her trail her hand in the water. She comes home with it warm."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "work",
+					"place": "rinse",
+					"leave": 224,
+					"from": "wick",
+					"lane": -0.4
+				},
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "wick",
+					"leave": 404,
+					"from": "rinse",
+					"lane": -0.4
+				},
+				{
+					"at": 480,
+					"act": "sleep",
+					"place": "wick"
+				},
+				{
+					"at": 780,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 758,
+					"from": "wick",
+					"lane": -0.4
+				},
+				{
+					"at": 840,
+					"act": "chat",
+					"place": "half",
+					"leave": 829,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "work",
+					"place": "rinse",
+					"leave": 1007,
+					"from": "half",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "walk",
+					"place": "marsh",
+					"leave": 1165,
+					"from": "rinse",
+					"lane": -0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "wick",
+					"leave": 1356,
+					"from": "marsh",
+					"lane": -0.4
+				}
+			]
+		},
+		{
+			"npc": 247,
+			"id": "eddy_rell",
+			"name": "Eddy Rell",
+			"job": "Orphan, boat boy",
+			"size": 0.76,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#5a6288",
+				"pants": "#3a3a48"
+			},
+			"home": "wick",
+			"lines": [
+				"I'm not lost. I got dropped off.",
+				"Bryony asked who put me in the boat. I said, 'A lady. She tucked the blanket in twice.' Bryony tucks it in twice now."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "pole",
+					"leave": 348,
+					"from": "wick",
+					"lane": 0
+				},
+				{
+					"at": 560,
+					"act": "school",
+					"place": "school",
+					"leave": 554,
+					"from": "pole",
+					"lane": 0.2,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 710,
+					"from": "school",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "pole",
+					"leave": 769,
+					"from": "spoon",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "rinse",
+					"leave": 954,
+					"from": "pole",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "wick",
+					"leave": 1064,
+					"from": "rinse",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "wick"
+				}
+			]
+		},
+		{
+			"npc": 248,
+			"id": "cosima",
+			"name": "Cosima Lune",
+			"job": "Orphan, the Whisper's housekeeper",
+			"size": 0.96,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#6b4430",
+				"hair": "#2c2c3a",
+				"tunic": "#5a6288",
+				"pants": "#2e2622"
+			},
+			"home": "handle",
+			"lines": [
+				"They're expecting you. They always say, 'Not today,' and then they put out a second cup.",
+				"The Whisper leaves clues about. A page here. A name there. I dust round them. Yesterday I moved one nearer the door. I think that I'm helping. I don't know what I'm helping with."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "cook",
+					"place": "handle"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 513,
+					"from": "handle",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 710,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "shop",
+					"place": "sleeve",
+					"leave": 760,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 840,
+					"act": "laundry",
+					"place": "rinse",
+					"leave": 815,
+					"from": "sleeve",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "read",
+					"place": "handle",
+					"leave": 984,
+					"from": "rinse",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "cook",
+					"place": "handle"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "handle"
+				}
+			],
+			"keeps": "handle"
+		},
+		{
+			"npc": 249,
+			"id": "ottavia_marl",
+			"name": "Ottavia Marl",
+			"job": "Market gossip and listener",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#9a9a9a",
+				"tunic": "#7c86a8",
+				"pants": "#3a3a48"
+			},
+			"home": "three",
+			"lines": [
+				"I'm only a silly old woman buying onions. Who was that you were with? What did he say? How tall?",
+				"There's a man called Imre who comes at midsummer, and stands at my sister's stall. I used to dance with him! He trod on my foot! And I have to say, 'Lovely weather, stranger.' She made me promise. I was so angry with her that I kept it."
+			],
+			"day": [
+				{
+					"at": 450,
+					"act": "eat",
+					"place": "three"
+				},
+				{
+					"at": 540,
+					"act": "shop",
+					"place": "hook",
+					"leave": 529,
+					"from": "three",
+					"lane": 0.8
+				},
+				{
+					"at": 630,
+					"act": "shop",
+					"place": "sleeve",
+					"leave": 607,
+					"from": "hook",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 700,
+					"from": "sleeve",
+					"lane": 0.8
+				},
+				{
+					"at": 810,
+					"act": "shop",
+					"place": "half",
+					"leave": 799,
+					"from": "spoon",
+					"lane": 0.8
+				},
+				{
+					"at": 900,
+					"act": "shop",
+					"place": "jars",
+					"leave": 893,
+					"from": "half",
+					"lane": 0.8
+				},
+				{
+					"at": 990,
+					"act": "visit",
+					"place": "lost",
+					"leave": 955,
+					"from": "jars",
+					"lane": 0.8
+				},
+				{
+					"at": 1110,
+					"act": "eat",
+					"place": "three",
+					"leave": 1093,
+					"from": "lost",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "three"
+				}
+			]
+		},
+		{
+			"npc": 250,
+			"id": "renzo_marl",
+			"name": "Renzo Marl",
+			"job": "Retired gondolier",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#5a6288",
+				"pants": "#2e2622"
+			},
+			"home": "three",
+			"lines": [
+				"I can still pole a boat in the dark. It's only in the light that I lose my way.",
+				"I knocked at a baker's. The bread was on the sill, still hot. I took one, and I left a coin. I've told nobody but Odette, and she turned down the bed in a room she says she hasn't got."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "fish",
+					"place": "marsh",
+					"leave": 300,
+					"from": "three",
+					"lane": -0.8
+				},
+				{
+					"at": 600,
+					"act": "play",
+					"place": "rinse",
+					"leave": 556,
+					"from": "marsh",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 710,
+					"from": "rinse",
+					"lane": 0.2
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "three",
+					"leave": 750,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "stair",
+					"leave": 997,
+					"from": "three",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "three",
+					"leave": 1117,
+					"from": "stair",
+					"lane": -0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "three"
+				}
+			]
+		},
+		{
+			"npc": 251,
+			"id": "dario_marl",
+			"name": "Dario Marl",
+			"job": "Mirror-maker",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#5a6288",
+				"pants": "#2e2622"
+			},
+			"home": "unsil",
+			"lines": [
+				"Don't turn round. It's probably nothing. It's usually rather friendly.",
+				"Sidony tried on the new jerkin, and there was a man in it, behind her, holding an umbrella. She didn't turn round for a long, long time."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "work",
+					"place": "edge",
+					"leave": 385,
+					"from": "unsil",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 701,
+					"from": "edge",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "lost",
+					"leave": 757,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "rinse",
+					"leave": 1004,
+					"from": "lost",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "unsil",
+					"leave": 1119,
+					"from": "rinse",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "unsil"
+				}
+			],
+			"keeps": "edge",
+			"side": -1
+		},
+		{
+			"npc": 252,
+			"id": "petronella_marl",
+			"name": "Petronella Marl",
+			"job": "Laundress",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#8d5a3b",
+				"hair": "#2c2c3a",
+				"tunic": "#4a4a5e",
+				"pants": "#23243a"
+			},
+			"home": "unsil",
+			"lines": [
+				"I found a letter, a tooth and a false beard. I've washed the beard.",
+				"Nico's shirts come in with one button gone. Every time. I sew it on. He takes it off. We've never spoken of it. It's more or less a friendship."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "rinse",
+					"leave": 279,
+					"from": "unsil",
+					"lane": 0.2
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "unsil",
+					"leave": 519,
+					"from": "rinse",
+					"lane": -0.2
+				},
+				{
+					"at": 600,
+					"act": "laundry",
+					"place": "rinse",
+					"leave": 579,
+					"from": "unsil",
+					"lane": 0.2
+				},
+				{
+					"at": 780,
+					"act": "shop",
+					"place": "sleeve",
+					"leave": 755,
+					"from": "rinse",
+					"lane": 0
+				},
+				{
+					"at": 900,
+					"act": "laundry",
+					"place": "rinse",
+					"leave": 875,
+					"from": "sleeve",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "cook",
+					"place": "unsil",
+					"leave": 1059,
+					"from": "rinse",
+					"lane": -0.2
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "unsil"
+				}
+			]
+		},
+		{
+			"npc": 253,
+			"id": "elio_marl",
+			"name": "Elio Marl",
+			"job": "Pupil and forger of notes",
+			"size": 0.9,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#4a2218",
+				"tunic": "#4a4a5e",
+				"pants": "#2e2622"
+			},
+			"home": "unsil",
+			"lines": [
+				"I can sign your name better than you can. I won't. I just think you should slope it more.",
+				"Vesper pays me to finish torn portraits. I could do yours. I've got the chin already. I don't know where from."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "unsil"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 527,
+					"from": "unsil",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 710,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 770,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "half",
+					"leave": 953,
+					"from": "school",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "unsil",
+					"leave": 1129,
+					"from": "half",
+					"lane": 0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "unsil"
+				}
+			]
+		},
+		{
+			"npc": 254,
+			"id": "nerissa_marl",
+			"name": "Nerissa Marl",
+			"job": "Pupil",
+			"size": 0.81,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#7c86a8",
+				"pants": "#3a3a48"
+			},
+			"home": "unsil",
+			"lines": [
+				"Who d'you want to be? That one's a duke. That one's a duck. It's the same mask, it's how you stand.",
+				"Great-Aunt lets me mind the masks. Vesper says I should do the old man who comes at midsummer. 'Eleven... eleven... I'm just looking.' And she laughs, and then her eyes run, and she says that it's the varnish."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "unsil"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school",
+					"leave": 527,
+					"from": "unsil",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "play",
+					"place": "hook",
+					"leave": 707,
+					"from": "school",
+					"lane": 0.6
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 767,
+					"from": "hook",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "hook",
+					"leave": 947,
+					"from": "school",
+					"lane": 0.6
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "unsil",
+					"leave": 1064,
+					"from": "hook",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "unsil"
+				}
+			]
+		},
+		{
+			"npc": 255,
+			"id": "ginevra_marl",
+			"name": "Ginevra Marl",
+			"job": "Teacher of noticing",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#2b2d4a",
+				"pants": "#3a3a48"
+			},
+			"home": "school",
+			"lines": [
+				"What's different about me since you came in? Think. ...Nothing. But now you're awake.",
+				"Imelda puts a memory back through someone's door once a week. The next morning, their children come in and notice everything. It's playing havoc with my marks."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "read",
+					"place": "school"
+				},
+				{
+					"at": 540,
+					"act": "teach",
+					"place": "school"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 710,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "teach",
+					"place": "school",
+					"leave": 770,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "shop",
+					"place": "jars",
+					"leave": 1005,
+					"from": "school",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "school",
+					"leave": 1125,
+					"from": "jars",
+					"lane": -0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "school"
+				}
+			],
+			"keeps": "school"
+		},
+		{
+			"npc": 256,
+			"id": "aurelio_marl",
+			"name": "Aurelio Marl",
+			"job": "Eel-hunter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#6b4430",
+				"hair": "#2c2c3a",
+				"tunic": "#5a6288",
+				"pants": "#3a3a48"
+			},
+			"home": "school",
+			"lines": [
+				"Fish by touch. You see your mother down there, and you'll be in the water before you've thought.",
+				"Silvio wants them fat. I want them strangers. We've got different standards."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "hunt",
+					"place": "marsh",
+					"leave": 256,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 600,
+					"act": "deliver",
+					"place": "spoon",
+					"leave": 559,
+					"from": "marsh",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon"
+				},
+				{
+					"at": 780,
+					"act": "sleep",
+					"place": "school",
+					"leave": 770,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "rinse",
+					"leave": 950,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "school",
+					"leave": 1130,
+					"from": "rinse",
+					"lane": 0.2
+				},
+				{
+					"at": 1200,
+					"act": "hunt",
+					"place": "marsh",
+					"leave": 1156,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "school",
+					"leave": 1336,
+					"from": "marsh",
+					"lane": -0.4
+				}
+			]
+		},
+		{
+			"npc": 257,
+			"id": "taddeo_marl",
+			"name": "Taddeo Marl",
+			"job": "Child",
+			"size": 0.64,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#3b2416",
+				"tunic": "#7c86a8",
+				"pants": "#2e2622"
+			},
+			"home": "school",
+			"lines": [
+				"MY GRANDMA'S A SPY. SHE'S GOT A HAT FOR IT.",
+				"The Whisper gave me a sweet and said, 'What do you know?' And I said, 'Everything.' And they said, 'Me too. It's horrible, isn't it?'"
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "school"
+				},
+				{
+					"at": 540,
+					"act": "play",
+					"place": "school"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 707,
+					"from": "school",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "school",
+					"leave": 767,
+					"from": "spoon",
+					"lane": 0
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "half",
+					"leave": 891,
+					"from": "school",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "school",
+					"leave": 1071,
+					"from": "half",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "school"
+				}
+			]
+		},
+		{
+			"npc": 258,
+			"id": "gil_marl",
+			"name": "Gil Marl",
+			"job": "Orphan, whelk-seller and lookout",
+			"size": 0.93,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#b5452a",
+				"tunic": "#8f8fa0",
+				"pants": "#23243a"
+			},
+			"home": "three",
+			"lines": [
+				"Whelks! Fresh whelks! And the magistrate's clerk crossed at nine. Whelks!",
+				"Sidony says that I'm the best she's got. I've never found anything out. I only ask folk how they are."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "fish",
+					"place": "marsh",
+					"leave": 313,
+					"from": "three",
+					"lane": 0.4
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "hook",
+					"leave": 486,
+					"from": "marsh",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "hook"
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "lost",
+					"leave": 755,
+					"from": "hook",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "work",
+					"place": "hook",
+					"leave": 995,
+					"from": "lost",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "three",
+					"leave": 1189,
+					"from": "hook",
+					"lane": 0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "three"
+				}
+			]
+		},
+		{
+			"npc": 259,
+			"id": "donata",
+			"name": "Donata Sorn",
+			"job": "Net-mender and listener",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#9a9a9a",
+				"tunic": "#2b2d4a",
+				"pants": "#23243a"
+			},
+			"home": "ladle",
+			"lines": [
+				"Mending a net's all about the holes. You leave the right ones.",
+				"I've been wondering whether to tell Sidony something. Fifteen years is a long time to wonder. She'll ask me why I waited. Because he asked nicely, that's why, and because she'd have gone after him."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "pole",
+					"leave": 349,
+					"from": "ladle",
+					"lane": 0.8
+				},
+				{
+					"at": 600,
+					"act": "chat",
+					"place": "rinse",
+					"leave": 594,
+					"from": "pole",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 712,
+					"from": "rinse",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "pole",
+					"leave": 769,
+					"from": "spoon",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "lost",
+					"leave": 1005,
+					"from": "pole",
+					"lane": 0.6
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "ladle",
+					"leave": 1122,
+					"from": "lost",
+					"lane": 0.8
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "ladle"
+				}
+			]
+		},
+		{
+			"npc": 260,
+			"id": "luca",
+			"name": "Luca Sorn",
+			"job": "Night poleman",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#3a3d63",
+				"pants": "#23243a"
+			},
+			"home": "ladle",
+			"lines": [
+				"Sit in the middle. Don't tell me who you are. Honestly, I'd rather not.",
+				"There's one with a voice like warm milk. I took them to the yard, and the next day I heard about a crane. I told Vesper. Vesper went so white that I thought they'd fall in."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "sleep",
+					"place": "ladle",
+					"leave": 409,
+					"from": "pole",
+					"lane": -0.8
+				},
+				{
+					"at": 840,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 821,
+					"from": "ladle",
+					"lane": -0.4
+				},
+				{
+					"at": 900,
+					"act": "fish",
+					"place": "marsh",
+					"leave": 859,
+					"from": "spoon",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "chat",
+					"place": "half",
+					"leave": 1031,
+					"from": "marsh",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "deliver",
+					"place": "marsh",
+					"leave": 1151,
+					"from": "half",
+					"lane": -0.8
+				},
+				{
+					"at": 1380,
+					"act": "deliver",
+					"place": "pole",
+					"leave": 1349,
+					"from": "marsh",
+					"lane": -0.6
+				}
+			]
+		},
+		{
+			"npc": 261,
+			"id": "sylvie_marl",
+			"name": "Sylvie Marl",
+			"job": "Orphan, pupil",
+			"size": 0.79,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2d8c8",
+				"hair": "#d9c8a0",
+				"tunic": "#5a6288",
+				"pants": "#23243a"
+			},
+			"home": "school",
+			"lines": [
+				"I used to be forgotten. I'm much better now, thank you.",
+				"Imelda looks at all her jars differently since me. She's stopped stacking them."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "school"
+				},
+				{
+					"at": 540,
+					"act": "school",
+					"place": "school"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "spoon",
+					"leave": 710,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "school",
+					"leave": 770,
+					"from": "spoon",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "jars",
+					"leave": 945,
+					"from": "school",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "school",
+					"leave": 1065,
+					"from": "jars",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "school"
+				}
+			]
+		}
+	],
+	"doors": {
+		"style": "gap",
+		"colors": [
+			"#7a5cc4",
+			"#c9cddb",
+			"#1c1d30"
+		]
+	}
+}
