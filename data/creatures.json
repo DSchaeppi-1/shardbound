@@ -5863,8 +5863,18 @@
         "leg_r": 1.7,
         "stance": 1.1,
         "fierce": 1.0,
-        "eye_glow": "#ffb347"
-      }
+        "eye_glow": "#ffb347",
+        "horn_len": 1.3,
+        "horn_r": 1.3,
+        "bristle_len": 0.7,
+        "feet": "pad",
+        "fur_tips": 0.2
+      },
+      "extras": [
+        "tusks",
+        "back_grove",
+        "bristles"
+      ]
     },
     "the_colossus_engine": {
       "name": "The Colossus Engine",
@@ -5955,8 +5965,14 @@
         "arm_r": 2.0,
         "arm_len": 1.4,
         "fierce": 1.0,
-        "eye_glow": "#ffb347"
-      }
+        "eye_glow": "#ffb347",
+        "glass_color": "#ffb060",
+        "muscle": 1.0
+      },
+      "extras": [
+        "stone_plates",
+        "glass_core"
+      ]
     },
     "the_rot_queen": {
       "name": "The Rot Queen",
@@ -6129,7 +6145,7 @@
     },
     "the_cinder_tyrant": {
       "name": "The Cinder Tyrant",
-      "body": "flyer",
+      "body": "quad",
       "size": 7.5,
       "skin": {
         "pattern": "cracks",
@@ -6216,12 +6232,37 @@
       "shape": {
         "accent_wings": true,
         "fierce": 1.0,
-        "eye_glow": "#ffb347"
-      }
+        "eye_glow": "#ffb347",
+        "_reads": "dragon tyrant (four legs, wings)",
+        "len": 1.3,
+        "girth": 1.1,
+        "chest": 1.3,
+        "neck": 1.2,
+        "neck_up": 0.7,
+        "head": 1.15,
+        "snout": 1.4,
+        "snout_r": 1.0,
+        "tail": 1.7,
+        "tail_r": 1.2,
+        "leg_r": 1.3,
+        "legs": 1.0,
+        "wings": 1.4,
+        "horn_style": "bull",
+        "horn_len": 1.1,
+        "horn_r": 1.3,
+        "bristle_len": 0.9,
+        "pupil": "slit",
+        "feet": "talon"
+      },
+      "extras": [
+        "horns",
+        "back_plates",
+        "bristles"
+      ]
     },
     "the_tempest_wyrm": {
       "name": "The Tempest Wyrm",
-      "body": "flyer",
+      "body": "quad",
       "size": 8.0,
       "skin": {
         "pattern": "veins",
@@ -6300,8 +6341,31 @@
       "shape": {
         "accent_wings": true,
         "fierce": 1.0,
-        "eye_glow": "#ffb347"
-      }
+        "eye_glow": "#ffb347",
+        "_reads": "storm wyrm (long serpentine dragon)",
+        "len": 1.6,
+        "girth": 0.8,
+        "neck": 1.6,
+        "neck_up": 0.6,
+        "head": 1.0,
+        "snout": 1.5,
+        "snout_r": 0.85,
+        "tail": 2.4,
+        "tail_r": 1.0,
+        "leg_r": 0.95,
+        "legs": 0.75,
+        "stance": 1.2,
+        "wings": 1.5,
+        "horn_style": "up",
+        "horn_len": 1.2,
+        "pupil": "slit",
+        "feet": "talon"
+      },
+      "extras": [
+        "horns",
+        "fork_tail",
+        "frill"
+      ]
     },
     "the_hollow_mind": {
       "name": "The Hollow Mind",
@@ -6482,8 +6546,15 @@
         "arm_r": 1.1,
         "arm_len": 1.3,
         "fierce": 1.0,
-        "eye_glow": "#ffb347"
-      }
+        "eye_glow": "#ffb347",
+        "crown": 2.2,
+        "blunt_hands": true,
+        "feet": "none"
+      },
+      "extras": [
+        "leaf_crown",
+        "root_feet"
+      ]
     },
     "the_chimera_prime": {
       "name": "The Chimera Prime",
@@ -6587,8 +6658,20 @@
         "leg_r": 1.2,
         "ears": 0.6,
         "fierce": 1.0,
-        "eye_glow": "#ffb347"
-      }
+        "eye_glow": "#ffb347",
+        "wings": 0.7,
+        "horn_style": "curl",
+        "horn_len": 1.0,
+        "horn_r": 1.3,
+        "mane_len": 2.0,
+        "pupil": "slit"
+      },
+      "extras": [
+        "horns",
+        "frill",
+        "tail_club"
+      ],
+      "fur": 0.06
     }
   },
   "pools": {

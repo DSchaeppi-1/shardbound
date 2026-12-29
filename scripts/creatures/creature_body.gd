@@ -1610,6 +1610,37 @@ func add_extras(list: Array) -> int:
 					st2.position = Vector3(cos(ra) * rr2, ry - rlen * 0.5, sin(ra) * rr2)
 					st2.rotation = Vector3(rrng.randf_range(-0.12, 0.12), -ra + PI / 2, rrng.randf_range(-0.1, 0.1))
 					add_child(st2)
+			"back_grove":   # S38: small trees growing along the back (Worldroot Behemoth)
+				var TS2 := preload("res://scripts/world/terrain_streamer.gd")
+				var gy: float = torso.position.y if torso else 1.0
+				var gg := _sh("girth")
+				var gl := _sh("len")
+				var lm2 := ShaderMaterial.new()
+				lm2.shader = preload("res://assets/shaders/foliage_cards.gdshader")
+				lm2.set_shader_parameter("leaf_tex", load("res://assets/textures/foliage/leaf_card.png"))
+				lm2.set_shader_parameter("albedo", Color(0.2, 0.42, 0.14))
+				lm2.set_shader_parameter("sway", 0.04)
+				var bark := StandardMaterial3D.new()
+				bark.albedo_color = Color(0.3, 0.22, 0.15)
+				bark.roughness = 0.95
+				for i in 5:
+					var tz2 := lerpf(0.55, -0.6, float(i) / 4.0) * gl
+					var tx2 := (0.12 if i % 2 == 0 else -0.14) * gg
+					var th := 0.45 + 0.12 * float(i % 3)
+					var trunk := MeshInstance3D.new()
+					var tcm := CylinderMesh.new()
+					tcm.top_radius = 0.03
+					tcm.bottom_radius = 0.06
+					tcm.height = th
+					trunk.mesh = tcm
+					trunk.material_override = bark
+					trunk.position = Vector3(tx2, gy + 0.42 * gg + th * 0.5, tz2)
+					add_child(trunk)
+					var cr2 := MeshInstance3D.new()
+					cr2.mesh = TS2.card_crown(0.3, 0.24, 28, 40 + i, 0.3)
+					cr2.material_override = lm2
+					cr2.position = Vector3(tx2, gy + 0.42 * gg + th + 0.12, tz2)
+					add_child(cr2)
 			"spine_dome":   # M21: a hedgehog's dome of spines over the back
 				var dy: float = torso.position.y if torso else 1.0
 				var rng := RandomNumberGenerator.new()

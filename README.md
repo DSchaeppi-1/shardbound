@@ -19,7 +19,13 @@ volcanic badlands.
 | ![ley spring](docs/screenshots/ley_spring.png) | ![vent](docs/screenshots/vent.png) |
 | ![citizens and ward](docs/screenshots/citizens.png) | ![creatures](docs/screenshots/creature_closeup.png) |
 
-### What's new (session 34: art pass)
+### What's new (session 38: the bestiary)
+- **83 creatures** (was 33), each designed in `docs/BESTIARY.md`: guild beasts, roaming Wilds (wolves, bears, elk, goblin-like Snatchkin, trolls, a heath drake), and the Glassfallen that walk at night (the Faded, Hollow Walkers, glass hounds, shard golems)
+- Creatures keep hours: night hunters come out after dark, grazers by day
+- Every body is one smooth skinned surface with its own animal proportions, real horns, tusks and antlers, clawed paws, hooves or talons, clawed hands, fangs, fierce brows and eyes that shine in the dark
+- Hair-like fur that carries each coat's pattern, baked shading (darker backs, shadowed creases), feathered bird wings, and guardians rebuilt (two true dragons, a walking forest)
+
+## What's new (session 34: art pass)
 - The Riftwalker is a skinned, animated character (CC0 Kenney model, idle / walk / run / jump / attack / cast clips) with an original skin per walker
 - Trees have leaf-card crowns with an original leaf texture; jungles and swamps grow CC0 fern, reed and flower beds; boulders are scanned CC0 stones
 - Thornwild has its own warm colour grade, and the game camera softly blurs the far background
