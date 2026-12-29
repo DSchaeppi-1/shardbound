@@ -22,3 +22,8 @@ All third-party assets are CC0 (public domain). Source and licence recorded per 
 | `assets/models/plants/fern_02/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/fern_02 | CC0 |
 | `assets/models/plants/shrub_03/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/shrub_03 | CC0 |
 | `assets/models/plants/flower_empodium/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/flower_empodium | CC0 |
+| `assets/models/rocks/rock_07/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/rock_07 | CC0 |
+| `assets/models/rocks/rock_09/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/rock_09 | CC0 |
+| `assets/models/wood/tree_stump_01/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/tree_stump_01 | CC0 |
+| `assets/models/wood/dead_tree_trunk/*` (glTF 1k) | Poly Haven — https://polyhaven.com/a/dead_tree_trunk | CC0 |
+| `assets/textures/foliage/leaf_card.png` | Original, drawn by `tools/make_leaf_card.py` | CC0 (project) |

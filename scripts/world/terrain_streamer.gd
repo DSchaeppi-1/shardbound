@@ -54,6 +54,7 @@ func _ready() -> void:
 		_ground_mat = _make_fallback_material()
 	_build_shared_meshes()
 	GroundPlants.warm()        # CC0 plant glTFs, loaded once
+	_scanned_boulders()
 	# Warm-up: decode the building / roof textures now instead of on the first city chunk.
 	for base in [PROPS_TEX + "plastered_wall_04", PROPS_TEX + "roof_tiles_14"]:
 		for suffix in ["_diff_1k.jpg", "_nor_gl_1k.jpg"]:
@@ -378,7 +379,8 @@ func _build_shared_meshes() -> void:
 	_meshes["canopy_cards"] = card_crown(2.6, 2.1, 150, 12, 1.5)
 	_meshes["palm_cards"] = card_crown(3.4, 1.0, 190, 24, 1.6)
 	_meshes["bush"] = lumpy_crown(0.9, 0.6, 5, 37)
-	_meshes["rock"] = lumpy_crown(1.15, 0.7, 4, 51)     # boulder cluster
+	_meshes["rock"] = lumpy_crown(1.15, 0.7, 4, 51)     # boulder cluster (replaced by scanned stones below if present)
+	_meshes["ore_rock"] = _meshes["rock"]
 	var crystal := PrismMesh.new()
 	crystal.size = Vector3(0.7, 2.2, 0.7)
 	_meshes["crystal"] = crystal
@@ -467,6 +469,23 @@ static func _moss_mesh(r: float, len: float) -> ArrayMesh:
 			st.set_normal(-n)
 			st.add_vertex(v[0])
 	return st.commit()
+
+
+## Art pass: the harvestable rock becomes a cluster of CC0 scanned stones
+## (data/ground_plants.json "boulders") with their own material; ore keeps
+## the lumpy mesh so its tint still reads.
+func _scanned_boulders() -> void:
+	var parts: Array = []
+	for bp in GroundPlants.cfg().get("boulders", {}).get("parts", []):
+		var ms := GroundPlants.model_meshes(str(bp[0]))
+		if ms.is_empty():
+			return   # all or nothing: keep the procedural boulders
+		var b := Basis(Vector3.UP, float(bp[4])).scaled(Vector3.ONE * float(bp[1]))
+		parts.append([ms[0], Transform3D(b, Vector3(float(bp[2]), -0.4, float(bp[3])))])
+	var m := GroundPlants.bake_parts(parts)
+	if m:
+		m.set_meta("own_mat", true)
+		_meshes["rock"] = m
 
 
 ## Leaf cards for a crown of radius r / half-height hh: `n` alpha-cut quads of
@@ -807,7 +826,7 @@ func _flush_batch(root: Node3D, batch: Dictionary) -> void:
 			owners[i].visual_refs.append([mm, i])
 		var mmi := MultiMeshInstance3D.new()
 		mmi.multimesh = mm
-		if parts[1] != "*":
+		if parts[1] != "*" and not mm.mesh.has_meta("own_mat"):
 			mmi.material_override = _mat(parts[1])
 		apply_lod(mmi, parts[0])
 		root.add_child(mmi)
@@ -885,7 +904,7 @@ const RESOURCE_DEFS := {
 	"narco_bush":   {"yield": {"narcoberry": 3, "fiber": 1}, "hp": 20, "mesh": ["bush"], "mat": ["spore"], "scale": [0.7, 1.0]},
 	"mushroom":     {"yield": {"mushroom": 2, "spores": 1}, "hp": 15, "mesh": ["mushcap"], "mat": ["spore"], "scale": [0.4, 0.6]},
 	"rock":         {"yield": {"stone": 3, "flint": 2}, "hp": 150, "mesh": ["rock"], "mat": ["rock"], "scale": [0.8, 1.8]},
-	"ore":          {"yield": {"metal_ore": 2, "stone": 1}, "hp": 220, "mesh": ["rock"], "mat": ["ore"], "scale": [1.0, 1.6]},
+	"ore":          {"yield": {"metal_ore": 2, "stone": 1}, "hp": 220, "mesh": ["ore_rock"], "mat": ["ore"], "scale": [1.0, 1.6]},
 	"crystal":      {"yield": {"aether_shard": 1, "stone": 1}, "hp": 260, "mesh": ["crystal"], "mat": ["crystal"], "scale": [0.8, 1.4]},
 }
 

@@ -2235,15 +2235,26 @@ func run(m: Node) -> void:
 	add_child(gp_root)
 	var gp_rng := RandomNumberGenerator.new()
 	gp_rng.seed = 7
+	GP.cfg()["biomes"]["jungle"]["extras"] = {"stump": [2, 2], "log": [1, 1]}   # not placed in play yet (see the data note)
 	var gp_n: int = GP.build(gp_root, Vector2i(6, 0), gp_rng, "jungle", [], main.streamer)
+	GP.cfg()["biomes"]["jungle"].erase("extras")
 	var gp_mm := 0
 	var gp_lit := true
 	for gp_c in gp_root.get_children():
-		if gp_c is MultiMeshInstance3D:
+		if gp_c is MultiMeshInstance3D and gp_c.get_meta("plant_kind", "") == "plant":
 			gp_mm += 1
 			var gp_m = gp_c.multimesh.mesh.surface_get_material(0)
 			gp_lit = gp_lit and gp_m is StandardMaterial3D and gp_m.backlight_enabled and gp_m.albedo_texture != null
+	var gp_extra := 0
+	var gp_bodies := 0
+	for gp_c in gp_root.get_children():
+		if gp_c is MultiMeshInstance3D and gp_c.get_meta("plant_kind", "") == "extra":
+			gp_extra += gp_c.multimesh.instance_count
+		elif gp_c is StaticBody3D:
+			gp_bodies += 1
 	gp_root.free()
+	var gp_rock: Mesh = main.streamer._meshes["rock"]
+	check(gp_extra > 0 and gp_bodies == gp_extra and gp_rock.has_meta("own_mat") and gp_rock.get_faces().size() / 3 > 10000, "art pass: CC0 stumps / fallen trunks with colliders (%d) and scanned-stone boulders (%d tris)" % [gp_extra, gp_rock.get_faces().size() / 3])
 	check(GP.variant_count() >= 13 and GP.clump_count() == 3 and gp_n > 12 and gp_mm > 0 and gp_mm <= 3 and gp_lit, "CC0 fern / reed / flower beds load from glTF (%d variants) and cluster in a jungle chunk (%d plants, %d batches)" % [GP.variant_count(), gp_n, gp_mm])
 	var rv_code: String = load("res://assets/shaders/river.gdshader").code
 	check(rv_code.contains("rapid") and rv_code.contains("contact") and rv_code.contains("streak"), "rivers: flow streaks, faster white water on drops, foam where the current meets rocks (steepest so far %.2f)" % main.streamer.rapids_max)
