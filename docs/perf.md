@@ -163,3 +163,11 @@ Remaining worst slots: a whole non-city chunk's scatter ("all", 6.7-8.3 ms), cit
 the rest 2.9-3.0 ms. The plaza spot's high average was start-up streaming still settling (an A/B
 with envoys, ley springs, creatures or the HUD switched off reads 3.2-3.5 ms a minute later),
 so its settle is now 4x SETTLE.
+
+## S34 (2026-12-29): CC0 ground plants
+Poly Haven fern / reed / flower beds (`scripts/world/ground_plants.gd`). First version pushed the worst
+"all" scatter slot from ~8 to 13.7-14.5 ms: ~800 analytic `GameData.height` / `fluid_at` calls per jungle
+chunk. Now: fluid + slope checked once per bed, plant heights read bilinearly from the chunk's sampled grid
+(`streamer.grid_height`), tinted meshes built at start. Result over 4 runs: "all" 7.8 ms, plants worst 2.4 ms,
+city walk 0 / 0 / 1 / 0 frames over 16.7 ms (the one was 16.9 ms; worst otherwise 12.8-16.0 ms).
+Plants cast no shadows, use runtime LODs (ImporterMesh.generate_lods) and a 75 m range; 1 draw per kind per chunk.

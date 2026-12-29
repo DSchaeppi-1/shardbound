@@ -591,7 +591,7 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 	if biome == "jungle":
 		_light_shafts(root, ox, oz, rng)
 	props_placed += DistrictProps.build(root, key, rng, g, blocked, self)   # M19 guild dressing
-	GroundPlants.build(root, key, rng, biome, blocked, self)              # CC0 fern / reed / flower beds
+	GroundPlants.build(root, key, rng, biome, blocked, self, h)              # CC0 fern / reed / flower beds
 	_flush_batch(root, batch)
 
 
@@ -779,6 +779,22 @@ static func set_range(gi: GeometryInstance3D, end: float) -> void:
 
 func _scatter_plaza(root: Node3D, rng: RandomNumberGenerator) -> void:
 	pass  # The plaza is decorated once by World (fountain, waystones).
+
+
+## Ground height from a chunk's sampled grid (bilinear, matches the rendered
+## mesh); falls back to the analytic height outside the chunk.
+func grid_height(h: PackedFloat32Array, key: Vector2i, x: float, z: float) -> float:
+	var fx := (x - key.x * CHUNK) / RES
+	var fz := (z - key.y * CHUNK) / RES
+	if h.size() != N * N or fx < 0.0 or fz < 0.0 or fx > N - 1 or fz > N - 1:
+		return GameData.height(x, z)
+	var i0 := mini(int(fx), N - 2)
+	var j0 := mini(int(fz), N - 2)
+	var tx := fx - i0
+	var tz := fz - j0
+	var a := lerpf(h[j0 * N + i0], h[j0 * N + i0 + 1], tx)
+	var b := lerpf(h[(j0 + 1) * N + i0], h[(j0 + 1) * N + i0 + 1], tx)
+	return lerpf(a, b, tz)
 
 
 func _rand_point(rng: RandomNumberGenerator, ox: float, oz: float) -> Vector3:
