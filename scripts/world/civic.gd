@@ -73,6 +73,75 @@ static func front(p: Dictionary) -> Vector3:
 	return Vector3(0, 0, 1).rotated(Vector3.UP, deg_to_rad(float(p["yaw"]))).snapped(Vector3.ONE * 0.001)
 
 
+## Where one person sits: {way: points walked from in front of the building (world x, z), the last one the seat; face}.
+## Pews fill from the altar back, the square's benches go round. Keep in step with _nave, _round, _open_crown and _square.
+static func seat(p: Dictionary, n: int) -> Dictionary:
+	var way: Array = []
+	var face := Vector2(0, -1)
+	var round_at := func(r_in: float, a: float, r_seat: float, mid: float, from: float) -> void:
+		var steps := maxi(1, ceili(absf(a - from) / 0.35))
+		for i in steps + 1:
+			var b := lerpf(from, a, float(i) / steps)
+			way.append(Vector2(sin(b) * r_in, mid + cos(b) * r_in))
+		way.append(Vector2(sin(a) * r_seat, mid + cos(a) * r_seat))
+	if p["id"] == "square":
+		var a := PI / 6.0 + TAU * ((n * 5) % 6) / 6.0
+		if a > PI:
+			a -= TAU
+		var side := 1.0 if a > 0.0 else -1.0
+		way.assign([Vector2(2.4 * side, 7.9), Vector2(1.0 * side, 6.0), Vector2(0.35 * side, 4.4)])   # round_at adds to this same list
+		var off := (0.6 if n % 12 < 6 else -0.6) / 5.2
+		round_at.call(4.4, a + off, 5.15, 0.0, 0.08 * side)
+		face = Vector2(-sin(a), -cos(a))
+	elif TEMPLES.has(p["guild"]) and TEMPLES[p["guild"]]["form"] == "round":
+		var left := n
+		for row in 3:
+			var r := 3.5 + row * 1.5
+			var count := 6 + row * 3
+			for i in count:
+				var a := angle_difference(0.0, TAU * (i + 0.5) / count)
+				if absf(a) < 1.35 / r + 0.75 / r * 0.9 or absf(angle_difference(a, PI)) < 1.0 / r:
+					continue
+				for o: float in ([-0.55, 0.55] if left < 24 else [0.0]):
+					if left == 0:
+						way.assign([Vector2(0, 13.0), Vector2(0, MID + r - 0.6)])
+						round_at.call(r - 0.6, a + o / r, r - 0.02, MID, 0.0)
+						face = Vector2(-sin(a), -cos(a))
+					left -= 1
+	else:
+		var open: bool = not TEMPLES.has(p["guild"])
+		var side := -1.0 if n % 2 else 1.0
+		var row := 5 - int(n / 2.0) % 6
+		var z := (6.2 if open else 7.6) - row * 2.1
+		var x := side * (4.1 + (-1.1 if n < 12 else 0.9))
+		way = [Vector2(0, 13.0), Vector2(0, z - 0.6), Vector2(x, z - 0.6), Vector2(x, z)]
+	var turn := deg_to_rad(float(p["yaw"]))
+	var out := PackedVector2Array()
+	for q: Vector2 in way:
+		var w := Vector3(q.x, 0, q.y).rotated(Vector3.UP, turn)
+		out.append(Vector2(p["x"] + w.x, p["z"] + w.z))
+	var f := Vector3(face.x, 0, face.y).rotated(Vector3.UP, turn)
+	return {"way": out, "face": Vector2(f.x, f.z)}
+
+
+## Height of whatever one stands on at a point of the temple's plot: its floor, the steps, or the ground.
+static func stand_y(p: Dictionary, x: float, z: float) -> float:
+	var ground := GameData.height(x, z)
+	var q := Vector3(x - p["x"], 0, z - p["z"]).rotated(Vector3.UP, -deg_to_rad(float(p["yaw"])))
+	if p["id"] != "temple" or absf(q.x) > 10.8 or q.z < -17.0:
+		return ground
+	var top := floor_of(p)
+	if q.z <= 12.0:
+		return top
+	if not p.has("drop"):
+		var w := Vector3(0, 0, 17.0).rotated(Vector3.UP, deg_to_rad(float(p["yaw"])))
+		p["drop"] = clampf(top - GameData.height(p["x"] + w.x, p["z"] + w.z), 0.15, 5.0)
+	var drop: float = p["drop"]
+	var n := maxi(1, ceili(drop / 0.19))
+	var run := n * maxf(0.36, 1.7 * drop / n)
+	return maxf(ground, top - drop * (q.z - 12.0) / run) if q.z < 12.0 + run else ground
+
+
 ## Builds what stands in this chunk, and keeps the wild and the street dressing
 ## off every plot that reaches into it (blocked).
 func build_chunk(root: Node3D, chunk: float, blocked: Array = []) -> void:

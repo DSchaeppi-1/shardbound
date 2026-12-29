@@ -1,5 +1,5 @@
 {
-	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it.",
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work, side = on the other side of it. seat = which pew or bench they take (civic.gd seats()).",
 	"guild": "veilmind",
 	"centre": [
 		0,
@@ -223,6 +223,18 @@
 			"name": "The slack water",
 			"x": 0.0,
 			"z": 320.0
+		},
+		"temple": {
+			"name": "The Still Water",
+			"x": -50.0,
+			"z": 225.0,
+			"civic": "temple"
+		},
+		"square": {
+			"name": "Half Moon Court",
+			"x": 56.0,
+			"z": 223.0,
+			"civic": "square"
 		}
 	},
 	"paths": {
@@ -1143,6 +1155,344 @@
 				12.0,
 				224.0
 			]
+		],
+		"edge>temple": [
+			[
+				33.0,
+				263.4
+			],
+			[
+				7.2,
+				250.2
+			],
+			[
+				-31.6,
+				225.0
+			]
+		],
+		"half>square": [
+			[
+				33.0,
+				198.4
+			],
+			[
+				40.5,
+				199.0
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"half>temple": [
+			[
+				33.0,
+				198.4
+			],
+			[
+				8.0,
+				199.8
+			],
+			[
+				-31.6,
+				225.0
+			]
+		],
+		"handle>square": [
+			[
+				13.0,
+				132.7
+			],
+			[
+				19.4,
+				133.3
+			],
+			[
+				40.0,
+				174.6
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"hook>square": [
+			[
+				-11.0,
+				175.2
+			],
+			[
+				-5.5,
+				175.8
+			],
+			[
+				18.0,
+				199.8
+			],
+			[
+				25.5,
+				211.0
+			],
+			[
+				39.8,
+				217.8
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"jars>square": [
+			[
+				53.0,
+				198.1
+			],
+			[
+				47.2,
+				198.7
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"ladle>square": [
+			[
+				13.0,
+				261.8
+			],
+			[
+				39.8,
+				232.2
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"lost>square": [
+			[
+				-31.0,
+				237.6
+			],
+			[
+				26.2,
+				232.2
+			],
+			[
+				39.8,
+				232.2
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"lost>temple": [
+			[
+				-31.0,
+				237.6
+			],
+			[
+				-31.6,
+				225.0
+			]
+		],
+		"rinse>square": [
+			[
+				13,
+				225
+			],
+			[
+				26.2,
+				217.8
+			],
+			[
+				39.8,
+				217.8
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"rinse>temple": [
+			[
+				13,
+				225
+			],
+			[
+				-31.6,
+				225.0
+			]
+		],
+		"school>square": [
+			[
+				13.0,
+				199.2
+			],
+			[
+				18.0,
+				199.8
+			],
+			[
+				25.5,
+				211.0
+			],
+			[
+				39.8,
+				217.8
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"school>temple": [
+			[
+				13.0,
+				199.2
+			],
+			[
+				8.0,
+				199.8
+			],
+			[
+				-31.6,
+				225.0
+			]
+		],
+		"spoon>square": [
+			[
+				33.0,
+				217.2
+			],
+			[
+				39.8,
+				217.8
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"stair>square": [
+			[
+				13.0,
+				174.2
+			],
+			[
+				19.4,
+				174.8
+			],
+			[
+				26.0,
+				187.4
+			],
+			[
+				40.5,
+				199.0
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"stair>temple": [
+			[
+				13.0,
+				174.2
+			],
+			[
+				6.7,
+				174.8
+			],
+			[
+				-31.6,
+				225.0
+			]
+		],
+		"three>square": [
+			[
+				-31.0,
+				198.8
+			],
+			[
+				-25.4,
+				199.4
+			],
+			[
+				8.0,
+				210.2
+			],
+			[
+				39.8,
+				217.8
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"three>temple": [
+			[
+				-31.0,
+				198.8
+			],
+			[
+				-25.4,
+				199.4
+			],
+			[
+				-25.4,
+				210.6
+			],
+			[
+				-31.6,
+				225.0
+			]
+		],
+		"unsil>square": [
+			[
+				33.0,
+				173.9
+			],
+			[
+				40.0,
+				174.6
+			],
+			[
+				46.6,
+				223.0
+			]
+		],
+		"unsil>temple": [
+			[
+				33.0,
+				173.9
+			],
+			[
+				26.0,
+				174.6
+			],
+			[
+				19.4,
+				187.2
+			],
+			[
+				-31.6,
+				225.0
+			]
+		],
+		"wick>temple": [
+			[
+				-11.0,
+				262.9
+			],
+			[
+				-31.6,
+				225.0
+			]
 		]
 	},
 	"people": [
@@ -1508,6 +1858,23 @@
 					"lane": 0
 				},
 				{
+					"at": 1214,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1176,
+					"from": "stair",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1317,
+					"act": "rest",
+					"place": "stair",
+					"leave": 1279,
+					"from": "temple",
+					"lane": 0
+				},
+				{
 					"at": 1320,
 					"act": "sleep",
 					"place": "stair"
@@ -1578,6 +1945,23 @@
 					"lane": 0.4
 				},
 				{
+					"at": 1218,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1180,
+					"from": "stair",
+					"lane": 0,
+					"seat": 1
+				},
+				{
+					"at": 1323,
+					"act": "rest",
+					"place": "stair",
+					"leave": 1285,
+					"from": "temple",
+					"lane": 0
+				},
+				{
 					"at": 1380,
 					"act": "sleep",
 					"place": "stair"
@@ -1640,6 +2024,23 @@
 					"leave": 1068,
 					"from": "pole",
 					"lane": 0.6
+				},
+				{
+					"at": 1202,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1172,
+					"from": "wick",
+					"lane": 0,
+					"seat": 2
+				},
+				{
+					"at": 1257,
+					"act": "rest",
+					"place": "wick",
+					"leave": 1227,
+					"from": "temple",
+					"lane": 0
 				},
 				{
 					"at": 1260,
@@ -1714,12 +2115,46 @@
 					"lane": -0.4
 				},
 				{
+					"at": 1096,
+					"act": "bench",
+					"place": "square",
+					"leave": 1083,
+					"from": "spoon",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1178,
+					"act": "visit",
+					"place": "spoon",
+					"leave": 1165,
+					"from": "square",
+					"lane": 0
+				},
+				{
 					"at": 1200,
 					"act": "rest",
 					"place": "edge",
 					"leave": 1181,
 					"from": "spoon",
 					"lane": -0.8
+				},
+				{
+					"at": 1243,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1203,
+					"from": "edge",
+					"lane": 0,
+					"seat": 3
+				},
+				{
+					"at": 1317,
+					"act": "rest",
+					"place": "edge",
+					"leave": 1277,
+					"from": "temple",
+					"lane": 0
 				},
 				{
 					"at": 1320,
@@ -1788,12 +2223,46 @@
 					"lane": -0.4
 				},
 				{
+					"at": 1103,
+					"act": "bench",
+					"place": "square",
+					"leave": 1083,
+					"from": "rinse",
+					"lane": 0,
+					"seat": 1
+				},
+				{
+					"at": 1151,
+					"act": "walk",
+					"place": "rinse",
+					"leave": 1131,
+					"from": "square",
+					"lane": 0
+				},
+				{
 					"at": 1170,
 					"act": "eat",
 					"place": "lost",
 					"leave": 1154,
 					"from": "rinse",
 					"lane": -0.4
+				},
+				{
+					"at": 1229,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1210,
+					"from": "lost",
+					"lane": 0,
+					"seat": 4
+				},
+				{
+					"at": 1327,
+					"act": "rest",
+					"place": "lost",
+					"leave": 1308,
+					"from": "temple",
+					"lane": 0
 				},
 				{
 					"at": 1380,
@@ -1934,6 +2403,23 @@
 					"lane": 0.4
 				},
 				{
+					"at": 1207,
+					"act": "bench",
+					"place": "square",
+					"leave": 1182,
+					"from": "ladle",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1257,
+					"act": "rest",
+					"place": "ladle",
+					"leave": 1232,
+					"from": "square",
+					"lane": 0
+				},
+				{
 					"at": 1260,
 					"act": "sleep",
 					"place": "ladle"
@@ -2008,6 +2494,23 @@
 					"lane": 0.8
 				},
 				{
+					"at": 1145,
+					"act": "bench",
+					"place": "square",
+					"leave": 1120,
+					"from": "ladle",
+					"lane": 0,
+					"seat": 2
+				},
+				{
+					"at": 1197,
+					"act": "rest",
+					"place": "ladle",
+					"leave": 1172,
+					"from": "square",
+					"lane": 0
+				},
+				{
 					"at": 1200,
 					"act": "sleep",
 					"place": "ladle"
@@ -2069,6 +2572,23 @@
 					"leave": 947,
 					"from": "school",
 					"lane": -0.8
+				},
+				{
+					"at": 1070,
+					"act": "bench",
+					"place": "square",
+					"leave": 1037,
+					"from": "hook",
+					"lane": 0,
+					"seat": 3
+				},
+				{
+					"at": 1128,
+					"act": "walk",
+					"place": "hook",
+					"leave": 1095,
+					"from": "square",
+					"lane": 0
 				},
 				{
 					"at": 1140,
@@ -2140,6 +2660,23 @@
 					"leave": 829,
 					"from": "spoon",
 					"lane": -0.4
+				},
+				{
+					"at": 931,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 892,
+					"from": "half",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1004,
+					"act": "chat",
+					"place": "half",
+					"leave": 965,
+					"from": "temple",
+					"lane": 0
 				},
 				{
 					"at": 1020,
@@ -2307,6 +2844,23 @@
 					"lane": 0.4
 				},
 				{
+					"at": 1070,
+					"act": "bench",
+					"place": "square",
+					"leave": 1028,
+					"from": "handle",
+					"lane": 0,
+					"seat": 4
+				},
+				{
+					"at": 1137,
+					"act": "read",
+					"place": "handle",
+					"leave": 1095,
+					"from": "square",
+					"lane": 0
+				},
+				{
 					"at": 1140,
 					"act": "cook",
 					"place": "handle"
@@ -2392,12 +2946,46 @@
 					"lane": 0.8
 				},
 				{
+					"at": 1046,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1027,
+					"from": "lost",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 1090,
+					"act": "visit",
+					"place": "lost",
+					"leave": 1071,
+					"from": "temple",
+					"lane": 0
+				},
+				{
 					"at": 1110,
 					"act": "eat",
 					"place": "three",
 					"leave": 1093,
 					"from": "lost",
 					"lane": 0.8
+				},
+				{
+					"at": 1206,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1180,
+					"from": "three",
+					"lane": 0,
+					"seat": 5
+				},
+				{
+					"at": 1257,
+					"act": "rest",
+					"place": "three",
+					"leave": 1231,
+					"from": "temple",
+					"lane": 0
 				},
 				{
 					"at": 1260,
@@ -2458,12 +3046,46 @@
 					"lane": -0.8
 				},
 				{
+					"at": 931,
+					"act": "bench",
+					"place": "square",
+					"leave": 896,
+					"from": "three",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 994,
+					"act": "rest",
+					"place": "three",
+					"leave": 959,
+					"from": "square",
+					"lane": 0
+				},
+				{
 					"at": 1020,
 					"act": "chat",
 					"place": "stair",
 					"leave": 997,
 					"from": "three",
 					"lane": -0.8
+				},
+				{
+					"at": 1060,
+					"act": "bench",
+					"place": "square",
+					"leave": 1031,
+					"from": "stair",
+					"lane": 0,
+					"seat": 2
+				},
+				{
+					"at": 1114,
+					"act": "chat",
+					"place": "stair",
+					"leave": 1085,
+					"from": "square",
+					"lane": 0
 				},
 				{
 					"at": 1140,
@@ -2538,6 +3160,23 @@
 					"leave": 1119,
 					"from": "rinse",
 					"lane": -0.4
+				},
+				{
+					"at": 1223,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1180,
+					"from": "unsil",
+					"lane": 0,
+					"seat": 6
+				},
+				{
+					"at": 1317,
+					"act": "rest",
+					"place": "unsil",
+					"leave": 1274,
+					"from": "temple",
+					"lane": 0
 				},
 				{
 					"at": 1320,
@@ -2687,6 +3326,23 @@
 					"lane": 0.4
 				},
 				{
+					"at": 1214,
+					"act": "bench",
+					"place": "square",
+					"leave": 1188,
+					"from": "unsil",
+					"lane": 0,
+					"seat": 1
+				},
+				{
+					"at": 1307,
+					"act": "rest",
+					"place": "unsil",
+					"leave": 1281,
+					"from": "square",
+					"lane": 0
+				},
+				{
 					"at": 1320,
 					"act": "sleep",
 					"place": "unsil"
@@ -2758,6 +3414,23 @@
 					"lane": 0.8
 				},
 				{
+					"at": 1146,
+					"act": "bench",
+					"place": "square",
+					"leave": 1120,
+					"from": "unsil",
+					"lane": 0,
+					"seat": 5
+				},
+				{
+					"at": 1197,
+					"act": "rest",
+					"place": "unsil",
+					"leave": 1171,
+					"from": "square",
+					"lane": 0
+				},
+				{
 					"at": 1200,
 					"act": "sleep",
 					"place": "unsil"
@@ -2787,6 +3460,23 @@
 					"at": 420,
 					"act": "read",
 					"place": "school"
+				},
+				{
+					"at": 480,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 448,
+					"from": "school",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 537,
+					"act": "read",
+					"place": "school",
+					"leave": 505,
+					"from": "temple",
+					"lane": 0
 				},
 				{
 					"at": 540,
@@ -2824,6 +3514,23 @@
 					"leave": 1125,
 					"from": "jars",
 					"lane": -0.8
+				},
+				{
+					"at": 1210,
+					"act": "bench",
+					"place": "square",
+					"leave": 1188,
+					"from": "school",
+					"lane": 0,
+					"seat": 3
+				},
+				{
+					"at": 1257,
+					"act": "rest",
+					"place": "school",
+					"leave": 1235,
+					"from": "square",
+					"lane": 0
 				},
 				{
 					"at": 1260,
@@ -2961,6 +3668,23 @@
 					"lane": 0
 				},
 				{
+					"at": 831,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 799,
+					"from": "school",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 888,
+					"act": "rest",
+					"place": "school",
+					"leave": 856,
+					"from": "temple",
+					"lane": 0
+				},
+				{
 					"at": 900,
 					"act": "play",
 					"place": "half",
@@ -3048,6 +3772,23 @@
 					"lane": 0.4
 				},
 				{
+					"at": 1266,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 1240,
+					"from": "three",
+					"lane": 0,
+					"seat": 7
+				},
+				{
+					"at": 1317,
+					"act": "rest",
+					"place": "three",
+					"leave": 1291,
+					"from": "temple",
+					"lane": 0
+				},
+				{
 					"at": 1320,
 					"act": "sleep",
 					"place": "three"
@@ -3090,6 +3831,23 @@
 					"lane": 0.8
 				},
 				{
+					"at": 633,
+					"act": "quiet",
+					"place": "temple",
+					"leave": 603,
+					"from": "rinse",
+					"lane": 0,
+					"seat": 0
+				},
+				{
+					"at": 709,
+					"act": "chat",
+					"place": "rinse",
+					"leave": 679,
+					"from": "temple",
+					"lane": 0
+				},
+				{
 					"at": 720,
 					"act": "eat",
 					"place": "spoon",
@@ -3112,6 +3870,23 @@
 					"leave": 1005,
 					"from": "pole",
 					"lane": 0.6
+				},
+				{
+					"at": 1059,
+					"act": "bench",
+					"place": "square",
+					"leave": 1024,
+					"from": "lost",
+					"lane": 0,
+					"seat": 5
+				},
+				{
+					"at": 1119,
+					"act": "visit",
+					"place": "lost",
+					"leave": 1084,
+					"from": "square",
+					"lane": 0
 				},
 				{
 					"at": 1140,
@@ -3178,6 +3953,23 @@
 					"leave": 1031,
 					"from": "marsh",
 					"lane": -0.8
+				},
+				{
+					"at": 1102,
+					"act": "bench",
+					"place": "square",
+					"leave": 1083,
+					"from": "half",
+					"lane": 0,
+					"seat": 6
+				},
+				{
+					"at": 1148,
+					"act": "chat",
+					"place": "half",
+					"leave": 1129,
+					"from": "square",
+					"lane": 0
 				},
 				{
 					"at": 1200,
@@ -3251,12 +4043,46 @@
 					"lane": -0.4
 				},
 				{
+					"at": 981,
+					"act": "bench",
+					"place": "square",
+					"leave": 963,
+					"from": "jars",
+					"lane": 0,
+					"seat": 1
+				},
+				{
+					"at": 1062,
+					"act": "visit",
+					"place": "jars",
+					"leave": 1044,
+					"from": "square",
+					"lane": 0
+				},
+				{
 					"at": 1080,
 					"act": "eat",
 					"place": "school",
 					"leave": 1065,
 					"from": "jars",
 					"lane": -0.4
+				},
+				{
+					"at": 1142,
+					"act": "bench",
+					"place": "square",
+					"leave": 1120,
+					"from": "school",
+					"lane": 0,
+					"seat": 7
+				},
+				{
+					"at": 1197,
+					"act": "rest",
+					"place": "school",
+					"leave": 1175,
+					"from": "square",
+					"lane": 0
 				},
 				{
 					"at": 1200,

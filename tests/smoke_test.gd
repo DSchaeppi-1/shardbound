@@ -2797,13 +2797,31 @@ func _town_life(p: Node3D) -> void:
 				was = w
 				if i % 2 == 0 and w["out"]:
 					for b: Array in close:
-						if (b[0] as Rect2).has_point(w["pos"]) and (b[2] as Vector2).distance_to(w["pos"]) > 2.0:   # their own doorway is no wall
+						if (b[0] as Rect2).has_point(w["pos"]) and (b[2] as Vector2).distance_to(w["pos"]) > 2.0 and not (str(b[1]).ends_with("/temple") and "temple" in [w["place"], w.get("from", "")]):   # their own doorway is no wall
 							through["%s in %s" % [q["id"], b[1]]] = snappedf(i * 0.5 / 60.0, 0.1)
 	check(tl.towns.size() == 10 and total == 291 and ids.size() == total, "every town's residents are in the game, nobody twice (%d in %d towns)" % [total, tl.towns.size()])
 	var hung := 0
 	for dm in get_tree().get_nodes_in_group("town_doors"):
 		hung += int(dm.get_meta("doors"))
 	check(hung == 50, "the plain towers of the Tally, Veilmind and Quickgene get front doors (%d)" % hung)
+	# An hour out: everybody who sits in a temple or a square has a seat to themselves, on the floor, off the furniture.
+	var out_n := {"temple": 0, "square": 0}
+	var shared := []
+	for u: Dictionary in tl.towns:
+		for ten in 144:
+			var taken := {}
+			for q: Dictionary in u["people"]:
+				var w: Dictionary = tl.at(u, q, ten * 10.0 + 3.0)
+				if w.get("sit", false):
+					var spot := (w["pos"] as Vector2).snappedf(0.3)
+					if taken.has(spot):
+						shared.append("%s and %s" % [q["id"], taken[spot]])
+					taken[spot] = q["id"]
+		for q: Dictionary in u["people"]:
+			for d: Dictionary in q["day"]:
+				if d.has("seat"):
+					out_n[d["place"]] += 1
+	check(out_n["temple"] >= 50 and out_n["square"] >= 40 and shared.is_empty(), "people with a free hour sit in the temples (%d) and the squares (%d), one to a seat %s" % [out_n["temple"], out_n["square"], shared])
 	check(through.is_empty(), "nobody walks through a planned house, a temple or a hall %s" % [through])
 	check(hops.is_empty() and jump < 3.2 and dash < 6.5, "residents walk their routes without jumping (fastest second %.1f m, running %.1f m) %s" % [jump, dash, hops])
 	# In the street: bodies near the player, a talk, and the walk waits for it.

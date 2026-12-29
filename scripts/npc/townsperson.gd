@@ -9,6 +9,8 @@ var body: Node3D = null
 var lag := 0.0                  # game minutes behind the timetable (kept talking)
 var out_now := false            # in the street (false = behind a door)
 var speed := 0.0
+var sitting := false
+var temple: Dictionary = {}      # the plot of their guild's temple, for the height of its floor
 
 
 func setup(p: Dictionary, t: Node) -> void:
@@ -41,6 +43,19 @@ func show_out(v: bool) -> void:
 	out_now = v
 	visible = v
 	process_mode = Node.PROCESS_MODE_INHERIT if v else Node.PROCESS_MODE_DISABLED
+
+
+## Down onto a bench, or up from it.
+func sit(v: bool) -> void:
+	if v == sitting or body.skel == null:
+		return
+	sitting = v
+	if v:
+		settle("sit")
+	else:
+		body.position = Vector3.ZERO
+		body.skel.reset_bone_poses()
+		body.anim.play()
 
 
 ## Indoors: sits on a chair, lies in bed, or stands about.
