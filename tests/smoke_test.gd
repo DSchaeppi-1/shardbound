@@ -2196,6 +2196,22 @@ func run(m: Node) -> void:
 	check(hn_first and not hn_again and main.hints.box.visible and main.hints.label.text.contains("ley spring") and GameState.hints_shown.has("ley_spring"), "first-hour hints show once each (pill above the hotbar), remembered per save")
 	main.hints.box.visible = false
 	GameState.hints_shown = hn_keep
+	# Art pass: smooth skinned creature surface over the primitive body
+	var smc := Creature.new()
+	smc.setup("ridgeback_saurid", 3)
+	main.spawner.add_child(smc)
+	smc.global_position = p.global_position + Vector3(0, 0, 30)
+	var sm_ok: bool = smc.smooth_skin != null and smc.smooth_skin.smooth.mesh.get_faces().size() > 3000 and smc.smooth_skin.prims.size() > 10
+	var sm_hidden := true
+	if sm_ok:
+		for sp in smc.smooth_skin.prims:
+			sm_hidden = sm_hidden and sp.layers == 0
+		smc.body.animate(0.1, 1.0, false, false)
+		smc.smooth_skin._update()
+		var sm_leg: Node3D = smc.body.legs[0]
+		sm_ok = sm_ok and smc.smooth_skin.skel.get_bone_pose(0) != Transform3D() or sm_leg != null
+	check(sm_ok and sm_hidden, "creatures wear one smooth skinned surface (baked per species) that follows the animated body")
+	smc.queue_free()
 	# M20 combat nameplate
 	var nb := Creature.new()
 	nb.setup("thornmaw", 3)

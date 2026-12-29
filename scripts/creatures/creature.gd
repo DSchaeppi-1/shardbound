@@ -87,6 +87,7 @@ func start_windup() -> void:
 		FX.glint(body.head.global_position + Vector3.UP * 0.15 * float(def.get("size", 1.0)), Color(1.0, 0.9, 0.7), clampf(float(def.get("size", 1.0)), 0.6, 2.5))
 var _hurt_flash := 0.0
 var body: CreatureBody
+var smooth_skin: Node = null          # smooth_body.gd when a baked skin fits this body
 var label: Label3D
 var _gravity := 20.0
 var _air_speed := 0.0               # last vertical speed while airborne (landing squash)
@@ -156,6 +157,9 @@ func _build() -> void:
 		body.add_fur(fur_length())
 	body.mutation_glow(mutations)
 	add_child(body)
+	# Art pass: one smooth skinned surface over the primitive body (baked per species).
+	if str(Settings.get_value("character_model")) != "classic":
+		smooth_skin = preload("res://scripts/creatures/smooth_body.gd").attach(body, species_id)
 	label = Label3D.new()
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 48
