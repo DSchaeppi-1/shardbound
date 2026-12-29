@@ -485,15 +485,17 @@ func _build_biped() -> void:
 	torso.rotation.x = pitch
 	var fwd := Vector3(0, cos(pitch), sin(pitch))       # torso axis (toward the head)
 	var top := Vector3(0, 1.5, 0) + fwd * 0.55
+	var chs := lerpf(1.0, _sh("chest"), 0.5)
 	if _sh("chest") != 1.0:
 		var ch := _part(_sphere(0.42 * gr), _mat, top - fwd * 0.2 + Vector3(0, 0, 0.08))
-		ch.scale = Vector3(1.1, 1.0, 1.0) * _sh("chest")
+		ch.scale = Vector3(1.1, 0.95, 0.9) * chs
+	var shoulder_r := 0.42 * gr * chs
 	var bneck := _part(_capsule(0.16 * gr, 0.5), _mat, top + Vector3(0, 0.2, 0.15))
 	bneck.rotation.x = 0.7
 	head = Node3D.new()
-	head.position = top + Vector3(0, 0.35 + 0.1 * (1.0 - pitch), 0.3)
+	head.position = top + Vector3(0, 0.35 + 0.1 * (1.0 - pitch) + 0.3 * maxf(chs * gr - 1.0, 0.0), 0.3 + 0.15 * maxf(chs * gr - 1.0, 0.0))
 	add_child(head)
-	var hs := _sh("head")
+	var hs := _sh("head") * 1.2                          # stylised: bigger heads
 	_part(_sphere(0.28 * hs), _mat, Vector3.ZERO, head)
 	var sn := _sh("snout")
 	if sn > 0.05:
@@ -502,7 +504,10 @@ func _build_biped() -> void:
 	_eye(head, Vector3(0.14 * hs, 0.09 * hs, 0.18 * hs), 0.065 * hs)
 	_eye(head, Vector3(-0.14 * hs, 0.09 * hs, 0.18 * hs), 0.065 * hs)
 	var tlen := 1.3 * _sh("tail")
-	tail = _part(_capsule(0.18 * gr, maxf(tlen, 0.4)), _mat, Vector3(0, 1.3, -0.8) - fwd * 0.1)
+	# Tail root at the base of the torso; short tails tuck in (they still sway).
+	var troot := Vector3(0, 1.5, 0) - fwd * 0.5
+	var tk := clampf(_sh("tail"), 0.0, 1.0)
+	tail = _part(_capsule(0.18 * gr, maxf(tlen, 0.4)), _mat, troot + Vector3(0, -0.15, -0.12 - 0.5 * tk))
 	tail.rotation.x = PI / 2.4
 	if tlen > 0.3:
 		_segment_tail(tlen, 0.18 * gr)
@@ -510,9 +515,11 @@ func _build_biped() -> void:
 		_leg(Vector3(x, 1.1, 0.0), 1.1, 0.14 * _sh("leg_r"))
 	var ar := 0.07 * _sh("arm_r")
 	var al := 0.5 * _sh("arm_len")
-	for x in [-0.35 * gr, 0.35 * gr]:
-		var arm := _part(_capsule(ar, al + ar * 2.0), _mat, top + Vector3(x, -0.15 - al * 0.3, 0.2))
-		arm.rotation.x = 0.8
+	# Arms hang from the shoulders, hands slightly forward.
+	for sx in [-1.0, 1.0]:
+		var sh := top + Vector3(sx * (shoulder_r + ar * 0.4), -0.05, 0.05)
+		var arm := _part(_capsule(ar, al + ar * 2.0), _mat, sh + Vector3(sx * 0.04, -al * 0.48, al * 0.12))
+		arm.rotation = Vector3(-0.25, 0, sx * 0.08)
 		_part(_sphere(ar * 1.3), _accent, Vector3(0, -(al * 0.5 + ar), 0), arm)   # hand
 
 
