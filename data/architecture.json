@@ -63,6 +63,33 @@
 				"gate": {"taller": 1.5, "antlers": true},
 				"clearing": {"shell": "char", "chimneys": 1}
 			}
+		},
+		"rotbloom_circle": {
+			"_note": "Planned town (scripts/world/village_gill.gd). form: tree = a drowned tree ringed with shelf fungus, cap = a round reed hut under a gilled cap. Every mushroom leans at the fountain in the Plaza, as Ismay's map says.",
+			"style": "gill",
+			"oak": [0.23, 0.20, 0.16],
+			"reed": [0.47, 0.43, 0.27],
+			"fungus": [0.68, 0.60, 0.47],
+			"gill": [0.62, 0.50, 0.60],
+			"slate": [0.25, 0.28, 0.29],
+			"button": [1.0, 1.0, 1.0],
+			"cloth": [0.78, 0.76, 0.68],
+			"rope": [0.36, 0.31, 0.20],
+			"glow": [0.69, 0.48, 0.88],
+			"ember": [1.0, 0.42, 0.12],
+			"detail_range": {"button": 90},
+			"trades": {
+				"kitchen": {"form": "tree", "chimneys": 1, "lamps": 3},
+				"lamp": {"form": "tree", "lamps": 9},
+				"forge": {"form": "tree", "chimneys": 1},
+				"door": {"form": "tree", "crown": 14},
+				"landing": {"form": "tree"},
+				"shell": {"tiers": 2, "scales": 39},
+				"brim": {"tiers": 4},
+				"lisk": {"tiers": 1, "crown": 7},
+				"stilt": {"stilts": true},
+				"school": {"stilts": true, "lamps": 4}
+			}
 		}
 	}
 }

@@ -6,6 +6,9 @@ extends "res://scripts/world/architecture.gd"
 ## woven thorn is held between pairs of ribs that curve in and almost meet, with
 ## a hide flap for a door between two horns. Each trade shows on its own shell.
 ##
+## Other guilds' styles extend this file and replace _grow, _pieces, _mat and
+## _mesh: "gill" (Rotbloom Circle) is in village_gill.gd.
+##
 ## Trees and rocks stay off the plots and footpaths (see blocks). A plot where a
 ## player already had a base stays empty (see claimed).
 
@@ -15,6 +18,8 @@ const LIP := 0.35                # the front wall sits this far inside the lot
 
 static var _cells: Dictionary = {}      # Vector2i -> 1 plot, 2 footpath
 static var _plots: Array = []           # every plot, with its "guild" and "rect"
+
+var _styles: Dictionary = {}            # style -> its builder
 
 
 static func plots() -> Array:
@@ -83,18 +88,28 @@ static func facing(p: Dictionary) -> Vector3:
 ## Everything planned whose middle lies in this chunk.
 func build_chunk(root: Node3D, chunk: float) -> void:
 	var area := Rect2(root.position.x, root.position.z, chunk, chunk)
-	var cfg: Dictionary = {}
+	var busy: Dictionary = {}               # guild -> the builder that has parts to flush
 	for p in plots():
 		if not area.has_point(Vector2(p["x"], p["z"])) or claimed(p) or GameData.arena_at(p["x"], p["z"], 9.0) >= 0:
 			continue
-		cfg = style_of(p["guild"])
-		_origin = root.position
+		var cfg := style_of(p["guild"])
+		var b := _builder(str(cfg["style"]))
+		b._origin = root.position
+		busy[p["guild"]] = b
 		if p["type"] == "yard":
-			_yard(root, p)
+			b._yard(root, p)
 		else:
-			_house(root, cfg, p)
-	if not cfg.is_empty():
-		flush(root, cfg)
+			b._house(root, cfg, p)
+	for gid: String in busy:
+		busy[gid].flush(root, style_of(gid))
+
+
+func _builder(style: String) -> RefCounted:
+	if style == "jaw":
+		return self
+	if not _styles.has(style):
+		_styles[style] = load("res://scripts/world/village_%s.gd" % style).new(_streamer)
+	return _styles[style]
 
 
 func _house(root: Node3D, cfg: Dictionary, p: Dictionary) -> void:
@@ -116,12 +131,19 @@ func _house(root: Node3D, cfg: Dictionary, p: Dictionary) -> void:
 	body.add_to_group("nav_obstacle")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(str(p["guild"]) + str(p["id"]))
-	var top := _stump(body, size, lift, rng) if p["id"] == "stump" else _shell(body, cfg, p, size, lift, rng)
-	body.set_meta("arch", "stump" if p["id"] == "stump" else "shell")
+	var top := _grow(body, cfg, p, size, lift, rng)
 	body.set_meta("plot", p["id"])
+	body.set_meta("plot_guild", p["guild"])
 	body.set_meta("nav_size", Vector3(size.x, top, size.y))
 	body.set_meta("nav_offset", Vector3(0, top * 0.5, 0))
 	root.add_child(body)
+
+
+## The building itself, in the style's own shape. Returns its height.
+func _grow(body: Node3D, cfg: Dictionary, p: Dictionary, size: Vector2, lift: float, rng: RandomNumberGenerator) -> float:
+	var stump: bool = p["id"] == "stump"
+	body.set_meta("arch", "stump" if stump else "shell")
+	return _stump(body, size, lift, rng) if stump else _shell(body, cfg, p, size, lift, rng)
 
 
 # ------------------------------------------------------------------ jaw
@@ -252,6 +274,12 @@ func _yard(root: Node3D, p: Dictionary) -> void:
 	rng.seed = hash(str(p["guild"]) + str(p["id"]))
 	var set_down := func(x: float, z: float) -> Vector3:
 		return Vector3(x, GameData.height(p["x"] + x, p["z"] + z), z)
+	_pieces(holder, p, set_down, rng)
+	root.add_child(holder)
+
+
+## What stands in the yard. set_down(x, z) = that spot on the ground.
+func _pieces(holder: Node3D, p: Dictionary, set_down: Callable, rng: RandomNumberGenerator) -> void:
 	match str(p["id"]):
 		"ring":                          # snare stakes leaning in, each with its loop
 			for i in 12:
@@ -295,7 +323,6 @@ func _yard(root: Node3D, p: Dictionary) -> void:
 			for i in 5:
 				var at: Vector3 = set_down.call(-3.2 + i * 1.6, rng.randf_range(-0.5, 0.5))
 				_part(holder, "ball", "stone", at, Vector3(1.2, 0.4, 0.9))
-	root.add_child(holder)
 
 
 func _on_path(p: Dictionary, at: Vector3) -> bool:

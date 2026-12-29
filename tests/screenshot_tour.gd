@@ -1363,20 +1363,32 @@ func _village_shots(out_dir: String, only: String) -> void:
 	cam.far = 4500.0
 	main.add_child(cam)
 	main.hud.visible = false
-	var all: Array = main.Village.plots()
-	main.player.global_position = Vector3(-88, GameData.height(-88, -160) + 1.0, -160)
+	# "village_<guild id>" picks the town; Thornwild if none is named.
+	var town := "thornwild_pact"
+	for gid: String in GameData.villages:
+		if only.contains("village_" + gid):
+			town = gid
+	var all: Array = main.Village.plots().filter(func(q: Dictionary) -> bool: return q["guild"] == town)
+	var mid := Vector3.ZERO
+	for p: Dictionary in all:
+		mid += Vector3(p["x"], 0, p["z"]) / all.size()
+	main.player.global_position = mid + Vector3.UP * (GameData.height(mid.x, mid.z) + 1.0)
 	for p: Dictionary in all:
 		main.streamer.ensure_loaded(Vector3(p["x"], 0, p["z"]))
 	RenderingServer.render_loop_enabled = false
 	cam.current = true
 	var want: Array = only.split(",")
+	if want.has("village_night"):
+		main.time_of_day = 0.0
+		main._night_t = -10.0
+		main._update_sun()
 	for p: Dictionary in all:
-		var behind: bool = want.has("village_behind") and p["id"] == "den"
-		if not behind and not (want.has("village_over") and p["id"] == "ring") and not want.has("village_" + p["id"]) and not (want.has("village") and p["id"] in ["hall", "den", "anvil", "vat", "stump", "ring", "story", "ford"]):
+		var behind: bool = want.has("village_behind") and p["id"] in ["den", "turf"]
+		var over: bool = want.has("village_over") and p["id"] in ["ring", "rings"]
+		if not behind and not over and not want.has("village_" + p["id"]) and not (want.has("village") and p["id"] in ["hall", "den", "anvil", "vat", "stump", "ring", "story", "ford"]):
 			continue
 		var f: Vector3 = main.Village.facing(p)
 		var side := Vector3(f.z, 0, -f.x)
-		var over: bool = want.has("village_over") and p["id"] == "ring"
 		if behind:
 			f = (side - f * 0.7).normalized()
 		var c := Vector3(p["x"], 0, p["z"])
@@ -1384,8 +1396,8 @@ func _village_shots(out_dir: String, only: String) -> void:
 		eye.y = maxf(GameData.height(eye.x, eye.z), GameData.height(c.x, c.z)) + 2.8
 		c.y = GameData.height(c.x, c.z) + 2.6
 		if over:
-			eye = Vector3(-58, 34, -98)
-			c = Vector3(-104, -4, -176)
+			eye = mid * 0.62 + Vector3(0, 34, 0)
+			c = mid * 1.15
 		cam.global_position = eye
 		cam.look_at(c)
 		# Draw only the frames that count: software rendering takes about a second each.
