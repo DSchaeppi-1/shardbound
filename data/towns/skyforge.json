@@ -1,0 +1,3355 @@
+{
+	"_note": "Written by characters/tools/export_game.py in the reference library; edit the people there, not here. Times are minutes from midnight. day: at = arrives, leave / from = sets off, lane = metres to one side of the path, run = runs. keeps = the door this person minds while at work.",
+	"guild": "skyforge",
+	"centre": [
+		0,
+		-215
+	],
+	"places": {
+		"switch": {
+			"name": "The Switch House",
+			"x": 33.0,
+			"z": -203.0,
+			"door": [
+				33.0,
+				-196.05
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"eleven": {
+			"name": "Crane Eleven",
+			"x": -31.0,
+			"z": -179.0,
+			"door": [
+				-31.0,
+				-175.4
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"canteen": {
+			"name": "Third Shift",
+			"x": -11.0,
+			"z": -223.0,
+			"door": [
+				-11.0,
+				-218.95
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"bunk": {
+			"name": "The Swinging Bunk",
+			"x": -31.0,
+			"z": -223.0,
+			"door": [
+				-31.0,
+				-217.0
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"shed": {
+			"name": "The Loud Shed",
+			"x": -11.0,
+			"z": -267.0,
+			"door": [
+				-11.0,
+				-260.45
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"weather": {
+			"name": "Bottled Weather",
+			"x": -51.0,
+			"z": -287.0,
+			"door": [
+				-51.0,
+				-281.4
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"board": {
+			"name": "The Tally Board",
+			"x": 13.0,
+			"z": -203.0,
+			"door": [
+				13.0,
+				-198.4
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"wall": {
+			"name": "The Wall",
+			"x": 13.0,
+			"z": -243.0,
+			"door": [
+				13.0,
+				-236.7
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"knots": {
+			"name": "Good Knots",
+			"x": -11.0,
+			"z": -179.0,
+			"door": [
+				-11.0,
+				-174.75
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"tram": {
+			"name": "The Signal Cage",
+			"x": 13.0,
+			"z": -179.0,
+			"door": [
+				13.0,
+				-174.65
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"class": {
+			"name": "The Boiler Room School",
+			"x": 13.0,
+			"z": -223.0,
+			"door": [
+				13.0,
+				-216.65
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"tubs": {
+			"name": "The Steam Laundry",
+			"x": -11.0,
+			"z": -243.0,
+			"door": [
+				-11.0,
+				-238.4
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"riveters": {
+			"name": "Riveters' Row",
+			"x": -31.0,
+			"z": -203.0,
+			"door": [
+				-31.0,
+				-196.9
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"hook": {
+			"name": "Hook Lane",
+			"x": -51.0,
+			"z": -267.0,
+			"door": [
+				-51.0,
+				-261.6
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"mangle": {
+			"name": "Mangle Court",
+			"x": -31.0,
+			"z": -287.0,
+			"door": [
+				-31.0,
+				-280.85
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"spark": {
+			"name": "Spark Loft",
+			"x": -11.0,
+			"z": -287.0,
+			"door": [
+				-11.0,
+				-280.9
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"door": {
+			"name": "The house with the door",
+			"x": 53.0,
+			"z": -203.0,
+			"door": [
+				53.0,
+				-196.85
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"cage": {
+			"name": "The Counterweight",
+			"x": 33.0,
+			"z": -159.0,
+			"door": [
+				33.0,
+				-154.75
+			],
+			"front": [
+				0,
+				1
+			]
+		},
+		"yard": {
+			"name": "The main yard",
+			"x": -11,
+			"z": -203
+		},
+		"ridge": {
+			"name": "Slag Ridge",
+			"x": 0.0,
+			"z": -320.0
+		}
+	},
+	"paths": {
+		"board>class": [
+			[
+				12.0,
+				-196.0
+			],
+			[
+				8.0,
+				-196.0
+			],
+			[
+				8.0,
+				-210.0
+			],
+			[
+				12.0,
+				-214.0
+			]
+		],
+		"board>knots": [
+			[
+				12.0,
+				-196.0
+			],
+			[
+				-6.0,
+				-174.0
+			],
+			[
+				-12.0,
+				-174.0
+			]
+		],
+		"board>tram": [
+			[
+				12.0,
+				-196.0
+			],
+			[
+				6.0,
+				-184.0
+			],
+			[
+				6.0,
+				-172.0
+			],
+			[
+				12.0,
+				-172.0
+			]
+		],
+		"bunk>board": [
+			[
+				-32.0,
+				-216.0
+			],
+			[
+				10.0,
+				-196.0
+			],
+			[
+				12.0,
+				-196.0
+			]
+		],
+		"bunk>class": [
+			[
+				-32.0,
+				-216.0
+			],
+			[
+				12.0,
+				-214.0
+			]
+		],
+		"bunk>hook": [
+			[
+				-32.0,
+				-216.0
+			],
+			[
+				-40.0,
+				-216.0
+			],
+			[
+				-52.0,
+				-260.0
+			]
+		],
+		"bunk>knots": [
+			[
+				-32.0,
+				-216.0
+			],
+			[
+				-24.0,
+				-208.0
+			],
+			[
+				-16.0,
+				-174.0
+			],
+			[
+				-12.0,
+				-174.0
+			]
+		],
+		"bunk>yard": [
+			[
+				-32.0,
+				-216.0
+			],
+			[
+				-12.0,
+				-204.0
+			]
+		],
+		"canteen>board": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				10.0,
+				-196.0
+			],
+			[
+				12.0,
+				-196.0
+			]
+		],
+		"canteen>bunk": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				-32.0,
+				-216.0
+			]
+		],
+		"canteen>class": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				12.0,
+				-214.0
+			]
+		],
+		"canteen>hook": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				-18.0,
+				-218.0
+			],
+			[
+				-24.0,
+				-232.0
+			],
+			[
+				-52.0,
+				-260.0
+			]
+		],
+		"canteen>knots": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				-16.0,
+				-174.0
+			],
+			[
+				-12.0,
+				-174.0
+			]
+		],
+		"canteen>ridge": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				-4.0,
+				-218.0
+			],
+			[
+				0.0,
+				-320.0
+			]
+		],
+		"canteen>riveters": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				-24.0,
+				-196.0
+			],
+			[
+				-32.0,
+				-196.0
+			]
+		],
+		"canteen>shed": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				-18.0,
+				-218.0
+			],
+			[
+				-18.0,
+				-252.0
+			],
+			[
+				-12.0,
+				-258.0
+			]
+		],
+		"canteen>tram": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				6.0,
+				-172.0
+			],
+			[
+				12.0,
+				-172.0
+			]
+		],
+		"canteen>tubs": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				-18.0,
+				-218.0
+			],
+			[
+				-18.0,
+				-230.0
+			],
+			[
+				-12.0,
+				-236.0
+			]
+		],
+		"canteen>wall": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				-4.0,
+				-218.0
+			],
+			[
+				6.0,
+				-232.0
+			],
+			[
+				12.0,
+				-234.0
+			]
+		],
+		"canteen>weather": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				-18.0,
+				-218.0
+			],
+			[
+				-42.0,
+				-272.0
+			],
+			[
+				-52.0,
+				-280.0
+			]
+		],
+		"canteen>yard": [
+			[
+				-12.0,
+				-218.0
+			],
+			[
+				-12.0,
+				-204.0
+			]
+		],
+		"class>mangle": [
+			[
+				12.0,
+				-214.0
+			],
+			[
+				6.0,
+				-214.0
+			],
+			[
+				-4.0,
+				-228.0
+			],
+			[
+				-18.0,
+				-236.0
+			],
+			[
+				-30.0,
+				-280.0
+			]
+		],
+		"class>ridge": [
+			[
+				12.0,
+				-214.0
+			],
+			[
+				6.0,
+				-214.0
+			],
+			[
+				0.0,
+				-320.0
+			]
+		],
+		"class>yard": [
+			[
+				12.0,
+				-214.0
+			],
+			[
+				-12.0,
+				-204.0
+			]
+		],
+		"eleven>bunk": [
+			[
+				-32.0,
+				-174.0
+			],
+			[
+				-40.0,
+				-174.0
+			],
+			[
+				-38.0,
+				-210.0
+			],
+			[
+				-32.0,
+				-216.0
+			]
+		],
+		"eleven>cage": [
+			[
+				-32.0,
+				-174.0
+			],
+			[
+				8.0,
+				-152.0
+			],
+			[
+				32.0,
+				-154.0
+			]
+		],
+		"eleven>canteen": [
+			[
+				-32.0,
+				-174.0
+			],
+			[
+				-22.0,
+				-174.0
+			],
+			[
+				-12.0,
+				-218.0
+			]
+		],
+		"eleven>hook": [
+			[
+				-32.0,
+				-174.0
+			],
+			[
+				-40.0,
+				-174.0
+			],
+			[
+				-52.0,
+				-260.0
+			]
+		],
+		"eleven>knots": [
+			[
+				-32.0,
+				-174.0
+			],
+			[
+				-12.0,
+				-174.0
+			]
+		],
+		"eleven>riveters": [
+			[
+				-32.0,
+				-174.0
+			],
+			[
+				-40.0,
+				-174.0
+			],
+			[
+				-40.0,
+				-188.0
+			],
+			[
+				-32.0,
+				-196.0
+			]
+		],
+		"eleven>weather": [
+			[
+				-32.0,
+				-174.0
+			],
+			[
+				-40.0,
+				-174.0
+			],
+			[
+				-44.0,
+				-274.0
+			],
+			[
+				-52.0,
+				-280.0
+			]
+		],
+		"eleven>yard": [
+			[
+				-32.0,
+				-174.0
+			],
+			[
+				-22.0,
+				-174.0
+			],
+			[
+				-12.0,
+				-204.0
+			]
+		],
+		"hook>yard": [
+			[
+				-52.0,
+				-260.0
+			],
+			[
+				-22.0,
+				-228.0
+			],
+			[
+				-12.0,
+				-204.0
+			]
+		],
+		"knots>cage": [
+			[
+				-12.0,
+				-174.0
+			],
+			[
+				20.0,
+				-166.0
+			],
+			[
+				28.0,
+				-154.0
+			],
+			[
+				32.0,
+				-154.0
+			]
+		],
+		"knots>tubs": [
+			[
+				-12.0,
+				-174.0
+			],
+			[
+				-16.0,
+				-174.0
+			],
+			[
+				-18.0,
+				-230.0
+			],
+			[
+				-12.0,
+				-236.0
+			]
+		],
+		"mangle>ridge": [
+			[
+				-30.0,
+				-280.0
+			],
+			[
+				-24.0,
+				-280.0
+			],
+			[
+				-18.0,
+				-296.0
+			],
+			[
+				0.0,
+				-320.0
+			]
+		],
+		"mangle>yard": [
+			[
+				-30.0,
+				-280.0
+			],
+			[
+				-16.0,
+				-208.0
+			],
+			[
+				-12.0,
+				-204.0
+			]
+		],
+		"riveters>ridge": [
+			[
+				-32.0,
+				-196.0
+			],
+			[
+				-24.0,
+				-196.0
+			],
+			[
+				-22.0,
+				-238.0
+			],
+			[
+				-20.0,
+				-300.0
+			],
+			[
+				0.0,
+				-320.0
+			]
+		],
+		"riveters>yard": [
+			[
+				-32.0,
+				-196.0
+			],
+			[
+				-18.0,
+				-198.0
+			],
+			[
+				-12.0,
+				-204.0
+			]
+		],
+		"shed>door": [
+			[
+				-12.0,
+				-258.0
+			],
+			[
+				10.0,
+				-234.0
+			],
+			[
+				22.0,
+				-230.0
+			],
+			[
+				40.0,
+				-210.0
+			],
+			[
+				44.0,
+				-196.0
+			],
+			[
+				52.0,
+				-196.0
+			]
+		],
+		"shed>mangle": [
+			[
+				-12.0,
+				-258.0
+			],
+			[
+				-20.0,
+				-258.0
+			],
+			[
+				-30.0,
+				-280.0
+			]
+		],
+		"shed>ridge": [
+			[
+				-12.0,
+				-258.0
+			],
+			[
+				-2.0,
+				-258.0
+			],
+			[
+				0.0,
+				-320.0
+			]
+		],
+		"shed>spark": [
+			[
+				-12.0,
+				-258.0
+			],
+			[
+				-20.0,
+				-258.0
+			],
+			[
+				-20.0,
+				-276.0
+			],
+			[
+				-12.0,
+				-280.0
+			]
+		],
+		"shed>wall": [
+			[
+				-12.0,
+				-258.0
+			],
+			[
+				10.0,
+				-234.0
+			],
+			[
+				12.0,
+				-234.0
+			]
+		],
+		"spark>ridge": [
+			[
+				-12.0,
+				-280.0
+			],
+			[
+				-2.0,
+				-280.0
+			],
+			[
+				0.0,
+				-320.0
+			]
+		],
+		"switch>board": [
+			[
+				32.0,
+				-194.0
+			],
+			[
+				12.0,
+				-196.0
+			]
+		],
+		"switch>canteen": [
+			[
+				32.0,
+				-194.0
+			],
+			[
+				8.0,
+				-196.0
+			],
+			[
+				-12.0,
+				-218.0
+			]
+		],
+		"switch>class": [
+			[
+				32.0,
+				-194.0
+			],
+			[
+				26.0,
+				-194.0
+			],
+			[
+				18.0,
+				-210.0
+			],
+			[
+				12.0,
+				-214.0
+			]
+		],
+		"switch>door": [
+			[
+				32.0,
+				-194.0
+			],
+			[
+				52.0,
+				-196.0
+			]
+		],
+		"switch>riveters": [
+			[
+				32.0,
+				-194.0
+			],
+			[
+				-32.0,
+				-196.0
+			]
+		],
+		"switch>tubs": [
+			[
+				32.0,
+				-194.0
+			],
+			[
+				26.0,
+				-194.0
+			],
+			[
+				18.0,
+				-210.0
+			],
+			[
+				6.0,
+				-214.0
+			],
+			[
+				-12.0,
+				-236.0
+			]
+		],
+		"switch>wall": [
+			[
+				32.0,
+				-194.0
+			],
+			[
+				26.0,
+				-194.0
+			],
+			[
+				20.0,
+				-232.0
+			],
+			[
+				12.0,
+				-234.0
+			]
+		],
+		"tram>cage": [
+			[
+				12.0,
+				-172.0
+			],
+			[
+				30.0,
+				-154.0
+			],
+			[
+				32.0,
+				-154.0
+			]
+		],
+		"tram>class": [
+			[
+				12.0,
+				-172.0
+			],
+			[
+				6.0,
+				-172.0
+			],
+			[
+				8.0,
+				-210.0
+			],
+			[
+				12.0,
+				-214.0
+			]
+		],
+		"tram>riveters": [
+			[
+				12.0,
+				-172.0
+			],
+			[
+				6.0,
+				-172.0
+			],
+			[
+				-14.0,
+				-190.0
+			],
+			[
+				-32.0,
+				-196.0
+			]
+		],
+		"tram>tubs": [
+			[
+				12.0,
+				-172.0
+			],
+			[
+				6.0,
+				-172.0
+			],
+			[
+				-4.0,
+				-228.0
+			],
+			[
+				-12.0,
+				-236.0
+			]
+		],
+		"tubs>mangle": [
+			[
+				-12.0,
+				-236.0
+			],
+			[
+				-18.0,
+				-236.0
+			],
+			[
+				-30.0,
+				-280.0
+			]
+		],
+		"tubs>riveters": [
+			[
+				-12.0,
+				-236.0
+			],
+			[
+				-18.0,
+				-226.0
+			],
+			[
+				-24.0,
+				-196.0
+			],
+			[
+				-32.0,
+				-196.0
+			]
+		],
+		"tubs>yard": [
+			[
+				-12.0,
+				-236.0
+			],
+			[
+				-18.0,
+				-226.0
+			],
+			[
+				-16.0,
+				-208.0
+			],
+			[
+				-12.0,
+				-204.0
+			]
+		],
+		"wall>class": [
+			[
+				12.0,
+				-234.0
+			],
+			[
+				6.0,
+				-232.0
+			],
+			[
+				6.0,
+				-214.0
+			],
+			[
+				12.0,
+				-214.0
+			]
+		],
+		"wall>door": [
+			[
+				12.0,
+				-234.0
+			],
+			[
+				22.0,
+				-230.0
+			],
+			[
+				40.0,
+				-210.0
+			],
+			[
+				44.0,
+				-196.0
+			],
+			[
+				52.0,
+				-196.0
+			]
+		],
+		"wall>spark": [
+			[
+				12.0,
+				-234.0
+			],
+			[
+				8.0,
+				-234.0
+			],
+			[
+				-2.0,
+				-276.0
+			],
+			[
+				-12.0,
+				-280.0
+			]
+		],
+		"weather>hook": [
+			[
+				-52.0,
+				-280.0
+			],
+			[
+				-58.0,
+				-272.0
+			],
+			[
+				-58.0,
+				-260.0
+			],
+			[
+				-52.0,
+				-260.0
+			]
+		],
+		"weather>riveters": [
+			[
+				-52.0,
+				-280.0
+			],
+			[
+				-44.0,
+				-272.0
+			],
+			[
+				-38.0,
+				-196.0
+			],
+			[
+				-32.0,
+				-196.0
+			]
+		]
+	},
+	"people": [
+		{
+			"npc": 23,
+			"id": "nan_tolliver",
+			"name": "Nan Tolliver",
+			"job": "Rigger, second shift",
+			"size": 0.94,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#e6e2dc",
+				"tunic": "#c98a4a",
+				"pants": "#4a3426"
+			},
+			"home": "eleven",
+			"lines": [
+				"You're standing under something. Move. No, now you're standing under something else.",
+				"Look up before you look around. Everything that's going to hurt you in this yard starts above you.",
+				"Eleven machines I answer for. The twelfth tag's blank. I polish it, though.",
+				"Dieter checks my clips when he thinks I'm looking at the view. I've started leaving one undone, so he'll feel useful.",
+				"That clerk, Ansel. Skin and bone. I shouted at him about his lunch. I don't shout at strangers, as a rule. I don't know why he felt like mine to shout at.",
+				"Gus lets me cheat at cards. And his Elspeth taught me to read, a bit, at the back of the room. I read what I needed. I've not had the stomach for a book since.",
+				"They asked who signed for it and got shown nine names. The seventh's mine. I had a queue behind me, and it was nearly dinner. That's all. That's how it's done."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 335,
+					"from": "eleven",
+					"lane": 0.4
+				},
+				{
+					"at": 480,
+					"act": "rest",
+					"place": "eleven",
+					"leave": 455,
+					"from": "canteen",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 695,
+					"from": "eleven",
+					"lane": 0.4
+				},
+				{
+					"at": 810,
+					"act": "work",
+					"place": "eleven",
+					"leave": 785,
+					"from": "canteen",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "bunk",
+					"leave": 1176,
+					"from": "eleven",
+					"lane": 0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "eleven",
+					"leave": 1296,
+					"from": "bunk",
+					"lane": 0.4
+				}
+			]
+		},
+		{
+			"npc": 24,
+			"id": "dunstan_pike",
+			"name": "Dunstan Pike",
+			"job": "Canteen cook",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#6b4a2a",
+				"tunic": "#6e5a48",
+				"pants": "#2e2622"
+			},
+			"home": "bunk",
+			"lines": [
+				"Soup or stew? It's the same pot. It depends on when you ask.",
+				"A mana draught is one aether shard and three berries over a campfire. Drink it before you need it. It tastes like a lightbulb feels.",
+				"Moss sends iron and I send bread. We've not had a real talk in six years. We've had some very good parcels.",
+				"Toggle says he isn't hungry, and Bess gives her crusts to the bed. I run a canteen, and my own children are smuggling food back into it.",
+				"Ottoline hangs the beds and I fill the people. Minnow does the arithmetic. She says we've been poor since a week on Tuesday.",
+				"I asked Cyrus what if he forgot the bell for an hour. My brother-in-law's not blinked since. I think he might do it. I think that he might actually do it.",
+				"I had a vote once, in the foremen's hall. I said 'can we stop for a bit?' You could have heard a rivet drop. One did."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "cook",
+					"place": "canteen",
+					"leave": 293,
+					"from": "bunk",
+					"lane": -0.2
+				},
+				{
+					"at": 840,
+					"act": "rest",
+					"place": "bunk",
+					"leave": 833,
+					"from": "canteen",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "cook",
+					"place": "canteen",
+					"leave": 953,
+					"from": "bunk",
+					"lane": -0.2
+				},
+				{
+					"at": 1260,
+					"act": "eat",
+					"place": "bunk",
+					"leave": 1253,
+					"from": "canteen",
+					"lane": 0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "bunk"
+				}
+			],
+			"keeps": "canteen"
+		},
+		{
+			"npc": 25,
+			"id": "ottoline_pike",
+			"name": "Ottoline Pike",
+			"job": "Innkeeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#d9b8a0",
+				"hair": "#3b2416",
+				"tunic": "#4a7488",
+				"pants": "#3a3530"
+			},
+			"home": "bunk",
+			"lines": [
+				"Hold the rail. The room goes up at nine. If you've left your boots outside, they've left you.",
+				"Night hunters stay out of the cities. Outside, put walls around you first and a tame on guard second.",
+				"This scar? A patient. He was two weeks old and he was sorry at once. All of his faces were.",
+				"Pim sleeps in room three. It was their mother's shift, on that crane. I had every bolt out before I hung a single bed on it, and I told Pim so, and they said, 'I know. I counted.'",
+				"Ilsa said it was a failure. I said it was a baby. We were both shouting, and it was listening.",
+				"Anneke trained with my mother. You can tell. She told a grown boilerman that it was Tuesday, and he burst into tears and let her set his arm.",
+				"He never had a blanket of his own. I kept meaning to. Would you?"
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "bunk"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 713,
+					"from": "bunk",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "bunk",
+					"leave": 773,
+					"from": "canteen",
+					"lane": 0.2
+				},
+				{
+					"at": 960,
+					"act": "shop",
+					"place": "knots",
+					"leave": 942,
+					"from": "bunk",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "work",
+					"place": "bunk",
+					"leave": 1002,
+					"from": "knots",
+					"lane": -0.4
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "bunk"
+				}
+			],
+			"keeps": "bunk"
+		},
+		{
+			"npc": 26,
+			"id": "rook_tolliver",
+			"name": "Rook Tolliver",
+			"job": "Weaponsmith",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#4a2218",
+				"tunic": "#6e5a48",
+				"pants": "#2b3f4c"
+			},
+			"home": "shed",
+			"lines": [
+				"This one's Gladys. Gladys has opinions. Point Gladys somewhere else.",
+				"Bottled Thunder is the first thing we teach you, once we like you a bit. Throw it at the middle of a crowd and don't be in the crowd.",
+				"Ivo checks a blade nine times. I check mine once, from behind a wall.",
+				"Alfie's a natural. He hasn't touched anything in a week. He says that he's 'reflecting'. He's only got the one eyebrow to do it with.",
+				"My parents love me and have a contingency plan for me. It's laminated.",
+				"Jasper says he met a polite machine up on the ridge. Polite! I never gave it manners. I never gave it a hand to hold a branch with, either.",
+				"So, hypothetically. If a thing had no tag, whose fault would it be? Because hypothetically it's got legs, and it was heading for the canals."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "work",
+					"place": "shed"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 703,
+					"from": "shed",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "shed",
+					"leave": 763,
+					"from": "canteen",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "visit",
+					"place": "door",
+					"leave": 1046,
+					"from": "shed",
+					"lane": -0.4
+				},
+				{
+					"at": 1200,
+					"act": "work",
+					"place": "shed",
+					"leave": 1166,
+					"from": "door",
+					"lane": -0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "shed"
+				}
+			]
+		},
+		{
+			"npc": 27,
+			"id": "ignace_farrow",
+			"name": "Ignace Farrow",
+			"job": "Magic shop, storms by the jar",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#9a9a9a",
+				"tunic": "#6e5a48",
+				"pants": "#2e2622"
+			},
+			"home": "weather",
+			"lines": [
+				"Don't lean on the shelf. That's a Thursday from nine years ago, and it's still cross.",
+				"Storm crystals stay where lightning has struck. Wait for the storm to pass. That's not cowardice, that's collection.",
+				"Three siblings and I in one tree. It took us a day to agree on breakfast. I miss it terribly.",
+				"Hester comes on Fridays to tell me that the shelves are a disgrace. She's got Rosalind's scarf on. We neither of us mention it. I dust the shelf she'll start with.",
+				"Has my Perrin written? He flies what his mother flew. I sent him a jar of calm. He sent it back empty.",
+				"Otto brings worms for my thunder. He asked me if I'd kept her in a jar. I've had professors in this shop who didn't get to the point so fast.",
+				"This one was the last out of the sky. Hold it to your ear. Yes. I thought it was wind too, for thirty years. It's a street. You can hear someone selling fish."
+			],
+			"day": [
+				{
+					"at": 390,
+					"act": "eat",
+					"place": "weather"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "weather"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 692,
+					"from": "weather",
+					"lane": 0
+				},
+				{
+					"at": 810,
+					"act": "work",
+					"place": "weather",
+					"leave": 782,
+					"from": "canteen",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "rest",
+					"place": "weather"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "weather"
+				}
+			],
+			"keeps": "weather"
+		},
+		{
+			"npc": 28,
+			"id": "minnow_pike",
+			"name": "Minnow Pike",
+			"job": "Card stall, odds and intelligence",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#6b4a2a",
+				"tunic": "#a8683c",
+				"pants": "#2b3f4c"
+			},
+			"home": "bunk",
+			"lines": [
+				"Card, bet or question? A card's cheap, a bet's foolish, and a question depends.",
+				"Your crafting page lists what you can make right now before anything else. Start at the top. It's only arithmetic.",
+				"Granny Philippa taught me to count on a dead badger. She says it's how all the great doctors started.",
+				"Emil's beetles are the only thing in the yard that balances. Filings in, nothing out, one always missing. I've stopped chasing it. Everyone needs a rounding error.",
+				"Dad thinks we haven't noticed that he skips supper. I've got it in a column.",
+				"Toggle's putting his supper back in the pot. I've got a brother and a father in the same column, going opposite ways, and it comes out at nought.",
+				"I sold a timetable, that was all, and the buyer had a lovely voice. Then the pin went out of Crane Nine at exactly the minute I'd written down."
+			],
+			"day": [
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 473,
+					"from": "bunk",
+					"lane": -0.2
+				},
+				{
+					"at": 540,
+					"act": "work",
+					"place": "board",
+					"leave": 528,
+					"from": "canteen",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 708,
+					"from": "board",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "board",
+					"leave": 768,
+					"from": "canteen",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "bunk",
+					"leave": 1062,
+					"from": "board",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "work",
+					"place": "board",
+					"leave": 1182,
+					"from": "bunk",
+					"lane": 0.4
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "bunk",
+					"leave": 1362,
+					"from": "board",
+					"lane": 0.4
+				}
+			],
+			"keeps": "board"
+		},
+		{
+			"npc": 29,
+			"id": "greta_hale",
+			"name": "Greta Hale",
+			"job": "Armorer",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#b59a74",
+				"pants": "#3a3530"
+			},
+			"home": "door",
+			"lines": [
+				"Hm.",
+				"Metal needs a forge, and a forge needs a roof. Lay foundations first. I've seen people do it the other way.",
+				"Mother sews a weight into every hem. I put one in every plate. Same stitch.",
+				"Nora. Good. She found the door. Asked once. Didn't ask twice. Good.",
+				"Osric's door. Does it still stick? Good. It's meant to. It means you have to mean it.",
+				"Jilly was in a pump. Eleven years it ran. I made her a door. Small one. It opens from her side.",
+				"They've not slept since the spring. I could make them. I've built the door. I'd rather somebody just stood there and said, 'I've got it'."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "wall",
+					"leave": 339,
+					"from": "door",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 709,
+					"from": "wall",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "wall",
+					"leave": 769,
+					"from": "canteen",
+					"lane": 0.6
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "door",
+					"leave": 1059,
+					"from": "wall",
+					"lane": 0.6
+				},
+				{
+					"at": 1200,
+					"act": "rest",
+					"place": "door"
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "door"
+				}
+			],
+			"keeps": "wall"
+		},
+		{
+			"npc": 30,
+			"id": "halloran_tolliver",
+			"name": "Halloran Tolliver",
+			"job": "Harness-maker and clothier",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#4a2218",
+				"tunic": "#b59a74",
+				"pants": "#4a3426"
+			},
+			"home": "cage",
+			"lines": [
+				"Lift your arms. Breathe out. Now fall backward. ...People always hesitate. That's how I get the size.",
+				"Fiber's worth more than you think. Pick it wherever you walk. Every saddle there is wants a fistful of it.",
+				"Dad went back to the forest when I was six. He taught me one knot first. I've sold about nine thousand of it.",
+				"That's one of my twelve on Tuck. He goes white when I look at it. I tightened the left strap. I'd rather he's lying and safe.",
+				"Mina's people are Cinderhorde. Her father asked what I could do for his daughter. I said, 'hold on'. He liked that.",
+				"Winifred washes my ropes separately, on cool. She says you can feel when something's meant to hold a person. I'd marry her if I weren't married and she weren't terrifying.",
+				"Twelve harnesses, small. Paid in advance, no name. I made them well, because what if I hadn't? But I'd like to know who they're for."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "cage"
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "knots",
+					"leave": 462,
+					"from": "cage",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 703,
+					"from": "knots",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "knots",
+					"leave": 763,
+					"from": "canteen",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "visit",
+					"place": "eleven",
+					"leave": 1073,
+					"from": "knots",
+					"lane": -0.4
+				},
+				{
+					"at": 1170,
+					"act": "eat",
+					"place": "cage",
+					"leave": 1145,
+					"from": "eleven",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "cage"
+				}
+			],
+			"keeps": "knots"
+		},
+		{
+			"npc": 31,
+			"id": "mina_crook",
+			"name": "Mina Crook",
+			"job": "Crane-tram dispatcher",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#6b4430",
+				"hair": "#2c2c3a",
+				"tunic": "#a8683c",
+				"pants": "#2e2622"
+			},
+			"home": "cage",
+			"lines": [
+				"CAR FOUR IS LOADING. Sorry. Hello. I have an indoor voice. This is it.",
+				"A mount tires when it sprints, same as you, but it has its own breath. Run it, then run yourself, then swap.",
+				"My father cooks on a volcano. I grew up thinking all kitchens hummed.",
+				"Karin sings the stops. I taught her the low part. We'd a fight on car six, and she sang 'Riveters' Row', and they both apologized.",
+				"Mam was a Warden before she was Horde. She used to go still at bedtime when we got to the end of the song. As if there was more, and she couldn't say.",
+				"Posy Bell came up the laundry line and landed in my signal cage, folded. I pressed 'hold all cars' and kept her for lunch.",
+				"For a car to go out, something as heavy has to come back. That's the rule. Nobody ever comes back from the badlands. So what do I put in the other car?"
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "tram",
+					"leave": 290,
+					"from": "cage",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 700,
+					"from": "tram",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "tram",
+					"leave": 760,
+					"from": "canteen",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "rest",
+					"place": "cage",
+					"leave": 1070,
+					"from": "tram",
+					"lane": 0
+				},
+				{
+					"at": 1170,
+					"act": "eat",
+					"place": "cage"
+				},
+				{
+					"at": 1290,
+					"act": "sleep",
+					"place": "cage"
+				}
+			],
+			"keeps": "tram"
+		},
+		{
+			"npc": 142,
+			"id": "toggle_pike",
+			"name": "Toggle Pike",
+			"job": "Pupil and dishwasher",
+			"size": 0.81,
+			"look": {
+				"model": "character-medium",
+				"skin": "#c98a62",
+				"hair": "#6b4a2a",
+				"tunic": "#b59a74",
+				"pants": "#2e2622"
+			},
+			"home": "bunk",
+			"lines": [
+				"I'm not hungry. I'm never hungry. Tell Dad that I said so, loudly.",
+				"Minnow's got it in a column. She says between Dad not eating, and me not eating, and her not eating, there's one whole extra dinner. We gave it to Tuck."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "canteen",
+					"leave": 353,
+					"from": "bunk",
+					"lane": -0.2
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "class",
+					"leave": 471,
+					"from": "canteen",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 711,
+					"from": "class",
+					"lane": 0
+				},
+				{
+					"at": 795,
+					"act": "school",
+					"place": "class",
+					"leave": 792,
+					"from": "canteen",
+					"lane": 0,
+					"run": true
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "yard",
+					"leave": 951,
+					"from": "class",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "work",
+					"place": "canteen",
+					"leave": 1135,
+					"from": "yard",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "bunk",
+					"leave": 1253,
+					"from": "canteen",
+					"lane": 0.2
+				}
+			]
+		},
+		{
+			"npc": 143,
+			"id": "bess_pike",
+			"name": "Bess Pike",
+			"job": "Pupil",
+			"size": 0.73,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#6b4a2a",
+				"tunic": "#8a5534",
+				"pants": "#3a3530"
+			},
+			"home": "bunk",
+			"lines": [
+				"Your house doesn't go up at night? How does it know that it's bedtime?",
+				"My mum's Ottoline, and she's got a bite on her arm shaped like a moon. She says he was only a baby. I kissed it better, but it's old."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 413,
+					"from": "bunk",
+					"lane": -0.2
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "class",
+					"leave": 471,
+					"from": "canteen",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "play",
+					"place": "yard",
+					"leave": 711,
+					"from": "class",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "class",
+					"leave": 771,
+					"from": "yard",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "bunk",
+					"leave": 944,
+					"from": "class",
+					"lane": 0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 1073,
+					"from": "bunk",
+					"lane": -0.2
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "bunk",
+					"leave": 1193,
+					"from": "canteen",
+					"lane": 0.4
+				}
+			]
+		},
+		{
+			"npc": 144,
+			"id": "hester_voss",
+			"name": "Hester Voss",
+			"job": "Crane forewoman",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#e3a982",
+				"hair": "#6b4a2a",
+				"tunic": "#4a7488",
+				"pants": "#3a3530"
+			},
+			"home": "riveters",
+			"lines": [
+				"Eyes up, feet slow. I've had one fall in this family, and I won't have another.",
+				"Ignace thinks I come to complain about the jars. I come to see if he's washed."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "yard",
+					"leave": 292,
+					"from": "riveters",
+					"lane": -0.2
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 535,
+					"from": "yard",
+					"lane": 0.8
+				},
+				{
+					"at": 600,
+					"act": "work",
+					"place": "yard",
+					"leave": 595,
+					"from": "canteen",
+					"lane": 0.8
+				},
+				{
+					"at": 840,
+					"act": "work",
+					"place": "eleven",
+					"leave": 825,
+					"from": "yard",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "shop",
+					"place": "weather",
+					"leave": 1038,
+					"from": "eleven",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "riveters",
+					"leave": 1166,
+					"from": "weather",
+					"lane": 0.6
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "riveters"
+				}
+			]
+		},
+		{
+			"npc": 145,
+			"id": "albrecht_voss",
+			"name": "Albrecht Voss",
+			"job": "Boiler-minder",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#9a9a9a",
+				"tunic": "#c98a4a",
+				"pants": "#2e2622"
+			},
+			"home": "riveters",
+			"lines": [
+				"Number four's in a mood. Don't mention number five.",
+				"Vell sleeps from three till four with one hand on the pipe. I hum, so that they'll think it's running."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "switch",
+					"leave": 337,
+					"from": "riveters",
+					"lane": -0.8
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 641,
+					"from": "switch",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "work",
+					"place": "switch",
+					"leave": 701,
+					"from": "canteen",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "rest",
+					"place": "tubs",
+					"leave": 997,
+					"from": "switch",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "riveters",
+					"leave": 1122,
+					"from": "tubs",
+					"lane": -0.6
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "riveters"
+				}
+			]
+		},
+		{
+			"npc": 146,
+			"id": "dieter_voss",
+			"name": "Dieter Voss",
+			"job": "Rigger",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#8a5534",
+				"pants": "#2b3f4c"
+			},
+			"home": "hook",
+			"lines": [
+				"Nan's up there. She says she's just looking. She's been just looking since breakfast.",
+				"She wants to climb the Colossus, and she's asked me to rig it. I said, 'Ask me tomorrow.' I've said it forty-one times."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "eleven",
+					"leave": 266,
+					"from": "hook",
+					"lane": -0.4
+				},
+				{
+					"at": 600,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 580,
+					"from": "eleven",
+					"lane": -0.4
+				},
+				{
+					"at": 660,
+					"act": "work",
+					"place": "eleven",
+					"leave": 640,
+					"from": "canteen",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "yard",
+					"leave": 945,
+					"from": "eleven",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "hook",
+					"leave": 1055,
+					"from": "yard",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "hook"
+				}
+			],
+			"keeps": "eleven"
+		},
+		{
+			"npc": 147,
+			"id": "karin_voss",
+			"name": "Karin Voss",
+			"job": "Tram conductor",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#b59a74",
+				"pants": "#2b3f4c"
+			},
+			"home": "riveters",
+			"lines": [
+				"MIND THE GAP. It moves.",
+				"Mina's drawn a line on the map right out to the badlands. She's worked out everything but what to put in the other car."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "work",
+					"place": "tram",
+					"leave": 281,
+					"from": "riveters",
+					"lane": 0
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "tram"
+				},
+				{
+					"at": 600,
+					"act": "work",
+					"place": "tram"
+				},
+				{
+					"at": 900,
+					"act": "chat",
+					"place": "board",
+					"leave": 889,
+					"from": "tram",
+					"lane": 0
+				},
+				{
+					"at": 1020,
+					"act": "work",
+					"place": "tram",
+					"leave": 1009,
+					"from": "board",
+					"lane": 0
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 1180,
+					"from": "tram",
+					"lane": 0
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "riveters",
+					"leave": 1308,
+					"from": "canteen",
+					"lane": 0
+				}
+			]
+		},
+		{
+			"npc": 148,
+			"id": "emil_voss",
+			"name": "Emil Voss",
+			"job": "Pupil and beetle-herder",
+			"size": 0.79,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#4a7488",
+				"pants": "#3a3530"
+			},
+			"home": "riveters",
+			"lines": [
+				"That's Brenda. She eats bolts. Have you got all your bolts?",
+				"Rook wanted to put wheels on Brenda. I said that she's got legs. Rook said, 'Exactly.' I don't think Rook was listening."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "ridge",
+					"leave": 310,
+					"from": "riveters",
+					"lane": 0.4
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "class",
+					"leave": 440,
+					"from": "ridge",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 711,
+					"from": "class",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "class",
+					"leave": 771,
+					"from": "canteen",
+					"lane": 0.4
+				},
+				{
+					"at": 960,
+					"act": "tend",
+					"place": "ridge",
+					"leave": 920,
+					"from": "class",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "riveters",
+					"leave": 1090,
+					"from": "ridge",
+					"lane": 0.4
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "riveters"
+				}
+			]
+		},
+		{
+			"npc": 149,
+			"id": "jilly_tolliver",
+			"name": "Jilly Tolliver",
+			"job": "Pupil",
+			"size": 0.76,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#a8683c",
+				"pants": "#3a3530"
+			},
+			"home": "door",
+			"lines": [
+				"I'm number ninety-two. Vell's responsible for me. It's official, there's a tag.",
+				"Greta doesn't talk much. She does my buttons up all the way and then pats the top one. That's a whole conversation."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "switch",
+					"leave": 413,
+					"from": "door",
+					"lane": 0.8
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "class",
+					"leave": 469,
+					"from": "switch",
+					"lane": 0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 711,
+					"from": "class",
+					"lane": 0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "class",
+					"leave": 771,
+					"from": "canteen",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "visit",
+					"place": "wall",
+					"leave": 949,
+					"from": "class",
+					"lane": 0.8
+				},
+				{
+					"at": 1080,
+					"act": "play",
+					"place": "switch",
+					"leave": 1061,
+					"from": "wall",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "door",
+					"leave": 1193,
+					"from": "switch",
+					"lane": 0.8
+				}
+			]
+		},
+		{
+			"npc": 150,
+			"id": "tuck_voss",
+			"name": "Tuck Voss",
+			"job": "Pupil, high climber",
+			"size": 0.84,
+			"look": {
+				"model": "character-medium",
+				"skin": "#e3a982",
+				"hair": "#3b2416",
+				"tunic": "#c98a4a",
+				"pants": "#4a3426"
+			},
+			"home": "riveters",
+			"lines": [
+				"It was a present. I'm allowed presents.",
+				"Halloran checked the straps, and didn't ask. He only said, 'Who taught you that hitch?' I said nobody. It's Nan's hitch. Everybody knows it's Nan's hitch."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "train",
+					"place": "yard",
+					"leave": 352,
+					"from": "riveters",
+					"lane": -0.8
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "class",
+					"leave": 471,
+					"from": "yard",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 711,
+					"from": "class",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "school",
+					"place": "class",
+					"leave": 771,
+					"from": "canteen",
+					"lane": -0.8
+				},
+				{
+					"at": 960,
+					"act": "walk",
+					"place": "ridge",
+					"leave": 920,
+					"from": "class",
+					"lane": -0.8
+				},
+				{
+					"at": 1200,
+					"act": "eat",
+					"place": "riveters",
+					"leave": 1150,
+					"from": "ridge",
+					"lane": -0.6
+				},
+				{
+					"at": 1380,
+					"act": "sleep",
+					"place": "riveters"
+				}
+			]
+		},
+		{
+			"npc": 151,
+			"id": "winifred_bell",
+			"name": "Winifred Bell",
+			"job": "Keeper of the steam laundry",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#c98a62",
+				"hair": "#6b4a2a",
+				"tunic": "#6e5a48",
+				"pants": "#2e2622"
+			},
+			"home": "mangle",
+			"lines": [
+				"Pockets! Empty them! I've boiled two spanners and a sandwich since breakfast.",
+				"Our Moss wrote 'Iron.' That's the entire letter. But look there, there's a dot where the pen rested. He was thinking of saying more. I've told Dunstan. He's had it framed."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "laundry",
+					"place": "tubs",
+					"leave": 281,
+					"from": "mangle",
+					"lane": -0.4
+				},
+				{
+					"at": 540,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 531,
+					"from": "tubs",
+					"lane": -0.4
+				},
+				{
+					"at": 600,
+					"act": "laundry",
+					"place": "tubs",
+					"leave": 591,
+					"from": "canteen",
+					"lane": -0.4
+				},
+				{
+					"at": 840,
+					"act": "shop",
+					"place": "knots",
+					"leave": 815,
+					"from": "tubs",
+					"lane": -0.4
+				},
+				{
+					"at": 960,
+					"act": "laundry",
+					"place": "tubs",
+					"leave": 935,
+					"from": "knots",
+					"lane": -0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "mangle",
+					"leave": 1121,
+					"from": "tubs",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "mangle"
+				}
+			],
+			"keeps": "tubs"
+		},
+		{
+			"npc": 152,
+			"id": "cyrus_bell",
+			"name": "Cyrus Bell",
+			"job": "Shift-bell keeper",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#8d5a3b",
+				"hair": "#2c2c3a",
+				"tunic": "#c98a4a",
+				"pants": "#2e2622"
+			},
+			"home": "mangle",
+			"lines": [
+				"PARDON? Oh. Yes. Nearly change of shift.",
+				"Dunstan asked if I'd let the yard stop for an hour. Nobody's ever heard that. I could do it. I'd only have to stand still. You wouldn't think that'd be the hard part."
+			],
+			"day": [
+				{
+					"at": 240,
+					"act": "work",
+					"place": "yard",
+					"leave": 212,
+					"from": "mangle",
+					"lane": 0
+				},
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 415,
+					"from": "yard",
+					"lane": 0
+				},
+				{
+					"at": 480,
+					"act": "work",
+					"place": "tram",
+					"leave": 460,
+					"from": "canteen",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "tubs",
+					"leave": 754,
+					"from": "tram",
+					"lane": 0
+				},
+				{
+					"at": 960,
+					"act": "work",
+					"place": "yard",
+					"leave": 948,
+					"from": "tubs",
+					"lane": 0
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "mangle",
+					"leave": 1232,
+					"from": "yard",
+					"lane": 0
+				}
+			]
+		},
+		{
+			"npc": 153,
+			"id": "nora_bell",
+			"name": "Nora Bell",
+			"job": "Welder",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#3b2416",
+				"tunic": "#4a7488",
+				"pants": "#3a3530"
+			},
+			"home": "spark",
+			"lines": [
+				"Don't look at the light. Look at me. No, that's also a bit bright, sorry.",
+				"Greta's said eleven words to me this month. I've written them down. Four were 'good'."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "work",
+					"place": "wall",
+					"leave": 339,
+					"from": "spark",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 709,
+					"from": "wall",
+					"lane": 0.4
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "wall",
+					"leave": 769,
+					"from": "canteen",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "chat",
+					"place": "shed",
+					"leave": 1008,
+					"from": "wall",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "spark",
+					"leave": 1128,
+					"from": "shed",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "spark"
+				}
+			]
+		},
+		{
+			"npc": 154,
+			"id": "alfie_bell",
+			"name": "Alfie Bell",
+			"job": "Weapons apprentice",
+			"size": 0.96,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#4a2218",
+				"tunic": "#8a5534",
+				"pants": "#2e2622"
+			},
+			"home": "mangle",
+			"lines": [
+				"Rook says that safety's a state of mind. I'd like it to be a wall.",
+				"If something walked off, and nobody'd counted it, it hasn't gone, has it? Mathematically?"
+			],
+			"day": [
+				{
+					"at": 440,
+					"act": "work",
+					"place": "shed",
+					"leave": 436,
+					"from": "mangle",
+					"lane": 0.8,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 703,
+					"from": "shed",
+					"lane": 0.6
+				},
+				{
+					"at": 780,
+					"act": "work",
+					"place": "shed",
+					"leave": 763,
+					"from": "canteen",
+					"lane": 0.8
+				},
+				{
+					"at": 1020,
+					"act": "play",
+					"place": "ridge",
+					"leave": 994,
+					"from": "shed",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "mangle",
+					"leave": 1121,
+					"from": "ridge",
+					"lane": 0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "mangle"
+				}
+			],
+			"keeps": "shed"
+		},
+		{
+			"npc": 155,
+			"id": "posy_bell",
+			"name": "Posy Bell",
+			"job": "Pupil",
+			"size": 0.67,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#a86b46",
+				"hair": "#3b2416",
+				"tunic": "#b59a74",
+				"pants": "#4a3426"
+			},
+			"home": "mangle",
+			"lines": [
+				"I got ironed! Only my sleeve.",
+				"Uncle Dunstan does me a face in my stew. It's always sad, so that I'll eat it to cheer it up."
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "mangle"
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "class",
+					"leave": 450,
+					"from": "mangle",
+					"lane": -0.8
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 711,
+					"from": "class",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "play",
+					"place": "tubs",
+					"leave": 771,
+					"from": "canteen",
+					"lane": -0.6
+				},
+				{
+					"at": 960,
+					"act": "play",
+					"place": "yard",
+					"leave": 948,
+					"from": "tubs",
+					"lane": -0.8
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "mangle",
+					"leave": 1052,
+					"from": "yard",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "mangle"
+				}
+			]
+		},
+		{
+			"npc": 156,
+			"id": "anneke_voss",
+			"name": "Anneke Voss",
+			"job": "Yard medic",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#4a7488",
+				"pants": "#2e2622"
+			},
+			"home": "hook",
+			"lines": [
+				"Show me the hand. The other hand. The one that you're hiding.",
+				"Vell's wrists shake. I told them, 'That's tiredness.' They said, 'That's number sixty.' I've taped them up as if they were a pipe. It's the only way they'd hold still."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "tend",
+					"place": "yard",
+					"leave": 335,
+					"from": "hook",
+					"lane": -0.4
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 715,
+					"from": "yard",
+					"lane": -0.4
+				},
+				{
+					"at": 780,
+					"act": "tend",
+					"place": "yard",
+					"leave": 775,
+					"from": "canteen",
+					"lane": -0.4
+				},
+				{
+					"at": 1020,
+					"act": "visit",
+					"place": "bunk",
+					"leave": 1012,
+					"from": "yard",
+					"lane": -0.4
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "hook",
+					"leave": 1061,
+					"from": "bunk",
+					"lane": -0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "hook"
+				}
+			]
+		},
+		{
+			"npc": 157,
+			"id": "otto_voss",
+			"name": "Otto Voss",
+			"job": "Child",
+			"size": 0.64,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#b59a74",
+				"pants": "#2e2622"
+			},
+			"home": "hook",
+			"lines": [
+				"Uncle Ignace's got a cloud in a jar, and it knows me.",
+				"I asked if there's a jar with Great-Aunt Rosalind in. He said, 'I looked.'"
+			],
+			"day": [
+				{
+					"at": 420,
+					"act": "eat",
+					"place": "hook"
+				},
+				{
+					"at": 540,
+					"act": "play",
+					"place": "weather",
+					"leave": 527,
+					"from": "hook",
+					"lane": 0
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 685,
+					"from": "weather",
+					"lane": 0
+				},
+				{
+					"at": 780,
+					"act": "rest",
+					"place": "hook",
+					"leave": 752,
+					"from": "canteen",
+					"lane": 0
+				},
+				{
+					"at": 900,
+					"act": "play",
+					"place": "yard",
+					"leave": 868,
+					"from": "hook",
+					"lane": 0
+				},
+				{
+					"at": 1080,
+					"act": "eat",
+					"place": "hook",
+					"leave": 1048,
+					"from": "yard",
+					"lane": 0
+				},
+				{
+					"at": 1140,
+					"act": "sleep",
+					"place": "hook"
+				}
+			]
+		},
+		{
+			"npc": 158,
+			"id": "jasper_bell",
+			"name": "Jasper Bell",
+			"job": "Scale-hunter",
+			"size": 1.0,
+			"look": {
+				"model": "character-medium",
+				"skin": "#a86b46",
+				"hair": "#2c2c3a",
+				"tunic": "#6e5a48",
+				"pants": "#2b3f4c"
+			},
+			"home": "spark",
+			"lines": [
+				"You don't have to fight a wyrm. You wait until it's gone and then you sweep up. It's gleaning, really.",
+				"I met a machine on Slag Ridge. It held a branch out of my way. Rook's made a lot of things, but I've never known Rook make one polite."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "hunt",
+					"place": "ridge",
+					"leave": 282,
+					"from": "spark",
+					"lane": 0.4
+				},
+				{
+					"at": 660,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 621,
+					"from": "ridge",
+					"lane": 0.4
+				},
+				{
+					"at": 720,
+					"act": "deliver",
+					"place": "shed",
+					"leave": 703,
+					"from": "canteen",
+					"lane": 0.4
+				},
+				{
+					"at": 840,
+					"act": "rest",
+					"place": "spark",
+					"leave": 828,
+					"from": "shed",
+					"lane": 0.4
+				},
+				{
+					"at": 1020,
+					"act": "walk",
+					"place": "ridge",
+					"leave": 1002,
+					"from": "spark",
+					"lane": 0.4
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "spark",
+					"leave": 1122,
+					"from": "ridge",
+					"lane": 0.4
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "spark"
+				}
+			]
+		},
+		{
+			"npc": 159,
+			"id": "gus_voss",
+			"name": "Gus Voss",
+			"job": "Retired hoistman",
+			"size": 0.94,
+			"look": {
+				"model": "character-medium",
+				"skin": "#f2c4a4",
+				"hair": "#e6e2dc",
+				"tunic": "#4a7488",
+				"pants": "#2b3f4c"
+			},
+			"home": "riveters",
+			"lines": [
+				"Nan and I play cards at ten. She cheats. I let her, she's got a lot on her mind.",
+				"She signed seventh. I was eighth in that queue, and they shut the book. Nine names were on it, though. I've often wondered who wrote mine."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "walk",
+					"place": "yard",
+					"leave": 350,
+					"from": "riveters",
+					"lane": -0.2
+				},
+				{
+					"at": 480,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 474,
+					"from": "yard",
+					"lane": 0.8
+				},
+				{
+					"at": 570,
+					"act": "shop",
+					"place": "knots",
+					"leave": 548,
+					"from": "canteen",
+					"lane": 0
+				},
+				{
+					"at": 660,
+					"act": "shop",
+					"place": "board",
+					"leave": 645,
+					"from": "knots",
+					"lane": 0.4
+				},
+				{
+					"at": 750,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 735,
+					"from": "board",
+					"lane": 0.8
+				},
+				{
+					"at": 840,
+					"act": "rest",
+					"place": "riveters",
+					"leave": 825,
+					"from": "canteen",
+					"lane": 0.8
+				},
+				{
+					"at": 960,
+					"act": "chat",
+					"place": "eleven",
+					"leave": 945,
+					"from": "riveters",
+					"lane": 0.8
+				},
+				{
+					"at": 1140,
+					"act": "eat",
+					"place": "riveters",
+					"leave": 1125,
+					"from": "eleven",
+					"lane": 0.8
+				},
+				{
+					"at": 1200,
+					"act": "sleep",
+					"place": "riveters"
+				}
+			]
+		},
+		{
+			"npc": 160,
+			"id": "elspeth_voss",
+			"name": "Elspeth Voss",
+			"job": "Teacher",
+			"size": 1.0,
+			"look": {
+				"model": "character-feminine",
+				"skin": "#f2c4a4",
+				"hair": "#d9b25a",
+				"tunic": "#a8683c",
+				"pants": "#4a3426"
+			},
+			"home": "class",
+			"lines": [
+				"Rule one is on the board. 'Read it first.' There isn't a rule two.",
+				"Nan came to the night class for a month. She sat at the back. She learned 'I', and 'did', and 'not', and 'know', and then she stopped coming."
+			],
+			"day": [
+				{
+					"at": 360,
+					"act": "read",
+					"place": "class"
+				},
+				{
+					"at": 480,
+					"act": "teach",
+					"place": "class"
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 711,
+					"from": "class",
+					"lane": -0.8
+				},
+				{
+					"at": 780,
+					"act": "teach",
+					"place": "class",
+					"leave": 771,
+					"from": "canteen",
+					"lane": -0.8
+				},
+				{
+					"at": 1020,
+					"act": "shop",
+					"place": "board",
+					"leave": 1011,
+					"from": "class",
+					"lane": -0.8
+				},
+				{
+					"at": 1140,
+					"act": "teach",
+					"place": "class",
+					"leave": 1131,
+					"from": "board",
+					"lane": -0.8
+				},
+				{
+					"at": 1320,
+					"act": "sleep",
+					"place": "class"
+				}
+			],
+			"keeps": "class"
+		},
+		{
+			"npc": 161,
+			"id": "pim_voss",
+			"name": "Pim Voss",
+			"job": "Orphan, signal runner",
+			"size": 0.9,
+			"look": {
+				"model": "character-medium",
+				"skin": "#d9b8a0",
+				"hair": "#b5452a",
+				"tunic": "#b59a74",
+				"pants": "#2b3f4c"
+			},
+			"home": "class",
+			"lines": [
+				"Message from Vell to everybody: 'What was that noise?'",
+				"The Bunk hangs off the crane that did it. I like it there. It holds people up now. It's sorry, I think."
+			],
+			"day": [
+				{
+					"at": 300,
+					"act": "deliver",
+					"place": "tram",
+					"leave": 294,
+					"from": "class",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 480,
+					"act": "school",
+					"place": "class",
+					"leave": 474,
+					"from": "tram",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 720,
+					"act": "eat",
+					"place": "canteen",
+					"leave": 717,
+					"from": "class",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 780,
+					"act": "deliver",
+					"place": "switch",
+					"leave": 773,
+					"from": "canteen",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 960,
+					"act": "deliver",
+					"place": "board",
+					"leave": 958,
+					"from": "switch",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 1140,
+					"act": "read",
+					"place": "class",
+					"leave": 1137,
+					"from": "board",
+					"lane": -0.4,
+					"run": true
+				},
+				{
+					"at": 1260,
+					"act": "sleep",
+					"place": "class"
+				}
+			]
+		}
+	]
+}

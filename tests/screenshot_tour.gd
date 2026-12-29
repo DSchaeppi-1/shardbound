@@ -241,10 +241,10 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		if spc:
 			spc.queue_free()
 	# Town life: the Azure Concord's residents at three hours of their day.
-	if only.split(",").has("town_life"):
+	if only.split(",").has("town_life") or only.split(",").has("town_skyforge"):
 		main.weather.force("clear")
 		main.hud.visible = false
-		for tl in [["morning", 7 * 60 + 53, Vector2(-216, -62), 2.6], ["yard", 15 * 60 + 40, Vector2(-168, -66), 0.9], ["evening", 17 * 60 + 50, Vector2(-196, -58), 2.8], ["door", 9 * 60, Vector2(-168, -88), 0.6]]:
+		for tl in [["morning", 7 * 60 + 53, Vector2(-216, -62), 2.6], ["yard", 15 * 60 + 40, Vector2(-168, -66), 0.9], ["evening", 17 * 60 + 50, Vector2(-196, -58), 2.8], ["door", 9 * 60, Vector2(-168, -88), 0.6]] if only.split(",").has("town_life") else [["sky_dawn", 7 * 60 + 40, Vector2(-11, -203), 0.0], ["sky_yard", 15 * 60 + 40, Vector2(-11, -203), 0.0], ["sky_shift", 12 * 60, Vector2(5, -212), 0.0]]:
 			var tp := Vector3(tl[2].x, 0, tl[2].y)
 			tp.y = GameData.height(tp.x, tp.z) + 1.0
 			main.streamer.ensure_loaded(tp)
