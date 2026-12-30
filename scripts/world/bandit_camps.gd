@@ -119,6 +119,8 @@ func _plan_sites() -> void:
 	for st in sites:
 		var rad := float(camp_cfg(st["size"]).get("radius", 10.0)) + (12.0 if st["size"] == "keep" else 4.0)
 		GameData.camp_clear.append([Vector2(st["pos"].x, st["pos"].z), rad])
+	for w: Dictionary in GameData.waystone_sites():     # and the waystones
+		GameData.camp_clear.append([Vector2(w["pos"].x, w["pos"].z), 4.5])
 
 
 func site_ok(p: Vector3, radius: float) -> bool:

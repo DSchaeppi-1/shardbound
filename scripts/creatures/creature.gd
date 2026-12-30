@@ -97,9 +97,15 @@ var _gravity := 20.0
 var _air_speed := 0.0               # last vertical speed while airborne (landing squash)
 
 
+## M24 level curve for the wide world: gentle round the plaza, harder further
+## out (1-4 at the plaza edge, up to ~20 at the town ring, ~46 at the edge),
+## a quarter lower near the roads.
 static func roll_level(at: Vector3) -> int:
 	var r := Vector2(at.x, at.z).length() / GameData.WORLD_RADIUS
-	return randi_range(1, int(5 + r * 40.0))
+	var top := 4.0 + 42.0 * pow(r, 1.25)
+	if GameData.road_dist(at.x, at.z) < 60.0:
+		top *= 0.75
+	return randi_range(maxi(1, int(top * 0.3)), maxi(1, int(top)))
 
 
 func setup(id: String, lvl: int, data: Dictionary = {}) -> void:

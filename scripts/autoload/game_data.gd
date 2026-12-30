@@ -927,3 +927,52 @@ func _plan_keep() -> void:
 
 func keep_pos() -> Vector3:
 	return Vector3(keep_xz.x, keep_floor, keep_xz.y)
+
+
+# ---------------------------------------------------------------- M24 waystones
+
+## Centre of road i at `along` metres out from the plaza.
+func road_point(i: int, along: float) -> Vector2:
+	var dir: Vector2 = (town_centres[i] as Vector2).normalized()
+	var side := Vector2(-dir.y, dir.x)
+	var ends := smoothstep(PLAZA_RADIUS, PLAZA_RADIUS + 300.0, along) * (1.0 - smoothstep(TOWN_RING - 500.0, TOWN_RING - 150.0, along))
+	var off := (sin(along * 0.0042 + float(i) * 1.7) + 0.45 * sin(along * 0.011 + float(i))) * _road_meander * ends
+	return dir * along + side * off
+
+
+var _waystones: Array = []
+
+
+## Every waystone: the plaza, each town's road gate, two shrines along each
+## road and one on the road to the Bandit Keep. {id, name, pos, kind}.
+func waystone_sites() -> Array:
+	if not _waystones.is_empty() or town_centres.is_empty():
+		return _waystones
+	var put := func(id: String, nm: String, p2: Vector2, kind: String) -> void:
+		_waystones.append({"id": id, "name": nm, "pos": Vector3(p2.x, height(p2.x, p2.y), p2.y), "kind": kind})
+	put.call("plaza", "The Tenth Plaza", Vector2(0.0, 64.0), "plaza")
+	for i in guilds.size():
+		var dir: Vector2 = (town_centres[i] as Vector2).normalized()
+		var side := Vector2(-dir.y, dir.x)
+		put.call("gate_" + str(guilds[i]["id"]), "%s Gate" % guilds[i]["name"], road_point(i, TOWN_RING - 230.0) + side * 8.0, "town")
+		for k in 2:
+			var along := 1050.0 + 1000.0 * k
+			var rp := road_point(i, along) + side * 8.0
+			for tries in 24:     # beside the road on dry ground (not by a causeway)
+				var cand := road_point(i, along + float(tries / 2) * 30.0) + side * (8.0 if tries % 2 == 0 else -8.0)
+				if fluid_at(cand.x, cand.y).is_empty() and fluid_at(cand.x + 3.0, cand.y + 3.0).is_empty():
+					rp = cand
+					break
+			var reg := guild_at(rp.x, rp.y)
+			put.call("road_%d_%d" % [i, k], "%s Waystone, %s road" % [str(reg.get("name", "Road")).trim_prefix("The "), str(guilds[i]["name"]).split(" ")[0]], rp, "road")
+	if keep_r > 0.0:
+		var kd := -keep_xz.normalized()
+		put.call("keep", "Blackmantle Road", keep_xz + kd * (keep_r + 60.0), "keep")
+	return _waystones
+
+
+func waystone(id: String) -> Dictionary:
+	for w: Dictionary in waystone_sites():
+		if w["id"] == id:
+			return w
+	return {}

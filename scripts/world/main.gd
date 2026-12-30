@@ -724,7 +724,21 @@ func _place_notes() -> void:
 		notes.append(n)
 
 
+var waystones: Array = []
+
+
+## M24: the waystones of the wide world (GameData.waystone_sites).
+func _place_waystones() -> void:
+	for w: Dictionary in GameData.waystone_sites():
+		var n: StaticBody3D = preload("res://scripts/world/waystone.gd").new()
+		add_child(n)
+		n.global_position = w["pos"]
+		n.setup(w)
+		waystones.append(n)
+
+
 func _place_guild_sites() -> void:
+	_place_waystones()
 	_place_ley_springs()
 	_place_ruins()
 	_place_notes()
