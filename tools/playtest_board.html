@@ -73,11 +73,12 @@ function render(){
 		const byRun = {};
 		msgs.forEach(m => (byRun[m.run] ||= []).push(m));
 		Object.keys(byRun).sort((a,b) => b - a).forEach(r => {
-			html += `<div class="run">Run ${esc(r)}</div>`;
+			const rd = (data.rounds || []).find(x => String(x.round) === String(r));
+			html += `<div class="run">Run ${esc(r)}${rd ? esc(` \u00b7 ${rd.days} in-game day(s) \u00b7 ${rd.bugs.length} bug(s) \u00b7 clean in a row ${rd.streak}/3`) : ""}</div>`;
 			byRun[r].forEach(m => {
 				const sev = m.type === "bug" ? m.data.severity : m.type === "tip" ? "tipc" : m.type === "warn" ? "medium" : "";
 				const tag = m.type === "chat" || m.type === "summary" ? "" : `<span class="tag ${esc(sev)}">${esc(m.type === "warn" ? "heads up" : m.type)}</span>`;
-				const when = m.t ? new Date(m.t * 1000).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) : "";
+				const when = m.at ? `${m.at} in game` : m.t ? new Date(m.t * 1000).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) : "";
 				html += `<div class="msg"><span class="who">${esc(m.bot)}</span>${tag} <span class="meta">${esc(when)}</span><div>${esc(m.text)}</div></div>`;
 			});
 		});

@@ -1,0 +1,8 @@
+{
+  "testers": [
+    {"name": "Rook", "role": "Adventurer",
+     "likes": {"quests": 5, "explore": 4, "hunt": 3, "camp": 3, "guardian": 3, "talk": 3, "travel": 2, "magic": 2, "gather": 2, "craft": 2, "side": 2, "tame": 1, "pets": 1, "build": 1, "menus": 1}},
+    {"name": "Willow", "role": "Homesteader",
+     "likes": {"quests": 4, "gather": 4, "craft": 3, "build": 3, "tame": 3, "pets": 3, "talk": 4, "side": 3, "explore": 2, "hunt": 1, "magic": 1, "travel": 1, "camp": 1, "guardian": 2, "menus": 1}}
+  ]
+}

@@ -76,7 +76,8 @@ static func _to_cpu(g: GPUParticles3D) -> CPUParticles3D:
 	c.local_coords = g.local_coords
 	c.one_shot = g.one_shot
 	c.explosiveness = g.explosiveness
-	c.name = g.name
+	if g.name != &"":
+		c.name = g.name
 	c.fixed_fps = 0
 	c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	g.free()

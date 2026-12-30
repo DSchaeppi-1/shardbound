@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Run the Shardbound playtest bots and keep their shared chat board.
+"""Playtest Shardbound: two testers play two in-game days, then report.
 
-    python tools/playtest.py run                 # all ten bots, one iteration
-    python tools/playtest.py run --iterations 3  # three in a row, each learning from the last
-    python tools/playtest.py run --bots Fang,Pip # just some of them
-    python tools/playtest.py board               # watch the chat board live in a browser
+    python tools/playtest.py run                  # one round
+    python tools/playtest.py run --days 0.1       # a short trial round
+    python tools/playtest.py resolve <id> fixed --note "..."     # or false-alarm
+    python tools/playtest.py board                # read the chat board in a browser
 
+A round ends when each tester has spent --days in-game days in the world (one
+day is 48 minutes of game time; it runs faster than real time). The next round
+is refused while a bug is still open or the fix has not been pushed.
 Godot 4.7.2 is found through --godot, the GODOT environment variable or PATH.
-Everything persistent lives in playtest/ (board.jsonl, bugs.json, REPORT.md).
-Bots save into playtest/runs/<run>/home/, never into your own save folder.
+Everything persistent lives in playtest/ (board.jsonl, bugs.json, rounds.json,
+REPORT.md). Testers save into playtest/runs/, never into your own save folder.
 """
 import argparse
 import http.server
@@ -27,14 +30,16 @@ DATA = ROOT / "playtest"
 BOARD = DATA / "board.jsonl"
 BUGS = DATA / "bugs.json"
 REPORT = DATA / "REPORT.md"
+ROUNDS = DATA / "rounds.json"
+CLEAN_NEEDED = 3
+MAX_RESTARTS = 12
+FLAG_AFTER = 3
 RUNS = DATA / "runs"
 PAGE = ROOT / "tools" / "playtest_board.html"
-ON_BOARD = {"chat", "bug", "tip", "warn", "result", "summary", "plan"}
+ON_BOARD = {"chat", "bug", "tip", "warn", "summary"}
+PROGRESS_KEYS = ("level", "learned", "made", "built", "quest_done", "side", "side_done", "boss", "bossdown", "bosslost", "camp", "campfled", "guild")
+WORLD_KEYS = ("resource", "species", "waystone", "noplace", "noenvoy", "sidestuck", "fragile", "stuck")
 SEVERITY = {"crash": 0, "high": 1, "medium": 2, "low": 3}
-
-
-def bots():
-    return json.loads((ROOT / "tests" / "playtest" / "bots.json").read_text(encoding="utf-8"))["bots"]
 
 
 def read_lines(path):
@@ -49,9 +54,52 @@ def read_lines(path):
     return out
 
 
-def post(msg):
-    with BOARD.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(msg, ensure_ascii=False) + "\n")
+def message_key(m):
+    """What makes two posts "the same message"."""
+    kind, data = m.get("type", ""), m.get("data") or {}
+    text = re.sub(r"\d+(\.\d+)?", "#", m.get("text", ""))
+    if kind == "bug":
+        return f"bug|{data.get('sig')}"
+    if kind == "summary":
+        return f"summary|{m.get('bot')}|{m.get('run')}"
+    for key in WORLD_KEYS:
+        if key in data:
+            what = "" if key == "stuck" else data[key]
+            return f"{key}|{what}|{text if key == 'stuck' else ''}"
+    for key in PROGRESS_KEYS:
+        if key in data:     # news: once per round
+            return f"{key}|{data[key]}|{m.get('run')}"
+    return f"{kind}|{text}"
+
+
+class Board:
+    def __init__(self):
+        self.keys = {message_key(m) for m in read_lines(BOARD)}
+
+    def post(self, msg):
+        key = message_key(msg)
+        if key in self.keys:
+            return False
+        self.keys.add(key)
+        with BOARD.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(msg, ensure_ascii=False) + "\n")
+        return True
+
+
+def compact_board():
+    """Drop repeats and the old pass/fail lines from an existing board."""
+    seen, keep = set(), []
+    for m in read_lines(BOARD):
+        key = message_key(m)
+        if m.get("type") in ON_BOARD and key not in seen:
+            seen.add(key)
+            keep.append(m)
+    BOARD.write_text("".join(json.dumps(m, ensure_ascii=False) + "\n" for m in keep), encoding="utf-8")
+    return len(keep)
+
+
+def load_json(path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
 def find_godot(given):
@@ -79,8 +127,8 @@ def next_run():
 
 
 class Bot:
-    def __init__(self, index, cfg, run, run_dir):
-        self.index, self.name, self.run = index, cfg["name"], run
+    def __init__(self, index, cfg, run, run_dir, board):
+        self.index, self.name, self.run, self.board = index, cfg["name"], run, board
         self.out = run_dir / f"{self.name.lower()}.jsonl"
         self.log = run_dir / f"{self.name.lower()}.log"
         self.home = run_dir / "home" / self.name.lower()
@@ -90,23 +138,26 @@ class Bot:
         self.started = 0.0
         self.alive_at = 0.0
         self.ended_by = ""
-        self.cfg = cfg
         self.restarts = 0
-        self.crashed_in = {}
+        self.crashes = 0
 
-    def start(self, godot, run_dir, goals):
-        cmd = [godot, "--headless", "--fixed-fps", "60", "--path", str(ROOT), "--",
-               "--playtest", str(self.index), str(self.run), str(run_dir), str(BOARD)]
-        if goals:
-            cmd.append(goals)
+    def start(self, godot, run_dir, days, resume=False):
+        cmd = [godot, "--headless", "--fixed-fps", "15", "--path", str(ROOT), "--",
+               "--playtest", str(self.index), str(self.run), str(run_dir), str(BOARD), str(days)]
+        if resume:
+            cmd.append("resume")
         self.log_file = self.log.open("wb")
         self.proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=self.log_file,
                                      stderr=subprocess.STDOUT, env=isolated_env(self.home))
-        self.started = self.alive_at = time.time()
-        print(f"  > {self.name} started")
+        self.alive_at = time.time()
+        self.started = self.started or self.alive_at
+        print(f"  > {self.name} {'restarted' if resume else 'started'}")
+
+    def state(self, run_dir):
+        return load_json(run_dir / f"{self.name.lower()}.state.json", {})
 
     def pump(self):
-        """Move new posts from this bot's outbox onto the shared board."""
+        """Move new posts from this tester's outbox onto the shared board."""
         if not self.out.exists():
             return
         with self.out.open("rb") as f:
@@ -123,27 +174,19 @@ class Bot:
             except json.JSONDecodeError:
                 continue
             self.messages.append(msg)
-            if msg.get("type") in ON_BOARD:
-                post(msg)
-                if msg["type"] in ("chat", "bug", "tip", "warn", "summary"):
-                    print(f"  [{self.name}] {msg.get('text', '')[:200]}")
+            if msg.get("type") in ON_BOARD and self.board.post(msg):
+                print(f"  [{self.name} | {msg.get('at', '-')}] {msg.get('text', '')[:200]}")
 
-    def restart(self, godot, run_dir):
-        """After a crash, start again past what is already tested. A goal that
-        crashes the game twice is left out, so the rest still gets played."""
-        done = [m["data"]["goal"] for m in self.messages if m.get("type") == "result" and m["data"]["goal"] != "meet_envoy"]
-        plan = ["meet_envoy", "questline", "guardian", *self.cfg.get("goals", []), "help_others", "save_and_continue"]
-        at = next((g for g in plan if g not in done and g != "meet_envoy"), None) or "meet_envoy"
-        if self.restarts >= 4:
+    def restart(self, godot, run_dir, days):
+        """After a crash, carry on from the save until the test is over."""
+        if self.restarts >= MAX_RESTARTS:
             return False
-        self.crashed_in[at] = self.crashed_in.get(at, 0) + 1
-        skip = sorted(set(done) | {g for g, n in self.crashed_in.items() if n >= 2})
         self.restarts += 1
         for path in (self.out, self.log):
             if path.exists():
                 path.replace(path.with_name(f"{self.name.lower()}.{self.restarts}{path.suffix}"))
         self.offset, self.ended_by = 0, ""
-        self.start(godot, run_dir, "skip:" + ",".join(skip or ["none"]))
+        self.start(godot, run_dir, days, resume=True)
         return True
 
     def finished_cleanly(self):
@@ -153,6 +196,7 @@ class Bot:
         """Post a bug for a crash or hang: the bot could not do it itself."""
         if self.finished_cleanly():
             return
+        self.crashes += 1
         log = self.log.read_text(encoding="utf-8", errors="replace")
         if "PLAYTEST HARNESS BROKEN" in log or re.search(r"Parse Error.*\n.*res://tests/playtest/", log):
             sys.exit(f"The bot scripts themselves failed to load; no game bug filed. See {self.log}")
@@ -175,8 +219,13 @@ class Bot:
                "data": {"sig": sig, "severity": "crash", "title": title, "goal": goal,
                         "detail": how + "\n" + "\n".join(tail)}}
         self.messages.append(msg)
-        post(msg)
+        self.board.post(msg)
         print(f"  [{self.name}] {msg['text']}")
+        if self.crashes == FLAG_AFTER + 1:
+            flag = {"type": "warn", "bot": self.name, "run": self.run, "t": int(time.time()), "data": {},
+                    "text": f"FLAG: {self.name}'s game has crashed more than {FLAG_AFTER} times in round {self.run}."}
+            self.board.post(flag)
+            print("  " + flag["text"])
 
 
 def clean(text):
@@ -200,29 +249,42 @@ def last_game_frame(log):
     return (last[0][0], last[0][1], last[0][2], last) if last else None
 
 
-def run_iteration(args, godot):
+def gate():
+    """Testing pauses until every bug found has been dealt with and pushed."""
+    waiting = [(sig, r) for sig, r in load_json(BUGS, {}).items()
+               if r.get("status") == "open" and r.get("verdict") not in ("false alarm", "unconfirmed")]
+    if waiting:
+        lines = "\n".join(f"  {sig}  {r['title'][:110]}" for sig, r in waiting)
+        sys.exit(f"Testing is paused: {len(waiting)} bug(s) wait for a fix.\n{lines}\n"
+                 "Fix, push, then: python tools/playtest.py resolve <id> fixed")
+
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=False)
+    ahead = git("log", "--oneline", "@{u}..HEAD", "--", "scripts", "scenes", "data")
+    dirty = git("status", "--porcelain", "--", "scripts", "scenes", "data")
+    if ahead.returncode == 0 and (ahead.stdout.strip() or dirty.stdout.strip()):
+        sys.exit("Testing is paused: there are game changes that are not pushed yet.")
+
+
+def run_round(args, godot):
     DATA.mkdir(exist_ok=True)
     (DATA / ".gdignore").touch()
     BOARD.touch()
     run = next_run()
     run_dir = RUNS / f"run_{run:03d}"
     run_dir.mkdir(parents=True, exist_ok=True)
-    roster = bots()
-    wanted = [n.strip().lower() for n in args.bots.split(",")] if args.bots else None
-    unknown = set(wanted or []) - {b["name"].lower() for b in roster}
-    if unknown:
-        sys.exit(f"No bot called {', '.join(sorted(unknown))}. Bots: {', '.join(b['name'] for b in roster)}")
-    waiting = [Bot(i, b, run, run_dir) for i, b in enumerate(roster) if not wanted or b["name"].lower() in wanted]
-    team = list(waiting)
-    running = []
-    print(f"\n=== Playtest run {run}: {len(team)} bot(s), {args.jobs} at a time ===")
+    board = Board()
+    roster = json.loads((ROOT / "tests" / "playtest" / "testers.json").read_text(encoding="utf-8"))["testers"]
+    team = [Bot(i, t, run, run_dir, board) for i, t in enumerate(roster)]
+    print(f"\n=== Playtest round {run}: {', '.join(b.name for b in team)}, {args.days} in-game day(s) each ===")
     began = time.time()
+    running = []
     try:
-        while waiting or running:
-            while waiting and len(running) < args.jobs:
-                b = waiting.pop(0)
-                b.start(godot, run_dir, args.goals)
-                running.append(b)
+        for b in team:
+            b.start(godot, run_dir, args.days)
+            running.append(b)
+        progress = time.time()
+        while running:
             time.sleep(0.5)
             for b in list(running):
                 b.pump()
@@ -239,27 +301,26 @@ def run_iteration(args, godot):
                     b.pump()
                     b.log_file.close()
                     crashed = not b.finished_cleanly()
+                    over_time = "still running" in b.ended_by
                     b.died()
-                    if crashed and not args.goals and b.restart(godot, run_dir):
+                    if crashed and not over_time and b.restart(godot, run_dir, args.days):
                         continue
                     running.remove(b)
                     print(f"  < {b.name} finished after {time.time() - b.started:.0f} s")
+            if time.time() - progress > 120:
+                progress = time.time()
+                print("  ... " + ", ".join(f"{b.name} {b.state(run_dir).get('elapsed', 0) / 2880 * 24:.1f} h" for b in team))
     finally:
         for b in running:
             b.proc.kill()
-    registry = update_registry(run, team)
-    write_report(run, team, registry, time.time() - began)
-    if args.brain:
-        import playtest_brain
-        playtest_brain.discuss(run, team, registry, post)
+    finish_round(args, run, run_dir, team, time.time() - began)
     write_page(DATA / "board.html")
-    print(f"\nReport: {REPORT}\nBoard:  {DATA / 'board.html'}")
 
 
-def update_registry(run, team):
-    """bugs.json remembers every bug across runs and whether it still shows up."""
-    registry = json.loads(BUGS.read_text(encoding="utf-8")) if BUGS.exists() else {}
-    seen = set()
+def finish_round(args, run, run_dir, team, seconds):
+    """Put the round's bugs in bugs.json, decide whether it was clean, write the report."""
+    registry = load_json(BUGS, {})
+    found = []
     for b in team:
         counts = {m["data"]["sig"]: m["data"]["count"] for m in b.messages if m.get("type") == "bug_count"}
         for m in b.messages:
@@ -270,70 +331,88 @@ def update_registry(run, team):
             r = registry.setdefault(sig, {"title": d["title"], "severity": d["severity"], "detail": d.get("detail", ""),
                                           "goal": d.get("goal", ""), "pos": d.get("pos", []), "first_run": run,
                                           "bots": [], "runs": [], "times": 0})
-            seen.add(sig)
+            if r.get("verdict") != "false alarm" and r.get("status") != "open":
+                if r.get("status") == "fixed":
+                    r["regressed"] = run
+                    r.pop("verdict", None)
+                r["status"] = "open"
+                r["detail"] = d.get("detail", "")
+            if sig not in found:
+                found.append(sig)
             if b.name not in r["bots"]:
                 r["bots"].append(b.name)
             if run not in r["runs"]:
                 r["runs"].append(run)
             r["times"] += counts.get(sig, 1)
             r["last_run"] = run
-            r["status"] = "open"
-    covered = {m["data"]["goal"] for b in team for m in b.messages
-               if m.get("type") == "result" and m["data"].get("outcome") == "pass"}
-    for sig, r in registry.items():
-        if sig not in seen and r.get("status") == "open" and r.get("goal") in covered:
-            r["status"] = "not seen last run"
+            r.setdefault("seen_at", m.get("at", ""))
     BUGS.write_text(json.dumps(registry, indent=1, ensure_ascii=False), encoding="utf-8")
-    return registry
+
+    bugs = [s for s in found if registry[s].get("verdict") != "false alarm"]
+    testers = []
+    for b in team:
+        summary = next((m["data"] for m in b.messages if m.get("type") == "summary"), None)
+        state = b.state(run_dir)
+        testers.append({"name": b.name, "finished": summary is not None,
+                        "hours": round(float(state.get("elapsed", 0)) / 2880 * 24, 1),
+                        "crashes": b.crashes, "flagged": b.crashes > FLAG_AFTER,
+                        "summary": summary["summary"] if summary else None,
+                        "nudges": summary["assists"].get("unstuck nudge", 0) if summary else None,
+                        "harness": sorted({m.get("text", "") for m in b.messages if m.get("type") == "harness_error"})})
+    clean = not bugs and all(t["finished"] for t in testers) and args.days >= 2
+    rounds = load_json(ROUNDS, [])
+    streak = (rounds[-1]["streak"] if rounds else 0) + 1 if clean else 0
+    if args.days < 2:
+        streak = rounds[-1]["streak"] if rounds else 0      # a trial neither counts nor resets
+    rounds.append({"round": run, "days": args.days, "minutes": round(seconds / 60, 1), "bugs": bugs,
+                   "clean": clean, "streak": streak, "testers": testers})
+    ROUNDS.write_text(json.dumps(rounds, indent=1, ensure_ascii=False), encoding="utf-8")
+    write_report(rounds[-1], registry)
+    print(f"\nRound {run}: {len(bugs)} bug(s). Clean rounds in a row: {streak} of {CLEAN_NEEDED}. Report: {REPORT}")
 
 
-def write_report(run, team, registry, seconds):
-    out = [f"# Shardbound playtest report: run {run}", "",
-           f"{len(team)} bot(s), {seconds / 60:.1f} minutes. Generated by `tools/playtest.py`; "
-           "Bugs are what the bots observed. CONFIRMED / FALSE ALARM are verdicts added to bugs.json "
-           "after checking; everything else is a lead.", ""]
-    now = sorted((r for r in registry.values() if run in r["runs"] and r.get("verdict") != "false alarm"),
-                 key=lambda r: (r.get("verdict") != "confirmed", SEVERITY.get(r["severity"], 9), -len(r["bots"])))
-    out += [f"## Bugs seen in this run ({len(now)})", ""]
-    for r in now:
-        new = "NEW" if r["first_run"] == run else f"since run {r['first_run']}"
-        verdict = r.get("verdict", "not checked yet").upper()
+def listing(counts, top=40):
+    items = sorted(counts.items(), key=lambda kv: -kv[1])
+    return ", ".join(f"{k} x{v}" for k, v in items[:top]) + (" ..." if len(items) > top else "") or "none"
+
+
+def write_report(rnd, registry):
+    out = [f"# Shardbound playtest: round {rnd['round']}", "",
+           f"{len(rnd['testers'])} testers, {rnd['days']} in-game day(s) each, {rnd['minutes']} real minutes. "
+           f"Clean rounds in a row: **{rnd['streak']} of {CLEAN_NEEDED}**.", "",
+           f"## Bugs found this round ({len(rnd['bugs'])})", ""]
+    for sig in rnd["bugs"]:
+        r = registry[sig]
         out += [f"### [{r['severity']}] {r['title']}", "",
-                f"{verdict}. {new}. Seen by {', '.join(r['bots'])} while doing `{r['goal']}`.", ""]
+                f"id `{sig}`. {r.get('verdict', 'not checked yet').upper()}, {r.get('status')}. "
+                f"Seen by {', '.join(r['bots'])} during `{r['goal']}` ({r.get('seen_at') or '-'} in game).", ""]
         if r.get("note"):
             out += [r["note"], ""]
-        if r["detail"]:
-            out += ["```", r["detail"][:1500], "```", ""]
-    gone = [r for r in registry.values() if r.get("status") == "not seen last run" and run not in r["runs"]]
-    if gone:
-        out += ["## Earlier bugs that did not show up this time", ""]
-        out += [f"- {r['title']} (last seen run {r['last_run']})" for r in gone] + [""]
-    out += ["## What each bot did", "", "| Bot | Passed | Did not pass | Shortcuts taken |", "|---|---|---|---|"]
-    harness = []
-    for b in team:
-        results = [m["data"] for m in b.messages if m.get("type") == "result"]
-        summary = next((m for m in b.messages if m.get("type") == "summary"), None)
-        assists = summary["data"].get("assists", {}) if summary else {}
-        kinds = {}
-        for what, n in assists.items():
-            key = re.sub(r"^granted .*", "granted items", what)
-            kinds[key] = kinds.get(key, 0) + n
-        passed = ", ".join(dict.fromkeys(r["goal"] for r in results if r["outcome"] == "pass"))
-        other = "; ".join(f"{r['goal']}: {r['note']}" for r in results if r["outcome"] != "pass").replace("|", "/")
-        if not summary:
-            other = (other + "; did not finish").strip("; ")
-        if b.restarts:
-            other = (other + f"; restarted {b.restarts}x after a crash").strip("; ")
-        left_out = sorted(g for g, n in b.crashed_in.items() if n >= 2)
-        if left_out:
-            other = (other + "; left out after crashing twice: " + ", ".join(left_out)).strip("; ")
-        short = ", ".join(f"{k} x{n}" for k, n in sorted(kinds.items()))
-        out.append(f"| {b.name} | {passed} | {other or '-'} | {short or '-'} |")
-        harness += [f"- {b.name} during `{m.get('goal')}`: {m.get('text')}" for m in b.messages if m.get("type") == "harness_error"]
-    out += ["", "Shortcuts: the bots play through the real controls, but skip the grind (teleporting, "
-            "granting materials, raising level, cutting boss health). Balance and pacing are not tested by this.", ""]
-    if harness:
-        out += ["## Problems in the test harness itself (not game bugs)", ""] + sorted(set(harness)) + [""]
+        if r.get("detail"):
+            out += ["```", r["detail"][:1200], "```", ""]
+    if not rnd["bugs"]:
+        out += ["None.", ""]
+    for t in rnd["testers"]:
+        out += [f"## {t['name']}", "",
+                f"{t['hours']} in-game hours, {t['crashes']} crash(es){' - **FLAGGED**' if t['flagged'] else ''}, "
+                f"{'finished' if t['finished'] else '**did not finish**'}.", ""]
+        s = t["summary"]
+        if s:
+            out += [f"- Level {s['level']}, {s['deaths']} death(s), stopped at {s['time']}",
+                    f"- **NPCs interacted with: {s['npcs']}** ({s['npc_conversations']} conversations): {', '.join(s['npc_names']) or 'none'}",
+                    f"- Quests done: {', '.join(s['quests_done']) or 'none'} ({s['quests_active']} still active)",
+                    f"- Favours done: {', '.join(s['side_quests_done']) or 'none'}; under way: {', '.join(s['side_quests_active']) or 'none'}",
+                    f"- Creatures tamed: {listing(s['tamed_total'])}; in the party now: {', '.join(s['tames']) or 'none'}; born: {s['born']}",
+                    f"- Creatures killed: {listing(s['killed'])}; guardians beaten: {', '.join(s['guardians']) or 'none'}",
+                    f"- Built: {listing(s['built'])}",
+                    f"- Engrams learned: {', '.join(s['engrams']) or 'none'}",
+                    f"- Gear owned: {', '.join(s['gear']) or 'none'}",
+                    f"- Gathered and acquired: {listing(s['gained'])}",
+                    f"- Carried at the end: {listing(s['inventory'])}",
+                    f"- Places: {', '.join(s['districts']) or 'none'}; waystones attuned {s['waystones']}; explorer notes read {s['notes_read']}",
+                    f"- Walking shortcuts (stuck nudges): {t['nudges']}", ""]
+        if t["harness"]:
+            out += ["Test-harness problems (not game bugs): " + "; ".join(t["harness"][:6]), ""]
     REPORT.write_text("\n".join(out), encoding="utf-8")
 
 
@@ -351,7 +430,7 @@ def board_data():
             r["bots"].append(m["bot"])
         if run > r["last_run"]:
             r["last_run"], r["status"] = run, "open"
-    return {"board": board, "bugs": bugs}
+    return {"board": board, "bugs": bugs, "rounds": load_json(ROUNDS, [])}
 
 
 def write_page(path):
@@ -383,15 +462,16 @@ def main():
     sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    r = sub.add_parser("run", help="send the bots in")
+    r = sub.add_parser("run", help="play one round")
     r.add_argument("--godot", help="path to the Godot 4.7.2 executable")
-    r.add_argument("--bots", help="comma-separated names (default: all ten)")
-    r.add_argument("--goals", help="comma-separated goals to run instead of each bot's plan (debugging)")
-    r.add_argument("--jobs", type=int, default=max(1, min(10, os.cpu_count() or 1)), help="bots running at once")
-    r.add_argument("--iterations", type=int, default=1)
-    r.add_argument("--timeout", type=int, default=2400, help="wall seconds before a bot counts as hung")
-    r.add_argument("--stall", type=int, default=300, help="wall seconds of silence before a bot counts as hung")
-    r.add_argument("--brain", action="store_true", help="have Claude write each bot's board post and next plan (needs credentials; costs money)")
+    r.add_argument("--days", type=float, default=2.0, help="in-game days each tester plays (less than 2 is a trial)")
+    r.add_argument("--timeout", type=int, default=7200, help="real seconds before a tester counts as hung")
+    r.add_argument("--stall", type=int, default=300, help="real seconds of silence before a tester counts as hung")
+    r.add_argument("--no-gate", action="store_true", help="start even with open bugs or unpushed changes (debugging)")
+    f = sub.add_parser("resolve", help="mark a bug fixed or a false alarm")
+    f.add_argument("id")
+    f.add_argument("outcome", choices=["fixed", "false-alarm"])
+    f.add_argument("--note", default="")
     s = sub.add_parser("board", help="serve the live chat board")
     s.add_argument("--port", type=int, default=8765)
     args = ap.parse_args()
@@ -403,12 +483,25 @@ def main():
         except KeyboardInterrupt:
             pass
         return
+    if args.cmd == "resolve":
+        registry = load_json(BUGS, {})
+        if args.id not in registry:
+            sys.exit(f"No bug with id {args.id}")
+        r = registry[args.id]
+        r["status"] = "fixed" if args.outcome == "fixed" else "false alarm"
+        r["verdict"] = "confirmed" if args.outcome == "fixed" else "false alarm"
+        if args.note:
+            r["note"] = args.note
+        BUGS.write_text(json.dumps(registry, indent=1, ensure_ascii=False), encoding="utf-8")
+        write_page(DATA / "board.html")
+        return
+    if not args.no_gate:
+        gate()
     godot = find_godot(args.godot)
-    print("Importing the project (first time only takes a while)...")
+    print("Importing the project...")
     subprocess.run([godot, "--headless", "--path", str(ROOT), "--import"], stdin=subprocess.DEVNULL,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False, timeout=900)
-    for _ in range(args.iterations):
-        run_iteration(args, godot)
+    run_round(args, godot)
 
 
 if __name__ == "__main__":

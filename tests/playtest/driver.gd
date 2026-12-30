@@ -14,6 +14,7 @@ var main: Node:                      # current scene (changes after quit-to-titl
 var bot: Dictionary = {}             # entry from bots.json
 var bot_name := "Bot"
 var run_id := 1
+var clock: Node = null              # clock.gd: stamps posts with in-game time
 var run_dir := ""
 var board_path := ""
 var rng := RandomNumberGenerator.new()
@@ -35,6 +36,7 @@ var _below_frames := 0
 var _bad_creatures: Dictionary = {}  # instance id -> frames
 var _inbox: Array = []               # other bots' posts read this run
 var clicks_real := 0
+const TPS := 30                     # physics ticks per game second (set in launch.gd)
 var clicks_forced := 0
 
 
@@ -77,9 +79,11 @@ func _physics_process(_dt: float) -> void:
 		_grace -= 1
 	elif frame % 15 == 0:
 		_check_invariants()
-	if frame % 600 == 0:
+	if frame % (10 * TPS) == 0:
 		read_board()
-		emit_line({"type": "heartbeat", "goal": goal_name, "frame": frame})
+		emit_line({"type": "heartbeat", "goal": goal_name, "frame": frame, "pos": pos_arr(player().global_position) if player() else [], "perf": [Time.get_ticks_msec(),
+			Performance.get_monitor(Performance.TIME_PROCESS), Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS),
+			Performance.get_monitor(Performance.OBJECT_NODE_COUNT), get_tree().get_nodes_in_group("creature").size()]})
 
 
 # ------------------------------------------------------------------ the board
@@ -90,6 +94,8 @@ func emit_line(d: Dictionary) -> void:
 	d["bot"] = bot_name
 	d["run"] = run_id
 	d["t"] = int(Time.get_unix_time_from_system())
+	if clock:
+		d["at"] = clock.stamp()          # how long this tester has been in the world
 	_out.store_line(JSON.stringify(d))
 	_out.flush()
 
@@ -217,13 +223,15 @@ func _check_invariants() -> void:
 		var gy := GameData.height(pos.x, pos.z)
 		for off: Vector2 in [Vector2(2, 0), Vector2(-2, 0), Vector2(0, 2), Vector2(0, -2)]:
 			gy = minf(gy, GameData.height(pos.x + off.x, pos.z + off.y))
-		_below_frames = _below_frames + 15 if pos.y < gy - 2.0 else 0
-		if _below_frames >= 45:
+		# Standing on something or swimming is not falling: the height function
+		# and the ground mesh differ a little at river banks.
+		_below_frames = _below_frames + 15 if pos.y < gy - 2.0 and not p.is_on_floor() and p.in_fluid == "" else 0
+		if _below_frames >= TPS:
 			bug("high", "Player fell under the terrain", "pos %s, ground %.1f" % [pos, gy])
 			_below_frames = 0
 		var flying: bool = p.riding != null and is_instance_valid(p.riding) and p.riding.can_fly()
 		_air_frames = _air_frames + 15 if (pos.y > gy + 25.0 and not flying and not p.is_on_floor() and p.riding == null) else 0
-		if _air_frames >= 600:
+		if _air_frames >= 10 * TPS:
 			bug("medium", "Player hangs in mid-air for 10 s", "pos %s, ground %.1f" % [pos, gy])
 			_air_frames = 0
 	for v: Array in [["health", GameState.health, -500.0, GameState.max_health + 0.5], ["stamina", GameState.stamina, -0.5, 100.5],
@@ -292,7 +300,7 @@ func frames(n: int) -> void:
 
 ## Game seconds (the harness runs with a fixed 60 fps step).
 func secs(s: float) -> void:
-	await frames(int(s * 60.0))
+	await frames(int(s * TPS))
 
 
 ## True once the current goal is out of time; every loop checks this.
@@ -301,7 +309,7 @@ func expired() -> bool:
 
 
 func wait_until(cond: Callable, max_secs: float) -> bool:
-	var end := frame + int(max_secs * 60.0)
+	var end := frame + int(max_secs * TPS)
 	while frame < end:
 		if cond.call():
 			return true
@@ -350,9 +358,17 @@ func release_all() -> void:
 
 func tap(action: String) -> void:
 	_event(action, true)
-	await frames(3)
+	await beat(2)
 	_event(action, false)
-	await frames(2)
+	await beat(1)
+
+
+## Wait until the game has drawn (processed) n more frames, at least 3 ticks.
+func beat(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+		await get_tree().physics_frame
+	await get_tree().physics_frame
 
 
 ## Click a visible, enabled button by the start of its label. False if absent.
@@ -427,28 +443,6 @@ func assist(what: String) -> void:
 	assists[what] = int(assists.get(what, 0)) + 1
 
 
-## Make sure the bot owns n of an item; granting what it did not earn.
-func ensure_item(id: String, n: int) -> void:
-	var have := GameState.count(id)
-	if have < n:
-		GameState.add_item(id, n - have, true)
-		assist("granted " + id)
-
-
-func ensure_level(lv: int) -> void:
-	if GameState.level < lv:
-		while GameState.level < lv:
-			GameState.gain_xp(GameData.xp_for_level(GameState.level) - GameState.xp)
-		assist("raised level")
-
-
-func heal_up() -> void:
-	if GameState.health < GameState.max_health * 0.5 or GameState.food < 30.0:
-		GameState.health = GameState.max_health
-		GameState.food = 100.0
-		assist("topped up health")
-
-
 # ------------------------------------------------------------------ movement
 
 func pos_arr(p: Vector3) -> Array:
@@ -495,7 +489,7 @@ func go(dest: Vector3, stop: float = 2.5, max_secs: float = 45.0, lead: float = 
 		back = back.normalized() if back.length() > 1.0 else Vector3.BACK
 		await teleport(dest + back * lead)
 		p = player()
-	var end := frame + int(max_secs * 60.0)
+	var end := frame + int(max_secs * TPS)
 	var last := p.global_position
 	var check_at := frame + 90
 	var stalls := 0

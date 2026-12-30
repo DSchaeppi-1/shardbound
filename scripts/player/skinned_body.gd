@@ -463,8 +463,8 @@ func _make_anchors() -> void:
 
 
 func _follow() -> void:
-	if skel == null:
-		return
+	if skel == null or not skel.is_inside_tree():
+		return   # built before joining the scene: the anchors follow once it has
 	var mb := global_transform.basis.orthonormalized()
 	for k in _bones:
 		var bi: int = _bones[k]

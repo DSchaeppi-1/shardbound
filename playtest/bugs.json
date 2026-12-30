@@ -869,5 +869,78 @@
   "verdict": "confirmed",
   "note": "THE GAME CAN CLOSE from the pause menu (Esc). Reproduced in a clean copy: clicking Save to slot / Back destroys the button mid-click every time, and the game crashed in 2 of 3 tries. _fill_pause() in hud.gd: old.free(); use remove_child + queue_free.",
   "fixed_in": "round 0 fixes"
+ },
+ "181e94714b": {
+  "title": "Engine error: Condition \"!is_inside_tree()\" is true. Returning: Transform3D() (scripts/player/skinned_body.gd:468 in _follow)",
+  "severity": "medium",
+  "detail": "Condition \"!is_inside_tree()\" is true. Returning: Transform3D()\nres://scripts/player/skinned_body.gd:468 in _follow\nres://scripts/player/skinned_body.gd:462 in _make_anchors\nres://scripts/player/skinned_body.gd:88 in build\nres://scripts/ui/character_menu.gd:800 in _dress_doll\nres://scripts/ui/character_menu.gd:481 in _doll_side\nres://scripts/ui/character_menu.gd:405 in _page_inventory",
+  "goal": "craft",
+  "pos": [
+   -263.1,
+   24.2,
+   -3.5
+  ],
+  "first_run": 3,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   3
+  ],
+  "times": 1,
+  "status": "fixed",
+  "last_run": 3,
+  "seen_at": "Day 1, 00:31",
+  "verdict": "confirmed",
+  "note": "Opening the inventory built the doll before it was in the scene; _follow() now waits."
+ },
+ "ff699b2ca8": {
+  "title": "Engine error: Condition \"!is_inside_tree()\" is true. Returning: Transform3D() (scripts/player/skinned_body.gd:474 in _follow)",
+  "severity": "medium",
+  "detail": "Condition \"!is_inside_tree()\" is true. Returning: Transform3D()\nres://scripts/player/skinned_body.gd:474 in _follow\nres://scripts/player/skinned_body.gd:462 in _make_anchors\nres://scripts/player/skinned_body.gd:88 in build\nres://scripts/ui/character_menu.gd:800 in _dress_doll\nres://scripts/ui/character_menu.gd:481 in _doll_side\nres://scripts/ui/character_menu.gd:405 in _page_inventory",
+  "goal": "craft",
+  "pos": [
+   -263.1,
+   24.2,
+   -3.5
+  ],
+  "first_run": 3,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   3
+  ],
+  "times": 9,
+  "status": "fixed",
+  "last_run": 3,
+  "seen_at": "Day 1, 00:31",
+  "verdict": "confirmed",
+  "note": "Same cause as the line 468 error."
+ },
+ "55a956d156": {
+  "title": "Engine error: Condition \"p_name.is_empty()\" is true. (scripts/fx/ability_fx.gd:79 in _to_cpu)",
+  "severity": "medium",
+  "detail": "Condition \"p_name.is_empty()\" is true.\nres://scripts/fx/ability_fx.gd:79 in _to_cpu\nres://scripts/fx/ability_fx.gd:214 in burst\nres://scripts/creatures/creature.gd:2083 in _ability_quake\nres://scripts/creatures/creature.gd:1894 in use_ability\nres://scripts/creatures/creature.gd:744 in _attack_or_chase\nres://scripts/creatures/creature.gd:669 in _desired_velocity",
+  "goal": "talk",
+  "pos": [
+   -33.7,
+   -8.2,
+   1217.9
+  ],
+  "first_run": 4,
+  "bots": [
+   "Rook",
+   "Willow"
+  ],
+  "runs": [
+   4
+  ],
+  "times": 7,
+  "status": "fixed",
+  "last_run": 4,
+  "seen_at": "Day 1, 03:56",
+  "verdict": "confirmed",
+  "note": "ability_fx._to_cpu no longer copies an empty node name"
  }
 }
