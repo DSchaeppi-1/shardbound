@@ -6,8 +6,9 @@ Stages (each saves per chunk, so a cut-off loses only the chunk in progress):
          FLUX's text encoders degrade in fp16). Kept locally under work/emb.
   img    FLUX.1-schnell (Apache-2.0), 4-bit NF4 transformer, fp32 VAE:
          N concept images per item -> chunks/<id>/img/ on the store.
-  mesh   TripoSR (MIT): background removal, image -> mesh, decimation, CPU
-         texture bake, GLB + preview + contact sheet -> chunks/<id>/mesh/.
+  mesh   background removal -> transparent icon for every item; then, for items
+         with mesh=true, TripoSR (MIT) image -> mesh, decimation, CPU texture
+         bake, GLB + preview; contact sheet -> chunks/<id>/mesh/.
 
 A stage is done for a chunk when its DONE.json (uploaded LAST, listing the
 chunk's item ids) is on the store. Reruns skip finished chunks.
@@ -363,8 +364,18 @@ class MeshMaker:
         self.model.to("cuda")
         self.rembg = rembg.new_session()
 
-    def make(self, img, kind: str):
-        """Returns (verts, faces, color_fn) in TripoSR's native coordinates."""
+    def cutout(self, img):
+        """Concept image -> RGBA with the background removed (shared by icon and mesh)."""
+        import numpy as np
+        from PIL import Image
+        if self.ctx.args.fake:   # stand-in: anything far from the grey background is "object"
+            a = np.asarray(img.convert("RGB")).astype(np.int16)
+            alpha = (np.abs(a - a[4, 4]).sum(2) > 40).astype(np.uint8) * 255
+            return Image.fromarray(np.dstack([a.astype(np.uint8), alpha]), "RGBA")
+        return self._rb(img, self.rembg).convert("RGBA")
+
+    def make(self, cut, kind: str):
+        """RGBA cutout -> (verts, faces, color_fn) in TripoSR's native coordinates."""
         import numpy as np
         if self.ctx.args.fake:
             import trimesh
@@ -373,7 +384,7 @@ class MeshMaker:
             return np.asarray(m.vertices), np.asarray(m.faces), lambda p: np.abs(p) / (np.abs(p).max(1, keepdims=True) + 1e-6)
         from PIL import Image
         torch = self.torch
-        im = self._rf(self._rb(img, self.rembg), 0.85)
+        im = self._rf(cut, 0.85)
         a = np.asarray(im).astype(np.float32) / 255.0
         a = a[:, :, :3] * a[:, :, 3:4] + (1 - a[:, :, 3:4]) * 0.5
         im = Image.fromarray((a * 255.0).astype(np.uint8))
@@ -423,24 +434,29 @@ def stage_mesh(ctx: Ctx) -> None:
         failed = []
         for it in c["items"]:
             ims = []
+            want_mesh = bool(it.get("mesh", True))
             for k in range(ctx.args.candidates):
                 concept = Image.open(src / ("%s_c%d.png" % (it["id"], k))).convert("RGB")
                 glb = out / ("%s_c%d.glb" % (it["id"], k))
                 prev = out / ("%s_c%d_preview.png" % (it["id"], k))
+                icon = out / ("%s_c%d_icon.png" % (it["id"], k))
                 try:
-                    if not (glb.exists() and prev.exists()):
-                        v, f, color_fn = maker.make(concept, it["kind"])
-                        v, f = bake.decimate(v, f, int(it.get("faces") or FACES.get(it["kind"], 7000)))
-                        verts, idx, uv, tex = bake.bake(v, f, color_fn, tex=ctx.args.tex or int(it.get("tex") or 1024))
-                        bake.export_glb(str(glb), verts, idx, uv, tex, name=it["id"])
-                        bake.preview(v, f, np.clip(color_fn(v.astype(np.float32)), 0, 1)).save(prev)
-                    ims += [concept, Image.open(prev)]
+                    if not icon.exists() or (want_mesh and not (glb.exists() and prev.exists())):
+                        cut = maker.cutout(concept)
+                        bake.make_icon(cut).save(icon)
+                        if want_mesh:
+                            v, f, color_fn = maker.make(cut, it["kind"])
+                            v, f = bake.decimate(v, f, int(it.get("faces") or FACES.get(it["kind"], 7000)))
+                            verts, idx, uv, tex = bake.bake(v, f, color_fn, tex=ctx.args.tex or int(it.get("tex") or 1024))
+                            bake.export_glb(str(glb), verts, idx, uv, tex, name=it["id"])
+                            bake.preview(v, f, np.clip(color_fn(v.astype(np.float32)), 0, 1)).save(prev)
+                    ims += [concept, Image.open(prev) if want_mesh else Image.open(icon)]
                 except Exception as e:
                     failed.append("%s_c%d" % (it["id"], k))
                     log("mesh", "%s c%d failed: %s" % (it["id"], k, e))
                     traceback.print_exc()
                     ims += [concept, None]
-            rows.append(("%s\n%s\n(%s)" % (it["name"], it["id"], it["kind"]), ims))
+            rows.append(("%s\n%s\n(%s%s)" % (it["name"], it["id"], it["kind"], "" if want_mesh else ", icon only"), ims))
         bake.contact_sheet(rows).save(out / "contact_sheet.png")
         ctx.finish(c, "mesh", t0, {"failed": failed})
         log("mesh", "%s saved (%.0fs%s)" % (c["chunk"], time.time() - t0, ", failed: %s" % failed if failed else ""))

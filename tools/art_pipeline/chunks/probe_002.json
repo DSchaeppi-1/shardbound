@@ -1,0 +1,78 @@
+{
+ "chunk": "probe_002",
+ "sha": "082984b60e75",
+ "items": [
+  {
+   "id": "hunter_bow",
+   "name": "Hunter Bow",
+   "kind": "weapon",
+   "tier": "hunter",
+   "prompt": "recurve bow, unstrung arrow not included, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "faces": 4200,
+   "tex": 768,
+   "mesh": true,
+   "seed": 287250162,
+   "sha": "cae18a10beee"
+  },
+  {
+   "id": "iron_shield",
+   "name": "Tower Shield",
+   "kind": "weapon",
+   "tier": "iron",
+   "prompt": "round shield, front face visible, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "faces": 5400,
+   "tex": 1024,
+   "mesh": true,
+   "seed": 2523758241,
+   "sha": "7d3e82919982"
+  },
+  {
+   "id": "rotbloom_circle_offhand",
+   "name": "Spore Lantern",
+   "kind": "offhand",
+   "tier": "iron",
+   "prompt": "hanging lantern of bone and chitin holding glowing green spores, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "faces": 6300,
+   "tex": 1024,
+   "mesh": true,
+   "seed": 3050738884,
+   "sha": "fef46716cab1"
+  },
+  {
+   "id": "stone_pick",
+   "name": "Stone Pick",
+   "kind": "tool",
+   "tier": "primitive",
+   "prompt": "a pointed stone tied crosswise to a short wooden handle, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "faces": 2500,
+   "tex": 512,
+   "mesh": true,
+   "seed": 1177851218,
+   "sha": "b59a69f0e996"
+  },
+  {
+   "id": "aethersteel_staff",
+   "name": "Aethersteel Rift Staff",
+   "kind": "weapon",
+   "tier": "aethersteel",
+   "prompt": "spellcaster staff topped with a focus crystal, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "faces": 9600,
+   "tex": 1024,
+   "mesh": true,
+   "seed": 3646301208,
+   "sha": "d59078a00a2e"
+  },
+  {
+   "id": "saddle_mosshulk",
+   "name": "Mosshulk Saddle",
+   "kind": "saddle",
+   "tier": "hunter",
+   "prompt": "riding saddle for a Mosshulk with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "faces": 5600,
+   "tex": 768,
+   "mesh": false,
+   "seed": 1779186172,
+   "sha": "ca5224e57742"
+  }
+ ]
+}

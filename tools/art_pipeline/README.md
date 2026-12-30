@@ -54,8 +54,20 @@ positive words.
 * **Per-item overrides** in `art_overrides.json`: `subject`, `craft`,
   `materials`, `detail`, `tex`, or a full `prompt`. No code changes needed.
 * **Review before spending GPU**: `prompt_review.md` lists every prompt by tier.
-* **Style probe**: `PROBE = True` in the notebook renders the club, a sword and
-  a helm at every tier (2 chunks, about 5 GPU minutes).
+* **Matches the game**: the style ending asks for a stylized, chunky, toy-like
+  look with smooth surfaces and soft hand-painted colours, like the existing
+  characters and icons. Chunky shapes also rebuild much better in TripoSR than
+  thin, realistic ones. Objects are described as "floating in empty space":
+  "displayed alone" invited display stands, and FLUX has no negative prompt.
+* **Meshes only where they're used** (`MESH_KINDS`): weapons, tools, ammo and
+  offhands get a 3D model. Armor and saddles are worn, and the game builds them
+  fitted to the rig, so they get concept art and icons only. Override per item
+  with `"mesh": true` in `art_overrides.json`.
+* **Icons for everything**: the mesh stage cuts each concept image out of its
+  background into a 256 px transparent `<item>_c<k>_icon.png`.
+* **Style probe**: `PROBE = True` in the notebook renders 3 chunks (about 10 GPU
+  minutes): the club and a sword at every tier, a helm at every tier, and the
+  hard cases (bow, shield, hanging lantern, pick, staff, saddle).
 
 After any change: `python3 tools/art_pipeline/build_roster.py && python3 tools/art_pipeline/make_chunks.py`,
 then commit and push. Each item carries a fingerprint of its prompt and
@@ -86,6 +98,7 @@ python3 tools/art_pipeline/run_kaggle.py --store local:/tmp/art-store --work /tm
 | `chunks/<id>/img/<item>_c<k>.png` | concept image, candidate k |
 | `chunks/<id>/mesh/<item>_c<k>.glb` | textured model (1024 px baked texture) |
 | `chunks/<id>/mesh/<item>_c<k>_preview.png` | quick render of the model |
+| `chunks/<id>/mesh/<item>_c<k>_icon.png` | 256 px transparent icon cut from the concept |
 | `chunks/<id>/mesh/contact_sheet.png` | all candidates of the chunk side by side |
 | `chunks/<id>/<stage>/DONE.json` | marker: item ids, timing, failed candidates |
 

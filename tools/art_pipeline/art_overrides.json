@@ -1,4 +1,4 @@
 {
- "_doc": "Per-item art overrides, applied when build_roster.py runs. Keys: subject (what the object is), craft (craftsmanship wording), materials, detail (mesh detail multiplier, 0.5 plain .. 1.6 masterwork), tex (texture size), or prompt (replaces the whole prompt). Example below; delete or copy it.",
+ "_doc": "Per-item art overrides, applied when build_roster.py runs. Keys: subject (what the object is), craft (craftsmanship wording), materials, detail (mesh detail multiplier, 0.5 plain .. 1.6 masterwork), tex (texture size), mesh (true/false: make a 3D model), or prompt (replaces the whole prompt). Example below; delete or copy it.",
  "_example_iron_sword": {"subject": "a broad leaf-shaped short sword", "detail": 1.0}
 }

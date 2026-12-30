@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_004",
- "sha": "afcae58d0dc6",
+ "sha": "b743acfc8a97",
  "items": [
   {
    "id": "hunter_hammer",
    "name": "Hunter Warhammer",
    "kind": "weapon",
    "tier": "hunter",
-   "prompt": "heavy two-handed warhammer, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "heavy two-handed warhammer, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 4200,
    "tex": 768,
+   "mesh": true,
    "seed": 3461325807,
-   "sha": "8467fdd4b605"
+   "sha": "569d0cf0a251"
   },
   {
    "id": "hunter_mace",
    "name": "Hunter Mace",
    "kind": "weapon",
    "tier": "hunter",
-   "prompt": "flanged mace, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "flanged mace, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 4200,
    "tex": 768,
+   "mesh": true,
    "seed": 3690800716,
-   "sha": "ad585341ead1"
+   "sha": "caa1dd2c00a4"
   },
   {
    "id": "hunter_shield",
    "name": "Hunter Shield",
    "kind": "weapon",
    "tier": "hunter",
-   "prompt": "round shield, front face visible, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "round shield, front face visible, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 4200,
    "tex": 768,
+   "mesh": true,
    "seed": 2310780363,
-   "sha": "f929a740a849"
+   "sha": "c03cec435606"
   },
   {
    "id": "hunter_staff",
    "name": "Hunter Rift Staff",
    "kind": "weapon",
    "tier": "hunter",
-   "prompt": "spellcaster staff topped with a focus crystal, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "spellcaster staff topped with a focus crystal, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 4200,
    "tex": 768,
+   "mesh": true,
    "seed": 2729279771,
-   "sha": "108a665bb9ee"
+   "sha": "0bb5cebeaf34"
   },
   {
    "id": "hunter_sword",
    "name": "Hunter Sword",
    "kind": "weapon",
    "tier": "hunter",
-   "prompt": "a long sword-shaped blade of sharpened bone with a hide-wrapped grip, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "a long sword-shaped blade of sharpened bone with a hide-wrapped grip, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 4200,
    "tex": 768,
+   "mesh": true,
    "seed": 1967273807,
-   "sha": "2e56bb5bbcb1"
+   "sha": "a8961d3a8fb9"
   },
   {
    "id": "iron_axe",
    "name": "Iron War Axe",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "one-handed bearded war axe, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "one-handed bearded war axe, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 3721921229,
-   "sha": "73c6691f7a4c"
+   "sha": "1d37fbf467f6"
   }
  ]
 }

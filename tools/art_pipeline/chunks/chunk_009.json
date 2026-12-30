@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_009",
- "sha": "37e17ff87ed5",
+ "sha": "87fb199a77e6",
  "items": [
   {
    "id": "rotbloom_circle_weapon",
    "name": "Blight Scythe",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "long war scythe with a curved bone blade and fungus growths, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "long war scythe with a curved bone blade and fungus growths, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 2850169252,
-   "sha": "72e9a3be58fc"
+   "sha": "ec1a0850b2df"
   },
   {
    "id": "skyforge_weapon",
    "name": "Piston Maul",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "two-handed maul with a brass piston head, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "two-handed maul with a brass piston head, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 2405307244,
-   "sha": "f4cf75d33b72"
+   "sha": "856d6c96bc0a"
   },
   {
    "id": "stormroot_weapon",
    "name": "Thunder Javelin",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "javelin with a storm-crystal tip and vine-wrapped shaft, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "javelin with a storm-crystal tip and vine-wrapped shaft, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 2250168205,
-   "sha": "8c5148fce800"
+   "sha": "3eb965bef164"
   },
   {
    "id": "thornwild_pact_weapon",
    "name": "Thornmaw Greataxe",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "two-handed greataxe with a jagged tooth-lined head, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "two-handed greataxe with a jagged tooth-lined head, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 2372796401,
-   "sha": "c52f8e4d9706"
+   "sha": "516ae2000514"
   },
   {
    "id": "veilmind_weapon",
    "name": "Whisper Glaive",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "elegant glaive with a violet glass blade, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "elegant glaive with a violet glass blade, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 3131920355,
-   "sha": "aa78d9ad593c"
+   "sha": "afddd92766fe"
   },
   {
    "id": "verdant_wardens_weapon",
    "name": "Living Longbow",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "tall longbow grown from a single bough with blossoms, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "tall longbow grown from a single bough with blossoms, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 4149472957,
-   "sha": "fc44a7d97e83"
+   "sha": "90c1aa15afa1"
   }
  ]
 }
