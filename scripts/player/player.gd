@@ -868,6 +868,8 @@ func interact_target() -> Node3D:
 
 ## Prompt text for the current interact target ("" = no prompt).
 func interact_prompt() -> String:
+	if builder.active:
+		return ""          # E does nothing while building, so offer nothing
 	if riding:
 		return "Dismount"
 	var best := interact_target()

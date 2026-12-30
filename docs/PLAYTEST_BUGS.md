@@ -31,6 +31,9 @@ Found by the two-tester rounds, also fixed (2026-12-30):
     limit (`player.gd`, `WEDGED_AFTER`). Checked at the spot from the save:
     jumping now gets out.
 
+12. In build mode the "E Talk to ..." prompt still showed, but E did nothing
+    (`player.gd` `interact_prompt`). Reproduced, then fixed.
+
 ## Unconfirmed (check before fixing)
 
 - Cannot reach The Cinder Tyrant's loot cache

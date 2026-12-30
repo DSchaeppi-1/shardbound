@@ -1016,6 +1016,15 @@ func _select_piece(piece_id: String, tier: String) -> bool:
 
 
 func build(piece_id: String, tier: String) -> bool:
+	var done := await _place_piece(piece_id, tier)
+	if player() != null and player().builder.active:
+		await tap("build_mode")
+		if player().builder.active:
+			bug("medium", "B does not close build mode", "", "buildmode-off")
+	return done
+
+
+func _place_piece(piece_id: String, tier: String) -> bool:
 	if player() == null or player().in_room:
 		return false
 	var b: Node = player().builder
@@ -1066,12 +1075,10 @@ func build(piece_id: String, tier: String) -> bool:
 		await tap("attack")
 		await frames(8)
 		if GameState.structures.size() > before:
-			b.set_active(false)
 			say("Built a %s." % def["name"], "tip", {"built": piece_id})
 			return true
 		if b._valid:
 			bug("medium", "Green build ghost but clicking places nothing", piece_id, "ghost|" + piece_id)
-	b.set_active(false)
 	say("I found nowhere to put a %s around here." % def["name"], "warn", {"noplace": piece_id})
 	return false
 
@@ -1242,7 +1249,7 @@ func talk_with(n: Node3D) -> bool:
 	await tap("interact")
 	await frames(12)
 	if not hud().panel.visible:
-		bug("high", "Pressing E on a townsperson opens nothing", id, "talk-dead")
+		bug("high", "Pressing E on a townsperson opens nothing", "%s; build mode %s, riding %s, health %d, prompt '%s'" % [id, player().builder.active, player().riding != null, int(GameState.health), player().interact_prompt()], "talk-dead")
 		return false
 	await answer()
 	await tap("pause")
