@@ -41,6 +41,7 @@ static var words: Dictionary = {}
 var _streamer: Node
 var built := 0
 var worst_ms := 0.0
+var worst_plot: Dictionary = {}      # the plot that took worst_ms (tests time it again)
 
 
 func _init(s: Node) -> void:
@@ -153,7 +154,10 @@ func build_chunk(root: Node3D, chunk: float, blocked: Array = []) -> void:
 		if area.has_point(Vector2(p["x"], p["z"])) and not load("res://scripts/world/village.gd").claimed(p):
 			var t0 := Time.get_ticks_usec()
 			build(root, p)
-			worst_ms = maxf(worst_ms, (Time.get_ticks_usec() - t0) / 1000.0)
+			var took := (Time.get_ticks_usec() - t0) / 1000.0
+			if took > worst_ms:
+				worst_ms = took
+				worst_plot = p
 			built += 1
 
 
