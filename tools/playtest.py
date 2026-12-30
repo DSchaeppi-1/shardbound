@@ -37,8 +37,8 @@ FLAG_AFTER = 3
 RUNS = DATA / "runs"
 PAGE = ROOT / "tools" / "playtest_board.html"
 ON_BOARD = {"chat", "bug", "tip", "warn", "summary"}
-PROGRESS_KEYS = ("level", "learned", "made", "built", "quest_done", "side", "side_done", "boss", "bossdown", "bosslost", "camp", "campfled", "guild")
-WORLD_KEYS = ("resource", "species", "waystone", "noplace", "noenvoy", "sidestuck", "fragile", "stuck")
+PROGRESS_KEYS = ("level", "quest_done", "side", "side_done", "boss", "bossdown", "bosslost", "camp", "campfled", "guild")
+WORLD_KEYS = ("made", "learned", "built", "resource", "species", "waystone", "noplace", "noenvoy", "sidestuck", "fragile", "stuck")
 SEVERITY = {"crash": 0, "high": 1, "medium": 2, "low": 3}
 
 
