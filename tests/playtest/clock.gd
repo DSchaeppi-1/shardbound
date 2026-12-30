@@ -36,7 +36,7 @@ func _ready() -> void:
 	Events.creature_born.connect(func(_c): rec["born"] = int(rec["born"]) + 1)
 	Events.structure_built.connect(func(piece, _tier): _count("built", str(piece)))
 	Events.message.connect(_on_message)
-	Events.district_entered.connect(func(g): rec["districts"][str(g.get("name", "?"))] = true)
+	Events.district_entered.connect(func(g): rec["districts"][str(g.get("name", "The Tenth Plaza"))] = true)
 
 
 func _on_message(text: String) -> void:

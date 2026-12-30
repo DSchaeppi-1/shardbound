@@ -21,6 +21,11 @@ Found by the two-tester rounds, also fixed (2026-12-30):
    read bone positions before the model was in the scene).
 8. Every breath ability logged an empty-name error (`ability_fx.gd` `_to_cpu`).
 
+9. Casting Kindle after an earlier fire was gone raised a script error
+   (`spellcraft.gd` `_kindle`).
+10. "Lambda capture was freed" engine error: delayed effects now hold weak
+    references. It had no backtrace, so the exact source is not proven.
+
 ## Unconfirmed (check before fixing)
 
 - Cannot reach The Cinder Tyrant's loot cache

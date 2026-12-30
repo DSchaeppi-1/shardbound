@@ -942,5 +942,53 @@
   "seen_at": "Day 1, 03:56",
   "verdict": "confirmed",
   "note": "ability_fx._to_cpu no longer copies an empty node name"
+ },
+ "166534a31c": {
+  "title": "Engine error: Lambda capture at index 0 was freed. Passed \"null\" instead. (modules/gdscript/gdscript_lambda_callable.cpp:110)",
+  "severity": "medium",
+  "detail": "Lambda capture at index 0 was freed. Passed \"null\" instead.\n",
+  "goal": "gather",
+  "pos": [
+   71.2,
+   3.6,
+   -957.0
+  ],
+  "first_run": 5,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   5
+  ],
+  "times": 1,
+  "status": "fixed",
+  "last_run": 5,
+  "seen_at": "Day 1, 21:59",
+  "verdict": "confirmed",
+  "note": "Delayed effects hold weak references (bolt, placement dust, spell echoes, timed FX). No backtrace, so the exact source is not proven; it reopens if seen again"
+ },
+ "6678591663": {
+  "title": "Script error: Trying to assign invalid previously freed instance. (scripts/magic/spellcraft.gd:350 in _kindle)",
+  "severity": "high",
+  "detail": "Trying to assign invalid previously freed instance.\nres://scripts/magic/spellcraft.gd:350 in _kindle\nres://scripts/magic/spellcraft.gd:197 in _finish\nres://scripts/magic/spellcraft.gd:186 in _tick_cast\nres://scripts/magic/spellcraft.gd:169 in _physics_process",
+  "goal": "hunt",
+  "pos": [
+   -115.4,
+   -3.8,
+   -1662.4
+  ],
+  "first_run": 5,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   5
+  ],
+  "times": 1,
+  "status": "fixed",
+  "last_run": 5,
+  "seen_at": "Day 2, 02:56",
+  "verdict": "confirmed",
+  "note": "Kindle no longer assigns a freed fire to a typed variable"
  }
 }
