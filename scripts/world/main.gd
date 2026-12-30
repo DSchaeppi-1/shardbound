@@ -15,6 +15,7 @@ var lighting: Dictionary = {}
 var sun: DirectionalLight3D
 var streamer: Node3D
 var spawner: Node3D
+var bandit_camps: Node3D = null
 var keeper: Node
 var weather: Node3D
 var ambient: Node3D
@@ -56,6 +57,9 @@ func _ready() -> void:
 	spawner.name = "Creatures"
 	spawner.streamer = streamer
 	add_child(spawner)
+	bandit_camps = preload("res://scripts/world/bandit_camps.gd").new()   # M24
+	bandit_camps.main = self
+	add_child(bandit_camps)
 	keeper = preload("res://scripts/world/base_keeper.gd").new()
 	keeper.name = "BaseKeeper"
 	keeper.spawner = spawner
