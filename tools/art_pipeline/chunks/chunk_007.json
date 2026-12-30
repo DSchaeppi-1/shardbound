@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_007",
- "sha": "12c3379d4709",
+ "sha": "648dc453f6a8",
  "items": [
   {
    "id": "primitive_dagger",
    "name": "Primitive Dagger",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a sharpened flint flake lashed to a short stick handle with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a sharpened flint flake lashed to a short stick handle with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
    "mesh": true,
    "seed": 930639953,
-   "sha": "50a9fbe3a082"
+   "sha": "cc2af1113c89"
   },
   {
    "id": "primitive_hammer",
    "name": "Primitive Warhammer",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a heavy block of stone lashed across the end of a long thick branch, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a heavy block of stone lashed across the end of a long thick branch, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
    "mesh": true,
    "seed": 807134899,
-   "sha": "7e02f9dd45f8"
+   "sha": "a9e277dbdb6d"
   },
   {
    "id": "primitive_mace",
    "name": "Primitive Mace",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a round river stone bound to the end of a stout stick with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a round river stone bound to the end of a stout stick with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
    "mesh": true,
    "seed": 1255701614,
-   "sha": "650ef64db3c4"
+   "sha": "a79f0acf9218"
   },
   {
    "id": "primitive_shield",
    "name": "Primitive Shield",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a few rough planks lashed together into a round shield, front face visible, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a few rough planks lashed together into a round shield, front face visible, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
    "mesh": true,
    "seed": 3957950699,
-   "sha": "c2b1315d8a12"
+   "sha": "38600920548b"
   },
   {
    "id": "primitive_spear",
    "name": "Primitive Spear",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a long straight stick with a sharpened fire-hardened point, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a long straight stick with a sharpened fire-hardened point, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
    "mesh": true,
    "seed": 2649866290,
-   "sha": "6957c8068882"
+   "sha": "a77425c3b95b"
   },
   {
    "id": "primitive_staff",
    "name": "Primitive Rift Staff",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a plain gnarled walking stick with a small dull crystal tied to the top, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a plain gnarled walking stick with a small dull crystal tied to the top, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
    "mesh": true,
    "seed": 2863098016,
-   "sha": "404ba2085e30"
+   "sha": "1795f9d38f5c"
   }
  ]
 }

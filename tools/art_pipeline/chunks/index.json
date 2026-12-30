@@ -4,7 +4,7 @@
  "chunks": [
   {
    "chunk": "chunk_000",
-   "sha": "4ee4ab1ef56f",
+   "sha": "a67c45142134",
    "items": [
     "aether_blade",
     "aethersteel_axe",
@@ -16,7 +16,7 @@
   },
   {
    "chunk": "chunk_001",
-   "sha": "df6334590d85",
+   "sha": "ad9a32d59b95",
    "items": [
     "aethersteel_mace",
     "aethersteel_shield",
@@ -28,7 +28,7 @@
   },
   {
    "chunk": "chunk_002",
-   "sha": "4225c4aa6145",
+   "sha": "0bdef6263f30",
    "items": [
     "elemental_crossbow",
     "elemental_dagger",
@@ -40,7 +40,7 @@
   },
   {
    "chunk": "chunk_003",
-   "sha": "68bfbc5bf452",
+   "sha": "8d6397a600e7",
    "items": [
     "elemental_staff",
     "elemental_sword",
@@ -52,7 +52,7 @@
   },
   {
    "chunk": "chunk_004",
-   "sha": "b743acfc8a97",
+   "sha": "cf31db1a49a5",
    "items": [
     "hunter_hammer",
     "hunter_mace",
@@ -64,7 +64,7 @@
   },
   {
    "chunk": "chunk_005",
-   "sha": "d66f25ea9570",
+   "sha": "12356ff698c8",
    "items": [
     "iron_bow",
     "iron_crossbow",
@@ -76,7 +76,7 @@
   },
   {
    "chunk": "chunk_006",
-   "sha": "98c9db36a5e0",
+   "sha": "8bc730a31891",
    "items": [
     "iron_spear",
     "iron_staff",
@@ -88,7 +88,7 @@
   },
   {
    "chunk": "chunk_007",
-   "sha": "12c3379d4709",
+   "sha": "648dc453f6a8",
    "items": [
     "primitive_dagger",
     "primitive_hammer",
@@ -100,7 +100,7 @@
   },
   {
    "chunk": "chunk_008",
-   "sha": "cb2bf5bab7e9",
+   "sha": "8d49d191b214",
    "items": [
     "primitive_sword",
     "spear",
@@ -112,7 +112,7 @@
   },
   {
    "chunk": "chunk_009",
-   "sha": "87fb199a77e6",
+   "sha": "11e608102456",
    "items": [
     "rotbloom_circle_weapon",
     "skyforge_weapon",
@@ -124,7 +124,7 @@
   },
   {
    "chunk": "chunk_010",
-   "sha": "859d3a7df8b2",
+   "sha": "8c1aa5439227",
    "items": [
     "aethersteel_hatchet",
     "aethersteel_pick",
@@ -136,7 +136,7 @@
   },
   {
    "chunk": "chunk_011",
-   "sha": "d12ff7502f92",
+   "sha": "f71dcd3a4877",
    "items": [
     "iron_hatchet",
     "iron_pick",
@@ -148,7 +148,7 @@
   },
   {
    "chunk": "chunk_012",
-   "sha": "f68fca2be067",
+   "sha": "9e7d9f35bfc3",
    "items": [
     "azure_concord_offhand",
     "cinderhorde_offhand",
@@ -160,7 +160,7 @@
   },
   {
    "chunk": "chunk_013",
-   "sha": "7d91dc0a4792",
+   "sha": "8a0ab4b6c8e0",
    "items": [
     "stormroot_offhand",
     "thornwild_pact_offhand",
@@ -172,7 +172,7 @@
   },
   {
    "chunk": "chunk_014",
-   "sha": "12f8a02bdfb7",
+   "sha": "f4c6b670335f",
    "items": [
     "aethersteel_gloves",
     "aethersteel_helm",
@@ -184,7 +184,7 @@
   },
   {
    "chunk": "chunk_015",
-   "sha": "fae829b9cb65",
+   "sha": "ba11c3d61518",
    "items": [
     "elemental_helm",
     "elemental_legs",
@@ -196,7 +196,7 @@
   },
   {
    "chunk": "chunk_016",
-   "sha": "80bcd26678c6",
+   "sha": "00acaa350d57",
    "items": [
     "hunter_legs",
     "iron_boots",
@@ -208,7 +208,7 @@
   },
   {
    "chunk": "chunk_017",
-   "sha": "c3a115670b46",
+   "sha": "1095c2317538",
    "items": [
     "primitive_boots",
     "primitive_chest",
@@ -220,7 +220,7 @@
   },
   {
    "chunk": "chunk_018",
-   "sha": "2e1635d1f13a",
+   "sha": "33440c21697b",
    "items": [
     "azure_concord_chest",
     "azure_concord_gloves",
@@ -232,7 +232,7 @@
   },
   {
    "chunk": "chunk_019",
-   "sha": "d3f9330b61fb",
+   "sha": "ab5970fb9f1a",
    "items": [
     "cinderhorde_gloves",
     "cinderhorde_helm",
@@ -244,7 +244,7 @@
   },
   {
    "chunk": "chunk_020",
-   "sha": "dc640de7d52d",
+   "sha": "5e7ef4e70b31",
    "items": [
     "gilded_accord_helm",
     "gilded_accord_legs",
@@ -256,7 +256,7 @@
   },
   {
    "chunk": "chunk_021",
-   "sha": "cb391184bef5",
+   "sha": "8e41e06d9c57",
    "items": [
     "quickgene_lab_legs",
     "rotbloom_circle_boots",
@@ -268,7 +268,7 @@
   },
   {
    "chunk": "chunk_022",
-   "sha": "0b7e8c21459d",
+   "sha": "c63a0b76a9b8",
    "items": [
     "skyforge_boots",
     "skyforge_chest",
@@ -280,7 +280,7 @@
   },
   {
    "chunk": "chunk_023",
-   "sha": "c29cce206322",
+   "sha": "48e7b9a18bce",
    "items": [
     "stormroot_chest",
     "stormroot_gloves",
@@ -292,7 +292,7 @@
   },
   {
    "chunk": "chunk_024",
-   "sha": "6d9fe7bb0354",
+   "sha": "7ac7a19dd88b",
    "items": [
     "thornwild_pact_gloves",
     "thornwild_pact_helm",
@@ -304,7 +304,7 @@
   },
   {
    "chunk": "chunk_025",
-   "sha": "52849be0860c",
+   "sha": "1d45f6a75229",
    "items": [
     "veilmind_helm",
     "veilmind_legs",
@@ -316,7 +316,7 @@
   },
   {
    "chunk": "chunk_026",
-   "sha": "bbdc451e6104",
+   "sha": "452b5dcee402",
    "items": [
     "verdant_wardens_legs",
     "aethersteel_arrows",
@@ -328,7 +328,7 @@
   },
   {
    "chunk": "chunk_027",
-   "sha": "146823e8aa4f",
+   "sha": "7b2690853429",
    "items": [
     "hunter_bolts",
     "iron_arrows",
@@ -340,7 +340,7 @@
   },
   {
    "chunk": "chunk_028",
-   "sha": "6da4392ad558",
+   "sha": "54e6681518ee",
    "items": [
     "saddle_ember_drake",
     "saddle_forkhorn_elk",
@@ -352,7 +352,7 @@
   },
   {
    "chunk": "chunk_029",
-   "sha": "5631214669f8",
+   "sha": "8b501f5244c7",
    "items": [
     "saddle_hook_goat",
     "saddle_jawback_croc",
@@ -364,7 +364,7 @@
   },
   {
    "chunk": "chunk_030",
-   "sha": "84b17318ff99",
+   "sha": "fd98ab939adc",
    "items": [
     "saddle_ridgeback_saurid",
     "saddle_shelter_bear",
@@ -376,7 +376,7 @@
   },
   {
    "chunk": "chunk_031",
-   "sha": "4c5faba81ec6",
+   "sha": "7c669c7edaf4",
    "items": [
     "saddle_thorn_raptor",
     "saddle_thunder_strider",
@@ -388,7 +388,7 @@
  "probes": [
   {
    "chunk": "probe_000",
-   "sha": "76c6b6b92ff6",
+   "sha": "5a9e2feadcaf",
    "items": [
     "wooden_club",
     "primitive_sword",
@@ -400,7 +400,7 @@
   },
   {
    "chunk": "probe_001",
-   "sha": "78fc3384e13e",
+   "sha": "63b5de733d4c",
    "items": [
     "primitive_helm",
     "hunter_helm",
@@ -412,7 +412,7 @@
   },
   {
    "chunk": "probe_002",
-   "sha": "082984b60e75",
+   "sha": "ea4b41d7874d",
    "items": [
     "hunter_bow",
     "iron_shield",

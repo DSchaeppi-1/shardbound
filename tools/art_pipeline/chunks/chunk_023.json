@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_023",
- "sha": "c29cce206322",
+ "sha": "48e7b9a18bce",
  "items": [
   {
    "id": "stormroot_chest",
    "name": "Stormroot Cuirass",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "an empty breastplate cuirass, floating, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty breastplate cuirass, floating, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 3649772299,
-   "sha": "5af08869acf0"
+   "sha": "aafe44871d5c"
   },
   {
    "id": "stormroot_gloves",
    "name": "Stormroot Gauntlets",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "a pair of empty gauntlets, floating, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty gauntlets, floating, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 3342012215,
-   "sha": "5496e1ddc480"
+   "sha": "6a86bd2a7bf0"
   },
   {
    "id": "stormroot_helm",
    "name": "Stormroot Helm",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "an empty helmet, floating, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty helmet, floating, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 2937984827,
-   "sha": "66bad730c90d"
+   "sha": "b3c31082cb78"
   },
   {
    "id": "stormroot_legs",
    "name": "Stormroot Greaves",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "a pair of empty armored greaves, floating, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored greaves, floating, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 3390477238,
-   "sha": "a205ea24859d"
+   "sha": "c995825fd2a6"
   },
   {
    "id": "thornwild_pact_boots",
    "name": "Thornwild Boots",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "a pair of empty armored boots, floating, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored boots, floating, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 2140168791,
-   "sha": "54e7db47464b"
+   "sha": "e9ab9cd236db"
   },
   {
    "id": "thornwild_pact_chest",
    "name": "Thornwild Cuirass",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "an empty breastplate cuirass, floating, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty breastplate cuirass, floating, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 3704397432,
-   "sha": "db8a2a9379e6"
+   "sha": "3b987276fb9d"
   }
  ]
 }

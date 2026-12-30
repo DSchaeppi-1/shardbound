@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_021",
- "sha": "cb391184bef5",
+ "sha": "8e41e06d9c57",
  "items": [
   {
    "id": "quickgene_lab_legs",
    "name": "Quickgene Greaves",
    "kind": "armor",
    "tier": "aethersteel",
-   "prompt": "a pair of empty armored greaves, floating, Quickgene Laboratory guild armor, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, bearing the guild's emblems, made of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored greaves, floating, Quickgene Laboratory guild armor, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, bearing the guild's emblems, made of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 12800,
    "tex": 1024,
    "mesh": false,
    "seed": 576764459,
-   "sha": "7c8011f79cdc"
+   "sha": "3d15666d05e5"
   },
   {
    "id": "rotbloom_circle_boots",
    "name": "Rotbloom Boots",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "a pair of empty armored boots, floating, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored boots, floating, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 2543972496,
-   "sha": "d03acaa8dc95"
+   "sha": "04216ee8ef9c"
   },
   {
    "id": "rotbloom_circle_chest",
    "name": "Rotbloom Cuirass",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "an empty breastplate cuirass, floating, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty breastplate cuirass, floating, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 1359285455,
-   "sha": "4e0fee14f032"
+   "sha": "5b53852a2e9f"
   },
   {
    "id": "rotbloom_circle_gloves",
    "name": "Rotbloom Gauntlets",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "a pair of empty gauntlets, floating, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty gauntlets, floating, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 2786246163,
-   "sha": "2fb78549a831"
+   "sha": "cffe9ff63149"
   },
   {
    "id": "rotbloom_circle_helm",
    "name": "Rotbloom Helm",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "an empty helmet, floating, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty helmet, floating, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 4226146471,
-   "sha": "5ceb5a780da6"
+   "sha": "7475f45a4fbb"
   },
   {
    "id": "rotbloom_circle_legs",
    "name": "Rotbloom Greaves",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "a pair of empty armored greaves, floating, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored greaves, floating, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 1590653385,
-   "sha": "28c671095e3c"
+   "sha": "01f6a9b26ebe"
   }
  ]
 }

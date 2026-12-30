@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_026",
- "sha": "bbdc451e6104",
+ "sha": "452b5dcee402",
  "items": [
   {
    "id": "verdant_wardens_legs",
    "name": "Warden Greaves",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "a pair of empty armored greaves, floating, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored greaves, floating, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 2641503074,
-   "sha": "8a47a01422ed"
+   "sha": "1e2b5c0aa830"
   },
   {
    "id": "aethersteel_arrows",
    "name": "Aethersteel Arrows",
    "kind": "ammo",
    "tier": "aethersteel",
-   "prompt": "bundle of five arrows tied with cord, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of heads of pale luminous blue aethersteel with glowing rune channels and small floating shards, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: bundle of five arrows tied with cord, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of heads of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 6400,
    "tex": 1024,
    "mesh": true,
    "seed": 1669388813,
-   "sha": "98e4f72f391f"
+   "sha": "241d35b871b4"
   },
   {
    "id": "aethersteel_bolts",
    "name": "Aethersteel Bolts",
    "kind": "ammo",
    "tier": "aethersteel",
-   "prompt": "bundle of five crossbow bolts tied with cord, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of heads of pale luminous blue aethersteel with glowing rune channels and small floating shards, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: bundle of five crossbow bolts tied with cord, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of heads of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 6400,
    "tex": 1024,
    "mesh": true,
    "seed": 2357208727,
-   "sha": "943a4f56eebf"
+   "sha": "6ef05a371579"
   },
   {
    "id": "elemental_arrows",
    "name": "Elemental Arrows",
    "kind": "ammo",
    "tier": "elemental",
-   "prompt": "bundle of five arrows tied with cord, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of heads of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: bundle of five arrows tied with cord, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of heads of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4800,
    "tex": 1024,
    "mesh": true,
    "seed": 4079018702,
-   "sha": "f9b645c0308c"
+   "sha": "ac7a3fbbdc7e"
   },
   {
    "id": "elemental_bolts",
    "name": "Elemental Bolts",
    "kind": "ammo",
    "tier": "elemental",
-   "prompt": "bundle of five crossbow bolts tied with cord, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of heads of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: bundle of five crossbow bolts tied with cord, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of heads of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4800,
    "tex": 1024,
    "mesh": true,
    "seed": 1849222497,
-   "sha": "bd24a9e9828f"
+   "sha": "a236c25b08cb"
   },
   {
    "id": "hunter_arrows",
    "name": "Hunter Arrows",
    "kind": "ammo",
    "tier": "hunter",
-   "prompt": "bundle of five arrows tied with cord, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of heads of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: bundle of five arrows tied with cord, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of heads of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 2800,
    "tex": 768,
    "mesh": true,
    "seed": 1757432719,
-   "sha": "ee5c29071ac8"
+   "sha": "73f7ccd3d98f"
   }
  ]
 }

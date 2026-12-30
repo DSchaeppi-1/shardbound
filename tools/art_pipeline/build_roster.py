@@ -21,11 +21,14 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 # Prompt order matters: FLUX's CLIP encoder only reads the first ~77 tokens and
 # schnell ignores negative prompts, so subject + craftsmanship come first and
 # plainness is described in positive words.
-#   prompt = <subject>, <craftsmanship>, made of <materials>, <STYLE_TAIL>
-STYLE_TAIL = ("stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, "
-              "bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, "
-              "isolated single object floating in empty space, centered, whole object in frame with margin, "
-              "three-quarter view, soft even studio light, plain light grey background")
+#   prompt = <STYLE_HEAD>: <subject>, <craftsmanship>, made of <materials>, <STYLE_TAIL>
+# Style goes FIRST: FLUX's CLIP encoder (which drives style most) reads only the
+# first ~77 tokens, so a style ending is invisible to it. No photo words
+# ("studio light", "three-quarter view") - they pull FLUX towards realism.
+STYLE_HEAD = "cartoon RPG game item art, stylized chunky toy-like 3D render"
+STYLE_TAIL = ("bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted "
+              "colours, clean cel-shaded look, low detail, isolated single object floating in empty space, "
+              "centered, whole object in frame, plain light grey background")
 
 # Craftsmanship ladder, one rung per tier. detail scales the mesh triangle budget,
 # tex is the baked texture size: plain items get simple meshes, masterworks the most.
@@ -65,7 +68,7 @@ MESH_KINDS = {"weapon": True, "tool": True, "ammo": True, "offhand": True, "armo
 # different shape where the plain one would be wrong.
 PLAIN = {
     "dagger": "a sharpened flint flake lashed to a short stick handle with twine",
-    "sword": "a flat paddle of hardwood with flint chips set along both edges and a plain wrapped grip",
+    "sword": "a long sharp rock blade tied to a wooden stick handle with twine",
     "axe": "a rough stone axe head tied into a split wooden handle with twine",
     "mace": "a round river stone bound to the end of a stout stick with twine",
     "hammer": "a heavy block of stone lashed across the end of a long thick branch",
@@ -262,7 +265,7 @@ def finish_art(a: dict, ov: dict) -> dict:
     if "detail" in ov:
         a["faces"] = int(BASE_FACES[a["kind"]] * float(ov["detail"]))
     mats = ", made of %s" % a["materials"] if a.get("materials") else ""
-    a["prompt"] = ov.get("prompt") or "%s, %s%s, %s" % (a["subject"], a["craft"], mats, STYLE_TAIL)
+    a["prompt"] = ov.get("prompt") or "%s: %s, %s%s, %s" % (STYLE_HEAD, a["subject"], a["craft"], mats, STYLE_TAIL)
     return a
 
 
