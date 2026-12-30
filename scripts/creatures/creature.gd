@@ -713,7 +713,7 @@ func _attack_or_chase(spd: float) -> Vector3:
 		_face(target.global_position)
 		if Time.get_ticks_msec() >= _windup_end:
 			_windup_end = 0
-			_attack_cd = 0.9
+			_attack_cd = ATTACK_GAP
 			if not perform_move(_move_id, target):
 				whiffs += 1
 		return Vector3.ZERO
@@ -1520,6 +1520,13 @@ func _apply_save(d: Dictionary) -> void:
 
 # ------------------------------------------------------------------ M23 moves
 
+# M23 balance (S41): gap after each strike, damage-over-time per second as a
+# fraction of the hit, and caps on what one hit may take off the walker.
+const ATTACK_GAP := 1.25
+const DOT_FRAC := {"bleed": 0.1, "poison": 0.1, "burn": 0.1}
+const WALKER_HIT_CAP := 0.55        # a telegraphed move: at most 55 % of max health
+const WALKER_ABILITY_MULT := 0.5    # wild abilities hit the walker for half
+const WALKER_ABILITY_CAP := 0.4
 var _move_id := ""
 var _move_cd: Dictionary = {}        # move id -> seconds until usable again
 var moves_used: Dictionary = {}      # move id -> count (tests)
@@ -1642,6 +1649,11 @@ func _land_move(v: Node3D, m: Dictionary) -> void:
 	if not is_instance_valid(v) or not v.has_method("take_damage"):
 		return
 	var dmg := move_damage(m)
+	if v.is_in_group("player") and not tamed:
+		if m.get("ability", false):
+			dmg = minf(dmg * WALKER_ABILITY_MULT, GameState.max_health * WALKER_ABILITY_CAP)
+		else:
+			dmg = minf(dmg, GameState.max_health * WALKER_HIT_CAP)
 	v.take_damage(dmg, float(m.get("torpor", 0.0)), self)
 	var away := v.global_position - global_position
 	away.y = 0.0
@@ -1661,7 +1673,7 @@ func _land_move(v: Node3D, m: Dictionary) -> void:
 			v.slowed = maxf(float(v.slowed), float(m.get("slow", m.get("stagger", 0.0))))
 	for k in ["bleed", "poison", "burn"]:
 		if m.has(k):
-			add_dot(v, dmg * (0.18 if k == "bleed" else 0.22), float(m[k]), k)
+			add_dot(v, dmg * float(DOT_FRAC[k]), float(m[k]), k)
 	if m.has("bleed") and v is Node3D:
 		FX.sparks(v.global_position + Vector3.UP * 1.0, -away, 0.6)
 
@@ -1882,7 +1894,7 @@ func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
 				else:
 					FX.spell_beam(f.global_position, col, 22.0, 0.5)
 				FX.sparks(f.global_position + Vector3.UP * 0.5, Vector3.UP, 1.2)
-				_land_move(f, {"dmg": float(a.get("dmg", 2.0)), "stagger": float(a.get("stagger", 1.0))})
+				_land_move(f, {"dmg": float(a.get("dmg", 2.0)), "stagger": float(a.get("stagger", 1.0)), "ability": true})
 			FX.add_shake(0.35)
 			Sound.play("boom", global_position, 1.3)
 		"drain":
@@ -1892,6 +1904,8 @@ func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
 				v = fs[0] if not fs.is_empty() else null
 			if v:
 				var dmg := stat("damage") * float(a.get("dmg", 1.8))
+				if v.is_in_group("player"):
+					dmg = minf(dmg * WALKER_ABILITY_MULT, GameState.max_health * WALKER_ABILITY_CAP)
 				v.take_damage(dmg, 0.0, self)
 				hp = minf(max_hp, hp + dmg)
 				if tamed and p:
@@ -1970,7 +1984,7 @@ func _ability_breath(a: Dictionary, fwd: Vector3, col: Color) -> void:
 		var to: Vector3 = (f as Node3D).global_position - global_position
 		to.y = 0.0
 		if to.length() <= rng and (to.length() < 1.5 or fwd.dot(to.normalized()) >= cos(half)):
-			var m := {"dmg": float(a.get("dmg", 2.0))}
+			var m := {"dmg": float(a.get("dmg", 2.0)), "ability": true}
 			for k in ["burn", "poison", "stagger"]:
 				if a.has(k):
 					m[k] = a[k]
@@ -2039,7 +2053,7 @@ func _ability_rally(a: Dictionary, howl: bool) -> void:
 func _ability_quake(a: Dictionary, col: Color) -> void:
 	var r := float(a.get("radius", 7.0)) * _fx_scale()
 	for f in foes_near(global_position, r):
-		_land_move(f, {"dmg": float(a.get("dmg", 1.2)), "stagger": float(a.get("stagger", 1.5)), "knock": 4.0})
+		_land_move(f, {"dmg": float(a.get("dmg", 1.2)), "stagger": float(a.get("stagger", 1.5)), "knock": 4.0, "ability": true})
 	var got := _harvest_around(r, a.get("shatter", []), 3.0)
 	FX.spell_ring(global_position, Color(0.85, 0.7, 0.5), r, 0.5)
 	FX.debris(global_position, "dirt", clampf(r * 0.4, 0.8, 3.0), r * 0.7)

@@ -1524,6 +1524,7 @@ func run(m: Node) -> void:
 	await frames(2)
 	var h_a: float = GameState.health
 	boss.perform({"type": "slam", "radius": 5.0, "windup": 0.5})
+	check(boss.body.move_anim == "pound" and boss.body.windup_t > 0.0, "guardians gather into a move pose during the telegraph (slam -> pound)")
 	check(boss.strikes.size() == 1, "slam is telegraphed before it lands")
 	boss._tick_strikes(1.0)
 	check(GameState.health < h_a and boss.strikes.is_empty(), "standing in a slam hurts")
@@ -3251,6 +3252,22 @@ func _m23(p: Node3D) -> void:
 	p.shove = Vector3.ZERO
 	p.slowed = 0.0
 	br.queue_free()
+	# Balance caps: no single wild hit or ability takes most of the walker's health.
+	var big := Creature.new()
+	big.setup("heath_drake", 30)
+	main.spawner.add_child(big)
+	big.global_position = p.global_position + Vector3(0, 0, 2.0)
+	big.set_physics_process(false)
+	var hp_b: float = GameState.health
+	big._land_move(p, {"dmg": 1.6})
+	var hit_frac: float = (hp_b - GameState.health) / GameState.max_health
+	GameState.health = GameState.max_health
+	big._land_move(p, {"dmg": 2.2, "ability": true})
+	var ab_frac: float = (GameState.max_health - GameState.health) / GameState.max_health
+	GameState.health = GameState.max_health
+	p.dots.clear()
+	big.queue_free()
+	check(hit_frac <= 0.56 and ab_frac <= 0.41 and hit_frac > 0.2, "balance: a level-30 drake's heaviest hit takes at most 55%% of your health (%.0f%%), its breath at most 40%% (%.0f%%)" % [hit_frac * 100.0, ab_frac * 100.0])
 	# Claw rake bleeds a creature; a tame's tail slam hits everything around it.
 	var tm := _make_tame("ridgeback_saurid", true, base)
 	var v1 := Creature.new()

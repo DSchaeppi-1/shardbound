@@ -427,6 +427,7 @@
       "active": "night",
       "element": "aether",
       "moves": [
+        "peck",
         "wing_buffet"
       ],
       "ability": "lantern",
@@ -1849,9 +1850,9 @@
       "fur": 0.1,
       "element": "verdance",
       "moves": [
+        "headbutt",
         "gore",
-        "stomp",
-        "maul"
+        "stomp"
       ],
       "ability": "tusk_sweep",
       "synergy": {
@@ -2150,9 +2151,9 @@
       "active": "day",
       "element": "ember",
       "moves": [
+        "claw",
         "pound",
-        "gore",
-        "maul"
+        "gore"
       ],
       "ability": "war_cry",
       "synergy": {
@@ -4770,6 +4771,7 @@
       "note": "You hear it first: like a breath held too long.",
       "element": "aether",
       "moves": [
+        "lash",
         "wing_buffet"
       ],
       "ability": "leap",
