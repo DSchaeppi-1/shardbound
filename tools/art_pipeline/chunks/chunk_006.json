@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_006",
+ "items": [
+  {
+   "id": "iron_spear",
+   "name": "Iron Spear",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, long hunting spear made of forged dark iron with rivets and a worn leather grip, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 925806097
+  },
+  {
+   "id": "iron_staff",
+   "name": "Iron Rift Staff",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, spellcaster staff topped with a focus crystal made of forged dark iron with rivets and a worn leather grip, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3795548119
+  },
+  {
+   "id": "iron_sword",
+   "name": "Iron Sword",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, one-handed straight sword made of forged dark iron with rivets and a worn leather grip, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2915531799
+  },
+  {
+   "id": "primitive_axe",
+   "name": "Primitive War Axe",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, one-handed bearded war axe made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1004166154
+  },
+  {
+   "id": "primitive_bow",
+   "name": "Primitive Bow",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, recurve bow, unstrung arrow not included made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 110663293
+  },
+  {
+   "id": "primitive_crossbow",
+   "name": "Primitive Crossbow",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, heavy crossbow made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 335020132
+  }
+ ]
+}

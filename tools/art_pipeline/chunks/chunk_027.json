@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_027",
+ "items": [
+  {
+   "id": "hunter_bolts",
+   "name": "Hunter Bolts",
+   "kind": "ammo",
+   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five crossbow bolts tied with cord with heads of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2562199757
+  },
+  {
+   "id": "iron_arrows",
+   "name": "Iron Arrows",
+   "kind": "ammo",
+   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five arrows tied with cord with heads of forged dark iron with rivets and a worn leather grip, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3396605059
+  },
+  {
+   "id": "iron_bolts",
+   "name": "Iron Bolts",
+   "kind": "ammo",
+   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five crossbow bolts tied with cord with heads of forged dark iron with rivets and a worn leather grip, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2089387036
+  },
+  {
+   "id": "saddle_ash_rhino",
+   "name": "Ash Rhino Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Ash Rhino, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 858191244
+  },
+  {
+   "id": "saddle_brood_moa",
+   "name": "Brood Moa Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Brood Moa, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 188631532
+  },
+  {
+   "id": "saddle_dire_lynx",
+   "name": "Dire Lynx Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Dire Lynx, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3192768734
+  }
+ ]
+}

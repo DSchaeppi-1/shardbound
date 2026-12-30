@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_013",
+ "items": [
+  {
+   "id": "stormroot_offhand",
+   "name": "Storm Orb",
+   "kind": "offhand",
+   "prompt": "painterly fantasy game prop, hand-painted texture, floating orb of storm crystal held in a cage of roots, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3160787600
+  },
+  {
+   "id": "thornwild_pact_offhand",
+   "name": "Pack Totem",
+   "kind": "offhand",
+   "prompt": "painterly fantasy game prop, hand-painted texture, carved bone totem wrapped in thorny vines, made of living dark wood, curling thorns, beast-tooth studs and moss, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2269661187
+  },
+  {
+   "id": "veilmind_offhand",
+   "name": "Seer's Eye",
+   "kind": "offhand",
+   "prompt": "painterly fantasy game prop, hand-painted texture, violet glass orb with a silver eye-shaped frame, made of smoky violet glass, draped dark silk veils and small silver eye motifs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2146355785
+  },
+  {
+   "id": "verdant_wardens_offhand",
+   "name": "Seedheart Talisman",
+   "kind": "offhand",
+   "prompt": "painterly fantasy game prop, hand-painted texture, large seed-shaped talisman of wood and gold leaf, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 242662297
+  },
+  {
+   "id": "aethersteel_boots",
+   "name": "Aethersteel Boots",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 4141189480
+  },
+  {
+   "id": "aethersteel_chest",
+   "name": "Aethersteel Cuirass",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2778013870
+  }
+ ]
+}

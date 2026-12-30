@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_007",
+ "items": [
+  {
+   "id": "primitive_dagger",
+   "name": "Primitive Dagger",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, short dagger made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 930639953
+  },
+  {
+   "id": "primitive_hammer",
+   "name": "Primitive Warhammer",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, heavy two-handed warhammer made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 807134899
+  },
+  {
+   "id": "primitive_mace",
+   "name": "Primitive Mace",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, flanged mace made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1255701614
+  },
+  {
+   "id": "primitive_shield",
+   "name": "Primitive Shield",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, round shield, front face visible made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3957950699
+  },
+  {
+   "id": "primitive_spear",
+   "name": "Primitive Spear",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, long hunting spear made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2649866290
+  },
+  {
+   "id": "primitive_staff",
+   "name": "Primitive Rift Staff",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, spellcaster staff topped with a focus crystal made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2863098016
+  }
+ ]
+}

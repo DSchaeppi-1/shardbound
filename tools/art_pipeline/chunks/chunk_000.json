@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_000",
+ "items": [
+  {
+   "id": "aether_blade",
+   "name": "Aether Blade",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, one-handed straight sword made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1279222563
+  },
+  {
+   "id": "aethersteel_axe",
+   "name": "Aethersteel War Axe",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, one-handed bearded war axe made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3347750466
+  },
+  {
+   "id": "aethersteel_bow",
+   "name": "Aethersteel Bow",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, recurve bow, unstrung arrow not included made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 412178148
+  },
+  {
+   "id": "aethersteel_crossbow",
+   "name": "Aethersteel Crossbow",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, heavy crossbow made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2450737208
+  },
+  {
+   "id": "aethersteel_dagger",
+   "name": "Aethersteel Dagger",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, short dagger made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1691850813
+  },
+  {
+   "id": "aethersteel_hammer",
+   "name": "Aethersteel Warhammer",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, heavy two-handed warhammer made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1919689459
+  }
+ ]
+}
