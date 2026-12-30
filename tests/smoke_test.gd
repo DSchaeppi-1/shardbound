@@ -2788,6 +2788,7 @@ func run(m: Node) -> void:
 	main.hud.toggle_world_map()
 	var wm: Control = main.hud.world_map
 	wm.wait_built()
+	print("world map charted in %d ms" % wm.took_ms)
 	await frames(2)
 	GameState.mark_explored(Vector3(500, 0, 500))
 	var wm_ok: bool = wm.visible and wm.ready_now() and GameState.is_explored(p.global_position) and GameState.is_explored(Vector3(540, 0, 470)) and not GameState.is_explored(Vector3(-900, 0, 900))

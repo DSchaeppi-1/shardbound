@@ -245,6 +245,7 @@ func _build_chunk(key: Vector2i, h: PackedFloat32Array, staged: bool = false) ->
 		_stage_queue.append([key, h, root, phase])
 		return
 	_finish_chunk(root, key, h)
+	_plant(root, key, h)
 
 
 var city_stages := 0      # chunks whose buildings ran in their own slot (tests)
@@ -271,6 +272,14 @@ func _finish_inner(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: St
 	stages_finished += 1
 
 
+## What can be picked, cooked and grazed (data/foods.json), once the chunk stands.
+func _plant(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
+	if root.has_meta("forage"):
+		var m: Array = root.get_meta("forage")
+		root.remove_meta("forage")
+		forage.plant(root, key, h, m[0], m[1])
+
+
 ## Run queued second stages; returns how many ran. Drops chunks unloaded meanwhile.
 func _drain_stages(t0: int) -> int:
 	var n := 0
@@ -280,7 +289,13 @@ func _drain_stages(t0: int) -> int:
 		var e: Array = _stage_queue.pop_front()
 		if not is_instance_valid(e[2]) or _chunks.get(e[0]) != e[2]:
 			continue   # unloaded before its second stage ran
-		_finish_chunk(e[2], e[0], e[1], str(e[3]) if e.size() > 3 else "all")
+		var phase := str(e[3]) if e.size() > 3 else "all"
+		if phase == "forage":
+			_plant(e[2], e[0], e[1])
+		else:
+			_finish_chunk(e[2], e[0], e[1], phase)
+			if phase != "city" and e[2].has_meta("forage"):
+				_stage_queue.append([e[0], e[1], e[2], "forage"])
 		n += 1
 	return n
 
@@ -769,7 +784,7 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 		_light_shafts(root, ox, oz, rng)
 	props_placed += DistrictProps.build(root, key, rng, g, blocked, self)   # M19 guild dressing
 	GroundPlants.build(root, key, rng, biome, blocked, self, h)              # CC0 fern / reed / flower beds
-	forage.plant(root, key, h, g, blocked)        # what can be picked, cooked and grazed (data/foods.json)
+	root.set_meta("forage", [g, blocked])         # planted in a slot of its own (_plant)
 	_flush_batch(root, batch)
 
 

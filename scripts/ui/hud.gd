@@ -661,12 +661,23 @@ var world_map: Control = null
 var _explore_t := 0.0
 
 
+## Have the chart ready before anybody asks for it.
+func chart_world() -> void:
+	if world_map == null:
+		_make_world_map()
+	world_map.prepare()
+
+
+func _make_world_map() -> void:
+	world_map = preload("res://scripts/ui/world_map.gd").new()
+	world_map.name = "WorldMap"
+	world_map.theme = UITheme.build()
+	add_child(world_map)
+
+
 func toggle_world_map() -> void:
 	if world_map == null:
-		world_map = preload("res://scripts/ui/world_map.gd").new()
-		world_map.name = "WorldMap"
-		world_map.theme = UITheme.build()
-		add_child(world_map)
+		_make_world_map()
 	if world_map.visible:
 		world_map.close()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

@@ -236,6 +236,7 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	player.global_position = start
 	if not smoke:
 		hud.show_loading(start)
+		get_tree().create_timer(15.0).timeout.connect(hud.chart_world)      # when the first chunks stand
 	streamer.target = player
 	spawner.target = player
 	keeper.player = player

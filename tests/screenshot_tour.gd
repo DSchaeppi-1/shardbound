@@ -2420,6 +2420,12 @@ func _quest_texts(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	main.hud.toggle_panel("quests")
 	await _snap(out_dir, "quest_log")
 	main.hud.close_panel()
+	main.hud.chart_world()
+	main.hud.world_map.wait_built()
+	main.hud.menu.open("map")
+	await get_tree().process_frame
+	await _snap(out_dir, "quest_map")
+	main.hud.menu.close()
 
 
 ## Plants where they grow, the cook's page and what you ate.
