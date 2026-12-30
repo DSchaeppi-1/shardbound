@@ -120,7 +120,9 @@ func refresh_quests() -> void:
 		top.add_child(t)
 		top.add_child(hud._label("%d / %d" % [GameState.quest_progress(key), int(q.get("count", 1))], 13, Color(1, 0.85, 0.4) if ready else Color(0.85, 0.85, 0.8)))
 		col.add_child(top)
-		var sub: Label = hud._label("Ready to turn in" if ready else "%s %s" % [str(q.get("kind", "")).capitalize(), GameData.item_name(str(q.get("target", "")))], 11, Color(0.75, 0.75, 0.72))
+		var sub: Label = hud._label(_turn_in(key) if ready else hud.Sources.goal(q), 11, Color(1, 0.85, 0.4) if ready else Color(0.75, 0.75, 0.72))
+		sub.autowrap_mode = TextServer.AUTOWRAP_WORD
+		sub.custom_minimum_size = Vector2(268, 0)
 		col.add_child(sub)
 		var pb: ProgressBar = hud._bar(UITheme.ACCENT if ready else Color(0.85, 0.6, 0.25))
 		pb.custom_minimum_size = Vector2(270, 5)
@@ -405,3 +407,11 @@ func _process(dt: float) -> void:
 func _hidden_by_intro() -> bool:
 	var main := get_tree().current_scene
 	return main != null and main.get("intro") != null and main.intro.active
+
+
+## "Done: go and see Seren of the Azure Concord."
+static func _turn_in(key: String) -> String:
+	for g: Dictionary in GameData.guilds:
+		if g["id"] == GameState.quest_turn_in_guild(key):
+			return "Done: go and see %s of the %s" % [g["npc"], g["name"]]
+	return "Ready to turn in"

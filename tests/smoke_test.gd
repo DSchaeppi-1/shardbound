@@ -27,6 +27,10 @@ func frames(n: int) -> void:
 
 func run(m: Node) -> void:
 	main = m
+	if "--audit" in OS.get_cmdline_user_args():      # only the data: what can be found, made and finished
+		var bad: Array = preload("res://tests/audit.gd").report()
+		get_tree().quit(0 if bad.is_empty() else 1)
+		return
 	print("=== Shardbound smoke test ===")
 	await frames(90)
 	# Physics frames can elapse in a burst on a slow start (the main thread waits
@@ -661,13 +665,16 @@ func run(m: Node) -> void:
 	check(tc.state != st_before and hc.commands_received >= 1, "the owner's follow/stay order reaches the host")
 	tc.set_physics_process(true)
 	cc.send_ride(tc.net_id, true)
-	for i in 60:
+	for i in 240:
 		if tc.rider_avatar != null:
 			break
+		await get_tree().process_frame
 		await frames(1)
 	var ride_to := tc.global_position + Vector3(12, 0, 0)
-	cc.send_pose(ride_to + Vector3.UP * 1.9 * float(tc.def.get("size", 1.0)), 0.0)
-	for i in 60:
+	for i in 240:                      # the network moves with drawn frames; ticks can pass in a burst
+		if i % 12 == 0:
+			cc.send_pose(ride_to + Vector3.UP * 1.9 * float(tc.def.get("size", 1.0)), 0.0)
+		await get_tree().process_frame
 		await frames(1)
 		if tc.global_position.distance_to(ride_to) < 1.0:
 			break

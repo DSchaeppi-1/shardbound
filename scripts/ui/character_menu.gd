@@ -17,6 +17,7 @@ const SIDE_R := ["chest", "legs", "feet", "offhand"]
 const FILTERS := [["all", "tab_all", "Everything"], ["gear", "tab_armor", "Armor & weapons"], ["food", "tab_food", "Food"], ["matter", "tab_matter", "Materials"], ["other", "tab_other", "Saddles, arrows & keepsakes"]]
 const SORTS := ["type", "rarity", "value", "weight", "name"]
 const Trade := preload("res://scripts/npc/trade.gd")
+const Sources := preload("res://scripts/items/sources.gd")
 const BRANCHES := [["all", "tab_all", "Everything"], ["arms", "tab_arms", "Tools & weapons"], ["armor", "tab_armor", "Armor"], ["food", "tab_food", "Food & drink"], ["craft", "tab_craft", "Materials"], ["saddles", "tab_saddles", "Saddles"]]
 const TIERS := [["cantrip", "Cantrips", "Quick, cheap, always at hand"], ["sorcery", "Sorceries", "Stand your ground: a hard blow breaks them"], ["high", "High magic", "Rooted while casting, and it eats reagents"]]
 const DIM := Color(0.62, 0.62, 0.6)
@@ -457,7 +458,7 @@ func _stats(into: VBoxContainer) -> void:
 		into.add_child(r)
 	for c: String in GameState.meals:
 		var m: Dictionary = GameState.meals[c]
-		var left := maxf(float(m["t"]), float((m["over"].values() + [[0, 0]])[0][1]))
+		var left := GameState.meal_left(c)
 		var mr := _hbox(8)
 		mr.add_child(_pic(Icons.icon(m["id"]), 20))
 		mr.add_child(_text("%s  %d:%02d" % [GameData.item_name(m["id"]), int(left) / 60, int(left) % 60], 13, Color(0.75, 0.95, 0.65)))
@@ -1183,10 +1184,9 @@ func _recipe_page(rv: VBoxContainer, id: String) -> void:
 		rv.add_child(_text(line, 15, GOOD))
 	rv.add_child(HSeparator.new())
 	_needs(rv, "TAKES", r["needs"])
-	if r.get("found", false) and not GameState.knows(id):
-		for k: String in r["needs"]:
-			if not GameState.pantry.has(k):
-				rv.add_child(_wrapped("%s: %s" % [GameData.item_name(k), GameState.Kitchen.where(k)], 13, Color(0.65, 0.85, 1.0), 390))
+	for k: String in r["needs"]:                # where to get what is missing
+		if GameState.count(k) < int(r["needs"][k]) and Sources.text(k) != "":
+			rv.add_child(_wrapped("%s: %s" % [GameData.item_name(k), Sources.text(k)], 13, Color(0.65, 0.85, 1.0), 390))
 	var st := str(r.get("station", ""))
 	if st != "":
 		var near := GameState.near_station(st)
@@ -1221,10 +1221,10 @@ func _recipe_page(rv: VBoxContainer, id: String) -> void:
 
 func _page_engrams() -> void:
 	footer.text = "Click  choose      Double click  learn it      Spells are learned on the Spells page, with the same points      O / Esc  close"
-	var parts := _split(_tabs(BRANCHES, branch, func(id: String) -> void: branch = id))
-	var list: VBoxContainer = parts[0]
-	if branch == "food":
+	if branch == "food":                   # dishes are found, not learned: no tab for them here
 		branch = "all"
+	var parts := _split(_tabs(BRANCHES.filter(func(b: Array) -> bool: return b[0] != "food"), branch, func(id: String) -> void: branch = id))
+	var list: VBoxContainer = parts[0]
 	var recs: Array = GameData.recipes.filter(func(r: Dictionary) -> bool: return not r.get("found", false) and (branch == "all" or str(r.get("branch", "")) == branch))
 	recs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		var la := int(a.get("level", 1))

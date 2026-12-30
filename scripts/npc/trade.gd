@@ -145,7 +145,7 @@ static func shelf(who: String) -> Dictionary:
 		pool.sort()
 		for i in mini(int(a[1]), pool.size()):
 			var id: String = pool.pop_at(rng.randi() % pool.size())
-			s["stock"][id] = maxi(1, int(a[2]) / int([1, 1, 2, 3, 6][int(GameData.items[id]["tier_no"])]))
+			s["stock"][id] = maxi(1, floori(float(a[2]) / float([1, 1, 2, 3, 6][int(GameData.items[id]["tier_no"])])))
 	GameState.shops[who] = s
 	return s
 

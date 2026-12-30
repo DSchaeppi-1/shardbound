@@ -204,6 +204,15 @@ func meal_bonus(key: String) -> float:
 	return b
 
 
+## Seconds until the last of a dish's effects ends.
+func meal_left(course: String) -> float:
+	var m: Dictionary = meals[course]
+	var left := float(m["t"])
+	for o: Array in m["over"].values():
+		left = maxf(left, float(o[1]))
+	return left
+
+
 ## Armor points and life steal: added up.
 func meal_plus(key: String) -> float:
 	var b := 0.0

@@ -3,6 +3,7 @@ extends CanvasLayer
 ## quest tracker, boss bar, crafting / inventory panel (C), quest log (J),
 ## NPC dialog, help (F1) and the Riftwalker select title screen.
 
+const Sources := preload("res://scripts/items/sources.gd")
 const DialogueBridge := preload("res://scripts/npc/dialogue_bridge.gd")
 const UITheme := preload("res://scripts/ui/ui_theme.gd")
 
@@ -1174,7 +1175,7 @@ func _fill_quests() -> void:
 	for key in GameState.active_quests:
 		var a: Dictionary = GameState.active_quests[key]
 		var q := GameState.quest_def(a["id"])
-		var l := _label("%s  (%d/%d)\n   %s\n   Goal: %s\n   Reward: %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"], quest_goal(q), quest_reward(q)], 14)
+		var l := _label("%s  (%d/%d)\n   %s\n   Goal: %s. %s\n   Reward: %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"], quest_goal(q), Sources.hint(q), quest_reward(q)], 14)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)
@@ -1496,16 +1497,7 @@ var _done_text := ""
 
 ## What a quest asks, in words (bridging quests name who takes it in).
 static func quest_goal(q: Dictionary) -> String:
-	match str(q.get("kind", "")):
-		"deliver":
-			var gname := str(q.get("turn_in", ""))
-			for g in GameData.guilds:
-				if g["id"] == q.get("turn_in", ""):
-					gname = "%s (%s)" % [g["npc"], g["name"]]
-			return "take the %s to %s" % [GameData.item_name(q["target"]), gname]
-		"tell":
-			return "read the names to %d different townsfolk" % int(q["count"])
-	return "%s %d x %s" % [q["kind"], int(q["count"]), GameData.item_name(q["target"])]
+	return Sources.goal(q)
 
 
 func _fill_npc(npc: Node) -> void:
@@ -1545,7 +1537,7 @@ func _fill_npc(npc: Node) -> void:
 		panel_body.add_child(b)
 	var avail := GameState.available_quests(g["id"])
 	for q in avail:
-		var l := _label("\n%s\n\"%s\"\nGoal: %s\nReward: %s" % [q["title"], q["text"], quest_goal(q), quest_reward(q)], 14)
+		var l := _label("\n%s\n\"%s\"\nGoal: %s. %s\nReward: %s" % [q["title"], q["text"], quest_goal(q), Sources.hint(q), quest_reward(q)], 14)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)

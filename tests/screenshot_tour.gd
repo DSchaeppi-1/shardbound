@@ -527,6 +527,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	await _arms(p, only.split(","), out_dir)
 	await _food(p, only.split(","), out_dir)
 	await _veins(p, only.split(","), out_dir)
+	await _quest_texts(p, only.split(","), out_dir)
 	# M20 panels: bestiary page and crafting cards.
 	if only.split(",").has("bestiary"):
 		for sid in GameData.species:
@@ -2396,6 +2397,22 @@ func _veins(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	menu.open("spells")
 	await _snap(out_dir, "spell_earned")
 	menu.close()
+
+
+## What quests say: the box beside the map, the log, and a giver's offer.
+func _quest_texts(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("quests"):
+		return
+	p.global_position = Vector3(60, GameData.height(60, 60) + 0.6, 60)
+	for q: Array in [["skyforge_deep", "skyforge"], ["concord_hunt", "azure_concord"], ["bridge_low_half", "cinderhorde"], ["first_steps", "skyforge"]]:
+		GameState.accept_quest(GameState.quest_def(q[0]), q[1])
+	GameState.add_item("thatch", 20, true)
+	for f in 30:
+		await get_tree().process_frame
+	await _snap(out_dir, "quest_box")
+	main.hud.toggle_panel("quests")
+	await _snap(out_dir, "quest_log")
+	main.hud.close_panel()
 
 
 ## Plants where they grow, the cook's page and what you ate.

@@ -26,6 +26,7 @@ func run(smoke: Node) -> void:
 	await _kitchen()
 	await _mining()
 	await _earned()
+	await _audit()
 	_engrams()
 	await _magic()
 	await _menu()
@@ -913,6 +914,44 @@ func _earned() -> void:
 	GameState.delete_save("slot3")
 	GameState.reset_state()
 	await t.frames(2)
+
+
+## Everything can be found, made and finished (tests/audit.gd).
+func _audit() -> void:
+	var A := preload("res://tests/audit.gd")
+	var bad: Array = A.run()
+	t.check(bad.is_empty(), "audit: every item can be had, every recipe made, every quest finished (%d wrong) %s" % [bad.size(), bad.slice(0, 12)])
+	p.global_position = Vector3(60, GameData.height(60, 60) + 1.0, 60)
+	bad = A.craft_all(t, p)
+	t.check(bad.is_empty(), "all %d recipes made at their station, worn or eaten (%d wrong) %s" % [GameData.recipes.size(), bad.size(), bad.slice(0, 12)])
+	bad = A.finish_all()
+	t.check(bad.is_empty(), "all %d guild quests run from the offer to the reward (%d wrong) %s" % [GameData.quests.size(), bad.size(), bad.slice(0, 12)])
+	var S := preload("res://scripts/items/sources.gd")
+	GameState.accept_quest(GameState.quest_def("skyforge_beetles"), "skyforge")
+	t.check(preload("res://scripts/ui/compass.gd").quest_towns().size() == 1 and S.text("moonsilver").contains("Elemental Pick"), "the compass shows where a quest wants you, and the texts say where things are")
+	# the drinks that hide you do so by themselves
+	GameState.reset_state()
+	var hare := _foe(p.global_position + Vector3(10, 0, 0))
+	hare.set_physics_process(false)
+	var plain := hare._player_dist()
+	GameState.add_item("gloomcap_elixir", 1, true)
+	GameState.eat("gloomcap_elixir")
+	t.check(hare._player_dist() > plain * 1.9, "a Gloomcap Elixir hides you without any other veil")
+	hare.queue_free()
+	var menu: Control = t.main.hud.menu
+	menu.branch = "food"
+	menu.open("engrams")
+	var tabs_ok: bool = menu.branch == "all" and not menu.cells.is_empty()
+	for b: Array in menu.BRANCHES:
+		if b[0] == "food":
+			continue
+		menu.branch = b[0]
+		menu.open("engrams")
+		tabs_ok = tabs_ok and menu.cells.size() == GameData.recipes.filter(func(r: Dictionary) -> bool: return not r.get("found", false) and (b[0] == "all" or str(r.get("branch", "")) == b[0])).size()
+	menu.branch = "all"
+	menu.close()
+	t.check(tabs_ok, "every tab of the engrams page shows what it says")
+	GameState.reset_state()
 
 
 func _engrams() -> void:

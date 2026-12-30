@@ -618,8 +618,8 @@ func _player_dist() -> float:
 	if p == null:
 		return 9999.0
 	var dd := global_position.distance_to(p.global_position)
-	if not tamed and GameState.veil_t > 0.0:
-		dd /= GameState.veil_detect * GameState.meal_bonus("veil_detect")      # veiled: noticed only at a fraction of the range
+	if not tamed:
+		dd /= (GameState.veil_detect if GameState.veil_t > 0.0 else 1.0) * GameState.meal_bonus("veil_detect")      # veiled, or full of moonpetals: noticed only at a fraction of the range
 	return dd
 
 

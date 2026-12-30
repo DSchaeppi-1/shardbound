@@ -118,6 +118,9 @@ func plant(root: Node3D, key: Vector2i, h: PackedFloat32Array, g: Dictionary, bl
 			cz = oz + rng.randf_range(4.0, size - 4.0)
 			if slope(h, key, cx, cz) < STEEP:
 				break
+			cx = INF
+		if cx == INF:
+			continue                  # all cliff: nothing here
 		var y: float = streamer.grid_height(h, key, cx, cz)
 		var list := choices(kind, tier_at(cx, cz, y, str(g.get("biome", ""))), y > 60.0)
 		var all_ := 0.0

@@ -143,6 +143,27 @@ const FORAGE_KINDS := ["bush", "berry_bush", "narco_bush", "mushroom"]
 const Mining := preload("res://scripts/world/mining.gd")
 
 
+var _found := {}                   # what the senses showed last: kind -> [msec, list]
+
+
+## Looked up four times a second, not every frame.
+func _sensed(kind: String, at: Vector3, r: float) -> Array:
+	var was: Array = _found.get(kind, [-1000, []])
+	if Time.get_ticks_msec() - int(was[0]) < 250:
+		return was[1]
+	var out: Array = []
+	if kind == "plants":
+		for q: RefCounted in get_tree().current_scene.streamer.forage.near(at, r):
+			if q.node == null:
+				out.append([q.pos, Color.html(str(GameState.Kitchen.plants()[q.id]["fruit"]))])
+	else:
+		for h in get_tree().get_nodes_in_group("harvestable"):
+			if (Mining.is_ore(str(h.kind)) if kind == "ore" else str(h.kind) in FORAGE_KINDS) and (h as Node3D).global_position.distance_to(at) <= r:
+				out.append(h)
+	_found[kind] = [Time.get_ticks_msec(), out]
+	return out
+
+
 ## M23 creature senses (Heartbeat, Ore, Forage, Glint Eye): extra markers while active.
 func _draw_senses(r: Rect2) -> void:
 	if GameState.senses.is_empty():
@@ -168,8 +189,8 @@ func _draw_senses(r: Rect2) -> void:
 			continue
 		var kr := float(GameState.senses[kind]["range"])
 		var col2 := Color(0.45, 1.0, 0.4)
-		for h in get_tree().get_nodes_in_group("harvestable"):
-			if not is_instance_valid(h) or not (Mining.is_ore(str(h.get("kind"))) if kind == "ore" else str(h.get("kind")) in FORAGE_KINDS) or (h as Node3D).global_position.distance_to(pp) > kr:
+		for h: Variant in _sensed(kind, pp, kr):
+			if not is_instance_valid(h):
 				continue
 			var hp2 := to_map(h.global_position)
 			if kind == "ore":
@@ -177,10 +198,10 @@ func _draw_senses(r: Rect2) -> void:
 			if r.has_point(hp2):
 				draw_colored_polygon(PackedVector2Array([hp2 + Vector2(0, -3), hp2 + Vector2(3, 0), hp2 + Vector2(0, 3), hp2 + Vector2(-3, 0)]), col2)
 	if GameState.senses.has("forage") and get_tree().current_scene.get("streamer"):
-		for plant: RefCounted in get_tree().current_scene.streamer.forage.near(pp, float(GameState.senses["forage"]["range"])):
-			var at := to_map(plant.pos)
-			if r.has_point(at) and plant.node == null:
-				draw_circle(at, 2.4, Color.html(str(GameState.Kitchen.plants()[plant.id]["fruit"])))
+		for f: Array in _sensed("plants", pp, float(GameState.senses["forage"]["range"])):
+			var at := to_map(f[0])
+			if r.has_point(at):
+				draw_circle(at, 2.4, f[1])
 	if GameState.senses.has("treasure"):
 		var tr := float(GameState.senses["treasure"]["range"])
 		for g in SENSE_GROUPS["treasure"]:

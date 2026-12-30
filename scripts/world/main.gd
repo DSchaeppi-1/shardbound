@@ -38,7 +38,7 @@ var smoke := false
 
 func _ready() -> void:
 	InputSetup.register()
-	smoke = "--smoke" in OS.get_cmdline_user_args() or "--gear" in OS.get_cmdline_user_args()   # --gear: only tests/gear_magic_test.gd
+	smoke = "--smoke" in OS.get_cmdline_user_args() or "--gear" in OS.get_cmdline_user_args() or "--audit" in OS.get_cmdline_user_args()   # --gear: only tests/gear_magic_test.gd
 	_build_environment()
 	preload("res://scripts/fx/vfx.gd").warm(self)      # compile spell shaders now, not on the first cast
 	streamer = preload("res://scripts/world/terrain_streamer.gd").new()
