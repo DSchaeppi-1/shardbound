@@ -94,32 +94,32 @@ Headless test: `godot --headless --path . -- --smoke`
 
 ## Playtest bots
 
-Ten scripted bots play the game from the title screen, report what breaks and
-share what they learn on a chat board that carries over between runs.
+Two scripted testers, Rook (an adventurer) and Willow (a homesteader), start a
+new game and live in the world for two in-game days (about 35 minutes of real
+time). They report what breaks on a chat board that carries over between rounds,
+with the in-game time on every post.
 
 ```bash
-python tools/playtest.py run --godot <path to Godot 4.7.2>   # all ten bots, one run
-python tools/playtest.py run --iterations 3                  # each run reads the board left by the last
-python tools/playtest.py run --bots Fang,Pip                 # just some of them
-python tools/playtest.py board                               # live chat board at http://127.0.0.1:8765
+python3 tools/playtest.py run --godot <path to Godot 4.7.2>   # one round
+python3 tools/playtest.py resolve <id> fixed --note "..."      # or: resolve <id> false-alarm
+python3 tools/playtest.py board                                # live board at http://127.0.0.1:8765
 ```
 
-- Output is in `playtest/`: `board.jsonl` (the chat), `bugs.json` (every bug and
-  the runs it showed up in), `REPORT.md`, and `board.html` (a copy of the board
-  you can open without a server). Delete the folder to start the board over.
-- After checking a bug, give it `"verdict": "confirmed"` or `"false alarm"` (and
-  a `"note"`) in `bugs.json`. The verdict stays through later runs, the board
-  shows it, and bots stop re-checking false alarms.
-- A bot whose game crashes is restarted past the goals it already did.
-- Bots and their specialities: `tests/playtest/bots.json`. Each one saves into
-  its own folder under `playtest/runs/`, never into your save.
-- The bots use the real keys and mouse clicks but skip the grind (teleporting,
-  granted materials, raised level, weakened bosses), so they find broken things,
-  not balance or pacing problems. Treat each bug as a lead until you've checked it.
-- Optional: `--brain` has Claude write each bot's board post and pick one extra
-  goal for its next run (costs money; `PLAYTEST_MODEL` picks the model).
-  `pip install anthropic`, then
-  `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`
+- The testers are never told how long the test lasts. A referee (`clock.gd`)
+  stops them and records what each one did, made, gathered and who they met.
+- Testing pauses until every bug is resolved and pushed. A round is clean when
+  no bug was found; three clean rounds in a row is the goal (`rounds.json`).
+- A tester whose game crashes is restarted from the last save. More than three
+  crashes in a round flags that tester.
+- Output is in `playtest/`: `board.jsonl`, `bugs.json`, `rounds.json`,
+  `REPORT.md` and `board.html` (the board without a server). Each tester saves
+  into its own folder under `playtest/runs/`, never into your save.
+- What each one likes to do: `tests/playtest/testers.json`.
+- They use the real keys and clicks and are given no items, levels or health.
+  A stuck tester may be moved a few metres (counted in the report). Physics
+  runs at 30 steps a second to go faster, and the clock waits for the ground to
+  load. They are scripts, not people: they find broken things, not whether the
+  game is fun.
 
 ## Layout
 ```

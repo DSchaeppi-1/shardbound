@@ -15,6 +15,12 @@ Full records: `playtest/bugs.json`; bot chat: `playtest/board.jsonl`.
    holds only five tools.
 6. E took a tame behind you over what you faced (`player.gd` `interact_target`).
 
+Found by the two-tester rounds, also fixed (2026-12-30):
+
+7. Opening the inventory logged `!is_inside_tree()` errors (`skinned_body.gd`
+   read bone positions before the model was in the scene).
+8. Every breath ability logged an empty-name error (`ability_fx.gd` `_to_cpu`).
+
 ## Unconfirmed (check before fixing)
 
 - Cannot reach The Cinder Tyrant's loot cache
