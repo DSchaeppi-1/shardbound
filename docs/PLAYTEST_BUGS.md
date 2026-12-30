@@ -26,6 +26,11 @@ Found by the two-tester rounds, also fixed (2026-12-30):
 10. "Lambda capture was freed" engine error: delayed effects now hold weak
     references. It had no backtrace, so the exact source is not proven.
 
+11. The character could be pinned for good between a tree trunk and a steep
+    bank: never "on the floor", so no jump, with fall speed climbing without
+    limit (`player.gd`, `WEDGED_AFTER`). Checked at the spot from the save:
+    jumping now gets out.
+
 ## Unconfirmed (check before fixing)
 
 - Cannot reach The Cinder Tyrant's loot cache

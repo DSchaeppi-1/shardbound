@@ -41,6 +41,8 @@ var in_undercroft := false
 var in_room := false              # behind a town door (interiors.gd); also counts as underground
 var in_fluid := ""                  # "", "water" or "lava" (data/water.json)
 const WADE_SPEED := 0.55
+const WEDGED_AFTER := 0.3      # s without falling while airborne
+var _wedged_t := 0.0
 
 var _yaw := 0.0
 var _pitch := -0.25
@@ -330,7 +332,9 @@ func _physics_process(dt: float) -> void:
 		velocity.y = lerpf(velocity.y, rise * 8.0, clampf(dt * 5.0, 0.0, 1.0))
 		velocity.x *= 1.35
 		velocity.z *= 1.35
-	elif is_on_floor():
+	elif is_on_floor() or _wedged_t > WEDGED_AFTER:
+		if _wedged_t > WEDGED_AFTER:
+			velocity.y = 0.0       # pinned: stop piling up fall speed
 		if _leap_up > 0.0:
 			velocity.y = _leap_up
 			_leap_up = 0.0
@@ -347,7 +351,15 @@ func _physics_process(dt: float) -> void:
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), dt * 12.0)
 	var fall_speed := -velocity.y
 	var was_floor := is_on_floor()
+	var from_y := global_position.y
 	move_and_slide()
+	# Pinned between two steep things (a tree against a bank) with nothing flat
+	# underfoot: falling on paper, going nowhere. After a moment it counts as
+	# standing, so a jump gets out.
+	if not is_on_floor() and not magic.flying and velocity.y <= 0.0 and absf(global_position.y - from_y) < 0.005:
+		_wedged_t += dt
+	else:
+		_wedged_t = 0.0
 	var ground_speed := Vector2(velocity.x, velocity.z).length()
 	_footsteps(dt, ground_speed, was_floor, fall_speed)
 	_animate_body(dt, ground_speed, was_floor, fall_speed)

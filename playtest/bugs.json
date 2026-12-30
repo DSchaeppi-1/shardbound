@@ -990,5 +990,29 @@
   "seen_at": "Day 2, 02:56",
   "verdict": "confirmed",
   "note": "Kindle no longer assigns a freed fire to a typed variable"
+ },
+ "3ee8619fc0": {
+  "title": "Player is trapped and cannot move in any direction",
+  "severity": "high",
+  "detail": "at (-171.705, 2.900635, 97.71938) while walking to (2.5, 2.0, 66.5)",
+  "goal": "talk",
+  "pos": [
+   -171.7,
+   2.9,
+   97.7
+  ],
+  "first_run": 6,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   6
+  ],
+  "times": 1,
+  "status": "fixed",
+  "last_run": 6,
+  "seen_at": "Day 2, 16:48",
+  "verdict": "confirmed",
+  "note": "Wedged between a tree and a steep bank: player.gd now counts a pinned, non-falling character as standing, so a jump gets out. Verified at the same spot from the tester's save"
  }
 }

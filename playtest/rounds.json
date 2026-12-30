@@ -614,5 +614,329 @@
     "harness": []
    }
   ]
+ },
+ {
+  "round": 6,
+  "days": 2.0,
+  "minutes": 33.6,
+  "bugs": [
+   "3ee8619fc0"
+  ],
+  "clean": false,
+  "streak": 0,
+  "testers": [
+   {
+    "name": "Rook",
+    "finished": true,
+    "hours": 48.0,
+    "crashes": 0,
+    "flagged": false,
+    "summary": {
+     "born": 0,
+     "built": {
+      "campfire": 7,
+      "doorway": 2,
+      "forge": 1,
+      "foundation": 5,
+      "pillar": 2,
+      "wall": 1,
+      "ward_stone": 1
+     },
+     "deaths": 21,
+     "districts": [
+      "The Tenth Plaza",
+      "The Greenwood",
+      "The Long Grass",
+      "The Sinking Fen",
+      "Stormroot Assembly",
+      "The Thousand Isles",
+      "The Spine Ranges",
+      "Veilmind Syndicate"
+     ],
+     "engrams": [
+      "Gust",
+      "Glowmote",
+      "Wooden Club",
+      "Hide Boots",
+      "Rime Touch",
+      "Hide Leggings",
+      "Mana Draught",
+      "Hide Gloves",
+      "Mend",
+      "Thorn Spear"
+     ],
+     "gained": {
+      "aether_shard": 5,
+      "berries": 126,
+      "ember_scale": 2,
+      "feather": 4,
+      "fiber": 114,
+      "fiber_chest": 1,
+      "fiber_feet": 1,
+      "fiber_hands": 1,
+      "fiber_head": 1,
+      "fiber_legs": 1,
+      "flint": 74,
+      "glowdust": 2,
+      "hide": 2,
+      "mana_draught": 4,
+      "metal_ore": 39,
+      "mushroom": 16,
+      "raw_meat": 8,
+      "spores": 16,
+      "stone": 127,
+      "stone_hatchet": 1,
+      "stone_pick": 2,
+      "storm_crystal": 1,
+      "thatch": 195,
+      "torch": 1,
+      "wood": 905,
+      "wooden_club": 2
+     },
+     "game_hours": 48.0,
+     "gear": [
+      "Fiber Trousers",
+      "Stone Pick",
+      "Stone Hatchet",
+      "Fiber Shirt",
+      "Fiber Sandals",
+      "Fiber Headband",
+      "Fiber Wraps",
+      "Torch",
+      "Wooden Club"
+     ],
+     "guardians": [],
+     "inventory": {
+      "aether_shard": 1,
+      "berries": 4,
+      "ember_scale": 2,
+      "feather": 4,
+      "fiber": 14,
+      "fiber_chest": 1,
+      "fiber_feet": 1,
+      "fiber_hands": 1,
+      "fiber_head": 1,
+      "fiber_legs": 1,
+      "flint": 73,
+      "glowdust": 2,
+      "hide": 2,
+      "mana_draught": 3,
+      "raw_meat": 6,
+      "spores": 16,
+      "stone": 40,
+      "stone_hatchet": 1,
+      "stone_pick": 2,
+      "storm_crystal": 1,
+      "thatch": 58,
+      "torch": 1,
+      "wood": 50,
+      "wooden_club": 2
+     },
+     "killed": {
+      "bloomshroom": 4,
+      "cinderling": 1,
+      "halfmask_fox": 1,
+      "thunder_strider": 1
+     },
+     "level": 4,
+     "notes_read": 0,
+     "npc_conversations": 18,
+     "npc_names": [
+      "Maeve Farrow",
+      "Fergus Blythe",
+      "Tansy Farrow",
+      "Conall Blythe",
+      "Corin Sallow",
+      "Storm-Singer Aru",
+      "Ailsa Sallow",
+      "Bertil Dace",
+      "Skerry Blythe",
+      "Hettie Farrow",
+      "Joss Farrow"
+     ],
+     "npcs": 11,
+     "quests_active": 4,
+     "quests_done": [
+      "Hands in the Dirt",
+      "Roof Over Your Head",
+      "A Promise Against Harm"
+     ],
+     "side_quests_active": [],
+     "side_quests_done": [],
+     "tamed_total": {
+      "scarline_boar": 1
+     },
+     "tames": [
+      "Scarline Boar lv 9"
+     ],
+     "time": "Day 3, 00:00",
+     "waystones": 8
+    },
+    "nudges": 41,
+    "harness": [
+     "Invalid access to property or key 'global_position' on a base object of type 'previously freed'. (res://tests/playtest/tester.gd:763)"
+    ]
+   },
+   {
+    "name": "Willow",
+    "finished": true,
+    "hours": 48.0,
+    "crashes": 0,
+    "flagged": false,
+    "summary": {
+     "born": 0,
+     "built": {
+      "campfire": 8,
+      "forge": 1,
+      "foundation": 4,
+      "wall": 2,
+      "ward_stone": 1
+     },
+     "deaths": 17,
+     "districts": [
+      "The Tenth Plaza",
+      "The Greenwood",
+      "The Thousand Isles",
+      "The Long Grass",
+      "Quickgene Laboratory"
+     ],
+     "engrams": [
+      "Wooden Club",
+      "Gust",
+      "Glowmote",
+      "Hide Leggings",
+      "Mend",
+      "Drowse",
+      "Kindled Staff",
+      "Mana Draught",
+      "Thorn Spear",
+      "Round Shield",
+      "Feather Step",
+      "Hide Gloves",
+      "Scorching Ray",
+      "Gathering Wind",
+      "Metal Ingot"
+     ],
+     "gained": {
+      "aether_shard": 59,
+      "berries": 103,
+      "feather": 5,
+      "fiber": 138,
+      "fiber_chest": 1,
+      "fiber_feet": 1,
+      "fiber_hands": 1,
+      "fiber_head": 1,
+      "fiber_legs": 1,
+      "flint": 349,
+      "hide": 10,
+      "kibble": 3,
+      "mana_draught": 11,
+      "metal_ingot": 1,
+      "metal_ore": 58,
+      "mushroom": 4,
+      "raw_meat": 17,
+      "spear": 1,
+      "spores": 12,
+      "stone": 426,
+      "stone_hatchet": 1,
+      "stone_pick": 1,
+      "thatch": 139,
+      "thorn": 11,
+      "torch": 1,
+      "walking_staff": 1,
+      "wood": 473,
+      "wooden_club": 2
+     },
+     "game_hours": 48.0,
+     "gear": [
+      "Stone Hatchet",
+      "Fiber Shirt",
+      "Torch",
+      "Fiber Trousers",
+      "Fiber Wraps",
+      "Fiber Sandals",
+      "Wooden Club",
+      "Stone Pick",
+      "Kindled Staff",
+      "Thorn Spear",
+      "Fiber Headband"
+     ],
+     "guardians": [],
+     "inventory": {
+      "aether_shard": 13,
+      "feather": 5,
+      "fiber": 12,
+      "fiber_chest": 1,
+      "fiber_feet": 1,
+      "fiber_hands": 1,
+      "fiber_head": 1,
+      "fiber_legs": 1,
+      "flint": 165,
+      "hide": 10,
+      "kibble": 3,
+      "mana_draught": 11,
+      "metal_ingot": 1,
+      "metal_ore": 13,
+      "raw_meat": 3,
+      "spear": 1,
+      "spores": 4,
+      "stone_hatchet": 1,
+      "stone_pick": 1,
+      "thatch": 4,
+      "thorn": 1,
+      "torch": 1,
+      "walking_staff": 1,
+      "wood": 124,
+      "wooden_club": 2
+     },
+     "killed": {
+      "bellthroat_vulture": 1,
+      "bloomshroom": 1,
+      "cogbeetle": 1,
+      "dire_lynx": 1,
+      "galeling": 1,
+      "greycoat_wolf": 2,
+      "thornback_hog": 1
+     },
+     "level": 6,
+     "notes_read": 0,
+     "npc_conversations": 15,
+     "npc_names": [
+      "Imogen Gault",
+      "Edda Venn",
+      "Philippa Dace",
+      "Fitch Gault",
+      "Verity Hythe",
+      "Hugo Gault",
+      "Osbert Pell",
+      "Maren Pell",
+      "Beryl Hythe",
+      "Dr. Ilsa Venn",
+      "Tamsin Gault"
+     ],
+     "npcs": 11,
+     "quests_active": 5,
+     "quests_done": [
+      "Hands in the Dirt",
+      "Roof Over Your Head",
+      "Drink of the Land",
+      "Memories in Stone",
+      "A Loyal Beast"
+     ],
+     "side_quests_active": [],
+     "side_quests_done": [],
+     "tamed_total": {
+      "cogbeetle": 2
+     },
+     "tames": [],
+     "time": "Day 3, 00:00",
+     "waystones": 5
+    },
+    "nudges": 44,
+    "harness": [
+     "Invalid access to property or key 'global_position' on a base object of type 'previously freed'. (res://tests/playtest/tester.gd:763)"
+    ]
+   }
+  ]
  }
 ]
