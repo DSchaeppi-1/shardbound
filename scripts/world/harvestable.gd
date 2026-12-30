@@ -37,15 +37,20 @@ func harvest(damage: float, tool_id: String, extra_mult: float = 1.0) -> Diction
 	FX.play("hit", global_position + Vector3.UP, 0.6)
 	_feedback()
 	if hp <= 0.0:
-		if streamer:
-			streamer.harvested[scatter_id] = Time.get_unix_time_from_system()
-		visuals_hidden = true
-		for ref in visual_refs:
-			var mm: MultiMesh = ref[0]
-			if is_instance_valid(mm):
-				mm.set_instance_transform(ref[1], Transform3D(Basis().scaled(Vector3.ZERO), Vector3.ZERO))
-		queue_free()
+		wither()
 	return got
+
+
+## Used up (or eaten): gone until it grows back.
+func wither() -> void:
+	if streamer:
+		streamer.harvested[scatter_id] = Time.get_unix_time_from_system()
+	visuals_hidden = true
+	for ref in visual_refs:
+		var mm: MultiMesh = ref[0]
+		if is_instance_valid(mm):
+			mm.set_instance_transform(ref[1], Transform3D(Basis().scaled(Vector3.ZERO), Vector3.ZERO))
+	queue_free()
 
 
 var shakes := 0                     # tests

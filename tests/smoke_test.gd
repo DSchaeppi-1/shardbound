@@ -42,6 +42,10 @@ func run(m: Node) -> void:
 	if "--gear" in OS.get_cmdline_user_args():
 		await _finish()
 		return
+	if "--late" in OS.get_cmdline_user_args():
+		await _late(p)
+		await _finish()
+		return
 	var gm: Material = main.streamer._ground_mat
 	check(gm is ShaderMaterial and (gm as ShaderMaterial).get_shader_parameter("rock_albedo") is Texture2D,
 		"terrain uses textured splat material (Poly Haven CC0)")
@@ -1008,6 +1012,8 @@ func run(m: Node) -> void:
 	amb_l.set_biome("jungle")
 	main.time_of_day = 0.0   # midnight
 	await frames(2)
+	await get_tree().process_frame      # physics ticks can pass in a burst; ambient life moves with drawn frames
+	await get_tree().process_frame
 	check(amb_l.strength("fireflies") > 0.8 and amb_l.sets["fireflies"].emitting and not amb_l.sets["embers"].emitting, "fireflies glow on jungle nights")
 	main.time_of_day = 0.5   # noon
 	await frames(2)
@@ -2576,7 +2582,7 @@ func run(m: Node) -> void:
 	tg._attack_or_chase(5.0)
 	var tg_wound: bool = tg.windups == 1 and tg._windup_end > 0 and is_equal_approx(GameState.health, tg_hp) and FX.glints >= 1
 	p.global_position += Vector3(-12, 0, 0)          # step out of reach during the tell
-	while Time.get_ticks_msec() < tg._windup_end + 20:   # wall-clock: frame deltas can lag real time
+	while Creature.game_msec() < tg._windup_end + 20:
 		await get_tree().process_frame
 	tg._attack_or_chase(5.0)
 	var tg_missed: bool = tg.whiffs == 1 and is_equal_approx(GameState.health, tg_hp)
@@ -2881,6 +2887,14 @@ func run(m: Node) -> void:
 	GameState.reset_state()
 	check(GameState.inventory.is_empty() and GameState.level == 1 and GameState.tames.is_empty(), "quit to title resets the run state (was level %d)" % menu_lvl)
 
+	if not "--early" in OS.get_cmdline_user_args():
+		await _late(p)
+	await _finish()
+
+
+## The last part (also run alone with --gear), then the verdict.
+## The parts that stand on their own legs; --late runs only these, --early all but these.
+func _late(p: Player) -> void:
 	await _m23(p)
 	await _m24_bandits(p)
 	await _m24_travel(p)
@@ -2888,14 +2902,13 @@ func run(m: Node) -> void:
 	await _m23_orders(p)
 	await _m27_vfx(p)
 	_m15_bridges()
-	await _finish()
 
 
-## The last part (also run alone with --gear), then the verdict.
 func _finish() -> void:
-	var gt := preload("res://tests/gear_magic_test.gd").new()
-	add_child(gt)
-	await gt.run(self)
+	if not "--core" in OS.get_cmdline_user_args():      # --core + --gear side by side are the whole of it, sooner
+		var gt := preload("res://tests/gear_magic_test.gd").new()
+		add_child(gt)
+		await gt.run(self)
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
 		print("FAILED: ", f)
@@ -3883,7 +3896,7 @@ func _m24_bandits(p: Node3D) -> void:
 	p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 1.0
 	archer._attack_or_chase(5.0)
 	var aimed: bool = archer._aim_end > 0
-	while Time.get_ticks_msec() < archer._aim_end + 20:
+	while Creature.game_msec() < archer._aim_end + 20:
 		await get_tree().process_frame
 	archer._physics_process(1.0 / 60.0)
 	check(aimed and archer.bolts_shot == 1, "archers take aim (a tell) and loose a bolt")

@@ -28,6 +28,8 @@ var _pending: Dictionary = {}          # Vector2i -> task id
 var _results: Dictionary = {}          # Vector2i -> PackedFloat32Array
 var _ground_prep: Dictionary = {}      # Vector2i -> [mesh arrays, collision heights] (worker-built)
 var _mutex := Mutex.new()
+var forage = preload("res://scripts/world/forage.gd").new(self)
+var _forage_t := 0.0
 var harvested: Dictionary = {}         # scatter id -> unix time harvested
 
 var _ground_mat: Material
@@ -56,6 +58,7 @@ func _ready() -> void:
 		_ground_mat = _make_fallback_material()
 	_build_shared_meshes()
 	GroundPlants.warm()        # CC0 plant glTFs, loaded once
+	forage.prepare()
 	_scanned_boulders()
 	# Warm-up: decode the building / roof textures now instead of on the first city chunk.
 	for base in [PROPS_TEX + "plastered_wall_04", PROPS_TEX + "roof_tiles_14"]:
@@ -116,6 +119,10 @@ var last_usec := 0      # cost of the last frame's update (bench)
 func _process(_dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	_process_inner(_dt)
+	_forage_t += _dt
+	if _forage_t > 1.0:
+		_forage_t = 0.0
+		forage.tick()
 	last_usec = Time.get_ticks_usec() - t0
 
 
@@ -745,6 +752,7 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 		_light_shafts(root, ox, oz, rng)
 	props_placed += DistrictProps.build(root, key, rng, g, blocked, self)   # M19 guild dressing
 	GroundPlants.build(root, key, rng, biome, blocked, self, h)              # CC0 fern / reed / flower beds
+	forage.plant(root, key, h, g, blocked)        # what can be picked, cooked and grazed (data/foods.json)
 	_flush_batch(root, batch)
 
 
@@ -1046,6 +1054,8 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 		cs.position.y = 0.5
 	body.add_child(cs)
 	root.add_child(body)
+	if kind in ["berry_bush", "narco_bush", "mushroom"]:
+		forage.add_bush(key, body, p)
 
 
 var _arch: RefCounted = null

@@ -224,7 +224,7 @@ func _physics_process(dt: float) -> void:
 		if _yield_t <= 0.0:
 			_get_up()
 		return
-	if _aim_end > 0 and Time.get_ticks_msec() >= _aim_end:
+	if _aim_end > 0 and game_msec() >= _aim_end:
 		_aim_end = 0
 		_swung = false
 		_loose_bolt()
@@ -282,7 +282,7 @@ func _attack_or_chase(spd: float) -> Vector3:
 	if d <= float(rg.get("range", 24.0)):
 		if _shot_cd <= 0.0:
 			_aim_at = target.global_position
-			_aim_end = Time.get_ticks_msec() + int(float(rg.get("windup", 0.9)) * 1000.0)
+			_aim_end = game_msec() + int(float(rg.get("windup", 0.9)) * 1000.0)
 			_shot_cd = float(rg.get("cd", 2.6))
 			FX.glint(global_position + Vector3.UP * 1.6, Color(1.0, 0.8, 0.5), 0.8)
 		return Vector3.ZERO
@@ -329,10 +329,12 @@ func _time_swing() -> void:
 			_swung = false
 			human.stop_swing()
 		return
-	var left := (end - Time.get_ticks_msec()) / 1000.0
+	var left := (end - game_msec()) / 1000.0
 	if not _swung and left <= maxf(human.moves.next_hit(), 0.16):
 		_swung = true
 		human.swing_to_land(maxf(left, 0.05))
+	elif _swung:                       # uneven frames: stay in step with the blow
+		human.moves.keep_time(left)
 
 
 func _die(attacker: Node) -> void:

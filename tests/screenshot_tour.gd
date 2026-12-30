@@ -525,6 +525,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	await _people(p, only.split(","), out_dir)
 	await _company(p, only.split(","), out_dir)
 	await _arms(p, only.split(","), out_dir)
+	await _food(p, only.split(","), out_dir)
 	# M20 panels: bestiary page and crafting cards.
 	if only.split(",").has("bestiary"):
 		for sid in GameData.species:
@@ -2329,6 +2330,85 @@ func _company(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	for b: Creature in band:
 		GameState.tames.erase(b)
 		b.queue_free()
+
+
+## Plants where they grow, the cook's page and what you ate.
+func _food(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("food"):
+		return
+	GameState.level = 26
+	main.time_of_day = 10.5
+	var S: Node = main.streamer
+	var K: GDScript = GameState.Kitchen
+	RenderingServer.render_loop_enabled = false
+	var cam := Camera3D.new()
+	cam.fov = 50.0
+	add_child(cam)
+	for stop: Array in [["meadow", "plains", 1], ["lakes", "lakes", 2], ["fen", "fen", 3], ["heights", "", 4], ["edge", "", 5]]:
+		var best := Vector3.INF
+		var most := -1.0
+		var tried := 0
+		for n in 700:
+			if tried >= 9:
+				break
+			var c := Vector3.RIGHT.rotated(Vector3.UP, n * 2.399) * (300.0 + n * 7.4)
+			var g: Dictionary = GameData.guild_at(c.x, c.z)
+			var y := GameData.height(c.x, c.z)
+			if not g.get("wild", false) or S.forage.tier_at(c.x, c.z, y) != stop[2] or (stop[1] != "" and S.forage.country(g) != stop[1]) or (stop[0] == "heights" and y < 62.0):
+				continue
+			tried += 1
+			S.ensure_loaded(c)
+			for q: RefCounted in S.forage.near(c, 50.0):
+				if q.node == null:
+					var trees: int = get_tree().get_nodes_in_group("harvestable").filter(func(h: Node3D) -> bool: return h.global_position.distance_to(q.pos) < 7.0).size()
+					var v: float = S.forage.near(q.pos, 5.0).size() + int(K.plants()[q.id]["tier"]) * 3.0 - trees * 2.0
+					if v > most:
+						most = v
+						best = q.pos
+		if best == Vector3.INF:
+			print("no place for ", stop[0])
+			continue
+		p.global_position = best + Vector3(7, 1.0, 7)
+		p.velocity = Vector3.ZERO
+		main.hud.visible = false
+		var from := best + Vector3(2.6, 0, 2.9)
+		from.y = maxf(GameData.height(from.x, from.z), best.y) + 1.5
+		cam.global_position = from
+		cam.look_at(best + Vector3.UP * 0.25)
+		cam.make_current()
+		if stop[0] == "meadow":
+			var pot: Node3D = preload("res://scripts/player/build_piece.gd").new()
+			pot.init("cook_pot", "wood", Vector2i.ZERO, 0, "cook_pot")
+			main.add_child(pot)
+			pot.global_position = best + Vector3(-1.2, 0, 1.0)
+			pot.global_position.y = GameData.height(pot.global_position.x, pot.global_position.z)
+		for f in 60:
+			await get_tree().process_frame
+		var names: Array = S.forage.near(best, 6.0).map(func(x: RefCounted) -> String: return S.forage.name_of(x))
+		print("food_", stop[0], " ", names)
+		RenderingServer.render_loop_enabled = true
+		await _snap(out_dir, "food_" + str(stop[0]))
+		RenderingServer.render_loop_enabled = false
+	cam.queue_free()
+	p.camera.make_current()
+	main.hud.visible = true
+	for id: String in K.plants():
+		if int(K.plants()[id]["tier"]) <= 3 or id in ["saffron", "frostcap"]:
+			GameState.add_item(id, 6, true)
+	for id: String in ["prime_meat", "raw_meat", "nectar", "mushroom", "berries"]:
+		GameState.add_item(id, 6, true)
+	for id: String in ["sage_tea", "frostcap_soup", "nut_mix"]:
+		GameState.add_item(id, 1, true)
+		GameState.eat(id)
+	RenderingServer.render_loop_enabled = true
+	var menu: Control = main.hud.menu
+	menu.branch = "food"
+	for id: String in ["saffron_rice", "phoenix_stew"]:
+		menu.picked["craft"] = id
+		menu.open("craft")
+		await _snap(out_dir, "food_page_" + id)
+	menu.close()
+	menu.branch = "all"
 
 
 ## The walker with weapons in hand, by the game's own controls: standing, running, striking.

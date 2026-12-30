@@ -389,6 +389,15 @@ func until_hit() -> float:
 	return maxf(0.0, (float(_sw["hit"]) - _u) * _dur) if swing_id != "" else 0.0
 
 
+## The blow of the swing under way lands in `left` seconds, whatever the frames
+## did in between. Never backwards, and never by more than a hand's breadth.
+func keep_time(left: float) -> void:
+	if swing_id == "" or _u >= float(_sw["hit"]):
+		return
+	var due := float(_sw["hit"]) - maxf(left, 0.0) / maxf(_dur, 0.05)
+	_u = clampf(due, _u, _u + 0.12)
+
+
 ## Seconds from the start of the next swing to its landing, at an easy pace.
 func next_hit() -> float:
 	var s := set_of(fam, mirrored) if fam != "" else {}

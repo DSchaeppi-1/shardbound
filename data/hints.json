@@ -14,6 +14,7 @@
     "smithing":        "The more you make, the better it turns out. Your four crafting skills are at the top of the Crafting page (C).",
     "coins":           "Tallies! Every town has seven shops: talk to the keeper (E) and choose Trade.",
     "magic":           "You know a few cantrips already. 7 8 9 0 cast them; hold T for the wheel, right mouse button casts what it points at.",
+    "forage":          "Something edible grows here. Press E to pick it. Hold everything that goes into a dish once and you will know how to cook it (C).",
     "build_mode":      "Building: [ ] pick a piece, R rotates, T changes the material, left click places."
   }
 }

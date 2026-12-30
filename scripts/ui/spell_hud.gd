@@ -133,6 +133,15 @@ func _process(dt: float) -> void:
 	for v: Array in [["slow_time", m.slow_time_t], ["veil", m.veil_t], ["featherfall", m.feather_t], ["rejuvenate", m.regen_t], ["fly", 1.0 if m.flying else 0.0], ["quicken", float(GameState.buffs.get("haste", {}).get("t", 0.0))]]:
 		if float(v[1]) > 0.0:
 			shown.append(v)
+	for c: String in GameState.meals:                 # what you ate
+		var ml: Dictionary = GameState.meals[c]
+		var left := maxf(float(ml["t"]), float((ml["over"].values() + [[0, 0]])[0][1]))
+		var dish := TextureRect.new()
+		dish.texture = Icons.icon(ml["id"])
+		dish.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		dish.custom_minimum_size = Vector2(22, 22)
+		lasting.add_child(dish)
+		lasting.add_child(hud._label("%d:%02d" % [int(left) / 60, int(left) % 60], 12, Color(0.8, 0.95, 0.7)))
 	for v: Array in shown:
 		var pic := TextureRect.new()
 		pic.texture = Icons.glyph(v[0])

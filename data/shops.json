@@ -142,10 +142,17 @@
    ],
    "some": "arcane",
    "count": 5,
-   "purse": 380
+   "purse": 380,
+   "fresh": [
+    [
+     "spice",
+     2,
+     4
+    ]
+   ]
   },
   "cook": {
-   "title": "Food",
+   "title": "Food and spices",
    "buys": [
     "food",
     "berries",
@@ -183,7 +190,19 @@
    ],
    "some": "",
    "count": 0,
-   "purse": 180
+   "purse": 180,
+   "fresh": [
+    [
+     "spice",
+     9,
+     12
+    ],
+    [
+     "dish",
+     3,
+     3
+    ]
+   ]
   },
   "inn": {
    "title": "Board and lodging",
@@ -208,7 +227,14 @@
    "some": "",
    "count": 0,
    "purse": 160,
-   "bed": 14
+   "bed": 14,
+   "fresh": [
+    [
+     "dish",
+     4,
+     3
+    ]
+   ]
   },
   "cards": {
    "title": "Cards and curiosities",
