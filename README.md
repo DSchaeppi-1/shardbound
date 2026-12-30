@@ -9,6 +9,7 @@ volcanic badlands.
 * **Side quests:** 101 residents ask a favour of their own once they trust you (a pale blue `!`): carry a letter, sit up with somebody, choose. People talk about it afterward.
 * **Gear and engrams:** 20 armor sets (ten of them made for a guild), 11 kinds of weapon and tool in five materials, a weapon and a charm or shield for every guild, arrows and bolts, all shown on your character. Every level gives engram points to spend on recipes and spells.
 * **Crafting skills:** Weaponsmith, Armorer, Toolwright and Enchanter grow with use. Every piece you make is rolled: a quality, and a modifier on each of its numbers from a range your skill sets. Fine pieces carry bonuses of their own. Take apart what you don't want.
+* **Food from the wild:** 51 plants to pick and 58 dishes to cook from them: healing, damage, spell power, mana, stamina, armor, protection from fire, gloom and aether, feed for taming. The best dishes need what grows in the hardest country; herbivores eat the plants too ([docs/FOOD.md](docs/FOOD.md)).
 * **Weapons in motion:** 15 families of movements, 34 swings. A sword cuts, a dagger stabs, a hammer is brought down with both hands; all of it in one data file, with a studio to tune it ([docs/WEAPON_MOVES.md](docs/WEAPON_MOVES.md)).
 * **Money and shops:** 71 shops in the ten towns, each with its keeper, a shelf that changes daily and a purse that empties. Inns let you sleep till morning.
 * **Sworn blades:** a beaten bandit may give up and change sides for pay, or for good under *Subdue*.
@@ -100,7 +101,7 @@ Quick test of gear, crafting, shops and magic only: `godot --headless --path . -
 
 ## Taming & breeding
 1. Hit a creature with fists, a **Wooden Club** or **Tranq Crossbow** (torpor) — or Seren's *Slumber Wave* — until it is unconscious.
-2. Press **E** to feed it. Favourite food ×2, **Guild Kibble** ×3. Narcoberries keep it asleep.
+2. Press **E** to feed it. Favourite food ×2 (for plant-eaters a plant of the wild, see [docs/FOOD.md](docs/FOOD.md)), cooked mash ×2 to ×3.5, **Guild Kibble** ×3. Narcoberries keep it asleep.
 3. Tamed: G follow/stay, E to ride (rideable species).
 4. Breeding: a male + female of the same species, **H** on both, keep them within 12 m. Babies inherit each stat from either parent (55% chance of the better one) with a **7.3% mutation** chance (+2 points, colour shift).
 
