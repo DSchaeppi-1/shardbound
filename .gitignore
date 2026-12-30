@@ -9,3 +9,6 @@ assets/terrain/heightmap.exr.import
 addons/dialogue_manager/
 addons/phantom_camera/
 addons/limboai/
+
+# Screenshots are generated locally and kept on Hugging Face (see docs/SCREENSHOTS.md), not in git.
+docs/screenshots/

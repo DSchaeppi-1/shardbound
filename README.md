@@ -21,11 +21,11 @@ volcanic badlands.
 
 | | |
 |---|---|
-| ![title](docs/screenshots/title.png) | ![plaza](docs/screenshots/plaza.png) |
-| ![jungle](docs/screenshots/jungle_thornwild.png) | ![river](docs/screenshots/river.png) |
-| ![city](docs/screenshots/city_quickgene.png) | ![night](docs/screenshots/city_night.png) |
-| ![ley spring](docs/screenshots/ley_spring.png) | ![vent](docs/screenshots/vent.png) |
-| ![citizens and ward](docs/screenshots/citizens.png) | ![creatures](docs/screenshots/creature_closeup.png) |
+| ![title](docs/showcase/title.jpg) | ![plaza](docs/showcase/plaza.jpg) |
+| ![jungle](docs/showcase/jungle_thornwild.jpg) | ![river](docs/showcase/river.jpg) |
+| ![city](docs/showcase/city_quickgene.jpg) | ![night](docs/showcase/city_night.jpg) |
+| ![ley spring](docs/showcase/ley_spring.jpg) | ![vent](docs/showcase/vent.jpg) |
+| ![citizens and ward](docs/showcase/citizens.jpg) | ![creatures](docs/showcase/creature_closeup.jpg) |
 
 ### What's new (session 38: the bestiary)
 - **83 creatures** (was 33), each designed in `docs/BESTIARY.md`: guild beasts, roaming Wilds (wolves, bears, elk, goblin-like Snatchkin, trolls, a heath drake), and the Glassfallen that walk at night (the Faded, Hollow Walkers, glass hounds, shard golems)
@@ -50,16 +50,16 @@ volcanic badlands.
 
 | | |
 |---|---|
-| ![inventory](docs/screenshots/inventory.png) | ![spellbook](docs/screenshots/spellbook.png) |
-| ![crafting](docs/screenshots/crafting.png) | ![a weaponsmith's shop](docs/screenshots/shop.png) |
-| ![weapons in hand: standing, running, striking](docs/screenshots/weapons_in_hand.png) | |
-| ![armor of the tiers and guilds](docs/screenshots/armor_sets.png) | ![sworn blades, a partner and the classic model](docs/screenshots/company.png) |
-| ![townsfolk](docs/screenshots/people.png) | ![high magic](docs/screenshots/falling_star.png) |
-| ![skins](docs/screenshots/skins.png) | ![new creatures](docs/screenshots/roster.png) |
-| ![guild outfits](docs/screenshots/outfits.png) | ![guild spells](docs/screenshots/spells.png) |
-| ![photo mode](docs/screenshots/photo.png) | ![fur](docs/screenshots/fur.png) |
-| ![world map](docs/screenshots/world_map.png) | ![moon](docs/screenshots/moon.png) |
-| ![grazing and sleeping](docs/screenshots/idle_life.png) | ![build mode](docs/screenshots/build_ghost.png) |
+| ![inventory](docs/showcase/inventory.jpg) | ![spellbook](docs/showcase/spellbook.jpg) |
+| ![crafting](docs/showcase/crafting.jpg) | ![a weaponsmith's shop](docs/showcase/shop.jpg) |
+| ![weapons in hand: standing, running, striking](docs/showcase/weapons_in_hand.jpg) | |
+| ![armor of the tiers and guilds](docs/showcase/armor_sets.jpg) | ![sworn blades, a partner and the classic model](docs/showcase/company.jpg) |
+| ![townsfolk](docs/showcase/people.jpg) | ![high magic](docs/showcase/falling_star.jpg) |
+| ![skins](docs/showcase/skins.jpg) | ![new creatures](docs/showcase/roster.jpg) |
+| ![guild outfits](docs/showcase/outfits.jpg) | ![guild spells](docs/showcase/spells.jpg) |
+| ![photo mode](docs/showcase/photo.jpg) | ![fur](docs/showcase/fur.jpg) |
+| ![world map](docs/showcase/world_map.jpg) | ![moon](docs/showcase/moon.jpg) |
+| ![grazing and sleeping](docs/showcase/idle_life.jpg) | ![build mode](docs/showcase/build_ghost.jpg) |
 
 *Everything is procedural geometry + CC0 textures (Poly Haven), with item and spell icons from game-icons.net (CC BY 3.0, see [assets/CREDITS.md](assets/CREDITS.md)); screenshots are the Forward+ renderer.* Before / after the S29 graphics pass: [docs/screenshots/s29_before_after.jpg](docs/screenshots/s29_before_after.jpg)
 
