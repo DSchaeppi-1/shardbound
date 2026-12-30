@@ -2908,6 +2908,7 @@ func _late(p: Player) -> void:
 	await _m26_creator(p)
 	await _m23_orders(p)
 	await _m27_vfx(p)
+	await _m27_bespoke(p)
 	_m15_bridges()
 
 
@@ -4293,3 +4294,59 @@ func _m27_vfx(p: Node3D) -> void:
 	GameState.equipped = was_eq
 	GameState.remove_item("iron_sword", 1)
 	p._show_gear()
+
+
+## M27 bespoke spell touches: each of the big spells carries its own effect.
+func _m27_bespoke(p: Node3D) -> void:
+	var m: Node = p.magic
+	var parts := func(n: Node) -> int: return n.find_children("*", "CPUParticles3D", true, false).size() if is_instance_valid(n) else 0
+	m._great_wave("great_wave")
+	var wave: Node3D = m.zones[-1]["node"]
+	check(parts.call(wave) >= 3, "Great Wave throws spray off its crest and mist behind it (%d emitters)" % parts.call(wave))
+	m._tempest("tempest")
+	var storm: Node3D = m.zones[-1]["node"]
+	var funnel: int = storm.find_children("*", "MeshInstance3D", true, false).filter(func(x): return (x as MeshInstance3D).mesh == preload("res://scripts/fx/vfx.gd").mesh("funnel")).size()
+	check(funnel == 2 and parts.call(storm) >= 3, "Tempest twists a funnel down out of its cloud, with rain and whirling dust (%d shells, %d emitters)" % [funnel, parts.call(storm)])
+	var n0: int = preload("res://scripts/fx/vfx.gd").spawned
+	m._worldshake("worldshake")
+	check(preload("res://scripts/fx/vfx.gd").spawned > n0, "Worldshake splits the ground with glowing cracks")
+	for z in m.zones.duplicate():
+		if z["kind"] in ["wave", "storm", "quake"]:
+			z["t"] = 0.0
+	var look: Vector3 = p._forward()
+	look.y = 0.0
+	var spot: Vector3 = p.global_position + look.normalized() * 8.0
+	var foe := _make_tame("hook_goat", true, spot)
+	foe.tamed = false
+	GameState.tames.erase(foe)
+	await get_tree().physics_frame
+	var aim_at: Vector3 = foe.global_position + Vector3.UP * 0.6
+	var cam_was: Transform3D = p.camera.transform
+	p.camera.look_at(aim_at)                     # straight at it: the spell takes what you look at
+	m.channel = {}
+	m._join("drain_life")
+	var fx = m.channel.get("fx")
+	p.camera.transform = cam_was                 # and give the camera back as it was
+	check(fx is Node3D and is_instance_valid(fx), "Drain Life holds one live tether between you and its victim")
+	m.channel = {}
+	var t0 := Time.get_ticks_msec()
+	while is_instance_valid(fx) and Time.get_ticks_msec() - t0 < 2000:
+		await get_tree().process_frame
+	check(not is_instance_valid(fx), "the tether lets go when the channel ends")
+	foe.queue_free()
+	m._slow_time("slow_time")
+	var clock: bool = p.find_children("*", "MeshInstance3D", true, false).any(func(x): return (x as MeshInstance3D).material_override is ShaderMaterial and ((x as MeshInstance3D).material_override as ShaderMaterial).shader == preload("res://assets/shaders/rune_circle.gdshader"))
+	check(clock, "Slow Time turns a clock of runes under the walker")
+	m._time_back()
+	m._fly("fly")
+	var w: Node3D = m._wings
+	check(w != null and w.find_children("*", "MeshInstance3D", true, false).size() >= 12, "Fly spreads wings of light")
+	m.land()
+	t0 = Time.get_ticks_msec()
+	while is_instance_valid(w) and Time.get_ticks_msec() - t0 < 2000:
+		await get_tree().process_frame
+	check(not is_instance_valid(w) and not m.flying, "the wings fold away on landing")
+	p.velocity = Vector3.ZERO
+	for z in m.zones.duplicate():               # nothing of these spells lingers for later tests
+		z["t"] = 0.0
+	await get_tree().process_frame

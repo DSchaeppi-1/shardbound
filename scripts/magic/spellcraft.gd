@@ -10,6 +10,7 @@ extends Node
 const Mining := preload("res://scripts/world/mining.gd")
 const MFX := preload("res://scripts/magic/magic_fx.gd")
 const AFX := preload("res://scripts/fx/ability_fx.gd")
+const VFX := preload("res://scripts/fx/vfx.gd")
 const RANKS := [0, 10, 40, 120, 300]                  # casts for each rank of mastery
 const RANK_NAMES := ["Novice", "Adept", "Skilled", "Expert", "Master"]
 const LAND := {"ember": "ember", "root": "verdance", "gloom": "gloom", "aether": "aether", "storm": "aether", "tide": "verdance"}
@@ -22,6 +23,7 @@ var casting: Dictionary = {}       # {id, t, total}
 var cds: Dictionary = {}
 var ready_i := 0                   # which of the belt the right button casts
 var flying := false
+var _wings: Node3D = null              # Fly: the wings of light (VFX.wings)
 var feather_t := 0.0
 var slow_time_t := 0.0
 var regen_t := 0.0
@@ -512,6 +514,7 @@ func _great_wave(id: String) -> void:
 	get_tree().current_scene.add_child(o)
 	o.look_at_from_position(ground(p.global_position + dir * 3.0), ground(p.global_position + dir * 3.0) + dir)
 	MFX.part(o, MFX.wave(18.0, 3.8), MFX.wave_material())
+	VFX.wave_crest(o, 18.0, 3.8)
 	zones.append({"kind": "wave", "node": o, "id": id, "t": 2.6, "dir": dir, "hit": {}, "tick": 0.0})
 	Sound.play("amb_rain", p.global_position, 0.6, 6.0)
 
@@ -587,10 +590,18 @@ func _fly(id: String) -> void:
 	p.velocity.y = 11.0
 	FX.spell_ring(p.global_position, color(id), 3.0, 0.5)
 	AFX.burst(p.global_position, "dust", 1.5, Color(0.9, 0.9, 1.0))
+	if _wings == null or not is_instance_valid(_wings):
+		_wings = VFX.wings(p.model if p.get("model") else p, color(id))
 	Events.say("You are off the ground. Jump rises, Ctrl sinks, the same spell lands you.")
 
 
 func land() -> void:
+	if _wings and is_instance_valid(_wings):
+		var w := _wings
+		_wings = null
+		var tw := w.create_tween()
+		tw.tween_property(w, "scale", Vector3.ONE * 0.05, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		tw.tween_callback(w.queue_free)
 	if flying:
 		flying = false
 		feather_t = maxf(feather_t, 8.0)
@@ -609,6 +620,7 @@ func _tempest(id: String) -> void:
 		var r := 1.2 + 5.2 * sqrt(i / 16.0)
 		MFX.part(o, MFX.ball(randf_range(1.4, 2.4)), cloud, Vector3(cos(a) * r, 11.0 + randf_range(-0.6, 0.8), sin(a) * r)).scale.y = 0.55
 	MFX.light(o, color(id), 22.0, 2.5).position.y = 8.0
+	VFX.tempest(o, color(id), float(def(id)["time"]))
 	zones.append({"kind": "storm", "node": o, "id": id, "t": float(def(id)["time"]), "tick": 0.3})
 	Sound.play("amb_rain", at, 1.0, 5.0)
 
@@ -723,6 +735,7 @@ func _stone_wall(id: String) -> void:
 
 
 func _worldshake(id: String) -> void:
+	VFX.cracks(p.global_position, color(id), float(def(id)["radius"]), 2.8)
 	zones.append({"kind": "quake", "node": null, "at": p.global_position, "id": id, "t": 2.8, "tick": 0.0})
 
 
@@ -829,7 +842,8 @@ func _recall(id: String) -> void:
 func _slow_time(id: String) -> void:
 	slow_time_t = float(def(id)["time"])
 	Creature.time_rate = float(def(id)["rate"])
-	FX.spell_ring(p.global_position + Vector3.UP * 0.3, color(id), 26.0, 0.9)
+	FX.spell_fx += 1
+	VFX.time_ripple(p, color(id), slow_time_t)
 	Sound.play("heartbeat", p.global_position, 0.6, 6.0)
 	if _tint == null:
 		var cl := CanvasLayer.new()
@@ -907,6 +921,10 @@ func _join(id: String) -> void:
 		_nobody()
 		return
 	channel = {"id": id, "c": c, "t": float(def(id)["time"]), "tick": 0.0}
+	var mine := channel
+	var from: Node3D = c if id == "drain_life" else p
+	var to: Node3D = p if id == "drain_life" else c
+	channel["fx"] = VFX.tether(from, to, color(id), float(def(id)["time"]) + 0.2, func() -> bool: return is_same(channel, mine))
 	Sound.play("heartbeat", c.global_position, 0.8, 4.0)
 
 
@@ -923,7 +941,10 @@ func _tick_channel(dt: float) -> void:
 	channel["tick"] = float(channel["tick"]) - dt
 	if float(channel["tick"]) <= 0.0:
 		channel["tick"] = 0.5
-		AFX.tether(c if id == "drain_life" else p, p if id == "drain_life" else c, color(id), 0.55)
+		if not channel.has("fx"):
+			AFX.tether(c if id == "drain_life" else p, p if id == "drain_life" else c, color(id), 0.55)
+		else:
+			VFX.spray(c.global_position + Vector3.UP * 1.0, color(id), 8, 2.0, 0.22, 0.4)
 		c.slow_t = maxf(c.slow_t, 0.8)
 		if id == "drain_life":
 			var dmg := float(def(id)["damage"]) * power(id)
@@ -1082,6 +1103,8 @@ func _tick_zones(dt: float) -> void:
 				if float(z["tick"]) <= 0.0:
 					z["tick"] = 0.12
 					FX.puff(node.global_position + node.global_transform.basis.x * randf_range(-7, 7) + Vector3.UP * 0.5, Color(0.85, 0.94, 1.0, 0.8), 1.8, true)
+					if randf() < 0.4:
+						VFX.foam(node.global_position + node.global_transform.basis.z * 2.5, 16.0)
 				for c: Creature in foes(node.global_position, 9.0):
 					var rel := c.global_position - node.global_position
 					if absf(rel.dot(z["dir"])) < 2.2 and not (z["hit"] as Dictionary).has(c.get_instance_id()):
@@ -1100,6 +1123,9 @@ func _tick_zones(dt: float) -> void:
 					for i in 8:
 						var a := randf() * TAU
 						FX.debris(ground(at + Vector3(cos(a), 0, sin(a)) * randf_range(3.0, r)), "chips", 1.5, 1.0)
+					for i in 5:
+						var b := randf() * TAU
+						VFX.shard(at + Vector3(cos(b), 0, sin(b)) * randf_range(2.5, r * 0.9), randf_range(1.4, 3.2))
 					for c: Creature in foes(at, r):
 						hurt(c, float(def(id)["damage"]) * power(id))
 						if not c.is_boss():

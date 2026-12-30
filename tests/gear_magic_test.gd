@@ -474,6 +474,10 @@ func _landing() -> void:
 	GameState.level = 20
 	for c: Creature in p.magic.foes(p.global_position, 80.0):
 		c.global_position += Vector3(0, 0, 220)
+	for c in t.get_tree().get_nodes_in_group("creature"):     # tames following from earlier tests would stand in the way
+		if is_instance_valid(c) and c.get("tamed") and (c as Node3D).global_position.distance_to(p.global_position) < 80.0:
+			c.set("state", Creature.State.STAY)
+			(c as Node3D).global_position += Vector3(0, 0, -220)
 	p.magic.casting = {}
 	p._pitch = 0.0
 	p.velocity = Vector3.ZERO
@@ -630,9 +634,17 @@ func _kitchen() -> void:
 		var under: Dictionary = p.get_world_3d().direct_space_state.intersect_ray(ray)
 		return under.is_empty() or (under["normal"] as Vector3).y < 0.62)          # 52 degrees
 	t.check(up.size() >= 3 and walls.is_empty(), "in the mountains too, but never on a cliff (%d plants, %d out of reach)" % [up.size(), walls.size()])
+	for tm in GameState.tames:          # tames left following from earlier tests would jump to us and take the E
+		if is_instance_valid(tm) and tm.state == Creature.State.FOLLOW:
+			tm.state = Creature.State.STAY
 	p.global_position = got_plant.pos + Vector3(0.8, 0.6, 0)
 	p.velocity = Vector3.ZERO
 	await t.frames(2)
+	for cr in p.get_tree().get_nodes_in_group("creature"):          # and nobody else stands in reach of the E
+		if is_instance_valid(cr) and (cr as Node3D).global_position.distance_to(p.global_position) < 6.0:
+			cr.set("state", Creature.State.STAY)
+			(cr as Node3D).global_position += Vector3(0, 0, 14)
+	await t.frames(1)
 	var there: Array = S.forage.near(p.global_position, 2.4)
 	var first: RefCounted = there[0]
 	var said: String = p.interact_prompt()

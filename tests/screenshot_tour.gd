@@ -597,7 +597,14 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			"vfx_column": func(): VF.column(tgt, Color(0.61, 0.77, 1.0), 22.0, 0.8),
 			"vfx_shell": func(): VF.shell(p, Color(0.55, 1.0, 0.6), 1.1, 2.0),
 			"vfx_glyph": func(): VF.glyph(vc + Vector3(0, 1.4, -1.5), Vector3(0, 0, -1), Color(0.75, 0.5, 1.0), 1.4),
-			"vfx_lightning": func(): MF.lightning(vc + Vector3(0, 1.6, -1), tgt, Color(0.7, 0.85, 1.0))}
+			"vfx_lightning": func(): MF.lightning(vc + Vector3(0, 1.6, -1), tgt, Color(0.7, 0.85, 1.0)),
+			"vfx_wings": func(): VF.wings(p.model, Color(0.85, 0.92, 1.0)),
+			"vfx_cracks": func(): VF.cracks(tgt, Color(0.56, 0.82, 0.35), 8.0, 3.0),
+			"vfx_tempest": func():
+				var tn := Node3D.new()
+				main.add_child(tn)
+				tn.global_position = tgt + Vector3(0, -1, -8)
+				VF.tempest(tn, Color(0.79, 0.72, 1.0), 6.0)}
 		for nm: String in shots:
 			if not only.split(",").has(nm):
 				continue
@@ -607,7 +614,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			Engine.time_scale = 0.08
 			shots[nm].call()
 			var waited := 0.0
-			while waited < (0.04 if nm == "vfx_lightning" else 0.16):
+			while waited < {"vfx_lightning": 0.04, "vfx_wings": 0.6, "vfx_cracks": 0.6, "vfx_tempest": 1.4}.get(nm, 0.16):
 				await get_tree().process_frame
 				waited += get_process_delta_time()
 			get_viewport().get_texture().get_image().save_png(out_dir.path_join(nm + ".png"))

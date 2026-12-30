@@ -467,3 +467,350 @@ static func enchant_motes(on: Node3D, school: String, amount := 12) -> CPUPartic
 			minf(ext.y, maxf(longest * 0.08, 0.02)) if ext.y < longest else ext.y,
 			minf(ext.z, maxf(longest * 0.08, 0.02)) if ext.z < longest else ext.z)     # thin as the blade, long as the blade
 	return p
+
+
+# ------------------------------------------------------------------ bespoke spells (M27)
+
+## A long-running emitter (it lives as long as its parent, or `time` if given).
+static func stream(parent: Node3D, col: Color, amount: int, life: float, size: float, additive := true) -> CPUParticles3D:
+	spawned += 1
+	var p := CPUParticles3D.new()
+	p.amount = amount
+	p.lifetime = life
+	p.local_coords = false
+	p.scale_amount_min = size * 0.5
+	p.scale_amount_max = size
+	var sc := Curve.new()
+	sc.add_point(Vector2(0.0, 0.4))
+	sc.add_point(Vector2(0.3, 1.0))
+	sc.add_point(Vector2(1.0, 0.0 if additive else 1.3))
+	p.scale_amount_curve = sc
+	var g := Gradient.new()
+	if additive:
+		g.set_color(0, Color(col.r * 1.4, col.g * 1.4, col.b * 1.4, 0.9))
+		g.set_color(1, Color(col.r, col.g, col.b, 0.0))
+	else:
+		g.set_color(0, Color(col.r, col.g, col.b, 0.0))
+		g.add_point(0.2, col)
+		g.set_color(g.get_point_count() - 1, Color(col.r, col.g, col.b, 0.0))
+	p.color_ramp = g
+	var q := QuadMesh.new()
+	q.size = Vector2.ONE * 0.5
+	q.material = _sprite(additive)
+	p.mesh = q
+	parent.add_child(p)
+	return p
+
+
+## Great Wave: spray torn off the lip and mist behind it (on the wave node, which
+## rolls towards -Z), plus foam it leaves on the ground every so often.
+static func wave_crest(wave: Node3D, width: float, height: float) -> void:
+	var spray := stream(wave, Color(0.9, 0.97, 1.0, 0.9), 120, 0.9, 0.55, false)
+	spray.position = Vector3(0, height * 0.95, -height * 0.3)
+	spray.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	spray.emission_box_extents = Vector3(width * 0.45, 0.2, 0.4)
+	spray.direction = Vector3(0, 1, -0.6)
+	spray.spread = 25.0
+	spray.initial_velocity_min = 3.0
+	spray.initial_velocity_max = 6.0
+	spray.gravity = Vector3(0, -9.0, 0)
+	var mist := stream(wave, Color(0.8, 0.9, 0.95, 0.35), 40, 1.6, 2.4, false)
+	mist.position = Vector3(0, height * 0.4, height * 0.4)
+	mist.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	mist.emission_box_extents = Vector3(width * 0.5, height * 0.3, 0.5)
+	mist.gravity = Vector3(0, 0.3, 0)
+	var glint := stream(wave, Color(0.7, 0.95, 1.0), 40, 0.5, 0.18)
+	glint.position = Vector3(0, height, -height * 0.25)
+	glint.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	glint.emission_box_extents = Vector3(width * 0.45, 0.1, 0.2)
+	glint.gravity = Vector3(0, -4.0, 0)
+
+
+static func foam(at: Vector3, width: float) -> void:
+	part(scene(), "disc", "disc", _ground(at), Color(0.75, 0.92, 1.0), 1.6, Vector3(width, 1, 2.5), Vector3(width * 1.1, 1, 4.0), 0.9)
+
+
+## Tempest: a funnel twisting down out of the cloud (two counter-turning
+## shells), rain from the cloud, dust whirling round the foot. Lives `time` s.
+static func tempest(node: Node3D, col: Color, time: float) -> void:
+	if not _meshes.has("funnel"):
+		var c := CylinderMesh.new()
+		c.top_radius = 0.5
+		c.bottom_radius = 0.09
+		c.height = 1.0
+		c.radial_segments = 24
+		c.rings = 6
+		c.cap_top = false
+		c.cap_bottom = false
+		_meshes["funnel"] = c
+	for k in 2:
+		var spin := Node3D.new()
+		node.add_child(spin)
+		spin.position = Vector3(0, 5.6, 0)
+		var f := part(spin, "funnel", "beam", Vector3.ZERO, col.lerp(Color(0.55, 0.6, 0.72), 0.6), time, Vector3(5.5 - k, 10.5, 5.5 - k), Vector3(6.5 - k, 11.0, 6.5 - k), 0.22 - k * 0.08)
+		f.set_instance_shader_parameter("life", 0.0)
+		var tw := spin.create_tween().set_loops()
+		tw.tween_property(spin, "rotation:y", TAU * (1.0 if k == 0 else -1.0), 1.4 + k * 0.6).as_relative()
+	var rain := stream(node, Color(0.7, 0.8, 0.95, 0.6), 160, 0.55, 0.12, false)
+	rain.position = Vector3(0, 10.0, 0)
+	rain.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	rain.emission_sphere_radius = 6.0
+	rain.direction = Vector3.DOWN
+	rain.spread = 4.0
+	rain.initial_velocity_min = 16.0
+	rain.initial_velocity_max = 20.0
+	rain.gravity = Vector3(0, -12, 0)
+	# The twister is dust: a column that spirals up from a tight foot and widens into the cloud.
+	var dust := stream(node, Color(0.42, 0.42, 0.44, 0.7), 200, 1.7, 3.4, false)
+	dust.position = Vector3(0, 0.4, 0)
+	dust.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+	dust.emission_ring_axis = Vector3.UP
+	dust.emission_ring_radius = 1.0
+	dust.emission_ring_inner_radius = 0.3
+	dust.emission_ring_height = 0.4
+	dust.direction = Vector3.UP
+	dust.spread = 8.0
+	dust.initial_velocity_min = 5.0
+	dust.initial_velocity_max = 7.0
+	dust.damping_min = 0.0
+	dust.damping_max = 0.5
+	dust.tangential_accel_min = 9.0
+	dust.tangential_accel_max = 14.0
+	dust.radial_accel_min = 1.5
+	dust.radial_accel_max = 2.5
+	dust.gravity = Vector3(0, 0.5, 0)
+	var skirt := stream(node, Color(0.5, 0.47, 0.42, 0.6), 60, 1.4, 3.4, false)   # debris kicked out round the foot
+	skirt.position = Vector3(0, 0.3, 0)
+	skirt.emission_shape = CPUParticles3D.EMISSION_SHAPE_RING
+	skirt.emission_ring_axis = Vector3.UP
+	skirt.emission_ring_radius = 2.5
+	skirt.emission_ring_inner_radius = 1.2
+	skirt.emission_ring_height = 0.2
+	skirt.initial_velocity_min = 0.5
+	skirt.initial_velocity_max = 1.5
+	skirt.tangential_accel_min = 6.0
+	skirt.tangential_accel_max = 9.0
+	skirt.gravity = Vector3(0, 0.4, 0)
+
+
+## Worldshake: glowing cracks that split out across the ground from `at`.
+static func cracks(at: Vector3, col: Color, r: float, time: float, n := 9) -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var o := _ground(at)
+	for i in n:
+		var a := TAU * i / n + randf_range(-0.25, 0.25)
+		var d := Vector3(cos(a), 0, sin(a))
+		var side := Vector3(-d.z, 0, d.x)
+		var pts: Array[Vector3] = []
+		var steps := 9
+		for s in steps + 1:
+			var k := float(s) / steps
+			var p := o + d * (k * r * randf_range(0.8, 1.05)) + side * randf_range(-0.5, 0.5) * k * 2.0
+			p.y = GameData.height(p.x, p.z) + 0.06
+			pts.append(p)
+		for s in steps:
+			var w := 0.55 * (1.0 - float(s) / steps) + 0.12
+			var u0 := float(s) / steps
+			var u1 := float(s + 1) / steps
+			var vs := [pts[s] - side * w, pts[s] + side * w, pts[s + 1] + side * w, pts[s] - side * w, pts[s + 1] + side * w, pts[s + 1] - side * w]
+			var uv := [Vector2(u0, 0), Vector2(u0, 1), Vector2(u1, 1), Vector2(u0, 0), Vector2(u1, 1), Vector2(u1, 0)]
+			for v in 6:
+				st.set_uv(uv[v])
+				st.add_vertex(vs[v] - o)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = material("streak")
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	scene().add_child(mi)
+	mi.global_position = o
+	mi.set_instance_shader_parameter("tint", col.lerp(Color(1.0, 0.45, 0.12), 0.7))     # the deep earth glows molten
+	mi.set_instance_shader_parameter("energy", 1.9)
+	mi.set_instance_shader_parameter("life", 0.0)
+	spawned += 1
+	# Split open fast, glow, then cool and close up through the noise.
+	var tw := mi.create_tween()
+	mi.scale = Vector3(0.05, 1, 0.05)
+	tw.tween_property(mi, "scale", Vector3.ONE, 0.35).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(maxf(time - 1.0, 0.1))
+	tw.tween_method(func(v: float) -> void: mi.set_instance_shader_parameter("life", v), 0.0, 1.05, 0.65)
+	tw.tween_callback(mi.queue_free)
+
+
+## A shard of rock that heaves up out of the ground and sinks back.
+static func shard(at: Vector3, h: float) -> void:
+	var g := _ground(at)
+	var m := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 0.0
+	c.bottom_radius = h * 0.32
+	c.height = h
+	c.radial_segments = 5
+	c.rings = 1
+	m.mesh = c
+	if not _sprite_mats.has("rock"):
+		var rm := StandardMaterial3D.new()
+		rm.albedo_texture = preload("res://assets/textures/neutral/stone.jpg")
+		rm.albedo_color = Color(0.5, 0.45, 0.4)
+		rm.roughness = 0.95
+		rm.uv1_triplanar = true
+		_sprite_mats["rock"] = rm
+	m.material_override = _sprite_mats["rock"]
+	scene().add_child(m)
+	m.global_position = g + Vector3.DOWN * h * 0.6
+	m.rotation = Vector3(randf_range(-0.35, 0.35), randf() * TAU, randf_range(-0.35, 0.35))
+	spawned += 1
+	var tw := m.create_tween()
+	tw.tween_property(m, "global_position:y", g.y + h * 0.3, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_interval(0.9)
+	tw.tween_property(m, "global_position:y", g.y - h * 0.7, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(m.queue_free)
+	spray(g + Vector3.UP * 0.3, Color(0.35, 0.32, 0.28, 0.6), 6, 2.0, 1.0, 1.0, false, 0.5, 60.0)
+
+
+## Drain Life: one live tether from `from` to `to` (both followed every frame)
+## with motes of life flowing along it. `alive` says when to let go.
+static func tether(from: Node3D, to: Node3D, col: Color, time: float, alive: Callable) -> Node3D:
+	var root := Node3D.new()
+	scene().add_child(root)
+	var beam := MeshInstance3D.new()
+	beam.mesh = mesh("beam")
+	beam.material_override = material("beam")
+	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(beam)
+	beam.set_instance_shader_parameter("tint", col)
+	beam.set_instance_shader_parameter("energy", 2.4)
+	beam.set_instance_shader_parameter("life", 0.2)
+	var core := MeshInstance3D.new()
+	core.mesh = mesh("beam")
+	core.material_override = material("beam")
+	root.add_child(core)
+	core.set_instance_shader_parameter("tint", col.lightened(0.5))
+	core.set_instance_shader_parameter("energy", 3.0)
+	core.set_instance_shader_parameter("life", 0.1)
+	var motes := stream(root, col, 50, 0.5, 0.25)
+	motes.direction = Vector3.FORWARD
+	motes.spread = 6.0
+	motes.gravity = Vector3.ZERO
+	spawned += 1
+	var step := func(_v: float) -> void:
+		if not (is_instance_valid(from) and is_instance_valid(to)) or not alive.call():
+			if is_instance_valid(root) and not root.has_meta("fading"):
+				root.set_meta("fading", true)
+				motes.emitting = false
+				var fo := root.create_tween()
+				fo.tween_method(func(l: float) -> void:
+					beam.set_instance_shader_parameter("life", l)
+					core.set_instance_shader_parameter("life", l), 0.2, 1.05, 0.3)
+				fo.tween_callback(root.queue_free)
+			return
+		var a := from.global_position + Vector3.UP * 1.0
+		var b := to.global_position + Vector3.UP * 1.2
+		var mid := (a + b) * 0.5
+		var d := b - a
+		var len := maxf(d.length(), 0.1)
+		var basis := _up_basis(d) 
+		var wob := 1.0 + 0.15 * sin(Time.get_ticks_msec() * 0.02)
+		beam.global_transform = Transform3D(basis * Basis.from_scale(Vector3(0.35 * wob, len, 0.35 * wob)), mid)
+		core.global_transform = Transform3D(basis * Basis.from_scale(Vector3(0.1, len, 0.1)), mid)
+		motes.global_position = a
+		motes.direction = motes.global_transform.basis.inverse() * d.normalized()
+		var spd := len / 0.45
+		motes.initial_velocity_min = spd * 0.9
+		motes.initial_velocity_max = spd
+	var tw := root.create_tween()
+	tw.tween_method(step, 0.0, 1.0, time)
+	tw.tween_callback(func() -> void: step.call(0.0); root.set_meta("done", true))
+	tw.tween_interval(0.4)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(root):
+			root.queue_free())
+	return root
+
+
+static func _up_basis(dir: Vector3) -> Basis:
+	var d := dir.normalized()
+	if d.dot(Vector3.UP) > 0.9999:
+		return Basis()
+	if d.dot(Vector3.UP) < -0.9999:
+		return Basis(Vector3.RIGHT, PI)
+	return Basis(Vector3.UP.cross(d).normalized(), acos(clampf(Vector3.UP.dot(d), -1.0, 1.0)))
+
+
+## Slow Time: a slow ripple out across the world, a clock of runes turning under
+## the walker, and motes that hang almost still around them for `time` s.
+static func time_ripple(who: Node3D, col: Color, time: float) -> Node3D:
+	var at := who.global_position
+	part(scene(), "sphere", "shell", at + Vector3.UP, col, 1.6, Vector3.ONE * 2.0, Vector3.ONE * 52.0, 1.1)
+	part(scene(), "ring", "ring", _ground(at), col, 1.4, Vector3(1, 0.3, 1), Vector3(26, 0.3, 26), 1.6)
+	var root := Node3D.new()
+	who.add_child(root)
+	var q := PlaneMesh.new()
+	q.size = Vector2.ONE * 7.0
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://assets/shaders/rune_circle.gdshader")
+	m.set_shader_parameter("col", Color(col, 0.75))
+	m.set_shader_parameter("rings", 3.0)
+	m.set_shader_parameter("progress", 0.0)
+	var clock := MeshInstance3D.new()
+	clock.mesh = q
+	clock.material_override = m
+	clock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(clock)
+	clock.position = Vector3(0, 0.1, 0)
+	var tw := root.create_tween()
+	tw.tween_method(func(v: float) -> void: m.set_shader_parameter("progress", v), 0.0, 1.0, 0.6)
+	var spin := clock.create_tween().set_loops()
+	spin.tween_property(clock, "rotation:y", -TAU, 12.0).as_relative()
+	var motes := stream(root, col, 60, 4.0, 0.16)
+	motes.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	motes.emission_sphere_radius = 4.0
+	motes.position = Vector3.UP * 1.2
+	motes.initial_velocity_min = 0.02
+	motes.initial_velocity_max = 0.1
+	motes.gravity = Vector3.ZERO
+	spawned += 1
+	tw.tween_interval(maxf(time - 1.1, 0.1))
+	tw.tween_method(func(v: float) -> void: m.set_shader_parameter("progress", v), 1.0, 0.0, 0.5)
+	tw.tween_callback(func() -> void: motes.emitting = false)
+	tw.tween_interval(0.6)
+	tw.tween_callback(root.queue_free)
+	return root
+
+
+## Fly: two wings of light on the walker's back that beat while airborne,
+## with a trail of motes. Free the returned node to fold them away.
+static func wings(on: Node3D, col: Color) -> Node3D:
+	var root := Node3D.new()
+	root.name = "SpellWings"
+	on.add_child(root)
+	root.position = Vector3(0, 1.35, -0.22)
+	for sx: float in [-1.0, 1.0]:
+		var wing := Node3D.new()
+		root.add_child(wing)
+		for f in 6:
+			var feather := MeshInstance3D.new()
+			feather.mesh = mesh("quad")
+			feather.material_override = material("streak")
+			feather.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			wing.add_child(feather)
+			var len := 1.5 - absf(f - 1.5) * 0.18
+			var ang := deg_to_rad(10.0 + f * 16.0)
+			feather.rotation = Vector3(0, 0, -sx * (PI * 0.5 - ang))
+			feather.position = Vector3(sx * cos(ang) * len * 0.5, sin(ang) * len * 0.5 - 0.1, -f * 0.02)
+			feather.scale = Vector3(len, 0.32, 1)
+			feather.set_instance_shader_parameter("tint", col.lightened(0.2))
+			feather.set_instance_shader_parameter("energy", 1.15)
+			feather.set_instance_shader_parameter("seed", randf() * 10.0)
+			feather.set_instance_shader_parameter("life", 0.0)
+		var beat := wing.create_tween().set_loops()
+		beat.tween_property(wing, "rotation", Vector3(0, -sx * 0.5, sx * 0.45), 0.32).set_trans(Tween.TRANS_SINE)
+		beat.tween_property(wing, "rotation", Vector3(0, -sx * 0.2, -sx * 0.35), 0.38).set_trans(Tween.TRANS_SINE)
+	var trail := stream(root, col, 40, 0.7, 0.2)
+	trail.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	trail.emission_box_extents = Vector3(1.3, 0.4, 0.1)
+	trail.gravity = Vector3(0, -1.0, 0)
+	spawned += 1
+	root.scale = Vector3(0.1, 0.1, 0.1)
+	root.create_tween().tween_property(root, "scale", Vector3.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	return root
