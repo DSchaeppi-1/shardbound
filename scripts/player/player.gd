@@ -517,7 +517,7 @@ func _fluid_check(dt: float) -> void:
 		if not f.is_empty() and global_position.y < float(f["level"]) + 0.3:
 			in_fluid = str(f["kind"])
 			if in_fluid == "lava":
-				GameState.health -= float(f.get("dps", 15.0)) * dt   # direct: no per-frame camera shake
+				GameState.health -= float(f.get("dps", 15.0)) * GameState.resist_mult("ember") * dt   # direct: no per-frame camera shake
 				Events.stats_changed.emit()
 				if GameState.health <= 0.0:
 					_respawn()
@@ -806,6 +806,8 @@ func _land_blow() -> void:
 	fwd.y = 0
 	fwd = fwd.normalized()
 	for group in ["creature", "harvestable"]:
+		if best != null:
+			break                      # a bush never takes the blow meant for a foe
 		for n in get_tree().get_nodes_in_group(group):
 			var node := n as Node3D
 			if node == riding or node == self:
@@ -915,11 +917,28 @@ func interact_target() -> Node3D:
 	return best
 
 
+## The ripe plant within reach, unless something better is: people, a sleeping
+## beast, a tame that is nearer.
+func plant_target(best: Node3D) -> RefCounted:
+	if best != null and not (best is Creature and (best as Creature).tamed and not (best as Creature).wants_care):
+		return null
+	var main := get_tree().current_scene
+	if main == null or main.get("streamer") == null or in_undercroft:
+		return null
+	var here: Array = main.streamer.forage.near(global_position, main.streamer.forage.REACH)
+	if here.is_empty() or (best != null and best.global_position.distance_to(global_position) < here[0].pos.distance_to(global_position) + 1.0):
+		return null
+	return here[0]
+
+
 ## Prompt text for the current interact target ("" = no prompt).
 func interact_prompt() -> String:
 	if riding:
 		return "Dismount"
 	var best := interact_target()
+	var plant := plant_target(best)
+	if plant != null:
+		return "Pick %s" % get_tree().current_scene.streamer.forage.name_of(plant)
 	if best == null:
 		return ""
 	if best is Creature:
@@ -944,6 +963,10 @@ func interact() -> void:
 		dismount()
 		return
 	var best := interact_target()
+	var plant := plant_target(best)
+	if plant != null:
+		show_haul(get_tree().current_scene.streamer.forage.pick(plant), plant.pos)
+		return
 	if best == null:
 		return
 	if best is Creature:
@@ -1157,6 +1180,12 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 		dodged += 1
 		return    # rolled clear
 	amount *= GameState.armor_mult()
+	if attacker is Creature:
+		var el: String = (attacker as Creature).hit_element
+		if el == "" and (attacker as Creature).is_boss():
+			el = GameData.element_at((attacker as Creature).global_position.x, (attacker as Creature).global_position.z)
+		if el != "":
+			amount *= GameState.resist_mult(el)
 	if attacker is Creature and (attacker as Creature).is_boss():
 		amount *= 1.0 + GameState.set_bonus("boss_damage_taken")
 	var guard := GameState.block()
@@ -1354,7 +1383,7 @@ func _tick_m23(dt: float) -> void:
 	var total := 0.0
 	for i in range(dots.size() - 1, -1, -1):
 		var dd: Dictionary = dots[i]
-		total += float(dd["dps"]) * minf(dt, float(dd["t"]))
+		total += float(dd["dps"]) * minf(dt, float(dd["t"])) * GameState.resist_mult({"burn": "ember", "poison": "gloom"}.get(str(dd["kind"]), "none"))
 		dd["t"] = float(dd["t"]) - dt
 		if float(dd["t"]) <= 0.0:
 			dots.remove_at(i)

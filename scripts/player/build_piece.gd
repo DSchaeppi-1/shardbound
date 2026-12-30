@@ -93,6 +93,9 @@ func init(pid: String, t: String, c: Vector2i, lvl: int, s: String) -> void:
 	mi.mesh = make_mesh(pid)
 	mi.material_override = tier_material(t)
 	add_child(mi)
+	if pid == "cook_pot":
+		mi.visible = false
+		_pot(mi.material_override)
 	var cs := CollisionShape3D.new()
 	if p.get("door", false):
 		cs.shape = mi.mesh.create_trimesh_shape()
@@ -305,7 +308,7 @@ func interact(_player: Node) -> void:
 	var moved := 0
 	for id: String in GameState.inventory.keys():
 		var it: Dictionary = GameData.items.get(id, {})
-		if it.get("type", "") != "food" or it.has("torpor"):
+		if it.get("type", "") != "food" or it.has("torpor") or (it.get("dish", false) and not it.has("feeds")) or int(it.get("tier_no", 1)) > 2 and not it.has("feeds"):
 			continue
 		var n := GameState.count(id)
 		if n > 0 and GameState.remove_item(id, n):
@@ -319,11 +322,8 @@ func interact(_player: Node) -> void:
 
 ## A hungry tame within range takes one item it can eat. Returns food value (0 = none).
 func take_food_for(diet: String, favorite: String) -> float:
-	for id in ["kibble", favorite, "prime_meat", "cooked_meat", "raw_meat", "mushroom", "berries", "nectar"]:
-		if id == "" or int(stock.get(id, 0)) <= 0:
-			continue
-		var meat: bool = id.contains("meat")
-		if id != "kibble" and id != favorite and (diet == "carnivore") != meat:
+	for id: String in GameState.Kitchen.fodder(stock.keys(), diet, favorite):
+		if int(stock.get(id, 0)) <= 0:
 			continue
 		stock[id] = int(stock[id]) - 1
 		if int(stock[id]) <= 0:
@@ -463,3 +463,47 @@ func _process(dt: float) -> void:
 
 var _blaze_light: OmniLight3D = null
 var _flames: CPUParticles3D = null
+
+
+## A cooking pot on three legs over a fire.
+func _pot(mat: Material) -> void:
+	var iron := StandardMaterial3D.new()
+	iron.albedo_color = Color(0.13, 0.13, 0.15)
+	iron.metallic = 0.6
+	iron.roughness = 0.45
+	var soup := StandardMaterial3D.new()
+	soup.albedo_color = Color(0.72, 0.38, 0.14)
+	soup.roughness = 0.25
+	var put := func(m: Mesh, mt: Material, at: Vector3, rot := Vector3.ZERO, scl := Vector3.ONE) -> void:
+		var x := MeshInstance3D.new()
+		x.mesh = m
+		x.material_override = mt
+		x.position = at
+		x.rotation = rot
+		x.scale = scl
+		add_child(x)
+	var belly := SphereMesh.new()
+	belly.radius = 0.42
+	belly.height = 0.84
+	put.call(belly, iron, Vector3(0, 0.62, 0), Vector3.ZERO, Vector3(1, 0.8, 1))
+	var rim := TorusMesh.new()
+	rim.inner_radius = 0.33
+	rim.outer_radius = 0.41
+	put.call(rim, iron, Vector3(0, 0.88, 0))
+	var top := CylinderMesh.new()
+	top.top_radius = 0.34
+	top.bottom_radius = 0.34
+	top.height = 0.03
+	put.call(top, soup, Vector3(0, 0.87, 0))
+	var pole := CylinderMesh.new()
+	pole.top_radius = 0.03
+	pole.bottom_radius = 0.045
+	pole.height = 1.9
+	var log := CylinderMesh.new()
+	log.top_radius = 0.07
+	log.bottom_radius = 0.07
+	log.height = 0.8
+	for i in 3:
+		var a := TAU * i / 3.0
+		put.call(pole, mat, Vector3(cos(a) * 0.38, 0.88, sin(a) * 0.38), Vector3(-sin(a) * 0.42, 0, cos(a) * 0.42))
+		put.call(log, mat, Vector3(cos(a + 1.0) * 0.18, 0.1, sin(a + 1.0) * 0.18), Vector3(PI * 0.5, a, 0))

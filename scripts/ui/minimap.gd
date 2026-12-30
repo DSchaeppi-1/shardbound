@@ -175,6 +175,11 @@ func _draw_senses(r: Rect2) -> void:
 			var hp2 := to_map(h.global_position)
 			if r.has_point(hp2):
 				draw_colored_polygon(PackedVector2Array([hp2 + Vector2(0, -3), hp2 + Vector2(3, 0), hp2 + Vector2(0, 3), hp2 + Vector2(-3, 0)]), col2)
+	if GameState.senses.has("forage") and get_tree().current_scene.get("streamer"):
+		for plant: RefCounted in get_tree().current_scene.streamer.forage.near(pp, float(GameState.senses["forage"]["range"])):
+			var at := to_map(plant.pos)
+			if r.has_point(at) and plant.node == null:
+				draw_circle(at, 2.4, Color.html(str(GameState.Kitchen.plants()[plant.id]["fruit"])))
 	if GameState.senses.has("treasure"):
 		var tr := float(GameState.senses["treasure"]["range"])
 		for g in SENSE_GROUPS["treasure"]:

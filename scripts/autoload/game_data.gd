@@ -88,6 +88,7 @@ func _ready() -> void:
 	items = _load("items.json").get("items", {})
 	recipes = _load("recipes.json").get("recipes", [])
 	armor_sets = load("res://scripts/items/smithing.gd").merge(items, recipes)
+	load("res://scripts/items/kitchen.gd").merge(items, recipes)
 	for r: Dictionary in recipes:
 		_recipe_of[r["out"]] = r
 	spells = _load("magic.json").get("spells", {})

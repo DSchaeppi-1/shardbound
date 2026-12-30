@@ -646,6 +646,11 @@ func _gather(id: String) -> void:
 	for h: Node in _things(p.global_position, float(def(id)["radius"]), func(x: Node) -> bool: return str(x.kind).ends_with("bush") or str(x.kind) == "mushroom"):
 		p.show_haul(h.harvest(999.0, "", 1.0), (h as Node3D).global_position)
 		got += 1
+	var F = get_tree().current_scene.streamer.forage
+	for plant: RefCounted in F.near(p.global_position, float(def(id)["radius"])):
+		if plant.node == null:
+			p.show_haul(F.pick(plant), plant.pos)
+			got += 1
 	if got == 0:
 		last_error = "Nothing ripe within reach"
 		return

@@ -68,7 +68,7 @@ volcanic badlands.
 3. Optional native addons (Terrain3D, Effekseer, Voxel Tools): `bash tools/fetch_addons.sh`.
    The game runs without them.
 
-Headless test: `godot --headless --path . -- --smoke`
+Headless test: `godot --headless --path . -- --smoke` (or its two halves at the same time: `-- --smoke --core` and `-- --gear`)
 
 Quick test of gear, crafting, shops and magic only: `godot --headless --path . -- --gear`
 

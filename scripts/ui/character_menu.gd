@@ -17,7 +17,7 @@ const SIDE_R := ["chest", "legs", "feet", "offhand"]
 const FILTERS := [["all", "tab_all", "Everything"], ["gear", "tab_armor", "Armor & weapons"], ["food", "tab_food", "Food"], ["matter", "tab_matter", "Materials"], ["other", "tab_other", "Saddles, arrows & keepsakes"]]
 const SORTS := ["type", "rarity", "value", "weight", "name"]
 const Trade := preload("res://scripts/npc/trade.gd")
-const BRANCHES := [["all", "tab_all", "Everything"], ["arms", "tab_arms", "Tools & weapons"], ["armor", "tab_armor", "Armor"], ["craft", "tab_craft", "Materials & food"], ["saddles", "tab_saddles", "Saddles"]]
+const BRANCHES := [["all", "tab_all", "Everything"], ["arms", "tab_arms", "Tools & weapons"], ["armor", "tab_armor", "Armor"], ["food", "tab_food", "Food & drink"], ["craft", "tab_craft", "Materials"], ["saddles", "tab_saddles", "Saddles"]]
 const TIERS := [["cantrip", "Cantrips", "Quick, cheap, always at hand"], ["sorcery", "Sorceries", "Stand your ground: a hard blow breaks them"], ["high", "High magic", "Rooted while casting, and it eats reagents"]]
 const DIM := Color(0.62, 0.62, 0.6)
 const GOOD := Color(0.5, 0.95, 0.5)
@@ -453,6 +453,14 @@ func _stats(into: VBoxContainer) -> void:
 		r.add_child(_pic(Icons.glyph(id), 20, Craft.color(id)))
 		r.add_child(_text("%s  %d:%02d" % [Craft.def(id).get("name", id), int(e["t"]) / 60, int(e["t"]) % 60], 13, Craft.color(id).lightened(0.3)))
 		into.add_child(r)
+	for c: String in GameState.meals:
+		var m: Dictionary = GameState.meals[c]
+		var left := maxf(float(m["t"]), float((m["over"].values() + [[0, 0]])[0][1]))
+		var mr := _hbox(8)
+		mr.add_child(_pic(Icons.icon(m["id"]), 20))
+		mr.add_child(_text("%s  %d:%02d" % [GameData.item_name(m["id"]), int(left) / 60, int(left) % 60], 13, Color(0.75, 0.95, 0.65)))
+		mr.tooltip_text = "\n".join(GameState.Kitchen.effects(m["id"]))
+		into.add_child(mr)
 	var sp := Control.new()
 	sp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	into.add_child(sp)
@@ -913,6 +921,8 @@ func _card(id: String, against: String, flag: String) -> Control:
 	facts.add_child(_text("Weight %.1f%s" % [GameState.piece(id, "weight") * maxi(1, GameState.count(id)), "   (%d)" % GameState.count(id) if GameState.count(id) > 1 else ""], 13, DIM))
 	v.add_child(facts)
 	var about := Facts.about(id)
+	for line: String in GameState.Kitchen.effects(id):
+		v.add_child(_wrapped(line, 13, GOOD, 230))
 	if about != "" and not GameState.is_gear(id) or id == "torch":
 		v.add_child(_wrapped(about, 13, Color(0.8, 0.79, 0.74), 230))
 	var set_text := Facts.set_line(id)
@@ -1081,7 +1091,7 @@ func _page_craft() -> void:
 	if picked["craft"] == "" or not recs.any(func(r: Dictionary) -> bool: return r["out"] == picked["craft"]):
 		var first: Array = ready + known + rest
 		picked["craft"] = str(first[0]["out"]) if not first.is_empty() else ""
-	for g: Array in [["Ready to make", "you carry everything it takes", ready, GOOD], ["Known", "something is missing", known, Color(1, 0.9, 0.6)], ["Not learned yet", "learn them on the Engrams page", rest, DIM]]:
+	for g: Array in [["Ready to make", "you carry everything it takes", ready, GOOD], ["Known", "something is missing", known, Color(1, 0.9, 0.6)], ["Not learned yet", "learn them on the Engrams page" if branch != "food" else "find what goes into them, and you will know how", rest, DIM]]:
 		if (g[2] as Array).is_empty():
 			continue
 		var grid := _section(list, "%s  (%d)" % [g[0], (g[2] as Array).size()], g[1], g[3])
@@ -1103,7 +1113,7 @@ func _skill_badge(k: String) -> Control:
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(_text("%s %d" % [Smith.SKILLS[k][0], GameState.craft_skill(k)], 13))
 	var bar: ProgressBar = hud._bar(Color(0.95, 0.75, 0.4))
-	bar.custom_minimum_size = Vector2(112, 5)
+	bar.custom_minimum_size = Vector2(84, 5)
 	bar.min_value = Smith.xp_for(lv)
 	bar.max_value = Smith.xp_for(lv + 1)
 	bar.value = float(GameState.craft_xp.get(k, 0.0))
@@ -1163,8 +1173,14 @@ func _recipe_page(rv: VBoxContainer, id: String) -> void:
 	var about := Facts.about(id)
 	if about != "" and not GameState.is_gear(id):
 		rv.add_child(_wrapped(about, 13, Color(0.8, 0.79, 0.74), 390))
+	for line: String in GameState.Kitchen.effects(id):
+		rv.add_child(_text(line, 15, GOOD))
 	rv.add_child(HSeparator.new())
 	_needs(rv, "TAKES", r["needs"])
+	if r.get("found", false) and not GameState.knows(id):
+		for k: String in r["needs"]:
+			if not GameState.pantry.has(k):
+				rv.add_child(_wrapped("%s: %s" % [GameData.item_name(k), GameState.Kitchen.where(k)], 13, Color(0.65, 0.85, 1.0), 390))
 	var st := str(r.get("station", ""))
 	if st != "":
 		var near := GameState.near_station(st)
@@ -1173,6 +1189,9 @@ func _recipe_page(rv: VBoxContainer, id: String) -> void:
 		_odds(rv, id)
 		rv.add_child(_wrapped("Every number lands somewhere in its range; practice lifts both ends. Rare and finer pieces carry bonuses of their own.", 12, DIM, 390))
 	_spring(rv)
+	if r.get("found", false) and not GameState.knows(id):
+		rv.add_child(_text("You will know how once you have held all of it.", 14, DIM))
+		return
 	if not GameState.knows(id):
 		_learn_button(rv, id)
 		return
@@ -1198,7 +1217,9 @@ func _page_engrams() -> void:
 	footer.text = "Click  choose      Double click  learn it      Spells are learned on the Spells page, with the same points      O / Esc  close"
 	var parts := _split(_tabs(BRANCHES, branch, func(id: String) -> void: branch = id))
 	var list: VBoxContainer = parts[0]
-	var recs: Array = GameData.recipes.filter(func(r: Dictionary) -> bool: return branch == "all" or str(r.get("branch", "")) == branch)
+	if branch == "food":
+		branch = "all"
+	var recs: Array = GameData.recipes.filter(func(r: Dictionary) -> bool: return not r.get("found", false) and (branch == "all" or str(r.get("branch", "")) == branch))
 	recs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		var la := int(a.get("level", 1))
 		var lb := int(b.get("level", 1))

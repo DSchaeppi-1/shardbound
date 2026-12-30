@@ -5,7 +5,7 @@ extends RefCounted
 ## file is missing that line is shown all the same.
 
 const FILE := "res://assets/CREDITS.md"
-const MUST := ["Icons", "game-icons.net — https://game-icons.net, by Lorc, Delapouite, DarkZaitzev, Faithtoken, Irongamer, John Redman, Lucas, Sbed, Skoll, Willdabeast; recoloured", "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)"]
+const MUST := ["Icons", "game-icons.net — https://game-icons.net, by Lorc, Delapouite, Caro Asercion, DarkZaitzev, Faithtoken, Irongamer, John Redman, Lucas, Rihlsul, Sbed, Skoll, Willdabeast; recoloured", "CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)"]
 
 
 ## [[what, by whom, license], ...], one a line of the table, same sources joined.

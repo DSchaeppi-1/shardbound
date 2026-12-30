@@ -23,6 +23,7 @@ func run(smoke: Node) -> void:
 	_trade()
 	await _holding()
 	await _landing()
+	await _kitchen()
 	_engrams()
 	await _magic()
 	await _menu()
@@ -557,6 +558,225 @@ func _landing() -> void:
 	await t.frames(2)
 
 
+## What grows, what is cooked of it and what that does: data/foods.json.
+func _kitchen() -> void:
+	var K := preload("res://scripts/items/kitchen.gd")
+	var F := preload("res://scripts/world/forage.gd")
+	GameState.reset_state()
+	var plants: Dictionary = K.plants()
+	var dishes: Dictionary = K.dishes()
+	var wrong: Array = []
+	for d: String in dishes:
+		var it: Dictionary = GameData.items.get(d, {})
+		if GameData.recipe_for(d).is_empty() or not K.COURSES.has(it.get("course", "")) or (K.effects(d).is_empty()):
+			wrong.append(d)
+		var most := 1
+		for k: String in dishes[d]["needs"]:
+			if not GameData.items.has(k):
+				wrong.append("%s: %s" % [d, k])
+			most = maxi(most, int(GameData.items[k].get("tier_no", 1)))
+		if most > int(dishes[d]["tier"]):
+			wrong.append("%s asks for something harder than itself" % d)
+	t.check(plants.size() >= 50 and dishes.size() >= 55 and wrong.is_empty(), "%d wild plants, %d dishes, everything that goes into them exists %s" % [plants.size(), dishes.size(), wrong])
+	# where it grows: the whole map, a point every 80 m
+	var spots := {}
+	var soft: Array = []
+	for x in range(-5500, 5501, 80):
+		for z in range(-5500, 5501, 80):
+			if Vector2(x, z).length() > GameData.WORLD_RADIUS - 60.0:
+				continue
+			var g: Dictionary = GameData.guild_at(x, z)
+			if g.is_empty() or not GameData.fluid_at(x, z).is_empty():
+				continue
+			var y := GameData.height(x, z)
+			var tier: int = F.tier_at(x, z, y, str(g.get("biome", "")))
+			var here: Array = F.choices(F.country(g), tier, y > 60.0)
+			var sum: float = here.reduce(func(a: float, c: Array) -> float: return a + float(c[1]), 0.0)
+			for c: Array in here:          # plants a patch, on average
+				spots[c[0]] = float(spots.get(c[0], 0.0)) + float(c[1]) / sum * float([4.0, 4.0, 3.0, 1.5, 1.0][int(plants[c[0]]["tier"]) - 1])
+				if int(plants[c[0]]["tier"]) > tier:
+					soft.append(c[0])
+	var nowhere: Array = plants.keys().filter(func(id: String) -> bool: return float(spots.get(id, 0.0)) < 3.0)
+	var share := [0.0, 0.0, 0.0, 0.0, 0.0]
+	for id: String in spots:
+		share[int(plants[id]["tier"]) - 1] += float(spots[id]) / plants.values().filter(func(p_: Dictionary) -> bool: return p_["tier"] == plants[id]["tier"]).size()
+	t.check(nowhere.is_empty() and soft.is_empty(), "every plant grows somewhere, and none in easier country than its own %s" % [nowhere])
+	t.check(share[4] < share[2] * 0.6 and F.tier_at(300, 0, 5.0) == 1 and F.tier_at(3000, 0, 5.0) == 3 and F.tier_at(5000, 0, 5.0) == 5, "the best of them are the hardest to come by %s" % [share.map(func(v: float) -> int: return int(v))])
+	# in the world
+	var S = t.main.streamer
+	var at := Vector3(420, 0, 260)
+	var got_plant: RefCounted = null
+	for i in 12:
+		S.ensure_loaded(at + Vector3((i % 4) * 64, 0, (i / 4) * 64))
+	for q: RefCounted in S.forage.near(at + Vector3(96, 0, 64), 160.0):
+		if q.node == null:
+			got_plant = q
+			break
+	t.check(got_plant != null and S.forage.placed > 20, "plants stand in the chunks around (%d in %d so far, %.2f ms a chunk, %.1f at worst)" % [S.forage.placed, S.forage.chunks, S.forage.total_usec / 1000.0 / S.forage.chunks, S.forage.worst_usec / 1000.0])
+	var hill := Vector3.ZERO           # up in the mountains: only where one can stand
+	for i in 900:
+		hill = Vector3.RIGHT.rotated(Vector3.UP, i * 2.399) * (1500.0 + i * 4.0)
+		if GameData.height(hill.x, hill.z) > 70.0:
+			break
+	for i in 9:
+		S.ensure_loaded(hill + Vector3((i % 3 - 1) * 64, 0, (i / 3 - 1) * 64))
+	await t.frames(3)
+	var up: Array = S.forage.near(hill, 130.0, func(q: RefCounted) -> bool: return q.node == null)
+	var walls: Array = up.filter(func(q: RefCounted) -> bool:
+		var ray := PhysicsRayQueryParameters3D.create(q.pos + Vector3.UP * 3.0, q.pos - Vector3.UP * 3.0, 1)
+		var under: Dictionary = p.get_world_3d().direct_space_state.intersect_ray(ray)
+		return under.is_empty() or (under["normal"] as Vector3).y < 0.62)          # 52 degrees
+	t.check(up.size() >= 3 and walls.is_empty(), "in the mountains too, but never on a cliff (%d plants, %d out of reach)" % [up.size(), walls.size()])
+	p.global_position = got_plant.pos + Vector3(0.8, 0.6, 0)
+	p.velocity = Vector3.ZERO
+	await t.frames(2)
+	var there: Array = S.forage.near(p.global_position, 2.4)
+	var first: RefCounted = there[0]
+	var said: String = p.interact_prompt()
+	var before := GameState.inventory.duplicate()
+	p.interact()
+	t.check(said.begins_with("Pick ") and GameState.inventory != before and not first.ripe(), "E picks what is ripe (%s)" % said)
+	S.forage.tick()
+	var still: bool = first.node == null and not first.ripe()
+	first.back_at = 1.0
+	S.forage.tick()
+	t.check(first.node != null or (still and first.ripe()), "and it grows back where it stood")
+	# plant-eaters get there first
+	var cow := Creature.of("bell_ewe")
+	cow.setup("bell_ewe", 2)
+	t.main.spawner.add_child(cow)
+	cow.set_physics_process(false)
+	cow.global_position = got_plant.pos + Vector3(1, 0.5, 0)
+	got_plant.back_at = 0.0
+	for i in 60:
+		cow._smell_food()
+		if cow._bite != null:
+			break
+	var on_way: RefCounted = cow._bite
+	if on_way:
+		cow.global_position = on_way.pos + Vector3(0.5, 0.5, 0)
+	var ate: bool = cow.browse()
+	await t.get_tree().create_timer(2.3).timeout
+	t.check(on_way != null and ate and cow.idle_action == "graze" and not on_way.ripe(), "wild plant-eaters go to plants and eat them")
+	cow.queue_free()
+	# learning by finding
+	GameState.reset_state()
+	GameState.level = 40
+	GameState.add_item("carrot", 9, true)
+	var one := GameState.knows("roast_roots")
+	GameState.add_item("potato", 9, true)
+	t.check(not one and GameState.knows("roast_roots") and not GameState.knows("feast_of_ten"), "hold everything that goes into a dish and you know how to make it")
+	t.check(not GameState.craft("roast_roots"), "but not without a fire")
+	var fire := Node3D.new()
+	fire.set_meta("station", "cook_pot")
+	fire.add_to_group("station")
+	t.main.add_child(fire)
+	fire.global_position = p.global_position + Vector3(1, 0, 0)
+	t.check(GameState.craft("roast_roots") and GameState.count("roast_roots") >= 1 and float(GameState.craft_xp.get("cook", 0.0)) > 0.0, "a cooking pot does for a campfire, and cooking teaches cooking")
+	fire.queue_free()
+	# what it does
+	var feel := func() -> Array: return [GameState.weapon_damage(), GameState.armor(), GameState.max_health, GameState.max_mana(), GameState.spell_power(), GameState.attack_speed(), GameState.max_carry(), GameState.walker_bonus("mana_regen"), GameState.companion_bonus("swift"), GameState.companion_bonus("xp"),
+		GameState.walker_bonus("harvest"), GameState.companion_bonus("food_drain"), GameState.companion_bonus("loot"), GameState.gear_plus("lifesteal"), GameState.companion_bonus("stamina_regen"), GameState.meal_bonus("veil_detect"), GameState.resist_mult("ember"), GameState.resist_mult("gloom"), GameState.resist_mult("aether")]
+	GameState._gear_moved()
+	var plain: Array = feel.call()
+	var dull: Array = []
+	for d: String in dishes:
+		if dishes[d]["course"] == "feed":
+			continue
+		GameState.meals = {}
+		GameState._gear_moved()
+		GameState.health = 10.0
+		GameState.mana = 5.0
+		GameState.stamina = 5.0
+		p.dots = [{"dps": 1.0, "t": 9.0, "kind": "poison", "src": null}]
+		GameState.add_item(d, 1, true)
+		GameState.eat(d)
+		var it: Dictionary = GameData.items[d]
+		var ok := true
+		if it.has("buffs") or it.has("resist"):
+			ok = feel.call() != plain and float(GameState.meals[it["course"]]["t"]) >= float(it["minutes"]) * 60.0
+		if (it.get("now", {}) as Dictionary).has("health"):
+			ok = ok and GameState.health > 20.0
+		if (it.get("now", {}) as Dictionary).has("cure"):
+			ok = ok and p.dots.is_empty()
+		if it.has("over"):
+			var h := GameState.health
+			GameState.health = minf(h, 100.0)
+			h = GameState.health
+			GameState._digest(5.0)
+			ok = ok and absf(GameState.health - h - 5.0 * float(it["over"]["health"][0])) < 0.2
+		if not ok:
+			dull.append(d)
+	p.dots = []
+	t.check(dull.is_empty(), "every dish does what it says %s" % [dull])
+	GameState.meals = {}
+	for d: String in ["phoenix_stew", "titan_roast", "sage_tea"]:
+		GameState.add_item(d, 1, true)
+		GameState.eat(d)
+	t.check(GameState.meals.size() == 2 and GameState.meals["meal"]["id"] == "titan_roast", "one meal, one drink and one snack work at a time")
+	var strong := GameState.max_health
+	GameState._digest(60.0 * 90.0)
+	t.check(GameState.meals.is_empty() and GameState.max_health < strong and feel.call() == plain, "and wear off")
+	# fire and poison
+	GameState.meals = {}
+	var brand := func() -> float:
+		GameState.health = 90.0
+		p._dot_acc = 0.0
+		p.dots = [{"dps": 20.0, "t": 1.0, "kind": "burn", "src": null}]
+		for i in 70:
+			p._tick_m23(1.0 / 60.0)
+		return 90.0 - GameState.health
+	var raw_: float = brand.call()
+	GameState.add_item("frostcap_soup", 1, true)
+	GameState.eat("frostcap_soup")
+	GameState.meals["meal"]["over"] = {}
+	var eased: float = brand.call()
+	t.check(raw_ > 15.0 and eased < raw_ * 0.6, "Frostcap Soup takes the bite out of fire (%.0f instead of %.0f)" % [eased, raw_])
+	# taming
+	GameState.reset_state()
+	var ewe := Creature.of("bell_ewe")
+	ewe.setup("bell_ewe", 5)
+	var wants: Array = []
+	for sid: String in GameData.species:
+		if GameData.species[sid]["diet"] == "herbivore":
+			var fv := str(GameData.species[sid]["favorite_food"])
+			if not GameData.items.has(fv):
+				wants.append(sid)
+	t.check(wants.is_empty() and ewe.taming_value("clover") > ewe.taming_value("carrot") and ewe.taming_value("grazers_mash") > ewe.taming_value("clover") * 2.0 and ewe.taming_value("raw_meat") < 5.0, "plant-eaters are tamed with plants: favorites count double, cooked feed more %s" % [wants])
+	for k: String in ["saffron", "oats", "raw_meat"]:
+		GameState.add_item(k, 3, true)
+	var a1: String = ewe.best_food()
+	GameState.add_item("clover", 1, true)
+	var a2: String = ewe.best_food()
+	GameState.add_item("golden_feed", 1, true)
+	t.check([a1, a2, ewe.best_food()] == ["oats", "clover", "golden_feed"], "the right food is offered first, and never your saffron %s" % [[a1, a2, ewe.best_food()]])
+	ewe.free()
+	# in the shops and on the page
+	var Trade := preload("res://scripts/npc/trade.gd")
+	GameState.level = 12
+	var spice: Array = (Trade.shelf("tilda_thwaite")["stock"] as Dictionary).keys().filter(func(id: String) -> bool: return GameData.items[id].get("ingredient", false))
+	t.check(spice.size() >= 8 and spice.all(func(id: String) -> bool: return int(plants[id]["tier"]) <= 3) and Trade.plain_worth("saffron") > Trade.plain_worth("carrot") * 10.0, "grocers sell what grows in country you could walk yourself %s" % [spice])
+	var menu: Control = t.main.hud.menu
+	menu.branch = "food"
+	menu.picked["craft"] = "saffron_rice"
+	menu.open("craft")
+	t.check(menu.cells.size() == dishes.size(), "the cook's page shows all %d dishes" % menu.cells.size())
+	menu.branch = "all"
+	menu.close()
+	GameState.add_item("saffron", 1, true)
+	GameState.add_item("sage_tea", 1, true)
+	GameState.eat("sage_tea")
+	GameState.save_game("slot3")
+	GameState.reset_state()
+	var gone := GameState.meals.is_empty() and GameState.pantry.is_empty()
+	GameState.load_game("slot3")
+	t.check(gone and GameState.pantry.has("saffron") and GameState.meals["drink"]["id"] == "sage_tea" and GameState.meal_bonus("spell_power") > 1.0, "what you ate and what you know survive a save")
+	GameState.delete_save("slot3")
+	GameState.reset_state()
+	p.global_position = Vector3(60, GameData.height(60, 60) + 1.0, 60)
+	await t.frames(10)
+
+
 func _engrams() -> void:
 	GameState.reset_state()
 	var free_ := GameData.recipes.filter(func(r: Dictionary) -> bool: return int(r.get("points", 0)) == 0)
@@ -923,7 +1143,7 @@ func _menu() -> void:
 	menu._pick("engrams", "wooden_club")
 	await t.frames(1)
 	var lb: Button = menu.body.find_child("Learn", true, false)
-	t.check(menu.tab == "engrams" and menu.cells.size() == GameData.recipes.size() and lb != null and not lb.disabled, "the engram page shows all %d" % GameData.recipes.size())
+	t.check(menu.tab == "engrams" and menu.cells.size() == GameData.recipes.filter(func(r: Dictionary) -> bool: return not r.get("found", false)).size() and lb != null and not lb.disabled, "the engram page shows all %d (dishes are found, not learned)" % menu.cells.size())
 	lb.pressed.emit()
 	t.check(GameState.knows("wooden_club"), "and teaches one")
 	hud.toggle_panel("spells")
