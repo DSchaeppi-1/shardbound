@@ -131,6 +131,22 @@ python3 tools/playtest.py board                                # live board at h
   load. They are scripts, not people: they find broken things, not whether the
   game is fun.
 
+### What the testers see
+
+With a screen (on a Linux machine without one, install `xvfb`) the testers take
+pictures of what their walker sees: on arriving somewhere, after dying, in the
+starter books and every few minutes. Each picture is checked for a character
+you can't see, HUD text on top of other HUD, missing textures and a blank
+screen. Pictures are in `playtest/runs/run_NNN/shots/<tester>/`, with
+`shots.jsonl` saying when and where each was taken. `--blind` turns this off.
+
+Describing what else looks wrong takes judgement:
+
+```bash
+python3 tools/playtest.py run --describe        # Claude looks through the pictures (pip install anthropic; billed)
+python3 tools/playtest.py glitch <picture.png> "what you see"   # or file one yourself
+```
+
 ## Layout
 ```
 data/          all content (guilds, creatures, bosses, items, recipes, quests, heroes) - edit freely
