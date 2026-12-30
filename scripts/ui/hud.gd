@@ -1149,6 +1149,20 @@ func _fill_bestiary() -> void:
 	preload("res://scripts/ui/bestiary.gd").fill(self, panel_body, bestiary_sel)
 
 
+## "600 XP, 10 Metal Ingot, teaches Smith's Breath".
+func quest_reward(q: Dictionary) -> String:
+	var rw: Dictionary = q.get("reward", {})
+	var parts: Array = ["%d XP" % int(rw.get("xp", 0))]
+	for id: String in rw.get("items", {}):
+		parts.append("%d %s" % [int(rw["items"][id]), GameData.item_name(id)] if int(rw["items"][id]) > 1 else GameData.item_name(id))
+	if rw.get("sigil", false):
+		parts.append("the guild's sigil")
+	var spell := GameState.spell_of_quest(q["id"])
+	if spell != "":
+		parts.append(("the spell %s" if not GameState.knows(spell) else "%s (you know it)") % GameData.spells[spell]["name"])
+	return ", ".join(parts)
+
+
 func _fill_quests() -> void:
 	_clear_panel("Quest Log")
 	var bbox := HBoxContainer.new()     # wrapped: the journal's page list counts direct buttons
@@ -1160,7 +1174,7 @@ func _fill_quests() -> void:
 	for key in GameState.active_quests:
 		var a: Dictionary = GameState.active_quests[key]
 		var q := GameState.quest_def(a["id"])
-		var l := _label("%s  (%d/%d)\n   %s\n   Goal: %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"], quest_goal(q)], 14)
+		var l := _label("%s  (%d/%d)\n   %s\n   Goal: %s\n   Reward: %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"], quest_goal(q), quest_reward(q)], 14)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)
@@ -1531,7 +1545,7 @@ func _fill_npc(npc: Node) -> void:
 		panel_body.add_child(b)
 	var avail := GameState.available_quests(g["id"])
 	for q in avail:
-		var l := _label("\n%s\n\"%s\"\nGoal: %s" % [q["title"], q["text"], quest_goal(q)], 14)
+		var l := _label("\n%s\n\"%s\"\nGoal: %s\nReward: %s" % [q["title"], q["text"], quest_goal(q), quest_reward(q)], 14)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)

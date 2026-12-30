@@ -10,6 +10,8 @@ volcanic badlands.
 * **Gear and engrams:** 20 armor sets (ten of them made for a guild), 11 kinds of weapon and tool in five materials, a weapon and a charm or shield for every guild, arrows and bolts, all shown on your character. Every level gives engram points to spend on recipes and spells.
 * **Crafting skills:** Weaponsmith, Armorer, Toolwright and Enchanter grow with use. Every piece you make is rolled: a quality, and a modifier on each of its numbers from a range your skill sets. Fine pieces carry bonuses of their own. Take apart what you don't want.
 * **Food from the wild:** 51 plants to pick and 58 dishes to cook from them: healing, damage, spell power, mana, stamina, armor, protection from fire, gloom and aether, feed for taming. The best dishes need what grows in the hardest country; herbivores eat the plants too ([docs/FOOD.md](docs/FOOD.md)).
+* **Veins:** any rock gives stone; rust-streaked ones near home hide some metal. Iron wants a stone pick, rich veins, drake fossils and storm geodes an iron one, Moonsilver an elemental one, fallen stars an aethersteel one (or magic: Stonebreak grows with you, Deepcall opens anything). Aethersteel needs Moonsilver; Starmetal makes finished gear finer (T). All in `data/mining.json`.
+* **Magic is earned:** 5 cantrips from the start, 12 spells for engram points, 16 from quests, 10 from the guardians, one from the explorers' notes, 20 more from friendship with the guilds.
 * **Weapons in motion:** 15 families of movements, 34 swings. A sword cuts, a dagger stabs, a hammer is brought down with both hands; all of it in one data file, with a studio to tune it ([docs/WEAPON_MOVES.md](docs/WEAPON_MOVES.md)).
 * **Money and shops:** 71 shops in the ten towns, each with its keeper, a shelf that changes daily and a purse that empties. Inns let you sleep till morning.
 * **Sworn blades:** a beaten bandit may give up and change sides for pay, or for good under *Subdue*.
@@ -90,7 +92,7 @@ Quick test of gear, crafting, shops and magic only: `godot --headless --path . -
 | 7 8 9 0 | cast the four spells at hand; same key again or a dodge breaks off a casting |
 | T, right mouse | hold T and point: spell wheel; right mouse button casts the spell it points at |
 | X `,` `.` `/` | the four quick food slots |
-| in the inventory | hover and press R repair, Z take apart, X drop, 1–4 food on a quick key, 2–6 weapon on a key |
+| in the inventory | hover and press R repair, T temper with Starmetal, Z take apart, X drop, 1–4 food on a quick key, 2–6 weapon on a key |
 | J / F1 | quest log + journal + bestiary / controls |
 | F5 / F9 / Tab / Esc | save / load / free the mouse / pause menu |
 | R / K | cast your equipped guild spell / cycle the ones you know (learned from guild reputation: 10 and 30) |

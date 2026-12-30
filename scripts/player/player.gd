@@ -836,8 +836,9 @@ func _land_blow() -> void:
 		_hit_creature(best, dmg, torp)
 		_struck(best, dmg)
 	elif best and best.has_method("harvest"):
-		GameState.wear_down(GameState.equipped, 0.003)
+		var hp0: float = best.hp
 		show_haul(best.harvest(dmg, GameState.equipped, GameState.worth(GameState.equipped) * GameState.mod(GameState.equipped, "harvest")), best.global_position)
+		GameState.wear_down(GameState.equipped, 0.003 if best.hp < hp0 else 0.008)      # blunting it on what is too hard
 
 
 ## What was gathered: a line of text, and the things flying to the pack.

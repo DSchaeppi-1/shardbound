@@ -2238,11 +2238,11 @@ func _harvest_around(r: float, kinds: Array, mult: float) -> Dictionary:
 			continue
 		var ok := false
 		for k in kinds:
-			if str(h.kind) == str(k) or str(h.kind).begins_with(str(k) + "_") or (str(k) == "tree" and str(h.kind).begins_with("tree")):
+			if (str(k) in ["ore", "crystal", "rock"] and h.mined and (str(k) == str(h.kind) or (str(k) == "ore" and h.Mining.is_ore(h.kind) and str(h.kind) != "crystal") or (str(k) == "rock" and h.Mining.hard(h.kind) == 0))) or str(h.kind) == str(k) or str(h.kind).begins_with(str(k) + "_") or (str(k) == "tree" and str(h.kind).begins_with("tree")):
 				ok = true
 		if not ok:
 			continue
-		var g: Dictionary = h.harvest(float(h.hp) + 1.0, "", mult)
+		var g: Dictionary = h.harvest(float(h.hp) + 1.0, "", mult * (h.Mining.BEAST if h.mined else 1.0), h.Mining.beast_power(level))
 		for item in g:
 			got[item] = int(got.get(item, 0)) + int(g[item])
 	return got

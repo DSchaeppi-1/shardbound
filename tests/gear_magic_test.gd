@@ -24,6 +24,8 @@ func run(smoke: Node) -> void:
 	await _holding()
 	await _landing()
 	await _kitchen()
+	await _mining()
+	await _earned()
 	_engrams()
 	await _magic()
 	await _menu()
@@ -775,6 +777,142 @@ func _kitchen() -> void:
 	GameState.reset_state()
 	p.global_position = Vector3(60, GameData.height(60, 60) + 1.0, 60)
 	await t.frames(10)
+
+
+## Veins: what is in them, what breaks them, where they are.
+func _mining() -> void:
+	var M := preload("res://scripts/world/mining.gd")
+	var HS := preload("res://scripts/world/harvestable.gd")
+	var F := preload("res://scripts/world/forage.gd")
+	GameState.reset_state()
+	GameState.level = 5
+	var vein := func(kind: String) -> StaticBody3D:
+		var v := StaticBody3D.new()
+		v.set_script(HS)
+		v.setup("t_" + kind, kind, M.total(kind), 200.0, null)
+		t.main.add_child(v)
+		v.global_position = p.global_position + Vector3(2, 0, 2)
+		return v
+	var odd: Array = []
+	for k: String in M.veins():
+		for i: String in M.total(k):
+			if not GameData.items.has(i):
+				odd.append(i)
+		if not t.main.streamer._defs.has(k):
+			odd.append(k)
+	t.check(odd.is_empty() and [M.power(""), M.power("stone_pick"), M.power("hunter_pick"), M.power("iron_pick"), M.power("elemental_pick"), M.power("aethersteel_pick"), M.power("iron_sword")] == [0, 1, 2, 2, 3, 4, 0], "picks go from soft rock to fallen stars %s" % [odd])
+	var wrong: Array = []
+	for pair: Array in [["ore", "", "stone_pick"], ["rich_ore", "stone_pick", "iron_pick"], ["drake_fossil", "stone_pick", "hunter_pick"], ["moonsilver_vein", "iron_pick", "elemental_pick"], ["fallen_star", "elemental_pick", "aethersteel_pick"]]:
+		var v: StaticBody3D = vein.call(pair[0])
+		var none: Dictionary = v.harvest(60.0, pair[1])
+		var whole: bool = v.hp == 200.0
+		var got := {}
+		for i in 40:
+			if v.hp > 0.0:
+				var g: Dictionary = v.harvest(25.0, pair[2])
+				for k: String in g:
+					got[k] = int(got.get(k, 0)) + int(g[k])
+		var first: String = M.total(pair[0]).keys()[0]
+		if not none.is_empty() or not whole or int(got.get(first, 0)) < int(M.total(pair[0])[first]) - 1:
+			wrong.append([pair, none, whole, got])
+	t.check(wrong.is_empty(), "a vein does not give to a tool too soft for it, and gives all it has to the right one %s" % [wrong])
+	var sums: Array = []
+	for tool_: Array in [["", 8.0], ["stone_pick", 12.0], ["iron_pick", 22.0], ["aethersteel_pick", 36.0]]:
+		var v: StaticBody3D = vein.call("rock")
+		var n := GameState.count("stone")
+		while v.hp > 0.0:
+			v.harvest(tool_[1], tool_[0])
+		sums.append(GameState.count("stone") - n)
+	t.check(sums[0] >= 30 and sums[1] > sums[0] and sums[2] > sums[1] and sums[3] > sums[2], "any rock gives stone, and more to a better pick %s" % [sums])
+	# magic
+	var hard: Array = []
+	for lv: int in [1, 9, 22]:
+		GameState.level = lv
+		hard.append(M.spell_power("stonebreak"))
+	t.check(hard == [1, 2, 3] and M.spell_power("deepcall") == 4 and M.beast_power(5) == 1 and M.beast_power(40) == 4, "Stonebreak grows with you, Deepcall opens anything")
+	var star: StaticBody3D = vein.call("fallen_star")
+	star.global_position = p.global_position + Vector3(0, 0, -5)
+	p._yaw = 0.0
+	await t.frames(3)
+	GameState.known["deepcall"] = true
+	var cast := _cast("deepcall")
+	t.check(cast and GameState.count("starmetal") >= 5 and GameState.senses.has("ore"), "Deepcall brings up a fallen star and shows the veins around (%d Starmetal)" % GameState.count("starmetal"))
+	GameState.senses.erase("ore")
+	# where
+	var seen := {}
+	var soon := {}
+	for x in range(-5500, 5501, 110):
+		for z in range(-5500, 5501, 110):
+			var g: Dictionary = GameData.guild_at(x, z)
+			if g.is_empty() or Vector2(x, z).length() > GameData.WORLD_RADIUS - 60.0:
+				continue
+			var y := GameData.height(x, z)
+			var tier: int = F.tier_at(x, z, y, str(g.get("biome", "")))
+			for d in 5:
+				var k: String = M.turn("ore" if d < 3 else "rock", tier, F.country(g), y > 60.0, randf())
+				seen[k] = int(seen.get(k, 0)) + 1
+				if tier == 1:
+					soon[k] = true
+	t.check(seen.size() == 8 and not soon.has("moonsilver_vein") and not soon.has("rich_ore") and soon.has("streaked_rock") and int(seen["fallen_star"]) < int(seen["moonsilver_vein"]) and int(seen["moonsilver_vein"]) < int(seen["ore"]), "streaked rocks near home, rich veins farther out, the best at the edge of the world %s" % [seen])
+	t.check(GameData.recipe_for("aethersteel")["needs"].has("moonsilver"), "aethersteel wants Moonsilver")
+	# tempering
+	GameState.reset_state()
+	var pick := GameState.gain_gear("iron_pick", 1, 40.0)
+	GameState.add_item("starmetal", 30, true)
+	var cold := GameState.temper(pick)
+	var fire := Node3D.new()
+	fire.set_meta("station", "forge")
+	fire.add_to_group("station")
+	t.main.add_child(fire)
+	fire.global_position = p.global_position + Vector3(1, 0, 0)
+	var Smith := GameState.Smith
+	var was: float = Smith.score(GameState.made[pick])
+	var hot := GameState.temper(pick)
+	var up: float = Smith.score(GameState.made[pick])
+	var left := GameState.count("starmetal")
+	GameState.temper(pick)
+	GameState.temper(pick)
+	var top := GameState.temper(pick)
+	t.check(not cold and hot and up > was and left == 27 and GameState.quality(pick) == 4 and not top and (GameState.made[pick]["plus"] as Dictionary).size() == 3, "Starmetal at a forge makes a piece finer, up to Legendary")
+	t.check(M.power(pick) == 3, "and a Legendary pick manages harder rock")
+	fire.queue_free()
+	GameState.reset_state()
+
+
+## Magic for deeds: quests, guardians, explorer notes.
+func _earned() -> void:
+	GameState.reset_state()
+	var ways := {}
+	var bad: Array = []
+	for id: String in GameData.spells:
+		var e: Dictionary = GameData.spells[id].get("earned", {})
+		var way: String = "start" if e.is_empty() and int(GameData.spells[id]["points"]) == 0 else ("points" if e.is_empty() else str(e.keys()[0]))
+		ways[way] = int(ways.get(way, 0)) + 1
+		if e.has("quest") and GameState.quest_def(e["quest"]).is_empty() or e.has("guardian") and not GameData.bosses.has(e["guardian"]):
+			bad.append(id)
+		if not e.is_empty() and (GameState.knows(id) or GameState.learn(id)):
+			bad.append(id)
+	t.check(bad.is_empty() and ways["start"] == 5 and ways["points"] >= 10 and ways["quest"] >= 14 and ways["guardian"] == 10, "spells come from the start, from points, from quests and from guardians %s %s" % [ways, bad])
+	GameState.accept_quest(GameState.quest_def("first_steps"), "skyforge")
+	GameState.add_item("thatch", 20, true)
+	var key: String = GameState.active_quests.keys()[0]
+	var says: String = t.main.hud.quest_reward(GameState.quest_def("first_steps"))
+	t.check(GameState.turn_in(key) and GameState.knows("gather") and says.contains("Gathering Wind"), "the first quest teaches Gathering Wind, and says so (%s)" % says)
+	GameState.earn_spell("guardian", "the_tempest_wyrm")
+	t.check(GameState.knows("tempest") and not GameState.knows("great_wave") and GameState.engram_block("great_wave").contains("Hollow Mind"), "a guardian leaves its magic to whoever beats it")
+	var who: String = GameData.notes_cfg["notes"][0]["guild"]
+	for n: Dictionary in GameData.notes_cfg["notes"]:
+		if n["guild"] == who:
+			GameState.read_note(n["id"])
+	t.check(GameState.knows("blink"), "one explorer's whole set of notes teaches Blink")
+	GameState.known = {}
+	GameState.save_game("slot3")
+	GameState.reset_state()
+	GameState.load_game("slot3")
+	t.check(GameState.knows("gather") and GameState.knows("blink") and not GameState.knows("mend"), "deeds done before count in an old save")
+	GameState.delete_save("slot3")
+	GameState.reset_state()
+	await t.frames(2)
 
 
 func _engrams() -> void:

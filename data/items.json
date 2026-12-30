@@ -10,6 +10,8 @@
 "metal_ingot": {"name": "Metal Ingot", "type": "resource", "weight": 1.0},
 "aether_shard": {"name": "Aether Shard", "type": "resource", "weight": 0.2},
 "aethersteel": {"name": "Aethersteel", "type": "resource", "weight": 1.0},
+"moonsilver": {"name": "Moonsilver", "type": "resource", "weight": 0.6, "worth": 16, "text": "Cold, bright, and lighter than it looks. Aethersteel will not hold together without it."},
+"starmetal": {"name": "Starmetal", "type": "resource", "weight": 0.8, "worth": 70, "text": "It fell. A forge can fold it into a finished piece of gear and make it finer than it was (T in the inventory)."},
 "hide": {"name": "Hide", "type": "resource", "weight": 0.2},
 "chitin": {"name": "Chitin", "type": "resource", "weight": 0.2},
 "feather": {"name": "Feather", "type": "resource", "weight": 0.05},

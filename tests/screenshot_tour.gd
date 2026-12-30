@@ -526,6 +526,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	await _company(p, only.split(","), out_dir)
 	await _arms(p, only.split(","), out_dir)
 	await _food(p, only.split(","), out_dir)
+	await _veins(p, only.split(","), out_dir)
 	# M20 panels: bestiary page and crafting cards.
 	if only.split(",").has("bestiary"):
 		for sid in GameData.species:
@@ -2330,6 +2331,71 @@ func _company(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	for b: Creature in band:
 		GameState.tames.erase(b)
 		b.queue_free()
+
+
+## All the veins in a row, then one where it lies, and a spell that has to be earned.
+func _veins(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("veins"):
+		return
+	var S: Node = main.streamer
+	RenderingServer.render_loop_enabled = false           # needs --fixed-fps: waits are counted in frames
+	main.time_of_day = 10.5
+	var at := Vector3(60, 0, 60)
+	at.y = GameData.height(at.x, at.z)
+	p.global_position = at + Vector3(0, 0.5, 30)
+	S.ensure_loaded(at)
+	var batch := {}
+	var root := Node3D.new()
+	main.add_child(root)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var i := 0
+	for kind: String in S.Mining.veins():
+		var q := at + Vector3((i % 5) * 4.6 - 9.0, 0, float(i / 5) * -5.0)
+		q.y = GameData.height(q.x, q.z)
+		S._place_resource(root, Vector2i(900, 900), i, kind, q, rng, batch)
+		var l := Label3D.new()
+		l.text = "%s\n%s" % [S.Mining.title(kind), S.Mining.needs(kind)]
+		l.position = q + Vector3.UP * 2.7
+		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		l.pixel_size = 0.006
+		root.add_child(l)
+		i += 1
+	S._flush_batch(root, batch)
+	main.hud.visible = false
+	var cam := Camera3D.new()
+	cam.fov = 48.0
+	add_child(cam)
+	cam.global_position = at + Vector3(0, 6.5, 15.0)
+	cam.look_at(at + Vector3(0, 0.8, -1.5))
+	cam.make_current()
+	for f in 40:
+		await get_tree().process_frame
+	RenderingServer.render_loop_enabled = true
+	await _snap(out_dir, "veins")
+	cam.queue_free()
+	root.queue_free()
+	p.camera.make_current()
+	main.hud.visible = true
+	RenderingServer.render_loop_enabled = false
+	GameState.level = 12
+	GameState.equip(GameState.gain_gear("iron_pick", 2))
+	for v: Variant in S.veins:
+		if is_instance_valid(v) and v.is_inside_tree() and S.Mining.hard(v.kind) >= 1:
+			p.global_position = v.global_position + Vector3(1.4, 0.6, 3.4)
+			p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 0.3
+			break
+	p._yaw = 0.3
+	p._pitch = -0.2
+	for f in 60:
+		await get_tree().process_frame
+	RenderingServer.render_loop_enabled = true
+	await _snap(out_dir, "vein_near")
+	var menu: Control = main.hud.menu
+	menu.picked["spells"] = "fly"
+	menu.open("spells")
+	await _snap(out_dir, "spell_earned")
+	menu.close()
 
 
 ## Plants where they grow, the cook's page and what you ate.

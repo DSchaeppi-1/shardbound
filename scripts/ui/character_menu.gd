@@ -399,6 +399,8 @@ func _input(e: InputEvent) -> void:
 			_drop(hovered, e.shift_pressed)
 		elif k == KEY_R:
 			_repair(hovered)
+		elif k == KEY_T:
+			GameState.temper(hovered)
 		elif k in [KEY_1, KEY_2, KEY_3, KEY_4] and _eats(hovered):
 			GameState.set_quick(k - KEY_1, hovered)
 		else:
@@ -409,7 +411,7 @@ func _input(e: InputEvent) -> void:
 # ------------------------------------------------------------------ inventory
 
 func _page_inventory() -> void:
-	footer.text = "Click  wear / take off / eat      X  drop one   Shift+X  all      R  repair      Z  take apart      1-4  food on a quick key      2-6  weapon on a key      Drag the figure to turn it      I / Esc  close"
+	footer.text = "Click  wear / take off / eat      X  drop one   Shift+X  all      R  repair      T  temper      Z  take apart      1-4  food on a quick key      2-6  weapon on a key      Drag the figure to turn it      I / Esc  close"
 	var row := _hbox(26)
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	body.add_child(row)
@@ -1059,6 +1061,10 @@ func _spring(rv: VBoxContainer) -> void:
 
 ## "Learn (8 points)", or why not.
 func _learn_button(rv: VBoxContainer, id: String) -> void:
+	if GameState.engram(id).has("earned") and not GameState.knows(id):
+		rv.add_child(_text("NOT FOR POINTS: IT IS EARNED", 12, DIM))
+		rv.add_child(_wrapped(GameState.earned_by(id), 18, Color(1, 0.85, 0.4), 390))
+		return
 	var why := GameState.engram_block(id)
 	var pts := int(GameState.engram(id).get("points", 0))
 	var group := str(GameState.engram(id).get("group", ""))
@@ -1274,7 +1280,7 @@ func _engram_cell(id: String, page: String, tex: Texture2D, tint: Color, size :=
 	var pic := _fill_tile(b, tex, tint, 6 if GameState.is_gear(id) else 11)
 	if not knows:
 		pic.modulate = Color(0.85, 0.85, 0.9, 0.9) if can else Color(0.42, 0.42, 0.46, 0.7)
-		_corner(b, str(int(GameState.engram(id).get("points", 0))), Color(0.7, 0.88, 1.0) if can else DIM)
+		_corner(b, str(int(GameState.engram(id).get("points", 0))) if not GameState.engram(id).has("earned") else "!", Color(0.7, 0.88, 1.0) if can else (Color(1, 0.85, 0.4) if GameState.engram(id).has("earned") else DIM))
 	else:
 		var ck := _pic(Icons.glyph("check"), 15, GOOD)
 		b.add_child(ck)

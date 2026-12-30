@@ -7,6 +7,7 @@ extends Node
 ## Cantrips barely slow you. Sorceries slow you and a hard blow breaks them. High
 ## magic roots you, eats reagents, and everybody nearby can see the circle.
 
+const Mining := preload("res://scripts/world/mining.gd")
 const MFX := preload("res://scripts/magic/magic_fx.gd")
 const AFX := preload("res://scripts/fx/ability_fx.gd")
 const RANKS := [0, 10, 40, 120, 300]                  # casts for each rank of mastery
@@ -327,7 +328,7 @@ func _looked_at(ok: Callable) -> Node3D:
 
 
 static func is_rock(h: Node) -> bool:
-	return str(h.kind).begins_with("rock") or str(h.kind) in ["ore", "crystal"] or str(h.kind).contains("boulder")
+	return Mining.is_vein(str(h.kind)) or str(h.kind).contains("boulder")
 
 
 static func is_tree(h: Node) -> bool:
@@ -623,7 +624,21 @@ func _stonebreak(id: String) -> void:
 	FX.projectile("light_bolt", _hand(), at, 60.0)
 	FX.debris(at, "chips", 1.3, 0.6)
 	FX.add_shake(0.15)
-	p.show_haul(h.harvest(52.0 * power(id), "iron_pick" if GameState.level >= 9 else "stone_pick", 1.0 + 0.08 * rank(id)), at)
+	p.show_haul(h.harvest(52.0 * power(id), "iron_pick" if GameState.level >= 9 else "stone_pick", 1.0 + 0.08 * rank(id), Mining.spell_power(id)), at)
+
+
+## Calls one vein, however deep it sits, and shows where the others are.
+func _deepcall(id: String) -> void:
+	GameState.senses["ore"] = {"t": float(def(id)["time"]), "range": float(def(id)["radius"])}
+	FX.spell_ring(p.global_position + Vector3.UP * 0.2, color(id), 14.0, 0.9)
+	FX.add_shake(0.35)
+	Sound.play("boom", p.global_position, 0.6, 1.0)
+	var h := _looked_at(is_rock)
+	if h == null:
+		return
+	var at := h.global_position + Vector3.UP * 0.7
+	FX.debris(at, "chips", 2.2, 1.0)
+	p.show_haul(h.harvest(float(h.hp) + 1.0, "iron_pick", 1.0 + 0.08 * rank(id), Mining.spell_power(id)), at)
 
 
 func _timberfall(id: String) -> void:
@@ -1090,7 +1105,7 @@ func _tick_zones(dt: float) -> void:
 						if not c.is_boss():
 							c.stagger = maxf(c.stagger, 0.8)
 					for h: Node in _things(at, 12.0, is_rock).slice(0, 8):
-						p.show_haul(h.harvest(120.0, "iron_pick", 0.6), (h as Node3D).global_position)
+						p.show_haul(h.harvest(120.0, "iron_pick", 0.6, Mining.spell_power("worldshake")), (h as Node3D).global_position)
 		if float(z["t"]) <= 0.0:
 			zones.erase(z)
 			if node:

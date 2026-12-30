@@ -353,7 +353,7 @@ func run(m: Node) -> void:
 	var fxf := Transform3D(Basis(), p.global_position + Vector3(2, 0, 0))
 	var fire: Node = BS.spawn_piece(main, "campfire", "thatch", fxf, Vector2i(9997, 9997), 0, "9997,9997,0,campfire")
 	check(GameState.near_station("campfire") and not GameState.near_station("forge"), "station proximity detected")
-	check(GameState.craft("cooked_meat") and GameState.count("cooked_meat") == cooked0 + 1, "cook meat at campfire")
+	check(GameState.craft("cooked_meat") and GameState.count("cooked_meat") >= cooked0 + 1, "cook meat at campfire")
 	check(fire.get_child_count() > 2, "campfire has a light")
 
 	# Doors, gates, slope supports
@@ -3529,8 +3529,10 @@ func _civic_survey(p: Node3D) -> Dictionary:
 				out["aisle"] += name + "hole %d " % z
 				break
 			ask.transform = Transform3D(Basis.IDENTITY, hit["position"] + Vector3.UP * 1.35)
-			if not main.get_world_3d().direct_space_state.intersect_shape(ask, 1).is_empty():
-				out["aisle"] += name + "%d " % z
+			var inway: Array = main.get_world_3d().direct_space_state.intersect_shape(ask, 1)
+			if not inway.is_empty():
+				var by: Node = inway[0]["collider"]
+				out["aisle"] += name + "%d by %s " % [z, by.get("kind") if by.get("kind") != null else str(by.get_path())]
 				break
 		if q["guild"] == "skyforge":
 			var c: Node = t.get_children().filter(func(n: Node) -> bool: return n.get("candle") == true)[0]

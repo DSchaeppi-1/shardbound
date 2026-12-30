@@ -523,6 +523,46 @@ func _forget_pieces() -> void:
 
 
 ## Take a piece apart: 40% of what went into it, more from a fine one.
+## Starmetal folded into a finished piece: one step finer, every number a little
+## better and one bonus more. Needs a forge.
+func temper_cost(id: String) -> int:
+	return 2 + quality(id)
+
+
+func temper_block(id: String) -> String:
+	if not is_gear(id) or not made.has(id):
+		return "Only gear can be tempered"
+	if quality(id) >= 4:
+		return "%s is as fine as it can be" % piece_name(id)
+	if count("starmetal") < temper_cost(id):
+		return "Tempering it takes %d Starmetal" % temper_cost(id)
+	return "" if near_station("forge") else "Tempering needs a burning forge"
+
+
+func temper(id: String) -> bool:
+	var why := temper_block(id)
+	if why != "":
+		Events.say(why)
+		return false
+	remove_item("starmetal", temper_cost(id))
+	var m: Dictionary = made[id]
+	var fresh := Smith.roll(id, quality(id) + 1, maxf(craft_skill(Smith.skill_of(id)), Smith.difficulty(id)))
+	m["q"] = quality(id) + 1
+	m["dur"] = 1.0
+	for k: String in m.get("mods", {}):
+		m["mods"][k] = snappedf(maxf(float(m["mods"][k]) + 0.02, float(fresh["mods"].get(k, 0.0))), 0.01) if k != "weight" else m["mods"][k]
+	var plus: Dictionary = m.get_or_add("plus", {})
+	for k: String in fresh["plus"]:
+		if plus.size() < clampi(int(m["q"]) - 1, 0, 3) and not plus.has(k):
+			plus[k] = fresh["plus"][k]
+	Events.say("%s is %s now" % [GameData.item_name(id), QUALITY[int(m["q"])]])
+	Sound.play("harvest_stone", null, 0.8)
+	Sound.play("chime", null, 0.7, -4.0)
+	practise(Smith.skill_of(id), Smith.lesson(id, craft_skill(Smith.skill_of(id))))
+	_gear_moved()
+	return true
+
+
 func salvage_yield(id: String) -> Dictionary:
 	var out := {}
 	var r := GameData.recipe_for(id)
@@ -608,7 +648,7 @@ func engram(id: String) -> Dictionary:
 
 
 func knows(id: String) -> bool:
-	return known.has(id) or (int(engram(id).get("points", 0)) == 0 and not engram(id).get("found", false))
+	return known.has(id) or (int(engram(id).get("points", 0)) == 0 and not engram(id).get("found", false) and not engram(id).has("earned"))
 
 
 ## Why you can't learn this yet ("" = you can).
@@ -616,6 +656,8 @@ func engram_block(id: String) -> String:
 	var e := engram(id)
 	if e.is_empty() or knows(id):
 		return "Known"
+	if e.has("earned"):
+		return earned_by(id)
 	if level < int(e.get("level", 1)):
 		return "Level %d" % int(e["level"])
 	if e.has("rep") and int(reputation.get(e["guild"], 0)) < int(e["rep"]):
@@ -628,6 +670,52 @@ func engram_block(id: String) -> String:
 		if not knows(k):
 			return "Learn %s first" % engram(k).get("name", GameData.item_name(k))
 	return "" if engram_points >= int(e["points"]) else "%d points" % int(e["points"])
+
+
+## Magic that is not for points (data/magic.json "earned"): what teaches it.
+func earned_by(id: String) -> String:
+	var e: Dictionary = engram(id).get("earned", {})
+	if e.has("quest"):
+		var q := quest_def(e["quest"])
+		return "Quest: %s" % q.get("title", "?") + (" (%s)" % GameData.guild_name(q["guild"]) if str(q.get("guild", "*")) != "*" else " (any guild)")
+	if e.has("guardian"):
+		return "Defeat %s" % GameData.bosses.get(e["guardian"], {}).get("name", "a guardian")
+	return "Find every note one explorer left"
+
+
+## The spell a quest teaches ("" = none).
+func spell_of_quest(quest_id: String) -> String:
+	for id: String in GameData.spells:
+		if GameData.spells[id].get("earned", {}).get("quest", "") == quest_id:
+			return id
+	return ""
+
+
+## Something was done that may teach a spell: kind = quest | guardian | notes.
+func earn_spell(kind: String, what: String) -> void:
+	for id: String in GameData.spells:
+		if str(GameData.spells[id].get("earned", {}).get(kind, "")) != what or known.has(id):
+			continue
+		known[id] = true
+		if belt.size() < 8:
+			belt.append(id)
+		Events.say("You have learned %s (L)" % GameData.spells[id]["name"])
+		Sound.play("chime", null, 0.8)
+		Events.gear_changed.emit()
+
+
+## Saves from before spells were earned: what was done then counts too.
+func _earn_what_was_done() -> void:
+	for id: String in GameData.spells:
+		var e: Dictionary = GameData.spells[id].get("earned", {})
+		if e.has("quest") and done_quests.has(e["quest"]) or e.has("guardian") and bosses_defeated.has(e["guardian"]) or e.has("notes") and _a_whole_set():
+			known[id] = true
+
+
+func _a_whole_set() -> bool:
+	return GameData.guilds.any(func(g: Dictionary) -> bool:
+		var of: Array = GameData.notes_cfg.get("notes", []).filter(func(n: Dictionary) -> bool: return n["guild"] == g["id"])
+		return not of.is_empty() and of.all(func(n: Dictionary) -> bool: return notes_read.has(n["id"])))
 
 
 func learn(id: String) -> bool:
@@ -677,7 +765,7 @@ func _fresh_gear() -> void:
 	enchants = {}
 	quick = ["", "", "", ""]
 	bar = ["", "", "", "", ""]
-	belt = GameData.spells.keys().filter(func(k: String) -> bool: return int(GameData.spells[k].get("points", 0)) == 0)
+	belt = GameData.spells.keys().filter(func(k: String) -> bool: return int(GameData.spells[k].get("points", 0)) == 0 and not GameData.spells[k].has("earned"))
 
 
 # ---------------------------------------------------------------- artifacts
@@ -1077,6 +1165,7 @@ func turn_in(key: String) -> bool:
 	active_quests.erase(key)
 	done_quests[key] = true
 	Events.say("Quest complete: " + q["title"])
+	earn_spell("quest", q["id"])
 	Events.quest_updated.emit()
 	return true
 
@@ -1119,6 +1208,7 @@ func read_note(id: String) -> bool:
 	if all_notes_read():
 		Events.say("Every page is found. There is something folded at the bottom of your pack - open the journal (J)")
 	elif set_done:
+		earn_spell("notes", "set")
 		Events.say("You have every page %s left behind" % n["author"])
 	return true
 
@@ -1352,6 +1442,7 @@ func load_game(slot: String = "") -> Dictionary:
 	active_quests = d.get("active_quests", {})
 	done_quests = d.get("done_quests", {})
 	bosses_defeated = d.get("bosses_defeated", {})
+	_earn_what_was_done()
 	Events.inventory_changed.emit()
 	Events.stats_changed.emit()
 	Events.quest_updated.emit()

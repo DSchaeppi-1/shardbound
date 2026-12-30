@@ -140,7 +140,7 @@ func _draw() -> void:
 
 const SENSE_GROUPS := {"treasure": ["loot_cache", "explorer_note", "ruin_site"]}
 const FORAGE_KINDS := ["bush", "berry_bush", "narco_bush", "mushroom"]
-const ORE_KINDS := ["ore", "crystal"]
+const Mining := preload("res://scripts/world/mining.gd")
 
 
 ## M23 creature senses (Heartbeat, Ore, Forage, Glint Eye): extra markers while active.
@@ -167,12 +167,13 @@ func _draw_senses(r: Rect2) -> void:
 		if not GameState.senses.has(kind):
 			continue
 		var kr := float(GameState.senses[kind]["range"])
-		var kinds: Array = ORE_KINDS if kind == "ore" else FORAGE_KINDS
-		var col2 := Color(1.0, 0.55, 0.2) if kind == "ore" else Color(0.45, 1.0, 0.4)
+		var col2 := Color(0.45, 1.0, 0.4)
 		for h in get_tree().get_nodes_in_group("harvestable"):
-			if not is_instance_valid(h) or not (str(h.get("kind")) in kinds) or (h as Node3D).global_position.distance_to(pp) > kr:
+			if not is_instance_valid(h) or not (Mining.is_ore(str(h.get("kind"))) if kind == "ore" else str(h.get("kind")) in FORAGE_KINDS) or (h as Node3D).global_position.distance_to(pp) > kr:
 				continue
 			var hp2 := to_map(h.global_position)
+			if kind == "ore":
+				col2 = Mining.color(str(h.kind))
 			if r.has_point(hp2):
 				draw_colored_polygon(PackedVector2Array([hp2 + Vector2(0, -3), hp2 + Vector2(3, 0), hp2 + Vector2(0, 3), hp2 + Vector2(-3, 0)]), col2)
 	if GameState.senses.has("forage") and get_tree().current_scene.get("streamer"):

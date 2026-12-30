@@ -343,6 +343,23 @@
    "text": "Feral cogbeetles chew through the crane cables. Scrap six of them."
   },
   {
+   "id": "skyforge_deep",
+   "guild": "skyforge",
+   "title": "What the Ground Keeps",
+   "kind": "collect",
+   "target": "moonsilver",
+   "count": 12,
+   "reward": {
+    "xp": 1600,
+    "items": {
+     "aethersteel": 2
+    },
+    "rep": 250
+   },
+   "requires": "skyforge_beetles",
+   "text": "Past the third ridge there is white metal in black stone, and an iron pick only bruises it. Bring me twelve pieces and I will teach you to ask the ground politely."
+  },
+  {
    "id": "rotbloom_crawl",
    "guild": "rotbloom_circle",
    "title": "Mire Harvest",
