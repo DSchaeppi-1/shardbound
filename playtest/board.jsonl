@@ -431,3 +431,4 @@
 {"at": "Day 3, 17:01", "bot": "Mike", "data": {"level": 7}, "goal": "upkeep", "run": 13, "t": 1798647156, "text": "I'm level 7 now.", "type": "tip"}
 {"at": "Day 3, 16:58", "bot": "Jared", "data": {"made": "primitive_helm"}, "goal": "craft", "run": 13, "t": 1798647216, "text": "Made a Primitive Helm.", "type": "tip"}
 {"at": "Day 3, 18:44", "bot": "Lauren", "data": {"fragile": "vote_crow"}, "goal": "pairs", "run": 13, "t": 1798647227, "text": "A Votecrow got away or died before the club put it out.", "type": "warn"}
+{"at": "Day 3, 21:24", "bot": "Mike", "data": {"food": "raw_meat", "species": "stilt_owl"}, "goal": "sigil", "run": 13, "t": 1798647387, "text": "Tamed a Stilt Owl (level 13).", "type": "tip"}
