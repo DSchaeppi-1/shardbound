@@ -778,6 +778,23 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 			await get_tree().process_frame
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("creator_face_zoom.png"))
 		wc.queue_free()
+	if only.split(",").has("walker_ingame"):
+		GameState.walker_look = load("res://scripts/player/walker_look.gd").random(4242).merged({"tattoo": 4, "body": 5, "eyes": 2}, true)
+		GameState.walker_name = "Ysolde"
+		p.wear_outfit("")
+		main.hud.layout.refresh_portrait()
+		var wpos := _dry(Vector3(0, 0, 26))
+		wpos.y = GameData.height(wpos.x, wpos.z) + 1.0
+		p.global_position = wpos
+		p._pitch = -0.08
+		p._yaw = 0.25
+		p.spring.spring_length = 3.2
+		main.time_of_day = 0.4
+		for i in 60:
+			p.model.rotation.y = p._yaw + PI * 0.85
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("walker_ingame.png"))
+		print("saved walker_ingame")
 	if only.split(",").has("walker_sheet"):
 		var WPs = load("res://scripts/ui/walker_portrait.gd")
 		var sheet := Image.create(256 * 8, 256, false, Image.FORMAT_RGBA8)
