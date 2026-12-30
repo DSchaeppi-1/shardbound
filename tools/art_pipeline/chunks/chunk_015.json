@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_015",
- "sha": "fae829b9cb65",
+ "sha": "ba11c3d61518",
  "items": [
   {
    "id": "elemental_helm",
    "name": "Elemental Helm",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "an empty helmet, floating, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty helmet, floating, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 245983229,
-   "sha": "2f9a2b578ea2"
+   "sha": "86bff9512d43"
   },
   {
    "id": "elemental_legs",
    "name": "Elemental Greaves",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "a pair of empty armored greaves, floating, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored greaves, floating, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 2993898983,
-   "sha": "896c825b9350"
+   "sha": "1397442b31c2"
   },
   {
    "id": "hunter_boots",
    "name": "Hunter Boots",
    "kind": "armor",
    "tier": "hunter",
-   "prompt": "a pair of empty armored boots, floating, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored boots, floating, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 4193285226,
-   "sha": "02cbe7b8eea1"
+   "sha": "8bfb9536a7b4"
   },
   {
    "id": "hunter_chest",
    "name": "Hunter Cuirass",
    "kind": "armor",
    "tier": "hunter",
-   "prompt": "an empty breastplate cuirass, floating, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty breastplate cuirass, floating, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 1350359421,
-   "sha": "816f23bebfcf"
+   "sha": "30d2f070d9dd"
   },
   {
    "id": "hunter_gloves",
    "name": "Hunter Gauntlets",
    "kind": "armor",
    "tier": "hunter",
-   "prompt": "a pair of empty gauntlets, floating, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty gauntlets, floating, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 765831995,
-   "sha": "ac7b318af920"
+   "sha": "a0d1558eec35"
   },
   {
    "id": "hunter_helm",
    "name": "Hunter Helm",
    "kind": "armor",
    "tier": "hunter",
-   "prompt": "an empty helmet, floating, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty helmet, floating, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 3903662612,
-   "sha": "5686644438c6"
+   "sha": "e5111b604928"
   }
  ]
 }

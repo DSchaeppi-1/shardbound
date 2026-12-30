@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_012",
- "sha": "f68fca2be067",
+ "sha": "9e7d9f35bfc3",
  "items": [
   {
    "id": "azure_concord_offhand",
    "name": "Bulwark of Verdicts",
    "kind": "offhand",
    "tier": "iron",
-   "prompt": "tall tower shield with a winged scales emblem, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: tall tower shield with a winged scales emblem, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 6300,
    "tex": 1024,
    "mesh": true,
    "seed": 3887090760,
-   "sha": "0a751a899c11"
+   "sha": "3e4d11e082ad"
   },
   {
    "id": "cinderhorde_offhand",
    "name": "Ember Buckler",
    "kind": "offhand",
    "tier": "elemental",
-   "prompt": "small spiked buckler of obsidian with a molten core, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: small spiked buckler of obsidian with a molten core, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 8400,
    "tex": 1024,
    "mesh": true,
    "seed": 2718440110,
-   "sha": "93f515cef7c3"
+   "sha": "4eefd6b03f89"
   },
   {
    "id": "gilded_accord_offhand",
    "name": "Ledger of Debts",
    "kind": "offhand",
    "tier": "elemental",
-   "prompt": "heavy closed tome bound in gold-cornered black leather with a lock, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: heavy closed tome bound in gold-cornered black leather with a lock, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 8400,
    "tex": 1024,
    "mesh": true,
    "seed": 3367587483,
-   "sha": "825135892650"
+   "sha": "11879ed8058b"
   },
   {
    "id": "quickgene_lab_offhand",
    "name": "Serum Censer",
    "kind": "offhand",
    "tier": "aethersteel",
-   "prompt": "glass censer full of glowing teal serum on a chain, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, bearing the guild's emblems, made of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: glass censer full of glowing teal serum on a chain, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, bearing the guild's emblems, made of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 11200,
    "tex": 1024,
    "mesh": true,
    "seed": 998376953,
-   "sha": "2b89e07ad212"
+   "sha": "9f3aa745d3a8"
   },
   {
    "id": "rotbloom_circle_offhand",
    "name": "Spore Lantern",
    "kind": "offhand",
    "tier": "iron",
-   "prompt": "hanging lantern of bone and chitin holding glowing green spores, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: hanging lantern of bone and chitin holding glowing green spores, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 6300,
    "tex": 1024,
    "mesh": true,
    "seed": 3050738884,
-   "sha": "fef46716cab1"
+   "sha": "1415279d91dc"
   },
   {
    "id": "skyforge_offhand",
    "name": "Cogwheel Aegis",
    "kind": "offhand",
    "tier": "iron",
-   "prompt": "round shield shaped like a large brass cogwheel, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield shaped like a large brass cogwheel, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 6300,
    "tex": 1024,
    "mesh": true,
    "seed": 286732059,
-   "sha": "ca3acf1c6bb9"
+   "sha": "f114b1efa478"
   }
  ]
 }

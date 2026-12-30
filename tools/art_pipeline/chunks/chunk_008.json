@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_008",
- "sha": "cb2bf5bab7e9",
+ "sha": "8d49d191b214",
  "items": [
   {
    "id": "primitive_sword",
    "name": "Primitive Sword",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a flat paddle of hardwood with flint chips set along both edges and a plain wrapped grip, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a long sharp rock blade tied to a wooden stick handle with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
    "mesh": true,
    "seed": 3262129501,
-   "sha": "80b1a6f3b019"
+   "sha": "8bd9b809edf8"
   },
   {
    "id": "spear",
    "name": "Thorn Spear",
    "kind": "weapon",
    "tier": "hunter",
-   "prompt": "long hunting spear, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: long hunting spear, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4200,
    "tex": 768,
    "mesh": true,
    "seed": 240647012,
-   "sha": "41ef6834f5de"
+   "sha": "b354057f37fe"
   },
   {
    "id": "azure_concord_weapon",
    "name": "Warden Halberd",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "halberd with a crescent blade, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: halberd with a crescent blade, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
    "mesh": true,
    "seed": 1121821056,
-   "sha": "04d39d62ee2f"
+   "sha": "b425d62b7d7d"
   },
   {
    "id": "cinderhorde_weapon",
    "name": "Cinder Cleaver",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "huge jagged obsidian cleaver with glowing molten edge, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: huge jagged obsidian cleaver with glowing molten edge, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": true,
    "seed": 1321859451,
-   "sha": "fa82a89dd882"
+   "sha": "8592e055b313"
   },
   {
    "id": "gilded_accord_weapon",
    "name": "Tallyman's Rapier",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "slender rapier with an ornate gold basket hilt, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: slender rapier with an ornate gold basket hilt, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": true,
    "seed": 3854442341,
-   "sha": "92dd54665d20"
+   "sha": "8a097e6dbeea"
   },
   {
    "id": "quickgene_lab_weapon",
    "name": "Graft-Blade Claw",
    "kind": "weapon",
    "tier": "aethersteel",
-   "prompt": "forearm-mounted triple claw blade with teal fluid tubes, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, bearing the guild's emblems, made of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: forearm-mounted triple claw blade with teal fluid tubes, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, bearing the guild's emblems, made of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": true,
    "seed": 2545057279,
-   "sha": "fe9a04ec7d5d"
+   "sha": "eaaa9ea68fed"
   }
  ]
 }

@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_025",
- "sha": "52849be0860c",
+ "sha": "1d45f6a75229",
  "items": [
   {
    "id": "veilmind_helm",
    "name": "Veil Helm",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "an empty helmet, floating, Veilmind Syndicate guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty helmet, floating, Veilmind Syndicate guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 91172730,
-   "sha": "dd2bec194149"
+   "sha": "cb048a5f8c0c"
   },
   {
    "id": "veilmind_legs",
    "name": "Veil Greaves",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "a pair of empty armored greaves, floating, Veilmind Syndicate guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored greaves, floating, Veilmind Syndicate guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 3926935061,
-   "sha": "90874e1a984c"
+   "sha": "a06d271c6517"
   },
   {
    "id": "verdant_wardens_boots",
    "name": "Warden Boots",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "a pair of empty armored boots, floating, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored boots, floating, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 3289664924,
-   "sha": "fddd36b84674"
+   "sha": "4bf0b210a955"
   },
   {
    "id": "verdant_wardens_chest",
    "name": "Warden Cuirass",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "an empty breastplate cuirass, floating, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty breastplate cuirass, floating, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 703847919,
-   "sha": "8cca69738999"
+   "sha": "b6a3155a4e02"
   },
   {
    "id": "verdant_wardens_gloves",
    "name": "Warden Gauntlets",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "a pair of empty gauntlets, floating, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty gauntlets, floating, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 2484645819,
-   "sha": "4ca55a6fe7c5"
+   "sha": "7e555b5a136f"
   },
   {
    "id": "verdant_wardens_helm",
    "name": "Warden Helm",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "an empty helmet, floating, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty helmet, floating, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 4038392611,
-   "sha": "d59456265d25"
+   "sha": "ee08eddc939d"
   }
  ]
 }

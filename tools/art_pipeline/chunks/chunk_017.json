@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_017",
- "sha": "c3a115670b46",
+ "sha": "1095c2317538",
  "items": [
   {
    "id": "primitive_boots",
    "name": "Primitive Boots",
    "kind": "armor",
    "tier": "primitive",
-   "prompt": "a pair of empty simple hide foot wraps tied with twine, floating, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty simple hide foot wraps tied with twine, floating, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4000,
    "tex": 512,
    "mesh": false,
    "seed": 2765048325,
-   "sha": "79f3f965e6e8"
+   "sha": "6f5c9ae438fb"
   },
   {
    "id": "primitive_chest",
    "name": "Primitive Cuirass",
    "kind": "armor",
    "tier": "primitive",
-   "prompt": "an empty plain vest of woven reeds and bark strips, floating, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty plain vest of woven reeds and bark strips, floating, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4000,
    "tex": 512,
    "mesh": false,
    "seed": 1674492642,
-   "sha": "04eef0d42d8e"
+   "sha": "e6c6aa10f1cd"
   },
   {
    "id": "primitive_gloves",
    "name": "Primitive Gauntlets",
    "kind": "armor",
    "tier": "primitive",
-   "prompt": "a pair of empty plain hand wrappings of hide and twine, floating, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty plain hand wrappings of hide and twine, floating, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4000,
    "tex": 512,
    "mesh": false,
    "seed": 1244706697,
-   "sha": "7150e91364cb"
+   "sha": "8b22c68497f3"
   },
   {
    "id": "primitive_helm",
    "name": "Primitive Helm",
    "kind": "armor",
    "tier": "primitive",
-   "prompt": "an empty simple cap of woven bark and hide, floating, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty simple cap of woven bark and hide, floating, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4000,
    "tex": 512,
    "mesh": false,
    "seed": 632028350,
-   "sha": "026bc68a675c"
+   "sha": "b7f51c90c91b"
   },
   {
    "id": "primitive_legs",
    "name": "Primitive Greaves",
    "kind": "armor",
    "tier": "primitive",
-   "prompt": "a pair of empty plain leg wraps of bark and hide tied with twine, floating, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty plain leg wraps of bark and hide tied with twine, floating, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4000,
    "tex": 512,
    "mesh": false,
    "seed": 1645828497,
-   "sha": "06007f074e14"
+   "sha": "a0d75a8d8fea"
   },
   {
    "id": "azure_concord_boots",
    "name": "Concord Boots",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "a pair of empty armored boots, floating, Azure Concord guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored boots, floating, Azure Concord guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 1899353257,
-   "sha": "ef928d1007a2"
+   "sha": "a861eccfe7f1"
   }
  ]
 }

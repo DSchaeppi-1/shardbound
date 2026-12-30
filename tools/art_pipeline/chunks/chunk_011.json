@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_011",
- "sha": "d12ff7502f92",
+ "sha": "f71dcd3a4877",
  "items": [
   {
    "id": "iron_hatchet",
    "name": "Iron Hatchet",
    "kind": "tool",
    "tier": "iron",
-   "prompt": "wood-cutting hatchet, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: wood-cutting hatchet, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4500,
    "tex": 1024,
    "mesh": true,
    "seed": 4136487710,
-   "sha": "1d65e666268b"
+   "sha": "6a41619058a4"
   },
   {
    "id": "iron_pick",
    "name": "Iron Pick",
    "kind": "tool",
    "tier": "iron",
-   "prompt": "mining pickaxe, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: mining pickaxe, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4500,
    "tex": 1024,
    "mesh": true,
    "seed": 3757897707,
-   "sha": "ee19da7ff055"
+   "sha": "5ef1e83f865a"
   },
   {
    "id": "stone_hatchet",
    "name": "Stone Hatchet",
    "kind": "tool",
    "tier": "primitive",
-   "prompt": "a chipped flint blade wedged into a short wooden handle and bound with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a chipped flint blade wedged into a short wooden handle and bound with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 2500,
    "tex": 512,
    "mesh": true,
    "seed": 1684056267,
-   "sha": "39f2876ac42a"
+   "sha": "46c7a9bb69a1"
   },
   {
    "id": "stone_pick",
    "name": "Stone Pick",
    "kind": "tool",
    "tier": "primitive",
-   "prompt": "a pointed stone tied crosswise to a short wooden handle, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pointed stone tied crosswise to a short wooden handle, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 2500,
    "tex": 512,
    "mesh": true,
    "seed": 1177851218,
-   "sha": "b59a69f0e996"
+   "sha": "9ff7f33da109"
   },
   {
    "id": "tranq_bolt",
    "name": "Tranq Crossbow",
    "kind": "weapon",
    "tier": "hunter",
-   "prompt": "compact hunter's crossbow with a padded bolt loaded, its tip wrapped in purple cloth, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: compact hunter's crossbow with a padded bolt loaded, its tip wrapped in purple cloth, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4200,
    "tex": 768,
    "mesh": true,
    "seed": 2617134196,
-   "sha": "cc7dd16cf0c9"
+   "sha": "519ffe6d3caf"
   },
   {
    "id": "wooden_club",
    "name": "Wooden Club",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a club: one thick length of hardwood, wider and heavier at the striking end, bark stripped, a worn grip, nothing else, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a club: one thick length of hardwood, wider and heavier at the striking end, bark stripped, a worn grip, nothing else, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
    "mesh": true,
    "seed": 1438138884,
-   "sha": "d4825eb6facb"
+   "sha": "593c985f1a7e"
   }
  ]
 }

@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_027",
- "sha": "146823e8aa4f",
+ "sha": "7b2690853429",
  "items": [
   {
    "id": "hunter_bolts",
    "name": "Hunter Bolts",
    "kind": "ammo",
    "tier": "hunter",
-   "prompt": "bundle of five crossbow bolts tied with cord, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of heads of carved bone, cured hide straps, chitin plates and thorn barbs, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: bundle of five crossbow bolts tied with cord, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of heads of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 2800,
    "tex": 768,
    "mesh": true,
    "seed": 2562199757,
-   "sha": "da8408753d0c"
+   "sha": "30bb5f2f33fa"
   },
   {
    "id": "iron_arrows",
    "name": "Iron Arrows",
    "kind": "ammo",
    "tier": "iron",
-   "prompt": "bundle of five arrows tied with cord, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of heads of forged dark iron with rivets and a worn leather grip, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: bundle of five arrows tied with cord, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of heads of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3600,
    "tex": 1024,
    "mesh": true,
    "seed": 3396605059,
-   "sha": "4860b6033157"
+   "sha": "bec8eced53bc"
   },
   {
    "id": "iron_bolts",
    "name": "Iron Bolts",
    "kind": "ammo",
    "tier": "iron",
-   "prompt": "bundle of five crossbow bolts tied with cord, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of heads of forged dark iron with rivets and a worn leather grip, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: bundle of five crossbow bolts tied with cord, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of heads of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3600,
    "tex": 1024,
    "mesh": true,
    "seed": 2089387036,
-   "sha": "a9cd56606964"
+   "sha": "bea68d746344"
   },
   {
    "id": "saddle_ash_rhino",
    "name": "Ash Rhino Saddle",
    "kind": "saddle",
    "tier": "iron",
-   "prompt": "riding saddle for a Ash Rhino with straps, buckles and a padded seat, floating by itself, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Ash Rhino with straps, buckles and a padded seat, floating by itself, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 858191244,
-   "sha": "c8c3093c4bcd"
+   "sha": "fddf1479aa69"
   },
   {
    "id": "saddle_brood_moa",
    "name": "Brood Moa Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "riding saddle for a Brood Moa with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Brood Moa with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 188631532,
-   "sha": "c259774ca2e8"
+   "sha": "0dd7146e834a"
   },
   {
    "id": "saddle_dire_lynx",
    "name": "Dire Lynx Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "riding saddle for a Dire Lynx with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Dire Lynx with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 3192768734,
-   "sha": "953884f105e7"
+   "sha": "6de40a147d81"
   }
  ]
 }

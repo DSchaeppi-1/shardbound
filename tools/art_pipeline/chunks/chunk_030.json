@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_030",
- "sha": "84b17318ff99",
+ "sha": "fd98ab939adc",
  "items": [
   {
    "id": "saddle_ridgeback_saurid",
    "name": "Ridgeback Saurid Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "riding saddle for a Ridgeback Saurid with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Ridgeback Saurid with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 782605251,
-   "sha": "ccc39d2e9cbf"
+   "sha": "c787a53f173a"
   },
   {
    "id": "saddle_shelter_bear",
    "name": "Shelter Bear Saddle",
    "kind": "saddle",
    "tier": "iron",
-   "prompt": "riding saddle for a Shelter Bear with straps, buckles and a padded seat, floating by itself, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Shelter Bear with straps, buckles and a padded seat, floating by itself, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 332763930,
-   "sha": "b3100e22dd07"
+   "sha": "4ea1987473a1"
   },
   {
    "id": "saddle_sky_eel",
    "name": "Sky Eel Saddle",
    "kind": "saddle",
    "tier": "elemental",
-   "prompt": "riding saddle for a Sky Eel with straps, buckles and a padded seat, floating by itself, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of tooled leather with iron buckles, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Sky Eel with straps, buckles and a padded seat, floating by itself, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 56107601,
-   "sha": "143c5d36f3c4"
+   "sha": "21a5904f6870"
   },
   {
    "id": "saddle_snare_stag",
    "name": "Snare Stag Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "riding saddle for a Snare Stag with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Snare Stag with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 1520280822,
-   "sha": "d57d8022647a"
+   "sha": "5a46cec6e3ec"
   },
   {
    "id": "saddle_spire_griffon",
    "name": "Spire Griffon Saddle",
    "kind": "saddle",
    "tier": "iron",
-   "prompt": "riding saddle for a Spire Griffon with straps, buckles and a padded seat, floating by itself, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Spire Griffon with straps, buckles and a padded seat, floating by itself, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 352264993,
-   "sha": "4b433427f536"
+   "sha": "0e3368ba37b7"
   },
   {
    "id": "saddle_sporeback",
    "name": "Gillback Saddle",
    "kind": "saddle",
    "tier": "primitive",
-   "prompt": "riding saddle for a Gillback with straps, buckles and a padded seat, floating by itself, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of leather, rope and wood, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Gillback with straps, buckles and a padded seat, floating by itself, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4000,
    "tex": 512,
    "mesh": false,
    "seed": 2843079175,
-   "sha": "940e1ab7628a"
+   "sha": "a62ba13fcefd"
   }
  ]
 }
