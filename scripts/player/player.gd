@@ -55,6 +55,7 @@ var _attack_cd := 0.0
 var _q_cd := 0.0
 var _f_cd := 0.0
 var _starve_tick := 0.0
+const BookReader := preload("res://scripts/ui/book_reader.gd")
 var mouse_captured := true
 var last_district := -2
 var slowed := 0.0              # seconds of boss-hazard slow left
@@ -304,7 +305,7 @@ func _physics_process(dt: float) -> void:
 	_tick_guild_spells(dt)
 	_survival(dt)
 	_district_check()
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input := Vector2.ZERO if BookReader.reading else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var dir := (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y)).normalized()
 	if riding:
 		_drive_mount(dir, dt)
@@ -972,7 +973,7 @@ func dodge() -> bool:
 	if riding or _dodge_t > 0.0 or GameState.stamina < DODGE_COST:
 		return false
 	GameState.stamina -= DODGE_COST
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input := Vector2.ZERO if BookReader.reading else Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var dir := (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y)).normalized()
 	if dir == Vector3.ZERO:
 		dir = Vector3(sin(model.rotation.y), 0, cos(model.rotation.y))

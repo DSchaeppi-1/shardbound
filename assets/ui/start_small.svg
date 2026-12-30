@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 800 380">
+  <rect width="800" height="380" rx="14" fill="#e9dcb8"/>
+  <!-- left panel: calm -->
+  <rect x="14" y="14" width="378" height="352" rx="12" fill="#bfe3f2"/>
+  <path d="M14 290 Q120 250 230 285 T392 275 V354 Q392 366 380 366 H26 Q14 366 14 354 Z" fill="#8cc46a"/>
+  <circle cx="340" cy="66" r="28" fill="#ffd95a"/>
+  <!-- tiny critter, blissful -->
+  <ellipse cx="260" cy="292" rx="48" ry="42" fill="#f4a9c0"/>
+  <path d="M232 262 Q214 196 244 228 Q252 244 252 256 Z" fill="#f4a9c0"/>
+  <path d="M280 256 Q298 194 308 232 Q306 252 294 266 Z" fill="#f4a9c0"/>
+  <path d="M236 244 Q228 216 244 234 Z" fill="#ffd6e2"/>
+  <path d="M292 244 Q300 216 299 242 Z" fill="#ffd6e2"/>
+  <path d="M236 284 q10 -12 20 0" stroke="#3a2a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M268 284 q10 -12 20 0" stroke="#3a2a2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="232" cy="300" rx="9" ry="6" fill="#ee7d9d"/>
+  <ellipse cx="292" cy="300" rx="9" ry="6" fill="#ee7d9d"/>
+  <circle cx="262" cy="308" r="13" fill="#b4274e"/>
+  <path d="M262 296 q6 -10 14 -8" stroke="#3f7a2e" stroke-width="4" fill="none"/>
+  <!-- hearts -->
+  <path d="M300 214 c-8 -14 -28 -2 -16 12 l16 14 l16 -14 c12 -14 -8 -26 -16 -12z" fill="#e2486b"/>
+  <path d="M214 182 c-5 -9 -18 -1 -10 8 l10 9 l10 -9 c8 -9 -5 -17 -10 -8z" fill="#e2486b"/>
+  <!-- happy adventurer -->
+  <g stroke="#3a2a2a" stroke-width="6" stroke-linecap="round" fill="none">
+    <circle cx="112" cy="200" r="30" fill="#f2c9a0"/>
+    <path d="M112 230 V298 M112 298 L92 342 M112 298 L134 342 M112 248 L170 278 M112 248 L72 232 L70 206"/>
+    <path d="M100 210 q12 12 24 0"/>
+  </g>
+  <circle cx="102" cy="195" r="4" fill="#3a2a2a"/><circle cx="123" cy="195" r="4" fill="#3a2a2a"/>
+  <path d="M82 180 Q112 140 142 180 Z" fill="#5a7d3a" stroke="#3a2a2a" stroke-width="5"/>
+  <rect x="80" y="240" width="28" height="46" rx="8" fill="#a5672f" stroke="#3a2a2a" stroke-width="5"/>
+  <!-- tick -->
+  <circle cx="60" cy="64" r="32" fill="#3f9b47"/>
+  <path d="M44 66 l12 13 l22 -28" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- right panel: regret -->
+  <rect x="408" y="14" width="378" height="352" rx="12" fill="#f0b59a"/>
+  <path d="M408 300 Q520 280 630 300 T786 292 V354 Q786 366 774 366 H420 Q408 366 408 354 Z" fill="#a97f55"/>
+  <!-- huge spiky beast -->
+  <path d="M790 320 L790 150 L760 156 L764 108 L730 138 L716 88 L690 134 L662 100 L654 150 Q590 150 574 214 L548 232 L578 252 Q576 290 608 304 L606 336 L646 336 L656 306 L710 312 L718 340 L758 340 L766 310 Z" fill="#5b4a7a" stroke="#2c2142" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M578 250 L652 238 L636 296 L588 286 Z" fill="#7a1f2b" stroke="#2c2142" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M584 250 l8 18 l9 -20 l10 19 l10 -21 l10 18 l10 -21 l8 12" fill="#fff" stroke="#2c2142" stroke-width="2"/>
+  <path d="M590 285 l9 -17 l9 20 l10 -18 l10 20" fill="#fff" stroke="#2c2142" stroke-width="2"/>
+  <ellipse cx="636" cy="196" rx="17" ry="14" fill="#ffe14d" stroke="#2c2142" stroke-width="5"/>
+  <circle cx="630" cy="198" r="5" fill="#2c2142"/>
+  <path d="M606 172 L662 190" stroke="#2c2142" stroke-width="10" stroke-linecap="round"/>
+  <!-- fleeing adventurer -->
+  <g stroke="#3a2a2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="482" cy="206" r="30" fill="#f2c9a0"/>
+    <path d="M488 236 L506 290 M506 290 L466 306 L446 338 M506 290 L534 316 L524 346 M492 248 L452 232 L438 196 M492 248 L528 222 L520 188"/>
+  </g>
+  <circle cx="470" cy="200" r="8" fill="#fff" stroke="#3a2a2a" stroke-width="3"/><circle cx="494" cy="198" r="8" fill="#fff" stroke="#3a2a2a" stroke-width="3"/>
+  <circle cx="468" cy="201" r="3" fill="#3a2a2a"/><circle cx="492" cy="199" r="3" fill="#3a2a2a"/>
+  <ellipse cx="480" cy="220" rx="9" ry="11" fill="#7a1f2b"/>
+  <!-- hat flying off, sweat, speed lines -->
+  <path d="M506 120 Q540 82 566 128 Z" fill="#5a7d3a" stroke="#3a2a2a" stroke-width="5"/>
+  <path d="M446 176 q-12 16 0 22 q12 -6 0 -22z M520 158 q-10 14 0 19 q10 -5 0 -19z" fill="#5ab7e8"/>
+  <path d="M422 262 h34 M418 288 h26 M426 314 h18" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <!-- cross -->
+  <circle cx="454" cy="64" r="32" fill="#c23b32"/>
+  <path d="M440 50 l28 28 M468 50 l-28 28" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+</svg>

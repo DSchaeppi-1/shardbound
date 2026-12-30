@@ -87,6 +87,8 @@ static func price(shop: Dictionary, id: String) -> int:
 
 
 static func offer(shop: Dictionary, id: String) -> int:
+	if GameState.is_keepsake(id):
+		return 0
 	var v := worth(id) * lerpf(0.5, 0.7, favor(shop)) * (1.0 if deals_in(shop, id) else 0.5)
 	return int(v) if v >= 1.0 else 0
 

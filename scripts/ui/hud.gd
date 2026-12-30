@@ -5,6 +5,8 @@ extends CanvasLayer
 
 const DialogueBridge := preload("res://scripts/npc/dialogue_bridge.gd")
 const UITheme := preload("res://scripts/ui/ui_theme.gd")
+const BookReader := preload("res://scripts/ui/book_reader.gd")
+var area_title: VBoxContainer
 
 var compass: Control
 var minimap: Control
@@ -17,7 +19,6 @@ signal start_game(riftwalker_id: String, continue_save: bool, slot: String)
 
 var bars := {}
 var level_label: Label
-var district_label: Label
 var log_box: VBoxContainer
 var hotbar: Label
 var quest_tracker: Label
@@ -40,7 +41,6 @@ var panel: PanelContainer
 var panel_body: VBoxContainer
 var title_screen: Control
 var help_label: Label
-var _district_fade := 0.0
 var _panel_mode := ""
 var menu: Control = null           # scripts/ui/character_menu.gd (full screen: crafting, inventory, spells, engrams)
 var spells: Control = null         # scripts/ui/spell_hud.gd
@@ -56,7 +56,6 @@ func _ready() -> void:
 	Events.inventory_changed.connect(_refresh_hotbar)
 	Events.quest_updated.connect(_refresh_quests)
 	Events.inventory_changed.connect(_refresh_quests)
-	Events.district_entered.connect(_on_district)
 	Events.boss_spawned.connect(func(b): boss = b; boss_box.visible = true)
 	Events.boss_defeated.connect(_on_boss_defeated)
 
@@ -199,12 +198,9 @@ func _build() -> void:
 	tame_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	root.add_child(tame_label)
 	# District banner.
-	district_label = _label("", 34, Color(1, 1, 1))
-	district_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	district_label.position = Vector2(-300, 70)
-	district_label.size = Vector2(600, 90)
-	district_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(district_label)
+	area_title = preload("res://scripts/ui/area_title.gd").new()
+	area_title.hud = self
+	root.add_child(area_title)
 	# Boss bar.
 	boss_box = VBoxContainer.new()
 	boss_box.set_anchors_preset(Control.PRESET_CENTER_TOP)
@@ -625,10 +621,7 @@ func _process(dt: float) -> void:
 		var vb: ProgressBar = bars[vk]
 		var vtxt := "%d / %d" % [roundi(vb.value), roundi(vb.max_value)] if vk != "xp" else "%d%%" % roundi(100.0 * vb.value / maxf(vb.max_value, 1.0))
 		(value_labels[vk] as Label).text = "" if vb.max_value > 99999.0 else vtxt   # tour god-mode
-	if _district_fade > 0.0:
-		_district_fade -= dt
-		district_label.modulate.a = clampf(_district_fade, 0.0, 1.0)
-		district_label.position.y = 124.0 if boss_box.visible else 70.0   # stay clear of the boss bar
+	area_title.offset_top = 126.0 if boss_box.visible else 72.0   # stay clear of the boss bar
 	if boss and is_instance_valid(boss):
 		boss_label.text = boss.display_name()
 		boss_bar.max_value = boss.max_hp
@@ -694,7 +687,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("pause"):
-		if title_screen and title_screen.visible:
+		if BookReader.reading:
+			close_book()
+		elif title_screen and title_screen.visible:
 			if panel.visible:
 				close_panel()
 			elif title_page != "main":
@@ -843,14 +838,6 @@ func _on_message(text: String) -> void:
 	tw.tween_property(l, "modulate:a", 0.0, 1.5)
 
 
-func _on_district(g: Dictionary) -> void:
-	if g.is_empty():
-		district_label.text = "The Tenth Plaza\nNeutral ground"
-	else:
-		district_label.text = "%s\n%s" % [g["name"], g["theme"]]
-	_district_fade = 4.0
-
-
 func _hotbar_text(p: Node) -> String:
 	var parts: Array = ["[1] Fists" + (" *" if GameState.equipped == "" else "")]
 	var i := 2
@@ -890,7 +877,7 @@ func _refresh_quests() -> void:
 
 ## Something on the screen is taking the keys: a menu, a panel, the map, a pause.
 func busy() -> bool:
-	return panel.visible or (menu != null and menu.visible) or world_map_open() or paused() or (title_screen != null and title_screen.visible)
+	return BookReader.reading or panel.visible or (menu != null and menu.visible) or world_map_open() or paused() or (title_screen != null and title_screen.visible)
 
 
 ## The quest log inside the full-screen menu (its Quests tab).
@@ -901,7 +888,33 @@ func show_quests() -> void:
 	_fill_quests()
 
 
+var book_reader: Control = null
+
+
+## A starter book, over everything else (scripts/ui/book_reader.gd).
+func open_book(id: String) -> void:
+	menu.close()
+	if panel.visible:
+		close_panel()
+	if book_reader == null:
+		book_reader = BookReader.new()
+		book_reader.name = "BookReader"
+		add_child(book_reader)
+		book_reader.closed.connect(func() -> void:
+			_set_mouse(title_screen == null and not paused()))
+	book_reader.move_to_front()
+	book_reader.open(id)
+	_set_mouse(false)
+	Sound.play("ui_open", null, 1.0, -6.0)
+
+
+func close_book() -> void:
+	if book_reader and book_reader.visible:
+		book_reader.close()
+
+
 func toggle_panel(mode: String) -> void:
+	close_book()
 	if MENU_TABS.has(mode):
 		if panel.visible and _panel_mode != "quests":
 			close_panel()

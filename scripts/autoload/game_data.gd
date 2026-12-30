@@ -31,6 +31,7 @@ var _recipe_of: Dictionary = {}
 var magic_schools: Dictionary = {}
 var spells: Dictionary = {}          # data/magic.json: the walker's own magic (guild spells: spells.json)
 var building: Dictionary = {}
+var books: Dictionary = {}
 var riftwalkers: Dictionary = {}
 var quests: Array = []
 var arenas: Dictionary = {}    # boss id -> hand-authored arena layout
@@ -95,6 +96,7 @@ func _ready() -> void:
 	for sid: String in spells:
 		spells[sid]["id"] = sid
 	building = _load("building.json")
+	books = _load("books.json").get("books", {})
 	architecture = _load("architecture.json")
 	_compute_town_shifts()
 	villages = _load("villages.json").get("villages", {})

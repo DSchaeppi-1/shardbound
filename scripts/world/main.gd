@@ -267,11 +267,14 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	nav.target = player
 	if cont:
 		_restore_world(save)
+		GameState.give_books()
 	else:
 		GameState.max_health = (100.0 + GameState.level * 10.0) * GameState.walker_bonus("health")
 		GameState.health = GameState.max_health
 		GameState.add_item("berries", 10, true)
+		GameState.give_books()
 		Events.say("Welcome, %s. Speak to a guild quest giver (yellow !) to begin." % GameState.display_name())
+		Events.say("Two books for you in your inventory (I).")
 
 
 func _restore_world(save: Dictionary) -> void:

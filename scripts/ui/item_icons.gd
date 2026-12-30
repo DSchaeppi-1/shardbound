@@ -122,6 +122,12 @@ static func icon(id: String) -> ImageTexture:
 	if photo:
 		_cache[id] = photo
 		return photo
+	if GameData.items.get(id, {}).get("type", "") == "book":
+		var page := Image.create(SIZE, SIZE, false, Image.FORMAT_RGBA8)
+		page.fill(Color(0, 0, 0, 0))
+		_book(page, color_for(id))
+		_cache[id] = ImageTexture.create_from_image(page)
+		return _cache[id]
 	var place := _kindly(id)
 	if place != "":
 		_cache[id] = _drawn(place, color_for(id))
@@ -158,6 +164,12 @@ static func _shape(img: Image, c: Color, inside: Callable) -> void:
 				_px(img, x, y, (c * shade).lightened(0.35 if hi else 0.0))
 			elif bool(inside.call(p + Vector2(1, 0))) or bool(inside.call(p - Vector2(1, 0))) or bool(inside.call(p + Vector2(0, 1))) or bool(inside.call(p - Vector2(0, 1))):
 				_px(img, x, y, Color(0.05, 0.05, 0.07, 0.95))
+
+
+static func _book(img: Image, c: Color) -> void:
+	_shape(img, Color(0.92, 0.88, 0.74), func(p: Vector2): return Rect2(8, 5, 19, 23).has_point(p))
+	_shape(img, c, func(p: Vector2): return Rect2(5, 3, 19, 23).has_point(p))
+	_shape(img, Color(0.95, 0.8, 0.4), func(p: Vector2): return Rect2(10, 8, 10, 3).has_point(p))
 
 
 static func _gem(img: Image, c: Color) -> void:

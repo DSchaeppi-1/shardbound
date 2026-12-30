@@ -1,6 +1,8 @@
 {
 "_note": "type: resource | food | tool | structure | key. Tools: damage + torpor per hit, harvest multipliers. Structures reference data/building.json. type \"armor\" = wearable: slot (head chest legs hands feet neck offhand), set (looks: armor_looks.json), armor points, bonus (multipliers, as on relics). Tools may carry bonus and speed (swings) too.",
 "items": {
+  "crafting_manual": {"name": "Basic Crafting Manual", "type": "book", "book": "crafting", "weight": 0, "icon_color": [0.62, 0.36, 0.18], "text": "How to make early tools, clothes and buildings. Click to read."},
+  "adventurers_guide": {"name": "Adventurer's Guide", "type": "book", "book": "adventure", "weight": 0, "icon_color": [0.2, 0.45, 0.34], "text": "Staying alive, taming and saddles. Click to read."},
 "wood": {"name": "Wood", "type": "resource", "weight": 0.5},
 "thatch": {"name": "Thatch", "type": "resource", "weight": 0.1},
 "fiber": {"name": "Fiber", "type": "resource", "weight": 0.05},

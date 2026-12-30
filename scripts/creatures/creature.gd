@@ -108,8 +108,7 @@ var _air_speed := 0.0               # last vertical speed while airborne (landin
 ## out (1-4 at the plaza edge, up to ~20 at the town ring, ~46 at the edge),
 ## a quarter lower near the roads.
 static func roll_level(at: Vector3) -> int:
-	var r := Vector2(at.x, at.z).length() / GameData.WORLD_RADIUS
-	var top := 4.0 + 42.0 * pow(r, 1.25)
+	var top: float = preload("res://scripts/world/area_levels.gd").top_level(at.x, at.z)
 	if GameData.road_dist(at.x, at.z) < 60.0:
 		top *= 0.75
 	return randi_range(maxi(1, int(top * 0.3)), maxi(1, int(top)))

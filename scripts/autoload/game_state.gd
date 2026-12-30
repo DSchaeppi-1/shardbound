@@ -708,7 +708,7 @@ func add_item(id: String, n: int = 1, quiet: bool = false) -> void:
 
 
 func remove_item(id: String, n: int = 1) -> bool:
-	if count(id) < n:
+	if count(id) < n or is_keepsake(id):
 		return false
 	inventory[id] = count(id) - n
 	if inventory[id] <= 0:
@@ -721,6 +721,18 @@ func remove_item(id: String, n: int = 1) -> bool:
 			Events.gear_changed.emit()
 	Events.inventory_changed.emit()
 	return true
+
+
+## The starter books are yours for good: nothing drops, sells or uses them up.
+func is_keepsake(id: String) -> bool:
+	return str(GameData.items.get(id, {}).get("type", "")) == "book"
+
+
+## Every Riftwalker carries the two starter books (also given to older saves).
+func give_books() -> void:
+	for id: String in GameData.items:
+		if is_keepsake(id) and count(id) == 0:
+			add_item(id, 1, true)
 
 
 func has_all(cost: Dictionary) -> bool:

@@ -409,7 +409,7 @@ func _input(e: InputEvent) -> void:
 # ------------------------------------------------------------------ inventory
 
 func _page_inventory() -> void:
-	footer.text = "Click  wear / take off / eat      X  drop one   Shift+X  all      R  repair      Z  take apart      1-4  food on a quick key      2-6  weapon on a key      Drag the figure to turn it      I / Esc  close"
+	footer.text = "Click  wear / take off / eat / read      X  drop one   Shift+X  all      R  repair      Z  take apart      1-4  food on a quick key      2-6  weapon on a key      Drag the figure to turn it      I / Esc  close"
 	var row := _hbox(26)
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	body.add_child(row)
@@ -687,7 +687,9 @@ func _item_cell(id: String) -> Button:
 
 ## What a click does with a carried thing.
 func use(id: String) -> void:
-	if GameState.is_gear(id):
+	if GameData.items.get(id, {}).get("type", "") == "book":
+		hud.open_book(str(GameData.items[id]["book"]))
+	elif GameState.is_gear(id):
 		GameState.equip(id)
 		Sound.play("ui_confirm", null, 1.0, -8.0)
 	elif _eats(id):
@@ -704,6 +706,9 @@ func _drop(id: String, all: bool) -> void:
 		return
 	if id.ends_with("sigil") or id.ends_with("trophy"):
 		Events.say("You would never get another one")
+		return
+	if GameState.is_keepsake(id):
+		Events.say("You keep your books")
 		return
 	n = n if all else 1
 	if GameState.remove_item(id, n):

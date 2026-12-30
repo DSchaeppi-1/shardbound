@@ -667,7 +667,7 @@ func run(m: Node) -> void:
 		await frames(1)
 		if tc.global_position.distance_to(ride_to) < 1.0:
 			break
-	check(tc.rider_avatar != null and tc.global_position.distance_to(ride_to) < 1.0, "riding: the host keeps the tame under its rider")
+	check(tc.rider_avatar != null and tc.global_position.distance_to(ride_to) < 1.0, "riding: the host keeps the tame under its rider (rider %s, %.1f m off)" % [tc.rider_avatar != null, tc.global_position.distance_to(ride_to)])
 	cc.send_ride(tc.net_id, false)
 	for i in 60:
 		if tc.rider_avatar == null:
@@ -2883,6 +2883,7 @@ func run(m: Node) -> void:
 	await _m26_creator(p)
 	await _m23_orders(p)
 	_m15_bridges()
+	await _books_and_areas(p)
 	await _finish()
 
 
@@ -4217,3 +4218,52 @@ func hud_quest_goal_ok() -> bool:
 	var Hud := preload("res://scripts/ui/hud.gd")
 	return Hud.quest_goal(GameState.quest_def("bridge_blank_page")).contains("The Whisper") \
 		and Hud.quest_goal(GameState.quest_def("bridge_ten_thousand")).contains("5 different townsfolk")
+
+
+## The two starter books, and the coloured area titles with recommended levels.
+func _books_and_areas(p: Node3D) -> void:
+	var Areas := preload("res://scripts/world/area_levels.gd")
+	var hud: CanvasLayer = main.hud
+	GameState.give_books()
+	GameState.give_books()
+	check(GameState.count("crafting_manual") == 1 and GameState.count("adventurers_guide") == 1, "every walker carries one Basic Crafting Manual and one Adventurer's Guide")
+	check(not GameState.remove_item("crafting_manual") and GameState.count("crafting_manual") == 1, "the books can't be dropped, sold or used up")
+	var bad: Array = []
+	for id: String in GameData.books:
+		for page: Dictionary in GameData.books[id]["pages"]:
+			for r: String in page.get("recipes", []):
+				if preload("res://scripts/ui/book_reader.gd").recipe_line(r) == "":
+					bad.append(r)
+			for pc: String in page.get("pieces", []):
+				if not GameData.building["pieces"].has(pc):
+					bad.append(pc)
+			if page.has("picture") and not load(str(page["picture"])) is Texture2D:
+				bad.append(page["picture"])
+	check(GameData.books.size() == 2 and bad.is_empty(), "every recipe, piece and picture in the books exists %s" % [bad])
+	hud.open_book("crafting")
+	await frames(2)
+	var reader: Control = hud.book_reader
+	check(reader.visible and hud.busy() and reader.heading.text == "Basic Crafting Manual", "the manual opens on its first page")
+	reader.turn(1)
+	check(reader.page == 1 and reader.number.text.begins_with("Page 2 of"), "pages turn")
+	hud.close_book()
+	check(not reader.visible and not reader.reading, "closing the book gives the walker back")
+	var near: Vector2i = Areas.recommended(130.0, 0.0)
+	var town: Vector2i = Areas.recommended(3000.0, 0.0)
+	check(near.x == 1 and town.x > near.y and Areas.recommended(5000.0, 0.0).y > town.y, "recommended levels rise with distance %s %s" % [near, town])
+	check(Areas.danger(town.x - 1, town) == 2 and Areas.danger(town.x, town) == 1 and Areas.danger(town.y + 1, town) == 0 and Areas.color(2) == Areas.RED and Areas.color(1) == Areas.YELLOW and Areas.color(0) == Areas.GREEN, "too hard is red, right is yellow, easy is green")
+	var title: VBoxContainer = hud.area_title
+	var level := GameState.level
+	var at := Vector3(3000.0, 0.0, 40.0)
+	for lv: Array in [[1, Areas.RED], [town.y - 1, Areas.YELLOW], [60, Areas.GREEN]]:
+		GameState.level = lv[0]
+		title.show_area(at)
+		check(title.name_label.get_theme_color("font_color") == lv[1] and title.level_label.text.contains("Recommended level"), "level %d sees the area's name in the matching colour (%s)" % [lv[0], title.name_label.text])
+	title.show_area(Vector3(0, 0, 8))
+	check(title.name_label.text == "The Tenth Plaza" and title.name_label.get_theme_color("font_color") == Areas.GREEN, "the plaza is named and safe")
+	GameState.level = level
+	var blocking := false
+	for lamp in get_tree().get_nodes_in_group("street_lamp"):
+		var at_lamp: Vector3 = (lamp as Node3D).global_position
+		blocking = blocking or (absf(at_lamp.x) < 1.0 and at_lamp.z > 8.0 and at_lamp.z < 16.0)
+	check(not blocking, "no lamp post stands between the spawn point and its camera")

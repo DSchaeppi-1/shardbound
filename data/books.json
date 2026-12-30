@@ -1,0 +1,144 @@
+{
+ "_note": "The two starter books (items with type \"book\"). A page has a title and any of: text (BBCode), recipes (ids from recipes.json: costs are read live), pieces (ids from building.json), picture + left/right captions.",
+ "books": {
+  "crafting": {
+   "title": "Basic Crafting Manual",
+   "pages": [
+    {
+     "title": "Basic Crafting Manual",
+     "text": "[i]Everything you own started as something you hit.[/i]\n\nPress [b]C[/b] to craft. A recipe needs its materials, sometimes a minimum level, and sometimes a station (such as a campfire) close by.\n\nSome recipes must be learned first: press [b]O[/b] and spend engram points. You earn more every level."
+    },
+    {
+     "title": "Gathering",
+     "text": "[b]Left click[/b] to harvest.\n\n•  Trees: wood and thatch\n•  Bushes: fiber and thatch\n•  Berry bushes: berries and fiber\n•  Rocks: stone and flint\n•  Ore rocks: metal ore and stone\n\nA Stone Hatchet doubles the wood you get. A Stone Pick doubles stone and flint.\n\nCarry too much and you crawl. Open the inventory ([b]I[/b]) and press [b]X[/b] over something to drop it."
+    },
+    {
+     "title": "First tools",
+     "recipes": [
+      "stone_hatchet",
+      "stone_pick",
+      "torch",
+      "wooden_club"
+     ],
+     "text": "[b]1[/b] is your fists. [b]2[/b] to [b]6[/b] are your tools and weapons."
+    },
+    {
+     "title": "Weapons and shield",
+     "recipes": [
+      "spear",
+      "walking_staff",
+      "hunting_bow",
+      "wooden_shield"
+     ]
+    },
+    {
+     "title": "Clothes from fiber",
+     "recipes": [
+      "fiber_head",
+      "fiber_chest",
+      "fiber_legs",
+      "fiber_hands",
+      "fiber_feet"
+     ],
+     "text": "Cheap, and much better than your shirt. Click it in the inventory to wear it."
+    },
+    {
+     "title": "Hide armour",
+     "recipes": [
+      "hide_head",
+      "hide_chest",
+      "hide_legs",
+      "hide_hands",
+      "hide_feet"
+     ],
+     "text": "Hide comes from animals you defeat."
+    },
+    {
+     "title": "Food and camp",
+     "recipes": [
+      "cooked_meat",
+      "mana_draught"
+     ],
+     "text": "Build a Campfire (see [b]Stations[/b]) and stand next to it to cook.\n\n[b]X[/b] eats the best food you carry."
+    },
+    {
+     "title": "Building: the basics",
+     "text": "Press [b]B[/b] to start building.\n\n•  [b][lb] ][/b] or the mouse wheel: choose a piece\n•  [b]R[/b]: rotate\n•  [b]T[/b]: material (thatch, wood from level 3, stone from level 8)\n•  [b]Left click[/b]: place\n•  [b]X[/b]: demolish (you get materials back)\n\nPress [b]B[/b] again when you are done. While building you cannot talk, fight or use the number keys."
+    },
+    {
+     "title": "Your first shelter",
+     "pieces": [
+      "foundation",
+      "wall",
+      "doorway",
+      "ceiling",
+      "ramp",
+      "pillar"
+     ],
+     "text": "A first hut: 1 foundation, 3 walls, 1 doorway and 1 ceiling."
+    },
+    {
+     "title": "Stations",
+     "pieces": [
+      "campfire",
+      "feeding_trough",
+      "forge",
+      "kibble_mill"
+     ],
+     "text": "Campfire: cooking and draughts.\nFeeding trough: keeps your tames fed.\nForge: metal ingots.\nKibble mill: kibble, the best taming food."
+    }
+   ]
+  },
+  "adventure": {
+   "title": "Adventurer's Guide",
+   "pages": [
+    {
+     "title": "Welcome, Riftwalker",
+     "text": "The Tenth Plaza is safe ground. Step outside it and things have teeth.\n\n•  [b]E[/b]: talk (quest givers have a yellow !)\n•  [b]Left click[/b]: attack\n•  [b]Alt[/b]: roll out of the way\n•  [b]X[/b]: eat\n•  [b]M[/b]: map    [b]J[/b]: quest log"
+    },
+    {
+     "title": "Know where you are",
+     "text": "When you walk into a new area, its name appears with a recommended level.\n\n[color=#c0281f][b]RED[/b][/color]: too dangerous for you. Turn back.\n\n[color=#9a7400][b]YELLOW[/b][/color]: a fair fight.\n\n[color=#2b7d32][b]GREEN[/b][/color]: easy going.\n\nThe farther you go from the Plaza, the meaner it gets. Roads are a little kinder."
+    },
+    {
+     "title": "Start small",
+     "picture": "res://assets/ui/start_small.svg",
+     "left": "Bell Hare: about 2 bonks.\nBecomes your friend.",
+     "right": "Ridge Bear: about 18 bonks,\nand the bear gets a vote.",
+     "text": "Early on, a little creature is far easier to tame than a big, scary one."
+    },
+    {
+     "title": "Taming 1: put it to sleep",
+     "text": "Hit a creature until it is knocked out. What matters is [b]torpor[/b]:\n\n•  [b]Wooden Club[/b] (level 2): your best first choice\n•  [b]Fists[/b]: slow, but they work\n•  Blades and spears wound more than they tire. Don't kill your new friend.\n\nBig creatures need many more hits, and they hit back."
+    },
+    {
+     "title": "Taming 2: feed it",
+     "text": "Stand by the sleeping creature and press [b]E[/b]. Each press is one bite. Keep going until Taming reaches 100%.\n\n•  Plant eaters like berries, meat eaters want meat\n•  A favourite food counts double\n•  The wrong kind of food barely counts\n\nIt slowly wakes. [b]Narcoberries[/b] keep it asleep. If it wakes early it is angry and you start over."
+    },
+    {
+     "title": "Good first friends",
+     "text": "Small, plant eating and quick to fall asleep. Berries are all you need.\n\n•  [b]Bell Hare[/b]\n•  [b]Votecrow[/b]\n•  [b]Halfmask Fox[/b]\n•  [b]Marble Newt[/b]\n•  [b]Puddle Leaper[/b]\n\nSome of them run when they see you. Get close before you swing."
+    },
+    {
+     "title": "Living with tames",
+     "text": "•  [b]G[/b]: follow or stay\n•  [b];[/b]: attack what you are aiming at\n•  [b]'[/b]: change stance\n•  [b]H[/b]: allow breeding (a male and a female)\n•  [b]V[/b] / [b]U[/b]: load or unload its saddlebags"
+    },
+    {
+     "title": "Saddles",
+     "text": "Only some creatures can be ridden, and each kind needs its own saddle.\n\n1.  Tame the creature.\n2.  Learn its saddle ([b]O[/b]) once you are high enough level.\n3.  Craft it ([b]C[/b]).\n4.  With the saddle in your pack, press [b]E[/b] on your tame. It is fitted and up you go.\n\n[b]E[/b] again gets you down. On a flyer, [b]Space[/b] climbs and [b]Ctrl[/b] descends. Babies must grow up first."
+    },
+    {
+     "title": "First saddles",
+     "recipes": [
+      "saddle_sporeback",
+      "saddle_ridgeback_saurid",
+      "saddle_hook_goat",
+      "saddle_brood_moa",
+      "saddle_thorn_raptor"
+     ],
+     "text": "Every other mount has a saddle of its own: look through the crafting page."
+    }
+   ]
+  }
+ }
+}

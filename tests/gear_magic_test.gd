@@ -224,7 +224,7 @@ func _trade() -> void:
 	t.check(towns.size() == 10 and towns.values().min() >= 7 and wrong.is_empty(), "seven shops or more in each of the ten towns, each with a keeper who lives there %s %s" % [towns, wrong])
 	var free_: Array = []
 	for id: String in GameData.items:
-		if GameData.items[id].get("type", "") not in ["key", "trophy"] and Trade.plain_worth(id) <= 0.0:
+		if GameData.items[id].get("type", "") not in ["key", "trophy", "book"] and Trade.plain_worth(id) <= 0.0:
 			free_.append(id)
 	t.check(free_.is_empty(), "everything but keepsakes is worth something %s" % [free_])
 	t.check(Trade.plain_worth("aethersteel_mace") > Trade.plain_worth("iron_mace") * 2.0 and Trade.plain_worth("iron_mace") > Trade.plain_worth("primitive_mace"), "better materials, dearer goods (%d / %d / %d)" % [Trade.plain_worth("aethersteel_mace"), Trade.plain_worth("iron_mace"), Trade.plain_worth("primitive_mace")])
