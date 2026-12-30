@@ -425,3 +425,9 @@
 {"at": "Day 3, 11:56", "bot": "Lauren", "data": {"built": "feeding_trough"}, "goal": "breed", "run": 13, "t": 1798646805, "text": "Built a Feeding Trough.", "type": "tip"}
 {"at": "Day 3, 12:38", "bot": "Lauren", "data": {"detail": "berry_bush lists { \"berries\": 3, \"fiber\": 1 }; stood 2.2 m away, holding 'primitive_crossbow'", "frame": 219531, "goal": "breed", "pos": [75.0, -2.6, 1023.2], "severity": "medium", "sig": "d458bd7eed", "title": "Hitting a harvestable yields nothing of what it lists"}, "goal": "breed", "run": 13, "t": 1798646858, "text": "Found a bug: Hitting a harvestable yields nothing of what it lists", "type": "bug"}
 {"at": "Day 3, 12:54", "bot": "Mike", "data": {"quest_done": "Turn in: A Loyal Beast"}, "goal": "sigil", "run": 13, "t": 1798646920, "text": "Handed in 'A Loyal Beast'.", "type": "tip"}
+{"at": "Day 3, 15:50", "bot": "Lauren", "data": {"waystone": "road_6_0"}, "goal": "explore", "run": 13, "t": 1798647071, "text": "Attuned the waystone Long Grass Waystone, Stormroot road.", "type": "tip"}
+{"at": "Day 3, 16:46", "bot": "Mike", "data": {"waystone": "ride_gate_azure_concord"}, "goal": "sigil", "run": 13, "t": 1798647144, "text": "Took the waystone to Azure Concord Gate.", "type": "tip"}
+{"at": "Day 3, 17:01", "bot": "Mike", "data": {"quest_done": "Turn in: Hold the Streets"}, "goal": "sigil", "run": 13, "t": 1798647156, "text": "Handed in 'Hold the Streets'.", "type": "tip"}
+{"at": "Day 3, 17:01", "bot": "Mike", "data": {"level": 7}, "goal": "upkeep", "run": 13, "t": 1798647156, "text": "I'm level 7 now.", "type": "tip"}
+{"at": "Day 3, 16:58", "bot": "Jared", "data": {"made": "primitive_helm"}, "goal": "craft", "run": 13, "t": 1798647216, "text": "Made a Primitive Helm.", "type": "tip"}
+{"at": "Day 3, 18:44", "bot": "Lauren", "data": {"fragile": "vote_crow"}, "goal": "pairs", "run": 13, "t": 1798647227, "text": "A Votecrow got away or died before the club put it out.", "type": "warn"}
