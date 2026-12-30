@@ -3,7 +3,8 @@ extends Node3D
 ## the central Plaza, one quest giver and one boss altar per guild, creature
 ## spawner, HUD and player. Handles save / load and autosave.
 ##
-## Run with `-- --smoke` to execute the automated gameplay smoke test headless.
+## Run with `-- --smoke` to execute the automated gameplay smoke test headless;
+## `python tools/playtest.py run` sends in the playtest bots (tests/playtest/).
 
 const DAY_LENGTH := 2880.0   # real seconds per full day (48 min: one game hour = 2 min; NPC routines are timed to this)
 
@@ -106,6 +107,8 @@ func _ready() -> void:
 	hud.start_game.connect(_start)
 	Events.district_entered.connect(_on_district)
 	var args := OS.get_cmdline_user_args()
+	if "--playtest" in args:
+		preload("res://tests/playtest/launch.gd").attach(get_tree())   # plays through the real title screen
 	var skin_defs: Dictionary = GameData.species.duplicate()
 	skin_defs.merge(GameData.bosses)
 	preload("res://scripts/fx/creature_skin.gd").warm_all(skin_defs)   # skins off-thread (species + guardians)

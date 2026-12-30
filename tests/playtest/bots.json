@@ -1,0 +1,25 @@
+{
+  "_note": "The ten playtest bots. goals run after the shared start_game, meet_envoy, questline, guardian; names match goal_<name>() in bot.gd. budgets = game seconds per goal (default 240). Guild and Riftwalker rotate every run.",
+  "bots": [
+    {"name": "Rook", "role": "explorer", "goals": ["explore_districts", "world_map", "landmarks", "town_doors"],
+     "budgets": {"questline": 900, "explore_districts": 400, "landmarks": 500, "town_doors": 500}},
+    {"name": "Bramble", "role": "gatherer and crafter", "goals": ["harvest_all", "craft_everything"],
+     "budgets": {"questline": 900, "harvest_all": 500, "craft_everything": 900}},
+    {"name": "Mason", "role": "builder", "goals": ["build_everything", "use_structures", "demolish"],
+     "budgets": {"questline": 900, "build_everything": 900, "use_structures": 300}},
+    {"name": "Fang", "role": "fighter", "goals": ["weapons", "combat_variety", "die_and_respawn", "night_hunt"],
+     "budgets": {"questline": 900, "combat_variety": 600}},
+    {"name": "Willow", "role": "tamer", "goals": ["tame_variety", "tame_commands", "breeding"],
+     "budgets": {"questline": 900, "tame_variety": 900}},
+    {"name": "Gale", "role": "rider", "goals": ["ride_all"],
+     "budgets": {"questline": 900, "ride_all": 900}},
+    {"name": "Vesper", "role": "spellcaster", "goals": ["walker_spells", "summon_everywhere", "guild_spells", "artifacts"],
+     "budgets": {"questline": 900, "guild_spells": 400}},
+    {"name": "Juno", "role": "completionist", "goals": ["second_guild"],
+     "budgets": {"questline": 900, "second_guild": 900}},
+    {"name": "Pip", "role": "chaos tester", "goals": ["chaos"],
+     "budgets": {"questline": 900}},
+    {"name": "Sage", "role": "archivist (menus and saves)", "goals": ["menus", "town_doors"],
+     "budgets": {"questline": 900, "town_doors": 500}}
+  ]
+}

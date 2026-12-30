@@ -9,3 +9,8 @@ assets/terrain/heightmap.exr.import
 addons/dialogue_manager/
 addons/phantom_camera/
 addons/limboai/
+
+# Playtest bots: per-run logs and throwaway saves
+playtest/runs/
+playtest/board.html
+__pycache__/

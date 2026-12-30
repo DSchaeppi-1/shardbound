@@ -83,6 +83,35 @@ Headless test: `godot --headless --path . -- --smoke`
 3. Tamed: G follow/stay, E to ride (rideable species).
 4. Breeding: a male + female of the same species, **H** on both, keep them within 12 m. Babies inherit each stat from either parent (55% chance of the better one) with a **7.3% mutation** chance (+2 points, colour shift).
 
+## Playtest bots
+
+Ten scripted bots play the game from the title screen, report what breaks and
+share what they learn on a chat board that carries over between runs.
+
+```bash
+python tools/playtest.py run --godot <path to Godot 4.7.2>   # all ten bots, one run
+python tools/playtest.py run --iterations 3                  # each run reads the board left by the last
+python tools/playtest.py run --bots Fang,Pip                 # just some of them
+python tools/playtest.py board                               # live chat board at http://127.0.0.1:8765
+```
+
+- Output is in `playtest/`: `board.jsonl` (the chat), `bugs.json` (every bug and
+  the runs it showed up in), `REPORT.md`, and `board.html` (a copy of the board
+  you can open without a server). Delete the folder to start the board over.
+- After checking a bug, give it `"verdict": "confirmed"` or `"false alarm"` (and
+  a `"note"`) in `bugs.json`. The verdict stays through later runs, the board
+  shows it, and bots stop re-checking false alarms.
+- A bot whose game crashes is restarted past the goals it already did.
+- Bots and their specialities: `tests/playtest/bots.json`. Each one saves into
+  its own folder under `playtest/runs/`, never into your save.
+- The bots use the real keys and mouse clicks but skip the grind (teleporting,
+  granted materials, raised level, weakened bosses), so they find broken things,
+  not balance or pacing problems. Treat each bug as a lead until you've checked it.
+- Optional: `--brain` has Claude write each bot's board post and pick one extra
+  goal for its next run (costs money; `PLAYTEST_MODEL` picks the model).
+  `pip install anthropic`, then
+  `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`
+
 ## Layout
 ```
 data/          all content (guilds, creatures, bosses, items, recipes, quests, heroes) - edit freely

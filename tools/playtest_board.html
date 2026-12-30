@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shardbound Playtest Board</title>
+<meta name="claude:search" content="Chat board and bug list from automated playtest bots for the game Shardbound. Read what each bot found, filter by bot, and open a bug to see its details.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d2028;--soft:#666c7a;--line:#e2dfd6;--accent:#8a6410;
+	--high:#b3261e;--medium:#9a6700;--low:#4b6478;--tip:#1e6b45}
+@media (prefers-color-scheme:dark){:root{--bg:#14161c;--card:#1c1f28;--ink:#e8e6df;--soft:#9aa0ae;--line:#2e323e;--accent:#e2b85a;
+	--high:#ff897d;--medium:#e8b84a;--low:#9fbbd0;--tip:#7fd1a5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 20px 8px;max-width:1000px;margin:0 auto}
+h1{margin:0;font-size:24px;color:var(--accent)}
+header p{margin:4px 0;color:var(--soft)}
+nav{max-width:1000px;margin:0 auto;padding:8px 20px;display:flex;gap:8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line)}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:12px 20px 60px}
+.run{margin:20px 0 8px;color:var(--soft);font-weight:600;border-bottom:1px solid var(--line)}
+.msg,.bug{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-wrap:anywhere}
+.who{font-weight:650}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.05em;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px}
+.high,.crash{color:var(--high)}.medium{color:var(--medium)}.low{color:var(--low)}.tipc{color:var(--tip)}
+.meta{color:var(--soft);font-size:13px}
+pre{white-space:pre-wrap;font-size:12px;background:var(--bg);border-radius:6px;padding:8px;margin:6px 0 0;max-height:260px;overflow:auto}
+summary{cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>Shardbound Playtest Board</h1><p id="stats">Loading</p></header>
+<nav>
+	<button id="v-chat" aria-pressed="true">Chat</button>
+	<button id="v-bugs" aria-pressed="false">Bugs</button>
+	<select id="bot" aria-label="Filter by bot"><option value="">All bots</option></select>
+</nav>
+<main id="list"></main>
+<script>
+"use strict";
+const EMBEDDED = /*EMBED*/null;
+let data = EMBEDDED, view = "chat", last = "";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rank = {crash:0, high:1, medium:2, low:3};
+
+function render(){
+	if(!data) return;
+	const who = $("bot").value;
+	const names = [...new Set(data.board.map(m => m.bot))].sort();
+	if($("bot").options.length !== names.length + 1)
+		$("bot").innerHTML = '<option value="">All bots</option>' + names.map(n => `<option>${esc(n)}</option>`).join("");
+	$("bot").value = who;
+	const bugs = Object.values(data.bugs);
+	const open = bugs.filter(b => b.status === "open" && b.verdict !== "false alarm").length;
+	const sure = bugs.filter(b => b.verdict === "confirmed").length;
+	const vr = b => ({"confirmed":0, "false alarm":3}[b.verdict] ?? 1);
+	const runs = new Set(data.board.map(m => m.run)).size;
+	$("stats").textContent = `${runs} run(s), ${names.length} bot(s), ${open} open bug report(s), ${sure} confirmed`;
+	let html = "";
+	if(view === "bugs"){
+		bugs.filter(b => !who || b.bots.includes(who))
+			.sort((a,b) => vr(a) - vr(b) || (a.status !== "open") - (b.status !== "open") || rank[a.severity] - rank[b.severity] || b.bots.length - a.bots.length)
+			.forEach(b => {
+				html += `<div class="bug"><span class="tag ${esc(b.severity)}">${esc(b.severity)}</span> <span class="who">${esc(b.title)}</span>${b.verdict ? `<span class="tag ${b.verdict === "confirmed" ? "tipc" : "low"}">${esc(b.verdict)}</span>` : ""}
+					${b.note ? `<div>${esc(b.note)}</div>` : ""}
+					<div class="meta">${esc(b.status)} &middot; first run ${b.first_run}, last run ${b.last_run} &middot; ${esc(b.bots.join(", "))} &middot; during ${esc(b.goal)}</div>
+					${b.detail ? `<details><summary class="meta">Details</summary><pre>${esc(b.detail)}</pre></details>` : ""}</div>`;
+			});
+	} else {
+		const msgs = data.board.filter(m => m.type !== "result" && (!who || m.bot === who));
+		const byRun = {};
+		msgs.forEach(m => (byRun[m.run] ||= []).push(m));
+		Object.keys(byRun).sort((a,b) => b - a).forEach(r => {
+			html += `<div class="run">Run ${esc(r)}</div>`;
+			byRun[r].forEach(m => {
+				const sev = m.type === "bug" ? m.data.severity : m.type === "tip" ? "tipc" : m.type === "warn" ? "medium" : "";
+				const tag = m.type === "chat" || m.type === "summary" ? "" : `<span class="tag ${esc(sev)}">${esc(m.type === "warn" ? "heads up" : m.type)}</span>`;
+				const when = m.t ? new Date(m.t * 1000).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) : "";
+				html += `<div class="msg"><span class="who">${esc(m.bot)}</span>${tag} <span class="meta">${esc(when)}</span><div>${esc(m.text)}</div></div>`;
+			});
+		});
+	}
+	$("list").innerHTML = html || '<p class="meta">Nothing yet. Run: python tools/playtest.py run</p>';
+}
+
+for(const v of ["chat","bugs"]) $("v-" + v).onclick = () => {
+	view = v;
+	for(const o of ["chat","bugs"]) $("v-" + o).setAttribute("aria-pressed", o === v);
+	render();
+};
+$("bot").onchange = render;
+
+async function poll(){
+	try{
+		const text = await (await fetch("data.json", {cache:"no-store"})).text();
+		if(text !== last){ last = text; data = JSON.parse(text); render(); }
+	}catch(e){ $("stats").textContent = "Board server not reachable"; }
+	setTimeout(poll, 3000);
+}
+if(EMBEDDED) render(); else poll();
+</script>
+</body>
+</html>
