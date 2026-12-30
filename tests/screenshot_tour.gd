@@ -716,6 +716,68 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		print("saved ", rid[0])
 		p.dismount()
 		rcr.queue_free()
+	# M23 ability effects: breath cones, storm, spores, veil, ward, ping.
+	for ab in [["fx_breath", ["heath_drake", "sparkwyrm", "mire_crawler"]], ["fx_magic", ["thunder_strider", "sporeback", "dire_lynx", "gapshell_snail", "stilt_owl", "mosshulk"]]]:
+		if not only.split(",").has(ab[0]):
+			continue
+		var fc: Vector3 = Vector3(-14, 0, 112)
+		fc.y = GameData.height(fc.x, fc.z) + 1.0
+		main.streamer.ensure_loaded(fc)
+		p.global_position = fc
+		p._yaw = 0.0
+		p._pitch = -0.12
+		p.spring.spring_length = 4.0
+		GameState.mana = 9999.0
+		var fcs: Array = []
+		var fx_x := -10.0
+		for fid: String in ab[1]:
+			var fcr := Creature.new()
+			fcr.setup(fid, 5)
+			main.spawner.add_child(fcr)
+			var fsz := float(GameData.species[fid].get("size", 1.0))
+			fx_x += 2.0 + fsz * 1.4
+			var fz: float = fc.z - 14.0
+			fcr.global_position = Vector3(fc.x + fx_x, GameData.height(fc.x + fx_x, fz) + 0.2, fz)
+			fx_x += fsz * 1.4
+			fcr._become_tamed()
+			fcr._ability_cd = 0.0
+			fcr.rotation.y = -PI * 0.35 if ab[0] == "fx_breath" else 0.0
+			fcr.set_physics_process(false)
+			fcs.append(fcr)
+			var foe := Creature.new()
+			foe.setup("greycoat_wolf", 1)
+			main.spawner.add_child(foe)
+			var fp := fcr.global_position + fcr.global_transform.basis.z * 5.0
+			foe.global_position = Vector3(fp.x, GameData.height(fp.x, fp.z) + 0.2, fp.z)
+			foe.set_physics_process(false)
+			fcs.append(foe)
+		p.visible = false
+		for i in 15:
+			await get_tree().process_frame
+		# Software renders draw ~1 frame a second: slow game time down so the
+		# particles get real simulation steps before the capture.
+		Engine.time_scale = 0.04
+		for fcr in fcs:
+			if fcr.tamed:
+				fcr.use_ability(false, null)
+		var sim_t := 0.0
+		var sim_want := 0.4 if ab[0] == "fx_breath" else 0.9       # seconds of game time
+		var guard := 0
+		while sim_t < sim_want and guard < 600:
+			for fcr in fcs:
+				fcr.body.animate(1.0 / 30.0, 0.0, false, false)
+			await get_tree().process_frame
+			sim_t += get_process_delta_time()
+			guard += 1
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(ab[0] + ".png"))
+		Engine.time_scale = 1.0
+		print("saved ", ab[0])
+		for fcr in fcs:
+			if fcr.veiled:
+				fcr.set_veil(false)
+			GameState.tames.erase(fcr)
+			fcr.queue_free()
+		p.visible = true
 	# M23 attack poses: each creature frozen in its wind-up, then mid-strike.
 	if only.split(",").has("attacks"):
 		var ac: Vector3 = Vector3(-14, 0, 112)

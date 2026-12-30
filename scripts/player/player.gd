@@ -1006,6 +1006,17 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 		ward_hp -= soak
 		amount -= soak
 		FX.glint(global_position + Vector3.UP * 1.4, Color(0.7, 0.9, 1.0), 1.0)
+		var wb := get_node_or_null("WardBubble") as MeshInstance3D
+		if wb:
+			if ward_hp <= 0.0:
+				var tw := wb.create_tween()
+				tw.tween_property(wb, "scale", Vector3.ONE * 1.4, 0.2)
+				tw.tween_callback(wb.queue_free)
+				wb.name = "WardBubbleGone"
+				Sound.play("harvest_stone", global_position, 1.6)
+			else:
+				wb.scale = Vector3.ONE * 1.12
+				wb.create_tween().tween_property(wb, "scale", Vector3.ONE, 0.15)
 		if amount <= 0.0:
 			return
 	if body:
@@ -1059,6 +1070,8 @@ var leap_v := Vector3.ZERO         # Updraft Leap: horizontal carry until landin
 var _leap_up := 0.0
 var _lantern: OmniLight3D = null
 var _lantern_t := 0.0
+var _wisp: MeshInstance3D = null
+var _hb_t := 0.0
 var dots: Array = []               # bleed / poison / burn from creature moves
 var _dot_acc := 0.0
 
@@ -1093,6 +1106,11 @@ func lantern(t: float, col: Color) -> void:
 	_lantern.light_color = col.lerp(Color(1.0, 0.9, 0.7), 0.5)
 	_lantern.visible = true
 	_lantern_t = t
+	if _wisp == null or not is_instance_valid(_wisp):
+		_wisp = preload("res://scripts/fx/ability_fx.gd").wisp(col)
+		add_child(_wisp)
+	_wisp.visible = true
+	Sound.play("shimmer", global_position, 1.3, -6.0)
 
 
 func add_dot(dps: float, t: float, kind: String, src: Node) -> void:
@@ -1102,8 +1120,18 @@ func add_dot(dps: float, t: float, kind: String, src: Node) -> void:
 func _tick_m23(dt: float) -> void:
 	if _lantern and _lantern.visible:
 		_lantern_t -= dt
+		var wt := Time.get_ticks_msec() * 0.001
+		if _wisp and is_instance_valid(_wisp):
+			_wisp.position = Vector3(0.7 + sin(wt * 1.3) * 0.15, 2.4 + sin(wt * 2.1) * 0.12, -0.3 + cos(wt * 1.1) * 0.15)
 		if _lantern_t <= 0.0:
 			_lantern.visible = false
+			if _wisp and is_instance_valid(_wisp):
+				_wisp.visible = false
+	if GameState.senses.has("heartbeat"):
+		_hb_t -= dt
+		if _hb_t <= 0.0:
+			_hb_t = 1.15
+			Sound.play("heartbeat", null, 1.0, -9.0)
 	if dots.is_empty():
 		return
 	var total := 0.0
