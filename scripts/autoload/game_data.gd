@@ -133,6 +133,7 @@ func set_seed(s: int) -> void:
 		_arena_r_min = minf(_arena_r_min, c.length())
 		_arena_r_max = maxf(_arena_r_max, c.length())
 	_build_rivers()
+	_plan_keep()
 
 
 func _load(file: String) -> Dictionary:
@@ -223,6 +224,10 @@ func is_city(x: float, z: float) -> bool:
 ## Ground height, with each boss arena flattened to one level.
 func height(x: float, z: float) -> float:
 	var h := _terrain_height(x, z)
+	if keep_r > 0.0:
+		var kd := Vector2(x, z).distance_to(keep_xz)
+		if kd < keep_r + KEEP_BLEND:
+			h = lerpf(keep_floor, h, smoothstep(keep_r, keep_r + KEEP_BLEND, kd))
 	var r := Vector2(x, z).length()
 	if r < _arena_r_min - ARENA_RADIUS - ARENA_BLEND or r > _arena_r_max + ARENA_RADIUS + ARENA_BLEND:
 		return h
@@ -863,3 +868,62 @@ func road_dist(x: float, z: float) -> float:
 
 func on_road(x: float, z: float) -> bool:
 	return road_dist(x, z) < _road_w * 0.5
+
+
+
+# ---------------------------------------------------------------- M24 the Bandit Keep
+
+const KEEP_BLEND := 40.0
+var camp_clear: Array = []         # [Vector2 centre, radius]: bandit camp / keep grounds (no scatter)
+
+
+func in_camp_ground(x: float, z: float) -> bool:
+	for c: Array in camp_clear:
+		if Vector2(x, z).distance_squared_to(c[0]) < float(c[1]) * float(c[1]):
+			return true
+	return false
+var keep_xz := Vector2.ZERO
+var keep_floor := 0.0
+var keep_r := 0.0                 # 0 = no keep (yet)
+var keep_yaw := 0.0
+
+
+## One Bandit Keep, far out in the wilds on a levelled plateau: the gentlest,
+## driest wild spot on a ring ~4.3 km out, away from roads, towns and ranges.
+func _plan_keep() -> void:
+	keep_r = 0.0
+	var cfg: Dictionary = bandit_cfg.get("keep", {})
+	if cfg.is_empty() or town_centres.is_empty():
+		return
+	var R := float(cfg.get("radius", 40.0))
+	var best_score := INF
+	for k in 180:
+		var a := TAU * float(k) / 180.0 + 0.017
+		for rr in [4000.0, 4250.0, 4500.0]:
+			var p: Vector2 = Vector2(cos(a), sin(a)) * float(rr)
+			if not is_wild(p.x, p.y) or range_at(p.x, p.y) > 0.05 or road_dist(p.x, p.y) < R + 60.0:
+				continue
+			var hs: Array = []
+			var wet := false
+			for o: Vector2 in [Vector2.ZERO, Vector2(R, 0), Vector2(-R, 0), Vector2(0, R), Vector2(0, -R), Vector2(R, R) * 0.7, Vector2(-R, R) * 0.7, Vector2(R, -R) * 0.7, Vector2(-R, -R) * 0.7]:
+				hs.append(_terrain_height(p.x + o.x, p.y + o.y))
+				if not fluid_at(p.x + o.x, p.y + o.y).is_empty():
+					wet = true
+			if wet:
+				continue
+			var lo: float = hs.min()
+			var hi: float = hs.max()
+			if lo < -3.0:
+				continue
+			var score: float = hi - lo
+			if score < best_score:
+				best_score = score
+				keep_xz = p
+				keep_floor = (lo + hi) * 0.5
+				keep_yaw = a + PI          # the gate faces back toward the plaza
+	if best_score < INF:
+		keep_r = R
+
+
+func keep_pos() -> Vector3:
+	return Vector3(keep_xz.x, keep_floor, keep_xz.y)

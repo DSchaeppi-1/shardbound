@@ -3836,5 +3836,39 @@ func _m24_bandits(p: Node3D) -> void:
 	check(sv["bandit_camps"].has(site["id"]), "camp state is part of the save")
 	bc.drop(site["id"])
 	GameState.bandit_camps.erase(site["id"])
+	# The Bandit Keep and the Bandit King.
+	var kp: Vector3 = GameData.keep_pos()
+	var k_flat: bool = absf(GameData.height(kp.x, kp.z) - GameData.keep_floor) < 0.05 and absf(GameData.height(kp.x + 28.0, kp.z - 28.0) - GameData.keep_floor) < 0.05
+	check(GameData.keep_r > 0.0 and GameData.is_wild(kp.x, kp.z) and k_flat and bc.sites[0]["id"] == "keep" and Vector2(kp.x, kp.z).length() > 3800.0,
+		"the Bandit Keep stands far out in the wilds on a levelled plateau (%.0f m out)" % Vector2(kp.x, kp.z).length())
+	main.streamer.ensure_loaded(kp)
+	var ks: Dictionary = bc.sites[0]
+	var kn = bc.build_keep(ks)
+	bc._live["keep"] = kn
+	var k_tops: Array = kn.get_meta("tower_tops", [])
+	var k_cols: int = kn.find_children("*", "StaticBody3D", true, false).size()
+	check(k_tops.size() >= 8 and k_cols >= 30 and kn.has_meta("throne") and kn.big_chest, "the keep: curtain walls with a wall-walk, four towers, a gatehouse, stairs, the keep and a throne (%d solid pieces)" % k_cols)
+	p.global_position = kp + Vector3(70, 0, 0)
+	p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 1.0
+	bc.spawn_crew(kn)
+	var king = kn.get_meta("king")
+	for b in kn.crew:
+		b.set_physics_process(false)
+	check(kn.crew.size() == (GameData.bandit_cfg["keep"]["crew"] as Array).size() + 1 and king.role.get("king", false) and king.max_hp > 3000.0,
+		"the garrison turns out (%d), with %s (%.0f hp)" % [kn.crew.size(), king.def["name"], king.max_hp])
+	var hud_k := get_tree().get_first_node_in_group("hud")
+	king.take_damage(king.max_hp * 0.45, 0.0, p)
+	var phase1: bool = king.king_phase == 1 and bc.guards_called == 1 and hud_k.boss == king
+	king.take_damage(king.max_hp * 0.3, 0.0, p)
+	check(phase1 and king.king_phase == 2 and king.berserk and king.stat("speed") > float(king.def["speed"]), "the King shows a boss bar, calls his guards at 60%% and goes berserk at 30%%")
+	for b in kn.crew:
+		if is_instance_valid(b) and b.state != Creature.State.DEAD:
+			b.take_damage(b.max_hp * 3.0 + 10.0, 0.0, p)
+	await frames(2)
+	var crown0 := GameState.count("bandit_crown")
+	kn.chest.interact(p)
+	check(GameState.bandit_camp_state("keep") == "looted" and GameState.count("bandit_crown") == crown0 + 1 and hud_k.boss == null, "the keep falls with its King; his hoard holds the Crown of the Bandit King")
+	bc.drop("keep")
+	GameState.bandit_camps.erase("keep")
 	p.global_position = pos0
 	await frames(2)

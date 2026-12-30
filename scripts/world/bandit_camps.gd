@@ -21,6 +21,7 @@ var built_count := 0            # tests
 
 class CampNode extends Node3D:
 	var site: Dictionary
+	var big_chest := false
 	var mgr: Node
 	var crew: Array = []
 	var chest: Node3D = null
@@ -78,10 +79,17 @@ func cfg() -> Dictionary:
 	return GameData.bandit_cfg
 
 
+## A camp size's settings ("keep" = the Bandit Keep).
+func camp_cfg(size: String) -> Dictionary:
+	return cfg().get("keep", {}) if size == "keep" else cfg().get("camps", {}).get(size, {})
+
+
 ## Deterministic camp sites in the wilds: away from towns, the plaza, roads,
 ## water and each other; on gentle ground.
 func _plan_sites() -> void:
 	sites.clear()
+	if GameData.keep_r > 0.0:
+		sites.append({"id": "keep", "size": "keep", "pos": GameData.keep_pos(), "yaw": GameData.keep_yaw})
 	var rng := RandomNumberGenerator.new()
 	rng.seed = GameData.world_seed * 31 + 7
 	var camps: Dictionary = cfg().get("camps", {})
@@ -106,12 +114,19 @@ func _plan_sites() -> void:
 			p.y = GameData.height(p.x, p.z)
 			sites.append({"id": "%s_%d" % [size, made], "size": size, "pos": p, "yaw": rng.randf() * TAU})
 			made += 1
+	# Scatter keeps off the camp grounds and the keep (terrain_streamer._is_blocked).
+	GameData.camp_clear.clear()
+	for st in sites:
+		var rad := float(camp_cfg(st["size"]).get("radius", 10.0)) + (12.0 if st["size"] == "keep" else 4.0)
+		GameData.camp_clear.append([Vector2(st["pos"].x, st["pos"].z), rad])
 
 
 func site_ok(p: Vector3, radius: float) -> bool:
 	if Vector2(p.x, p.z).length() < 500.0 or Vector2(p.x, p.z).length() > GameData.WORLD_RADIUS - GameData.BORDER_WIDTH - 60.0:
 		return false
 	if not GameData.is_wild(p.x, p.z):
+		return false
+	if GameData.keep_r > 0.0 and Vector2(p.x, p.z).distance_to(GameData.keep_xz) < 600.0:
 		return false
 	for i in GameData.DISTRICT_COUNT:
 		if GameData.territory_dist(i, p.x, p.z) < 900.0:
@@ -138,11 +153,12 @@ func _process(dt: float) -> void:
 	for s in sites:
 		var d := Vector2(pl.global_position.x - s["pos"].x, pl.global_position.z - s["pos"].z).length()
 		var id: String = s["id"]
-		if d < BUILD_R and not _live.has(id):
+		var big := 1.6 if s["size"] == "keep" else 1.0
+		if d < BUILD_R * big and not _live.has(id):
 			_live[id] = build_camp(s)
-		elif d > DROP_R and _live.has(id):
+		elif d > DROP_R * big and _live.has(id):
 			drop(id)
-		if _live.has(id) and d < CREW_R:
+		if _live.has(id) and d < CREW_R * big:
 			var cn: CampNode = _live[id]
 			if not cn.spawned and GameState.bandit_camp_state(id) != "cleared":
 				spawn_crew(cn)
@@ -165,7 +181,7 @@ func camp_node(id: String) -> Node:
 
 func spawn_crew(cn: CampNode) -> void:
 	cn.spawned = true
-	var c: Dictionary = cfg()["camps"][cn.site["size"]]
+	var c: Dictionary = camp_cfg(cn.site["size"])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(cn.site["id"])
 	var lvl := Creature.roll_level(cn.site["pos"])
@@ -188,7 +204,38 @@ func spawn_crew(cn: CampNode) -> void:
 		b.home = at
 		b.camp = cn
 		cn.crew.append(b)
+	if cn.site["size"] == "keep":
+		var kb: Creature = Bandit.new()
+		kb.setup("bandit_king", clampi(lvl + 8, 10, 99))
+		main.spawner.add_child(kb)
+		var throne: Vector3 = cn.get_meta("throne", cn.site["pos"])
+		kb.global_position = throne + Vector3.UP * 0.5
+		kb.home = throne
+		kb.camp = cn
+		cn.crew.append(kb)
+		cn.set_meta("king", kb)
 	crews_spawned += 1
+
+
+## The King's call at 60 % health: guards pour out of the keep.
+func call_guards(cn: CampNode) -> void:
+	var c: Dictionary = camp_cfg("keep")
+	var door: Vector3 = cn.get_meta("keep_door", cn.site["pos"])
+	var lvl := Creature.roll_level(cn.site["pos"]) + 2
+	for rid: String in c.get("guards", []):
+		var b: Creature = Bandit.new()
+		b.setup(rid, lvl)
+		main.spawner.add_child(b)
+		b.global_position = door + Vector3(randf_range(-2.0, 2.0), 0.5, randf_range(-2.0, 2.0))
+		b.home = door
+		b.camp = cn
+		cn.crew.append(b)
+		b.state = Creature.State.CHASE
+		b.target = main.player
+	guards_called += 1
+
+
+var guards_called := 0          # tests
 
 
 var crews_spawned := 0          # tests
@@ -196,7 +243,7 @@ var crews_spawned := 0          # tests
 
 func cleared(site: Dictionary) -> void:
 	GameState.set_bandit_camp(site["id"], "cleared")
-	var c: Dictionary = cfg()["camps"][site["size"]]
+	var c: Dictionary = camp_cfg(site["size"])
 	GameState.gain_xp(int(c.get("xp", 100)))
 	Events.say("Bandit camp cleared! The chest is yours (E)")
 	Sound.play("level_up", site["pos"], 0.8)
@@ -207,7 +254,7 @@ var camps_cleared := 0          # tests
 
 
 func loot(site: Dictionary, at: Vector3) -> Dictionary:
-	var c: Dictionary = cfg()["camps"][site["size"]]
+	var c: Dictionary = camp_cfg(site["size"])
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(site["id"]) + int(GameState.bandit_camps.get(site["id"], {}).get("day", 0))
 	var got := {}
@@ -286,6 +333,8 @@ func _ground(cn: Node3D, local: Vector3) -> float:
 
 ## Build one camp's structures (local space, y = ground under each piece).
 func build_camp(s: Dictionary) -> CampNode:
+	if s["size"] == "keep":
+		return build_keep(s)
 	var cn := CampNode.new()
 	cn.site = s
 	cn.mgr = self
@@ -294,7 +343,7 @@ func build_camp(s: Dictionary) -> CampNode:
 	cn.add_to_group("bandit_camp")
 	cn.global_position = s["pos"]
 	cn.rotation.y = float(s["yaw"])
-	var c: Dictionary = cfg()["camps"][s["size"]]
+	var c: Dictionary = camp_cfg(s["size"])
 	var R := float(c.get("radius", 10.0))
 	var wood := _mat("wood", Color(0.36, 0.25, 0.16))
 	var dark := _mat("darkwood", Color(0.22, 0.15, 0.1))
@@ -483,3 +532,200 @@ func _longhouse(cn: Node3D, at: Vector3, wood: Material, dark: Material) -> void
 	_part(cn, roof, _mat("thatch", Color(0.5, 0.42, 0.24)), at + Vector3(0, 3.7, 0))
 	for z in [-L * 0.5, L * 0.5]:
 		_cyl(cn, 0.12, 4.9, dark, at + Vector3(0, 2.45, z))
+
+
+
+# ------------------------------------------------------------------ the Bandit Keep
+
+## The Bandit Keep: a stone castle on a levelled plateau. Curtain walls with a
+## walkable wall-walk and merlons, four round corner towers with red roofs, a
+## gatehouse facing +x (toward the plaza), stairs up to the walls, a square
+## keep with a throne before its door, tents, fires and the King's hoard.
+func build_keep(s: Dictionary) -> CampNode:
+	var cn := CampNode.new()
+	cn.site = s
+	cn.mgr = self
+	cn.name = "BanditKeep"
+	add_child(cn)
+	cn.add_to_group("bandit_camp")
+	cn.add_to_group("bandit_keep")
+	cn.global_position = s["pos"]
+	cn.rotation.y = float(s["yaw"])
+	var c: Dictionary = camp_cfg("keep")
+	var H := float(c.get("half", 30.0))
+	var WH := float(c.get("wall_h", 9.0))
+	var stone: Material = _keep_stone()
+	var dark_stone := _mat("darkstone", Color(0.33, 0.31, 0.3))
+	var roofm := _mat("roof", Color(0.45, 0.1, 0.08))
+	var wood := _mat("wood", Color(0.36, 0.25, 0.16))
+	var dark := _mat("darkwood", Color(0.22, 0.15, 0.1))
+	var T := 2.4                     # wall thickness
+	var gate := 7.0                  # gate opening
+	var found := 4.0                 # foundation below the floor
+	var tops: Array = []
+	# Curtain walls (+x side split round the gate).
+	for side in [Vector3(0, 0, -H), Vector3(0, 0, H)]:
+		_box(cn, Vector3(H * 2.0 + T, WH + found, T), stone, side + Vector3(0, (WH - found) * 0.5, 0), Vector3.ZERO, true)
+	_box(cn, Vector3(T, WH + found, H * 2.0), stone, Vector3(-H, (WH - found) * 0.5, 0), Vector3.ZERO, true)
+	var seg := (H * 2.0 - gate) * 0.5
+	for zs in [-1.0, 1.0]:
+		_box(cn, Vector3(T, WH + found, seg), stone, Vector3(H, (WH - found) * 0.5, zs * (gate * 0.5 + seg * 0.5)), Vector3.ZERO, true)
+	_box(cn, Vector3(T + 0.4, 2.2, gate + 1.0), dark_stone, Vector3(H, WH - 1.1, 0), Vector3.ZERO, true)   # lintel over the gate
+	# Merlons along the outer edge of the wall-walk (one MultiMesh).
+	var mer := BoxMesh.new()
+	mer.size = Vector3(1.0, 1.3, 0.7)
+	var mx: Array = []
+	var step := 2.2
+	for k in int(H * 2.0 / step):
+		var t := -H + (k + 0.5) * step
+		mx.append(Transform3D(Basis(), Vector3(t, WH + 0.65, -H - T * 0.35)))
+		mx.append(Transform3D(Basis(), Vector3(t, WH + 0.65, H + T * 0.35)))
+		mx.append(Transform3D(Basis(Vector3.UP, PI / 2), Vector3(-H - T * 0.35, WH + 0.65, t)))
+		if absf(t) > gate * 0.5 + 0.5:
+			mx.append(Transform3D(Basis(Vector3.UP, PI / 2), Vector3(H + T * 0.35, WH + 0.65, t)))
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = mer
+	mm.instance_count = mx.size()
+	for i in mx.size():
+		mm.set_instance_transform(i, mx[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	mmi.material_override = stone
+	cn.add_child(mmi)
+	# Archer posts on the wall-walk.
+	for o in [Vector3(0, 0, -H), Vector3(0, 0, H), Vector3(-H, 0, -H * 0.4), Vector3(-H, 0, H * 0.4)]:
+		tops.append(cn.global_transform * (o + Vector3(0, WH + 0.2, 0)))
+	# Corner towers.
+	for cx in [-1.0, 1.0]:
+		for cz in [-1.0, 1.0]:
+			var tp := Vector3(cx * H, 0, cz * H)
+			_cyl(cn, 4.2, WH + 6.0 + found, stone, tp + Vector3(0, (WH + 6.0 - found) * 0.5, 0))
+			var tsb := StaticBody3D.new()
+			var tcs := CollisionShape3D.new()
+			var tcyl := CylinderShape3D.new()
+			tcyl.radius = 4.2
+			tcyl.height = WH + 6.0 + found
+			tcs.shape = tcyl
+			tsb.add_child(tcs)
+			tsb.position = tp + Vector3(0, (WH + 6.0 - found) * 0.5, 0)
+			cn.add_child(tsb)
+			var cone := CylinderMesh.new()
+			cone.top_radius = 0.0
+			cone.bottom_radius = 5.0
+			cone.height = 5.5
+			cone.radial_segments = 10
+			_part(cn, cone, roofm, tp + Vector3(0, WH + 6.0 + 2.75, 0))
+			tops.append(cn.global_transform * (tp + Vector3(0, WH + 6.2, 0)))
+	# Gatehouse towers flank the gate.
+	for zs in [-1.0, 1.0]:
+		var gp := Vector3(H + 1.5, 0, zs * (gate * 0.5 + 3.2))
+		_box(cn, Vector3(6.0, WH + 4.5 + found, 6.0), stone, gp + Vector3(0, (WH + 4.5 - found) * 0.5, 0), Vector3.ZERO, true)
+		var pr := PrismMesh.new()
+		pr.size = Vector3(6.6, 3.0, 6.6)
+		_part(cn, pr, roofm, gp + Vector3(0, WH + 4.5 + 1.5, 0))
+	# Stairs up to the wall-walk (inside, along the north and south walls).
+	for zs in [-1.0, 1.0]:
+		for k in 10:
+			var sh := WH * float(k + 1) / 10.0
+			_box(cn, Vector3(1.4, sh, 2.0), dark_stone, Vector3(-H * 0.5 + k * 1.3, sh * 0.5, zs * (H - T * 0.5 - 1.2)), Vector3.ZERO, true)
+	# The keep: a square tower with a door facing the gate.
+	var kp := Vector3(-H * 0.35, 0, 0)
+	var KS := 15.0
+	var KH := 17.0
+	_box(cn, Vector3(KS, KH + found, 1.6), stone, kp + Vector3(0, (KH - found) * 0.5, -KS * 0.5), Vector3.ZERO, true)
+	_box(cn, Vector3(KS, KH + found, 1.6), stone, kp + Vector3(0, (KH - found) * 0.5, KS * 0.5), Vector3.ZERO, true)
+	_box(cn, Vector3(1.6, KH + found, KS), stone, kp + Vector3(-KS * 0.5, (KH - found) * 0.5, 0), Vector3.ZERO, true)
+	for zs in [-1.0, 1.0]:
+		_box(cn, Vector3(1.6, KH + found, KS * 0.5 - 2.0), stone, kp + Vector3(KS * 0.5, (KH - found) * 0.5, zs * (KS * 0.25 + 1.0)), Vector3.ZERO, true)
+	_box(cn, Vector3(1.8, KH - 5.0, 4.2), stone, kp + Vector3(KS * 0.5, 5.0 + (KH - 5.0) * 0.5, 0), Vector3.ZERO, true)   # over the door
+	_box(cn, Vector3(KS + 0.6, 0.6, KS + 0.6), dark_stone, kp + Vector3(0, KH, 0), Vector3.ZERO, true)
+	var kpr := PrismMesh.new()
+	kpr.size = Vector3(KS + 1.2, 4.0, KS + 1.2)
+	_part(cn, kpr, roofm, kp + Vector3(0, KH + 2.3, 0))
+	for k in 6:     # banners down the keep's face
+		var bz := -KS * 0.35 + k * KS * 0.14
+		if absf(bz) < 2.5:
+			continue
+		_box(cn, Vector3(0.05, 4.5, 1.4), _mat("banner", Color(0.08, 0.06, 0.06)), kp + Vector3(KS * 0.5 + 0.85, KH - 4.0, bz))
+		_box(cn, Vector3(0.06, 0.9, 0.9), _mat("mark", Color(0.75, 0.1, 0.08)), kp + Vector3(KS * 0.5 + 0.9, KH - 3.6, bz), Vector3(PI / 4, 0, 0))
+	cn.set_meta("keep_door", cn.global_transform * (kp + Vector3(KS * 0.5 + 2.0, 0.2, 0)))
+	# The throne before the keep's door, on a dais.
+	var throne := kp + Vector3(KS * 0.5 + 7.0, 0, 0)
+	_box(cn, Vector3(5.0, 0.6, 5.0), dark_stone, throne + Vector3(0, 0.3, 0), Vector3.ZERO, true)
+	_box(cn, Vector3(1.4, 1.0, 1.4), _mat("throne", Color(0.35, 0.08, 0.08)), throne + Vector3(-0.8, 1.1, 0))
+	_box(cn, Vector3(0.3, 2.6, 1.6), _mat("throne", Color(0.35, 0.08, 0.08)), throne + Vector3(-1.5, 1.9, 0))
+	cn.set_meta("throne", cn.global_transform * (throne + Vector3(1.5, 0.7, 0)))
+	# Courtyard: fires, tents, crates.
+	for fp in [Vector3(H * 0.45, 0, -H * 0.5), Vector3(H * 0.45, 0, H * 0.5)]:
+		var fire := Node3D.new()
+		fire.position = fp
+		cn.add_child(fire)
+		AFX.hearth_flames(fire)
+		var fl := OmniLight3D.new()
+		fl.light_color = Color(1.0, 0.55, 0.2)
+		fl.light_energy = 2.6
+		fl.omni_range = 14.0
+		fl.position = fp + Vector3(0, 1.4, 0)
+		cn.add_child(fl)
+		for k in 8:
+			var a := TAU * k / 8.0
+			var sp := SphereMesh.new()
+			sp.radius = 0.3
+			sp.height = 0.42
+			_part(cn, sp, dark_stone, fp + Vector3(cos(a) * 1.0, 0.12, sin(a) * 1.0))
+	var cloth_cols := [Color(0.45, 0.12, 0.1), Color(0.32, 0.28, 0.2), Color(0.2, 0.2, 0.18)]
+	for k in 5:
+		var tp2 := Vector3(H * 0.1 + (k % 3) * 6.0 - 6.0, 0, (-1.0 if k < 3 else 1.0) * H * 0.7)
+		var tent := Node3D.new()
+		tent.position = tp2
+		cn.add_child(tent)
+		var pm := PrismMesh.new()
+		pm.size = Vector3(2.8, 1.9, 3.6)
+		_part(tent, pm, _mat("cloth%d" % (k % 3), cloth_cols[k % 3]), Vector3(0, 0.95, 0))
+	for k in 6:
+		_box(cn, Vector3(0.8, 0.8, 0.8), wood, Vector3(-H * 0.75 + (k % 2) * 1.0, 0.4, -6.0 + k * 2.2), Vector3(0, k * 0.7, 0), true)
+	# The King's hoard.
+	var ch := CampChest.new()
+	ch.camp = cn
+	ch.position = kp + Vector3(KS * 0.5 + 9.5, 0, 3.5)
+	cn.add_child(ch)
+	ch.add_to_group("interactable")
+	var cbm := BoxMesh.new()
+	cbm.size = Vector3(1.8, 1.0, 1.1)
+	_part(ch, cbm, _mat("chest", Color(0.42, 0.24, 0.12)), Vector3(0, 0.5, 0))
+	var band := BoxMesh.new()
+	band.size = Vector3(1.84, 0.14, 1.14)
+	_part(ch, band, _mat("gold", Color(0.85, 0.65, 0.25), 0.3), Vector3(0, 0.8, 0))
+	var ccs := CollisionShape3D.new()
+	var cbs := BoxShape3D.new()
+	cbs.size = cbm.size
+	ccs.shape = cbs
+	ccs.position.y = 0.5
+	ch.add_child(ccs)
+	cn.chest = ch
+	cn.big_chest = true
+	if GameState.bandit_camp_state(s["id"]) == "looted":
+		ch.looted = true
+	cn.set_meta("tower_tops", tops)
+	built_count += 1
+	return cn
+
+
+
+var _stone_mat: Material = null
+
+
+## Pale dressed stone for the keep (the CC0 rock texture, lightened), plain grey without it.
+func _keep_stone() -> Material:
+	if _stone_mat == null:
+		var tm = null
+		if main and main.get("streamer") and main.streamer.has_method("textured_mat"):
+			tm = main.streamer.textured_mat(main.streamer.TERRAIN_TEX + "rock_face", Color(0.92, 0.9, 0.86), 0.45)
+		if tm == null:
+			tm = StandardMaterial3D.new()
+			tm.albedo_color = Color(0.62, 0.6, 0.56)
+		tm.roughness = 0.92
+		tm.uv1_triplanar = true
+		_stone_mat = tm
+	return _stone_mat
