@@ -531,3 +531,32 @@
 {"at": "Day 1, 00:08", "bot": "Chad", "data": {"status": "ChadDay 1"}, "goal": "upkeep", "run": 15, "t": 1798671450, "text": "Day 1: 0 tallies in hand; earned: nothing yet; spent 0; 0 trips to market; sells best: nothing yet; no sale yet; level 1", "type": "chat"}
 {"at": "Day 1, 00:07", "bot": "Beth", "data": {"status": "BethDay 1"}, "goal": "upkeep", "run": 15, "t": 1798671451, "text": "Day 1: army of 0 (most at once 0), 0 levels together; in it: nobody yet; base of 0 pieces, 0 troughs' worth of food left: 0; 0 pieces of food put out; 0 babies born, 0 mutated; 0 starved; level 1", "type": "chat"}
 {"at": "Day 1, 02:04", "bot": "Beth", "data": {"told": "nofield"}, "goal": "settle", "run": 15, "t": 1798671528, "text": "I looked for a field or a planter among the building pieces and there is none, so my farm will be troughs, a kitchen and whatever I can pick nearby. I would love to plant things.", "type": "warn"}
+{"at": "Day 1, 03:37", "bot": "Beth", "data": {"level": 2}, "goal": "upkeep", "run": 15, "t": 1798671588, "text": "I'm level 2 now.", "type": "tip"}
+{"at": "Day 1, 04:17", "bot": "Beth", "data": {"told": "army1"}, "goal": "army", "run": 15, "t": 1798671613, "text": "The army has 1 now: a Bloomshroom (level 2) joined.", "type": "tip"}
+{"at": "Day 1, 05:56", "bot": "Chad", "data": {"told": "soldvesper_sallow0"}, "goal": "sell", "run": 15, "t": 1798671710, "text": "Vesper Sallow of The Other Half paid me 253 tallies.", "type": "tip"}
+{"at": "Day 1, 06:31", "bot": "Chad", "data": {"told": "market1"}, "goal": "sell", "run": 15, "t": 1798671739, "text": "Back from market in Veilmind Syndicate with 253 tallies. I have 253 now.", "type": "tip"}
+{"at": "Day 1, 07:29", "bot": "Beth", "data": {"learned": "primitive_legs"}, "goal": "upkeep", "run": 15, "t": 1798671757, "text": "Learned Primitive Greaves.", "type": "tip"}
+{"at": "Day 1, 07:43", "bot": "Beth", "data": {"told": "army2"}, "goal": "army", "run": 15, "t": 1798671767, "text": "The army has 2 now: a Bloomshroom (level 5) joined.", "type": "tip"}
+{"at": "Day 1, 07:08", "bot": "Chad", "data": {"told": "market2"}, "goal": "sell", "run": 15, "t": 1798671769, "text": "Back from market in Veilmind Syndicate with 78 tallies. I have 331 now.", "type": "tip"}
+{"at": "Day 1, 08:23", "bot": "Beth", "data": {"told": "army3"}, "goal": "army", "run": 15, "t": 1798671798, "text": "The army has 3 now: a Galeling (level 1) joined.", "type": "tip"}
+{"at": "Day 1, 08:32", "bot": "Beth", "data": {"level": 3}, "goal": "upkeep", "run": 15, "t": 1798671804, "text": "I'm level 3 now.", "type": "tip"}
+{"at": "Day 1, 09:29", "bot": "Beth", "data": {"told": "army4"}, "goal": "army", "run": 15, "t": 1798671848, "text": "The army has 4 now: a Galeling (level 1) joined.", "type": "tip"}
+{"at": "Day 1, 10:47", "bot": "Beth", "data": {"told": "army5"}, "goal": "army", "run": 15, "t": 1798671903, "text": "The army has 5 now: a Galeling (level 1) joined.", "type": "tip"}
+{"at": "Day 1, 15:25", "bot": "Beth", "data": {"told": "birth1"}, "goal": "upkeep", "run": 15, "t": 1798672076, "text": "A baby Bloomshroom was born.", "type": "tip"}
+{"at": "Day 1, 16:43", "bot": "Beth", "data": {"told": "birth2"}, "goal": "breed", "run": 15, "t": 1798672122, "text": "A baby Bloomshroom was born.", "type": "tip"}
+{"at": "Day 1, 17:59", "bot": "Beth", "data": {"level": 4}, "goal": "upkeep", "run": 15, "t": 1798672169, "text": "I'm level 4 now.", "type": "tip"}
+{"at": "Day 1, 18:25", "bot": "Beth", "data": {"told": "army7"}, "goal": "army", "run": 15, "t": 1798672187, "text": "The army has 7 now: a Halfmask Fox (level 2) joined.", "type": "tip"}
+{"at": "Day 1, 19:23", "bot": "Beth", "data": {"told": "birth3"}, "goal": "breed", "run": 15, "t": 1798672224, "text": "A baby Bloomshroom was born.", "type": "tip"}
+{"at": "Day 1, 20:54", "bot": "Beth", "data": {"food": "strawberry", "species": "snatchkin"}, "goal": "army", "run": 15, "t": 1798672285, "text": "Tamed a Snatchkin (level 1).", "type": "tip"}
+{"at": "Day 1, 20:54", "bot": "Beth", "data": {"told": "army8"}, "goal": "army", "run": 15, "t": 1798672285, "text": "The army has 8 now: a Snatchkin (level 1) joined.", "type": "tip"}
+{"at": "Day 2, 00:43", "bot": "Beth", "data": {"told": "birth4"}, "goal": "breed", "run": 15, "t": 1798672440, "text": "A baby Bloomshroom was born.", "type": "tip"}
+{"at": "Day 2, 01:09", "bot": "Beth", "data": {"status": "BethDay 2"}, "goal": "upkeep", "run": 15, "t": 1798672457, "text": "Day 2: army of 9 (most at once 9), 19 levels together; in it: Bloomshroom x4, Galeling x3, Halfmask Fox x1, Snatchkin x1; base of 11 pieces, 1 troughs' worth of food left: 203; 280 pieces of food put out; 4 babies born, 0 mutated; 0 starved; level 4", "type": "chat"}
+{"at": "Day 2, 01:20", "bot": "Beth", "data": {"told": "army10"}, "goal": "army", "run": 15, "t": 1798672466, "text": "The army has 10 now: a Thornback Hedgehog (level 1) joined.", "type": "tip"}
+{"at": "Day 2, 01:47", "bot": "Beth", "data": {"built": "storage_chest"}, "goal": "settle", "run": 15, "t": 1798672485, "text": "Built a Storage Chest.", "type": "tip"}
+{"at": "Day 2, 02:30", "bot": "Beth", "data": {"told": "birth5"}, "goal": "breed", "run": 15, "t": 1798672518, "text": "A baby Bloomshroom was born.", "type": "tip"}
+{"at": "Day 2, 03:20", "bot": "Beth", "data": {"told": "army12"}, "goal": "army", "run": 15, "t": 1798672562, "text": "The army has 12 now: a Bloomshroom (level 2) joined.", "type": "tip"}
+{"at": "Day 2, 04:22", "bot": "Beth", "data": {"told": "birth6"}, "goal": "breed", "run": 15, "t": 1798672607, "text": "A baby Bloomshroom was born.", "type": "tip"}
+{"at": "Day 2, 05:45", "bot": "Beth", "data": {"detail": "bloomshroom [true, false]", "frame": 108145, "goal": "breed", "pos": [124.5, 19.3, 265.5], "severity": "medium", "sig": "96637674f0", "title": "The breeding key does not switch breeding on for a tame"}, "goal": "breed", "run": 15, "t": 1798672667, "text": "Found a bug: The breeding key does not switch breeding on for a tame", "type": "bug"}
+{"at": "Day 2, 06:04", "bot": "Beth", "data": {"told": "army13"}, "goal": "army", "run": 15, "t": 1798672681, "text": "The army has 13 now: a Bloomshroom (level 2) joined.", "type": "tip"}
+{"at": "Day 2, 06:48", "bot": "Beth", "data": {"told": "birth7"}, "goal": "breed", "run": 15, "t": 1798672718, "text": "A baby Bloomshroom was born.", "type": "tip"}
+{"at": "Day 2, 06:50", "bot": "Beth", "data": {"level": 5}, "goal": "upkeep", "run": 15, "t": 1798672720, "text": "I'm level 5 now.", "type": "tip"}
