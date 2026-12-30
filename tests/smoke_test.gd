@@ -4267,3 +4267,5 @@ func _books_and_areas(p: Node3D) -> void:
 		var at_lamp: Vector3 = (lamp as Node3D).global_position
 		blocking = blocking or (absf(at_lamp.x) < 1.0 and at_lamp.z > 8.0 and at_lamp.z < 16.0)
 	check(not blocking, "no lamp post stands between the spawn point and its camera")
+	var shroom: Array = preload("res://scripts/world/terrain_streamer.gd").RESOURCE_DEFS["mushroom"]["mesh"]
+	check(shroom.has("stem") and shroom.has("mushcap"), "ground mushrooms stand on a stem (no caps hanging in the air)")

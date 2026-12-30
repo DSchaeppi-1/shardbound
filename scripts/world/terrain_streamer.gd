@@ -391,10 +391,13 @@ func _build_shared_meshes() -> void:
 	var mush := CylinderMesh.new()
 	mush.top_radius = 2.2; mush.bottom_radius = 0.2; mush.height = 1.0
 	_meshes["mushcap"] = mush
+	var stem := CylinderMesh.new()             # ground mushrooms: without it the cap hangs in the air
+	stem.top_radius = 0.3; stem.bottom_radius = 0.45; stem.height = 1.2
+	_meshes["stem"] = stem
 	_meshes["pine"] = pine_crown(2.1, 7.5, 5, 61)      # M24: conifers for the mountain ranges
 	var cols := {"bark": Color(0.35, 0.25, 0.16), "leaf": Color(0.16, 0.42, 0.12), "jungle_leaf": Color(0.10, 0.36, 0.10),
 			"bush": Color(0.22, 0.45, 0.18), "berry_bush": Color(0.45, 0.25, 0.40), "rock": Color(0.5, 0.5, 0.52),
-			"ore": Color(0.55, 0.40, 0.30), "spore": Color(0.55, 0.35, 0.55), "ash": Color(0.22, 0.18, 0.17), "moss": Color(0.2, 0.27, 0.12),
+			"ore": Color(0.55, 0.40, 0.30), "spore": Color(0.55, 0.35, 0.55), "ash": Color(0.22, 0.18, 0.17), "moss": Color(0.2, 0.27, 0.12), "stem": Color(0.82, 0.76, 0.66),
 			"pine": Color(0.08, 0.22, 0.12)}
 	# CC0 texture sets for scatter (tinted by the flat colour); plain colour if missing.
 	var tex_sets := {"bark": [PROPS_TEX + "bark_brown_02", 0.6], "rock": [TERRAIN_TEX + "rock_face", 0.35],
@@ -984,7 +987,7 @@ const RESOURCE_DEFS := {
 	"bush":         {"yield": {"fiber": 3, "thatch": 1}, "hp": 20, "mesh": ["bush"], "mat": ["bush"], "scale": [0.8, 1.3]},
 	"berry_bush":   {"yield": {"berries": 3, "fiber": 1}, "hp": 20, "mesh": ["bush"], "mat": ["berry_bush"], "scale": [0.8, 1.2]},
 	"narco_bush":   {"yield": {"narcoberry": 3, "fiber": 1}, "hp": 20, "mesh": ["bush"], "mat": ["spore"], "scale": [0.7, 1.0]},
-	"mushroom":     {"yield": {"mushroom": 2, "spores": 1}, "hp": 15, "mesh": ["mushcap"], "mat": ["spore"], "scale": [0.4, 0.6]},
+	"mushroom":     {"yield": {"mushroom": 2, "spores": 1}, "hp": 15, "mesh": ["stem", "mushcap"], "mat": ["stem", "spore"], "scale": [0.4, 0.6]},
 	"rock":         {"yield": {"stone": 3, "flint": 2}, "hp": 150, "mesh": ["rock"], "mat": ["rock"], "scale": [0.8, 1.8]},
 	"ore":          {"yield": {"metal_ore": 2, "stone": 1}, "hp": 220, "mesh": ["ore_rock"], "mat": ["ore"], "scale": [1.0, 1.6]},
 	"crystal":      {"yield": {"aether_shard": 1, "stone": 1}, "hp": 260, "mesh": ["crystal"], "mat": ["crystal"], "scale": [0.8, 1.4]},
@@ -1023,6 +1026,8 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 			mi.position.y = top + 0.2
 		elif meshes[m] == "mushcap":
 			mi.position.y = 0.8
+		elif meshes[m] == "stem":
+			mi.position.y = 0.45
 		elif meshes[m] == "crystal":
 			mi.position.y = 1.0
 		else:

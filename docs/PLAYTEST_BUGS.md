@@ -39,6 +39,11 @@ Found by the two-tester rounds, also fixed (2026-12-30):
     dire lynx over 50 times). Waking now sends wild animals out of the plaza
     (`player.gd` `_clear_plaza`). The test clock now reports this as a bug.
 
+14. A lamp post stood between the spawn point and its camera, so every new game
+    and every respawn began with the walker hidden (`plaza_dressing.gd`).
+15. Ground mushrooms were a cap with no stem: a pink disc hanging in the air
+    (`terrain_streamer.gd`). Seen in a tester's screenshot.
+
 ## Unconfirmed (check before fixing)
 
 - Cannot reach The Cinder Tyrant's loot cache
