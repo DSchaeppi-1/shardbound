@@ -5,6 +5,8 @@ extends Node
 const SAVE_DIR := "user://saves/"
 
 var riftwalker_id := "thessa"
+var walker_look: Dictionary = {}     # the created look (walker_creator.json); empty = the Riftwalker's stock look
+var walker_name := ""
 var inventory: Dictionary = {}          # item_id -> count
 var equipped := ""                      # tool item id ("" = fists)
 var level := 1
@@ -30,6 +32,11 @@ var current_slot := "slot1"             # F5 / pause-menu save target, picked on
 
 func walker() -> Dictionary:
 	return GameData.riftwalkers.get(riftwalker_id, {})
+
+
+## The name the world calls you: the created walker's, else the Riftwalker's.
+func display_name() -> String:
+	return walker_name if walker_name != "" else str(walker().get("name", "Riftwalker"))
 
 
 func walker_bonus(key: String, default_value: float = 1.0) -> float:
@@ -816,7 +823,12 @@ func eat(item_id: String) -> bool:
 	var it: Dictionary = GameData.items.get(item_id, {})
 	if it.get("type", "") != "food" or not remove_item(item_id):
 		return false
-	food = minf(100.0, food + float(it.get("food", 0)))
+	var fav: Dictionary = GameData._load("walker_creator.json").get("favourite", {})
+	var loved := str(walker_look.get("food", "")) == item_id
+	food = minf(100.0, food + float(it.get("food", 0)) * (float(fav.get("food_mult", 1.5)) if loved else 1.0))
+	if loved:
+		add_buff(str(fav.get("buff", "stamina_regen")), float(fav.get("buff_mult", 1.25)), float(fav.get("buff_time", 300)))
+		Events.say("Your favourite! %s is extra filling and puts a spring in your step." % str(it.get("name", item_id)))
 	if it.has("mana"):
 		mana = minf(max_mana(), mana + float(it["mana"]))
 	Events.stats_changed.emit()
@@ -1007,7 +1019,7 @@ func save_game(slot: String = "") -> bool:
 		"version": 1,
 		"saved_at": int(Time.get_unix_time_from_system()),
 		"seed": GameData.world_seed,
-		"riftwalker": riftwalker_id,
+		"riftwalker": riftwalker_id, "walker_look": walker_look, "walker_name": walker_name,
 		"inventory": inventory, "equipped": equipped,
 		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "candles": candles, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen, "people_met": people_met,
 		"side": side, "side_done": side_done, "side_track": side_track, "bandit_camps": bandit_camps, "waystones": waystones_known,
@@ -1050,7 +1062,8 @@ func save_info(slot: String) -> Dictionary:
 	if not d is Dictionary:
 		return {}
 	return {"riftwalker": str(d.get("riftwalker", "")), "level": int(d.get("level", 1)),
-		"saved_at": int(d.get("saved_at", 0)), "bosses": (d.get("bosses_defeated", {}) as Dictionary).size()}
+		"saved_at": int(d.get("saved_at", 0)), "bosses": (d.get("bosses_defeated", {}) as Dictionary).size(),
+		"look": d.get("walker_look", {}) if d.get("walker_look", {}) is Dictionary else {}, "name": str(d.get("walker_name", ""))}
 
 
 ## The most recently written slot (autosave included), "" if there are none.
@@ -1072,6 +1085,8 @@ func delete_save(slot: String) -> void:
 
 ## Fresh-run state (quit to title): the world scene is reloaded afterwards.
 func reset_state() -> void:
+	walker_look = {}
+	walker_name = ""
 	bandit_camps = {}
 	waystones_known = ["plaza"]
 	senses = {}
@@ -1122,6 +1137,8 @@ func load_game(slot: String = "") -> Dictionary:
 	if not d is Dictionary:
 		return {}
 	riftwalker_id = d.get("riftwalker", riftwalker_id)
+	walker_look = d.get("walker_look", {}) if d.get("walker_look", {}) is Dictionary else {}
+	walker_name = str(d.get("walker_name", ""))
 	inventory = {}
 	for k in d.get("inventory", {}):
 		inventory[k] = int(d["inventory"][k])

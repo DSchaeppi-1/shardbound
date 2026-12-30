@@ -17,6 +17,9 @@ uniform float stubble = 0.0;
 uniform float flash = 0.0;     // hit flash
 uniform float bare = 0.0;      // 1: the painted outfit gives way to linen underwear (undershirt and shorts)
 uniform vec3 linen : source_color = vec3(0.80, 0.76, 0.66);
+uniform sampler2D face_tex : source_color, filter_linear_mipmap, repeat_disable;   // created eyes / tattoos (walker_look.gd)
+uniform vec4 face_rect = vec4(0.21, 0.12, 0.21, 0.21);     // UV x, y, w, h the face layer covers
+uniform float face_on = 0.0;
 
 const vec3 REF_SKIN = vec3(0.961, 0.549, 0.416);
 const vec3 REF_HAIR = vec3(0.569, 0.361, 0.286);
@@ -47,6 +50,13 @@ void fragment() {
 	float cloth = max(legs * step(UV.y, 0.86), torso);
 	float weave = 0.94 + 0.06 * sin(UV.x * 900.0) * sin(UV.y * 900.0);
 	c = mix(c, mix(skin_col, linen * weave, cloth), body);
+	if (face_on > 0.5) {
+		vec2 fuv = (UV - face_rect.xy) / face_rect.zw;
+		if (fuv.x >= 0.0 && fuv.y >= 0.0 && fuv.x <= 1.0 && fuv.y <= 1.0) {
+			vec4 f = texture(face_tex, fuv);
+			c = mix(c, f.rgb, f.a);
+		}
+	}
 	ALBEDO = mix(min(c, vec3(1.0)), vec3(1.0, 0.85, 0.8), flash);
 	ROUGHNESS = 0.78;
 	SPECULAR = 0.35;

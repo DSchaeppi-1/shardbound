@@ -756,6 +756,43 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("waystone_list.png"))
 		print("saved waystone_list")
 		main.hud.close_panel()
+	# M26 walker creator: every page, thumbnails rendered.
+	if only.split(",").has("creator"):
+		var wc = load("res://scripts/ui/walker_creator.gd").new()
+		wc.look = load("res://scripts/player/walker_look.gd").random(4242)
+		wc.look["tattoo"] = 4
+		main.hud.add_child(wc)
+		for pg in ["presets", "body", "face", "eyes", "hair", "markings", "food"]:
+			wc.show_page(pg)
+			for i in 200:
+				await get_tree().process_frame
+				if wc._thumb_jobs.is_empty() and not wc._thumbing:
+					break
+			for i in 6:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("creator_" + pg + ".png"))
+			print("saved creator_", pg)
+		wc.framing = "head"
+		wc._aim()
+		for i in 6:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("creator_face_zoom.png"))
+		wc.queue_free()
+	if only.split(",").has("walker_sheet"):
+		var WPs = load("res://scripts/ui/walker_portrait.gd")
+		var sheet := Image.create(256 * 8, 256, false, Image.FORMAT_RGBA8)
+		sheet.fill(Color(0.16, 0.42, 0.45))
+		for i in 8:
+			var lk: Dictionary = load("res://scripts/player/walker_look.gd").random(100 + i)
+			lk["eyes"] = 1 + i % 4
+			lk["tattoo"] = [0, 1, 2, 3, 5, 8, 9, 10][i]
+			lk["head"] = 1 + i
+			var t: Texture2D = await WPs.render(main, lk, 256, "head")
+			var im := t.get_image()
+			im.convert(Image.FORMAT_RGBA8)
+			sheet.blend_rect(im, Rect2i(0, 0, 256, 256), Vector2i(i * 256, 0))
+		sheet.save_png(out_dir.path_join("walker_sheet.png"))
+		print("saved walker_sheet")
 	# M24 the Bandit Keep, from the road side (outside the gate) and from above.
 	for kshot in ["keep", "keep_air"]:
 		if not only.split(",").has(kshot):

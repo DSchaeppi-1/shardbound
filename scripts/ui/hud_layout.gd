@@ -334,6 +334,36 @@ func _build_portrait() -> void:
 	portrait.add_theme_color_override("font_color", col.lightened(0.5))
 	portrait.pressed.connect(func(): hud.toggle_panel("inventory"))
 	box.add_child(portrait)
+	var face := TextureRect.new()
+	face.name = "Face"
+	face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	face.offset_left = 3
+	face.offset_top = 3
+	face.offset_right = -3
+	face.offset_bottom = -3
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait.add_child(face)
+	refresh_portrait()
+
+
+## The portrait shows the created walker's face (M26); the initial otherwise.
+func refresh_portrait() -> void:
+	if portrait == null:
+		return
+	var face := portrait.get_node_or_null("Face") as TextureRect
+	var w := GameState.walker()
+	if GameState.walker_look.is_empty() or face == null:
+		portrait.text = str(w.get("name", "R")).substr(0, 1)
+		if face:
+			face.texture = null
+		return
+	portrait.text = ""
+	var lk := GameState.walker_look.duplicate()
+	var tex: Texture2D = await preload("res://scripts/ui/walker_portrait.gd").render(portrait, lk, 128, "head")
+	if is_instance_valid(face):
+		face.texture = tex
 	# Minimap moved to the top: the old bottom-right corner is the portrait now.
 
 
