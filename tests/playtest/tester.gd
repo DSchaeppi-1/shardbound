@@ -47,6 +47,7 @@ func _run() -> void:
 			if not await enter_game():
 				await secs(5.0)
 				continue
+		await defend()
 		await upkeep()
 		await do_activity(choose())
 
@@ -107,6 +108,9 @@ func _possible(a: String) -> bool:
 
 
 func choose() -> String:
+	# Nobody sets out bare-handed twice: get a weapon together first.
+	if not _armed() and _last != "craft" and frame >= int(_rest.get("craft", 0)):
+		return "craft"
 	var likes: Dictionary = bot["likes"]
 	var total := 0.0
 	var w: Dictionary = {}
@@ -317,6 +321,10 @@ func equip(tool_id: String) -> bool:
 	return await use_from_inventory(tool_id)
 
 
+func _armed() -> bool:
+	return player() != null and player().tools_owned().any(func(id): return float(GameData.items[id].get("damage", 0)) >= 6.0)
+
+
 func _best_weapon() -> void:
 	var best := ""
 	for id: String in player().tools_owned():
@@ -423,6 +431,7 @@ func do_craft() -> void:
 	for round_i in 6:
 		if expired():
 			return
+		await defend()
 		var want: Array = []
 		for r: Dictionary in GameData.recipes:
 			var id := str(r["out"])
@@ -438,6 +447,8 @@ func do_craft() -> void:
 		if want.is_empty():
 			return
 		var id: String = want[rng.randi() % want.size()]
+		if not _armed() and "wooden_club" in want:
+			id = "wooden_club"
 		if await craft(id):
 			say("Made a %s." % GameData.item_name(id), "tip", {"made": id})
 			if GameState.is_gear(id):
@@ -554,6 +565,7 @@ func _walk(dest: Vector3, stop: float, max_secs: float) -> bool:
 	var path := PackedVector3Array()
 	var path_i := 0
 	var repath_at := 0
+	var around := Vector3.ZERO
 	var mark_d := flat_dist(p.global_position, dest)
 	var mark_at := frame + 12 * TPS
 	press("move_forward")
@@ -571,7 +583,9 @@ func _walk(dest: Vector3, stop: float, max_secs: float) -> bool:
 			path_i += 1
 		if path_i < path.size() and path[path.size() - 1].distance_to(dest) < stop + 6.0:
 			wp = path[path_i]
-		face(wp)
+		if frame % 6 == 0 or around == Vector3.ZERO:
+			around = _steer(wp, dest, stop)
+		face(around)
 		await get_tree().physics_frame
 		p = player()
 		if p == null:
@@ -588,8 +602,8 @@ func _walk(dest: Vector3, stop: float, max_secs: float) -> bool:
 				print("[died] %s woke at the plaza on the way to %s, level %d" % [bot_name, dest.round(), GameState.level])
 				break                    # we died and woke up at the plaza
 			var foe := _attacker()
-			if foe and foe.level > GameState.level + 2:
-				press("sprint")          # far too strong for us: run past it
+			if foe and not _can_beat(foe):
+				press("sprint")          # a fight we would lose: run past it
 			elif foe:
 				release_all()
 				await fight_back(foe)
@@ -648,6 +662,58 @@ func _walk(dest: Vector3, stop: float, max_secs: float) -> bool:
 
 
 ## A wild creature that is after us and close.
+## A newcomer's caution: bend the path around animals that would start a fight
+## (aggressive ones notice from 24 m, territorial ones from 9 m).
+func _steer(wp: Vector3, dest: Vector3, stop: float) -> Vector3:
+	var p := player()
+	var ahead := (wp - p.global_position) * Vector3(1, 0, 1)
+	if ahead.length() < 2.0:
+		return wp
+	ahead = ahead.normalized()
+	var push := Vector3.ZERO
+	for n in get_tree().get_nodes_in_group("creature"):
+		var c := n as Creature
+		if c == null or c.tamed or c.state == Creature.State.DEAD or c.state == Creature.State.UNCONSCIOUS:
+			continue
+		var temper := str(c.def.get("temperament", ""))
+		var room := 30.0 if temper == "aggressive" else (16.0 if temper == "territorial" else 0.0)
+		var away := (p.global_position - c.global_position) * Vector3(1, 0, 1)
+		var d := away.length()
+		if d >= room or d < 0.1 or flat_dist(c.global_position, dest) < stop + 5.0 or ahead.dot(-away / d) < -0.3:
+			continue
+		# Mostly sidestep, to the side we are already on.
+		var side := Vector3(-ahead.z, 0, ahead.x)
+		if side.dot(away) < 0.0:
+			side = -side
+		push += (side * 1.5 + away / d * 0.5) * ((room - d) / room) * 2.0
+	if push == Vector3.ZERO:
+		return wp
+	return p.global_position + (ahead + push).normalized() * 12.0
+
+
+## Would a sensible player stand and fight this one?
+func _can_beat(c: Creature) -> bool:
+	return _armed() and c.level <= GameState.level + 2 and GameState.health > GameState.max_health * 0.5 \
+		and float(c.def.get("damage", 0)) * 4.0 < GameState.health
+
+
+## Something is biting while our hands are busy: fight it, or get away.
+func defend() -> void:
+	var foe := _attacker()
+	if foe == null or _busy_fighting:
+		return
+	if _can_beat(foe):
+		await fight_back(foe)
+		return
+	var p := player()
+	var away := (p.global_position - foe.global_position) * Vector3(1, 0, 1)
+	face(p.global_position + away.normalized() * 20.0)
+	press("move_forward")
+	press("sprint")
+	await secs(6.0)
+	release_all()
+
+
 func _attacker() -> Creature:
 	var p := player()
 	for n in get_tree().get_nodes_in_group("creature"):
@@ -764,6 +830,9 @@ func gather(item: String, n: int, max_secs: float = 90.0) -> void:
 		var node_id := node.get_instance_id()
 		if not await go(node.global_position, 2.2, 25.0):
 			skip[node_id] = true
+			continue
+		await defend()
+		if not is_instance_valid(node) or player() == null:
 			continue
 		var before := GameState.count(item)
 		var near := flat_dist(node.global_position, player().global_position) < 2.8
@@ -1013,6 +1082,7 @@ func do_build() -> void:
 	for i in 3:
 		if expired():
 			return
+		await defend()
 		var piece: String = pieces[rng.randi() % pieces.size()]
 		var before := GameState.structures.size()
 		if not GameState.structures.any(func(s): return is_instance_valid(s) and s.piece_id == "foundation"):
