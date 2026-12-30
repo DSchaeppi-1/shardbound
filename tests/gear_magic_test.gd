@@ -1010,7 +1010,7 @@ func _world_rules() -> void:
 		"carry": [1, func() -> float: return GameState.max_carry()],
 		"wear": [1, func() -> float: GameState.made["stone_pick"] = {"q": 0, "dur": 1.0}; GameState.wear_down("stone_pick", 0.01); return 1.0 - float(GameState.made["stone_pick"]["dur"])],
 		"regrow": [1, func() -> float: return t.main.streamer.forage.minutes_back("carrot")],
-		"prices": [1, func() -> float: return float(Trade.price(Trade.shop_of("tilda_thwaite"), "aethersteel"))],
+		"prices": [1, func() -> float: return float(Trade.shelf_price("selwyn_thwaite", "storm_crystal") + Trade.shelf_price("selwyn_thwaite", "ember_scale"))],
 		"decay": [1, func() -> float: hut.idle = 0.0; t.main.keeper._raid_timer = 500.0; t.main.keeper._tick = 0.0; t.main.keeper._process(0.0); return hut.idle],
 		"mutation": [1, func() -> float:
 			seed(77)                       # the same dice for all three
@@ -1081,7 +1081,7 @@ func _world_rules() -> void:
 	# no money machine
 	Settings.set_rule("prices", 0.25)
 	var shop: Dictionary = Trade.shop_of("tilda_thwaite")
-	var cheap: bool = ["berries", "saffron", "aethersteel", "iron_sword"].all(func(id: String) -> bool: return Trade.offer(shop, id) < Trade.price(shop, id) or Trade.offer(shop, id) == 0)
+	var cheap: bool = ["berries", "saffron", "aethersteel", "iron_sword"].all(func(id: String) -> bool: return Trade.offer(shop, id) < Trade.shelf_price("tilda_thwaite", id) or Trade.offer(shop, id) == 0)
 	t.check(cheap, "nobody buys dearer than they sell, even at the lowest prices")
 	# the page
 	Settings.set_rule("prices", 1.0)
