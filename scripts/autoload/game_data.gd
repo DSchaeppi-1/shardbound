@@ -301,6 +301,8 @@ func _terrain_height_new(x: float, z: float) -> float:
 	var tw: float = ws[0]
 	if tw < 1.0:
 		var wr: Dictionary = ws[1]
+		var rdd := road_dist(x, z)
+		var road_w := 1.0 - smoothstep(_road_pass * 0.35, _road_pass, rdd) if rdd < _road_pass else 0.0
 		base += _blend_ws(g, ws, "lift") if g.has("lift") else float(wr.get("lift", 0.0)) * (1.0 - tw)
 		var sink := float(wr.get("sink", 0.0))
 		if sink > 0.0:
@@ -309,7 +311,7 @@ func _terrain_height_new(x: float, z: float) -> float:
 			if wr.has("islands"):
 				var isle := _isle.get_noise_2d(x, z)
 				dip -= smoothstep(float(wr["islands"]) * 0.2, float(wr["islands"]) + 0.25, isle) * (sink + 7.0) * inner
-			base -= dip * (1.0 - tw)
+			base -= dip * (1.0 - tw) * (1.0 - road_w * 0.92)     # a causeway carries the road over lakes
 		var rg: float = ws[3]
 		if rg > 0.0:
 			var peaks := 0.55 + 0.45 * absf(_ridge.get_noise_2d(x * 2.3, z * 2.3))
@@ -344,6 +346,9 @@ func _wild_sample(x: float, z: float) -> Array:
 		var lo := 1.0 - _range_cov * 2.0
 		rg = ridge * smoothstep(lo, lo + 0.35, _range.get_noise_2d(x, z)) * (1.0 - tw) \
 			* smoothstep(PLAZA_RADIUS * 3.0, PLAZA_RADIUS * 7.0, Vector2(x, z).length())
+		var rdd := road_dist(x, z)
+		if rdd < _road_pass:
+			rg *= smoothstep(_road_pass * 0.35, _road_pass, rdd)    # ranges open a pass for the road
 	var region: Dictionary
 	if rg > 0.45 and not _wild_mountain.is_empty():
 		region = _wild_mountain
@@ -403,6 +408,10 @@ func ground_layer(x: float, z: float) -> float:
 	var g := guild_at(x, z)
 	if g.is_empty():
 		return 2.0 / 3.0 if x * x + z * z < 70.0 * 70.0 else 1.0 / 3.0
+	if g.get("wild", false) and on_road(x, z):
+		return 2.0 / 3.0                       # M24: cobbled road
+	if g.has("ground_layer"):
+		return float(g["ground_layer"])
 	match g["biome"]:
 		"city": return 2.0 / 3.0
 		"swamp": return 1.0
@@ -735,6 +744,10 @@ func _setup_wild_noise(s: int) -> void:
 	_warp.fractal_octaves = 3
 	_range.seed = s + 151
 	_range.frequency = freq * 1.6
+	var rd: Dictionary = wilds.get("roads", {})
+	_road_w = float(rd.get("width", 7.0))
+	_road_meander = float(rd.get("meander", 40.0))
+	_road_pass = float(rd.get("pass_width", 60.0))
 	var rc: Dictionary = wilds.get("range", {})
 	_range_h = float(rc.get("height", 150.0))
 	_range_w = float(rc.get("width", 0.11))
@@ -808,3 +821,33 @@ func site_slot(i: int, kind: String, k: int = 0) -> Vector3:
 
 func altar_site(i: int) -> Vector3:
 	return site_slot(i, "altar")
+
+
+
+# ---------------------------------------------------------------- M24 roads
+
+var _road_w := 7.0
+var _road_meander := 40.0
+var _road_pass := 60.0
+
+
+## Distance from (x, z) to the nearest road centreline (INF off the roads'
+## span). One road per town: from the plaza edge out along the district's
+## centre line, meandering gently, into the town.
+func road_dist(x: float, z: float) -> float:
+	if town_centres.is_empty():
+		return INF
+	var r := Vector2(x, z).length()
+	if r < PLAZA_RADIUS * 0.8 or r > TOWN_RING:
+		return INF
+	var i := int(district_coord(x, z)) % DISTRICT_COUNT
+	var dir: Vector2 = (town_centres[i] as Vector2).normalized()      # straight at the town (it is snapped to the chunk grid)
+	var side := Vector2(-dir.y, dir.x)
+	var along := Vector2(x, z).dot(dir)
+	var ends := smoothstep(PLAZA_RADIUS, PLAZA_RADIUS + 300.0, along) * (1.0 - smoothstep(TOWN_RING - 500.0, TOWN_RING - 150.0, along))
+	var off := (sin(along * 0.0042 + float(i) * 1.7) + 0.45 * sin(along * 0.011 + float(i))) * _road_meander * ends
+	return absf(Vector2(x, z).dot(side) - off)
+
+
+func on_road(x: float, z: float) -> bool:
+	return road_dist(x, z) < _road_w * 0.5

@@ -88,6 +88,65 @@ func run(m: Node) -> void:
 					wild_wet += 1
 	var mid := (GameData.town_centre(0) + GameData.town_centre(1)) * 0.5
 	check(wild_ids.size() >= 5 and wild_peak > 70.0 and wild_wet > 40 and GameData.is_wild(mid.x, mid.z), "the wilds between territories: %s, ridges to %.0f m, %d wet samples (lakes / fens)" % [wild_ids.keys(), wild_peak, wild_wet])
+	# M24 phase 2: roads from the plaza to every town; scatter and herds per region.
+	var road_ok := true
+	var road_wild := 0
+	var road_bad: Array = []
+	for ri in 10:
+		var tcen2: Vector3 = GameData.town_centre(ri)
+		for k in 20:
+			var t := 0.08 + float(k) / 20.0 * 0.8
+			var base_p := Vector2(tcen2.x, tcen2.z) * t
+			# the road meanders: search sideways for it
+			var best_d := INF
+			for sx in range(-60, 61, 2):
+				var dirr := Vector2(tcen2.x, tcen2.z).normalized()
+				var q := base_p + Vector2(-dirr.y, dirr.x) * float(sx)
+				best_d = minf(best_d, GameData.road_dist(q.x, q.y))
+				if GameData.on_road(q.x, q.y) and GameData.is_wild(q.x, q.y):
+					road_wild += 1
+					if GameData.ground_layer(q.x, q.y) < 0.6 or GameData.range_at(q.x, q.y) > 0.3:
+						road_ok = false
+						road_bad.append("layer/range at %s" % q)
+			if best_d >= 2.0:
+				road_ok = false
+				road_bad.append("no road near %s (%.1f)" % [base_p, best_d])
+	check(road_ok and road_wild > 100, "a cobbled road runs from the plaza to each of the ten towns, through passes in the ranges (%d road samples in the wilds) %s" % [road_wild, road_bad.slice(0, 3)])
+	var pine := false
+	var ranges: Dictionary = GameData.wilds.get("mountains", {})
+	pine = str(ranges.get("tree", "")) == "tree_pine" and main.streamer.RESOURCE_DEFS.has("tree_pine") and main.streamer._meshes.has("pine")
+	var regions_ok := true
+	for wreg: Dictionary in GameData.wilds.get("regions", []):
+		regions_ok = regions_ok and main.streamer.RESOURCE_DEFS.has(str(wreg.get("tree", ""))) and not (wreg.get("creatures", []) as Array).is_empty() \
+			and (wreg["creatures"] as Array).all(func(cid): return GameData.species.has(cid))
+	check(pine and regions_ok, "each wild region has its own trees (pines on the ranges) and a creature list of real species")
+	var hd_reg: Dictionary = GameData.wilds["regions"][1]
+	var hd_s0: int = main.spawner.herds_spawned
+	var hd_t = main.spawner.target
+	var hd_probe := Node3D.new()
+	main.add_child(hd_probe)
+	main.spawner.target = hd_probe
+	var hd_tries := 0
+	var hd_far := Vector3.ZERO
+	for hdk in 400:
+		var hda := deg_to_rad(float(hdk) * 7.0)
+		var hdq := Vector3(cos(hda) * 2000.0, 0, sin(hda) * 2000.0)
+		if GameData.guild_at(hdq.x, hdq.z).get("id", "") == hd_reg["id"]:
+			hd_far = hdq
+			break
+	hd_probe.global_position = hd_far
+	main.streamer.ensure_loaded(hd_far)
+	for hdk in 60:
+		var hdc = main.spawner.spawn_one()
+		hd_tries += 1
+		if main.spawner.herds_spawned > hd_s0:
+			break
+	main.spawner.target = hd_t
+	hd_probe.queue_free()
+	for n in main.spawner.get_children():
+		if n is Creature and not n.tamed and n.global_position.distance_to(hd_far) < 250.0:
+			n.queue_free()
+	check(main.spawner.herds_spawned > hd_s0, "grazers on the plains come in herds (%d extra after %d spawns)" % [main.spawner.herds_spawned - hd_s0, hd_tries])
 	# M24: wilderness terrain must stay cheap (heights are sampled millions of times).
 	var hb_t0 := Time.get_ticks_usec()
 	var hb_sum := 0.0
@@ -3545,6 +3604,9 @@ func _m23(p: Node3D) -> void:
 	GameState.add_item("raw_meat", 10, true)
 	GameState.add_item("wood", 10, true)
 	fp.blaze_t = 100.0
+	drake.state = Creature.State.FOLLOW
+	drake.global_position = p.global_position + Vector3(3, 0, 0)
+	GameState.refresh_companions()      # drake cook_yield 1.5 x blaze 1.5 = 2.25: every craft gives 2+
 	var ck0 := GameState.count("cooked_meat")
 	for i in 6:
 		GameState.craft("cooked_meat")
@@ -3555,8 +3617,8 @@ func _m23(p: Node3D) -> void:
 	# Companion bonuses: a following mosshulk boosts fibre and carry weight.
 	var mh := _make_tame("mosshulk", true, p.global_position + Vector3(3, 0, 0))
 	mh.state = Creature.State.FOLLOW
-	var carry0 := GameState.max_carry()
 	GameState.refresh_companions()
+	var carry0 := GameState.max_carry() / GameState.companion_bonus("carry")   # base carry, without companions
 	check(is_equal_approx(GameState.companion_bonus("harvest_fiber"), 1.6) and GameState.max_carry() > carry0 * 1.4, "companion bonus: a following Mosshulk gives +60%% fibre and +50%% carry (%.0f -> %.0f)" % [carry0, GameState.max_carry()])
 	var HS = preload("res://scripts/world/harvestable.gd")
 	var bush := StaticBody3D.new()

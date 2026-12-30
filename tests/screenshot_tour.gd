@@ -732,6 +732,32 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for mcr in mcs:
 			mcr.queue_free()
 		p.visible = true
+	# M24 roads: stand on the road to a town, looking along it toward the town.
+	if only.split(",").has("road"):
+		var rt: Vector3 = GameData.town_centre(5)
+		var rdir := Vector2(rt.x, rt.z).normalized()
+		var rpos := Vector2.ZERO
+		for k in 200:
+			var t := 1300.0 + float(k) * 4.0
+			var bp := rdir * t
+			for sx in range(-70, 71, 1):
+				var q := bp + Vector2(-rdir.y, rdir.x) * float(sx)
+				if GameData.road_dist(q.x, q.y) < 0.6:
+					rpos = q
+					break
+			if rpos != Vector2.ZERO:
+				break
+		var rp3 := Vector3(rpos.x, GameData.height(rpos.x, rpos.y) + 1.0, rpos.y)
+		main.streamer.ensure_loaded(rp3)
+		p.global_position = rp3
+		p._yaw = atan2(-rdir.x, -rdir.y)
+		p._pitch = -0.12
+		p.spring.spring_length = 7.0
+		main.time_of_day = 0.4
+		for i in 90:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("road.png"))
+		print("saved road at ", rp3)
 	# M24 wild regions: stand in the heart of one of each kind and look out.
 	for wr_id in ["wild_forest", "wild_plains", "wild_lakes", "wild_swamp", "wild_mountains"]:
 		if not only.split(",").has(wr_id):
