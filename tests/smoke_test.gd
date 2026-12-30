@@ -2816,9 +2816,9 @@ func run(m: Node) -> void:
 	for mc in hud_m.title_box.get_children():
 		if mc is Button:
 			tbtn += 1
-	var want_btn := 5 if GameState.latest_slot() != "" else 3     # continue + load only with a save
+	var want_btn := 6 if GameState.latest_slot() != "" else 4     # continue + load only with a save
 	check(hud_m.menu_buttons_wired >= tbtn and Sound.has_sound("ui_hover") and Sound.has_sound("ui_confirm"), "menu buttons tick on hover and chime on confirm")
-	check(tbtn == want_btn, "title screen offers continue / new / load / settings / quit (%d/%d buttons)" % [tbtn, want_btn])
+	check(tbtn == want_btn, "title screen offers continue / new / load / settings / credits / quit (%d/%d buttons)" % [tbtn, want_btn])
 	hud_m.title_page_new()
 	var slot_btns := 0
 	var walker_btns := 0

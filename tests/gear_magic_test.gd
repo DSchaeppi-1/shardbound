@@ -25,6 +25,7 @@ func run(smoke: Node) -> void:
 	await _magic()
 	await _menu()
 	_people()
+	_keeper()
 	_save()
 	for c in made:
 		if is_instance_valid(c):
@@ -285,6 +286,47 @@ func _trade() -> void:
 	GameState.reset_state()
 
 
+## Smooth on every computer: frame_keeper.gd, and the credits page.
+func _keeper() -> void:
+	var k: Node = t.get_tree().get_first_node_in_group("frame_keeper")
+	var keep: Dictionary = Settings.values.duplicate()
+	var real := Settings.path
+	Settings.path = "user://keeper_test.cfg"
+	k.use(0)
+	k._wait = 1.0
+	var eased := false
+	for i in 60 * 30:
+		eased = k.watch(1.0 / 90.0) or eased
+	t.check(not eased and k.step == 0, "a smooth game keeps its graphics")
+	for i in 30 * 9:
+		eased = k.watch(1.0 / 30.0) or eased
+	t.check(eased and k.step == 1 and int(Settings.get_value("quality")) == 2, "a slow one is eased a step")
+	for i in 30 * 200:
+		k.watch(1.0 / 30.0)
+	t.check(k.step == k.STEPS.size() - 1 and float(Settings.get_value("render_scale")) < 0.7 and int(Settings.get_value("quality")) == 0, "and further if need be, down to the last step")
+	k._wait = 0.0
+	k.use(0)
+	k._wait = 0.0
+	for i in 40:
+		k.watch(0.9)
+	t.check(k.step == 0, "the hiccups of loading don't count")
+	var r: Array = k.rate([0.01, 0.01, 0.01, 0.05])
+	t.check(is_equal_approx(r[0], 50.0) and is_equal_approx(r[1], 20.0), "average and slowest frames are told apart %s" % [r])
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://keeper_test.cfg"))
+	Settings.path = real
+	Settings.values = keep
+	Settings.apply()
+	k.step = int(Settings.get_value("graphics_step"))
+	var cr: Array = preload("res://scripts/ui/credits.gd").entries()
+	t.check(cr.size() >= 3 and cr.any(func(e: Array) -> bool: return str(e[1]).contains("game-icons.net") and str(e[1]).contains("Lorc") and str(e[1]).contains("Delapouite") and str(e[2]).contains("CC BY 3.0")), "the game itself names the icon artists and their license (%d entries)" % cr.size())
+	var hud: Node = t.main.hud
+	hud.toggle_panel("credits")
+	t.check(hud.panel.visible and hud.panel_body.get_child_count() > cr.size() * 2, "the credits page opens")
+	hud.toggle_panel("settings")
+	t.check(hud.panel_body.find_child("GraphicsSteps", true, false) != null and hud.panel_body.find_child("RateTest", true, false) != null, "graphics settings and the frame rate test are in the settings")
+	hud.close_panel()
+
+
 func _engrams() -> void:
 	GameState.reset_state()
 	var free_ := GameData.recipes.filter(func(r: Dictionary) -> bool: return int(r.get("points", 0)) == 0)
@@ -496,7 +538,8 @@ func _magic() -> void:
 	GameState.coins = 1000
 	p.interact()
 	t.check(band[1].tamed and GameState.coins == 1000 - band[1].price(), "for %d tallies they are yours" % band[1].price())
-	t.check(band[2].recruit() and not band[3].recruit() and Bandit.sworn_count() == 3, "three will follow you, no more")
+	band[2].look_seed = band[0].look_seed
+	t.check(band[2].recruit() and band[2].nickname != band[0].nickname and not band[3].recruit() and Bandit.sworn_count() == 3, "three will follow you, no more")
 	t.check(not band[4].recruit(), "the Bandit King bows to nobody")
 	var before_ := GameState.coins
 	band[3].take_damage(1e6, 0.0, p)

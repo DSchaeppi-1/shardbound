@@ -664,7 +664,8 @@ func _equip_slot(i: int) -> void:
 		Events.say("Fists")
 	elif i < t.size() + 1 and i > 0:
 		GameState.equipped = t[i - 1]
-		Events.say("Equipped " + GameData.item_name(GameState.equipped))
+		Events.say("Equipped " + GameState.piece_name(GameState.equipped))
+	Events.gear_changed.emit()             # partners see it too
 	Events.inventory_changed.emit()
 
 

@@ -79,6 +79,7 @@ func _ready() -> void:
 	add_child(grass)
 	citizens = preload("res://scripts/world/citizens.gd").new()
 	add_child(citizens)
+	add_child(preload("res://scripts/world/frame_keeper.gd").new())
 	side_quests = preload("res://scripts/npc/side_quests.gd").new()
 	side_quests.main = self
 	add_child(side_quests)

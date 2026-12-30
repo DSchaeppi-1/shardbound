@@ -554,7 +554,7 @@ func learn(id: String) -> bool:
 func _old_save_engrams() -> void:
 	known = {}
 	for r: Dictionary in GameData.recipes:
-		if int(r.get("level", 1)) <= level and not str(GameData.items.get(r["out"], {}).get("type", "")) == "armor":
+		if int(r.get("level", 1)) <= level and not str(GameData.items.get(r["out"], {}).get("type", "")) == "armor" and not GameData.items.get(r["out"], {}).get("roster", false):
 			known[r["out"]] = true
 	engram_points = FIRST_POINTS
 	for lv in range(2, level + 1):

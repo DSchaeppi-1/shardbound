@@ -93,6 +93,10 @@ func _check(main: Node, p: Node3D) -> void:
 		return
 	if GameState.level >= 2 and GameState.engram_points > 0 and show("engrams"):
 		return
+	if GameState.made.size() >= 2 and not GameState.craft_xp.is_empty() and show("smithing"):
+		return
+	if GameState.coins > 0 and show("coins"):
+		return
 	if GameState.level >= 2 and GameState.hints_shown.has("engrams") and show("magic"):
 		return
 	if p.has_method("equipped_guild_spell") and p.equipped_guild_spell() != "" and show("guild_spell"):
