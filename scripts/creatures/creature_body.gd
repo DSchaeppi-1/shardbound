@@ -618,7 +618,27 @@ var _veil_on := false
 func set_veil(on: bool) -> void:
 	_veil_on = on
 	for mi in find_children("*", "MeshInstance3D", true, false):
-		(mi as GeometryInstance3D).transparency = 0.55 if on else 0.0
+		(mi as GeometryInstance3D).transparency = 0.45 if on else 0.0
+
+
+var _stone_hide_mat: StandardMaterial3D = null
+
+
+## Stone Hide: a craggy grey-brown crust over the whole body.
+func set_stone(on: bool) -> void:
+	if on and _stone_hide_mat == null:
+		_stone_hide_mat = StandardMaterial3D.new()
+		_stone_hide_mat.albedo_color = Color(0.5, 0.46, 0.4, 0.55)
+		_stone_hide_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_stone_hide_mat.roughness = 1.0
+		_stone_hide_mat.albedo_texture = FX.dissolve_noise()
+		_stone_hide_mat.uv1_triplanar = true
+		_stone_hide_mat.grow = true
+		_stone_hide_mat.grow_amount = 0.02
+	for mi in find_children("*", "MeshInstance3D", true, false):
+		if mi.get_parent() == saddle or (saddle and saddle.is_ancestor_of(mi)):
+			continue
+		(mi as GeometryInstance3D).material_overlay = _stone_hide_mat if on else null
 
 
 ## Chain two tapering segments onto the tail so its sway ripples to the tip.

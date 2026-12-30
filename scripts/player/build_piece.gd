@@ -452,9 +452,14 @@ func _process(dt: float) -> void:
 		_blaze_light.omni_range = 12.0
 		_blaze_light.position.y = 1.4
 		add_child(_blaze_light)
+	if blaze_t > 0.0 and _flames == null:
+		_flames = preload("res://scripts/fx/ability_fx.gd").hearth_flames(self)
+	if _flames:
+		_flames.emitting = blaze_t > 0.0
 	if _blaze_light:
 		_blaze_light.visible = blaze_t > 0.0
 		_blaze_light.light_energy = 2.0 + sin(Time.get_ticks_msec() * 0.02) * 0.6
 
 
 var _blaze_light: OmniLight3D = null
+var _flames: CPUParticles3D = null

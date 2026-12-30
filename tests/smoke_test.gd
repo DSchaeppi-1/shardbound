@@ -3302,6 +3302,9 @@ func _m23(p: Node3D) -> void:
 	var used: bool = drake.use_ability(true, null)
 	check(used and fp.lit and fp.blaze_t > 0.0 and foe.hp < fh and GameState.mana < m0 and not foe.dots.is_empty(), "Fire Breath burns the foe in its cone and lights the campfire (blazing) for %d mana" % int(m0 - GameState.mana))
 	check(not drake.use_ability(true, null), "abilities have a cooldown")
+	var AFXt = preload("res://scripts/fx/ability_fx.gd")
+	fp._process(0.1)
+	check(int(AFXt.fired.get("breath", 0)) >= 1 and fp._flames != null and fp._flames.emitting and Sound.has_sound("breath_fire"), "fire breath pours a particle flame cone (with a roar of fire); the stoked hearth blazes with flames")
 	foe.queue_free()
 	fp.lit = false
 	p.global_position = base + Vector3(0, 0, 5.5)
@@ -3354,7 +3357,8 @@ func _m23(p: Node3D) -> void:
 	var d_veil: float = wild._player_dist()
 	check(lynx.veiled and GameState.veil_t > 0.0 and d_veil > d_plain * 2.5, "Shadow Veil: wild creatures sense you at a third of the range (%.0f m reads as %.0f m)" % [d_plain, d_veil])
 	lynx.use_ability(true, null)
-	check(not lynx.veiled, "the veil toggles off")
+	var veil_on: bool = lynx.body.find_children("*", "MeshInstance3D", true, false).any(func(m): return m.material_overlay != null)
+	check(not lynx.veiled and int(AFXt.fired.get("veil", 0)) >= 1 and not veil_on and Sound.has_sound("shimmer"), "the veil shimmers while on and toggles off cleanly")
 	var hud_t := get_tree().get_first_node_in_group("hud")
 	var tt: String = hud_t.tame_text(p) if hud_t else ""
 	check(tt.contains("[N]") and tt.contains("Shadow Veil"), "HUD shows the nearest tame's ability and key (%s)" % tt.replace("\n", " | "))
@@ -3363,6 +3367,7 @@ func _m23(p: Node3D) -> void:
 	# Senses, mend, leap, lullaby, dig.
 	var owl := _make_tame("stilt_owl", true, p.global_position + Vector3(2, 0, 1))
 	owl.use_ability(true, null)
+	check(int(AFXt.fired.get("ping", 0)) >= 1 and Sound.has_sound("heartbeat"), "senses send a radar ping across the ground; Heartbeat Sense thumps while active")
 	check(GameState.senses.has("heartbeat") and float(GameState.senses["heartbeat"]["range"]) >= 150.0, "Heartbeat Sense shows every creature within %d m on the minimap" % int(GameState.senses.get("heartbeat", {}).get("range", 0)))
 	var mm := get_tree().get_first_node_in_group("minimap")
 	if mm:
@@ -3382,6 +3387,16 @@ func _m23(p: Node3D) -> void:
 	GameState.mana = GameState.max_mana()
 	badger.use_ability(true, null)
 	check(GameState.count("stone") > st0, "Dig turns up buried stone (+%d)" % (GameState.count("stone") - st0))
+	var snail := _make_tame("gapshell_snail", true, p.global_position + Vector3(2, 0, -2))
+	GameState.mana = GameState.max_mana()
+	snail.use_ability(true, null)
+	var bubble: Node = p.get_node_or_null("WardBubble")
+	p.take_damage(p.ward_hp + 1.0, 0.0, null)
+	await frames(2)
+	check(bubble != null and p.ward_hp <= 0.0 and p.get_node_or_null("WardBubble") == null, "Shell Ward shows a bubble that pops when the ward is spent")
+	GameState.health = GameState.max_health
+	snail.queue_free()
+	GameState.tames.erase(snail)
 	var goat := _make_tame("hook_goat", true, p.global_position + Vector3(-1, 0, 2))
 	goat.use_ability(true, null)
 	check(p.leap_v.length() > 3.0 and p._leap_up > 5.0, "Updraft Leap launches you forward and up")

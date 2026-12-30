@@ -472,6 +472,18 @@ func _build_all() -> void:
 	streams["step_water"] = _wav(_mix(_sweep(0.18, 900.0, 300.0, 20.0, "sine", 0.18), _env_noise(0.2, 16.0, 0.4, 2800.0)), false)
 	streams["sting_boss"] = _wav(_sting(2.6), false)
 	streams["land"] = _wav(_mix(_tone(0.2, 70.0, 18.0, "sine"), _env_noise(0.18, 20.0, 0.5, 700.0)), false)
+	# M23 creature abilities.
+	streams["breath_fire"] = _wav(_mix(_env_noise(1.0, 2.2, 0.7, 1100.0), _sweep(1.0, 150.0, 55.0, 2.5, "saw", 0.22)), false)
+	streams["breath_spark"] = _wav(_mix(_env_noise(0.8, 3.0, 0.5, 6500.0), _sweep(0.8, 2400.0, 900.0, 4.0, "saw", 0.12)), false)
+	streams["breath_hiss"] = _wav(_env_noise(0.7, 3.5, 0.45, 4200.0), false)
+	streams["ping"] = _wav(_mix(_sweep(0.45, 500.0, 1500.0, 7.0, "sine", 0.35), _tone(1.1, 1500.0, 3.5, "sine")), false)
+	streams["shimmer"] = _wav(_mix(_sweep(0.7, 900.0, 2600.0, 4.5, "sine", 0.25), _env_noise(0.7, 5.0, 0.12, 7000.0)), false)
+	var thump := _mix(_tone(0.16, 52.0, 26.0, "sine"), _env_noise(0.08, 60.0, 0.25, 220.0))
+	var beat := PackedFloat32Array()
+	beat.append_array(thump)
+	beat.resize(int(RATE * 0.24))
+	beat.append_array(thump)
+	streams["heartbeat"] = _wav(beat, false)
 	# The long loops (~0.8 s of synthesis) are built on a worker thread so the
 	# first frame is not held up; they join `streams` in _process.
 	_synth_task = WorkerThreadPool.add_task(_synth_loops)
