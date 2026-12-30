@@ -57,7 +57,7 @@ func markers() -> Array:
 	# that they never cover a quest mark.
 	for a in get_tree().get_nodes_in_group("boss_altar"):
 		out.append({"pos": a.global_position, "color": Color(0.9, 0.3, 0.25, 0.75), "text": "◆", "size": 11 if a.global_position.distance_to(player.global_position) > 400.0 else 15})
-	for n in get_tree().get_nodes_in_group("guild_npc"):
+	for n in get_tree().get_nodes_in_group("guild_npc") + get_tree().get_nodes_in_group("envoy_post"):
 		var mk: String = n.marker.text if n.get("marker") and n.marker.visible else ""
 		if mk != "":
 			out.append({"pos": n.global_position, "color": Color(1.0, 0.85, 0.2), "text": mk})

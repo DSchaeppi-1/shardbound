@@ -178,9 +178,16 @@ static func hint(q: Dictionary) -> String:
 	match str(q.get("kind", "")):
 		"collect", "craft": return text(to)
 		"slay": return "Lives in %s." % home_text(to)
-		"tame": return "Knock it out (club, sleep magic), then feed it with E." + ("" if to == "any" else " Lives in %s." % home_text(to))
+		"tame":
+			var club := ""
+			if GameState.count("wooden_club") == 0 and GameState.equipped != "wooden_club":
+				club = " No club yet? Learn the Wooden Club in Engrams (O) from level 2, then make it (C): 4 wood, 15 fiber." if not GameState.knows("wooden_club") else " Make a Wooden Club (C): 4 wood, 15 fiber."
+			return "Hit a calm creature with a club until it falls asleep, then press E beside it to feed it." + club + ("" if to == "any" else " Lives in %s." % home_text(to))
 		"breed": return "Tame a male and a female of one kind, press H on both and keep them close together."
-		"build": return "Open building with B."
+		"build":
+			var pc: Dictionary = GameData.building["pieces"].get(to, {})
+			var cost := int((pc.get("cost", {}) as Dictionary).get("thatch", 0))
+			return "Press B to build, pick the %s with [ ], left click to place it%s." % [str(pc.get("name", to)), (" (%d thatch each)" % cost) if cost > 0 else ""]
 		"channel": return "Pillars of light mark the springs; press E there." + ("" if to == "any" else " Look in the lands of the %s." % _list(GameData.guilds.filter(func(g: Dictionary) -> bool: return (GameData.mana_cfg["elements"][to].get("biomes", []) as Array).has(g["biome"])).map(func(g: Dictionary) -> String: return g["name"]).slice(0, 3)))
 		"summon": return "Press Z. It costs mana."
 		"ward": return "Build a Ward Stone (B), then press E beside it."

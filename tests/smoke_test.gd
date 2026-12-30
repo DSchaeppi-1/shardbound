@@ -2910,6 +2910,7 @@ func _late(p: Player) -> void:
 	await _m23_orders(p)
 	await _m27_vfx(p)
 	await _m27_bespoke(p)
+	_m28_clarity(p)
 	_m15_bridges()
 
 
@@ -4351,3 +4352,32 @@ func _m27_bespoke(p: Node3D) -> void:
 	for z in m.zones.duplicate():               # nothing of these spells lingers for later tests
 		z["t"] = 0.0
 	await get_tree().process_frame
+
+
+## M28 quest clarity: the first hour says how, side quests say who and where.
+func _m28_clarity(p: Node3D) -> void:
+	var S := preload("res://scripts/items/sources.gd")
+	var build_h := S.hint(GameState.quest_def("first_shelter"))
+	var club_was := GameState.count("wooden_club")
+	GameState.remove_item("wooden_club", club_was)
+	var tame_h := S.hint(GameState.quest_def("first_tame"))
+	GameState.add_item("wooden_club", club_was, true)
+	check(build_h.contains("Foundation") and build_h.contains("B") and tame_h.contains("Wooden Club") and tame_h.contains("E"), "the first quests say how: which piece and keys to build, where a club comes from, E to feed (%s | %s)" % [build_h, tame_h])
+	var sq: Node = main.side_quests
+	var qid: String = sq.quests.keys()[0]
+	var summ: String = sq.summary(sq.quests[qid])
+	var first_t: Dictionary = sq.quests[qid]["steps"][0]["targets"][0]
+	check(summ.begins_with("First: ") and summ.contains(sq.short(first_t)), "a side quest's offer says in plain words who to see first (%s)" % summ.left(120))
+	var had := GameState.side.has(qid)
+	var saved: Dictionary = GameState.side.duplicate(true)
+	var track_was: String = GameState.side_track
+	if not had:
+		GameState.side[qid] = {"step": 0, "got": {}, "n": {}, "picks": []}
+	var nh: String = sq.next_hint(qid)
+	check(nh.begins_with("Next: ") and (nh.contains(" m ") or nh.length() > 8), "the followed side quest's card says who or where is next, and how far (%s)" % nh)
+	check(sq.heading_word(Vector3.ZERO, Vector3(0, 0, -10)) == "N" and sq.heading_word(Vector3.ZERO, Vector3(10, 0, 0)) == "E", "directions read as on the compass (north is -Z)")
+	GameState.side = saved
+	GameState.side_track = track_was
+	var lay: Node = main.hud.layout
+	var g: String = lay.nearest_giver()
+	check(g.contains("has work for you") or g.begins_with("Find a guild"), "with no quest, the tracker names the nearest quest giver and the way (%s)" % g)

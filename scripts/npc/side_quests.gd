@@ -249,8 +249,59 @@ func describe(id: String, i: int) -> String:
 		out = "The Plaza" if t["place"] == "plaza" else "%s, %s" % [_place_name(t), GameData.guild_name(t["guild"])]
 		out += hours(t)
 	else:
-		out = "%d / %d" % [int(GameState.side[id]["n"].get(str(i), 0)), int(t["count"])]
+		out = "%s: %d / %d" % [preload("res://scripts/items/sources.gd").goal(t), int(GameState.side[id]["n"].get(str(i), 0)), int(t.get("count", 1))]
 	return out + ("   - done" if got(id, i) else "")
+
+
+## Where a target is, in a few words, without any quest state (offers, the HUD card).
+func short(t: Dictionary) -> String:
+	if t.has("who"):
+		return "%s (%s)" % [main.town_life.whereabouts(t["who"])["name"], GameData.guild_name(guild_of(t["who"]))]
+	if t.has("place"):
+		return "The Plaza" if t["place"] == "plaza" else "%s, %s%s" % [_place_name(t), GameData.guild_name(t["guild"]), hours(t)]
+	return preload("res://scripts/items/sources.gd").goal(t)
+
+
+## The offer, in plain words: what the first step asks, of whom, and how many steps follow.
+func summary(q: Dictionary) -> String:
+	var s0: Dictionary = q["steps"][0]
+	var ts: Array = s0["targets"]
+	var n := int(s0.get("need", ts.size()))
+	var names: Array = ts.map(func(t: Dictionary) -> String: return short(t))
+	var who := ", ".join(names.slice(0, 5)) + (", and others" if names.size() > 5 else "")
+	var how := ("any %d of: " % n) if n < ts.size() else ""
+	var more: int = (q["steps"] as Array).size() - 1
+	return "First: %s - %s%s.%s" % [s0["goal"], how, who, ("" if more <= 0 else "  Then %d more step%s." % [more, "" if more == 1 else "s"])]
+
+
+## The open target nearest the walker, as "Name (Guild), 140 m NE"; "" if none.
+func next_hint(id: String) -> String:
+	if player == null or not GameState.side.has(id):
+		return ""
+	var ts: Array = step(id)["targets"]
+	var best := -1
+	var bd := INF
+	for i in ts.size():
+		if got(id, i):
+			continue
+		var w := where(ts[i])
+		var d := Vector2(w.x - player.global_position.x, w.z - player.global_position.z).length() if w != Vector3.ZERO or ts[i].has("place") else INF
+		if best < 0 or d < bd:
+			best = i
+			bd = d
+	if best < 0:
+		return ""
+	var t: Dictionary = ts[best]
+	if bd == INF or bd < REACH:
+		return "Next: " + short(t)
+	var w2 := where(t)
+	return "Next: %s, %d m %s" % [short(t), int(bd), heading_word(player.global_position, w2)]
+
+
+## Compass word from a to b (north = -Z, as on the compass).
+static func heading_word(a: Vector3, b: Vector3) -> String:
+	var deg := fposmod(rad_to_deg(atan2(b.x - a.x, -(b.z - a.z))), 360.0)
+	return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][int(round(deg / 45.0)) % 8]
 
 
 func hours(t: Dictionary) -> String:

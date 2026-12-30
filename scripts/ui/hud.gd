@@ -1451,6 +1451,10 @@ func _side_part(who: String, again: Callable) -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)
+		var plain := _label(sq.summary(q), 13, Color(0.75, 0.85, 0.95))       # what it asks, in plain words
+		plain.autowrap_mode = TextServer.AUTOWRAP_WORD
+		plain.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(plain)
 		press.call("I'll do it", true, func() -> void:
 			sq.accept(who)
 			again.call(str(q["offer"])))
