@@ -49,7 +49,7 @@ class Door extends Node3D:
 
 func _ready() -> void:
 	add_to_group("interiors")
-	towns = GameData._load("rooms.json").get("towns", {})
+	towns = GameData.rooms.duplicate(true)      # M24: shifted with the towns
 	for p: Dictionary in Civic.plots():
 		if p["id"] == "hall" and towns.has(p["guild"]):      # the halls of government open too
 			var f := Civic.front(p)

@@ -475,11 +475,16 @@ func _survival(dt: float) -> void:
 
 
 func _district_check() -> void:
-	var i := GameData.district_index(global_position.x, global_position.z)
-	if i != last_district:
-		last_district = i
-		var g: Dictionary = {} if i < 0 else GameData.guilds[i]
+	# M24: a region is a guild district, a wild region (forest, plains ...) or the plaza.
+	var g: Dictionary = GameData.guild_at(global_position.x, global_position.z)
+	var key: String = str(g.get("id", "plaza"))
+	if key != last_region:
+		last_region = key
+		last_district = GameData.district_index(global_position.x, global_position.z)
 		Events.district_entered.emit(g)
+
+
+var last_region := ""
 
 
 var relic: MeshInstance3D = null

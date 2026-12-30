@@ -31,7 +31,7 @@ static func available() -> bool:
 func setup(m: Node, district: int) -> void:
 	main = m
 	add_to_group("undercroft")
-	var surface := GameData.district_center(district, 420.0)
+	var surface := GameData.site_slot(district, "undercroft")
 	base = Vector3(surface.x, DEPTH, surface.z)
 	terrain = ClassDB.instantiate("VoxelTerrain")
 	var gen: Resource = ClassDB.instantiate("VoxelGeneratorNoise")

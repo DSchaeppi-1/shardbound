@@ -6,9 +6,9 @@ extends MeshInstance3D
 ## the streamed chunks take over.
 
 const Architecture := preload("res://scripts/world/architecture.gd")
-const EXTENT := 2700.0       # half-size of the grid (m)
-const CELLS := 150           # grid cells per side (~36 m)
-const RING_START := 1350.0   # mountains begin rising here
+const EXTENT := GameData.WORLD_RADIUS + 1300.0   # half-size of the grid (m)
+const CELLS := 256           # grid cells per side (~54 m at the M24 world size)
+const RING_START := GameData.WORLD_RADIUS - 50.0  # mountains begin rising here
 
 var built := false
 var _task := -1

@@ -28,8 +28,8 @@ func _ready() -> void:
 	name = "TownLife"
 	for f in ["azure_concord", "skyforge", "gilded_accord", "veilmind", "quickgene_lab",
 			"thornwild_pact", "rotbloom_circle", "cinderhorde", "stormroot", "verdant_wardens"]:
-		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/towns/%s.json" % f))
-		if d is Dictionary:
+		var d = GameData.town_file(f)     # M24: translated to the town's new place
+		if not d.is_empty():
 			towns.append(d)
 			_prepare(d)
 			for p: Dictionary in d["people"]:
