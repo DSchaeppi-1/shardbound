@@ -523,6 +523,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	await _menus(p, only.split(","), out_dir)
 	await _spells(p, only.split(","), out_dir)
 	await _people(p, only.split(","), out_dir)
+	await _company(p, only.split(","), out_dir)
 	# M20 panels: bestiary page and crafting cards.
 	if only.split(",").has("bestiary"):
 		for sid in GameData.species:
@@ -2144,3 +2145,70 @@ func _people(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	await _snap(out_dir, "people")
 	main.hud.visible = true
 	p.camera.make_current()
+
+
+## A walker in guild armor among sworn blades, a co-op partner and the classic model.
+func _company(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("company"):
+		return
+	RenderingServer.render_loop_enabled = false        # nothing to see until everybody stands (needs --fixed-fps)
+	var at := Vector3(60, 0, 60)
+	at.y = GameData.height(at.x, at.z) + 0.5
+	main.streamer.ensure_loaded(at)
+	p.global_position = at
+	GameState.level = 25
+	for id: String in ["cinderhorde_helm", "cinderhorde_chest", "cinderhorde_legs", "cinderhorde_gloves", "cinderhorde_boots", "cinderhorde_weapon", "cinderhorde_offhand"]:
+		GameState.equip(GameState.gain_gear(id, 2))
+	var side := func(x: float, z: float) -> Vector3:
+		var q := at + Vector3(x, 0, z)
+		q.y = GameData.height(q.x, q.z) + 0.1
+		return q
+	var band: Array = []
+	for i in 3:
+		var kind: String = ["bandit_brute", "bandit_archer", "bandit_cutthroat"][i]
+		var b := Creature.of(kind)
+		b.setup(kind, 18)
+		main.spawner.add_child(b)
+		b.global_position = side.call(-1.9 - i * 1.3, 0.4 + i * 0.5)
+		b.rotation.y = 0.2
+		b.recruit()
+		b.toggle_follow()
+		band.append(b)
+	var looks: Array = [{"walker": "thessa", "gear": {"head": "azure_concord_helm", "chest": "azure_concord_chest", "legs": "azure_concord_legs", "hands": "azure_concord_gloves", "feet": "azure_concord_boots", "offhand": "azure_concord_offhand"}, "held": "azure_concord_weapon", "edge": "storm_edge", "outfit": ""}]
+	var ally: Node3D = main.coop._make_avatar("Partner")
+	main.coop._dress(ally, looks[0])
+	ally.global_position = side.call(1.7, 0.4)
+	var rig: Node3D = preload("res://scripts/player/riftwalker_body.gd").new()
+	main.add_child(rig)
+	rig.build(Color(0.4, 0.6, 1.0))
+	rig.wear({"head": "elemental_helm", "chest": "elemental_chest", "legs": "elemental_legs", "hands": "elemental_gloves", "feet": "elemental_boots", "offhand": "elemental_shield"})
+	rig.set_held("elemental_sword")
+	rig.global_position = side.call(3.2, 0.8)
+	for i in 60:
+		rig.animate(1.0 / 60.0, 0.0, true)
+		await get_tree().physics_frame
+	p.model.rotation.y = 0.0
+	var cam := Camera3D.new()
+	cam.fov = 48
+	main.add_child(cam)
+	cam.global_position = side.call(-0.4, 7.2) + Vector3.UP * 1.7
+	cam.look_at(side.call(-0.4, 0.4) + Vector3.UP * 1.05)
+	cam.make_current()
+	main.hud.visible = false
+	RenderingServer.render_loop_enabled = true
+	for i in 6:
+		await get_tree().process_frame
+	await _snap(out_dir, "company")
+	cam.queue_free()
+	p.camera.make_current()
+	main.hud.visible = true
+	main.hud.toggle_panel("settings")
+	await _snap(out_dir, "settings")
+	main.hud.toggle_panel("credits")
+	await _snap(out_dir, "credits")
+	main.hud.close_panel()
+	ally.queue_free()
+	rig.queue_free()
+	for b: Creature in band:
+		GameState.tames.erase(b)
+		b.queue_free()

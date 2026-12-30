@@ -20,9 +20,9 @@ var _wander_t := 0.0
 
 
 func setup(id: String, lvl: int, data: Dictionary = {}) -> void:
+	look_seed = int(data.get("look_seed", randi() % 1000000))      # before the body is built
 	super.setup(id, lvl, data)
 	role = GameData.bandit_cfg.get("roles", {}).get(id, {})
-	look_seed = int(data.get("look_seed", randi() % 1000000))
 	add_to_group("bandit")
 	max_torpor = INF
 
@@ -139,7 +139,11 @@ func recruit() -> bool:
 	tamed = true
 	state = State.FOLLOW
 	target = null
-	nickname = NAMES[look_seed % NAMES.size()]
+	var taken: Array = GameState.tames.filter(func(t: Variant) -> bool: return is_instance_valid(t)).map(func(t: Creature) -> String: return t.nickname)
+	for i in NAMES.size():                  # no two of the same name
+		nickname = NAMES[(look_seed + i) % NAMES.size()]
+		if not taken.has(nickname):
+			break
 	hp = max_hp
 	var old := camp
 	camp = null

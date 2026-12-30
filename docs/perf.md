@@ -171,3 +171,11 @@ chunk. Now: fluid + slope checked once per bed, plant heights read bilinearly fr
 (`streamer.grid_height`), tinted meshes built at start. Result over 4 runs: "all" 7.8 ms, plants worst 2.4 ms,
 city walk 0 / 0 / 1 / 0 frames over 16.7 ms (the one was 16.9 ms; worst otherwise 12.8-16.0 ms).
 Plants cast no shadows, use runtime LODs (ImporterMesh.generate_lods) and a 75 m range; 1 draw per kind per chunk.
+
+## 2026-12-30: gear, magic, varied people, shops
+Compared with commit 3b63765 (before all of it), same machine, headless, median of 200 frames, two runs each:
+Cinderhorde 6.88 / 6.91 -> 6.89 / 6.90 ms, Azure Concord 6.95 / 6.96 -> 6.92 / 6.90 ms; city walk average 7.4-7.5 ms before and
+after. (`TIME_PROCESS`, which `--bench` averages, jumps between 9 and 30 ms from run to run: compare medians.)
+Draw calls in four views of Thornwild: 683 / 236 / 525 / 525 -> 685 / 242 / 508 / 528. Hard armor parts are joined to one mesh a
+bone (`skinned_body.gd` `_joined`), weapons are one shared mesh each (`armory.gd`). Not measured on a real graphics card:
+`frame_keeper.gd` eases the graphics below 42 frames a second, and Settings > Graphics has a test.

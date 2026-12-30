@@ -101,7 +101,9 @@ static func pose(b: Node3D, how: String, size: float) -> void:
 
 
 func interact_label() -> String:
-	return "Talk to %s" % (envoy.guild["npc"] if envoy else info["name"]) if out_now else ""
+	if not out_now:
+		return ""
+	return "Talk to %s%s" % [envoy.guild["npc"] if envoy else info["name"], "  (shop)" if not preload("res://scripts/npc/trade.gd").shop_of(str(info["id"])).is_empty() else ""]
 
 
 func interact(_player: Node) -> void:

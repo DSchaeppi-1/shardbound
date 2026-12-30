@@ -920,6 +920,7 @@ func toggle_panel(mode: String) -> void:
 		"settings": _fill_settings()
 		"coop": _fill_coop()
 		"bestiary": _fill_bestiary()
+		"credits": _fill_credits()
 		"travel": _fill_travel()
 
 
@@ -973,6 +974,7 @@ func _fill_settings() -> void:
 		var key: String = spec[0]
 		cb.toggled.connect(func(on): Settings.set_value(key, on); Settings.save_settings(); apply_accessibility())
 		panel_body.add_child(cb)
+	_graphics_part()
 	panel_body.add_child(_label("\nKeys  (click, then press a key; Esc cancels)", 18, Color(1, 0.9, 0.5)))
 	var grid := GridContainer.new()
 	grid.columns = 4
@@ -988,6 +990,76 @@ func _fill_settings() -> void:
 	reset.text = "Reset keys to defaults"
 	reset.pressed.connect(func(): Settings.reset_bindings(); Settings.save_settings(); _fill_settings())
 	panel_body.add_child(reset)
+	var cr := Button.new()
+	cr.text = "Credits"
+	cr.pressed.connect(func() -> void: toggle_panel("credits"), CONNECT_DEFERRED)
+	panel_body.add_child(cr)
+
+
+var _rate_text := ""             # what the last frame rate test found
+
+
+func _graphics_part() -> void:
+	var keeper: Node = get_tree().get_first_node_in_group("frame_keeper")
+	if keeper == null:
+		return
+	panel_body.add_child(_label("\nGraphics", 18, Color(1, 0.9, 0.5)))
+	var row := HBoxContainer.new()
+	row.name = "GraphicsSteps"
+	var auto := bool(Settings.get_value("auto_quality"))
+	var pick := func(text: String, on: bool, what: Callable) -> void:
+		var b := Button.new()
+		b.text = text
+		b.toggle_mode = true
+		b.button_pressed = on
+		b.pressed.connect(func() -> void:
+			what.call()
+			Settings.save_settings()
+			_fill_settings(), CONNECT_DEFERRED)
+		row.add_child(b)
+	pick.call("Automatic", auto, func() -> void: Settings.set_value("auto_quality", true))
+	for i: int in [0, 1, 2, 4, 5]:
+		pick.call(["Ultra", "High", "Medium", "", "Low", "Lowest"][i], not auto and keeper.step == i, func() -> void:
+			Settings.set_value("auto_quality", false)
+			keeper.use(i))
+	panel_body.add_child(row)
+	panel_body.add_child(_label("Automatic eases the graphics by itself when the game runs slowly. Now: %s." % keeper.NAMES[keeper.step], 13, Color(0.75, 0.75, 0.72)))
+	var cb := CheckBox.new()
+	cb.text = "Show the frame rate"
+	cb.button_pressed = bool(Settings.get_value("show_fps"))
+	cb.toggled.connect(func(on: bool) -> void:
+		Settings.set_value("show_fps", on)
+		Settings.save_settings()
+		keeper.show_rate(on))
+	panel_body.add_child(cb)
+	var t := Button.new()
+	t.name = "RateTest"
+	t.text = "Test this computer and pick the best setting (up to 20 seconds)"
+	t.disabled = title_screen != null or keeper.testing
+	t.tooltip_text = "Start or load a game first" if title_screen != null else "Looks round once at each setting, where you stand"
+	t.pressed.connect(func() -> void:
+		_rate_text = ""
+		resume()
+		close_panel()
+		visible = false
+		keeper.test(func(text: String) -> void:
+			_rate_text = text
+			visible = true
+			toggle_panel("settings")), CONNECT_DEFERRED)
+	panel_body.add_child(t)
+	if _rate_text != "":
+		panel_body.add_child(_label(_rate_text, 14, Color(0.7, 0.95, 0.7)))
+
+
+func _fill_credits() -> void:
+	_clear_panel("Credits")
+	panel_body.add_child(_label("Shardbound is made with Godot Engine (godotengine.org, MIT license).\nWith thanks to the people whose work is in it:", 14, Color(0.85, 0.84, 0.8)))
+	for e: Array in preload("res://scripts/ui/credits.gd").entries():
+		panel_body.add_child(_label(str(e[0]), 15, Color(1, 0.88, 0.55)))
+		var l := _label("%s\n%s" % [e[1], e[2]], 13, Color(0.85, 0.85, 0.82))
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(l)
 
 
 # ------------------------------------------------------------------ co-op
@@ -1532,6 +1604,7 @@ func title_page_main() -> void:
 	if last != "":
 		_title_button("Load game", title_page_load)
 	_title_button("Settings", func(): toggle_panel("settings"))
+	_title_button("Credits", func(): toggle_panel("credits"))
 	_title_button("Quit", func(): get_tree().quit())
 	_focus_first(title_box)
 	title_box.add_child(_label("\nTen guilds, one shattered city. Tame, build, survive.", 15, Color(0.75, 0.78, 0.85)))

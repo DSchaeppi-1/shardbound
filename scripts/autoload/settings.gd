@@ -7,6 +7,7 @@ const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
 const DEFAULTS := {"master": 0.8, "music": 0.6, "sfx": 0.8, "ambience": 0.7,
 	"mouse_sens": 1.0, "invert_y": false, "fov": 70.0, "shadows": true, "quality": 3,   # quality 0 low .. 3 ultra
+	"auto_quality": true, "graphics_step": 0, "render_scale": 1.0, "show_fps": false,      # frame_keeper.gd
 	"subtitles": false, "colorblind": false, "hud_scale": 1.0,
 	"hud_side": "left",
 	"character_model": "skinned"}   # "classic" = the procedural primitive rig   # minimap + quest cards corner ("right" = as in the reference image)                         # M20 accessibility
@@ -73,6 +74,9 @@ func apply() -> void:
 	if hud and hud.has_method("apply_accessibility"):
 		hud.apply_accessibility()
 	var scene := get_tree().current_scene if is_inside_tree() else null
+	if is_inside_tree():
+		get_viewport().scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if float(get_value("render_scale")) < 0.99 and RenderingServer.get_current_rendering_method() == "forward_plus" else Viewport.SCALING_3D_MODE_BILINEAR
+		get_viewport().scaling_3d_scale = clampf(float(get_value("render_scale")), 0.5, 1.0)
 	if scene and scene.has_method("apply_quality"):
 		scene.apply_quality(int(get_value("quality")))
 
