@@ -1254,6 +1254,28 @@ func talk_with(n: Node3D) -> bool:
 	return true
 
 
+## The road actually left to walk: from here, or from the plaza by waystone.
+func _road_left(at: Vector2) -> float:
+	var here := Vector2(player().global_position.x, player().global_position.z)
+	var walk := at.distance_to(here)
+	for w: Dictionary in GameData.waystone_sites():
+		if w["id"] != "plaza" and GameState.waystones_known.has(w["id"]):
+			walk = minf(walk, at.distance_to(Vector2(w["pos"].x, w["pos"].z)) + here.distance_to(Vector2(0, 64)))
+	return walk
+
+
+## With nothing promised to anyone, serve whichever guild is easiest to reach.
+func _nearest_guild() -> int:
+	var best := guild_index
+	var least := _road_left(GameData.town_centres[guild_index])
+	for i in GameData.DISTRICT_COUNT:
+		var d := _road_left(GameData.town_centres[i])
+		if d < least - 300.0 and not GameState.available_quests(GameData.guilds[i]["id"]).is_empty():
+			best = i
+			least = d
+	return best
+
+
 func _go_to_town() -> void:
 	var towns: Array = main.town_life.towns
 	if towns.is_empty():
@@ -1263,7 +1285,7 @@ func _go_to_town() -> void:
 	for t: Dictionary in towns:
 		for key in t["places"]:
 			var at := Vector2(t["places"][key]["x"], t["places"][key]["z"])
-			best.append([at.distance_to(here), at])
+			best.append([_road_left(at), at])
 			break
 	best.sort_custom(func(a, b): return a[0] < b[0])
 	var pick: Array = best[0] if best[0][0] > 150.0 or best.size() < 2 else best[rng.randi_range(0, 1)]
@@ -1281,6 +1303,9 @@ func do_talk() -> void:
 		if around.is_empty():
 			await _go_to_town()
 			around = _people()
+			if around.is_empty() and not expired():
+				await _go_to_town()      # fell on the way: ride as far as we got and try again
+				around = _people()
 			print("[town] %s sees %d resident(s), %d in the group, town_life has %d" % [bot_name, around.size(), get_tree().get_nodes_in_group("townsperson").size(), main.town_life.people.size()])
 			if around.is_empty():
 				return
@@ -1406,6 +1431,8 @@ func _visit_envoy() -> void:
 
 
 func do_quests() -> void:
+	if GameState.active_quests.is_empty():
+		guild_index = _nearest_guild()
 	var gid: String = GameData.guilds[guild_index]["id"]
 	var mine := func(): return GameState.active_quests.keys().filter(func(k): return GameState.active_quests[k]["guild"] == gid)
 	if mine.call().is_empty() or mine.call().any(func(k): return GameState.quest_ready(k)):
