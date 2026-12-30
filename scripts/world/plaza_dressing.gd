@@ -273,7 +273,8 @@ func _market() -> void:
 func _lamps_and_benches(streamer: Node) -> void:
 	var lamp_mat: Material = streamer.lamp_material() if streamer and streamer.has_method("lamp_material") else _plain(Color(1, 0.9, 0.6))
 	for k in 12:
-		var a := TAU * float(k) / 12.0
+		# Turned a little so no post stands between the spawn point and its camera.
+		var a := TAU * float(k) / 12.0 + 0.13
 		var pos := Vector3(sin(a) * 18.0, 0, cos(a) * 18.0 - 6.0)
 		pos.y = GameData.height(pos.x, pos.z)
 		var lp := Node3D.new()
