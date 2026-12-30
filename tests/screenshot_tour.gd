@@ -1591,6 +1591,9 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		await _room_shots(out_dir, only)
 	if only.contains("arch_skyforge"):
 		await _arch_shots("arch_skyforge", 2, out_dir, only)
+	for ast in [["arch_gilded", 4], ["arch_veilmind", 7], ["arch_quickgene", 9]]:
+		if only.contains(ast[0]):
+			await _arch_shots(ast[0], ast[1], out_dir, only)
 	# Story: a guardian's last words on screen, then the journal page.
 	if only.split(",").has("guardian_truth"):
 		var gt_saved := GameState.bosses_defeated.duplicate()
