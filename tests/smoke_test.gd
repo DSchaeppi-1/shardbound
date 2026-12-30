@@ -1462,6 +1462,22 @@ func run(m: Node) -> void:
 		of_min = mini(of_min, int(onpc.body.outfit_parts))
 		of_cols[(onpc.body._mats["cloak"] as StandardMaterial3D).albedo_color.to_html()] = true
 	check(main.npcs.size() == 10 and of_min >= 2 and of_cols.size() == 10, "each guild envoy wears its guild outfit (>= %d kit parts, 10 distinct cloaks)" % of_min)
+	# Every kit follows its guild's brief and builds parts (no silent misses).
+	var kit_bad: Array = []
+	var outs_k: Dictionary = GameData._load("outfits.json")
+	var retired := ["goggles", "back_tank", "bead_strands", "halo_disc", "spiked_pauldrons", "chain_sash", "wing_pauldrons", "crest_plume", "rag_tails", "leaf_mantle", "antler_circlet", "frill_collar", "quill_crest", "bone_spaulders"]
+	for ogid in outs_k:
+		if ogid.begins_with("_"):
+			continue
+		for kit in outs_k[ogid]["kit"]:
+			var kr = load("res://scripts/player/riftwalker_body.gd").new()
+			add_child(kr)
+			kr.build(Color.GRAY)
+			kr.dress({"kit": [kit]})
+			if int(kr.outfit_parts) < 1 or retired.has(kit):
+				kit_bad.append(kit)
+			kr.free()
+	check(kit_bad.is_empty(), "every outfit kit builds and follows the guild briefs (harness, knot belt, throat wrap, horns...) %s" % [kit_bad])
 	# M19 skins
 	var skc := Creature.new()
 	skc.setup("ember_drake", 3)
