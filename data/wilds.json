@@ -1,10 +1,10 @@
 {
-  "_note": "M24 wilderness between the guild territories. Each region carries the keys a guild does (biome, tint, height_amp, tree_density, building_density) so terrain, scatter and spawns treat it like a district; wild = true. Regions are cells of a large, warped cellular noise (cell ~ 1 km); 'weight' = share of cells. 'sink' lowers the land (lakes: basins below the jungle water level at -6 m, with 'islands' raised back above it). Mountain ranges run along the cell edges where the range noise allows (gaps are passes). creatures = species pool for wild spawns (phase 2). 'lift' raises dry regions so their hollows stay above the water line (water belongs to the lakes and fens).",
+  "_note": "M24 wilderness between the guild territories. Each region carries the keys a guild does (biome, tint, height_amp, tree_density, building_density) so terrain, scatter and spawns treat it like a district; wild = true. Regions are cells of a large, warped cellular noise (cell ~ 1 km); 'weight' = share of cells. 'sink' lowers the land (lakes: basins below the jungle water level at -6 m, with 'islands' raised back above it). Mountain ranges run along the cell edges where the range noise allows (gaps are passes). creatures = species pool for wild spawns (phase 2). 'lift' raises dry regions so their hollows stay above the water line (water belongs to the lakes and fens). Scatter keys: tree (resource kind: tree_forest / tree_plains / tree_pine / tree_swamp), bushes / rocks (count multipliers), ore (extra ore share), logs (max per chunk), tree_line (no trees above this height), ground_layer (0 = stony).",
   "cell_size": 1050.0,
   "warp": 260.0,
   "range": {
     "height": 150.0,
-    "width": 0.11,
+    "width": 0.2,
     "coverage": 0.62
   },
   "regions": [
@@ -34,7 +34,15 @@
         "bloomshroom"
       ],
       "theme": "Old-growth forest between the guild lands - wolves, bears and elk",
-      "lift": 9.0
+      "lift": 9.0,
+      "tree": "tree_forest",
+      "bushes": 1.6,
+      "rocks": 0.8,
+      "logs": 4,
+      "herd": [
+        2,
+        3
+      ]
     },
     {
       "id": "wild_plains",
@@ -62,7 +70,15 @@
         "scarline_boar"
       ],
       "theme": "Open grassland where the great herds graze",
-      "lift": 8.0
+      "lift": 8.0,
+      "tree": "tree_plains",
+      "bushes": 0.5,
+      "rocks": 0.6,
+      "logs": 1,
+      "herd": [
+        3,
+        5
+      ]
     },
     {
       "id": "wild_swamp",
@@ -89,7 +105,11 @@
         "sporeback"
       ],
       "theme": "Reed fens and drowned trees; mind the crocodiles",
-      "lift": 0.0
+      "lift": 0.0,
+      "tree": "tree_swamp",
+      "bushes": 1.2,
+      "rocks": 0.4,
+      "logs": 3
     },
     {
       "id": "wild_lakes",
@@ -116,7 +136,11 @@
         "puddle_leaper"
       ],
       "theme": "A maze of lakes and wooded islands",
-      "lift": 0.0
+      "lift": 0.0,
+      "tree": "tree_forest",
+      "bushes": 1.0,
+      "rocks": 0.9,
+      "logs": 2
     }
   ],
   "mountains": {
@@ -124,12 +148,12 @@
     "name": "The Spine Ranges",
     "biome": "jungle",
     "tint": [
-      0.45,
-      0.44,
-      0.4
+      0.42,
+      0.5,
+      0.36
     ],
     "height_amp": 40,
-    "tree_density": 0.25,
+    "tree_density": 0.55,
     "building_density": 0.0,
     "creatures": [
       "hook_goat",
@@ -141,6 +165,22 @@
       "shelter_bear"
     ],
     "theme": "High ridges and passes; goats, griffons and trolls",
-    "lift": 10.0
+    "lift": 10.0,
+    "tree": "tree_pine",
+    "tree_line": 105.0,
+    "bushes": 0.4,
+    "rocks": 2.5,
+    "ore": 0.2,
+    "logs": 1,
+    "herd": [
+      2,
+      4
+    ]
+  },
+  "roads": {
+    "width": 7.0,
+    "meander": 40.0,
+    "pass_width": 60.0,
+    "_doc": "one road per town, from the plaza edge out along the district's centre line to the town; ranges open a pass and lakes a causeway where a road crosses"
   }
 }

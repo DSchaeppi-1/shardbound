@@ -391,9 +391,11 @@ func _build_shared_meshes() -> void:
 	var mush := CylinderMesh.new()
 	mush.top_radius = 2.2; mush.bottom_radius = 0.2; mush.height = 1.0
 	_meshes["mushcap"] = mush
+	_meshes["pine"] = pine_crown(2.1, 7.5, 5, 61)      # M24: conifers for the mountain ranges
 	var cols := {"bark": Color(0.35, 0.25, 0.16), "leaf": Color(0.16, 0.42, 0.12), "jungle_leaf": Color(0.10, 0.36, 0.10),
 			"bush": Color(0.22, 0.45, 0.18), "berry_bush": Color(0.45, 0.25, 0.40), "rock": Color(0.5, 0.5, 0.52),
-			"ore": Color(0.55, 0.40, 0.30), "spore": Color(0.55, 0.35, 0.55), "ash": Color(0.22, 0.18, 0.17), "moss": Color(0.2, 0.27, 0.12)}
+			"ore": Color(0.55, 0.40, 0.30), "spore": Color(0.55, 0.35, 0.55), "ash": Color(0.22, 0.18, 0.17), "moss": Color(0.2, 0.27, 0.12),
+			"pine": Color(0.08, 0.22, 0.12)}
 	# CC0 texture sets for scatter (tinted by the flat colour); plain colour if missing.
 	var tex_sets := {"bark": [PROPS_TEX + "bark_brown_02", 0.6], "rock": [TERRAIN_TEX + "rock_face", 0.35],
 			"ore": [TERRAIN_TEX + "rock_face", 0.35], "ash": [TERRAIN_TEX + "rock_face", 0.35]}
@@ -543,6 +545,42 @@ static func card_crown(r: float, hh: float, n: int, seed_v: int, size: float) ->
 ## A tree crown made of `lumps` noise-displaced, overlapping spheres merged into
 ## one mesh (fits roughly inside radius r, half-height hh). Vertex colour red
 ## bakes crown occlusion: dark underneath and in the core, bright on top.
+## M24 conifer: `tiers` drooping, ragged cones stacked up a trunk (radius r at
+## the bottom, total height h), one surface.
+static func pine_crown(r: float, h: float, tiers: int, seed_v: int) -> ArrayMesh:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var seg := 12
+	for t in tiers:
+		var f := float(t) / float(tiers)
+		var base_y := f * h * 0.82
+		var rad := r * (1.0 - f * 0.78)
+		var tip_y := base_y + h * 0.34 * (1.0 - f * 0.35)
+		var tip := Vector3(0, tip_y, 0)
+		var ring: Array = []
+		for k in seg:
+			var a := TAU * float(k) / seg
+			var rr := rad * (0.82 + 0.3 * rng.randf())
+			ring.append(Vector3(cos(a) * rr, base_y - rad * 0.18 * rng.randf(), sin(a) * rr))   # drooping, ragged hem
+		for k in seg:
+			var a0: Vector3 = ring[k]
+			var a1: Vector3 = ring[(k + 1) % seg]
+			var n := (a1 - a0).cross(tip - a0).normalized()
+			if n.y < 0.0:
+				n = -n
+			for v in [a0, tip, a1]:
+				st.set_normal((n + (v - Vector3(0, v.y, 0)).normalized() * 0.4).normalized())
+				st.add_vertex(v)
+			# underside so the tiers read from below
+			var c := Vector3(0, base_y + rad * 0.15, 0)
+			for v in [a0, a1, c]:
+				st.set_normal(Vector3.DOWN)
+				st.add_vertex(v)
+	return st.commit()
+
+
 static func lumpy_crown(r: float, hh: float, lumps: int, seed_v: int) -> ArrayMesh:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v
@@ -635,6 +673,9 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 		return
 	var biome: String = g["biome"]
 	var tree_n := int(float(g["tree_density"]) * 40.0)
+	var tree_kind: String = g.get("tree", "tree_" + biome)    # M24: wild regions pick their own trees
+	var bush_mult := float(g.get("bushes", 1.0))
+	var rock_mult := float(g.get("rocks", 1.0))
 	var tier_dist := r / GameData.WORLD_RADIUS   # richer resources further out
 	var idx := 0
 	var batch := {}   # "mesh|mat" -> [Array[Transform3D], Array[[body, slot]]]
@@ -661,9 +702,11 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 		var p := _rand_point(rng, ox, oz)
 		if _is_blocked(p, blocked):
 			continue
-		_place_resource(root, key, idx, "tree_" + biome, p, rng, batch)
+		if g.has("tree_line") and GameData.height(p.x, p.z) > float(g["tree_line"]):
+			continue              # bare rock and snow above the tree line
+		_place_resource(root, key, idx, tree_kind, p, rng, batch)
 		idx += 1
-	for t in 6 + int(rng.randi() % 6):
+	for t in int((6 + int(rng.randi() % 6)) * bush_mult):
 		var p := _rand_point(rng, ox, oz)
 		if _is_blocked(p, blocked):
 			continue
@@ -674,13 +717,13 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 		elif roll < 0.55: kind = "narco_bush"
 		_place_resource(root, key, idx, kind, p, rng, batch)
 		idx += 1
-	for t in 3 + int(rng.randi() % 4):
+	for t in int((3 + int(rng.randi() % 4)) * rock_mult):
 		var p := _rand_point(rng, ox, oz)
 		if _is_blocked(p, blocked):
 			continue
 		var kind := "rock"
 		var roll := rng.randf()
-		if roll < 0.15 + tier_dist * 0.35 or biome == "volcanic" and roll < 0.4:
+		if roll < 0.15 + tier_dist * 0.35 + float(g.get("ore", 0.0)) or biome == "volcanic" and roll < 0.4:
 			kind = "ore"
 		elif roll > 0.97 - tier_dist * 0.12:
 			kind = "crystal"
@@ -690,7 +733,7 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 		# One wood kind per chunk (logs or stumps): one draw batch, not two.
 		var wood_kind := "fallen_log" if biome == "swamp" or rng.randf() < 0.6 else "stump"
 		for kind in [wood_kind]:
-			for t in rng.randi_range(1, 3 if biome == "jungle" else 2):
+			for t in rng.randi_range(1, int(g.get("logs", 3 if biome == "jungle" else 2))):
 				var p := _rand_point(rng, ox, oz)
 				if _is_blocked(p, blocked) or not GameData.fluid_at(p.x, p.z).is_empty():
 					continue
@@ -917,6 +960,8 @@ func _rand_point(rng: RandomNumberGenerator, ox: float, oz: float) -> Vector3:
 func _is_blocked(p: Vector3, blocked: Array) -> bool:
 	if Village.blocks(p.x, p.z):
 		return true   # plots and footpaths of the planned towns
+	if GameData.road_dist(p.x, p.z) < 6.0:
+		return true   # M24: keep the roads clear
 	if GameData.arena_at(p.x, p.z, 3.0) >= 0:
 		return true   # keep boss arenas clear
 	for b in blocked:
@@ -930,6 +975,10 @@ const RESOURCE_DEFS := {
 	"tree_city":    {"yield": {"wood": 2, "thatch": 3}, "hp": 80,  "mesh": ["trunk", "canopy"], "mat": ["bark", "*"], "scale": [0.6, 0.9]},
 	"tree_swamp":   {"yield": {"wood": 2, "thatch": 2, "fiber": 2}, "hp": 90, "mesh": ["trunk", "mushcap", "moss"], "mat": ["bark", "spore", "moss"], "scale": [0.9, 1.5]},
 	"tree_volcanic":{"yield": {"wood": 2}, "hp": 70, "mesh": ["trunk"], "mat": ["ash"], "scale": [0.8, 1.2]},
+	# M24 wild trees (data/wilds.json "tree"): tall broadleaf woods, lone plains trees, mountain pines.
+	"tree_forest":  {"yield": {"wood": 4, "thatch": 3}, "hp": 140, "mesh": ["trunk", "canopy"], "mat": ["bark", "*"], "scale": [1.35, 2.3]},
+	"tree_plains":  {"yield": {"wood": 3, "thatch": 3}, "hp": 110, "mesh": ["trunk", "canopy"], "mat": ["bark", "*"], "scale": [1.0, 1.7]},
+	"tree_pine":    {"yield": {"wood": 3, "thatch": 1, "fiber": 1}, "hp": 110, "mesh": ["trunk", "pine"], "mat": ["bark", "pine"], "scale": [0.8, 1.5]},
 	"bush":         {"yield": {"fiber": 3, "thatch": 1}, "hp": 20, "mesh": ["bush"], "mat": ["bush"], "scale": [0.8, 1.3]},
 	"berry_bush":   {"yield": {"berries": 3, "fiber": 1}, "hp": 20, "mesh": ["bush"], "mat": ["berry_bush"], "scale": [0.8, 1.2]},
 	"narco_bush":   {"yield": {"narcoberry": 3, "fiber": 1}, "hp": 20, "mesh": ["bush"], "mat": ["spore"], "scale": [0.7, 1.0]},
@@ -966,6 +1015,8 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 			top = 6.0
 		elif meshes[m] in ["canopy", "palm", "mushcap"] and top > 0.0:
 			mi.position.y = top + 0.5
+		elif meshes[m] == "pine" and top > 0.0:
+			mi.position.y = 1.6         # the cone stack rises from low on the trunk
 		elif meshes[m] == "moss" and top > 0.0:
 			mi.position.y = top + 0.2
 		elif meshes[m] == "mushcap":
