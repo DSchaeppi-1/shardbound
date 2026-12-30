@@ -76,7 +76,7 @@ PLAIN = {
     "bow": "a simple bent stave of wood with a plain cord string, no arrow",
     "crossbow": "a crude crossbow: a wooden stock with a short bent stick bow tied across it",
     "staff": "a plain gnarled walking stick with a small dull crystal tied to the top",
-    "shield": "a few rough planks lashed together into a round shield, front face visible",
+    "shield": "a few rough planks lashed together into a round shield, tilted at an angle so its thickness shows",
     "pick": "a pointed stone tied crosswise to a short wooden handle",
     "hatchet": "a chipped flint blade wedged into a short wooden handle and bound with twine",
     "arrows": "bundle of five straight sticks with sharpened stone tips and a few feathers, tied with cord",
@@ -129,7 +129,7 @@ WEAPONS = [
     {"id": "staff",    "name": "Rift Staff", "dmg": 12, "speed": 0.9, "weight": 2.0, "cost": 1.0, "held": "staff", "spell": 0.10,
      "desc": "spellcaster staff topped with a focus crystal"},
     {"id": "shield",   "name": "Shield",    "dmg": 6,  "weight": 4.0, "cost": 1.2, "held": "shield", "block": 0.25,
-     "desc": "round shield, front face visible"},
+     "desc": "round shield tilted at an angle so its thick rim and depth show"},
 ]
 
 TOOLS = [
@@ -345,7 +345,8 @@ def build():
         off = {"name": oname, "type": "offhand", "slot": "offhand", "held": oheld, "class": GUILD_OFFHAND[gid], "tier": t["id"], "guild": gid,
                "weight": 3.0, "level": t["level"] + 3, "bosses": max(1, t["boss"]), "rep": 1000,
                "station": "forge", "cost": scale_cost(t["cost"], 1.4),
-               "art": art("offhand", odesc, t["id"], g["look"], GUILD_CRAFT.get(t["id"]))}
+               "art": art("offhand", odesc + (", tilted at an angle so its depth shows" if oheld == "shield" else ""),
+                          t["id"], g["look"], GUILD_CRAFT.get(t["id"]))}
         off["block" if oheld == "shield" else "spell"] = 0.3 if oheld == "shield" else 0.15
         add("%s_offhand" % gid, off)
         out["_sets"] = out.get("_sets", {})

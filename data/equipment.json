@@ -378,13 +378,13 @@
    "art": {
     "kind": "weapon",
     "tier": "primitive",
-    "subject": "a few rough planks lashed together into a round shield, front face visible",
+    "subject": "a few rough planks lashed together into a round shield, tilted at an angle so its thickness shows",
     "craft": "crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours",
     "materials": "rough-hewn wood, knapped flint and twine wraps",
     "faces": 3000,
     "tex": 512,
     "mesh": true,
-    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a few rough planks lashed together into a round shield, front face visible, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
+    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a few rough planks lashed together into a round shield, tilted at an angle so its thickness shows, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
    },
    "class": "shield",
    "block": 0.25,
@@ -876,13 +876,13 @@
    "art": {
     "kind": "weapon",
     "tier": "hunter",
-    "subject": "round shield, front face visible",
+    "subject": "round shield tilted at an angle so its thick rim and depth show",
     "craft": "simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours",
     "materials": "carved bone, cured hide straps, chitin plates and thorn barbs",
     "faces": 4200,
     "tex": 768,
     "mesh": true,
-    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield, front face visible, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
+    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
    },
    "class": "shield",
    "block": 0.25
@@ -1434,13 +1434,13 @@
    "art": {
     "kind": "weapon",
     "tier": "iron",
-    "subject": "round shield, front face visible",
+    "subject": "round shield tilted at an angle so its thick rim and depth show",
     "craft": "solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian",
     "materials": "forged dark iron with rivets and a worn leather grip",
     "faces": 5400,
     "tex": 1024,
     "mesh": true,
-    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield, front face visible, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
+    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
    },
    "class": "shield",
    "block": 0.25,
@@ -1992,13 +1992,13 @@
    "art": {
     "kind": "weapon",
     "tier": "elemental",
-    "subject": "round shield, front face visible",
+    "subject": "round shield tilted at an angle so its thick rim and depth show",
     "craft": "fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours",
     "materials": "dark iron inlaid with glowing orange ember scales and cracked blue storm crystals",
     "faces": 7200,
     "tex": 1024,
     "mesh": true,
-    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield, front face visible, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
+    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
    },
    "class": "shield",
    "block": 0.25,
@@ -2547,13 +2547,13 @@
    "art": {
     "kind": "weapon",
     "tier": "aethersteel",
-    "subject": "round shield, front face visible",
+    "subject": "round shield tilted at an angle so its thick rim and depth show",
     "craft": "transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial",
     "materials": "pale luminous blue aethersteel with glowing rune channels and small floating shards",
     "faces": 9600,
     "tex": 1024,
     "mesh": true,
-    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield, front face visible, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
+    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
    },
    "class": "shield",
    "block": 0.25,
@@ -3016,13 +3016,13 @@
    "art": {
     "kind": "offhand",
     "tier": "iron",
-    "subject": "tall tower shield with a winged scales emblem",
+    "subject": "tall tower shield with a winged scales emblem, tilted at an angle so its depth shows",
     "craft": "skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament",
     "materials": "polished white plate with azure enamel, silver trim and small feathered wing crests",
     "faces": 6300,
     "tex": 1024,
     "mesh": true,
-    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: tall tower shield with a winged scales emblem, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
+    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: tall tower shield with a winged scales emblem, tilted at an angle so its depth shows, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
    },
    "block": 0.3
   },
@@ -3443,13 +3443,13 @@
    "art": {
     "kind": "offhand",
     "tier": "iron",
-    "subject": "round shield shaped like a large brass cogwheel",
+    "subject": "round shield shaped like a large brass cogwheel, tilted at an angle so its depth shows",
     "craft": "skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament",
     "materials": "riveted brass and copper plates with exposed gears and small steam vents",
     "faces": 6300,
     "tex": 1024,
     "mesh": true,
-    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield shaped like a large brass cogwheel, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
+    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield shaped like a large brass cogwheel, tilted at an angle so its depth shows, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
    },
    "block": 0.3
   },
@@ -4082,13 +4082,13 @@
    "art": {
     "kind": "offhand",
     "tier": "elemental",
-    "subject": "small spiked buckler of obsidian with a molten core",
+    "subject": "small spiked buckler of obsidian with a molten core, tilted at an angle so its depth shows",
     "craft": "fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems",
     "materials": "jagged black obsidian plates with molten orange cracks and ember spikes",
     "faces": 8400,
     "tex": 1024,
     "mesh": true,
-    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: small spiked buckler of obsidian with a molten core, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
+    "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: small spiked buckler of obsidian with a molten core, tilted at an angle so its depth shows, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background"
    },
    "block": 0.3
   },

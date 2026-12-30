@@ -1,6 +1,6 @@
 {
  "chunk": "chunk_001",
- "sha": "ad9a32d59b95",
+ "sha": "89709856ab9c",
  "items": [
   {
    "id": "aethersteel_mace",
@@ -19,12 +19,12 @@
    "name": "Aethersteel Shield",
    "kind": "weapon",
    "tier": "aethersteel",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield, front face visible, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": true,
    "seed": 1613905039,
-   "sha": "afab8ae1e637"
+   "sha": "18fd52e07319"
   },
   {
    "id": "aethersteel_spear",

@@ -111,7 +111,8 @@ python3 tools/art_pipeline/run_kaggle.py --store local:/tmp/art-store --work /tm
 ## Picking and import
 
 Write your choices into `picks.json` (`{"item_id": candidate}`); unlisted
-items use candidate 0. The import step is milestone M25 in PROGRESS.md: the
+items use candidate 0. Use `-1` to keep the game's own code-built model for an item
+(the icon still comes from candidate 0, or `{"item_id": {"model": -1, "icon": 1}}`). The import step is milestone M25 in PROGRESS.md: the
 builder downloads the picks into `assets/models/equipment/`, renders the
 inventory icons in Godot with the game's own lighting, and records credits.
 
