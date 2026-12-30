@@ -347,7 +347,7 @@ func _kindle(id: String) -> void:
 			return
 	at = ground(at)
 	while fires.size() > 2:
-		var old: Node = fires.pop_front()
+		var old = fires.pop_front()      # untyped: it may have been freed already
 		if is_instance_valid(old):
 			old.queue_free()
 	var f := Node3D.new()
@@ -631,11 +631,13 @@ func _timberfall(id: String) -> void:
 	var at := h.global_position + Vector3.UP * 1.1
 	FX.projectile("thorn_burst", _hand(), at, 60.0)
 	p.show_haul(h.harvest(26.0 * power(id), "iron_hatchet" if GameState.level >= 9 else "stone_hatchet", 1.0 + 0.08 * rank(id)), at)
+	var tree_ref: WeakRef = weakref(h)
 	for i in 2:                                       # the axe with nobody holding it swings on
 		get_tree().create_timer(0.22 * (i + 1)).timeout.connect(func() -> void:
-			if is_instance_valid(h) and not h.is_queued_for_deletion():
+			var t = tree_ref.get_ref()
+			if t and not t.is_queued_for_deletion():
 				FX.debris(at, "chips", 0.9, 0.4, Color(0.6, 0.42, 0.25))
-				p.show_haul(h.harvest(26.0 * power(id), "stone_hatchet", 0.5), at))
+				p.show_haul(t.harvest(26.0 * power(id), "stone_hatchet", 0.5), at))
 
 
 func _gather(id: String) -> void:
@@ -706,12 +708,13 @@ func _worldshake(id: String) -> void:
 # ------------------------------------------------------------------ aether
 
 func _mana_dart(id: String) -> void:
-	var c := victim(40.0)
+	var target: WeakRef = weakref(victim(40.0))
 	for i in 3:
 		get_tree().create_timer(0.07 * i + 0.01).timeout.connect(func() -> void:
-			var to := _heart(c) if is_instance_valid(c) else aim(35.0)
+			var c = target.get_ref()
+			var to: Vector3 = _heart(c) if c else aim(35.0)
 			FX.projectile("light_bolt", _hand() + Vector3(randf_range(-0.3, 0.3), randf_range(-0.1, 0.3), 0), to, 75.0)
-			if is_instance_valid(c):
+			if c:
 				hurt(c, float(def(id)["damage"]) * power(id)))
 
 

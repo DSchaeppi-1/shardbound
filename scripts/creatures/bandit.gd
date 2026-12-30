@@ -163,9 +163,10 @@ func _loose_bolt() -> void:
 	Sound.play("hit", from, 1.6, -6.0)
 	var t := from.distance_to(to) / float(rg.get("speed", 38.0))
 	var aimed := _aim_at
-	var victim: Node3D = target
+	var mark: WeakRef = weakref(target)     # either of us may be gone when the bolt lands
 	get_tree().create_timer(t).timeout.connect(func() -> void:
-		if is_instance_valid(victim) and is_instance_valid(self) and victim.global_position.distance_to(aimed) < 1.6:
+		var victim = mark.get_ref()
+		if victim and victim.global_position.distance_to(aimed) < 1.6:
 			_land_move(victim, {"dmg": float(rg.get("dmg", 1.0))}))
 
 

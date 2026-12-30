@@ -234,10 +234,12 @@ func land_juice(bp: Node3D) -> void:
 		tw.tween_property(mi, "scale", rest_s, 0.12).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	var tree := bp.get_tree()
 	if tree:
+		var piece: WeakRef = weakref(bp)
 		tree.create_timer(0.16).timeout.connect(func() -> void:
-			if not is_instance_valid(bp):
+			var built = piece.get_ref()
+			if built == null:
 				return
-			var base := bp.global_position
+			var base: Vector3 = built.global_position
 			var col: Color = GameData.ground_color(base.x, base.z)
 			for k in 6:
 				var a := float(k) / 6.0 * TAU

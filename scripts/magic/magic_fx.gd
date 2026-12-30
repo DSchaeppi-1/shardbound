@@ -9,9 +9,11 @@ static func scene() -> Node:
 
 
 static func gone(n: Node, t: float) -> void:
+	var ref: WeakRef = weakref(n)          # it may be freed with its parent first
 	n.get_tree().create_timer(t).timeout.connect(func() -> void:
-		if is_instance_valid(n):
-			n.queue_free())
+		var node = ref.get_ref()
+		if node:
+			node.queue_free())
 
 
 static func glow(col: Color, alpha := 1.0, energy := 2.0) -> StandardMaterial3D:
