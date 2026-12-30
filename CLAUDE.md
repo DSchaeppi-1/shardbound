@@ -4,9 +4,28 @@
 done, what is next, and the exact commands to verify the build. Update it and
 commit before a session ends (or tokens run out).
 
+**FEATURE FREEZE (owner, 2026-12-30).** No new features, systems, content
+types or milestones. Work is polish only: make existing systems correct, clear
+and pleasant: crafting works end to end, every quest is clear and achievable,
+bugs and review findings fixed, performance, feel. See M28 in PROGRESS.md. If a
+fix seems to need a new system, write it under "Ideas after the freeze" in
+PROGRESS.md instead of building it.
+
+**Code reviews.** Two reviewer sessions (Haiku and Sonnet) read the code daily
+and write their top findings to `docs/reviews/LATEST_<reviewer>.md`; full logs
+and a findings sheet are on Hugging Face (Chonqueee/shardbound-logs). Read both
+LATEST files at the start of each run and fix what is right; note anything you
+reject, and why, in your session-log line.
+
+**Keep the repo light.** Never commit screenshots (`docs/screenshots/` is
+git-ignored), bench/test logs or other generated output. README images live in
+`docs/showcase/` as small JPEGs. Keep only the last 8 session-log entries in
+PROGRESS.md; older ones are archived on Hugging Face (`tools/hf_logs.py`).
+Finished milestones live in `docs/MILESTONES_DONE.md`.
+
 - Engine: Godot **4.7.2** (pinned). Physics = built-in Jolt. Navmesh = built-in Recast.
 - Run tests headless: `godot --headless --path . -- --smoke` → must end `0 failed`.
-- Screenshots: `xvfb-run -a godot --path . --rendering-driver opengl3 -- --shots docs/screenshots`
+- Screenshots (local only, git-ignored; see docs/SCREENSHOTS.md): `xvfb-run -a godot --path . --rendering-driver opengl3 -- --shots docs/screenshots`
   - "Illegal instruction" from llvmpipe on cloud containers: prefix `GALLIUM_OVERRIDE_CPU_CAPS=avx` (stops Mesa's JIT from using CPU features the VM refuses).
 - All content is data-driven in `data/*.json`; prefer adding data over code.
 - Names are ORIGINAL (no Magic: The Gathering names, characters or art) — keep it that way.
