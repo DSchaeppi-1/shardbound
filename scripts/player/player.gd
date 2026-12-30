@@ -1290,7 +1290,7 @@ func _respawn() -> void:
 		return
 	drop_blow()
 	Events.say("You fell... the Plaza waystone pulls you back.")
-	GameState.health = GameState.max_health * 0.5
+	GameState.health = GameState.max_health * 0.8
 	GameState.food = maxf(GameState.food, 40.0)
 	global_position = Vector3(0, GameData.height(0, 0) + 2.0, 8)
 	velocity = Vector3.ZERO

@@ -61,7 +61,9 @@ func spawn_one() -> Creature:
 	var g := GameData.guild_at(p.x, p.z)
 	if g.is_empty():
 		return null   # the plaza is a safe zone
-	var id := pick_species(g)
+	var id := pick_species(g, p)
+	if id == "":
+		return null
 	var c := Creature.new()
 	c.setup(id, Creature.roll_level(p))
 	add_child(c)
@@ -73,15 +75,18 @@ func spawn_one() -> Creature:
 ## M21: most spawns are the district's own creatures; some are Wilds (roam
 ## everywhere) and, at night, Glassfallen (came down with the sky).
 ## creatures.json "pools": {name: {chance, night_chance, ids}}.
-func pick_species(g: Dictionary) -> String:
+func pick_species(g: Dictionary, at := Vector3(0, 0, 9999)) -> String:
 	var night := Creature.is_night()
 	for pname in ["glassfallen", "wilds"]:
 		var pl: Dictionary = GameData.creature_pools.get(pname, {})
 		var ids: Array = pl.get("ids", []).filter(func(x): return GameData.species.has(x) and Creature.awake(GameData.species[x], night))
+		ids = GameData.fit_for(ids, at.x, at.z)
 		var ch := float(pl.get("night_chance" if night else "chance", 0.0))
 		if not ids.is_empty() and randf() < ch:
 			return ids[randi() % ids.size()]
-	var pool: Array = g["creatures"]
+	var pool: Array = GameData.fit_for(g["creatures"], at.x, at.z)
+	if pool.is_empty():
+		return ""
 	var awake: Array = pool.filter(func(x): return GameData.species.has(x) and Creature.awake(GameData.species[x], night))
 	if not awake.is_empty():
 		pool = awake      # only what is awake at this hour (fall back to all if none)

@@ -1,5 +1,7 @@
 {
   "_note": "M24 wilderness between the guild territories. Each region carries the keys a guild does (biome, tint, height_amp, tree_density, building_density) so terrain, scatter and spawns treat it like a district; wild = true. Regions are cells of a large, warped cellular noise (cell ~ 1 km); 'weight' = share of cells. 'sink' lowers the land (lakes: basins below the jungle water level at -6 m, with 'islands' raised back above it). Mountain ranges run along the cell edges where the range noise allows (gaps are passes). creatures = species pool for wild spawns (phase 2). 'lift' raises dry regions so their hollows stay above the water line (water belongs to the lakes and fens). Scatter keys: tree (resource kind: tree_forest / tree_plains / tree_pine / tree_swamp), bushes / rocks (count multipliers), ore (extra ore share), logs (max per chunk), tree_line (no trees above this height), ground_layer (0 = stony).",
+  "_easy_doc": "Who may live near the Plaza: up to this many metres from it, no creature with more damage (creatures.json) than this. Beyond the last step anything goes. Holds for wild spawns, night packs and raids on bases.",
+  "easy": [[400, 16], [850, 24], [1500, 34]],
   "cell_size": 1050.0,
   "warp": 260.0,
   "range": {

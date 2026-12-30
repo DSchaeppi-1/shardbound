@@ -57,7 +57,7 @@ var food := 100.0                    # tame hunger meter
 var max_food := 100.0
 var _eat_check := 0.0
 const TROUGH_RANGE := 30.0
-const STARVE_DPS := 0.01             # fraction of max hp per second while starving
+const STARVE_DPS := 0.003            # fraction of max hp per second while starving: five and a half minutes to bring food
 
 var target: Node3D = null
 var _wander_goal := Vector3.ZERO
@@ -656,7 +656,16 @@ func _player_dist() -> float:
 	return dd
 
 
+## The Plaza is a safe zone: wild creatures leave whoever is in it alone, unless
+## they are being shot at from there.
+func _in_sanctuary(who: Node3D) -> bool:
+	return who != null and is_instance_valid(who) and not tamed and not is_boss() and _calm_t > 8.0 and who.is_in_group("player") \
+		and Vector2(who.global_position.x, who.global_position.z).length() < GameData.PLAZA_RADIUS
+
+
 func bt_player_within(r) -> bool:
+	if _in_sanctuary(_player()):
+		return false
 	return _player_dist() < float(r)
 
 
@@ -872,6 +881,11 @@ func _nav_step(goal: Vector3) -> Vector3:
 
 func _attack_or_chase(spd: float) -> Vector3:
 	if target == null or not is_instance_valid(target):
+		return Vector3.ZERO
+	if _in_sanctuary(target as Node3D):
+		target = null
+		_windup_end = 0
+		state = State.WANDER
 		return Vector3.ZERO
 	var reach := base_reach()
 	var d := global_position.distance_to(target.global_position)
@@ -1448,13 +1462,15 @@ func toggle_breeding() -> void:
 func _tick_hunger(dt: float) -> void:
 	if not tamed:
 		return
-	var drain := float(def.get("food_drain", 0.12)) * float(def.get("size", 1.0)) * Settings.rule("tame_hunger")
+	var drain := float(def.get("food_drain", 0.06)) * float(def.get("size", 1.0)) * Settings.rule("tame_hunger")
 	if maturity < 1.0:
 		drain *= 1.5   # growing babies eat more
 	var was := food
 	food = maxf(0.0, food - drain * dt)
 	if (was >= max_food * 0.25) != (food >= max_food * 0.25) or (was > 0.0) != (food > 0.0):
 		_update_label()
+	if was > 0.0 and food <= 0.0 and not puppet and owner_peer == 0:
+		Events.say("%s is starving. It eats %s from a feeding trough within %d m" % [display_name(), "meat" if str(def.get("diet", "")) == "carnivore" else "plants", int(TROUGH_RANGE)])
 	_eat_check -= dt
 	if _eat_check <= 0.0:
 		_eat_check = 2.0

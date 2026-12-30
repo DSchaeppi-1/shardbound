@@ -53,7 +53,7 @@ func release_pack() -> Array:
 	if g.is_empty():
 		return []
 	var hunters: Array = []
-	for sid in g.get("creatures", []):
+	for sid in GameData.fit_for(g.get("creatures", []), pl.global_position.x, pl.global_position.z):
 		var d: Dictionary = GameData.species.get(sid, {})
 		if d.get("diet", "") == "carnivore" and d.get("temperament", "") in ["aggressive", "territorial"]:
 			hunters.append(sid)

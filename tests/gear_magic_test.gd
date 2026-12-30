@@ -28,6 +28,7 @@ func run(smoke: Node) -> void:
 	await _earned()
 	await _audit()
 	await _world_rules()
+	await _easy_start()
 	_engrams()
 	await _magic()
 	await _menu()
@@ -1127,6 +1128,64 @@ func _world_rules() -> void:
 	t.main.time_of_day = 0.4
 	GameState.reset_state()
 	await t.frames(2)
+
+
+## Near the Plaza live only gentle creatures, in it nobody hunts you, and tames
+## leave you time to feed them.
+func _easy_start() -> void:
+	GameState.reset_state()
+	var sp: Node = t.main.spawner
+	var worst := {}
+	var bare: Array = []
+	var tod: float = t.main.time_of_day
+	for hour: float in [0.5, 0.02]:
+		t.main.time_of_day = hour
+		for ring: Array in [[250.0, 16.0], [700.0, 24.0], [1300.0, 34.0], [2400.0, 999.0]]:
+			for i in 160:
+				var at := Vector3.RIGHT.rotated(Vector3.UP, i * 2.399) * float(ring[0])
+				var g: Dictionary = GameData.guild_at(at.x, at.z)
+				var id: String = sp.pick_species(g, at)
+				if id == "":
+					bare.append(at)
+					continue
+				worst[ring[0]] = maxf(float(worst.get(ring[0], 0.0)), float(GameData.species[id]["damage"]))
+				if float(GameData.species[id]["damage"]) > float(ring[1]):
+					bare.append(id)
+	t.main.time_of_day = tod
+	t.check(bare.is_empty() and float(worst[250.0]) <= 16.0 and float(worst[2400.0]) > 34.0, "gentle creatures near the Plaza, fierce ones far out, day and night %s %s" % [worst, bare.slice(0, 5)])
+	var wolf := _foe(Vector3(30, GameData.height(30, 8) + 0.5, 8), "greycoat_wolf")
+	wolf.set_physics_process(false)
+	p.global_position = Vector3(26, GameData.height(26, 8) + 0.5, 8)
+	wolf._calm_t = 60.0
+	wolf.target = p
+	wolf.state = Creature.State.CHASE
+	wolf._attack_or_chase(5.0)
+	var let_go: bool = wolf.target == null and wolf.state == Creature.State.WANDER and not wolf.bt_player_within(50.0)
+	wolf._calm_t = 0.0
+	t.check(let_go and wolf.bt_player_within(50.0), "nobody hunts you in the Plaza, unless you shoot from it")
+	wolf.target = p
+	GameState.health = 1.0
+	p._respawn()
+	await t.frames(2)
+	t.check(GameState.health >= GameState.max_health * 0.79 and not is_instance_valid(wolf), "you wake in good shape, and what killed you is gone")
+	var pet := Creature.of("bell_ewe")
+	pet.setup("bell_ewe", 5, {"species": "bell_ewe", "level": 5, "tamed": true, "maturity": 1.0, "points": {"hp": 2, "damage": 1, "speed": 1, "carry": 0}})
+	t.main.add_child(pet)
+	pet.set_physics_process(false)
+	pet.global_position = p.global_position + Vector3(900, 0, 0)
+	var heard: Array = []
+	var ear := func(text: String) -> void: heard.append(text)
+	Events.message.connect(ear)
+	var mins := 0.0
+	while pet.state != Creature.State.DEAD and mins < 120.0:
+		pet._tick_hunger(1.0)
+		mins += 1.0 / 60.0
+	Events.message.disconnect(ear)
+	t.check(mins > 24.0 and mins < 60.0 and heard.any(func(m: String) -> bool: return m.contains("is starving. It eats plants")), "a creature left without food lasts %.0f minutes, and says so in time" % mins)
+	pet.queue_free()
+	p.global_position = Vector3(60, GameData.height(60, 60) + 1.0, 60)
+	GameState.reset_state()
+	await t.frames(3)
 
 
 func _engrams() -> void:
