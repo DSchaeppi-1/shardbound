@@ -63,6 +63,19 @@ Found by the two-tester rounds, also fixed (2026-12-30):
 - A bow or crossbow only shoots, so hitting a bush with one gathers nothing and
   says nothing. Works as coded.
 
+### Round 14: Chad (money) and Beth (army), four days, version of 2026-12-30 with world rules
+
+- Found while practising, fixed on `main`: a used-up berry bush still offered
+  "Pick" and raised a script error (`forage.gd` `ripe`).
+- No crash, no script error in 8 tester days. Both reports of the round were a
+  tester habit (hatchet in hand at a vein).
+- Balance, not bugs: Chad 931 tallies, 71 deaths, level 5. Beth tamed 21 and
+  bred 3, kept 2; 5 starved, 63 deaths, level 5. Checked apart: a stocked
+  trough feeds what is within 30 m and eats its food; three small plant-eaters
+  take about 130 pieces a game day; a creature out of reach of food is dead 11
+  minutes after its last full meal.
+- Wished for by Beth: planting.
+
 ## Unconfirmed (check before fixing)
 
 - Cannot reach The Cinder Tyrant's loot cache

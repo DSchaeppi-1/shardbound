@@ -1197,14 +1197,17 @@
   "first_run": 13,
   "bots": [
    "Mike",
-   "Lauren"
+   "Lauren",
+   "Chad",
+   "Beth"
   ],
   "runs": [
-   13
+   13,
+   14
   ],
-  "times": 7,
+  "times": 18,
   "status": "false alarm",
-  "last_run": 13,
+  "last_run": 14,
   "seen_at": "Day 3, 15:04",
   "verdict": "false alarm",
   "note": "The testers walked straight back to the animals that killed them."
@@ -1256,5 +1259,53 @@
   "seen_at": "Day 5, 04:00",
   "verdict": "unconfirmed",
   "note": "Seen once. Not reproduced."
+ },
+ "46b08df16a": {
+  "title": "Hitting a harvestable yields nothing of what it lists",
+  "severity": "medium",
+  "detail": "crystal lists { \"aether_shard\": 13.0, \"stone\": 8.0 }; stood 2.1 m away, holding 'stone_hatchet'",
+  "goal": "goods",
+  "pos": [
+   8.3,
+   8.3,
+   -244.6
+  ],
+  "first_run": 14,
+  "bots": [
+   "Chad"
+  ],
+  "runs": [
+   14
+  ],
+  "times": 1,
+  "status": "false alarm",
+  "last_run": 14,
+  "seen_at": "Day 1, 06:13",
+  "verdict": "false alarm",
+  "note": "Chad held a hatchet after a fight; a hatchet breaks no vein, and the game says so. Tester fixed: takes the pick back in hand."
+ },
+ "c282b2d46d": {
+  "title": "Hitting a harvestable yields nothing of what it lists",
+  "severity": "medium",
+  "detail": "ore lists { \"metal_ore\": 40.0, \"stone\": 16.0 }; stood 2.1 m away, holding 'stone_hatchet'",
+  "goal": "goods",
+  "pos": [
+   144.2,
+   32.4,
+   125.8
+  ],
+  "first_run": 14,
+  "bots": [
+   "Chad"
+  ],
+  "runs": [
+   14
+  ],
+  "times": 1,
+  "status": "false alarm",
+  "last_run": 14,
+  "seen_at": "Day 1, 08:15",
+  "verdict": "false alarm",
+  "note": "Chad held a hatchet after a fight; a hatchet breaks no vein, and the game says so. Tester fixed: takes the pick back in hand."
  }
 }

@@ -312,7 +312,7 @@ func breed(mother: Creature, father: Creature) -> bool:
 	if not await stock_trough(40):
 		return false
 	var pair := [mother, father]
-	for t: Creature in pair:
+	for t in pair:
 		if not is_instance_valid(t):
 			return false
 		if t.state == Creature.State.STAY and flat_dist(t.global_position, home) > 8.0:
@@ -322,10 +322,10 @@ func breed(mother: Creature, father: Creature) -> bool:
 	await go(home, 5.0, 300.0)
 	await secs(8.0)
 	for i in 3:
-		for t: Creature in pair:
+		for t in pair:
 			if is_instance_valid(t) and not t.breeding_enabled:
 				await press_on(t, "tame_breed")
-	for t: Creature in pair:
+	for t in pair:
 		if is_instance_valid(t) and t.state == Creature.State.FOLLOW:
 			await press_on(t, "tame_follow")           # stay here, together
 	if not is_instance_valid(mother) or not is_instance_valid(father):
@@ -334,12 +334,12 @@ func breed(mother: Creature, father: Creature) -> bool:
 		bug("medium", "The breeding key does not switch breeding on for a tame", "%s %s" % [mother.species_id, [mother.breeding_enabled, father.breeding_enabled]], "breedkey")
 		return false
 	if mother.global_position.distance_to(father.global_position) > 11.0:
-		for t: Creature in pair:
+		for t in pair:
 			if is_instance_valid(t):
 				await press_on(t, "tame_follow")
 		await go(home, 4.0, 120.0)
 		await secs(8.0)
-		for t: Creature in pair:
+		for t in pair:
 			if is_instance_valid(t) and t.state == Creature.State.FOLLOW:
 				await press_on(t, "tame_follow")
 	await settle_births()                  # any litter that arrived while we were busy
@@ -368,7 +368,7 @@ func breed(mother: Creature, father: Creature) -> bool:
 		await care_for_babies()
 		await eat_if_needed()
 		await secs(2.0)
-	for t: Creature in pair:
+	for t in pair:
 		if is_instance_valid(t) and t.breeding_enabled:
 			await press_on(t, "tame_breed")          # off again, so they can travel
 	return births > born

@@ -962,6 +962,12 @@ func gather(item: String, n: int, max_secs: float = 90.0) -> void:
 			continue
 		var before := GameState.count(item)
 		var near := flat_dist(node.global_position, player().global_position) < 2.8
+		for t: String in player().tools_owned():       # a fight on the way left the weapon in hand
+			if str(GameData.items[t].get("held", "")) == tool_id:
+				await equip(t)
+				break
+		if not is_instance_valid(node) or player() == null:
+			continue
 		for hit in 14:
 			if not is_instance_valid(node) or GameState.count(item) >= n or expired():
 				break
