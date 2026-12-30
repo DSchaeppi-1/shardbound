@@ -634,6 +634,14 @@ func _process(_dt: float) -> void:
 	if Input.is_action_just_pressed("tame_breed"):
 		var t := _nearest_tame(15.0)
 		if t: t.toggle_breeding()
+	if Input.is_action_just_pressed("tame_attack"):
+		order_tames_attack()
+	if Input.is_action_just_pressed("tame_stance"):
+		var t := _nearest_tame(15.0)
+		if t: Events.say("%s is now %s" % [t.display_name(), t.cycle_stance()])
+	if Input.is_action_just_pressed("tame_abilities"):
+		var t := _nearest_tame(15.0)
+		if t: Events.say("%s: %s" % [t.display_name(), "holds its ability" if t.toggle_abilities() else "uses its ability in fights"])
 	if Input.is_action_just_pressed("tame_load"):
 		var t := _nearest_tame(8.0)
 		if t: t.load_from_player()
@@ -1192,6 +1200,46 @@ var _dot_acc := 0.0
 
 
 ## N: the mount's ability while riding, else the nearest tame's (within 15 m).
+## "Attack my target" (P): every tame following you (or standing guard) within
+## 40 m goes for your lock-on / combat target, else the wild creature nearest
+## the crosshair. Returns how many answered.
+func order_tames_attack(t: Node3D = null) -> int:
+	if t == null:
+		t = lock_target if lock_target and is_instance_valid(lock_target) else combat_target as Node3D
+	if t == null or not is_instance_valid(t) or (t is Creature and t.tamed):
+		t = _aimed_creature(40.0)
+	if t == null:
+		Events.say("No target for your tames - lock on (middle mouse) or aim at a creature")
+		return 0
+	var n := 0
+	for c in GameState.tames:
+		if is_instance_valid(c) and c != riding and c.state in [Creature.State.FOLLOW, Creature.State.STAY] \
+				and c.global_position.distance_to(global_position) < 40.0 and c.order_attack(t):
+			n += 1
+	var tn: String = t.display_name() if t.has_method("display_name") else str(t.name)
+	Events.say(("%d tame%s attack %s" % [n, "" if n == 1 else "s", tn]) if n > 0 else "No tames close enough to attack")
+	return n
+
+
+## The wild creature closest to the middle of the screen within `r` metres.
+func _aimed_creature(r: float) -> Creature:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return null
+	var fwd := -cam.global_transform.basis.z
+	var best: Creature = null
+	var bs := 0.9
+	for n in get_tree().get_nodes_in_group("creature"):
+		var c := n as Creature
+		if c == null or c.tamed or c.state == Creature.State.DEAD or c.global_position.distance_to(global_position) > r:
+			continue
+		var s := fwd.dot((c.global_position + Vector3.UP - cam.global_position).normalized())
+		if s > bs:
+			bs = s
+			best = c
+	return best
+
+
 func creature_ability() -> bool:
 	var c: Creature = riding if riding else _nearest_tame(15.0)
 	if c == null:

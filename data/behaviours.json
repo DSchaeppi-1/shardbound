@@ -17,6 +17,9 @@
      }
     },
     {
+     "act": "passive_hold"
+    },
+    {
      "ok": {
       "seq": [
        {
@@ -45,6 +48,12 @@
         "arg": 18
        }
       ]
+     }
+    },
+    {
+     "ok": {
+      "act": "hunt_nearby",
+      "arg": 22
      }
     }
    ]
