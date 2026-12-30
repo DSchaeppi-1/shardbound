@@ -29,8 +29,16 @@ const BUDGET := {"quests": 900, "gather": 240, "craft": 300, "build": 420, "tame
 	"magic": 120, "menus": 90}
 
 
+var eyes: Node = null               # eyes.gd, when there is a screen to look at
+
+
 func _ready() -> void:
 	super._ready()
+	var Eyes := preload("res://tests/playtest/eyes.gd")
+	if Eyes.can_see():
+		eyes = Eyes.new()
+		eyes.bot = self
+		add_child(eyes)
 	_run.call_deferred()
 
 
@@ -42,6 +50,8 @@ func _run() -> void:
 		return
 	say("%s (%s) %s as %s of %s." % [bot_name, bot["role"], "back in after a crash" if resume else "starting out",
 		walker_id.capitalize(), GameData.guilds[guild_index]["name"]])
+	if not resume:
+		await read_my_books()
 	while true:                        # the referee ends the test, not the tester
 		if player() == null or main.hud.title_screen != null:
 			if not await enter_game():
@@ -50,6 +60,58 @@ func _run() -> void:
 		await defend()
 		await upkeep()
 		await do_activity(choose())
+
+
+var _titles := 0
+
+
+## Tell the board what the game says about each new place.
+func _physics_process(dt: float) -> void:
+	super._physics_process(dt)
+	if frame % TPS != 0 or player() == null or not is_instance_valid(main) or main.hud.title_screen != null:
+		return
+	var t: Control = hud().area_title
+	if t.announced != _titles:
+		_titles = t.announced
+		if t.shown_area != "plaza":
+			say("Walked into %s. %s." % [t.name_label.text, t.level_label.text], "chat", {"area": t.shown_area})
+
+
+## Every new walker opens the pack and leafs through both starter books.
+func read_my_books() -> void:
+	await frames(3 * TPS)
+	var read: Array = []
+	for id: String in ["crafting_manual", "adventurers_guide"]:
+		if GameState.count(id) < 1:
+			bug("medium", "A new walker does not have the %s" % GameData.item_name(id), "", "book-missing-" + id)
+			continue
+		await tap("inventory")
+		var h := hud()
+		if not await wait_until_free(func(): return h.menu.visible and h.menu.cells.has(id), 5.0):
+			bug("medium", "The %s is not shown in the inventory" % GameData.item_name(id), "", "book-hidden-" + id)
+			await close_everything()
+			continue
+		await press_button(h.menu.cells[id])
+		if not await wait_until_free(func(): return h.book_reader != null and h.book_reader.visible, 5.0):
+			bug("medium", "Clicking the %s in the inventory does not open it" % GameData.item_name(id), "", "book-shut-" + id)
+			await close_everything()
+			continue
+		var pages: int = h.book_reader.pages().size()
+		for i in pages:
+			if eyes and (i < 2 or h.book_reader.pages()[i].has("picture")):
+				await eyes.look("book")
+			if i + 1 < pages:
+				await press_button(h.book_reader.next_button)
+		if h.book_reader.page != pages - 1:
+			bug("medium", "The pages of the %s do not turn" % GameData.item_name(id), "page %d of %d" % [h.book_reader.page + 1, pages], "book-pages-" + id)
+		await tap("pause")
+		if h.book_reader.visible:
+			bug("medium", "Esc does not close the %s" % GameData.item_name(id), "", "book-stuck-" + id)
+			h.close_book()
+		read.append(GameData.item_name(id))
+		await close_everything()
+	if not read.is_empty():
+		say("I read my %s. Start small, apparently." % " and my ".join(read), "tip", {"books": read.size()})
 
 
 ## Stopped by the referee: say goodbye with the record.
@@ -77,6 +139,15 @@ func enter_game() -> bool:
 		if not await click(h.title_screen, "New game"):
 			return false
 		if not await click(h.title_screen, GameData.riftwalkers[walker_id]["name"]):
+			return false
+		# M26: the walker creator opens over the title.
+		if not await wait_until_free(func(): return h.creator != null, 10.0):
+			return false
+		await frames(30)
+		if eyes:
+			await eyes.look("creator")
+		if not await click(h.creator, "Start Game"):
+			bug("high", "The walker creator has no working Start Game button")
 			return false
 	if not await wait_until_free(func(): return player() != null, 30.0):
 		return false

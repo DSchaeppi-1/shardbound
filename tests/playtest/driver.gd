@@ -249,7 +249,8 @@ func _check_invariants() -> void:
 			bug("medium", "Freed creature left in the tames list", "", "freed-tame")
 			break
 	var photo: bool = main.get("photo") != null and main.photo.get("active") == true   # pauses on purpose
-	if get_tree().paused and not photo:
+	var looking: bool = get("eyes") != null and get("eyes").busy   # holds the picture still
+	if get_tree().paused and not photo and not looking:
 		var hud := get_tree().get_first_node_in_group("hud")
 		if hud and not hud.paused():
 			bug("high", "Game is paused but no pause menu is visible (softlock)")

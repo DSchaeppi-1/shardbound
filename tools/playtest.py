@@ -14,11 +14,13 @@ Everything persistent lives in playtest/ (board.jsonl, bugs.json, rounds.json,
 REPORT.md). Testers save into playtest/runs/, never into your own save folder.
 """
 import argparse
+import hashlib
 import http.server
 import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -38,8 +40,9 @@ RUNS = DATA / "runs"
 PAGE = ROOT / "tools" / "playtest_board.html"
 ON_BOARD = {"chat", "bug", "tip", "warn", "summary"}
 PROGRESS_KEYS = ("level", "quest_done", "side", "side_done", "boss", "bossdown", "bosslost", "camp", "campfled", "guild")
-WORLD_KEYS = ("made", "learned", "built", "resource", "species", "waystone", "noplace", "noenvoy", "sidestuck", "fragile", "stuck")
+WORLD_KEYS = ("books", "area", "made", "learned", "built", "resource", "species", "waystone", "noplace", "noenvoy", "sidestuck", "fragile", "stuck")
 SEVERITY = {"crash": 0, "high": 1, "medium": 2, "low": 3}
+SCREEN = "1600x900"          # what the testers' walker sees when they can look
 
 
 def read_lines(path):
@@ -120,6 +123,25 @@ def isolated_env(home):
     return env
 
 
+def screen_command():
+    """How to give the game a screen: None when there is none to be had."""
+    if os.name == "nt" or sys.platform == "darwin" or os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):
+        return []
+    xvfb = shutil.which("xvfb-run")
+    return [xvfb, "-a", "-s", f"-screen 0 {SCREEN}x24"] if xvfb else None
+
+
+def stop(proc):
+    """End a tester and everything it started (the virtual screen included)."""
+    if os.name != "nt":
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+    proc.kill()
+    proc.wait()
+
+
 def next_run():
     seen = [int(m.get("run", 0)) for m in read_lines(BOARD)]
     seen += [int(p.name.split("_")[1]) for p in RUNS.glob("run_*")]
@@ -140,15 +162,20 @@ class Bot:
         self.ended_by = ""
         self.restarts = 0
         self.crashes = 0
+        self.screen = None           # screen_command() when the tester can look at the game
 
     def start(self, godot, run_dir, days, resume=False):
-        cmd = [godot, "--headless", "--fixed-fps", "15", "--path", str(ROOT), "--",
+        if self.screen is None:
+            game = [godot, "--headless"]
+        else:
+            game = self.screen + [godot, "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--disable-vsync", "--resolution", SCREEN]
+        cmd = game + ["--fixed-fps", "15", "--path", str(ROOT), "--",
                "--playtest", str(self.index), str(self.run), str(run_dir), str(BOARD), str(days)]
         if resume:
             cmd.append("resume")
         self.log_file = self.log.open("wb")
         self.proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=self.log_file,
-                                     stderr=subprocess.STDOUT, env=isolated_env(self.home))
+                                     stderr=subprocess.STDOUT, env=isolated_env(self.home), start_new_session=os.name != "nt")
         self.alive_at = time.time()
         self.started = self.started or self.alive_at
         print(f"  > {self.name} {'restarted' if resume else 'started'}")
@@ -236,11 +263,13 @@ def clean(text):
 
 
 def last_game_frame(log):
-    """(file, function, line, stack) of the last GDScript backtrace that was in game code."""
-    last, block = [], []
+    """(file, function, line, stack) of the last error backtrace that was in game code."""
+    last, block, warning = [], [], False
     for line in log.splitlines() + [""]:
+        if re.match(r"(SCRIPT |USER |SHADER )?(ERROR|WARNING):", line):
+            warning = "WARNING:" in line          # a warning's backtrace is not where it died
         m = re.match(r"\s*\[\d+\] (.+?) \(res://(\S+):(\d+)\)", line)
-        if m:
+        if m and not warning:
             if m[2].startswith("scripts/"):
                 block.append((m[2], m[1], m[3]))
             continue
@@ -276,6 +305,11 @@ def run_round(args, godot):
     board = Board()
     roster = json.loads((ROOT / "tests" / "playtest" / "testers.json").read_text(encoding="utf-8"))["testers"]
     team = [Bot(i, t, run, run_dir, board) for i, t in enumerate(roster)]
+    screen = None if args.blind else screen_command()
+    if screen is None:
+        print("The testers cannot see the game this round (" + ("--blind" if args.blind else "no screen: install xvfb") + ").")
+    for b in team:
+        b.screen = screen
     print(f"\n=== Playtest round {run}: {', '.join(b.name for b in team)}, {args.days} in-game day(s) each ===")
     began = time.time()
     running = []
@@ -295,8 +329,7 @@ def run_round(args, godot):
                     elif now - b.alive_at > args.stall:
                         b.ended_by = f"silent for {args.stall} s"
                     if b.ended_by:
-                        b.proc.kill()
-                        b.proc.wait()
+                        stop(b.proc)
                 if b.proc.poll() is not None:
                     b.pump()
                     b.log_file.close()
@@ -312,7 +345,9 @@ def run_round(args, godot):
                 print("  ... " + ", ".join(f"{b.name} {b.state(run_dir).get('elapsed', 0) / 2880 * 24:.1f} h" for b in team))
     finally:
         for b in running:
-            b.proc.kill()
+            stop(b.proc)
+    if args.describe:
+        describe(run_dir, run, board, team)
     finish_round(args, run, run_dir, team, time.time() - began)
     write_page(DATA / "board.html")
 
@@ -364,11 +399,64 @@ def finish_round(args, run, run_dir, team, seconds):
     streak = (rounds[-1]["streak"] if rounds else 0) + 1 if clean else 0
     if args.days < 2:
         streak = rounds[-1]["streak"] if rounds else 0      # a trial neither counts nor resets
+    for t in testers:
+        t["looks"] = len(read_lines(run_dir / "shots" / t["name"].lower() / "shots.jsonl"))
     rounds.append({"round": run, "days": args.days, "minutes": round(seconds / 60, 1), "bugs": bugs,
                    "clean": clean, "streak": streak, "testers": testers})
     ROUNDS.write_text(json.dumps(rounds, indent=1, ensure_ascii=False), encoding="utf-8")
     write_report(rounds[-1], registry)
     print(f"\nRound {run}: {len(bugs)} bug(s). Clean rounds in a row: {streak} of {CLEAN_NEEDED}. Report: {REPORT}")
+
+
+def shots_of(run_dir):
+    """Every picture the testers took, in order: (tester, path, note)."""
+    out = []
+    for log in sorted((run_dir / "shots").glob("*/shots.jsonl")):
+        for note in read_lines(log):
+            out.append((log.parent.name.capitalize(), log.parent / note["file"], note))
+    return out
+
+
+def glitch_post(tester, run, what, shot, note):
+    """A visual glitch somebody saw in a picture, as a bug on the board."""
+    where = shot.relative_to(ROOT).as_posix() if shot.is_relative_to(ROOT) else shot.name
+    sig = "v-" + hashlib.md5(re.sub(r"\W+", " ", what.lower()).strip().encode()).hexdigest()[:8]
+    return {"type": "bug", "bot": tester, "run": run, "t": int(time.time()), "at": note.get("at", ""), "goal": note.get("goal", ""),
+            "text": "I can see a glitch: " + what,
+            "data": {"sig": sig, "severity": "low", "title": what, "goal": note.get("goal", ""),
+                     "detail": f"picture {where}, near {note.get('area', '?')}"}}
+
+
+def describe(run_dir, run, board, team):
+    """Have Claude look through the pictures and put what it sees on the board."""
+    import playtest_vision
+    by_name = {b.name: b for b in team}
+    try:
+        for tester, shot, note, what in playtest_vision.look(shots_of(run_dir)):
+            msg = glitch_post(tester, run, what, shot, note)
+            board.post(msg)
+            if tester in by_name:
+                by_name[tester].messages.append(msg)
+            print(f"  [{tester} | {msg['at']}] {msg['text'][:200]}")
+    except playtest_vision.Unavailable as e:
+        print(f"The pictures were not described: {e}")
+
+
+def file_bug(registry, msg, run):
+    """Add one glitch to bugs.json (or reopen it)."""
+    d = msg["data"]
+    r = registry.setdefault(d["sig"], {"title": d["title"], "severity": d["severity"], "detail": d["detail"], "goal": d["goal"],
+                                       "pos": [], "first_run": run, "bots": [], "runs": [], "times": 0})
+    if r.get("verdict") != "false alarm":
+        r["status"] = "open"
+        r.pop("verdict", None)
+    if msg["bot"] not in r["bots"]:
+        r["bots"].append(msg["bot"])
+    if run not in r["runs"]:
+        r["runs"].append(run)
+    r["times"] += 1
+    r["last_run"] = run
+    r.setdefault("seen_at", msg.get("at", ""))
 
 
 def listing(counts, top=40):
@@ -395,7 +483,7 @@ def write_report(rnd, registry):
     for t in rnd["testers"]:
         out += [f"## {t['name']}", "",
                 f"{t['hours']} in-game hours, {t['crashes']} crash(es){' - **FLAGGED**' if t['flagged'] else ''}, "
-                f"{'finished' if t['finished'] else '**did not finish**'}.", ""]
+                f"{'finished' if t['finished'] else '**did not finish**'}. Looked at the screen {t.get('looks', 0)} time(s).", ""]
         s = t["summary"]
         if s:
             out += [f"- Level {s['level']}, {s['deaths']} death(s), stopped at {s['time']}",
@@ -467,11 +555,16 @@ def main():
     r.add_argument("--days", type=float, default=2.0, help="in-game days each tester plays (less than 2 is a trial)")
     r.add_argument("--timeout", type=int, default=7200, help="real seconds before a tester counts as hung")
     r.add_argument("--stall", type=int, default=300, help="real seconds of silence before a tester counts as hung")
+    r.add_argument("--blind", action="store_true", help="play without a screen: faster to start, but no pictures")
+    r.add_argument("--describe", action="store_true", help="after the round, have Claude describe glitches in the pictures (needs `pip install anthropic` and API credentials; billed)")
     r.add_argument("--no-gate", action="store_true", help="start even with open bugs or unpushed changes (debugging)")
     f = sub.add_parser("resolve", help="mark a bug fixed or a false alarm")
     f.add_argument("id")
     f.add_argument("outcome", choices=["fixed", "false-alarm"])
     f.add_argument("--note", default="")
+    g = sub.add_parser("glitch", help="report a visual glitch you can see in a tester's picture")
+    g.add_argument("picture", type=Path)
+    g.add_argument("what")
     s = sub.add_parser("board", help="serve the live chat board")
     s.add_argument("--port", type=int, default=8765)
     args = ap.parse_args()
@@ -482,6 +575,20 @@ def main():
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        return
+    if args.cmd == "glitch":
+        shot = args.picture.resolve()
+        notes = {n["file"]: n for n in read_lines(shot.parent / "shots.jsonl")}
+        if shot.name not in notes:
+            sys.exit("That is not a tester's picture (see playtest/runs/*/shots/*/).")
+        run = int(shot.parents[2].name.split("_")[1])
+        msg = glitch_post(shot.parent.name.capitalize(), run, args.what, shot, notes[shot.name])
+        Board().post(msg)
+        registry = load_json(BUGS, {})
+        file_bug(registry, msg, run)
+        BUGS.write_text(json.dumps(registry, indent=1, ensure_ascii=False), encoding="utf-8")
+        write_page(DATA / "board.html")
+        print(msg["data"]["sig"])
         return
     if args.cmd == "resolve":
         registry = load_json(BUGS, {})
