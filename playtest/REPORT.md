@@ -1,51 +1,57 @@
-# Shardbound playtest: round 7
+# Shardbound playtest: round 8
 
-2 testers, 2.0 in-game day(s) each, 41.6 real minutes. Clean rounds in a row: **0 of 3**.
+2 testers, 2.0 in-game day(s) each, 43.4 real minutes. Clean rounds in a row: **0 of 3**.
 
-## Bugs found this round (1)
+## Bugs found this round (2)
 
-### [high] Pressing E on a townsperson opens nothing
+### [medium] E on an attuned waystone opens no travel list
 
-id `9221d04f25`. NOT CHECKED YET, open. Seen by Rook during `talk` (Day 2, 05:42 in game).
+id `19e5ebfbff`. NOT CHECKED YET, open. Seen by Willow during `build` (Day 2, 15:54 in game).
 
 ```
-lumen_quay
+The Tenth Plaza
+```
+
+### [medium] Number key does not equip the tool shown for it
+
+id `c29a4d0b04`. NOT CHECKED YET, open. Seen by Willow during `build` (Day 2, 17:55 in game).
+
+```
+wanted walking_staff on key 4, got 'wooden_club'
 ```
 
 ## Rook
 
 48.0 in-game hours, 0 crash(es), finished.
 
-- Level 5, 12 death(s), stopped at Day 3, 00:00
-- **NPCs interacted with: 17** (21 conversations): Fitch Gault, Tamsin Gault, Dr. Ilsa Venn, Beryl Hythe, Cedric Hythe, Dexter Quay, Edda Venn, Philippa Dace, Dorothea Gault, Verity Hythe, Osbert Pell, Rowena Pell, Horace Quay, Lumen Quay, Florian Gault, Hugo Gault, Winslow Amory
+- Level 2, 24 death(s), stopped at Day 3, 00:00
+- **NPCs interacted with: 6** (8 conversations): Elder Thalen, Amos Vale, Ruth Dunn, Asa Dunn, Jesse Dunn, Aldis Orrin
 - Quests done: Hands in the Dirt (4 still active)
 - Favours done: none; under way: none
-- Creatures tamed: halfmask_fox x2; in the party now: none; born: 0
-- Creatures killed: bloomshroom x3, dire_lynx x1, greycoat_wolf x1, puddle_leaper x1, sporeback x1; guardians beaten: none
-- Built: campfire x8, foundation x4, ward_stone x1
-- Engrams learned: Glowmote, Gust, Wooden Club, Mana Draught, Hide Boots, Drowse, Thorn Spear, Hide Leggings, Mend, Hide Gloves, Rime Touch, Hide Hood, Sip, Kindled Staff
-- Gear owned: Fiber Shirt, Fiber Sandals, Fiber Wraps, Fiber Headband, Stone Hatchet, Stone Pick, Torch, Wooden Club, Fiber Trousers
-- Gathered and acquired: wood x1718, thatch x156, fiber x106, stone x87, metal_ore x82, berries x71, flint x36, spores x26, mushroom x25, raw_meat x17, narcoberry x14, hide x8, aether_shard x5, mana_draught x5, fiber_chest x1, fiber_feet x1, fiber_hands x1, fiber_head x1, fiber_legs x1, stone_hatchet x1, stone_pick x1, torch x1, wooden_club x1
-- Carried at the end: thatch x55, metal_ore x41, stone x38, flint x35, spores x26, fiber x18, narcoberry x14, hide x8, mana_draught x4, fiber_chest x1, fiber_feet x1, fiber_hands x1, fiber_head x1, fiber_legs x1, stone_hatchet x1, stone_pick x1, torch x1, wooden_club x1
-- Places: The Tenth Plaza, The Greenwood, The Thousand Isles, The Long Grass, Quickgene Laboratory; waystones attuned 3; explorer notes read 0
-- Walking shortcuts (stuck nudges): 57
+- Creatures tamed: none; in the party now: none; born: 0
+- Creatures killed: bloomshroom x2, greycoat_wolf x1; guardians beaten: none
+- Built: none
+- Engrams learned: Wooden Club, Glowmote, Gust
+- Gear owned: Fiber Sandals, Stone Pick, Fiber Wraps, Fiber Shirt, Torch, Fiber Trousers, Wooden Club, Fiber Headband, Stone Hatchet
+- Gathered and acquired: wood x870, metal_ore x151, berries x99, thatch x96, fiber x77, stone x41, mushroom x8, spores x8, raw_meat x4, flint x3, hide x3, stone_pick x2, fiber_chest x1, fiber_feet x1, fiber_hands x1, fiber_head x1, fiber_legs x1, stone_hatchet x1, torch x1, wooden_club x1
+- Carried at the end: thatch x45, stone x40, fiber x19, spores x8, hide x3, flint x2, stone_pick x2, fiber_chest x1, fiber_feet x1, fiber_hands x1, fiber_head x1, fiber_legs x1, stone_hatchet x1, torch x1, wooden_club x1
+- Places: The Tenth Plaza, The Greenwood, The Thousand Isles, The Long Grass, Verdant Wardens, The Sinking Fen, Veilmind Syndicate; waystones attuned 6; explorer notes read 0
+- Walking shortcuts (stuck nudges): 26
 
 ## Willow
 
 48.0 in-game hours, 0 crash(es), finished.
 
-- Level 4, 86 death(s), stopped at Day 3, 00:00
-- **NPCs interacted with: 9** (13 conversations): The Mask-Seller, Ginevra Marl, Vesper Sallow, Silvio Rell, Cosima Lune, The Whisper, Odette Vane, Nico Sallow, Imelda Rell
-- Quests done: Hands in the Dirt, Roof Over Your Head (5 still active)
+- Level 5, 25 death(s), stopped at Day 3, 00:00
+- **NPCs interacted with: 7** (10 conversations): Artificer Vell, Elspeth Voss, Minnow Pike, Gus Voss, Mina Crook, Halloran Tolliver, Dieter Voss
+- Quests done: Hands in the Dirt, Feed the Furnace, Roof Over Your Head, A Promise Against Harm (4 still active)
 - Favours done: none; under way: none
 - Creatures tamed: none; in the party now: none; born: 0
-- Creatures killed: market_cat x3, bloomshroom x1, stilt_owl x1, thornback_hog x1; guardians beaten: none
-- Built: campfire x5, foundation x5, forge x3, ceiling x1, wall x1, ward_stone x1
-- Engrams learned: Hide Gloves, Wooden Club, Glowmote, Mana Draught, Hide Boots, Mend, Gust, Hide Leggings, Thorn Spear, Rime Touch, Round Shield
-- Gear owned: Fiber Sandals, Stone Pick, Torch, Fiber Shirt, Fiber Trousers, Fiber Wraps, Wooden Club, Stone Hatchet, Hide Gloves, Fiber Headband
-- Gathered and acquired: wood x1290, thatch x335, stone x287, metal_ore x253, fiber x118, berries x102, flint x27, narcoberry x22, raw_meat x9, hide x5, thorn x5, feather x4, mushroom x4, spores x4, aether_shard x2, cooked_meat x2, stone_pick x2, wooden_club x2, fiber_chest x1, fiber_feet x1, fiber_hands x1, fiber_head x1, fiber_legs x1, hide_hands x1, stone_hatchet x1, torch x1
-- Carried at the end: thatch x192, stone x99, metal_ore x89, flint x26, narcoberry x22, fiber x12, wood x7, thorn x5, feather x4, spores x4, aether_shard x2, stone_pick x2, wooden_club x2, fiber_chest x1, fiber_feet x1, fiber_hands x1, fiber_head x1, fiber_legs x1, hide x1, hide_hands x1, stone_hatchet x1, torch x1
-- Places: The Tenth Plaza, The Greenwood, The Thousand Isles, The Sinking Fen, Veilmind Syndicate, The Long Grass, Thornwild Pact, The Spine Ranges; waystones attuned 6; explorer notes read 0
+- Creatures killed: bloomshroom x1, cinderling x1, glidewing x1; guardians beaten: none
+- Built: foundation x4, campfire x2, door x1, doorway x1, forge x1, pillar x1, wall x1, ward_stone x1
+- Engrams learned: Wooden Club, Glowmote, Hide Leggings, Drowse, Mana Draught, Mend, Rime Touch, Hide Jerkin, Feather Step, Thorn Spear, Kindled Staff, Hide Hood, Scorching Ray, Sip
+- Gear owned: Fiber Trousers, Torch, Fiber Shirt, Stone Pick, Fiber Sandals, Fiber Wraps, Wooden Club, Fiber Headband, Kindled Staff, Stone Hatchet
+- Gathered and acquired: stone x248, wood x184, fiber x162, berries x130, thatch x117, flint x113, metal_ore x68, aether_shard x20, narcoberry x15, metal_ingot x10, feather x5, mushroom x4, spores x4, raw_meat x3, ember_scale x2, glowdust x2, stone_pick x2, wooden_club x2, fiber_chest x1, fiber_feet x1, fiber_hands x1, fiber_head x1, fiber_legs x1, stone_hatchet x1, torch x1, walking_staff x1
+- Carried at the end: flint x112, fiber x66, metal_ore x38, stone x27, aether_shard x19, berries x15, narcoberry x15, metal_ingot x10, thatch x8, wood x8, feather x5, spores x4, ember_scale x2, glowdust x2, stone_pick x2, wooden_club x2, fiber_chest x1, fiber_feet x1, fiber_hands x1, fiber_head x1, fiber_legs x1, stone_hatchet x1, torch x1, walking_staff x1
+- Places: The Tenth Plaza, The Greenwood, The Long Grass, Skyforge Collective, The Thousand Isles; waystones attuned 5; explorer notes read 0
 - Walking shortcuts (stuck nudges): 55
-
-Test-harness problems (not game bugs): Invalid access to property or key 'global_position' on a base object of type 'previously freed'. (res://tests/playtest/tester.gd:763)

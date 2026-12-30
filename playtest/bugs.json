@@ -1038,5 +1038,53 @@
   "seen_at": "Day 2, 05:42",
   "verdict": "confirmed",
   "note": "Game: the E prompt showed in build mode though E does nothing there (now hidden). Tester: it had left build mode on"
+ },
+ "19e5ebfbff": {
+  "title": "E on an attuned waystone opens no travel list",
+  "severity": "medium",
+  "detail": "The Tenth Plaza",
+  "goal": "build",
+  "pos": [
+   2.4,
+   2.0,
+   63.0
+  ],
+  "first_run": 8,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   8
+  ],
+  "times": 6,
+  "status": "false alarm",
+  "last_run": 8,
+  "seen_at": "Day 2, 15:54",
+  "verdict": "false alarm",
+  "note": "Tester was still in build mode, where E does nothing; the prompt part is bug 9221d04f25, already fixed"
+ },
+ "c29a4d0b04": {
+  "title": "Number key does not equip the tool shown for it",
+  "severity": "medium",
+  "detail": "wanted walking_staff on key 4, got 'wooden_club'",
+  "goal": "build",
+  "pos": [
+   -1.9,
+   30.0,
+   -1239.8
+  ],
+  "first_run": 8,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   8
+  ],
+  "times": 8,
+  "status": "false alarm",
+  "last_run": 8,
+  "seen_at": "Day 2, 17:55",
+  "verdict": "false alarm",
+  "note": "Number keys are not read in build mode; the tester had left it on"
  }
 }
