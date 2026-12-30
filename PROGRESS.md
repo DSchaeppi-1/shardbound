@@ -325,7 +325,7 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 
 ### Playtest bots (2026-12-30, owner request)
 - [x] Ten scripted bots play from the title screen and share a chat board that carries over between runs: `python tools/playtest.py run` (`board` to watch). Bots in `tests/playtest/`, records in `playtest/` (`board.jsonl`, `bugs.json` with a `verdict` per bug, `REPORT.md`). Two full iterations run.
-Confirmed bugs, not yet fixed (details in `playtest/bugs.json`):
+Confirmed bugs, not yet fixed (list: `docs/PLAYTEST_BUGS.md`; `# BUG` comments mark the code). **Next: fix the menu crashes.**
 - [ ] **Game closes when you click Craft.** `hud.gd` `_clear_panel()` / `_title_header()` `c.free()` the button whose click is still running (also leaves used Accept / Turn in buttons on screen; a second Accept resets the quest). Tried in a scratch copy: `remove_child(c)` then `c.queue_free()` stopped it. **Same crash from the pause menu:** `_fill_pause` `old.free()` (crashed 2 of 3 tries).
 - [ ] 8 creatures whose favourite food is metal ore / aether shard cannot be fed it (`Creature.feed()` wants type "food"), and `best_food()` offers it first, so they cannot be tamed while you carry it.
 - [ ] `player.combat_target` keeps a freed creature: N (tame ability) and Scent of the Pack error until you hit something else.

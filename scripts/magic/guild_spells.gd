@@ -38,6 +38,8 @@ static func _foes(tree: SceneTree, at: Vector3, r: float) -> Array:
 	return out
 
 
+# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #3): the "rally" branch reads the same freed
+# combat_target and errors.
 ## Cast `id` from player `p`; returns false if it could not be cast (no mana,
 ## cooldown). Damage goes through the player's normal hit path.
 static func cast(p: Node, id: String) -> bool:

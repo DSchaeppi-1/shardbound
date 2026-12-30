@@ -742,6 +742,8 @@ func _hit_creature(c: Creature, dmg: float, torp: float) -> void:
 		GameState.health = minf(GameState.max_health, GameState.health + dmg * steal)
 
 
+# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #6): nearest wins whatever you face, so a tame
+# behind you takes E from the Ward Stone or door in front.
 ## What E would act on right now (null = nothing), shared by interact()
 ## and the HUD prompt.
 func interact_target() -> Node3D:
@@ -1063,6 +1065,8 @@ var dots: Array = []               # bleed / poison / burn from creature moves
 var _dot_acc := 0.0
 
 
+# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #3): combat_target stays set after the creature is
+# freed, so this errors and the ability does nothing.
 ## N: the mount's ability while riding, else the nearest tame's (within 15 m).
 func creature_ability() -> bool:
 	var c: Creature = riding if riding else _nearest_tame(15.0)

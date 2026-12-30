@@ -829,6 +829,8 @@ func _on_district(g: Dictionary) -> void:
 	_district_fade = 4.0
 
 
+# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #5): six tools but five tool hotkeys, so the wooden
+# club can end up with no key (same limit in the player's equip slots).
 func _hotbar_text(p: Node) -> String:
 	var parts: Array = ["[1] Fists" + (" *" if GameState.equipped == "" else "")]
 	var i := 2
@@ -1004,6 +1006,8 @@ func _set_mouse(captured: bool) -> void:
 		p.set_mouse_captured(captured)
 
 
+# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #1): c.free() destroys the button whose click is
+# still running. GAME CRASHES from Craft. Use remove_child + queue_free.
 func _clear_panel(title: String) -> void:
 	for c in panel_body.get_children():
 		c.free()
@@ -1444,6 +1448,7 @@ func show_title() -> void:
 	_set_mouse(false)
 
 
+# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #1): same c.free() mistake on the title screen.
 func _title_header() -> void:
 	for c in title_box.get_children():
 		c.free()
@@ -1625,6 +1630,8 @@ func resume() -> void:
 	_set_mouse(true)
 
 
+# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #1): old.free() destroys the clicked button.
+# GAME CRASHES from the Esc menu.
 func _fill_pause(page: String = "main") -> void:
 	var old := pause_menu.get_node_or_null("Box")
 	if old:

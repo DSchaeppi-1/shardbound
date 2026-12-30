@@ -1127,6 +1127,8 @@ func feed(item_id: String) -> bool:
 	return true
 
 
+# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #2): offers metal_ore / aether_shard favourites,
+# which feed() rejects (type is not "food"). Those 8 creatures cannot be tamed.
 func best_food() -> String:
 	var fav: String = def.get("favorite_food", "")
 	for c in ["kibble", fav, "prime_meat", "raw_meat", "cooked_meat", "berries", "mushroom", "nectar"]:
