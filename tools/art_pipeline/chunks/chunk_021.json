@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_021",
+ "items": [
+  {
+   "id": "quickgene_lab_legs",
+   "name": "Quickgene Greaves",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Quickgene Laboratory guild armor of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 576764459
+  },
+  {
+   "id": "rotbloom_circle_boots",
+   "name": "Rotbloom Boots",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone, Rotbloom Circle guild armor of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2543972496
+  },
+  {
+   "id": "rotbloom_circle_chest",
+   "name": "Rotbloom Cuirass",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body, Rotbloom Circle guild armor of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1359285455
+  },
+  {
+   "id": "rotbloom_circle_gloves",
+   "name": "Rotbloom Gauntlets",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside, Rotbloom Circle guild armor of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2786246163
+  },
+  {
+   "id": "rotbloom_circle_helm",
+   "name": "Rotbloom Helm",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside, Rotbloom Circle guild armor of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 4226146471
+  },
+  {
+   "id": "rotbloom_circle_legs",
+   "name": "Rotbloom Greaves",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Rotbloom Circle guild armor of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1590653385
+  }
+ ]
+}

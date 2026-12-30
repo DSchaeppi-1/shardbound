@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_023",
+ "items": [
+  {
+   "id": "stormroot_chest",
+   "name": "Stormroot Cuirass",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body, Stormroot Assembly guild armor of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3649772299
+  },
+  {
+   "id": "stormroot_gloves",
+   "name": "Stormroot Gauntlets",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside, Stormroot Assembly guild armor of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3342012215
+  },
+  {
+   "id": "stormroot_helm",
+   "name": "Stormroot Helm",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside, Stormroot Assembly guild armor of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2937984827
+  },
+  {
+   "id": "stormroot_legs",
+   "name": "Stormroot Greaves",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Stormroot Assembly guild armor of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3390477238
+  },
+  {
+   "id": "thornwild_pact_boots",
+   "name": "Thornwild Boots",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone, Thornwild Pact guild armor of living dark wood, curling thorns, beast-tooth studs and moss, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2140168791
+  },
+  {
+   "id": "thornwild_pact_chest",
+   "name": "Thornwild Cuirass",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body, Thornwild Pact guild armor of living dark wood, curling thorns, beast-tooth studs and moss, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3704397432
+  }
+ ]
+}

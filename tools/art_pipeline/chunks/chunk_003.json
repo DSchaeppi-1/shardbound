@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_003",
+ "items": [
+  {
+   "id": "elemental_staff",
+   "name": "Elemental Rift Staff",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, spellcaster staff topped with a focus crystal made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 536702618
+  },
+  {
+   "id": "elemental_sword",
+   "name": "Elemental Sword",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, one-handed straight sword made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1803408820
+  },
+  {
+   "id": "hunter_axe",
+   "name": "Hunter War Axe",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, one-handed bearded war axe made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3049145652
+  },
+  {
+   "id": "hunter_bow",
+   "name": "Hunter Bow",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, recurve bow, unstrung arrow not included made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 287250162
+  },
+  {
+   "id": "hunter_crossbow",
+   "name": "Hunter Crossbow",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, heavy crossbow made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 315064151
+  },
+  {
+   "id": "hunter_dagger",
+   "name": "Hunter Dagger",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, short dagger made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3826076866
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_022",
+ "items": [
+  {
+   "id": "skyforge_boots",
+   "name": "Skyforge Boots",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone, Skyforge Collective guild armor of riveted brass and copper plates with exposed gears and small steam vents, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3007623074
+  },
+  {
+   "id": "skyforge_chest",
+   "name": "Skyforge Cuirass",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body, Skyforge Collective guild armor of riveted brass and copper plates with exposed gears and small steam vents, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2453645964
+  },
+  {
+   "id": "skyforge_gloves",
+   "name": "Skyforge Gauntlets",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside, Skyforge Collective guild armor of riveted brass and copper plates with exposed gears and small steam vents, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 4071129724
+  },
+  {
+   "id": "skyforge_helm",
+   "name": "Skyforge Helm",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside, Skyforge Collective guild armor of riveted brass and copper plates with exposed gears and small steam vents, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3981440289
+  },
+  {
+   "id": "skyforge_legs",
+   "name": "Skyforge Greaves",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Skyforge Collective guild armor of riveted brass and copper plates with exposed gears and small steam vents, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1495082593
+  },
+  {
+   "id": "stormroot_boots",
+   "name": "Stormroot Boots",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone, Stormroot Assembly guild armor of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1964793205
+  }
+ ]
+}

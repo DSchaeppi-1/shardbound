@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_010",
+ "items": [
+  {
+   "id": "aethersteel_hatchet",
+   "name": "Aethersteel Hatchet",
+   "kind": "tool",
+   "prompt": "painterly fantasy game prop, hand-painted texture, wood-cutting hatchet made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3058411215
+  },
+  {
+   "id": "aethersteel_pick",
+   "name": "Aethersteel Pick",
+   "kind": "tool",
+   "prompt": "painterly fantasy game prop, hand-painted texture, mining pickaxe made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2932177755
+  },
+  {
+   "id": "elemental_hatchet",
+   "name": "Elemental Hatchet",
+   "kind": "tool",
+   "prompt": "painterly fantasy game prop, hand-painted texture, wood-cutting hatchet made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1515603091
+  },
+  {
+   "id": "elemental_pick",
+   "name": "Elemental Pick",
+   "kind": "tool",
+   "prompt": "painterly fantasy game prop, hand-painted texture, mining pickaxe made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1681864808
+  },
+  {
+   "id": "hunter_hatchet",
+   "name": "Hunter Hatchet",
+   "kind": "tool",
+   "prompt": "painterly fantasy game prop, hand-painted texture, wood-cutting hatchet made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 729125328
+  },
+  {
+   "id": "hunter_pick",
+   "name": "Hunter Pick",
+   "kind": "tool",
+   "prompt": "painterly fantasy game prop, hand-painted texture, mining pickaxe made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1395206708
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_014",
+ "items": [
+  {
+   "id": "aethersteel_gloves",
+   "name": "Aethersteel Gauntlets",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1862000916
+  },
+  {
+   "id": "aethersteel_helm",
+   "name": "Aethersteel Helm",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 348269798
+  },
+  {
+   "id": "aethersteel_legs",
+   "name": "Aethersteel Greaves",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 477912483
+  },
+  {
+   "id": "elemental_boots",
+   "name": "Elemental Boots",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1798294438
+  },
+  {
+   "id": "elemental_chest",
+   "name": "Elemental Cuirass",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3634689192
+  },
+  {
+   "id": "elemental_gloves",
+   "name": "Elemental Gauntlets",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1140232585
+  }
+ ]
+}

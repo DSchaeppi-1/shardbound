@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_030",
+ "items": [
+  {
+   "id": "saddle_ridgeback_saurid",
+   "name": "Ridgeback Saurid Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Ridgeback Saurid, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 782605251
+  },
+  {
+   "id": "saddle_shelter_bear",
+   "name": "Shelter Bear Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Shelter Bear, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 332763930
+  },
+  {
+   "id": "saddle_sky_eel",
+   "name": "Sky Eel Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Sky Eel, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 56107601
+  },
+  {
+   "id": "saddle_snare_stag",
+   "name": "Snare Stag Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Snare Stag, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1520280822
+  },
+  {
+   "id": "saddle_spire_griffon",
+   "name": "Spire Griffon Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Spire Griffon, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 352264993
+  },
+  {
+   "id": "saddle_sporeback",
+   "name": "Gillback Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Gillback, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2843079175
+  }
+ ]
+}

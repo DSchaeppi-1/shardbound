@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_026",
+ "items": [
+  {
+   "id": "verdant_wardens_legs",
+   "name": "Warden Greaves",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Verdant Wardens guild armor of leaf-shaped green steel plates, flowering vines and drops of golden sap, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2641503074
+  },
+  {
+   "id": "aethersteel_arrows",
+   "name": "Aethersteel Arrows",
+   "kind": "ammo",
+   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five arrows tied with cord with heads of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1669388813
+  },
+  {
+   "id": "aethersteel_bolts",
+   "name": "Aethersteel Bolts",
+   "kind": "ammo",
+   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five crossbow bolts tied with cord with heads of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2357208727
+  },
+  {
+   "id": "elemental_arrows",
+   "name": "Elemental Arrows",
+   "kind": "ammo",
+   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five arrows tied with cord with heads of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 4079018702
+  },
+  {
+   "id": "elemental_bolts",
+   "name": "Elemental Bolts",
+   "kind": "ammo",
+   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five crossbow bolts tied with cord with heads of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1849222497
+  },
+  {
+   "id": "hunter_arrows",
+   "name": "Hunter Arrows",
+   "kind": "ammo",
+   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five arrows tied with cord with heads of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1757432719
+  }
+ ]
+}

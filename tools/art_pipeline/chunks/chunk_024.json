@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_024",
+ "items": [
+  {
+   "id": "thornwild_pact_gloves",
+   "name": "Thornwild Gauntlets",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside, Thornwild Pact guild armor of living dark wood, curling thorns, beast-tooth studs and moss, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 4245753438
+  },
+  {
+   "id": "thornwild_pact_helm",
+   "name": "Thornwild Helm",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside, Thornwild Pact guild armor of living dark wood, curling thorns, beast-tooth studs and moss, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 926976784
+  },
+  {
+   "id": "thornwild_pact_legs",
+   "name": "Thornwild Greaves",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Thornwild Pact guild armor of living dark wood, curling thorns, beast-tooth studs and moss, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 82139480
+  },
+  {
+   "id": "veilmind_boots",
+   "name": "Veil Boots",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone, Veilmind Syndicate guild armor of smoky violet glass, draped dark silk veils and small silver eye motifs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2752795109
+  },
+  {
+   "id": "veilmind_chest",
+   "name": "Veil Cuirass",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body, Veilmind Syndicate guild armor of smoky violet glass, draped dark silk veils and small silver eye motifs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 310594968
+  },
+  {
+   "id": "veilmind_gloves",
+   "name": "Veil Gauntlets",
+   "kind": "armor",
+   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside, Veilmind Syndicate guild armor of smoky violet glass, draped dark silk veils and small silver eye motifs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3562964731
+  }
+ ]
+}
