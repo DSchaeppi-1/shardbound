@@ -1171,6 +1171,12 @@ func run(m: Node) -> void:
 	check(fk.size() == 3, "Skyforge builds works, cranes and casting gantries %s (worst chunk %.1f ms)" % [fk, sf["ms"]])
 	check(sf["inside"], "Skyforge buildings stay inside the lots kept clear for them")
 	check(sf["horn"] > 0 and sf["horn"] == int(fk.get("crane", 0)) and sf["aim"] > 0.9999, "every crane's storm horn points at the crack in the sky (%d horns, worst aim %.5f)" % [sf["horn"], sf["aim"]])
+	for spec in [[4, "Gilded Tally", ["comb", "tower", "court"]], [7, "Veilmind", ["house", "arcade", "pool"]], [9, "Quickgene", ["ward", "glasshouse", "nursery"]]]:
+		var asv := _arch_survey(int(spec[0]))
+		var kk: Dictionary = asv["kinds"]
+		var want: Array = spec[2]
+		check(want.all(func(k): return kk.has(k)) and asv["inside"] and asv["ms"] < 120.0,
+			"%s builds its own shapes %s, inside their lots (worst chunk %.1f ms)" % [spec[1], kk, asv["ms"]])
 
 	# Thornwild's planned town (data/villages.json): grown homes, shops and yards
 	var vil := _village_survey()

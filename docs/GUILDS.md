@@ -274,7 +274,7 @@ Each guardian's sentence stands on its own, so the guilds can still be done in a
 **Still to do**
 
 1. **Move the Gilded Tally off "Cathedral-banks and debt spirits"** in `guilds.json`. A suggestion: "Honeycomb counting-halls and living promises". *Cardinal* Dremm could become *Comptroller* Dremm.
-2. **Add the bridging quests.** The strongest three are the blank page (Gilded to Veilmind), the shared song (Cinderhorde and Wardens) and the ten thousand names (Rotbloom to the citizens).
-3. **Give the other city guilds their own building shapes:** Gilded Tally, Veilmind and Quickgene still share box towers.
+2. ~~Add the bridging quests~~ Done: The Blank Page, Half a Lullaby and The Whole Song, Ten Thousand Names (`data/quests.json`).
+3. ~~Give the other city guilds their own building shapes~~ Done: the Gilded Tally builds honeycomb counting-halls hung with knotted cord, the Veilmind canal houses each lack one part, and the Quickgene build eggs with one window (`data/architecture.json`).
 
 Names were checked on 2026-12-28 for exact matches with Magic card names, using Scryfall. That isn't a trademark search or legal advice.
