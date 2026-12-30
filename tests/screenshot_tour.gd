@@ -732,6 +732,35 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for mcr in mcs:
 			mcr.queue_free()
 		p.visible = true
+	# M24 the Bandit Keep, from the road side (outside the gate) and from above.
+	for kshot in ["keep", "keep_air"]:
+		if not only.split(",").has(kshot):
+			continue
+		var bkm: Node = main.bandit_camps
+		var ksite: Dictionary = bkm.sites[0]
+		var kpos: Vector3 = ksite["pos"]
+		main.streamer.ensure_loaded(kpos)
+		var kcn = bkm.build_keep(ksite)
+		bkm._live["keep"] = kcn
+		bkm.spawn_crew(kcn)
+		for b in kcn.crew:
+			b.set_physics_process(false)
+		var out: Vector3 = kcn.global_transform * (Vector3(70.0, 0, 18.0) if kshot == "keep" else Vector3(55.0, 0, 40.0))
+		out.y = GameData.height(out.x, out.z) + (1.0 if kshot == "keep" else 30.0)
+		p.global_position = out
+		var lk2 := kpos - out
+		p._yaw = atan2(-lk2.x, -lk2.z)
+		p._pitch = -0.08 if kshot == "keep" else -0.45
+		p.spring.spring_length = 8.0
+		main.time_of_day = 0.36
+		for i in 70:
+			for b in kcn.crew:
+				if is_instance_valid(b) and b.human:
+					b.human.animate(1.0 / 30.0, 0.0, true, 0.0)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(kshot + ".png"))
+		print("saved ", kshot, " at ", kpos)
+		bkm.drop("keep")
 	# M24 bandit camps: one of each size, crew out, seen from outside the wall.
 	for csz in ["camp_small", "camp_medium", "camp_large"]:
 		if not only.split(",").has(csz):

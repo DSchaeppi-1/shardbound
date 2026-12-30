@@ -62,6 +62,9 @@ func _update_label() -> void:
 
 func take_damage(amount: float, _torpor_amount: float, attacker: Node) -> void:
 	super.take_damage(amount, 0.0, attacker)
+	if role.get("king", false) and state != State.DEAD:
+		_announce()
+		_king_check()
 	if state != State.DEAD and human and human.has_method("hurt") and amount >= 1.0:
 		human.hurt(clampf(amount / maxf(max_hp, 1.0) * 4.0, 0.3, 1.0))
 	if camp and is_instance_valid(camp) and attacker and attacker is Node3D:
@@ -111,6 +114,8 @@ func _decide() -> void:
 	if p and _player_dist() < aggro and calm_t <= 0.0:
 		state = State.CHASE
 		target = p
+		if role.get("king", false):
+			_announce()
 		if camp and is_instance_valid(camp):
 			camp.alert(p)
 		return
@@ -171,9 +176,67 @@ func perform_move(id: String, victim: Node3D) -> bool:
 
 
 func _die(attacker: Node) -> void:
+	if role.get("king", false):
+		var hud := get_tree().get_first_node_in_group("hud")
+		if hud:
+			hud.boss = null
+			if hud.get("boss_box"):
+				hud.boss_box.visible = false
+			if hud.has_method("boss_title_hide"):
+				hud.boss_title_hide()
+		Events.say("The Bandit King has fallen! His hoard is unguarded.")
+		Sound.play("sting_boss", global_position, 1.3)
+		FX.add_shake(0.6)
 	if human and human.has_method("play"):
 		human.set_process(false)
 		human.play("death", 1.0, 0.1)
 	super._die(attacker)
 	if camp and is_instance_valid(camp):
 		camp.member_died(self)
+
+
+
+# ------------------------------------------------------------------ the Bandit King
+
+var king_phase := 0            # 0, 1 = called the guards (60 %), 2 = berserk (30 %)
+var berserk := false
+var announced := false
+
+
+func stat(s: String) -> float:
+	var v := super.stat(s)
+	if berserk:
+		if s == "speed":
+			v *= 1.35
+		elif s == "damage":
+			v *= 1.25
+	return v
+
+
+## The fight begins: the boss bar and title card.
+func _announce() -> void:
+	if announced:
+		return
+	announced = true
+	Events.boss_spawned.emit(self)
+	var hud := get_tree().get_first_node_in_group("hud")
+	if hud and hud.has_method("boss_title"):
+		hud.boss_title(str(def.get("name", "The Bandit King")), "Lord of the wild roads")
+	Sound.play("sting_boss", global_position, 1.1, -2.0)
+
+
+func _king_check() -> void:
+	var f := hp / maxf(max_hp, 1.0)
+	if king_phase == 0 and f < 0.6:
+		king_phase = 1
+		_ability_cd = 0.0
+		use_ability(false, target)            # War Cry
+		if camp and is_instance_valid(camp) and camp.mgr.has_method("call_guards"):
+			camp.mgr.call_guards(camp)
+		Events.say("%s: \"To me! Guards!\"" % def.get("name", "The King"))
+	elif king_phase == 1 and f < 0.3:
+		king_phase = 2
+		berserk = true
+		FX.spell_aura(self, Color(1.0, 0.2, 0.1), 2.5, 1.6)
+		FX.add_shake(0.4)
+		Events.say("%s flies into a rage!" % def.get("name", "The King"))

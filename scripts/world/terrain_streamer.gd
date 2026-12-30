@@ -962,6 +962,8 @@ func _is_blocked(p: Vector3, blocked: Array) -> bool:
 		return true   # plots and footpaths of the planned towns
 	if GameData.road_dist(p.x, p.z) < 6.0:
 		return true   # M24: keep the roads clear
+	if GameData.in_camp_ground(p.x, p.z):
+		return true   # M24: bandit camps and the keep
 	if GameData.arena_at(p.x, p.z, 3.0) >= 0:
 		return true   # keep boss arenas clear
 	for b in blocked:

@@ -344,6 +344,11 @@
       "type": "saddle",
       "species": "sky_eel",
       "weight": 6.0
+    },
+    "bandit_crown": {
+      "name": "Crown of the Bandit King",
+      "type": "trophy",
+      "weight": 1.0
     }
   }
 }
