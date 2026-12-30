@@ -497,7 +497,7 @@ func _night_lights(night: float) -> void:
 	night_level = night
 	if streamer:
 		streamer.window_material().emission_energy_multiplier = lerpf(0.12, 2.4, night)
-		streamer.facade_material().set_shader_parameter("night", smoothstep(0.35, 0.85, night))
+		streamer.set_facade_night(smoothstep(0.35, 0.85, night))
 	if far_terrain and far_terrain.city_mat:
 		far_terrain.city_mat.set_shader_parameter("night", smoothstep(0.35, 0.85, night))
 		streamer.lamp_material().emission_energy_multiplier = lerpf(0.0, 3.2, night)

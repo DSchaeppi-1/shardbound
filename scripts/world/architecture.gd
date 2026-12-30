@@ -428,12 +428,8 @@ func _wall(body: Node3D, cfg: Dictionary, size: Vector3, at: Vector3, rng: Rando
 	var bm := BoxMesh.new()
 	bm.size = size
 	mi.mesh = bm
-	mi.material_override = _streamer.facade_material()
 	var c := color(cfg, "wall").darkened(rng.randf() * 0.07)
-	mi.set_instance_shader_parameter("size", size)
-	mi.set_instance_shader_parameter("tint", Vector3(c.r, c.g, c.b))
-	mi.set_instance_shader_parameter("seed", rng.randf() * 100.0)
-	mi.set_instance_shader_parameter("mode", float(cfg["facade"]))
+	_streamer.dress_wall(mi, {"size": size, "tint": Vector3(c.r, c.g, c.b), "seed": rng.randf() * 100.0, "mode": float(cfg["facade"])})
 	mi.position = at + Vector3(0, size.y * 0.5, 0)
 	body.add_child(mi)
 	_solid(body, size, at)

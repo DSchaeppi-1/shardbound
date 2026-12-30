@@ -44,6 +44,12 @@ Found by the two-tester rounds, also fixed (2026-12-30):
 15. Ground mushrooms were a cap with no stem: a pink disc hanging in the air
     (`terrain_streamer.gd`). Seen in a tester's screenshot.
 
+16. On the OpenGL fallback renderer only about 256 buildings could have their
+    own size, colour and wall style (a city has up to 433); the rest drew with
+    defaults and logged "Too many instances using shader instance variables".
+    Walls now get their own material there (`terrain_streamer.gd` `dress_wall`).
+    Forward+ is unchanged.
+
 ## Unconfirmed (check before fixing)
 
 - Cannot reach The Cinder Tyrant's loot cache

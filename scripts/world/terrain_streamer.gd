@@ -1135,10 +1135,7 @@ func _city_block(root: Node3D, key: Vector2i, rng: RandomNumberGenerator, g: Dic
 			mi.mesh = bm
 			# Shared procedural facade (windows, ledges, night glow); per-building look via instance uniforms.
 			var shade := base_col.darkened(float(rng.randi() % 4) * 0.06)
-			mi.material_override = facade_material()
-			mi.set_instance_shader_parameter("size", Vector3(w, hgt, d))
-			mi.set_instance_shader_parameter("tint", Vector3(shade.r, shade.g, shade.b) * 1.1)
-			mi.set_instance_shader_parameter("seed", rng.randf() * 100.0)
+			dress_wall(mi, {"size": Vector3(w, hgt, d), "tint": Vector3(shade.r, shade.g, shade.b) * 1.1, "seed": rng.randf() * 100.0})
 			mi.position.y = hgt * 0.5
 			body.add_child(mi)
 			# Roof: pyramid / dome / flat.
@@ -1205,6 +1202,9 @@ var _lamp_mat: StandardMaterial3D = null
 
 
 var _facade_mat: ShaderMaterial = null
+var _plain_facade: Shader = null   # the facade shader without per-instance values
+var _wall_mats: Array = []         # WeakRefs: a material per wall, on the OpenGL fallback only
+var _night := 0.0
 
 
 ## The one facade material every city building shares (assets/shaders/facade.gdshader).
@@ -1216,6 +1216,40 @@ func facade_material() -> ShaderMaterial:
 			_facade_mat.set_shader_parameter("wall_albedo", load(PROPS_TEX + "plastered_wall_04_diff_1k.jpg"))
 			_facade_mat.set_shader_parameter("wall_normal", load(PROPS_TEX + "plastered_wall_04_nor_gl_1k.jpg"))
 	return _facade_mat
+
+
+## Give one wall block its own size, colour and style. Forward+ holds these per
+## instance; the OpenGL fallback has room for only about 256 instances, fewer
+## than one city, so there each wall gets a material of its own.
+func dress_wall(mi: MeshInstance3D, look: Dictionary) -> void:
+	if RenderingServer.get_rendering_device() != null:
+		mi.material_override = facade_material()
+		for k: String in look:
+			mi.set_instance_shader_parameter(k, look[k])
+		return
+	if _plain_facade == null:
+		_plain_facade = Shader.new()
+		_plain_facade.code = facade_material().shader.code.replace("instance uniform ", "uniform ")
+	var mat := facade_material().duplicate() as ShaderMaterial
+	mat.shader = _plain_facade
+	for k: String in look:
+		mat.set_shader_parameter(k, look[k])
+	mat.set_shader_parameter("night", _night)
+	mi.material_override = mat
+	_wall_mats.append(weakref(mat))
+
+
+func set_facade_night(v: float) -> void:
+	facade_material().set_shader_parameter("night", v)
+	if absf(v - _night) < 0.02:
+		return
+	_night = v
+	for i in range(_wall_mats.size() - 1, -1, -1):
+		var mat: ShaderMaterial = _wall_mats[i].get_ref()
+		if mat == null:
+			_wall_mats.remove_at(i)        # that chunk has been unloaded
+		else:
+			mat.set_shader_parameter("night", v)
 
 
 ## Emissive material for small lit details (and the night-light tests); the
