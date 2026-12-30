@@ -88,9 +88,11 @@ func interact_label() -> String:
 func interact(_player: Node) -> void:
 	var n := 0
 	for id in contents:
-		GameState.add_item(id, int(contents[id]), true)
+		var m := 1.0 + (GameState.set_bonus("loot_bonus") if int(contents[id]) > 1 else 0.0)
+		GameState.give(id, roundi(int(contents[id]) * m), 30.0)
 		n += int(contents[id])
 	Events.say("Guardian Cache: collected %d items" % n)
 	FX.play("tame", global_position + Vector3.UP, 1.5)
+	GameState.gain_coins(roundi(350.0 * (1.0 + GameState.set_bonus("loot_bonus"))), "of old coin")
 	contents.clear()
 	queue_free()

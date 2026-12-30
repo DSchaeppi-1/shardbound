@@ -1,0 +1,18 @@
+{
+	"_doc": "What each tier and guild makes its things of (scripts/items/armory.gd builds weapons, shields and charms from this; armor_looks.json has the matching armor). head = blades and heads, haft = shafts and boards, wrap = grips and straps, trim = fittings, glow = what shines (left out: nothing does); style = the flourishes put on.",
+	"primitive": {"head": "#77716a", "head_rough": 0.85, "haft": "#7a5a3a", "wrap": "#b09a6a", "trim": "#8a7350", "style": "twine"},
+	"hunter": {"head": "#d8cba8", "head_rough": 0.6, "haft": "#6b4a2c", "wrap": "#5a3a22", "trim": "#4d5a35", "style": "barbs"},
+	"iron": {"head": "#8a919b", "head_metal": 0.85, "head_rough": 0.38, "haft": "#5a4028", "wrap": "#3b281b", "trim": "#4d525a", "style": "rivets"},
+	"elemental": {"head": "#474b55", "head_metal": 0.85, "head_rough": 0.35, "haft": "#2f2a2a", "wrap": "#5b2d1c", "trim": "#5f86b5", "glow": "#ff7a2a", "style": "crystals"},
+	"aethersteel": {"head": "#b9dcec", "head_metal": 0.8, "head_rough": 0.2, "haft": "#33475c", "wrap": "#22303f", "trim": "#6fa9c9", "glow": "#58d6ff", "style": "shards"},
+	"azure_concord": {"head": "#e9edf3", "head_metal": 0.6, "head_rough": 0.25, "haft": "#2b4a86", "wrap": "#1d2f55", "trim": "#c3cbd6", "style": "wings"},
+	"thornwild_pact": {"head": "#54432f", "head_rough": 0.75, "haft": "#3a2a1c", "wrap": "#5b7a35", "trim": "#e2d7b8", "style": "thorns"},
+	"skyforge": {"head": "#bd9140", "head_metal": 0.9, "head_rough": 0.35, "haft": "#4a3a30", "wrap": "#2d2622", "trim": "#b5653a", "glow": "#ffb04a", "style": "gears"},
+	"rotbloom_circle": {"head": "#d6ccae", "head_rough": 0.6, "haft": "#2d3122", "wrap": "#3f4a2c", "trim": "#8a5f74", "glow": "#9dff6a", "style": "caps"},
+	"gilded_accord": {"head": "#26242c", "head_metal": 0.7, "head_rough": 0.22, "haft": "#17151a", "wrap": "#33202a", "trim": "#dcae42", "style": "coins"},
+	"cinderhorde": {"head": "#241d22", "head_metal": 0.3, "head_rough": 0.25, "haft": "#33231d", "wrap": "#4a1d14", "trim": "#5a4a48", "glow": "#ff5a1a", "style": "embers"},
+	"stormroot": {"head": "#9ccdf2", "head_metal": 0.2, "head_rough": 0.15, "haft": "#5a4a2e", "wrap": "#4e7a3a", "trim": "#7da35a", "glow": "#9be0ff", "style": "vines"},
+	"veilmind": {"head": "#7a4bb0", "head_metal": 0.3, "head_rough": 0.12, "haft": "#2b2338", "wrap": "#1d1828", "trim": "#c9cbd8", "glow": "#b57bff", "style": "eyes"},
+	"verdant_wardens": {"head": "#6fa665", "head_metal": 0.55, "head_rough": 0.35, "haft": "#7a5a36", "wrap": "#4a6b35", "trim": "#e5b84a", "style": "leaves"},
+	"quickgene_lab": {"head": "#eef1ef", "head_metal": 0.1, "head_rough": 0.2, "haft": "#c9d2d0", "wrap": "#2f4a4c", "trim": "#7f9a98", "glow": "#35e0cf", "style": "tubes"}
+}

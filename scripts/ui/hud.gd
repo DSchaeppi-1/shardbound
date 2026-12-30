@@ -1292,7 +1292,21 @@ func _fill_person(c: Node, said: Dictionary) -> void:
 	panel_body.add_child(l)
 	if int(said["left"]) > 0:
 		panel_body.add_child(_label("Has more to tell you. Come back in a while.", 13, Color(0.7, 0.7, 0.7)))
+	_shop_part(c.info)
 	_side_part(str(c.info["id"]), func(text: String) -> void: _fill_person(c, {"text": text, "left": 0}))
+
+
+## A shopkeeper trades wherever you meet them.
+func _shop_part(info: Dictionary) -> void:
+	var Trade := preload("res://scripts/npc/trade.gd")
+	var shop: Dictionary = Trade.shop_of(str(info["id"]))
+	if shop.is_empty():
+		return
+	var b := Button.new()
+	b.name = "Trade"
+	b.text = "Trade  -  %s (%s)" % [shop["name"], str(Trade.kind(shop)["title"]).to_lower()]
+	b.pressed.connect(func() -> void: menu.open_shop(info), CONNECT_DEFERRED)
+	panel_body.add_child(b)
 
 
 var _side_open: Array = []       # [quest id, target index] of the question just asked

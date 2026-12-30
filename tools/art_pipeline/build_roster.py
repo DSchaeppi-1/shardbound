@@ -23,19 +23,19 @@ STYLE = ("painterly fantasy game prop, hand-painted texture, {desc}, single obje
 
 # ------------------------------------------------------------------ tiers
 TIERS = [
-    {"id": "primitive", "name": "Primitive", "level": 1, "mult": 1.0, "armor": 10, "boss": 0,
+    {"id": "primitive", "name": "Primitive", "level": 1, "mult": 1.0, "armor": 14, "boss": 0,
      "look": "rough-hewn wood, knapped flint and twine wraps",
      "cost": {"wood": 4, "flint": 3, "fiber": 6}},
-    {"id": "hunter", "name": "Hunter", "level": 8, "mult": 1.5, "armor": 20, "boss": 0,
+    {"id": "hunter", "name": "Hunter", "level": 8, "mult": 1.5, "armor": 31, "boss": 0,
      "look": "carved bone, cured hide straps, chitin plates and thorn barbs",
      "cost": {"hide": 6, "chitin": 4, "thorn": 4, "fiber": 4}},
-    {"id": "iron", "name": "Iron", "level": 15, "mult": 2.2, "armor": 35, "boss": 0, "station": "forge",
+    {"id": "iron", "name": "Iron", "level": 15, "mult": 2.0, "armor": 50, "boss": 0, "station": "forge",
      "look": "forged dark iron with rivets and a worn leather grip",
      "cost": {"metal_ingot": 6, "hide": 3, "wood": 2}},
-    {"id": "elemental", "name": "Elemental", "level": 22, "mult": 3.0, "armor": 55, "boss": 0, "station": "forge",
+    {"id": "elemental", "name": "Elemental", "level": 22, "mult": 2.7, "armor": 78, "boss": 0, "station": "forge",
      "look": "dark iron inlaid with glowing orange ember scales and cracked blue storm crystals",
      "cost": {"metal_ingot": 8, "ember_scale": 4, "storm_crystal": 2}},
-    {"id": "aethersteel", "name": "Aethersteel", "level": 30, "mult": 4.0, "armor": 80, "boss": 1, "station": "forge",
+    {"id": "aethersteel", "name": "Aethersteel", "level": 30, "mult": 3.6, "armor": 95, "boss": 1, "station": "forge",
      "look": "pale luminous blue aethersteel with glowing rune channels and small floating shards",
      "cost": {"aethersteel": 8, "aether_shard": 6, "hide": 2}},
 ]
@@ -43,23 +43,23 @@ TIERS = [
 # ------------------------------------------------------------------ weapons
 # base damage at tier 1, weight, cost multiplier, held pose used by the game
 WEAPONS = [
-    {"id": "dagger",   "name": "Dagger",    "dmg": 14, "weight": 1.0, "cost": 0.5, "held": "blade",
+    {"id": "dagger",   "name": "Dagger",    "dmg": 14, "speed": 1.55, "weight": 1.0, "cost": 0.5, "held": "blade",
      "desc": "short dagger"},
-    {"id": "sword",    "name": "Sword",     "dmg": 22, "weight": 2.5, "cost": 1.0, "held": "blade",
+    {"id": "sword",    "name": "Sword",     "dmg": 22, "speed": 1.12, "weight": 2.5, "cost": 1.0, "held": "blade",
      "desc": "one-handed straight sword"},
-    {"id": "axe",      "name": "War Axe",   "dmg": 24, "weight": 3.0, "cost": 1.0, "held": "hatchet",
+    {"id": "axe",      "name": "War Axe",   "dmg": 27, "speed": 0.92, "weight": 3.0, "cost": 1.0, "held": "hatchet",
      "desc": "one-handed bearded war axe"},
-    {"id": "mace",     "name": "Mace",      "dmg": 26, "weight": 3.5, "cost": 1.1, "held": "club",
+    {"id": "mace",     "name": "Mace",      "dmg": 24, "speed": 0.95, "torpor": 0.7, "weight": 3.5, "cost": 1.1, "held": "club",
      "desc": "flanged mace"},
-    {"id": "hammer",   "name": "Warhammer", "dmg": 32, "weight": 6.0, "cost": 1.6, "held": "club",
+    {"id": "hammer",   "name": "Warhammer", "dmg": 35, "speed": 0.7, "torpor": 1.3, "weight": 6.0, "cost": 1.6, "held": "club",
      "desc": "heavy two-handed warhammer"},
-    {"id": "spear",    "name": "Spear",     "dmg": 24, "weight": 2.5, "cost": 0.9, "held": "spear",
+    {"id": "spear",    "name": "Spear",     "dmg": 24, "speed": 1.05, "weight": 2.5, "cost": 0.9, "held": "spear",
      "desc": "long hunting spear"},
-    {"id": "bow",      "name": "Bow",       "dmg": 20, "weight": 1.5, "cost": 0.9, "held": "bow", "ranged": True,
+    {"id": "bow",      "name": "Bow",       "dmg": 20, "speed": 0.95, "weight": 1.5, "cost": 0.9, "held": "bow", "ranged": True,
      "desc": "recurve bow, unstrung arrow not included"},
-    {"id": "crossbow", "name": "Crossbow",  "dmg": 26, "weight": 3.5, "cost": 1.3, "held": "crossbow", "ranged": True,
+    {"id": "crossbow", "name": "Crossbow",  "dmg": 34, "speed": 0.6, "weight": 3.5, "cost": 1.3, "held": "crossbow", "ranged": True,
      "desc": "heavy crossbow"},
-    {"id": "staff",    "name": "Rift Staff", "dmg": 16, "weight": 2.0, "cost": 1.0, "held": "staff", "spell": 0.10,
+    {"id": "staff",    "name": "Rift Staff", "dmg": 12, "speed": 0.9, "weight": 2.0, "cost": 1.0, "held": "staff", "spell": 0.10,
      "desc": "spellcaster staff topped with a focus crystal"},
     {"id": "shield",   "name": "Shield",    "dmg": 6,  "weight": 4.0, "cost": 1.2, "held": "shield", "block": 0.25,
      "desc": "round shield, front face visible"},
@@ -104,7 +104,7 @@ GUILDS = {
         "look": "riveted brass and copper plates with exposed gears and small steam vents",
         "weapon": ("Piston Maul", "two-handed maul with a brass piston head", "club", 36, 7.0),
         "offhand": ("Cogwheel Aegis", "round shield shaped like a large brass cogwheel", "shield"),
-        "set_bonus": {"stat": "craft_speed", "value": 0.20, "text": "+20% crafting speed at stations"}},
+        "set_bonus": {"stat": "craft_skill", "value": 10, "text": "+10 to every crafting skill"}},
     "rotbloom_circle": {"short": "Rotbloom", "tier": 3,
         "look": "dark chitin, pale bone, fungal caps and glowing green spore sacs",
         "weapon": ("Blight Scythe", "long war scythe with a curved bone blade and fungus growths", "spear", 32, 4.5),
@@ -141,6 +141,24 @@ GUILDS = {
         "offhand": ("Serum Censer", "glass censer full of glowing teal serum on a chain", "staff"),
         "set_bonus": {"stat": "breed_mutation", "value": 0.05, "text": "+5% mutation chance when breeding"}},
 }
+
+# Attack speed (and torpor per damage) of the guild weapons; their damage above is
+# for tier 1 and is multiplied by the guild's tier.
+GUILD_WEAPON = {"azure_concord": {"class": "halberd", "dmg": 28, "speed": 0.9}, "thornwild_pact": {"class": "greataxe", "dmg": 38, "speed": 0.72},
+    "skyforge": {"class": "maul", "dmg": 38, "speed": 0.68, "torpor": 1.4}, "rotbloom_circle": {"class": "scythe", "dmg": 30, "speed": 0.88},
+    "gilded_accord": {"class": "rapier", "dmg": 19, "speed": 1.45}, "cinderhorde": {"class": "cleaver", "dmg": 40, "speed": 0.7},
+    "stormroot": {"class": "javelin", "dmg": 25, "speed": 1.1}, "veilmind": {"class": "glaive", "dmg": 27, "speed": 1.0},
+    "verdant_wardens": {"class": "longbow", "dmg": 24, "speed": 0.9}, "quickgene_lab": {"class": "claw", "dmg": 17, "speed": 1.65}}
+GUILD_OFFHAND = {"azure_concord": "shield_tall", "thornwild_pact": "totem", "skyforge": "cogshield", "rotbloom_circle": "lantern",
+    "gilded_accord": "tome", "cinderhorde": "buckler", "stormroot": "stormorb", "veilmind": "eye", "verdant_wardens": "talisman",
+    "quickgene_lab": "censer"}
+
+# Roster entries that are the same thing as an item already in the game under
+# another id: the game uses that item (its stats and recipe are in items.json /
+# recipes.json); the roster id stays for the art files.
+SAME_AS = {"primitive_shield": "wooden_shield", "primitive_staff": "walking_staff", "hunter_bow": "hunting_bow", "iron_axe": "war_axe",
+    "iron_hammer": "war_hammer", "elemental_staff": "storm_staff", "aethersteel_helm": "aethersteel_head",
+    "aethersteel_gloves": "aethersteel_hands", "aethersteel_boots": "aethersteel_feet"}
 
 # Existing items that keep their ids (art only, or mapped onto a roster slot).
 EXISTING_MAP = {           # roster slot -> existing item id
@@ -182,7 +200,10 @@ def build():
                  "level": t["level"] + (2 if w["cost"] > 1.2 else 0), "bosses": t["boss"],
                  "cost": scale_cost(t["cost"], w["cost"]),
                  "art": art("tool" if w in TOOLS else "weapon", "%s made of %s" % (w["desc"], t["look"]))}
-            for k in ("ranged", "spell", "block", "gather"):
+            if "torpor" in w:
+                e["torpor"] = round(w["dmg"] * w["torpor"] * t["mult"])
+            e["class"] = w["id"]
+            for k in ("ranged", "spell", "block", "gather", "speed"):
                 if k in w:
                     e[k] = w[k]
             if "station" in t:
@@ -204,6 +225,7 @@ def build():
                 "armor": round(t["armor"] * a["share"], 1), "weight": round(a["weight"] * (0.6 + 0.2 * ti), 1),
                 "level": t["level"], "bosses": t["boss"], "cost": scale_cost(t["cost"], a["cost"]),
                 **({"station": t["station"]} if "station" in t else {}),
+                **({"existing": True} if "%s_%s" % (t["id"], a["id"]) in items else {}),
                 "art": art("armor", "%s made of %s" % (a["desc"], t["look"]))})
 
     for gid, g in GUILDS.items():
@@ -220,12 +242,14 @@ def build():
         wname, wdesc, held, dmg, wt = g["weapon"]
         add("%s_weapon" % gid, {
             "name": wname, "type": "weapon", "slot": "hand", "held": held, "tier": t["id"], "guild": gid,
-            "damage": dmg, "weight": wt, "level": t["level"] + 3, "bosses": max(1, t["boss"]), "rep": 1000,
+            "class": GUILD_WEAPON[gid]["class"], "speed": GUILD_WEAPON[gid]["speed"],
+            "damage": round(GUILD_WEAPON[gid]["dmg"] * t["mult"] * 1.12), "weight": wt, "level": t["level"] + 3, "bosses": max(1, t["boss"]), "rep": 1000,
             "station": "forge", "cost": scale_cost(t["cost"], 1.8),
             **({"ranged": True} if held == "bow" else {}),
+            **({"torpor": round(GUILD_WEAPON[gid]["dmg"] * GUILD_WEAPON[gid]["torpor"] * t["mult"])} if "torpor" in GUILD_WEAPON[gid] else {}),
             "art": art("weapon", "%s, made of %s" % (wdesc, g["look"]))})
         oname, odesc, oheld = g["offhand"]
-        off = {"name": oname, "type": "offhand", "slot": "offhand", "held": oheld, "tier": t["id"], "guild": gid,
+        off = {"name": oname, "type": "offhand", "slot": "offhand", "held": oheld, "class": GUILD_OFFHAND[gid], "tier": t["id"], "guild": gid,
                "weight": 3.0, "level": t["level"] + 3, "bosses": max(1, t["boss"]), "rep": 1000,
                "station": "forge", "cost": scale_cost(t["cost"], 1.4),
                "art": art("offhand", "%s, made of %s" % (odesc, g["look"]))}
@@ -234,6 +258,9 @@ def build():
         out["_sets"] = out.get("_sets", {})
         out["_sets"][set_id] = {"guild": gid, "pieces": 5, "bonus": g["set_bonus"]}
 
+    for iid, other in SAME_AS.items():
+        assert iid in out and other in items, iid
+        out[iid]["same_as"] = other
     sets = out.pop("_sets")
     # Art-only entries for existing items not mapped above.
     for iid, desc in EXISTING_EXTRA.items():
@@ -256,7 +283,7 @@ def main():
     doc = {
         "_doc": "Equipment roster (generated by tools/art_pipeline/build_roster.py - edit the tables there). "
                 "type: weapon/tool/ammo/armor/offhand/saddle. 'existing' entries already live in items.json and "
-                "only need art. 'cost' is the recipe, 'station'/'level'/'bosses'/'rep' gate it. 'art.prompt' feeds "
+                "only need art, and 'same_as' ones are an existing item under another id. scripts/items/smithing.gd turns the rest into items and recipes when the game starts. 'cost' is the recipe, 'station'/'level'/'bosses'/'rep' gate it. 'art.prompt' feeds "
                 "the Kaggle art pipeline (tools/art_pipeline).",
         "sets": sets,
         "items": roster,

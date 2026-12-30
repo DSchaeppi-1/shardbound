@@ -282,7 +282,7 @@ func _restore_world(save: Dictionary) -> void:
 			t.queue_free()
 	GameState.tames.clear()
 	for d in save.get("tames", []):
-		var cr := Creature.new()
+		var cr := Creature.of(str(d["species"]))
 		cr.setup(d["species"], int(d["level"]), d)
 		spawner.add_child(cr)
 		var p: Array = d["pos"]

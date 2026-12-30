@@ -19,6 +19,8 @@ func run(smoke: Node) -> void:
 	p.velocity = Vector3.ZERO
 	await t.frames(30)
 	_gear()
+	_smithing()
+	_trade()
 	_engrams()
 	await _magic()
 	await _menu()
@@ -41,10 +43,15 @@ func _gear() -> void:
 	GameState.gain_gear("hide_head", 0)
 	t.check(is_equal_approx(GameState.armor_mult(), 1.0) and GameState.equip("hide_chest") and GameState.armor() > 0.0 and GameState.armor_mult() < 1.0, "armor worn takes the edge off a blow (%.0f armor)" % GameState.armor())
 	var plain := GameState.armor()
-	GameState.gain_gear("hide_chest", 3)
-	t.check(GameState.count("hide_chest") == 1 and is_equal_approx(GameState.armor(), plain * 1.5), "a finer piece replaces the one you had, and protects better")
-	GameState.gain_gear("hide_chest", 1)
-	t.check(GameState.quality("hide_chest") == 3, "a poorer one doesn't")
+	var better := GameState.gain_gear("hide_chest", 3)
+	t.check(better == "hide_chest#2" and GameState.count("hide_chest") == 1 and GameState.count(better) == 1 and GameState.quality("hide_chest") == 0 and GameState.quality(better) == 3 and GameState.slot_of(better) == "chest", "a second piece of a kind is a piece of its own")
+	GameState.made[better]["mods"] = GameState.made["hide_chest"]["mods"]
+	GameState.equip(better)
+	t.check(is_equal_approx(GameState.armor(), plain * 1.5), "a finer piece protects better")
+	GameState.equip("hide_chest")
+	t.check(not GameState.salvage("hide_chest") and GameState.salvage(better) and GameState.count(better) == 0 and GameState.count("hide") > 0, "what you don't wear can be taken apart for some of what went in")
+	GameState.inventory.erase("hide")
+	GameState.inventory.erase("fiber")
 	p.invuln = 0.0
 	p.ward_t = 0.0
 	p.ward_hp = 0.0
@@ -53,10 +60,10 @@ func _gear() -> void:
 	p.take_damage(20.0, 0.0, null)
 	t.check(absf((h0 - GameState.health) - 20.0 * GameState.armor_mult()) < 0.6 and GameState.durability("hide_chest") < 1.0, "a hit is weakened by armor and wears it (lost %.1f of 20)" % (h0 - GameState.health))
 	GameState.made["hide_chest"]["dur"] = 0.0
-	t.check(is_equal_approx(GameState.armor(), plain * 0.75) and not GameState.repair("hide_chest"), "worn out it is half as good; repairs cost materials")
+	t.check(is_equal_approx(GameState.armor(), plain * 0.5) and not GameState.repair("hide_chest"), "worn out it is half as good; repairs cost materials")
 	for k: String in GameState.repair_cost("hide_chest"):
 		GameState.add_item(k, 50, true)
-	t.check(GameState.repair("hide_chest") and is_equal_approx(GameState.armor(), plain * 1.5), "repaired as good as new")
+	t.check(GameState.repair("hide_chest") and is_equal_approx(GameState.armor(), plain), "repaired as good as new")
 	GameState.gain_gear("iron_sword", 0)
 	GameState.gain_gear("war_hammer", 0)
 	GameState.equip("iron_sword")
@@ -90,8 +97,192 @@ func _gear() -> void:
 		p._show_gear()
 	var odds := [0, 0, 0, 0, 0]
 	for i in 4000:
-		odds[GameState.roll_quality(0)] += 1
-	t.check(odds[0] > 2200 and odds[1] > odds[2] and odds[2] > odds[3] and odds[3] > odds[4], "finer work is rarer %s" % [odds])
+		odds[GameState.Smith.roll_quality("hide_chest", GameState.Smith.difficulty("hide_chest"))] += 1
+	t.check(odds[0] > 1900 and odds[1] > odds[2] and odds[2] > odds[3] and odds[3] > odds[4], "finer work is rarer %s" % [odds])
+
+
+## The roster (data/equipment.json), the crafting skills and what they do to a piece.
+func _smithing() -> void:
+	var Smith := GameState.Smith
+	GameState.reset_state()
+	var roster: Dictionary = GameData._load("equipment.json")["items"]
+	var lost: Array = []
+	for id: String in roster:
+		var e: Dictionary = roster[id]
+		var real := str(e.get("same_as", id))
+		if not GameData.items.has(real) or (e["type"] != "saddle" and GameData.recipe_for(real).is_empty()):
+			lost.append(id)
+		if not e.has("same_as") and not e.get("existing", false):
+			for k: String in e["cost"]:
+				if not GameData.items.has(k):
+					lost.append("%s needs %s" % [id, k])
+	t.check(roster.size() == 190 and lost.is_empty(), "all 190 things on the equipment list can be made %s" % [lost])
+	var wild: Array = []
+	for id: String in GameData.items:
+		if GameState.is_gear(id):
+			for lv: int in [0, 40, 100]:
+				var s: Vector2 = Smith.span(id, lv)
+				var m: Dictionary = Smith.roll(id, 0, lv)["mods"]
+				for k: String in m:
+					var by := 0.5 if k == "speed" else 1.0
+					if float(m[k]) < 1.0 + (s.x - 1.0) * by - 0.011 or float(m[k]) > 1.0 + (s.y - 1.0) * by + 0.011:
+						wild.append("%s %s %s" % [id, k, m[k]])
+	t.check(wild.is_empty(), "every number lands inside the maker's range %s" % [wild.slice(0, 4)])
+	var novice: Vector2 = Smith.span("iron_dagger", 0)
+	var master: Vector2 = Smith.span("iron_dagger", 100)
+	t.check(novice.y < 1.1 and master.x > 1.0 and master.y > 1.3 and Smith.span("aethersteel_sword" if GameData.items.has("aethersteel_sword") else "aethersteel_axe", 20).y < Smith.span("primitive_axe", 20).y, "a master's worst beats the plan, hard plans want more skill (%s to %s)" % [novice, master])
+	t.check(Smith.odds("iron_dagger", 100)[4] > Smith.odds("iron_dagger", 0)[4] * 10.0, "legendary work comes with skill")
+	var kinds := {}
+	for id: String in GameData.items:
+		if GameState.is_gear(id):
+			kinds[Smith.skill_of(id)] = int(kinds.get(Smith.skill_of(id), 0)) + 1
+	t.check(kinds.size() == 4, "each of the four skills makes something to wear or wield %s" % [kinds])
+	# practice
+	GameState.level = 20
+	for k: String in GameData.recipe_for("primitive_axe")["needs"]:
+		GameState.add_item(k, 900, true)
+	GameState.known["primitive_axe"] = true
+	var made_all := true
+	for i in 12:
+		made_all = GameState.craft("primitive_axe") and made_all
+	t.check(made_all and GameState.skill_level("smith") >= 5 and GameState.skill_level("armor") == 0 and GameState.count("primitive_axe#12") == 1, "making weapons makes a weaponsmith (%d after 12)" % GameState.skill_level("smith"))
+	var first: float = Smith.lesson("primitive_axe", 0)
+	t.check(Smith.lesson("primitive_axe", 80) < first * 0.3 and Smith.lesson("iron_dagger", 0) > first, "easy work teaches less and less")
+	# what a roll does
+	var id_ := GameState.gain_gear("iron_dagger", 2, 50.0)
+	GameState.made[id_]["mods"] = {"damage": 1.2, "speed": 1.04, "weight": 1.25, "wear": 1.0}
+	GameState.made[id_]["plus"] = {"lifesteal": 0.02}
+	GameState.equip(id_)
+	t.check(is_equal_approx(GameState.piece(id_, "damage"), float(GameData.items["iron_dagger"]["damage"]) * 1.3 * 1.2) and is_equal_approx(GameState.piece(id_, "weight"), 0.8) and GameState.piece_name(id_).begins_with("Keen"), "its modifiers are in its numbers and its name (%s)" % GameState.piece_name(id_))
+	t.check(is_equal_approx(GameState.gear_plus("lifesteal"), 0.02) and GameState.made[GameState.gain_gear("iron_mace", 4, 60.0)]["plus"].size() == 3, "fine pieces carry bonuses of their own")
+	# guild sets
+	t.check(GameState.set_bonus("move_speed") == 0.0 and GameState.engram_block("stormroot_chest").contains("reputation") == false, "no set, no bonus")
+	GameState.level = 60
+	GameState.bosses_defeated = {"a": 1}
+	t.check(GameState.engram_block("stormroot_chest").contains("reputation"), "a guild shares its armor with friends only")
+	var n := 0
+	for s: String in ["helm", "chest", "legs", "gloves", "boots"]:
+		GameState.equip(GameState.gain_gear("stormroot_" + s, 0))
+		n += 1
+		if n == 3:
+			t.check(is_equal_approx(GameState.set_bonus("move_speed"), 0.05), "three pieces of a guild's armor give half its bonus")
+	t.check(is_equal_approx(GameState.set_bonus("move_speed"), 0.1), "five give all of it")
+	# shield
+	GameState.equip(GameState.gain_gear("elemental_shield", 0))
+	p.invuln = 0.0
+	p.ward_t = 0.0
+	p.ward_hp = 0.0
+	var foe := _foe(p.global_position + Vector3(p._forward().x, 0, p._forward().z).normalized() * 3.0)
+	var hits := p.blocked
+	GameState.health = 500.0
+	p.take_damage(40.0, 0.0, foe)
+	var front := 500.0 - GameState.health
+	foe.global_position = p.global_position - Vector3(p._forward().x, 0, p._forward().z).normalized() * 3.0
+	GameState.health = 500.0
+	p.take_damage(40.0, 0.0, foe)
+	t.check(p.blocked == hits + 1 and front < (500.0 - GameState.health) * 0.9, "a shield takes a share of a blow from the front only (%.1f / %.1f)" % [front, 500.0 - GameState.health])
+	foe.queue_free()
+	# ammunition
+	GameState.equip(GameState.gain_gear("iron_bow", 0))
+	t.check(GameState.ammo_for(GameState.equipped) == "" and GameState.shoot(GameState.equipped, false) == 1.0, "a bow shoots without arrows, plainly")
+	GameState.add_item("hunter_arrows", 5, true)
+	GameState.add_item("elemental_arrows", 1, true)
+	GameState.add_item("aethersteel_bolts", 5, true)
+	t.check(GameState.ammo_for(GameState.equipped) == "elemental_arrows" and GameState.shoot(GameState.equipped, false) > 1.3 and GameState.ammo_for(GameState.equipped) == "hunter_arrows", "good arrows hit harder, the best go first, bolts don't fit a bow")
+	# keys
+	GameState.set_bar(2, id_)
+	t.check(p.tools_owned()[2] == id_, "a weapon stays on the key you put it on")
+	# save
+	GameState.craft_xp["arcane"] = 777.0
+	var was: Dictionary = GameState.made[id_].duplicate(true)
+	GameState.save_game("slot3")
+	GameState.reset_state()
+	t.check(not GameData.items.has("primitive_axe#2"), "a new game forgets the second pieces")
+	GameState.load_game("slot3")
+	t.check(GameState.craft_xp["arcane"] == 777.0 and is_equal_approx(GameState.piece(id_, "damage"), float(GameData.items["iron_dagger"]["damage"]) * 1.3 * 1.2) and GameData.items.has("primitive_axe#2") and GameState.bar[2] == id_ and was["plus"] == GameState.made[id_]["plus"], "rolls, skills, second pieces and keys survive a save")
+	GameState.delete_save("slot3")
+	GameState.reset_state()
+
+
+## Shops (data/shops.json), money and what things are worth.
+func _trade() -> void:
+	var Trade := preload("res://scripts/npc/trade.gd")
+	GameState.reset_state()
+	var keepers: Dictionary = Trade.cfg()["keepers"]
+	var folk := {}
+	for g: Dictionary in GameData.guilds:
+		for q: Dictionary in GameData._load("towns/%s.json" % g["id"]).get("people", []):
+			folk[q["id"]] = g["id"]
+	var towns := {}
+	var wrong: Array = []
+	for who: String in keepers:
+		var sh: Dictionary = keepers[who]
+		towns[sh["town"]] = int(towns.get(sh["town"], 0)) + 1
+		if folk.get(who, "") != sh["town"] or not Trade.cfg()["kinds"].has(sh["kind"]):
+			wrong.append(who)
+	t.check(towns.size() == 10 and towns.values().min() >= 7 and wrong.is_empty(), "seven shops or more in each of the ten towns, each with a keeper who lives there %s %s" % [towns, wrong])
+	var free_: Array = []
+	for id: String in GameData.items:
+		if GameData.items[id].get("type", "") not in ["key", "trophy"] and Trade.plain_worth(id) <= 0.0:
+			free_.append(id)
+	t.check(free_.is_empty(), "everything but keepsakes is worth something %s" % [free_])
+	t.check(Trade.plain_worth("aethersteel_mace") > Trade.plain_worth("iron_mace") * 2.0 and Trade.plain_worth("iron_mace") > Trade.plain_worth("primitive_mace"), "better materials, dearer goods (%d / %d / %d)" % [Trade.plain_worth("aethersteel_mace"), Trade.plain_worth("iron_mace"), Trade.plain_worth("primitive_mace")])
+	GameState.level = 20
+	var who_ := "ivo_hale"
+	var shop: Dictionary = Trade.shop_of(who_)
+	var s: Dictionary = Trade.shelf(who_)
+	t.check(s["pieces"].size() >= 5 and s["stock"].size() > s["pieces"].size() and Trade.shelf(who_) == s, "a smith's shelf holds weapons and arrows, the same all day %s" % [s["stock"].keys()])
+	var loops: Array = []
+	for id: String in s["stock"]:
+		if Trade.shelf_price(who_, id) <= Trade.plain_worth(id) * 0.7:
+			loops.append(id)
+	GameState.reputation["azure_concord"] = 9999
+	for id: String in GameData.items:
+		if Trade.offer(shop, id) > Trade.price(shop, id):
+			loops.append(id)
+	GameState.reputation = {}
+	t.check(loops.is_empty(), "nobody gets rich carrying things from the shelf to the counter %s" % [loops])
+	var piece_: String = s["pieces"].keys()[0]
+	t.check(not Trade.buy(who_, piece_), "no money, no goods")
+	GameState.coins = 100000
+	var made_: Dictionary = (s["pieces"][piece_] as Dictionary).duplicate(true)
+	var cost: int = Trade.shelf_price(who_, piece_)
+	t.check(Trade.buy(who_, piece_) and GameState.coins == 100000 - cost and GameState.made[piece_]["mods"] == made_["mods"] and not s["stock"].has(piece_), "you get the very piece on the shelf (%d tallies)" % cost)
+	var purse := int(s["purse"])
+	var got: int = Trade.sell(who_, piece_)
+	t.check(got > 0 and got < cost and GameState.count(piece_) == 0 and int(s["purse"]) == purse - got and s["pieces"].has(piece_), "sold back for less (%d), and it is on the shelf again" % got)
+	GameState.add_item("metal_ingot", 5000, true)
+	var n := 0
+	while Trade.sell(who_, "metal_ingot", 100) > 0 and n < 200:
+		n += 1
+	t.check(GameState.count("metal_ingot") > 0 and int(s["purse"]) < Trade.offer(shop, "metal_ingot"), "a purse has a bottom")
+	GameState.add_item("berries", 10, true)
+	t.check(Trade.offer(Trade.shop_of("tilda_thwaite"), "prime_meat") > Trade.offer(shop, "prime_meat"), "a cook pays more for meat than a smith")
+	GameState.health = 5.0
+	t.main.time_of_day = 0.8
+	var day: int = t.main.day_count
+	t.check(Trade.rest("osric_hale") and GameState.health == GameState.max_health and absf(t.main.time_of_day - 7.0 / 24.0) < 0.001 and t.main.day_count == day + 1, "a night at the inn: whole again at seven in the morning")
+	t.check(Trade.shelf(who_) != s and int(Trade.shelf(who_)["purse"]) > int(s["purse"]), "new day, new shelf, full purse")
+	var pts := GameState.engram_points
+	var price1: int = Trade.lesson_price("lettice_quarrie")
+	t.check(Trade.lesson("lettice_quarrie") and GameState.engram_points == pts + 3 and not Trade.lesson("lettice_quarrie") and Trade.lesson_price("lettice_quarrie") > price1, "study cards teach once a day and get dearer")
+	# the page
+	var menu: Control = t.main.hud.menu
+	menu.open_shop({"id": who_, "name": "Ivo Hale", "job": "Weaponsmith"})
+	var on_shelf: Array = menu.cells.keys().filter(func(k: String) -> bool: return k.begins_with("buy|"))
+	var had := GameState.coins
+	(menu.cells["buy|hunter_arrows"] as Button).pressed.emit()
+	t.check(menu.visible and menu.tab == "trade" and on_shelf.size() == Trade.shelf(who_)["stock"].size() and GameState.count("hunter_arrows") == 1 and GameState.coins < had, "the trade page shows the shelf and a click buys")
+	menu.close()
+	t.check(not GameState.made.keys().any(func(k: String) -> bool: return k.ends_with("#shop")), "leaving the shop leaves nothing behind")
+	GameState.coins = 321
+	GameState.save_game("slot3")
+	GameState.reset_state()
+	t.check(GameState.coins == 0, "a new game starts poor")
+	GameState.load_game("slot3")
+	t.check(GameState.coins == 321 and GameState.shops.has(who_) and GameState.lessons == 1, "money and shelves survive a save")
+	GameState.delete_save("slot3")
+	GameState.reset_state()
 
 
 func _engrams() -> void:
@@ -114,11 +305,15 @@ func _engrams() -> void:
 	for l in range(2, 41):
 		total += GameState.points_for(l)
 	var all_ := 0
+	var groups := {}
 	for r: Dictionary in GameData.recipes:
+		if r.has("group") and groups.has(r["group"]):
+			continue
+		groups[r.get("group", "")] = true
 		all_ += int(r.get("points", 0))
 	for s: String in GameData.spells:
 		all_ += int(GameData.spells[s]["points"])
-	t.check(total > all_ * 0.55 and total < all_ * 1.15, "level 40 pays for most engrams, not all (%d of %d)" % [total, all_])
+	t.check(total > all_ * 0.3 and total < all_ * 0.8, "level 40 pays for a good part of all engrams, so you choose (%d of %d)" % [total, all_])
 
 
 func _foe(at: Vector3, sp := "") -> Creature:
@@ -269,18 +464,48 @@ func _magic() -> void:
 		var n0 := GameState.inventory.duplicate()
 		got_ok = _cast(pair[0]) and GameState.inventory != n0 and got_ok
 	t.check(got_ok, "Timberfall and Stonebreak bring in wood and stone from where you stand")
-	# a bandit can be held and hurt, never tamed
-	var thug: Creature = load("res://scripts/creatures/bandit.gd").new()
-	t.main.add_child(thug)
-	thug.setup("bandit_thug", 20)
-	thug.set_physics_process(false)
-	thug.global_position = p.global_position + Vector3(6, 0, 0)
-	var thug_hp := thug.hp
-	m.channel = {"id": "subdue", "c": thug, "t": 5.0, "tick": 0.0}
-	m._tick_channel(0.1)
-	t.check(thug.hp < thug_hp and thug.root_t > 0.0 and thug.state != Creature.State.UNCONSCIOUS and is_finite(thug.torpor), "Subdue holds and hurts a bandit, who is never tamed")
+	# a bandit under Subdue changes sides
+	var Bandit := load("res://scripts/creatures/bandit.gd")
+	GameState.tames = []
+	var band: Array = []
+	for i in 5:
+		var b: Creature = Creature.of("bandit_thug" if i < 4 else "bandit_king")
+		b.setup("bandit_thug" if i < 4 else "bandit_king", 20)
+		t.main.add_child(b)
+		b.set_physics_process(false)
+		b.global_position = p.global_position + Vector3(6 + i, 0, 0)
+		band.append(b)
+	m.channel = {"id": "subdue", "c": band[0], "t": 5.0, "tick": 0.0}
+	for i in 60:
+		m._tick_channel(0.1)
+	t.check(band[0].tamed and band[0].nickname != "" and GameState.tames.has(band[0]) and band[0].state == Creature.State.FOLLOW and m.channel.is_empty(), "Subdue wins a bandit over: %s" % band[0].display_name())
+	var bs: Dictionary = band[0].to_save()
+	var again: Creature = Creature.of(str(bs["species"]))
+	again.setup(str(bs["species"]), int(bs["level"]), bs)
+	t.main.add_child(again)
+	t.check(again.tamed and again.nickname == band[0].nickname and again.look_seed == band[0].look_seed and again.is_in_group("bandit"), "a sworn blade comes back from a save as themselves")
+	again.queue_free()
+	# one who gave up
+	band[1]._give_up()
+	band[1].global_position = p.global_position + Vector3(1.5, 0, 0)
+	band[0].global_position = p.global_position + Vector3(30, 0, 0)
+	GameState.coins = 0
+	t.check(p.interact_target() == band[1] and p.interact_prompt().begins_with("Take on the bandit thug for"), "a beaten bandit can be hired (%s)" % p.interact_prompt())
+	p.interact()
+	t.check(not band[1].tamed, "not for nothing")
+	GameState.coins = 1000
+	p.interact()
+	t.check(band[1].tamed and GameState.coins == 1000 - band[1].price(), "for %d tallies they are yours" % band[1].price())
+	t.check(band[2].recruit() and not band[3].recruit() and Bandit.sworn_count() == 3, "three will follow you, no more")
+	t.check(not band[4].recruit(), "the Bandit King bows to nobody")
+	var before_ := GameState.coins
+	band[3].take_damage(1e6, 0.0, p)
+	t.check(GameState.coins > before_, "a bandit's purse is yours (%d tallies)" % (GameState.coins - before_))
+	for b: Creature in band:
+		GameState.tames.erase(b)
+		b.queue_free()
 	m.channel = {}
-	thug.queue_free()
+	await t.frames(2)
 	foe.global_position = p.global_position + Vector3(0, 0, 200)
 	other.global_position = p.global_position + Vector3(0, 0, 204)
 	p._pitch = -0.5

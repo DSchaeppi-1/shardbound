@@ -118,9 +118,10 @@ const GEAR_SLOTS := ["head", "chest", "neck", "legs", "hands", "feet", "offhand"
 const QUALITY := ["Common", "Superior", "Rare", "Epic", "Legendary"]
 const QUALITY_COLORS := [Color(0.82, 0.82, 0.8), Color(0.35, 0.85, 0.5), Color(0.35, 0.65, 1.0), Color(0.75, 0.42, 1.0), Color(1.0, 0.72, 0.2)]
 const QUALITY_MULT := [1.0, 1.15, 1.3, 1.5, 1.8]
-const QUALITY_ODDS := [62.0, 24.0, 10.0, 3.2, 0.8]      # %, for a craftsman at the recipe's own level
+const Smith := preload("res://scripts/items/smithing.gd")
 var gear: Dictionary = {}          # slot -> item id worn (weapon = `equipped`; relics = `equipped_artifact`)
-var made: Dictionary = {}          # item id -> {"q": quality 0..4, "dur": 0..1}: you keep your best piece of each kind
+var made: Dictionary = {}          # item id -> how this piece turned out: {"q": quality 0..4, "dur": 0..1, "mods": {number: modifier}, "plus": {bonus: share}}
+var craft_xp: Dictionary = {}      # crafting skill (smithing.gd SKILLS) -> practice
 var known: Dictionary = {}         # engrams learned: recipe or spell id -> true
 var engram_points := FIRST_POINTS
 var belt: Array = []               # spells on the keys 7 8 9 0, then the rest of the spell wheel (8)
@@ -133,6 +134,40 @@ func _ready() -> void:
 
 
 var quick: Array = ["", "", "", ""]      # food on X , . /
+var bar: Array = ["", "", "", "", ""]     # weapons and tools put on the keys 2-6 ("" = filled by itself)
+
+
+func set_bar(i: int, id: String) -> void:
+	for k in 5:
+		if id != "" and str(bar[k]) == id:
+			bar[k] = ""
+	bar[i] = id
+	Events.inventory_changed.emit()
+
+
+## The best ammunition carried for a bow or crossbow ("" = none).
+func ammo_for(id: String) -> String:
+	var kind := str(GameData.items.get(id, {}).get("ammo", ""))
+	var best := ""
+	for k: String in inventory:
+		var it: Dictionary = GameData.items.get(k, {})
+		if kind != "" and it.get("type", "") == "ammo" and it["ammo"] == kind and count(k) > 0:
+			if best == "" or float(it["damage_mult"]) > float(GameData.items[best]["damage_mult"]):
+				best = k
+	return best
+
+
+## Loose one: what the best arrow or bolt you carry adds. One in three that hits
+## can be used again; with none left you whittle plain ones as you go.
+func shoot(id: String, hit: bool) -> float:
+	var a := ammo_for(id)
+	if a == "":
+		return 1.0
+	if not hit or randf() > 0.34:
+		remove_item(a, 1)
+		if count(a) == 0:
+			Events.say("That was the last of your %s" % GameData.item_name(a))
+	return float(GameData.items[a]["damage_mult"])
 
 
 func set_quick(i: int, id: String) -> void:
@@ -166,6 +201,31 @@ func durability(id: String) -> float:
 ## What a piece is worth right now: its quality, and half of that once it is broken.
 func worth(id: String) -> float:
 	return QUALITY_MULT[quality(id)] * (1.0 if durability(id) > 0.0 else 0.5)
+
+
+## The modifier a number of this piece was made with.
+func mod(id: String, key: String) -> float:
+	return float((made.get(id, {}).get("mods", {}) as Dictionary).get(key, 1.0))
+
+
+## What a number of the plan (items.json) comes to in this very piece.
+func piece(id: String, key: String) -> float:
+	var it: Dictionary = GameData.items.get(id, {})
+	match key:
+		"speed": return float(it.get("speed", 1.0)) * mod(id, "speed")
+		"weight": return float(it.get("weight", 0.5)) / mod(id, "weight")
+		"block": return minf(0.6, float(it.get("block", 0.0)) * mod(id, "block") * (1.0 + 0.06 * quality(id)) * (1.0 if durability(id) > 0.0 else 0.4))
+	return float(it.get(key, 0.0)) * worth(id) * mod(id, key)
+
+
+## A piece's name with its strongest side: "Keen Iron Sword".
+func piece_name(id: String) -> String:
+	var w := Smith.word(made.get(id, {}))
+	return (w + " " if w != "" else "") + GameData.item_name(id)
+
+
+func base_of(id: String) -> String:
+	return id.get_slice("#", 0)
 
 
 func slot_of(id: String) -> String:
@@ -224,14 +284,50 @@ func gear_bonus(key: String) -> float:
 	for id: String in gear.values() + [equipped]:
 		var v := float(GameData.items.get(id, {}).get("bonus", {}).get(key, 1.0)) if id != "" else 1.0
 		if v != 1.0:
-			b *= 1.0 + (v - 1.0) * worth(id)
+			b *= 1.0 + (v - 1.0) * worth(id) * mod(id, "power")
+		if id != "" and durability(id) > 0.0:
+			b *= 1.0 + float((made.get(id, {}).get("plus", {}) as Dictionary).get(key, 0.0))
 	return b
+
+
+## Bonuses that start from nothing (life steal): the shares of all pieces together.
+func gear_plus(key: String) -> float:
+	var b := 0.0
+	for id: String in gear.values() + [equipped]:
+		if id != "" and durability(id) > 0.0:
+			b += float((made.get(id, {}).get("plus", {}) as Dictionary).get(key, 0.0))
+	return b
+
+
+## Pieces of a guild's armor set worn now.
+func set_pieces(set_id: String) -> int:
+	var n := 0
+	for id: String in gear.values():
+		if str(GameData.items.get(id, {}).get("guild_set", "")) == set_id:
+			n += 1
+	return n
+
+
+## A guild set gives half its bonus with three pieces on, all of it with five.
+func set_bonus(stat: String) -> float:
+	for s: String in GameData.armor_sets:
+		var b: Dictionary = GameData.armor_sets[s]["bonus"]
+		if b["stat"] == stat:
+			var n := set_pieces(s)
+			return float(b["value"]) * (1.0 if n >= 5 else (0.5 if n >= 3 else 0.0))
+	return 0.0
+
+
+## The share of a blow from the front that what you carry on your arm takes.
+func block() -> float:
+	var id := str(gear.get("offhand", ""))
+	return piece(id, "block") if id != "" else 0.0
 
 
 func armor() -> float:
 	var a := 0.0
 	for id: String in gear.values():
-		a += float(GameData.items.get(id, {}).get("armor", 0.0)) * worth(id)
+		a += piece(id, "armor")
 	if enchants.has("armor"):
 		a += float(GameData.spells.get(enchants["armor"]["id"], {}).get("armor", 0.0))
 	return a
@@ -243,11 +339,11 @@ func armor_mult() -> float:
 
 
 func weapon_damage() -> float:
-	return float(GameData.items.get(equipped, {}).get("damage", 5)) * worth(equipped) * walker_bonus("damage") * (1.0 + level * 0.02)
+	return (piece(equipped, "damage") if equipped != "" else 5.0) * walker_bonus("damage") * (1.0 + level * 0.02)
 
 
 func attack_speed() -> float:
-	return float(GameData.items.get(equipped, {}).get("speed", 1.0)) * companion_bonus("haste") / 0.55
+	return piece(equipped, "speed") * companion_bonus("haste") / 0.55
 
 
 func spell_power() -> float:
@@ -259,7 +355,7 @@ func wear_down(id: String, amount: float) -> void:
 		return
 	var m: Dictionary = made.get_or_add(id, {"q": 0, "dur": 1.0})
 	var was := float(m["dur"])
-	m["dur"] = maxf(0.0, was - amount / (1.0 + 0.35 * int(m["q"])))
+	m["dur"] = maxf(0.0, was - amount / (1.0 + 0.35 * int(m["q"])) / mod(id, "wear"))
 	if was > 0.0 and float(m["dur"]) <= 0.0:
 		Events.say("Your %s is worn out - repair it in your inventory (I)" % GameData.item_name(id))
 		Events.gear_changed.emit()
@@ -283,28 +379,121 @@ func repair(id: String) -> bool:
 	return true
 
 
-## A new piece of gear: you keep the finer of the two, good as new.
-func gain_gear(id: String, q: int) -> void:
-	var had := count(id) > 0
-	made[id] = {"q": maxi(q, quality(id)) if had else q, "dur": 1.0}
-	if not had:
-		add_item(id, 1, true)
-	else:
-		Events.inventory_changed.emit()
-	Events.say("+1 %s (%s)" % [GameData.item_name(id), QUALITY[q]])
+## A new piece of gear, rolled with this skill (found gear: with a skill that
+## suits it). Another of the same kind is kept beside the first, under
+## "<item>#2" and so on. Returns the id of the new piece.
+func gain_gear(id: String, q: int, skill := -1.0) -> String:
+	id = base_of(id)
+	var lv := skill if skill >= 0.0 else Smith.difficulty(id)
+	var as_id := id
+	if made.has(id) or count(id) > 0:
+		var n := 2
+		while made.has("%s#%d" % [id, n]):
+			n += 1
+		as_id = "%s#%d" % [id, n]
+		_name_piece(as_id)
+	made[as_id] = Smith.roll(id, q, lv)
+	add_item(as_id, 1, true)
+	Events.say("+1 %s (%s)" % [piece_name(as_id), QUALITY[q]])
 	Events.gear_changed.emit()
+	return as_id
 
 
-## Better odds the further you are past the recipe's level, and the better the hearth burns.
-func roll_quality(over: int) -> int:
-	var luck := 1.0 + clampf(over, 0, 40) * 0.05
-	var r := randf() * 100.0
-	for q in range(4, 0, -1):
-		var p: float = QUALITY_ODDS[q] * luck
-		if r < p:
-			return q
-		r -= p
-	return 0
+## Hand over something found or earned; gear is rolled like any other piece, a
+## little better than plain work.
+func give(id: String, n := 1, luck := 20.0) -> void:
+	if not is_gear(id):
+		add_item(id, n, true)
+		return
+	for i in n:
+		var lv := Smith.difficulty(id) + luck
+		gain_gear(id, Smith.roll_quality(id, lv), lv)
+
+
+## A second piece of a kind is an item of its own; the rest of the game looks it
+## up like any other.
+func _name_piece(id: String) -> void:
+	if not GameData.items.has(id) and GameData.items.has(base_of(id)):
+		GameData.items[id] = (GameData.items[base_of(id)] as Dictionary).duplicate()
+
+
+## Forget the second pieces of the last game (new game, load).
+func _forget_pieces() -> void:
+	for id: String in GameData.items.keys():
+		if id.contains("#"):
+			GameData.items.erase(id)
+
+
+## Take a piece apart: 40% of what went into it, more from a fine one.
+func salvage_yield(id: String) -> Dictionary:
+	var out := {}
+	var r := GameData.recipe_for(id)
+	for k: String in r.get("needs", {}):
+		var n := int(float(r["needs"][k]) * (0.4 + 0.08 * quality(id)) * lerpf(0.5, 1.0, durability(id)))
+		if n > 0:
+			out[k] = n
+	return out
+
+
+func salvage(id: String) -> bool:
+	if not is_gear(id) or count(id) < 1 or worn(slot_of(id)) == id:
+		return false
+	var got := salvage_yield(id)
+	remove_item(id, 1)
+	made.erase(id)
+	for k: String in got:
+		add_item(k, got[k], true)
+	Events.say("Took apart %s: %s" % [GameData.item_name(id), ", ".join(got.keys().map(func(k: String) -> String: return "%d %s" % [got[k], GameData.item_name(k)])) if not got.is_empty() else "nothing worth keeping"])
+	practise(Smith.skill_of(id), Smith.lesson(id, craft_skill(Smith.skill_of(id))) * 0.2)
+	Sound.play("harvest_stone", null, 1.3, -6.0)
+	return true
+
+
+# ---------------------------------------------------------------- money
+
+var coins := 0                     # tallies
+var shops: Dictionary = {}         # shopkeeper id -> today's shelf and purse (scripts/npc/trade.gd)
+var lessons := 0                   # study cards bought
+
+
+func gain_coins(n: int, why := "") -> void:
+	if n <= 0:
+		return
+	coins += n
+	if why != "":
+		Events.say("+%d tallies%s" % [n, " " + why])
+	Events.inventory_changed.emit()
+
+
+func pay_coins(n: int) -> bool:
+	if coins < n:
+		return false
+	coins -= n
+	Events.inventory_changed.emit()
+	return true
+
+
+# ---------------------------------------------------------------- crafting skills
+
+## The skill itself, 0..100.
+func skill_level(k: String) -> int:
+	return Smith.level_at(float(craft_xp.get(k, 0.0)))
+
+
+## The skill with everything that helps it.
+func craft_skill(k: String) -> int:
+	return skill_level(k) + int(set_bonus("craft_skill"))
+
+
+func practise(k: String, xp_: float) -> void:
+	var was := skill_level(k)
+	craft_xp[k] = float(craft_xp.get(k, 0.0)) + xp_
+	var now := skill_level(k)
+	if now > was:
+		var t := Smith.title(now)
+		Events.say("%s %d%s" % [Smith.SKILLS[k][0], now, " - you are now %s %s" % ["an" if t[0] in ["A", "E"] else "a", t] if t != Smith.title(was) else ""])
+		if t != Smith.title(was):
+			Sound.play("chime")
 
 
 # ---------------------------------------------------------------- engrams
@@ -331,6 +520,8 @@ func engram_block(id: String) -> String:
 		return "Known"
 	if level < int(e.get("level", 1)):
 		return "Level %d" % int(e["level"])
+	if e.has("rep") and int(reputation.get(e["guild"], 0)) < int(e["rep"]):
+		return "%d reputation with %s" % [int(e["rep"]), GameData.guild_name(e["guild"])]
 	if bosses_beaten() < int(e.get("bosses", 0)):
 		return "Defeat a guardian"
 	for k: String in e.get("after", []):
@@ -344,6 +535,11 @@ func learn(id: String) -> bool:
 		return false
 	engram_points -= int(engram(id)["points"])
 	known[id] = true
+	var group := str(engram(id).get("group", ""))
+	if group != "":                           # a whole set of armor at once
+		for r: Dictionary in GameData.recipes:
+			if r.get("group", "") == group:
+				known[r["out"]] = true
 	if GameData.spells.has(id) and belt.size() < 8:
 		belt.append(id)
 	Events.say("Learned: %s" % engram(id).get("name", GameData.item_name(id)))
@@ -368,11 +564,17 @@ func _old_save_engrams() -> void:
 func _fresh_gear() -> void:
 	gear = {}
 	made = {}
+	craft_xp = {}
+	coins = 0
+	shops = {}
+	lessons = 0
+	_forget_pieces()
 	known = {}
 	engram_points = FIRST_POINTS
 	mastery = {}
 	enchants = {}
 	quick = ["", "", "", ""]
+	bar = ["", "", "", "", ""]
 	belt = GameData.spells.keys().filter(func(k: String) -> bool: return int(GameData.spells[k].get("points", 0)) == 0)
 
 
@@ -472,7 +674,7 @@ func spend_mana(cost: float) -> bool:
 func carry_weight() -> float:
 	var w := 0.0
 	for id in inventory:
-		w += float(GameData.items.get(id, {}).get("weight", 0.5)) * int(inventory[id])
+		w += (piece(id, "weight") if made.has(id) else float(GameData.items.get(id, {}).get("weight", 0.5))) * int(inventory[id])
 	return w
 
 
@@ -495,7 +697,7 @@ func add_item(id: String, n: int = 1, quiet: bool = false) -> void:
 	if not quiet:
 		Events.say("+%d %s" % [n, GameData.item_name(id)])
 	Events.inventory_changed.emit()
-	_progress_quests("collect", id, 0)
+	_progress_quests("collect", base_of(id), 0)
 
 
 func remove_item(id: String, n: int = 1) -> bool:
@@ -560,10 +762,13 @@ func craft(item_id: String) -> bool:
 		var extra := float(n) * (y - 1.0)
 		n += int(extra) + (1 if randf() < extra - int(extra) else 0)
 	if is_gear(item_id):
-		gain_gear(item_id, roll_quality(level - int(r.get("level", 1))))
+		var k := Smith.skill_of(item_id)
+		gain_gear(item_id, Smith.roll_quality(item_id, craft_skill(k)), craft_skill(k))
 	else:
 		add_item(item_id, n)
 	_progress_quests("craft", item_id, n)
+	var sk := Smith.skill_of(item_id)
+	practise(sk, Smith.lesson(item_id, skill_level(sk)))
 	Sound.play("ui_click")
 	gain_xp(10)
 	return true
@@ -705,12 +910,16 @@ func turn_in(key: String) -> bool:
 		return false
 	var rw: Dictionary = q.get("reward", {})
 	for it in rw.get("items", {}):
-		add_item(it, int(rw["items"][it]))
+		if is_gear(it):
+			give(it, int(rw["items"][it]))
+		else:
+			add_item(it, int(rw["items"][it]))
 	if rw.get("sigil", false):
 		var sigil_item := _sigil_item_for(a["guild"])
 		add_item(sigil_item, 1)
 		sigils[a["guild"]] = true
 	add_rep(a["guild"], int(rw.get("rep", 0)))
+	gain_coins(int(rw.get("coins", 10 + int(rw.get("xp", 0)) / 12)), "for your trouble")
 	gain_xp(int(rw.get("xp", 0)))
 	active_quests.erase(key)
 	done_quests[key] = true
@@ -802,7 +1011,7 @@ func save_game(slot: String = "") -> bool:
 		"inventory": inventory, "equipped": equipped,
 		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "candles": candles, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen, "people_met": people_met,
 		"side": side, "side_done": side_done, "side_track": side_track, "bandit_camps": bandit_camps, "waystones": waystones_known,
-		"gear": gear, "made": made, "known": known, "engram_points": engram_points, "belt": belt, "mastery": mastery, "enchants": enchants, "quick": quick,
+		"gear": gear, "made": made, "craft_xp": craft_xp, "bar": bar, "coins": coins, "shops": shops, "lessons": lessons, "known": known, "engram_points": engram_points, "belt": belt, "mastery": mastery, "enchants": enchants, "quick": quick,
 		"time_of_day": float(get_tree().current_scene.get("time_of_day")) if get_tree().current_scene and get_tree().current_scene.get("time_of_day") != null else 0.3,
 		"day_count": int(get_tree().current_scene.get("day_count")) if get_tree().current_scene and get_tree().current_scene.get("day_count") != null else 0, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
@@ -922,7 +1131,14 @@ func load_game(slot: String = "") -> Dictionary:
 	if d.has("engram_points"):
 		gear = (d["gear"] as Dictionary).duplicate()
 		for k: String in d["made"]:
-			made[k] = {"q": int(d["made"][k]["q"]), "dur": float(d["made"][k]["dur"])}
+			made[k] = (d["made"][k] as Dictionary).duplicate(true)
+			made[k]["q"] = int(made[k]["q"])
+			_name_piece(k)
+		craft_xp = (d.get("craft_xp", {}) as Dictionary).duplicate()
+		bar = (d.get("bar", bar) as Array).duplicate()
+		coins = int(d.get("coins", 0))
+		shops = (d.get("shops", {}) as Dictionary).duplicate(true)
+		lessons = int(d.get("lessons", 0))
 		known = (d["known"] as Dictionary).duplicate()
 		engram_points = int(d["engram_points"])
 		belt = (d["belt"] as Array).filter(func(k: Variant) -> bool: return GameData.spells.has(k))

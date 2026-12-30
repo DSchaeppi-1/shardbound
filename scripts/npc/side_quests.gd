@@ -130,9 +130,13 @@ func _advance(id: String) -> void:
 	if GameState.side_track == id:
 		GameState.side_track = "" if GameState.side.is_empty() else str(GameState.side.keys()[-1])
 	for it: String in rw["items"]:
-		GameState.add_item(it, int(rw["items"][it]))
+		if GameState.is_gear(it):
+			GameState.give(it, int(rw["items"][it]))
+		else:
+			GameState.add_item(it, int(rw["items"][it]))
 	GameState.add_rep(quests[id]["guild"], int(rw["rep"]))
 	GameState.gain_xp(int(rw["xp"]))
+	GameState.gain_coins(int(rw.get("coins", 15 + int(rw["xp"]) / 12)), "for your trouble")
 	Events.say("Side quest complete: " + str(quests[id]["title"]))
 
 

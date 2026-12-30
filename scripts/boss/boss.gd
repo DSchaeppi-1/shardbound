@@ -263,7 +263,7 @@ func _tick_strikes(dt: float) -> void:
 			s["duration"] = float(s["duration"]) - dt
 			for v in _victims():
 				if _inside(s, v.global_position):
-					v.take_damage(stat("damage") * float(s["dmg"]) * 0.25 * dt, 0.0, self)
+					v.take_damage(stat("damage") * float(s["dmg"]) * 0.25 * dt * (1.0 - GameState.set_bonus("poison_resist") if not v is Creature else 1.0), 0.0, self)
 					if v.has_method("apply_status"):
 						v.apply_status(float(s.get("slow", 0.0)))
 			if float(s["duration"]) <= 0.0:
