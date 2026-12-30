@@ -2888,7 +2888,23 @@ func run(m: Node) -> void:
 	await _m23_orders(p)
 	_m15_bridges()
 	await _books_and_areas(p)
+	await _wedged(p)
 	await _finish()
+
+
+## Playtest: once counted as pinned, the player must still fall after walking free.
+func _wedged(p: Node3D) -> void:
+	var back: Vector3 = p.global_position
+	p.global_position = back + Vector3.UP * 60.0
+	p.velocity = Vector3.ZERO
+	p._wedged_t = 1.0                       # as if it had just been pinned up here
+	Input.action_press("move_forward")
+	await frames(60)
+	Input.action_release("move_forward")
+	check(p.global_position.y < back.y + 58.0, "walking free after being pinned: the player falls again (dropped %.1f m)" % (back.y + 60.0 - p.global_position.y))
+	p.velocity = Vector3.ZERO
+	p.global_position = back
+	await frames(5)
 
 
 ## The last part (also run alone with --gear), then the verdict.

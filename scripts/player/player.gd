@@ -358,12 +358,12 @@ func _physics_process(dt: float) -> void:
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), dt * 12.0)
 	var fall_speed := -velocity.y
 	var was_floor := is_on_floor()
-	var from_y := global_position.y
+	var from := global_position
 	move_and_slide()
 	# Pinned between two steep things (a tree against a bank) with nothing flat
 	# underfoot: falling on paper, going nowhere. After a moment it counts as
-	# standing, so a jump gets out.
-	if not is_on_floor() and not magic.flying and velocity.y <= 0.0 and absf(global_position.y - from_y) < 0.005:
+	# standing, so a jump gets out. Sliding free ends it, and gravity returns.
+	if not is_on_floor() and not magic.flying and velocity.y <= 0.0 and absf(global_position.y - from.y) < 0.005 and global_position.distance_to(from) < dt:
 		_wedged_t += dt
 	else:
 		_wedged_t = 0.0
