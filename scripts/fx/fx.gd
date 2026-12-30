@@ -4,6 +4,7 @@ extends Node
 ## otherwise falls back to a one-shot GPUParticles3D burst so the game always runs.
 
 const EFFECT_DIR := "res://assets/fx/"
+const VFX := preload("res://scripts/fx/vfx.gd")
 
 var _effekseer := false
 var _cache: Dictionary = {}
@@ -42,7 +43,7 @@ func play(fx_name: String, where: Vector3, scale: float = 1.0) -> void:
 	_fallback(fx_name, where, scale)
 	_flash(fx_name, where, scale)
 	if fx_name.contains("nova") or fx_name in ["meteor", "boss_slam"]:
-		_ring(fx_name, where, scale)
+		VFX.ring(where, _color(fx_name), 4.0 * scale, 0.55)
 		add_shake(0.25 * scale)
 
 
@@ -171,36 +172,7 @@ func projectile(fx_name: String, from: Vector3, to: Vector3, speed: float = 70.0
 	l.light_energy = 3.0
 	l.omni_range = 6.0
 	root.add_child(l)
-	var trail := GPUParticles3D.new()
-	trail.amount = 90
-	trail.lifetime = 0.5
-	trail.local_coords = false
-	var pm := ParticleProcessMaterial.new()
-	pm.spread = 25.0
-	pm.initial_velocity_min = 0.1
-	pm.initial_velocity_max = 0.8
-	pm.gravity = Vector3(0, 0.4, 0)
-	pm.scale_min = 0.5
-	pm.scale_max = 1.1
-	var sc := Curve.new()
-	sc.add_point(Vector2(0, 1.0))
-	sc.add_point(Vector2(1, 0.1))
-	var sct := CurveTexture.new()
-	sct.curve = sc
-	pm.scale_curve = sct
-	var ramp := Gradient.new()
-	ramp.set_color(0, Color(1, 1, 1, 1))
-	ramp.set_color(1, Color(col.r, col.g, col.b, 0.0))
-	ramp.add_point(0.25, Color(col.r * 1.4, col.g * 1.4, col.b * 1.4, 0.8))
-	var rt := GradientTexture1D.new()
-	rt.gradient = ramp
-	pm.color_ramp = rt
-	trail.process_material = pm
-	var tq := QuadMesh.new()
-	tq.size = Vector2(0.6, 0.6)
-	tq.material = _glow_mat(Color.WHITE, true)
-	trail.draw_pass_1 = tq
-	root.add_child(trail)
+	var trail := VFX.trail(root, col, 0.55, 50)
 	get_tree().current_scene.add_child(root)
 	root.global_position = from
 	var t := maxf(0.05, from.distance_to(to) / speed)
@@ -212,7 +184,8 @@ func projectile(fx_name: String, from: Vector3, to: Vector3, speed: float = 70.0
 		core.visible = false
 		halo.visible = false
 		trail.emitting = false
-		l.visible = false)
+		l.visible = false
+		VFX.burst(to, col, 1.4))
 	tw.tween_interval(0.6)
 	tw.tween_callback(root.queue_free)
 
@@ -247,71 +220,12 @@ func cast_circle(at: Vector3, facing: Vector3, col: Color, scale: float = 1.0) -
 	if tree == null or tree.current_scene == null:
 		return
 	circles_spawned += 1
-	var ring := MeshInstance3D.new()
-	var tm := TorusMesh.new()
-	tm.inner_radius = 0.42 * scale
-	tm.outer_radius = 0.5 * scale
-	tm.rings = 40
-	tm.ring_segments = 6
-	ring.mesh = tm
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	m.albedo_color = Color(col.r * 2.0, col.g * 2.0, col.b * 2.0, 1.0)
-	ring.material_override = m
-	var inner := MeshInstance3D.new()
-	var im := TorusMesh.new()
-	im.inner_radius = 0.22 * scale
-	im.outer_radius = 0.26 * scale
-	im.rings = 24
-	im.ring_segments = 4
-	inner.mesh = im
-	inner.material_override = m
-	ring.add_child(inner)
-	tree.current_scene.add_child(ring)
-	ring.global_position = at
-	if facing.length() > 0.01:
-		ring.look_at(at + facing, Vector3.UP)
-		ring.rotate_object_local(Vector3.RIGHT, PI / 2)
-	ring.scale = Vector3.ONE * 0.3
-	var tw := ring.create_tween().set_parallel(true)
-	tw.tween_property(ring, "scale", Vector3.ONE * 1.2, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(ring, "rotation:y", ring.rotation.y + 2.0, 0.6)
-	tw.tween_property(m, "albedo_color:a", 0.0, 0.6).set_delay(0.15)
-	tw.chain().tween_callback(ring.queue_free)
+	VFX.glyph(at, facing, col, scale)
 
 
 func _fallback(fx_name: String, where: Vector3, scale: float) -> void:
-	var p := GPUParticles3D.new()
-	p.one_shot = true
-	p.amount = int(24 * clampf(scale, 0.5, 4.0))
-	p.lifetime = 0.6
-	p.explosiveness = 0.95
-	var m := ParticleProcessMaterial.new()
-	m.direction = Vector3.UP
-	m.spread = 180.0
-	m.initial_velocity_min = 2.0 * scale
-	m.initial_velocity_max = 6.0 * scale
-	m.gravity = Vector3(0, -6, 0)
-	m.scale_min = 0.5
-	m.scale_max = 1.2
-	m.color = FALLBACK_COLORS.get(fx_name, Color.WHITE)
-	p.process_material = m
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.08 * scale
-	mesh.height = 0.16 * scale
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.vertex_color_use_as_albedo = true
-	mat.emission_enabled = true
-	mat.emission = m.color
-	mesh.material = mat
-	p.draw_pass_1 = mesh
-	get_tree().current_scene.add_child(p)
-	p.global_position = where
-	p.emitting = true
-	get_tree().create_timer(p.lifetime + 0.5).timeout.connect(p.queue_free)
+	var c: Color = FALLBACK_COLORS.get(fx_name, Color.WHITE)
+	VFX.spray(where, c, int(18 * clampf(scale, 0.5, 4.0)), 3.0 + 2.5 * scale, 0.3 * clampf(scale, 0.6, 2.0), 0.7)
 
 
 # ------------------------------------------------------------------ combat feel
@@ -699,26 +613,7 @@ func spell_ring(where: Vector3, col: Color, radius: float, time: float = 0.5) ->
 	if tree == null or tree.current_scene == null:
 		return
 	spell_fx += 1
-	var mi := MeshInstance3D.new()
-	var tm := TorusMesh.new()
-	tm.inner_radius = 0.9
-	tm.outer_radius = 1.0
-	tm.rings = 32
-	mi.mesh = tm
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.albedo_color = Color(col.r * 2.0, col.g * 2.0, col.b * 2.0, 1.0)
-	mi.material_override = m
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	tree.current_scene.add_child(mi)
-	mi.global_position = where + Vector3.UP * 0.15
-	mi.scale = Vector3(0.3, 0.2, 0.3)
-	var tw := mi.create_tween().set_parallel(true)
-	tw.tween_property(mi, "scale", Vector3(radius, 0.2, radius), time).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	tw.tween_property(m, "albedo_color:a", 0.0, time).set_ease(Tween.EASE_IN)
-	tw.chain().tween_callback(mi.queue_free)
+	VFX.ring(where, col, radius, time)
 
 
 ## Short-lived column of light (Plumbfall, Third Strike): drops in, fades.
@@ -727,17 +622,7 @@ func spell_beam(where: Vector3, col: Color, height: float = 22.0, time: float = 
 	if tree == null or tree.current_scene == null:
 		return
 	spell_fx += 1
-	var host := Node3D.new()
-	tree.current_scene.add_child(host)
-	host.global_position = where
-	var pil := loot_pillar(host, "common", height)
-	var mi: MeshInstance3D = pil.get_child(0)
-	(mi.material_override as ShaderMaterial).set_shader_parameter("tint", col)
-	pil.scale = Vector3(2.2, 1.0, 2.2)
-	var tw := host.create_tween()
-	tw.tween_method(func(v: float) -> void: (mi.material_override as ShaderMaterial).set_shader_parameter("strength", v), 2.5, 0.0, time)
-	tw.tween_callback(host.queue_free)
-	_flash("light_nova", where, 1.5)
+	VFX.column(where, col, height, time)
 
 
 ## A fading shell around a node (wards, heals, buffs) in the spell's colour.
@@ -745,25 +630,9 @@ func spell_aura(target: Node3D, col: Color, time: float = 1.2, radius: float = 1
 	if target == null or not is_instance_valid(target):
 		return
 	spell_fx += 1
-	var mi := MeshInstance3D.new()
-	var sm := SphereMesh.new()
-	sm.radius = radius
-	sm.height = radius * 2.2
-	mi.mesh = sm
-	var m := StandardMaterial3D.new()
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.cull_mode = BaseMaterial3D.CULL_FRONT          # inside-out: a soft rim around the walker
-	m.albedo_color = Color(col.r, col.g, col.b, 0.5)
-	mi.material_override = m
-	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mi.position = Vector3.UP * 1.0
-	target.add_child(mi)
-	var tw := mi.create_tween()
-	tw.tween_property(mi, "scale", Vector3.ONE * 1.15, time * 0.3)
-	tw.tween_property(m, "albedo_color:a", 0.0, time * 0.7)
-	tw.tween_callback(mi.queue_free)
+	VFX.shell(target, col, radius, time)
+
+
 var pillars_made := 0
 
 

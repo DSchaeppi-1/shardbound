@@ -137,23 +137,32 @@ func _show_gear() -> void:
 ## An enchanted weapon shines in the color of the spell on it.
 func _edge_glow() -> void:
 	shine(body, str(GameState.enchants.get("weapon", {}).get("id", "")))
+	ward_shine(body, str(GameState.enchants.get("armor", {}).get("id", "")))
 
 
 ## The spell's color over whatever a body holds ("" = none); co-op partners too.
 static func shine(on: Node3D, id: String) -> void:
-	var over: StandardMaterial3D = null
-	if id != "":
-		over = StandardMaterial3D.new()
-		over.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		over.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		over.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		over.albedo_color = Color(Color.html(str(GameData.magic_schools[GameData.spells[id]["school"]]["color"])), 0.55)
-		over.grow = true
-		over.grow_amount = 0.012
+	const VFX := preload("res://scripts/fx/vfx.gd")
+	var school := str(GameData.spells.get(id, {}).get("school", "")) if id != "" else ""
+	var over: Material = VFX.enchant_material(school, 0.012, 5.0, true) if school != "" else null
 	if on and on.get("grip"):
-		for m in on.grip.find_children("*", "MeshInstance3D", true, false):
+		var grip: Node3D = on.grip
+		for m in grip.find_children("*", "MeshInstance3D", true, false):
 			if not m.is_queued_for_deletion():
 				(m as MeshInstance3D).material_overlay = over
+		for old in grip.find_children("EnchantMotes*", "", true, false):
+			old.free()
+		if school != "" and grip.get_child_count() > 0:
+			VFX.enchant_motes(grip, school)
+
+
+## A warding enchantment on the body (Ironbark): the walker's own skin carries it.
+static func ward_shine(on: Node3D, id: String) -> void:
+	const VFX := preload("res://scripts/fx/vfx.gd")
+	var school := str(GameData.spells.get(id, {}).get("school", "")) if id != "" else ""
+	var mesh_node = on.get("mesh_node") if on else null
+	if mesh_node is MeshInstance3D:
+		(mesh_node as MeshInstance3D).material_overlay = VFX.enchant_material(school, 0.02) if school != "" else null
 
 
 func _unhandled_input(event: InputEvent) -> void:

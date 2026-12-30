@@ -2,6 +2,7 @@ extends RefCounted
 ## Shapes the walker's own spells are made of: lightning, orbs, ice, stone, water.
 
 const AFX := preload("res://scripts/fx/ability_fx.gd")
+const VFX := preload("res://scripts/fx/vfx.gd")
 
 
 static func scene() -> Node:
@@ -91,36 +92,44 @@ static func lightning(from: Vector3, to: Vector3, col: Color, width := 0.09) -> 
 		var k := float(i) / n
 		var j := sin(k * PI) * 0.55 + 0.05
 		pts.append(from.lerp(to, k) + side * randf_range(-j, j) + up * randf_range(-j, j))
-	_ribbon(st, pts, side, up, width)
+	_ribbon(st, pts, side, up, width * 2.6)       # wide ribbons: the streak shader keeps a thin hot core
 	for f in n / 4:
 		var i := randi() % n
 		var b: Array[Vector3] = [pts[i]]
 		for s in 3:
 			b.append(b[-1] + (to - from) / n * 0.7 + side * randf_range(-0.7, 0.7) + up * randf_range(-0.7, 0.7))
-		_ribbon(st, b, side, up, width * 0.45)
+		_ribbon(st, b, side, up, width * 1.2)
 	var mi := MeshInstance3D.new()
 	mi.mesh = st.commit()
-	var m := glow(col.lightened(0.45), 1.0, 2.6)
-	mi.material_override = m
+	mi.material_override = VFX.streak_material()
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	scene().add_child(mi)
+	mi.set_instance_shader_parameter("tint", col.lightened(0.35))
+	mi.set_instance_shader_parameter("energy", 3.2)
+	mi.set_instance_shader_parameter("seed", randf() * 10.0)
+	# Strike, flicker, strike again, then burn out through the noise.
 	var tw := mi.create_tween()
-	tw.tween_property(m, "albedo_color:a", 0.35, 0.06)
-	tw.tween_property(m, "albedo_color:a", 1.0, 0.04)
-	tw.tween_property(m, "albedo_color:a", 0.0, 0.2)
+	var lf := func(v: float) -> void: mi.set_instance_shader_parameter("life", v)
+	tw.tween_method(lf, 0.0, 0.55, 0.05)
+	tw.tween_method(lf, 0.55, 0.05, 0.04)
+	tw.tween_method(lf, 0.05, 1.05, 0.22)
 	tw.tween_callback(mi.queue_free)
-	var l := light(mi, col, 14.0, 5.0)
-	l.position = to
-	l.create_tween().tween_property(l, "light_energy", 0.0, 0.25)
+	VFX.pulse_light(to, col, 6.0, 14.0, 0.28)
+	VFX.spray(to, col.lightened(0.4), 14, 6.0, 0.18, 0.35, true, -4.0)
 	FX.sparks(to, (from - to).normalized(), 1.2)
 
 
 static func _ribbon(st: SurfaceTool, pts: Array[Vector3], a: Vector3, b: Vector3, w: float) -> void:
 	for i in pts.size() - 1:
 		var t := w * (1.0 - 0.5 * float(i) / pts.size())
+		var u0 := float(i) / pts.size()
+		var u1 := float(i + 1) / pts.size()
 		for ax: Vector3 in [a * t, b * t]:
-			for v: Vector3 in [pts[i] - ax, pts[i] + ax, pts[i + 1] + ax, pts[i] - ax, pts[i + 1] + ax, pts[i + 1] - ax]:
-				st.add_vertex(v)
+			var vs := [pts[i] - ax, pts[i] + ax, pts[i + 1] + ax, pts[i] - ax, pts[i + 1] + ax, pts[i + 1] - ax]
+			var uv := [Vector2(u0, 0), Vector2(u0, 1), Vector2(u1, 1), Vector2(u0, 0), Vector2(u1, 1), Vector2(u1, 0)]
+			for k in 6:
+				st.set_uv(uv[k])
+				st.add_vertex(vs[k])
 
 
 ## A glowing ball that flies there and then does something.
@@ -144,6 +153,7 @@ static func orb(from: Vector3, to: Vector3, col: Color, r: float, speed: float, 
 				var b := BoxMesh.new()
 				b.size = Vector3.ONE * r * randf_range(0.9, 1.5)
 				part(o, b, rock, Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1)) * r * 0.55, Vector3(randf() * TAU, randf() * TAU, randf() * TAU))
+	VFX.trail(o, col, 0.35 + r * 0.6, int(clampf(30.0 + r * 20.0, 30, 80)))
 	var t := maxf(from.distance_to(to) / speed, 0.05)
 	halo.create_tween().set_loops(int(t / 0.24) + 1).tween_property(halo, "scale", Vector3.ONE * 1.25, 0.12).from(Vector3.ONE * 0.9)
 	var tw := o.create_tween()
@@ -156,17 +166,9 @@ static func orb(from: Vector3, to: Vector3, col: Color, r: float, speed: float, 
 
 ## A blast: flash ball, ring, sparks, scorched ground.
 static func blast(at: Vector3, col: Color, r: float) -> void:
-	var b := part(scene(), ball(1.0), glow(col, 0.6, 1.2))
-	b.global_position = at
-	b.scale = Vector3.ONE * 0.2
-	var tw := b.create_tween()
-	tw.tween_property(b, "scale", Vector3.ONE * r * 0.8, 0.22).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-	tw.parallel().tween_property(b.material_override, "albedo_color:a", 0.0, 0.34)
-	tw.tween_callback(b.queue_free)
-	FX.spell_ring(Vector3(at.x, GameData.height(at.x, at.z) + 0.15, at.z), col, r, 0.5)
-	for i in 3:
-		FX.sparks(at, Vector3(randf_range(-1, 1), 1, randf_range(-1, 1)).normalized(), 1.0 + r * 0.15)
-	FX.puff(at, Color(0.25, 0.22, 0.2, 0.7), r * 0.35)
+	FX.spell_fx += 1
+	VFX.burst(at, col, r)
+	FX.sparks(at, Vector3.UP, 0.8 + r * 0.1)
 	FX.scorch(Vector3(at.x, GameData.height(at.x, at.z), at.z), col, r * 0.6)
 	FX.add_shake(clampf(r * 0.05, 0.1, 0.8))
 

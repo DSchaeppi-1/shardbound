@@ -573,6 +573,65 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("front.png"))
 		print("saved front")
 		main.weather.force("clear")
+	# M27 VFX library: each effect alone, caught partway through its life.
+	if only.contains("vfx_"):
+		var VF = load("res://scripts/fx/vfx.gd")
+		var MF = load("res://scripts/magic/magic_fx.gd")
+		var vc: Vector3 = _dry(Vector3(-6, 0, 118))
+		vc.y = GameData.height(vc.x, vc.z) + 1.0
+		main.streamer.ensure_loaded(vc)
+		p.global_position = vc
+		p._yaw = 0.25
+		p._pitch = -0.1
+		p.spring.spring_length = 5.0
+		main.time_of_day = 0.36
+		for i in 20:
+			await get_tree().process_frame
+		var tgt: Vector3 = vc + Vector3(-2.5, 0, -7)
+		tgt.y = GameData.height(tgt.x, tgt.z) + 1.0
+		var shots := {"vfx_burst": func(): VF.burst(tgt, Color(1.0, 0.45, 0.12), 3.0),
+			"vfx_ring": func(): VF.ring(tgt, Color(0.4, 0.75, 1.0), 6.0, 0.8),
+			"vfx_column": func(): VF.column(tgt, Color(0.61, 0.77, 1.0), 22.0, 0.8),
+			"vfx_shell": func(): VF.shell(p, Color(0.55, 1.0, 0.6), 1.1, 2.0),
+			"vfx_glyph": func(): VF.glyph(vc + Vector3(0, 1.4, -1.5), Vector3(0, 0, -1), Color(0.75, 0.5, 1.0), 1.4),
+			"vfx_lightning": func(): MF.lightning(vc + Vector3(0, 1.6, -1), tgt, Color(0.7, 0.85, 1.0))}
+		for nm: String in shots:
+			if not only.split(",").has(nm):
+				continue
+			Engine.time_scale = 1.0
+			for i in 30:
+				await get_tree().process_frame
+			Engine.time_scale = 0.08
+			shots[nm].call()
+			var waited := 0.0
+			while waited < (0.04 if nm == "vfx_lightning" else 0.16):
+				await get_tree().process_frame
+				waited += get_process_delta_time()
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join(nm + ".png"))
+			print("saved ", nm)
+		Engine.time_scale = 1.0
+	# M27 enchantments: the weapon (and the body for Ironbark) up close, one school per shot.
+	if only.contains("vfx_enchant"):
+		var ec: Vector3 = _dry(Vector3(-6, 0, 118))
+		ec.y = GameData.height(ec.x, ec.z) + 1.0
+		main.streamer.ensure_loaded(ec)
+		p.global_position = ec
+		GameState.add_item("iron_sword", 1, true)
+		GameState.equipped = "iron_sword"
+		p._yaw = 0.0
+		p._pitch = -0.05
+		p.spring.spring_length = 2.4
+		main.time_of_day = 0.7
+		for eid in ["burning_edge", "rimed_edge", "storm_edge", "leeching_edge", "ironbark"]:
+			GameState.enchants = {("armor" if eid == "ironbark" else "weapon"): {"id": eid, "t": 999.0}}
+			p._show_gear()
+			for i in 40:
+				p.model.rotation.y = PI * 0.15
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("vfx_enchant_%s.png" % eid))
+			print("saved vfx_enchant_", eid)
+		GameState.enchants = {}
+		p._show_gear()
 	# M19 guild spells: Plumbfall's beam, Low Note's ring and Stay of Harm's aura.
 	if only.split(",").has("spells"):
 		var sc0: Vector3 = Vector3(-6, 0, 118)
