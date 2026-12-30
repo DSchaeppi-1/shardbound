@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_001",
+ "sha": "2add35de0737",
  "items": [
   {
    "id": "aethersteel_mace",
    "name": "Aethersteel Mace",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, flanged mace made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 4178862080
+   "tier": "aethersteel",
+   "prompt": "flanged mace, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 4178862080,
+   "sha": "f52d647b038c"
   },
   {
    "id": "aethersteel_shield",
    "name": "Aethersteel Shield",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, round shield, front face visible made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1613905039
+   "tier": "aethersteel",
+   "prompt": "round shield, front face visible, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 1613905039,
+   "sha": "a5c986aaca02"
   },
   {
    "id": "aethersteel_spear",
    "name": "Aethersteel Spear",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, long hunting spear made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1966657331
+   "tier": "aethersteel",
+   "prompt": "long hunting spear, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 1966657331,
+   "sha": "d94ddcd6bcc5"
   },
   {
    "id": "aethersteel_staff",
    "name": "Aethersteel Rift Staff",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, spellcaster staff topped with a focus crystal made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3646301208
+   "tier": "aethersteel",
+   "prompt": "spellcaster staff topped with a focus crystal, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 3646301208,
+   "sha": "2ac085a0c648"
   },
   {
    "id": "elemental_axe",
    "name": "Elemental War Axe",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, one-handed bearded war axe made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2712766064
+   "tier": "elemental",
+   "prompt": "one-handed bearded war axe, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 2712766064,
+   "sha": "918785818a99"
   },
   {
    "id": "elemental_bow",
    "name": "Elemental Bow",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, recurve bow, unstrung arrow not included made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1071664698
+   "tier": "elemental",
+   "prompt": "recurve bow, unstrung arrow not included, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 1071664698,
+   "sha": "0020ec7d6732"
   }
  ]
 }

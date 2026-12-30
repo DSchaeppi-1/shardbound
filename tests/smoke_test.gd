@@ -2592,6 +2592,10 @@ func run(m: Node) -> void:
 			if not dp_cfg["props"].has(dk):
 				dp_parts_ok = false
 	check(main.streamer.props_placed > 0 and dp_cfg["guilds"].size() == 10 and dp_parts_ok, "district props scatter on open ground (%d placed so far), every guild has its own kinds" % main.streamer.props_placed)
+	var dp_old := ["candle_rack", "bell_frame", "striped_tent", "brazier", "banner_post", "leaf_shrine", "war_drum"]
+	var dp_posts: int = (dp_cfg["props"]["ribbon_arch"]["parts"] as Array).filter(func(q): return q["mesh"] == "box" and float(q["size"][1]) > 2.0).size()
+	var dp_prongs: int = (dp_cfg["props"]["lightning_rod"]["parts"] as Array).filter(func(q): return q.has("glow")).size()
+	check(dp_old.all(func(k): return not dp_cfg["props"].has(k)) and dp_posts == 1 and dp_prongs == 2, "district props follow the briefs: cord racks and sealed cells, felt tents and wind-harps, vote posts, a two-pronged rod, bell arches, thorn ribs; the Veilmind arch stands on one post")
 	# Leaf-card tree crowns (original leaf texture from tools/make_leaf_card.py)
 	var lc_mesh: Mesh = main.streamer._meshes.get("palm_cards")
 	var lc_mat = main.streamer._mats.get("jungle_cards")

@@ -143,7 +143,7 @@ class Ctx:
             raise SystemExit("--store must be hf:<repo> or local:<dir>")
         cdir = Path(args.chunks)
         index = json.loads((cdir / "index.json").read_text())
-        names = [c["chunk"] for c in index["chunks"]]
+        names = [c["chunk"] for c in index["probes" if args.probe else "chunks"]]
         if args.only:
             names = [n for n in names if n in args.only.split(",")]
         if args.limit:
@@ -153,21 +153,32 @@ class Ctx:
     def ids(self, chunk) -> list:
         return [it["id"] for it in chunk["items"]]
 
+    def _ok(self, m, chunk) -> bool:
+        return (bool(m) and m.get("items") == self.ids(chunk) and m.get("candidates", 0) >= self.args.candidates
+                and m.get("sha") == chunk.get("sha"))
+
     def done(self, chunk, stage: str) -> bool:
+        """Finished with the CURRENT prompts (a changed prompt fingerprint means redo)."""
         local = self.work / "chunks" / chunk["chunk"] / stage / "DONE.json"
-        m = json.loads(local.read_text()) if local.exists() else self.store.marker(chunk["chunk"], stage)
-        return bool(m) and m.get("items") == self.ids(chunk) and m.get("candidates", 0) >= self.args.candidates
+        if local.exists() and self._ok(json.loads(local.read_text()), chunk):
+            return True
+        return self._ok(self.store.marker(chunk["chunk"], stage), chunk)
 
     def stage_dir(self, chunk, stage: str) -> Path:
+        """Output folder; wiped first if it holds results made from older prompts."""
         d = self.work / "chunks" / chunk["chunk"] / stage
+        tag = d / "SHA"
+        if d.exists() and (not tag.exists() or tag.read_text().strip() != chunk.get("sha", "")):
+            shutil.rmtree(d)
         d.mkdir(parents=True, exist_ok=True)
+        tag.write_text(chunk.get("sha", ""))
         return d
 
     def flag(self, name: str) -> Path:
         return self.work / "state" / name
 
     def finish(self, chunk, stage: str, started: float, extra: dict | None = None) -> None:
-        marker = {"chunk": chunk["chunk"], "stage": stage, "items": self.ids(chunk),
+        marker = {"chunk": chunk["chunk"], "stage": stage, "items": self.ids(chunk), "sha": chunk.get("sha"),
                   "candidates": self.args.candidates, "seconds": round(time.time() - started, 1),
                   "finished": time.strftime("%Y-%m-%d %H:%M:%S")}
         marker.update(extra or {})
@@ -196,7 +207,10 @@ def stage_embed(ctx: Ctx) -> None:
     import numpy as np
     emb = ctx.work / "emb"
     emb.mkdir(exist_ok=True)
-    todo = [c for c in ctx.chunks if not (emb / (c["chunk"] + ".npz")).exists() and not ctx.done(c, "img")]
+    def fresh(c):
+        f = emb / (c["chunk"] + ".npz")
+        return f.exists() and str(np.load(f)["sha"]) == c.get("sha", "")
+    todo = [c for c in ctx.chunks if not fresh(c) and not ctx.done(c, "img")]
     log("embed", "%d chunks need prompt embeddings" % len(todo))
     if todo and not ctx.args.fake:
         import torch
@@ -229,7 +243,7 @@ def stage_embed(ctx: Ctx) -> None:
                                              max_sequence_length=ctx.args.max_seq)
             pe, pp = pe.float().cpu().numpy(), pp.float().cpu().numpy()
         tmp = emb / (c["chunk"] + ".tmp.npz")
-        np.savez(tmp, items=np.array(ctx.ids(c)), pe=pe, pp=pp)
+        np.savez(tmp, items=np.array(ctx.ids(c)), sha=np.array(c.get("sha", "")), pe=pe, pp=pp)
         tmp.rename(emb / (c["chunk"] + ".npz"))
         log("embed", "%s embedded in %.0fs" % (c["chunk"], time.time() - t0))
     if todo and not ctx.args.fake:
@@ -290,13 +304,17 @@ def stage_img(ctx: Ctx) -> None:
             log("img", "%s already done" % c["chunk"])
             continue
         f = emb / (c["chunk"] + ".npz")
-        if not wait_for(f.exists, ctx.flag("embed.finished").exists, "%s embeddings" % c["chunk"], "img"):
-            log("img", "%s has no embeddings, skipping" % c["chunk"])
+
+        def fresh() -> bool:   # exists AND made from the current prompts
+            try:
+                z = np.load(f)
+                return list(z["items"]) == ctx.ids(c) and str(z["sha"]) == c.get("sha", "")
+            except Exception:
+                return False
+        if not wait_for(fresh, ctx.flag("embed.finished").exists, "%s embeddings" % c["chunk"], "img", poll=5.0):
+            log("img", "%s has no up-to-date embeddings, skipping" % c["chunk"])
             continue
         e = dict(np.load(f))
-        if list(e["items"]) != ctx.ids(c):
-            log("img", "%s embeddings are stale, skipping (rerun embed)" % c["chunk"])
-            continue
         if pipe is None and not ctx.args.fake:
             pipe = load_flux(ctx)
         t0 = time.time()
@@ -378,9 +396,9 @@ def stage_mesh(ctx: Ctx) -> None:
             log("mesh", "%s has no images, skipping" % c["chunk"])
             continue
         src = ctx.work / "chunks" / c["chunk"] / "img"
-        if not all((src / ("%s_c%d.png" % (it["id"], k))).exists()
-                   for it in c["items"] for k in range(ctx.args.candidates)):
-            ctx.store.fetch(c["chunk"], "img")
+        local_img = src / "DONE.json"
+        if not (local_img.exists() and ctx._ok(json.loads(local_img.read_text()), c)):
+            ctx.store.fetch(c["chunk"], "img")      # images from an earlier session
         if maker is None:
             maker = MeshMaker(ctx)
         t0 = time.time()
@@ -396,8 +414,8 @@ def stage_mesh(ctx: Ctx) -> None:
                 try:
                     if not (glb.exists() and prev.exists()):
                         v, f, color_fn = maker.make(concept, it["kind"])
-                        v, f = bake.decimate(v, f, FACES.get(it["kind"], 7000))
-                        verts, idx, uv, tex = bake.bake(v, f, color_fn, tex=ctx.args.tex)
+                        v, f = bake.decimate(v, f, int(it.get("faces") or FACES.get(it["kind"], 7000)))
+                        verts, idx, uv, tex = bake.bake(v, f, color_fn, tex=ctx.args.tex or int(it.get("tex") or 1024))
                         bake.export_glb(str(glb), verts, idx, uv, tex, name=it["id"])
                         bake.preview(v, f, np.clip(color_fn(v.astype(np.float32)), 0, 1)).save(prev)
                     ims += [concept, Image.open(prev)]
@@ -408,7 +426,7 @@ def stage_mesh(ctx: Ctx) -> None:
                     ims += [concept, None]
             rows.append(("%s\n%s\n(%s)" % (it["name"], it["id"], it["kind"]), ims))
         bake.contact_sheet(rows).save(out / "contact_sheet.png")
-        ctx.finish(c, "mesh", t0, {"failed": failed, "faces": FACES, "tex": ctx.args.tex})
+        ctx.finish(c, "mesh", t0, {"failed": failed})
         log("mesh", "%s saved (%.0fs%s)" % (c["chunk"], time.time() - t0, ", failed: %s" % failed if failed else ""))
 
 
@@ -427,9 +445,10 @@ def main() -> int:
     ap.add_argument("--max-seq", type=int, default=256)
     ap.add_argument("--te", default="auto", choices=["auto", "bf16", "fp16", "fp32cpu"], help="text encoder precision")
     ap.add_argument("--mc-res", type=int, default=256, help="TripoSR marching-cubes resolution")
-    ap.add_argument("--tex", type=int, default=1024, help="baked texture size")
+    ap.add_argument("--tex", type=int, default=0, help="force one baked texture size (default: per item, 512-1024 by tier)")
     ap.add_argument("--limit", type=int, default=0, help="only the first N chunks (0 = all)")
     ap.add_argument("--only", default="", help="comma list of chunk ids")
+    ap.add_argument("--probe", action="store_true", help="run the style probe chunks instead of the roster")
     ap.add_argument("--fake", action="store_true", help="CPU stand-ins for every model (plumbing test)")
     args = ap.parse_args()
     ctx = Ctx(args)
