@@ -113,4 +113,5 @@ func interact(_player: Node) -> void:
 		if envoy:
 			hud.open_npc(envoy)
 			return
-		hud.open_person(self, town.next_line(self))
+		var heard := GameState.tell(str(info.get("id", name)))
+		hud.open_person(self, {"text": heard, "left": 0} if heard != "" else town.next_line(self))

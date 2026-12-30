@@ -1160,7 +1160,7 @@ func _fill_quests() -> void:
 	for key in GameState.active_quests:
 		var a: Dictionary = GameState.active_quests[key]
 		var q := GameState.quest_def(a["id"])
-		var l := _label("%s  (%d/%d)\n   %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"]], 14)
+		var l := _label("%s  (%d/%d)\n   %s\n   Goal: %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"], quest_goal(q)], 14)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)
@@ -1477,6 +1477,23 @@ func _greet_async(label: Label, g: Dictionary) -> void:
 		label.text = txt
 
 
+var _done_text := ""
+
+
+## What a quest asks, in words (bridging quests name who takes it in).
+static func quest_goal(q: Dictionary) -> String:
+	match str(q.get("kind", "")):
+		"deliver":
+			var gname := str(q.get("turn_in", ""))
+			for g in GameData.guilds:
+				if g["id"] == q.get("turn_in", ""):
+					gname = "%s (%s)" % [g["npc"], g["name"]]
+			return "take the %s to %s" % [GameData.item_name(q["target"]), gname]
+		"tell":
+			return "read the names to %d different townsfolk" % int(q["count"])
+	return "%s %d x %s" % [q["kind"], int(q["count"]), GameData.item_name(q["target"])]
+
+
 func _fill_npc(npc: Node) -> void:
 	var g: Dictionary = npc.guild
 	_clear_panel("%s  -  %s" % [g["npc"], g["name"]])
@@ -1491,6 +1508,12 @@ func _fill_npc(npc: Node) -> void:
 		if DialogueBridge.available():
 			_greet_async(greet, g)
 		_npc_line()
+	if _done_text != "":                 # a bridging quest's answer, spoken on turn-in
+		var dl := _label(_done_text, 16, Color(1, 0.92, 0.7))
+		dl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		dl.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(dl)
+		_done_text = ""
 	if not _npc_away and not npc.info.is_empty():
 		_side_part(str(npc.info["id"]), func(text: String) -> void:
 			_npc_said = {"text": text, "left": 0}
@@ -1501,11 +1524,14 @@ func _fill_npc(npc: Node) -> void:
 		var q := GameState.quest_def(GameState.active_quests[key]["id"])
 		var b := Button.new()
 		b.text = "Turn in: " + q["title"]
-		b.pressed.connect(func(): GameState.turn_in(key); _fill_npc(npc))
+		b.pressed.connect(func():
+			if GameState.turn_in(key):
+				_done_text = str(q.get("done_text", ""))
+			_fill_npc(npc))
 		panel_body.add_child(b)
 	var avail := GameState.available_quests(g["id"])
 	for q in avail:
-		var l := _label("\n%s\n\"%s\"\nGoal: %s %d x %s" % [q["title"], q["text"], q["kind"], int(q["count"]), GameData.item_name(q["target"])], 14)
+		var l := _label("\n%s\n\"%s\"\nGoal: %s" % [q["title"], q["text"], quest_goal(q)], 14)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)
