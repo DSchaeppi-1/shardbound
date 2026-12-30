@@ -860,6 +860,16 @@ var _road_pass := 60.0
 ## Distance from (x, z) to the nearest road centreline (INF off the roads'
 ## span). One road per town: from the plaza edge out along the district's
 ## centre line, meandering gently, into the town.
+## Of these creatures the ones that may live here: near the Plaza only gentle
+## ones (data/wilds.json "easy"), so that a new walker can learn the ropes.
+func fit_for(ids: Array, x: float, z: float) -> Array:
+	var r := Vector2(x, z).length()
+	for step: Array in wilds.get("easy", []):
+		if r < float(step[0]):
+			return ids.filter(func(id: String) -> bool: return float(species.get(id, {}).get("damage", 0.0)) <= float(step[1]))
+	return ids
+
+
 func road_dist(x: float, z: float) -> float:
 	if town_centres.is_empty():
 		return INF

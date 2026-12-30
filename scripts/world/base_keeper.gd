@@ -72,7 +72,9 @@ func start_raid() -> Array:
 	var g := GameData.guild_at(center.x, center.z)
 	if g.is_empty():
 		return []   # the plaza is a safe zone
-	var pool: Array = g["creatures"]
+	var pool: Array = GameData.fit_for(g["creatures"], center.x, center.z)
+	if pool.is_empty():
+		return []
 	var n := int(_cfg("base_size", 2.0)) + GameState.level / 10
 	var raiders: Array = []
 	var a0 := randf() * TAU
