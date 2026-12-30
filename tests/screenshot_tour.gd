@@ -456,6 +456,50 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p.visible = true
 		p.camera.current = true
 		ecam.queue_free()
+	# Side quests: "side" = offer, followed on the road, journal, and a wait that ends in a tale.
+	if only.split(",").has("side"):
+		main.weather.force("clear")
+		var sq: Node = main.side_quests
+		var shot := func(what: String) -> void:
+			for i in 12:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("village_side_%s.png" % what))
+			print("saved side_", what)
+		var stand := func(on: Vector3, look: Vector3) -> void:
+			p.global_position = on + Vector3.UP * 0.3
+			main.streamer.ensure_loaded(on)
+			p._yaw = atan2(on.x - look.x, on.z - look.z)
+			p._pitch = -0.12
+			for i in 60:
+				main.town_life.tick(0.13)
+		main.time_of_day = 11.0 / 24.0
+		var gr: Node3D = main.npcs.filter(func(q: Node3D) -> bool: return q.guild["id"] == "thornwild_pact")[0]
+		stand.call(gr.post.global_position, Vector3.ZERO)
+		GameState.people_met["grask"] = [4, -1e9]
+		var gf := Vector3(sin(gr.rotation.y), 0, cos(gr.rotation.y))
+		stand.call(gr.global_position + gf * 3.2, gr.global_position)
+		sq.refresh_marks()
+		await shot.call("mark")
+		GameState.people_met["grask"] = [3, -1e9]
+		main.hud.open_npc(gr)
+		await shot.call("offer")
+		main.hud.close_panel()
+		for id in ["dagny", "hesk", "grask"]:
+			sq.accept(id)
+		sq.meet("hesk", 1)
+		await shot.call("card")
+		main.hud.toggle_panel("quests")
+		await shot.call("journal")
+		main.hud.close_panel()
+		GameState.side = {}
+		sq.accept("ysra")
+		main.time_of_day = 23.0 / 24.0
+		stand.call(sq.where(sq.target("ysra", 0)), Vector3.ZERO)
+		sq.wait(12.0)
+		await shot.call("wait")
+		sq.wait(12.0)
+		await shot.call("tale")
+		main.hud.close_panel()
 	# Guild quest-giver with its banner.
 	if only.split(",").has("npc"):
 		var npc: Node3D = main.npcs[1]

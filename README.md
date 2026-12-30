@@ -6,6 +6,7 @@ districts**. Some are dense cityscapes, others are vast jungles, swamps and
 volcanic badlands.
 
 * **Early game:** gather, craft, build a base (thatch → wood → stone → metal → aethersteel), knock out and tame creatures, breed them for better stats and mutations.
+* **Side quests:** 101 residents ask a favour of their own once they trust you (a pale blue `!`): carry a letter, sit up with somebody, choose. People talk about it afterward.
 * **Mid game:** WoW-style quest givers in every guild, reputation, riding and flying mounts.
 * **Late game:** earn each guild's sigil and summon its guardian at the altar for a three-phase boss fight.
 * **Elemental mana:** the land itself radiates power - Verdance in the jungles, Gloom in the mire, Ember under the mountains, Aether in the guild cities. Mana fuels your spells, summons spirit allies of the local element, charges **ward stones** that shield your base, and is deepened at glowing **ley springs**. Guardians guard **relics** that bend your magic.

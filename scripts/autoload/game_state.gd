@@ -113,6 +113,9 @@ var notes_read: Array = []         # explorer note ids read (data/explorer_notes
 var lore_read: Array = []          # memory shard indices read (data/lore.json)
 const EXPLORE_CELL := 80.0
 var people_met: Dictionary = {}    # townsfolk: id -> [conversations had, game minute of the last new one]
+var side: Dictionary = {}          # side quests under way: id -> {step, got, n, picks} (scripts/npc/side_quests.gd)
+var side_done: Dictionary = {}     # finished ones: id -> {picks, told}
+var side_track := ""               # the one the compass points at
 var species_seen: Array = []      # M20 bestiary: species ids met
 var hints_shown: Array = []       # M20 first-hour hints already shown
 var districts_seen: Array = []    # guild ids whose first-visit fly-over has played
@@ -481,6 +484,7 @@ func all_notes_read() -> bool:
 
 func notify(kind: String, target: String) -> void:
 	_progress_quests(kind, target, 1)
+	get_tree().call_group("side_quests", "on_deed", kind, target)
 
 
 # ---------------------------------------------------------------- save / load
@@ -513,6 +517,7 @@ func save_game(slot: String = "") -> bool:
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
 		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "candles": candles, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen, "people_met": people_met,
+		"side": side, "side_done": side_done, "side_track": side_track,
 		"time_of_day": float(get_tree().current_scene.get("time_of_day")) if get_tree().current_scene and get_tree().current_scene.get("time_of_day") != null else 0.3,
 		"day_count": int(get_tree().current_scene.get("day_count")) if get_tree().current_scene and get_tree().current_scene.get("day_count") != null else 0, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
@@ -592,6 +597,9 @@ func reset_state() -> void:
 	notes_read = []
 	candles = {}
 	people_met = {}
+	side = {}
+	side_done = {}
+	side_track = ""
 	get_tree().call_group("explorer_note", "refresh")
 	explored = {}
 	incursions_cleared = 0
@@ -644,6 +652,9 @@ func load_game(slot: String = "") -> Dictionary:
 	hints_shown = (d.get("hints_shown", []) as Array).duplicate()
 	species_seen = (d.get("species_seen", []) as Array).duplicate()
 	people_met = (d.get("people_met", {}) as Dictionary).duplicate(true)
+	side = (d.get("side", {}) as Dictionary).duplicate(true)
+	side_done = (d.get("side_done", {}) as Dictionary).duplicate(true)
+	side_track = str(d.get("side_track", ""))
 	explored = {}
 	for ek in d.get("explored", []):
 		explored[str(ek)] = true

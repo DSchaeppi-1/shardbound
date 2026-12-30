@@ -3,6 +3,8 @@ extends Node3D
 ## they are at this minute; this node is the body, the name over the head and
 ## the conversation. Nobody can hurt them and they block nobody.
 
+const SideQuests := preload("res://scripts/npc/side_quests.gd")
+
 var info: Dictionary = {}
 var town: Node = null
 var body: Node3D = null
@@ -43,7 +45,13 @@ func setup(p: Dictionary, t: Node) -> void:
 	l.position.y = 1.9 * float(p["size"]) + 0.35
 	l.visibility_range_end = 11.0
 	add_child(l)
+	add_to_group("has_side_mark")
+	show_side_mark()
 	show_out(false)
+
+
+func show_side_mark() -> void:
+	SideQuests.mark(self, town.main.side_quests.marks.get(info["id"], ""), 2.15 * float(info["size"]) + 0.45)
 
 
 ## Behind a door: no drawing, no animation, no prompt.

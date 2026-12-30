@@ -141,6 +141,11 @@ func _draw() -> void:
 				var q := to_screen(n.global_position)
 				draw_circle(q, 5.0, Color(0, 0, 0, 0.8))
 				draw_string(font, q + Vector2(-3, 6), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(1, 0.85, 0.2))
+		if main.get("side_quests"):      # the side quest being followed, explored or not
+			for sp: Vector3 in main.side_quests.points():
+				var sc := to_screen(sp)
+				draw_circle(sc, 8.0, Color(0, 0, 0, 0.8))
+				draw_string(font, sc + Vector2(-4, 6), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, main.side_quests.BLUE)
 		for s in main.get("ley_springs") if main.get("ley_springs") != null else []:
 			if is_instance_valid(s) and GameState.is_explored(s.global_position):
 				var ec: Dictionary = GameData.mana_cfg.get("elements", {}).get(str(s.get("element")), {})
@@ -168,7 +173,7 @@ func _draw() -> void:
 	# Legend.
 	var ly := r.end.y + 6.0
 	var lx := r.position.x
-	for item in [["altar", Color(0.9, 0.25, 0.2)], ["envoy !", Color(1, 0.85, 0.2)], ["ley spring", Color(0.5, 0.8, 1.0)], ["your build", Color(0.95, 0.75, 0.35)], ["tame", Color(0.35, 0.95, 0.4)]]:
+	for item in [["altar", Color(0.9, 0.25, 0.2)], ["envoy !", Color(1, 0.85, 0.2)], ["side quest ?", Color(0.55, 0.85, 1.0)], ["ley spring", Color(0.5, 0.8, 1.0)], ["your build", Color(0.95, 0.75, 0.35)], ["tame", Color(0.35, 0.95, 0.4)]]:
 		draw_circle(Vector2(lx + 5, ly + 9), 4.0, item[1])
 		draw_string(font, Vector2(lx + 14, ly + 14), item[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.8, 0.8, 0.78))
 		lx += 110.0

@@ -75,6 +75,9 @@ func _ready() -> void:
 	add_child(grass)
 	citizens = preload("res://scripts/world/citizens.gd").new()
 	add_child(citizens)
+	side_quests = preload("res://scripts/npc/side_quests.gd").new()
+	side_quests.main = self
+	add_child(side_quests)
 	town_life = preload("res://scripts/world/town_life.gd").new()
 	town_life.main = self
 	add_child(town_life)
@@ -232,6 +235,7 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	keeper.player = player
 	citizens.player = player
 	town_life.player = player
+	side_quests.player = player
 	interiors.player = player
 	citizens.spawner = spawner
 	grass.player = player
@@ -635,6 +639,7 @@ var sun_tint := Color.WHITE           # per-district sun colour (lighting.json g
 var world_env: WorldEnvironment = null
 var citizens: Node3D = null
 var interiors: Node3D = null        # the rooms behind town doors, and the signs outside
+var side_quests: Node = null          # what the residents ask of you
 var town_life: Node3D = null        # named residents and their daily routines
 var night_hunt: Node = null
 var far_terrain: MeshInstance3D = null

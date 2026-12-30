@@ -9,6 +9,7 @@ extends Node3D
 ## Their banner and board stay by the Plaza road (envoy_post.gd).
 
 const Body := preload("res://scripts/player/skinned_body.gd")
+const SideQuests := preload("res://scripts/npc/side_quests.gd")
 const Person := preload("res://scripts/npc/townsperson.gd")
 
 var guild: Dictionary = {}
@@ -60,6 +61,13 @@ func embody(p: Dictionary, t: Node) -> void:
 	body = dress(guild, p)
 	add_child(body)
 	_clothe(body, guild)
+	add_to_group("has_side_mark")
+	show_side_mark()
+
+
+## Their own favour, beside the guild's quests.
+func show_side_mark() -> void:
+	SideQuests.mark(self, town.main.side_quests.marks.get(info["id"], ""), 4.45 if marker.text != "" else 3.6)
 
 
 ## A body with the envoy's own face; put it in the tree, then _clothe it.

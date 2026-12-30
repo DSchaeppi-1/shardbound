@@ -84,6 +84,23 @@ func refresh_quests() -> void:
 	quest_box.add_child(head)
 	var UITheme := preload("res://scripts/ui/ui_theme.gd")
 	var n := 0
+	var sq: Node = get_tree().get_first_node_in_group("side_quests")
+	if sq and GameState.side.has(GameState.side_track):      # the side quest being followed
+		n += 1
+		var sid := str(GameState.side_track)
+		var sc := PanelContainer.new()
+		sc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sc.add_theme_stylebox_override("panel", UITheme.box(Color(0.05, 0.06, 0.08, 0.78), Color(sq.BLUE, 0.6), 1, 6, 7))
+		var sv := VBoxContainer.new()
+		sc.add_child(sv)
+		sv.add_child(hud._label(str(sq.quests[sid]["title"]), 14, sq.BLUE))
+		for said: String in [str(sq.step(sid)["goal"]), sq.progress(sid)]:
+			if said != "":
+				var sl: Label = hud._label(said, 12, Color(0.85, 0.85, 0.82))
+				sl.autowrap_mode = TextServer.AUTOWRAP_WORD
+				sl.custom_minimum_size = Vector2(268, 0)
+				sv.add_child(sl)
+		quest_box.add_child(sc)
 	for key in GameState.active_quests:
 		if n >= 4:
 			break
