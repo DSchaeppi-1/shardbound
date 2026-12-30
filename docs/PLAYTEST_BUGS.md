@@ -34,6 +34,11 @@ Found by the two-tester rounds, also fixed (2026-12-30):
 12. In build mode the "E Talk to ..." prompt still showed, but E did nothing
     (`player.gd` `interact_prompt`). Reproduced, then fixed.
 
+13. Death loop at the spawn point: an animal that chased you into the plaza
+    stayed there and killed you each time you woke (one tester died to the same
+    dire lynx over 50 times). Waking now sends wild animals out of the plaza
+    (`player.gd` `_clear_plaza`). The test clock now reports this as a bug.
+
 ## Unconfirmed (check before fixing)
 
 - Cannot reach The Cinder Tyrant's loot cache

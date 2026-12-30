@@ -15,6 +15,7 @@ var rec := {"npcs": {}, "talks": 0, "gained": {}, "tamed": {}, "killed": {}, "bo
 var _inv: Dictionary = {}
 var _panel_key := ""
 var _save_at := 0.0
+var _recent_deaths: Array = []
 var _scene_id := 0
 
 
@@ -43,6 +44,10 @@ func _on_message(text: String) -> void:
 	if not text.begins_with("You fell..."):
 		return
 	rec["deaths"] = int(rec["deaths"]) + 1
+	_recent_deaths = _recent_deaths.filter(func(t): return elapsed - t < 90.0)
+	_recent_deaths.append(elapsed)
+	if _recent_deaths.size() == 3 and bot and is_instance_valid(bot):
+		bot.bug("high", "Killed again and again right after waking up", "3 deaths within 90 s of game time", "death-loop")
 	var p = get_tree().current_scene.get("player")
 	var foe = p.combat_target if p else null
 	var by := "%s lv %d" % [foe.species_id, foe.level] if foe != null and "species_id" in foe else "hazard or unknown"

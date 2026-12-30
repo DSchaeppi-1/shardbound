@@ -1168,6 +1168,22 @@ func _respawn() -> void:
 	GameState.food = maxf(GameState.food, 40.0)
 	global_position = Vector3(0, GameData.height(0, 0) + 2.0, 8)
 	velocity = Vector3.ZERO
+	_clear_plaza()
+
+
+## The plaza is a safe zone: an animal that hunted you into it would be waiting
+## where you wake, and kill you again and again. Send those off, and have
+## everything else let go of you.
+func _clear_plaza() -> void:
+	for n in get_tree().get_nodes_in_group("creature"):
+		var c := n as Creature
+		if c == null or c.tamed or c.puppet or c.state == Creature.State.DEAD or c.state == Creature.State.UNCONSCIOUS:
+			continue
+		if c.target == self:
+			c.target = null
+			c.state = Creature.State.WANDER
+		if GameData.species.has(c.species_id) and Vector2(c.global_position.x, c.global_position.z).length() < GameData.PLAZA_RADIUS:
+			c.queue_free()
 
 
 # ------------------------------------------------------------------ M23 creature abilities
