@@ -894,6 +894,10 @@ func _quest_done_any(id: String) -> bool:
 func accept_quest(q: Dictionary, guild_id: String) -> void:
 	var key := _quest_key(q, guild_id)
 	active_quests[key] = {"id": q["id"], "progress": 0, "guild": guild_id}
+	if q["kind"] == "tell":
+		active_quests[key]["told"] = []
+	for it in q.get("gives", {}):          # bridging quests: what you carry to the other guild
+		add_item(it, int(q["gives"][it]), true)
 	Events.say("Quest accepted: " + q["title"])
 	Events.quest_updated.emit()
 
@@ -903,9 +907,39 @@ func quest_progress(key: String) -> int:
 	if a.is_empty():
 		return 0
 	var q := quest_def(a["id"])
-	if q["kind"] == "collect":
+	if q["kind"] in ["collect", "deliver"]:
 		return mini(count(q["target"]), int(q["count"]))
 	return int(a["progress"])
+
+
+## The guild that takes a quest in: its own giver, or another guild for a
+## bridging quest ("turn_in" in quests.json).
+func quest_turn_in_guild(key: String) -> String:
+	var a: Dictionary = active_quests.get(key, {})
+	if a.is_empty():
+		return ""
+	return str(quest_def(a["id"]).get("turn_in", a["guild"]))
+
+
+## Bridging quest "tell": reading the list to a townsperson. Each person counts
+## once. Returns what they say back, "" if no such quest is running or they
+## already heard it.
+func tell(person_id: String) -> String:
+	for key in active_quests:
+		var a: Dictionary = active_quests[key]
+		var q := quest_def(a["id"])
+		if q.get("kind", "") != "tell" or int(a["progress"]) >= int(q["count"]):
+			continue
+		var told: Array = a.get("told", [])
+		if told.has(person_id):
+			continue
+		told.append(person_id)
+		a["told"] = told
+		a["progress"] = int(a["progress"]) + 1
+		Events.quest_updated.emit()
+		var lines: Array = GameData._load("quests.json").get("tell_lines", {}).get(q["id"], [])
+		return str(lines[(int(a["progress"]) - 1) % lines.size()]) if not lines.is_empty() else "They listen to the names."
+	return ""
 
 
 func quest_ready(key: String) -> bool:
@@ -918,9 +952,13 @@ func turn_in(key: String) -> bool:
 		return false
 	var a: Dictionary = active_quests[key]
 	var q := quest_def(a["id"])
-	if q["kind"] == "collect" and not remove_item(q["target"], int(q["count"])):
+	if q["kind"] in ["collect", "deliver"] and not remove_item(q["target"], int(q["count"])):
 		return false
 	var rw: Dictionary = q.get("reward", {})
+	for gid in rw.get("rep_to", {}):
+		add_rep(gid, int(rw["rep_to"][gid]))
+	if q.has("done_text"):
+		Events.say(str(q["done_text"]))
 	for it in rw.get("items", {}):
 		if is_gear(it):
 			give(it, int(rw["items"][it]))

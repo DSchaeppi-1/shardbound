@@ -1,5 +1,5 @@
 {
- "_note": "Quest givers stand in each guild district. kind: collect | tame | slay | build | breed | craft | boss | channel (ley spring, target element or any) | defend (city incursion) | remember (memory shard) | summon (target element or any) | ward (charge a ward stone). Collect quests consume the items on turn-in. Generic quests (guild '*') are offered by every guild NPC with that guild's flavour.",
+ "_note": "Quest givers stand in each guild district. kind: collect | tame | slay | build | breed | craft | boss | channel (ley spring, target element or any) | defend (city incursion) | remember (memory shard) | summon (target element or any) | ward (charge a ward stone). Collect quests consume the items on turn-in. Generic quests (guild '*') are offered by every guild NPC with that guild's flavour. Bridging quests (M15): kind deliver = carry `target` (given on accept via `gives`) to the guild in `turn_in`; kind tell = talk to `count` different townsfolk (target townsperson) while you carry the list; `rep_to` gives rep to other guilds; `done_text` is spoken on turn-in.",
  "quests": [
   {
    "id": "first_steps",
@@ -778,6 +778,100 @@
    },
    "requires": "drink_of_the_land",
    "text": "Our land's power runs deeper than any other. Drink from two of its springs and let it know you."
+  },
+  {
+   "id": "bridge_blank_page",
+   "guild": "gilded_accord",
+   "title": "The Blank Page",
+   "kind": "deliver",
+   "target": "blank_page",
+   "count": 1,
+   "gives": {
+    "blank_page": 1
+   },
+   "turn_in": "veilmind",
+   "requires": "gilded_vault",
+   "reward": {
+    "xp": 900,
+    "rep": 150,
+    "rep_to": {
+     "veilmind": 150
+    }
+   },
+   "text": "The hounds came back with every page but one. It is gold, it is blank, and it smells of canal water. Take it to the Whisper in the Veilmind canals. Don't let them keep it, and don't let them tell you it was always blank.",
+   "done_text": "The Whisper: \"I wondered when this would come home. No, I won't keep it. Hold it over the water and look at the reflection. You see the line? That is where a name went. We were paid to make it hard to read. Nobody paid us to make it gone.\""
+  },
+  {
+   "id": "bridge_low_half",
+   "guild": "cinderhorde",
+   "title": "Half a Lullaby",
+   "kind": "deliver",
+   "target": "low_verse",
+   "count": 1,
+   "gives": {
+    "low_verse": 1
+   },
+   "turn_in": "verdant_wardens",
+   "requires": "cinder_forge",
+   "reward": {
+    "xp": 900,
+    "rep": 150,
+    "rep_to": {
+     "verdant_wardens": 150
+    }
+   },
+   "text": "We sing the low lines. We have sung them so long the mountain only sleeps out of habit. My grandmother swore the shepherds in the green hum something that fits between them. Carry our half to Elder Thalen. Quietly.",
+   "done_text": "Elder Thalen: \"'Bank the ember, bar the door.' ...'Let the mountain keep its bed.' Those are the lines that go between ours. Sit down a moment. I need to hear them again before I can say anything.\""
+  },
+  {
+   "id": "bridge_high_half",
+   "guild": "verdant_wardens",
+   "title": "The Whole Song",
+   "kind": "deliver",
+   "target": "high_verse",
+   "count": 1,
+   "gives": {
+    "high_verse": 1
+   },
+   "turn_in": "cinderhorde",
+   "requires": "bridge_low_half",
+   "reward": {
+    "xp": 1200,
+    "rep": 200,
+    "rep_to": {
+     "cinderhorde": 200
+    }
+   },
+   "text": "Take our half back to Warlord Kesh: lines two and four, knotted into the cord so you can't forget them. Don't sing them on the road. The Titan listens.",
+   "done_text": "Warlord Kesh sings it through, low and high, for the first time since the Night:\n\"Bank the ember, bar the door,\nset the table, lay one more.\nLet the mountain keep its bed,\nsomeone's coming with the bread.\"\nShe stops. \"Hear that? The mountain went quiet. Not asleep. Listening. ...Who was bringing the bread?\""
+  },
+  {
+   "id": "bridge_ten_thousand",
+   "guild": "rotbloom_circle",
+   "title": "Ten Thousand Names",
+   "kind": "tell",
+   "target": "townsperson",
+   "count": 5,
+   "gives": {
+    "ring_list": 1
+   },
+   "requires": "rotbloom_grove",
+   "reward": {
+    "xp": 1000,
+    "rep": 200
+   },
+   "text": "These names came to us with nobody attached. We planted them anyway; every ring is one of them. Take this copy into the towns and read a few aloud to the people there. Five will do. Watch who stops walking.",
+   "done_text": "Mother Lisk: \"Five people stopped. Good. A name said out loud has somewhere to go, even if nobody can say where it lived. Keep the list. We have the rings.\""
   }
- ]
+ ],
+ "tell_lines": {
+  "bridge_ten_thousand": [
+   "...Say that one again? No. I don't know it. I thought I did, for a moment, the way you think you hear your door.",
+   "My mother kept a chair at supper that nobody sat in. She called it by a name like that. I never asked her why.",
+   "That's a street name. Was it a street name? There used to be a bakery on a corner, and I can't see who was behind the counter.",
+   "Read it slower. ...There. Something in my chest knew where to put it, and then didn't.",
+   "I count ten chairs in our hall every morning. My husband counts nine. We've stopped arguing about it.",
+   "Funny. I've written that name in the margins of my books since I was small. I thought I made it up."
+  ]
+ }
 }

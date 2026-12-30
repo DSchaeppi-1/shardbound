@@ -103,7 +103,7 @@ func sit(v: bool) -> void:
 func ready_quests() -> Array:
 	var out: Array = []
 	for key in GameState.active_quests:
-		if GameState.active_quests[key]["guild"] == guild["id"] and GameState.quest_ready(key):
+		if GameState.quest_turn_in_guild(key) == guild["id"] and GameState.quest_ready(key):
 			out.append(key)
 	return out
 

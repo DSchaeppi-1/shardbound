@@ -103,5 +103,9 @@
 "thorn_charm": {"name": "Gatherer's Charm", "type": "armor", "slot": "neck", "armor": 0, "weight": 0.2, "bonus": {"harvest": 1.12}, "icon_color": [0.45, 0.75, 0.35]},
 "ember_charm": {"name": "Ember Charm", "type": "armor", "slot": "neck", "armor": 0, "weight": 0.2, "bonus": {"damage": 1.1}, "icon_color": [1, 0.5, 0.2]},
 "shard_pendant": {"name": "Shard Pendant", "type": "armor", "slot": "neck", "armor": 0, "weight": 0.2, "bonus": {"mana": 1.15, "mana_regen": 1.12}, "icon_color": [0.4, 0.85, 1]},
-"bandit_crown": {"name": "Crown of the Bandit King", "type": "trophy", "weight": 1.0, "icon_color": [1, 0.8, 0.35]}
+"bandit_crown": {"name": "Crown of the Bandit King", "type": "trophy", "weight": 1.0, "icon_color": [1, 0.8, 0.35]},
+"blank_page": {"name": "Gold Blank Page", "type": "key", "weight": 0.1, "icon_color": [1, 0.84, 0.42], "desc": "A ledger page of gold leaf with nothing on it. It smells of canal water."},
+"low_verse": {"name": "The Low Verse", "type": "key", "weight": 0.1, "icon_color": [0.64, 0.23, 0.13], "desc": "A strip of drumhide with two lines of a lullaby burned into it."},
+"high_verse": {"name": "The High Verse", "type": "key", "weight": 0.1, "icon_color": [0.5, 0.61, 0.38], "desc": "A braided-grass cord, knotted so the singer can't lose the two lines it holds."},
+"ring_list": {"name": "List of Ring Names", "type": "key", "weight": 0.2, "icon_color": [0.69, 0.48, 0.88], "desc": "A Rotbloom copy of the names that came with no bodies. Every one has a ring."}
 }}

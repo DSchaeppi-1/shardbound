@@ -2860,6 +2860,7 @@ func run(m: Node) -> void:
 	await _m24_travel(p)
 	await _m26_creator(p)
 	await _m23_orders(p)
+	_m15_bridges()
 	await _finish()
 
 
@@ -4146,3 +4147,51 @@ func _m23_orders(p: Node3D) -> void:
 		c.queue_free()
 	p.combat_target = null
 	await get_tree().process_frame
+
+
+## M15 bridging quests: carried between guilds, or read out to townsfolk.
+func _m15_bridges() -> void:
+	var ids := ["bridge_blank_page", "bridge_low_half", "bridge_high_half", "bridge_ten_thousand"]
+	var missing := ids.filter(func(i): return GameState.quest_def(i).is_empty())
+	check(missing.is_empty(), "the three bridging stories are quests (blank page, the shared song in two halves, ten thousand names) %s" % [missing])
+	var saved_done := GameState.done_quests.duplicate()
+	var saved_active := GameState.active_quests.duplicate(true)
+	var q := GameState.quest_def("bridge_blank_page")
+	check(not GameState.available_quests("gilded_accord").has(q), "the blank page waits for the Gilded questline")
+	GameState.done_quests["gilded_vault"] = true
+	check(GameState.available_quests("gilded_accord").has(q), "after A Vault Worth Guarding, the Gilded Tally hands you the blank page")
+	var rv := int(GameState.reputation.get("veilmind", 0))
+	GameState.accept_quest(q, "gilded_accord")
+	check(GameState.count("blank_page") == 1 and GameState.quest_ready("bridge_blank_page") and GameState.quest_turn_in_guild("bridge_blank_page") == "veilmind",
+		"you carry the page, and it is taken in at the Veilmind canals")
+	var NPC := preload("res://scripts/npc/guild_npc.gd")
+	var at_gilded = NPC.new()
+	at_gilded.guild = {"id": "gilded_accord"}
+	var at_veil = NPC.new()
+	at_veil.guild = {"id": "veilmind"}
+	check(not at_gilded.ready_quests().has("bridge_blank_page") and at_veil.ready_quests().has("bridge_blank_page"), "only the Whisper can take the page in")
+	at_gilded.free()
+	at_veil.free()
+	check(GameState.turn_in("bridge_blank_page") and GameState.count("blank_page") == 0 and int(GameState.reputation.get("veilmind", 0)) == rv + 150,
+		"handing it over spends the page and earns the Veilmind's trust too")
+	var song := GameState.quest_def("bridge_high_half")
+	check(song.get("requires") == "bridge_low_half" and str(song.get("done_text", "")).contains("someone's coming with the bread"), "the Wardens' half follows the Horde's, and the whole song is heard on turn-in")
+	var names := GameState.quest_def("bridge_ten_thousand")
+	GameState.accept_quest(names, "rotbloom_circle")
+	var l1 := GameState.tell("person_a")
+	var l2 := GameState.tell("person_a")
+	for pid in ["person_b", "person_c", "person_d", "person_e"]:
+		GameState.tell(pid)
+	check(l1 != "" and l2 == "" and GameState.quest_ready("bridge_ten_thousand") and GameState.tell("person_f") == "",
+		"reading the names counts five different townsfolk, once each")
+	GameState.turn_in("bridge_ten_thousand")
+	check(GameState.done_quests.has("bridge_ten_thousand") and hud_quest_goal_ok(), "Ten Thousand Names is done; the goals read in words")
+	GameState.remove_item("ring_list", GameState.count("ring_list"))
+	GameState.done_quests = saved_done
+	GameState.active_quests = saved_active
+
+
+func hud_quest_goal_ok() -> bool:
+	var Hud := preload("res://scripts/ui/hud.gd")
+	return Hud.quest_goal(GameState.quest_def("bridge_blank_page")).contains("The Whisper") \
+		and Hud.quest_goal(GameState.quest_def("bridge_ten_thousand")).contains("5 different townsfolk")
