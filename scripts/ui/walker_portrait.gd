@@ -99,7 +99,7 @@ static func render(host: Node, look: Dictionary, size := 256, framing := "head")
 		await RenderingServer.frame_post_draw
 	if not is_instance_valid(vp):          # the menu that asked was closed meanwhile
 		return PlaceholderTexture2D.new()
-	var img := vp.get_texture().get_image()
+	var img: Image = vp.get_texture().get_image() if DisplayServer.get_name() != "headless" else null
 	vp.queue_free()
 	var tex: Texture2D = ImageTexture.create_from_image(img) if img != null and not img.is_empty() else PlaceholderTexture2D.new()
 	_cache[k] = tex

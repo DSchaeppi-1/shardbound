@@ -21,10 +21,11 @@ class Plant:
 	var i := 0
 	var xf: Transform3D
 	var back_at := 0.0             # unix time it is ripe again; 0 = ripe
+	var bush := false              # drawn and kept by `node`, which is gone once it is used up (a freed node reads as null)
 	var node: Node3D               # an old-style bush (harvestable.gd) that can be picked as well
 
 	func ripe() -> bool:
-		if node != null:
+		if bush:
 			return is_instance_valid(node) and not node.is_queued_for_deletion()
 		return back_at <= 0.0
 
@@ -202,6 +203,7 @@ func add_bush(key: Vector2i, node: Node3D, at: Vector3) -> void:
 	p.id = str(node.kind)
 	p.pos = at
 	p.node = node
+	p.bush = true
 	beds.get_or_add(key, []).append(p)
 
 
@@ -246,7 +248,7 @@ static func name_of(p: Plant) -> String:
 func pick(p: Plant, bonus := 1.0) -> Dictionary:
 	if not p.ripe():
 		return {}
-	if p.node != null:
+	if p.bush:
 		return p.node.harvest(9999.0, "", 1.0)
 	var d: Dictionary = Kitchen.plants()[p.id]
 	var span: Array = d.get("pick", [1, 3])
@@ -267,8 +269,9 @@ func pick(p: Plant, bonus := 1.0) -> Dictionary:
 
 ## Gone for now, whoever had it.
 func take(p: Plant) -> void:
-	if p.node != null:
-		p.node.wither()
+	if p.bush:
+		if p.ripe():
+			p.node.wither()
 		return
 	streamer.harvested[p.place] = Time.get_unix_time_from_system()
 	p.back_at = Time.get_unix_time_from_system() + minutes_back(p.id) * 60.0

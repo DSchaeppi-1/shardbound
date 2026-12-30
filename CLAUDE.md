@@ -33,6 +33,7 @@ Finished milestones live in `docs/MILESTONES_DONE.md`.
 - The owner's `ravnica-art-library` (and any MTG lore repo) is mood reference only: broad palette / material / silhouette / place feel. Never copy its art, names, character designs, card text or lore text into the game (see M19 in PROGRESS.md).
 - Optional addons (Terrain3D, Effekseer, Voxel Tools) must stay optional: guard with `ClassDB.class_exists`.
 - Keep commits small; one milestone task per commit; push after each.
+- Windows build: export templates go in `~/.local/share/godot/export_templates/4.7.2.stable/` (only the `windows_*_x86_64*.exe` files from the official 4.7.2 `.tpz`), then `godot --headless --path . --export-release "Windows Desktop" build/windows/Shardbound.exe` (`build/` is git-ignored). Test the pack on Linux: `godot --headless --main-pack build/windows/Shardbound.pck -- --smoke`. Files the game reads with FileAccess must match `include_filter` in export_presets.cfg. Builds are shared on Hugging Face (Chonqueee/shardbound-builds), never committed.
 - No Godot in a fresh container? `curl -sL -o g.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip && unzip g.zip` (into the scratchpad, never the repo).
 - Added a new `class_name`? Run `godot --headless --path . --import` once, or reference it with `preload()` — otherwise headless runs fail with "Identifier not declared".
 - Heightmap for Terrain3D: `godot --headless --path . --script tools/bake_heightmap.gd` (output is git-ignored, deterministic).

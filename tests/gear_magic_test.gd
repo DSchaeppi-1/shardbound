@@ -657,6 +657,17 @@ func _kitchen() -> void:
 	first.back_at = 1.0
 	S.forage.tick()
 	t.check(first.node != null or (still and first.ripe()), "and it grows back where it stood")
+	# a bush is gone once it is used up: no more E on it
+	var bush: RefCounted = null
+	for list: Array in S.forage.beds.values():
+		for q: RefCounted in list:
+			if q.bush and q.ripe():
+				bush = q
+	var stood: bool = bush != null and bush.ripe()
+	if bush:
+		bush.node.harvest(9999.0, "", 1.0)
+	await t.frames(3)
+	t.check(stood and not is_instance_valid(bush.node) and not bush.ripe() and S.forage.near(bush.pos, 1.0).all(func(q: RefCounted) -> bool: return q != bush), "a used-up bush offers nothing more")
 	# plant-eaters get there first
 	var cow := Creature.of("bell_ewe")
 	cow.setup("bell_ewe", 2)
