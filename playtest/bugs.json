@@ -1,0 +1,858 @@
+{
+ "e20a71e784": {
+  "title": "Script error: Attempted to free a locked object (calling or emitting). (scripts/ui/hud.gd:1449 in _title_header)",
+  "severity": "high",
+  "detail": "Attempted to free a locked object (calling or emitting).\nres://scripts/ui/hud.gd:1449 in _title_header\nres://scripts/ui/hud.gd:1488 in title_page_new\nres://tests/playtest/driver.gd:393 in press_button\nres://tests/playtest/driver.gd:290 in frames",
+  "goal": "start_game",
+  "pos": [],
+  "first_run": 1,
+  "bots": [
+   "Rook",
+   "Bramble",
+   "Mason",
+   "Fang",
+   "Willow",
+   "Gale",
+   "Vesper",
+   "Juno",
+   "Pip",
+   "Sage"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 28,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Menus delete the button you just clicked (hud.gd, c.free()). Same cause as the crash; fix both together."
+ },
+ "6e06b2567f": {
+  "title": "Script error: Attempted to free a locked object (calling or emitting). (scripts/ui/hud.gd:1009 in _clear_panel)",
+  "severity": "high",
+  "detail": "Attempted to free a locked object (calling or emitting).\nres://scripts/ui/hud.gd:1009 in _clear_panel\nres://scripts/ui/hud.gd:1362 in _fill_npc\nres://scripts/ui/hud.gd:1389 in <anonymous lambda>\nres://tests/playtest/driver.gd:393 in press_button\nres://tests/playtest/driver.gd:290 in frames",
+  "goal": "meet_envoy",
+  "pos": [
+   -191.7,
+   0.0,
+   -48.2
+  ],
+  "first_run": 1,
+  "bots": [
+   "Rook",
+   "Bramble",
+   "Mason",
+   "Fang",
+   "Willow",
+   "Gale",
+   "Vesper",
+   "Juno",
+   "Pip",
+   "Sage"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 764,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Menus delete the button you just clicked (hud.gd, c.free()). Same cause as the crash; fix both together."
+ },
+ "02bbe3e7eb": {
+  "title": "A used 'Accept' button stays in the envoy dialog after accepting a quest",
+  "severity": "high",
+  "detail": "Clicking Accept did not rebuild the dialog; the old button is still there and clicking it accepts the same quest again. accept_quest() sets progress back to 0, so a second click loses progress.",
+  "goal": "meet_envoy",
+  "pos": [
+   -191.7,
+   0.0,
+   -48.2
+  ],
+  "first_run": 1,
+  "bots": [
+   "Rook",
+   "Bramble",
+   "Mason",
+   "Fang",
+   "Willow",
+   "Gale",
+   "Vesper",
+   "Juno",
+   "Pip",
+   "Sage"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 205,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Because of the menu error above. Clicking the leftover button accepts the quest again and resets its progress to 0."
+ },
+ "7663f79a86": {
+  "title": "A used 'Turn in' button stays in the envoy dialog",
+  "severity": "high",
+  "detail": "After handing in 'Hands in the Dirt' the dialog did not rebuild.",
+  "goal": "questline",
+  "pos": [
+   -143.9,
+   0.7,
+   -43.8
+  ],
+  "first_run": 1,
+  "bots": [
+   "Rook",
+   "Bramble",
+   "Mason",
+   "Fang",
+   "Willow",
+   "Gale",
+   "Vesper",
+   "Juno",
+   "Pip",
+   "Sage"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 184,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Because of the menu error above."
+ },
+ "5afcbcf4ee": {
+  "title": "Cannot target a Ward Stone you just placed",
+  "severity": "medium",
+  "detail": "E would act on @CharacterBody3D@51849:<CharacterBody3D#3289710099244>",
+  "goal": "questline",
+  "pos": [
+   -231.8,
+   -0.9,
+   -90.4
+  ],
+  "first_run": 1,
+  "bots": [
+   "Rook",
+   "Fang",
+   "Gale",
+   "Mason"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 4,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "E takes the nearest thing whatever you face, and a tame gets a head start by size. Reproduced: a tame 2.5 m behind you wins over what you are looking at."
+ },
+ "c8fd4a738d": {
+  "title": "A tool you own cannot be equipped: only 6 hotkeys, slot 1 is fists",
+  "severity": "high",
+  "detail": "Owning [\"aether_blade\", \"spear\", \"stone_hatchet\", \"stone_pick\", \"tranq_bolt\", \"wooden_club\"], 'wooden_club' is number 6 in the list; keys 2-6 reach only the first five and there is no other way to equip it.",
+  "goal": "weapons",
+  "pos": [
+   -295.3,
+   3.4,
+   -85.6
+  ],
+  "first_run": 1,
+  "bots": [
+   "Rook",
+   "Mason",
+   "Fang",
+   "Vesper",
+   "Sage"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 7,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "There are six tool items but only five tool hotkeys (slot 1 is fists), and no other way to equip. Owning all six locks out the wooden club, the early taming weapon."
+ },
+ "4d9db5b9a6": {
+  "title": "Weapon wooden_club never damages a creature in reach",
+  "severity": "medium",
+  "detail": "",
+  "goal": "weapons",
+  "pos": [
+   -295.2,
+   3.4,
+   -85.2
+  ],
+  "first_run": 1,
+  "bots": [
+   "Rook",
+   "Fang"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 2,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "false alarm",
+  "note": "The club works when tried directly. The bot's own swing missed."
+ },
+ "fd46646697": {
+  "title": "Script error: Trying to assign invalid previously freed instance. (scripts/fx/fx.gd:865 in puff)",
+  "severity": "high",
+  "detail": "Trying to assign invalid previously freed instance.\nres://scripts/fx/fx.gd:865 in puff\nres://scripts/player/player.gd:426 in _footsteps\nres://scripts/player/player.gd:305 in _physics_process",
+  "goal": "save_and_continue",
+  "pos": [
+   -256.8,
+   3.1,
+   -81.8
+  ],
+  "first_run": 1,
+  "bots": [
+   "Rook",
+   "Bramble",
+   "Mason",
+   "Fang",
+   "Willow",
+   "Gale",
+   "Vesper",
+   "Juno",
+   "Pip",
+   "Sage"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 37,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Reproduced: after Quit to title and Continue, footstep dust stops appearing and every step logs an error (fx.gd puff)."
+ },
+ "e9ea03d9ce": {
+  "title": "Engine error: Object '<Object#9710367426582>' was freed or unreferenced while a signal is being emitted from it. Try connecting to the signal using 'CONNECT_DEFERRED' flag, o (scripts/ui/hud.gd:1009 in _clear_panel)",
+  "severity": "medium",
+  "detail": "Object '<Object#9710367426582>' was freed or unreferenced while a signal is being emitted from it. Try connecting to the signal using 'CONNECT_DEFERRED' flag, or use queue_free() to free the object (if this object is a Node) to avoid this error and potential crashes.\nres://scripts/ui/hud.gd:1009 in _clear_panel\nres://scripts/ui/hud.gd:1030 in _fill_craft\nres://scripts/ui/hud.gd:845 in _refresh_hotbar\nres://scripts/autoload/game_state.gd:233 in remove_item\nres://scripts/autoload/game_state.gd:248 in pay\nres://scripts/autoload/game_state.gd:269 in craft",
+  "goal": "craft_everything",
+  "pos": [
+   -267.1,
+   3.0,
+   -367.6
+  ],
+  "first_run": 1,
+  "bots": [
+   "Bramble",
+   "Mason",
+   "Pip",
+   "Sage"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 10,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Same cause as the Craft crash."
+ },
+ "crash-scripts/ui/hud.gd-_clear_panel": {
+  "title": "Game crashed in scripts/ui/hud.gd:1009 (_clear_panel)",
+  "severity": "crash",
+  "detail": "exited with code -6\nGame script stack at the last error:\nscripts/ui/hud.gd:1009 in _clear_panel\nscripts/ui/hud.gd:1030 in _fill_craft\nscripts/ui/hud.gd:845 in _refresh_hotbar\nscripts/autoload/game_state.gd:233 in remove_item\nscripts/autoload/game_state.gd:248 in pay\nscripts/autoload/game_state.gd:269 in craft\nscripts/ui/hud.gd:1097 in <anonymous lambda>",
+  "goal": "craft_everything",
+  "pos": [],
+  "first_run": 1,
+  "bots": [
+   "Bramble",
+   "Mason",
+   "Pip"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 8,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "THE GAME CLOSES. Reproduced in a clean copy: open Crafting and click Craft (3 crashes in 3 tries). _clear_panel() in hud.gd destroys the button while its click is still running. Replacing c.free() with panel_body.remove_child(c) then c.queue_free() stopped it (40 clicks, 3 times over). Settings panel clicks also crashed bots."
+ },
+ "ee6dacdba2": {
+  "title": "Cannot reach or target the envoy of Rotbloom Circle",
+  "severity": "medium",
+  "detail": "envoy at (88.2, 3.365873, -121.4) (out_now=true), post at (88.2, 3.365873, -121.4), player at (85.03394, 3.307773, -121.3917), E would act on @CharacterBody3D@59093:<CharacterBody3D#3760680100461>",
+  "goal": "questline",
+  "pos": [
+   85.0,
+   3.3,
+   -121.4
+  ],
+  "first_run": 1,
+  "bots": [
+   "Fang"
+  ],
+  "runs": [
+   1
+  ],
+  "times": 1,
+  "last_run": 1,
+  "status": "not seen last run",
+  "verdict": "unconfirmed",
+  "note": "Envoys keep a daily schedule and can be indoors or behind a bystander. The bots do not use the board by the Plaza road, so this may be how the game is meant to work."
+ },
+ "24d10551b9": {
+  "title": "Script error: Trying to cast a freed object. (scripts/player/player.gd:1072 in creature_ability)",
+  "severity": "high",
+  "detail": "Trying to cast a freed object.\nres://scripts/player/player.gd:1072 in creature_ability\nres://scripts/player/player.gd:568 in _process",
+  "goal": "ride_all",
+  "pos": [
+   329.2,
+   11.5,
+   120.9
+  ],
+  "first_run": 1,
+  "bots": [
+   "Gale",
+   "Fang",
+   "Willow",
+   "Juno"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 61,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Reproduced: once a creature you hit is gone, N (tame ability) does nothing and errors until you hit something else (player.gd combat_target is never cleared)."
+ },
+ "8863583d09": {
+  "title": "Cannot target an unconscious thunder_strider to feed it",
+  "severity": "medium",
+  "detail": "E would act on @CharacterBody3D@77669:<CharacterBody3D#4724816370158>",
+  "goal": "questline",
+  "pos": [
+   106.3,
+   4.2,
+   71.0
+  ],
+  "first_run": 1,
+  "bots": [
+   "Vesper"
+  ],
+  "runs": [
+   1
+  ],
+  "times": 1,
+  "last_run": 1,
+  "status": "not seen last run",
+  "verdict": "unconfirmed",
+  "note": "Another creature was nearer; likely the nearest-wins E rule."
+ },
+ "a14290adc7": {
+  "title": "kaelis spell F costs no mana / does not fire",
+  "severity": "medium",
+  "detail": "",
+  "goal": "walker_spells",
+  "pos": [
+   176.4,
+   11.2,
+   242.1
+  ],
+  "first_run": 1,
+  "bots": [
+   "Vesper"
+  ],
+  "runs": [
+   1
+  ],
+  "times": 1,
+  "last_run": 1,
+  "status": "not seen last run",
+  "verdict": "false alarm",
+  "note": "The spell was still cooling down from the fight before. Passes once the bot resets cooldowns."
+ },
+ "4eb2837eb6": {
+  "title": "Weapon tranq_bolt never damages a creature in reach",
+  "severity": "medium",
+  "detail": "",
+  "goal": "weapons",
+  "pos": [
+   121.9,
+   12.4,
+   210.8
+  ],
+  "first_run": 1,
+  "bots": [
+   "Vesper"
+  ],
+  "runs": [
+   1
+  ],
+  "times": 1,
+  "last_run": 1,
+  "status": "not seen last run",
+  "verdict": "false alarm",
+  "note": "The crossbow works when tried directly. The bot's own aim missed."
+ },
+ "224a3d9756": {
+  "title": "Cannot reach the guardian altar of Veilmind Syndicate",
+  "severity": "high",
+  "detail": "altar at (0.0, 5.280998, 1050.0), player at (-4.013903, 5.281869, 1050.425), E would act on @CharacterBody3D@53323:<CharacterBody3D#3182302353005>",
+  "goal": "guardian",
+  "pos": [
+   -4.0,
+   5.3,
+   1050.4
+  ],
+  "first_run": 1,
+  "bots": [
+   "Juno"
+  ],
+  "runs": [
+   1
+  ],
+  "times": 1,
+  "last_run": 1,
+  "status": "not seen last run",
+  "verdict": "unconfirmed",
+  "note": "Seen once. Not reproduced."
+ },
+ "24743bb1e4": {
+  "title": "Cannot target an unconscious bell_hare to feed it",
+  "severity": "medium",
+  "detail": "E would act on @CharacterBody3D@71260:<CharacterBody3D#4525972814371>",
+  "goal": "questline",
+  "pos": [
+   -418.1,
+   -1.3,
+   211.2
+  ],
+  "first_run": 1,
+  "bots": [
+   "Pip"
+  ],
+  "runs": [
+   1
+  ],
+  "times": 1,
+  "last_run": 1,
+  "status": "not seen last run",
+  "verdict": "unconfirmed",
+  "note": "Another creature was nearer; likely the nearest-wins E rule."
+ },
+ "4ed9377c19": {
+  "title": "Engine error: Object '<Object#1148870225011>' was freed or unreferenced while a signal is being emitted from it. Try connecting to the signal using 'CONNECT_DEFERRED' flag, o (scripts/ui/hud.gd:1631 in _fill_pause)",
+  "severity": "medium",
+  "detail": "Object '<Object#1148870225011>' was freed or unreferenced while a signal is being emitted from it. Try connecting to the signal using 'CONNECT_DEFERRED' flag, or use queue_free() to free the object (if this object is a Node) to avoid this error and potential crashes.\nres://scripts/ui/hud.gd:1631 in _fill_pause\nres://scripts/ui/hud.gd:1645 in <anonymous lambda>\nres://tests/playtest/driver.gd:393 in press_button\nres://tests/playtest/driver.gd:290 in frames",
+  "goal": "chaos",
+  "pos": [
+   -127.1,
+   -1.1,
+   172.5
+  ],
+  "first_run": 1,
+  "bots": [
+   "Pip",
+   "Sage"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 7,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Same cause as the Craft crash."
+ },
+ "64fc892060": {
+  "title": "Cannot reach or target the envoy of Skyforge Collective",
+  "severity": "medium",
+  "detail": "envoy at (33.0, 0.541835, -196.05) (out_now=false), post at (0.0, 0.370221, -150.0), player at (-5.336054, 2.000895, -75.96458), E would act on <null>",
+  "goal": "questline",
+  "pos": [
+   -5.3,
+   2.0,
+   -76.0
+  ],
+  "first_run": 2,
+  "bots": [
+   "Bramble"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Envoys keep a daily schedule and can be indoors or behind a bystander. The bots do not use the board by the Plaza road, so this may be how the game is meant to work."
+ },
+ "3ffaa1db7c": {
+  "title": "Cannot target an unconscious mourning_toad to feed it",
+  "severity": "medium",
+  "detail": "E would act on @CharacterBody3D@56559:<CharacterBody3D#3614315656705>",
+  "goal": "questline",
+  "pos": [
+   98.2,
+   3.7,
+   -126.8
+  ],
+  "first_run": 2,
+  "bots": [
+   "Mason"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Another creature was nearer; likely the nearest-wins E rule."
+ },
+ "d531935a5c": {
+  "title": "Cannot reach or target the envoy of Cinderhorde",
+  "severity": "medium",
+  "detail": "envoy at (130.7034, 3.913101, 38.4052) (out_now=true), post at (130.7, 3.912783, 38.4), player at (127.8664, 3.502055, 38.35603), E would act on @CharacterBody3D@64002:<CharacterBody3D#3893840866457>",
+  "goal": "questline",
+  "pos": [
+   127.9,
+   3.5,
+   38.4
+  ],
+  "first_run": 2,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Envoys keep a daily schedule and can be indoors or behind a bystander. The bots do not use the board by the Plaza road, so this may be how the game is meant to work."
+ },
+ "f87e4e4cc6": {
+  "title": "Cannot reach The Cinder Tyrant's loot cache",
+  "severity": "medium",
+  "detail": "cache at (1034.811, 3.6146, 330.5926)",
+  "goal": "guardian",
+  "pos": [
+   159.6,
+   16.2,
+   58.1
+  ],
+  "first_run": 2,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Seen once. Not reproduced."
+ },
+ "700f396626": {
+  "title": "Eight creatures cannot be fed their favourite food (and so cannot be tamed while you carry it)",
+  "severity": "high",
+  "detail": "food offered: metal_ore",
+  "goal": "tame_variety",
+  "pos": [
+   150.5,
+   10.9,
+   77.1
+  ],
+  "first_run": 2,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 3,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Reproduced with two other species. Eight creatures have metal ore or aether shard as favourite food, which the game refuses to feed: Cogbeetle, Crane Spider, Slag Tortoise, Shard Golem, Cinderling, Rainwalker, Galeling, Sky Eel. If you carry it, E offers only that, so they cannot be tamed."
+ },
+ "152a483c9a": {
+  "title": "Script error: Trying to assign invalid previously freed instance. (scripts/fx/fx.gd:559 in footprint)",
+  "severity": "high",
+  "detail": "Trying to assign invalid previously freed instance.\nres://scripts/fx/fx.gd:559 in footprint\nres://scripts/creatures/creature.gd:472 in _creature_steps\nres://scripts/creatures/creature.gd:355 in _physics_process",
+  "goal": "save_and_continue",
+  "pos": [
+   256.8,
+   1.4,
+   83.4
+  ],
+  "first_run": 2,
+  "bots": [
+   "Willow"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 18,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Same mistake as the dust puffs, for footprint decals (fx.gd footprint). Seen in play; not reproduced separately."
+ },
+ "f40677c35a": {
+  "title": "Cannot reach or target the envoy of Stormroot Assembly",
+  "severity": "medium",
+  "detail": "envoy at (115.8, 17.77267, 148.2) (out_now=false), post at (88.2, 6.310014, 113.4), player at (85.96046, 6.067189, 113.5255), E would act on @CharacterBody3D@68985:<CharacterBody3D#4283458152661>",
+  "goal": "questline",
+  "pos": [
+   86.0,
+   6.1,
+   113.5
+  ],
+  "first_run": 2,
+  "bots": [
+   "Gale"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Envoys keep a daily schedule and can be indoors or behind a bystander. The bots do not use the board by the Plaza road, so this may be how the game is meant to work."
+ },
+ "3ef5ad821b": {
+  "title": "Cannot target your own hook_goat to mount it",
+  "severity": "low",
+  "detail": "E would act on <null>",
+  "goal": "ride_all",
+  "pos": [
+   189.1,
+   12.4,
+   259.7
+  ],
+  "first_run": 2,
+  "bots": [
+   "Gale"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Seen once. Not reproduced."
+ },
+ "314bc2e30f": {
+  "title": "Script error: Trying to assign invalid previously freed instance. (scripts/magic/guild_spells.gd:181 in cast)",
+  "severity": "high",
+  "detail": "Trying to assign invalid previously freed instance.\nres://scripts/magic/guild_spells.gd:181 in cast\nres://scripts/player/player.gd:925 in cast_guild_spell\nres://scripts/player/player.gd:558 in _process",
+  "goal": "guild_spells",
+  "pos": [
+   173.8,
+   8.3,
+   240.2
+  ],
+  "first_run": 2,
+  "bots": [
+   "Gale",
+   "Vesper"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 2,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "Reproduced: same stale combat_target; casting Scent of the Pack after a kill errors and does not rally."
+ },
+ "980f624b33": {
+  "title": "Cannot reach or target the envoy of Veilmind Syndicate",
+  "severity": "medium",
+  "detail": "envoy at (13.0, 1.714046, 134.3) (out_now=false), post at (0.0, 1.125755, 150.0), player at (-2.258169, 1.115615, 150.1828), E would act on @CharacterBody3D@53415:<CharacterBody3D#3127625415901>",
+  "goal": "questline",
+  "pos": [
+   -2.3,
+   1.1,
+   150.2
+  ],
+  "first_run": 2,
+  "bots": [
+   "Vesper"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Envoys keep a daily schedule and can be indoors or behind a bystander. The bots do not use the board by the Plaza road, so this may be how the game is meant to work."
+ },
+ "f22b29e6e4": {
+  "title": "morvane spell F costs no mana / does not fire",
+  "severity": "medium",
+  "detail": "",
+  "goal": "walker_spells",
+  "pos": [
+   0.0,
+   -3.2,
+   300.0
+  ],
+  "first_run": 2,
+  "bots": [
+   "Vesper"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "false alarm",
+  "note": "The spell was still cooling down from the fight before. Passes once the bot resets cooldowns."
+ },
+ "dfbba82dce": {
+  "title": "Door of veilmind/The Borrowed Spoon does not let you in",
+  "severity": "medium",
+  "detail": "(33.0, 0.245595, 218.3)",
+  "goal": "town_doors",
+  "pos": [
+   33.0,
+   0.2,
+   216.3
+  ],
+  "first_run": 2,
+  "bots": [
+   "Vesper"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Seen once. Not reproduced."
+ },
+ "ee0c840e6d": {
+  "title": "Cannot reach or target the envoy of Verdant Wardens",
+  "severity": "medium",
+  "detail": "envoy at (-88.20303, 1.161219, 121.4035) (out_now=true), post at (-88.2, 1.161404, 121.4), player at (-91.49812, 1.018325, 121.4233), E would act on @CharacterBody3D@45142:<CharacterBody3D#3142792018361>",
+  "goal": "questline",
+  "pos": [
+   -91.5,
+   1.0,
+   121.4
+  ],
+  "first_run": 2,
+  "bots": [
+   "Juno"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Envoys keep a daily schedule and can be indoors or behind a bystander. The bots do not use the board by the Plaza road, so this may be how the game is meant to work."
+ },
+ "door-blocked": {
+  "title": "Someone standing by a door takes the E key instead of the door",
+  "severity": "low",
+  "detail": "azure_concord/The High Landing\nrotbloom_circle/The Mushroom Kitchen\nthornwild_pact/The Second Skin\nrotbloom_circle/Under the Brim\ngilded_accord/The Knotted Room\nskyforge/The Wall\ngilded_accord/The Sweet Clause\ngilded_accord/Nine Coats\nstormroot/The Forked Platform house\nveilmind/The Tenth Pole\nverdant_wardens/The Second Fleece\nveilmind/The Quiet Edge\nquickgene_lab/The Night Nursery\nthornwild_pact/The Open Den\nskyforge/Crane Eleven\nskyforge/The Tally Board\nrotbloom_circle/The Drowned Forge\nrotbloom_circle/The Quiet Landing\ngilded_accord/Cell 4,112 and the lower corridors\ngilded_accord/Oakes apartments\ncinderhorde/The Bell Mouth\nstormroot/The Raised Hand\nveilmind/The School of Noticing\nverdant_wardens/Undyed\nverdant_wardens/Fold House\n",
+  "goal": "town_doors",
+  "pos": [
+   -194.2,
+   -0.4,
+   -95.0
+  ],
+  "first_run": 1,
+  "bots": [
+   "Bramble",
+   "Fang",
+   "Pip",
+   "Rook",
+   "Sage",
+   "Vesper"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 26,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Probably the same nearest-wins E rule as the Ward Stone, with a townsperson near the door."
+ },
+ "door-noprompt": {
+  "title": "Some doors showed no prompt at all",
+  "severity": "low",
+  "detail": "skyforge/Riveters' Row\ngilded_accord/The Clearing House\ncinderhorde/The Hush School\nazure_concord/Magistrate's house\nstormroot/Split Bough\n",
+  "goal": "town_doors",
+  "pos": [
+   -31.0,
+   -0.1,
+   -194.6
+  ],
+  "first_run": 1,
+  "bots": [
+   "Fang",
+   "Pip",
+   "Rook",
+   "Sage",
+   "Vesper"
+  ],
+  "runs": [
+   1,
+   2
+  ],
+  "times": 6,
+  "last_run": 2,
+  "status": "open",
+  "verdict": "unconfirmed",
+  "note": "Not reproduced. May be where the bot stood."
+ },
+ "crash-scripts/ui/hud.gd-_fill_pause": {
+  "title": "Game crashed in scripts/ui/hud.gd:1631 (_fill_pause)",
+  "severity": "crash",
+  "detail": "Found by Sage in a fresh-copy check run, then reproduced.",
+  "goal": "menus",
+  "pos": [],
+  "first_run": 2,
+  "last_run": 2,
+  "bots": [
+   "Sage"
+  ],
+  "runs": [
+   2
+  ],
+  "times": 1,
+  "status": "open",
+  "verdict": "confirmed",
+  "note": "THE GAME CAN CLOSE from the pause menu (Esc). Reproduced in a clean copy: clicking Save to slot / Back destroys the button mid-click every time, and the game crashed in 2 of 3 tries. _fill_pause() in hud.gd: old.free(); use remove_child + queue_free."
+ }
+}

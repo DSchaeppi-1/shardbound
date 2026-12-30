@@ -3,7 +3,7 @@
 > Resume here. Each session: read this file, pick the first unchecked item of the
 > current milestone, do it, run the smoke test, tick the box, commit, push.
 
-**Last updated:** 2026-12-29 (session 40: M23 creature combat / abilities / companion bonuses)
+**Last updated:** 2026-12-30 (playtest bots; before that session 40: M23 creature combat / abilities / companion bonuses)
 **Status:** M1, M4-M9, M11 (elemental mana) and M12 (danger & mystery) complete, M10 all but slope QA; M2 and M3 partly done (rest needs a dev PC or asset downloads) — playable slice, 386/386 smoke checks (voxel build adds 6; not re-run since 378).
 
 ## How to verify
@@ -322,6 +322,16 @@ Verified with **Forward+ screenshots** (lavapipe Vulkan): `apt-get install -y me
 - [x] Skinned, animated Riftwalker (S34 art pass): Kenney CC0 character (medium / feminine meshes, 10 clips: idle, walk, run, jump, attack, punch, shoot, crouch, death) in `scripts/player/skinned_body.gd`, which extends the procedural rig so dress / set_held / swing / cast / roll / hurt / land / animate keep working; anchors (hips, spine, head, arms, legs, grip) follow bones each frame; the glTF faces +Z like the rig (measured: toes point +Z; an S34 180-degree turn was wrong and removed in S35). Per-walker skins recoloured from the CC0 base by `tools/make_walker_skins.py` (`data/walker_looks.json`: skin, hair, trousers, tunic from the walker colour). Settings `character_model` "classic" brings back the primitive rig. 1 smoke check; tour spot `hero_closeup`. Outfit kit parts are placed for the old proportions - check them on the new body next
 - [x] Smooth creature skins (S36 art pass): `scripts/creatures/smooth_body.gd` smooth-unions each body's capsule / sphere primitives into a distance field, polygonises it (surface nets, 0.05 cells), weights every vertex to its 4 nearest primitives, and at runtime skins that mesh to bones copying the primitives' transforms (the procedural animation is unchanged; eyes / teeth / claws / extras still draw). Baked offline: `godot --headless --path . --script tools/bake_creature_meshes.gd [-- ids]` -> `assets/creatures/smooth/<id>.res` (43 bodies, 6 MB); a primitive signature check falls back to the primitives if a body plan changes without a re-bake. 1 smoke check. S36 later: per-species `shape` blocks in creatures.json (20 species + 6 guardians; `_reads` names the animal type: armoured dinosaur, big cat, rhino, deer, toad, tortoise, ram, sheep, lion, mammoth-boar, bull, frog, raptor-bird, troll...) read by `_build_quad` / `_build_biped` (wide bodies stand taller, heads placed past the chest, stylised bigger heads, biped arms join the smooth body); 'bands' skins -> 'mottled' (bands turned into gingham on round bodies). Tour shots `menagerie`, `menagerie2`, `menagerie3` (side-on line-ups). Owner (2026-12-29): a creature may be the same animal type as a card's creature, in our style - just not a copy of one card's design, name or art
 - [ ] Next ideas: god rays through jungle canopy, swamp dressing (mangrove roots, hanging moss), more Poly Haven models (rocks rock_07 / rock_09, tree_stump_01, dead_tree_trunk, shrub_04) - its trees are 0.3-7 M tris, too heavy without baking (kenney.nl returns 403 to scripted downloads)
+
+### Playtest bots (2026-12-30, owner request)
+- [x] Ten scripted bots play from the title screen and share a chat board that carries over between runs: `python tools/playtest.py run` (`board` to watch). Bots in `tests/playtest/`, records in `playtest/` (`board.jsonl`, `bugs.json` with a `verdict` per bug, `REPORT.md`). Two full iterations run.
+Confirmed bugs, not yet fixed (details in `playtest/bugs.json`):
+- [ ] **Game closes when you click Craft.** `hud.gd` `_clear_panel()` / `_title_header()` `c.free()` the button whose click is still running (also leaves used Accept / Turn in buttons on screen; a second Accept resets the quest). Tried in a scratch copy: `remove_child(c)` then `c.queue_free()` stopped it. **Same crash from the pause menu:** `_fill_pause` `old.free()` (crashed 2 of 3 tries).
+- [ ] 8 creatures whose favourite food is metal ore / aether shard cannot be fed it (`Creature.feed()` wants type "food"), and `best_food()` offers it first, so they cannot be tamed while you carry it.
+- [ ] `player.combat_target` keeps a freed creature: N (tame ability) and Scent of the Pack error until you hit something else.
+- [ ] `fx.gd` pooled dust puffs / footprints are freed with the scene: after Quit to title + Continue they error every step.
+- [ ] Six tool items, five tool hotkeys: owning all of them locks the wooden club off the hotbar.
+- [ ] E takes the nearest thing whatever you face; a tame behind you beats the Ward Stone / door in front.
 
 ## Session log
 - **S1 (2026-12-18):** research (4 tracks + report), engine pinned, full M1 slice, 30/30 tests, screenshots (tour hero invulnerable; tweak lighting in main.gd `_build_environment`).
