@@ -1,0 +1,679 @@
+{
+ "_doc": "Buying and selling (scripts/npc/trade.gd). worth = what a raw thing is worth in tallies, the coin the Gilded Tally strikes; made things follow from their recipe. kinds = the seven trades of every town: buys (item groups they take at a good price), always (stock that never runs out: item, how many), some (what the day's stock is drawn from), purse (tallies they can spend a day). keepers = who keeps which shop.",
+ "worth": {
+  "wood": 1,
+  "thatch": 0.5,
+  "fiber": 0.5,
+  "stone": 1,
+  "flint": 1.5,
+  "hide": 3,
+  "chitin": 4,
+  "metal_ore": 3,
+  "aether_shard": 12,
+  "feather": 2,
+  "thorn": 2,
+  "spores": 3,
+  "glowdust": 4,
+  "ember_scale": 15,
+  "storm_crystal": 20,
+  "berries": 1,
+  "mushroom": 1.5,
+  "nectar": 4,
+  "raw_meat": 2,
+  "prime_meat": 8,
+  "narcoberry": 2,
+  "bandit_crown": 450
+ },
+ "kinds": {
+  "smith": {
+   "title": "Weapons",
+   "buys": [
+    "weapon",
+    "ammo",
+    "metal_ingot",
+    "metal_ore",
+    "flint",
+    "aethersteel"
+   ],
+   "always": [
+    [
+     "hunter_arrows",
+     60
+    ],
+    [
+     "hunter_bolts",
+     60
+    ],
+    [
+     "iron_arrows",
+     40
+    ],
+    [
+     "iron_bolts",
+     40
+    ]
+   ],
+   "some": "weapon",
+   "count": 7,
+   "purse": 420
+  },
+  "armor": {
+   "title": "Armor",
+   "buys": [
+    "worn",
+    "shield",
+    "chitin",
+    "metal_ingot",
+    "hide"
+   ],
+   "always": [
+    [
+     "chitin",
+     20
+    ],
+    [
+     "metal_ingot",
+     12
+    ]
+   ],
+   "some": "worn",
+   "count": 8,
+   "purse": 420
+  },
+  "tailor": {
+   "title": "Clothes and cloth",
+   "buys": [
+    "cloth",
+    "hide",
+    "fiber",
+    "feather",
+    "worn"
+   ],
+   "always": [
+    [
+     "fiber",
+     120
+    ],
+    [
+     "hide",
+     30
+    ],
+    [
+     "feather",
+     20
+    ]
+   ],
+   "some": "cloth",
+   "count": 6,
+   "purse": 260
+  },
+  "magic": {
+   "title": "Magic",
+   "buys": [
+    "arcane",
+    "aether_shard",
+    "glowdust",
+    "storm_crystal",
+    "ember_scale",
+    "spores",
+    "mana_draught"
+   ],
+   "always": [
+    [
+     "mana_draught",
+     8
+    ],
+    [
+     "aether_shard",
+     15
+    ],
+    [
+     "glowdust",
+     25
+    ],
+    [
+     "storm_crystal",
+     3
+    ],
+    [
+     "ember_scale",
+     3
+    ]
+   ],
+   "some": "arcane",
+   "count": 5,
+   "purse": 380
+  },
+  "cook": {
+   "title": "Food",
+   "buys": [
+    "food",
+    "berries",
+    "mushroom",
+    "raw_meat",
+    "prime_meat",
+    "nectar",
+    "wood"
+   ],
+   "always": [
+    [
+     "cooked_meat",
+     20
+    ],
+    [
+     "berries",
+     60
+    ],
+    [
+     "mushroom",
+     25
+    ],
+    [
+     "nectar",
+     12
+    ],
+    [
+     "prime_meat",
+     6
+    ],
+    [
+     "narcoberry",
+     20
+    ]
+   ],
+   "some": "",
+   "count": 0,
+   "purse": 180
+  },
+  "inn": {
+   "title": "Board and lodging",
+   "buys": [
+    "food",
+    "nectar"
+   ],
+   "always": [
+    [
+     "cooked_meat",
+     10
+    ],
+    [
+     "nectar",
+     15
+    ],
+    [
+     "kibble",
+     4
+    ]
+   ],
+   "some": "",
+   "count": 0,
+   "purse": 160,
+   "bed": 14
+  },
+  "cards": {
+   "title": "Cards and curiosities",
+   "buys": [
+    "trophyless",
+    "any"
+   ],
+   "always": [
+    [
+     "thorn",
+     30
+    ],
+    [
+     "spores",
+     15
+    ]
+   ],
+   "some": "arcane",
+   "count": 2,
+   "purse": 320,
+   "lesson": 90
+  },
+  "saddler": {
+   "title": "Saddles",
+   "buys": [
+    "saddle",
+    "hide"
+   ],
+   "always": [
+    [
+     "hide",
+     25
+    ]
+   ],
+   "some": "saddle",
+   "count": 8,
+   "purse": 300
+  }
+ },
+ "keepers": {
+  "tilda_thwaite": {
+   "town": "azure_concord",
+   "kind": "cook",
+   "shop": "table",
+   "name": "The Level Table"
+  },
+  "osric_hale": {
+   "town": "azure_concord",
+   "kind": "inn",
+   "shop": "inn",
+   "name": "The Ninth Bell"
+  },
+  "ivo_hale": {
+   "town": "azure_concord",
+   "kind": "smith",
+   "shop": "forge",
+   "name": "True Edge"
+  },
+  "selwyn_thwaite": {
+   "town": "azure_concord",
+   "kind": "magic",
+   "shop": "clock",
+   "name": "The Water Clock"
+  },
+  "lettice_quarrie": {
+   "town": "azure_concord",
+   "kind": "cards",
+   "shop": "index",
+   "name": "The Index"
+  },
+  "constance_hale": {
+   "town": "azure_concord",
+   "kind": "tailor",
+   "shop": "seam",
+   "name": "Straight Seam"
+  },
+  "barnaby_stroud": {
+   "town": "azure_concord",
+   "kind": "armor",
+   "shop": "measure",
+   "name": "Measure for Measure"
+  },
+  "bero_crook": {
+   "town": "cinderhorde",
+   "kind": "cook",
+   "shop": "kitchen",
+   "name": "The Vent Kitchen"
+  },
+  "juna_crook": {
+   "town": "cinderhorde",
+   "kind": "inn",
+   "shop": "tents",
+   "name": "The Ring of Tents"
+  },
+  "tarn_coll": {
+   "town": "cinderhorde",
+   "kind": "smith",
+   "shop": "stone",
+   "name": "The Cooling Stone"
+  },
+  "ash_coll": {
+   "town": "cinderhorde",
+   "kind": "magic",
+   "shop": "bells",
+   "name": "The Bell Mouth"
+  },
+  "zeb_crook": {
+   "town": "cinderhorde",
+   "kind": "cards",
+   "shop": "box",
+   "name": "The Ammo Box"
+  },
+  "petra_crook": {
+   "town": "cinderhorde",
+   "kind": "tailor",
+   "shop": "bolt",
+   "name": "The Grey Bolt"
+  },
+  "marta_gault": {
+   "town": "cinderhorde",
+   "kind": "armor",
+   "shop": "anvil",
+   "name": "The Patient Anvil"
+  },
+  "honor_vane": {
+   "town": "gilded_accord",
+   "kind": "cook",
+   "shop": "clause",
+   "name": "The Sweet Clause"
+  },
+  "lucan_vane": {
+   "town": "gilded_accord",
+   "kind": "inn",
+   "shop": "word",
+   "name": "The Kept Word"
+  },
+  "sabine_oakes": {
+   "town": "gilded_accord",
+   "kind": "smith",
+   "shop": "accounts",
+   "name": "Settled Accounts"
+  },
+  "theodora_oakes": {
+   "town": "gilded_accord",
+   "kind": "magic",
+   "shop": "knotted",
+   "name": "The Knotted Room"
+  },
+  "felix_vane": {
+   "town": "gilded_accord",
+   "kind": "cards",
+   "shop": "tables",
+   "name": "Double or Nothing"
+  },
+  "perpetua_stroud": {
+   "town": "gilded_accord",
+   "kind": "tailor",
+   "shop": "loop",
+   "name": "The Last Loop"
+  },
+  "casimir_stroud": {
+   "town": "gilded_accord",
+   "kind": "armor",
+   "shop": "coats",
+   "name": "Nine Coats"
+  },
+  "hugo_gault": {
+   "town": "quickgene_lab",
+   "kind": "cook",
+   "shop": "boil",
+   "name": "The Soft Boil"
+  },
+  "tamsin_gault": {
+   "town": "quickgene_lab",
+   "kind": "inn",
+   "shop": "nursery",
+   "name": "The Night Nursery"
+  },
+  "quill_pell": {
+   "town": "quickgene_lab",
+   "kind": "smith",
+   "shop": "rack",
+   "name": "The Growing Rack"
+  },
+  "edda_venn": {
+   "town": "quickgene_lab",
+   "kind": "magic",
+   "shop": "draft",
+   "name": "The Second Draft"
+  },
+  "fitch_gault": {
+   "town": "quickgene_lab",
+   "kind": "cards",
+   "shop": "pictures",
+   "name": "The Baby Pictures"
+  },
+  "dorothea_gault": {
+   "town": "quickgene_lab",
+   "kind": "tailor",
+   "shop": "pocket",
+   "name": "Bottle Pocket"
+  },
+  "rowena_pell": {
+   "town": "quickgene_lab",
+   "kind": "armor",
+   "shop": "shield",
+   "name": "The Round Shield"
+  },
+  "odo_lisk": {
+   "town": "rotbloom_circle",
+   "kind": "cook",
+   "shop": "kitchen",
+   "name": "The Mushroom Kitchen"
+  },
+  "daisy_lisk": {
+   "town": "rotbloom_circle",
+   "kind": "inn",
+   "shop": "lamp",
+   "name": "The Low Lamp"
+  },
+  "moss_pike": {
+   "town": "rotbloom_circle",
+   "kind": "smith",
+   "shop": "forge",
+   "name": "The Drowned Forge"
+  },
+  "fenella_tull": {
+   "town": "rotbloom_circle",
+   "kind": "magic",
+   "shop": "door",
+   "name": "The Soft Door"
+  },
+  "linus_lisk": {
+   "town": "rotbloom_circle",
+   "kind": "cards",
+   "shop": "cards",
+   "name": "Pressed Flat"
+  },
+  "clementine_lisk": {
+   "town": "rotbloom_circle",
+   "kind": "tailor",
+   "shop": "brim",
+   "name": "Under the Brim"
+  },
+  "agnes_rell": {
+   "town": "rotbloom_circle",
+   "kind": "armor",
+   "shop": "shell",
+   "name": "The Shell House"
+  },
+  "dunstan_pike": {
+   "town": "skyforge",
+   "kind": "cook",
+   "shop": "canteen",
+   "name": "Third Shift"
+  },
+  "ottoline_pike": {
+   "town": "skyforge",
+   "kind": "inn",
+   "shop": "bunk",
+   "name": "The Swinging Bunk"
+  },
+  "rook_tolliver": {
+   "town": "skyforge",
+   "kind": "smith",
+   "shop": "shed",
+   "name": "The Loud Shed"
+  },
+  "ignace_farrow": {
+   "town": "skyforge",
+   "kind": "magic",
+   "shop": "weather",
+   "name": "Bottled Weather"
+  },
+  "minnow_pike": {
+   "town": "skyforge",
+   "kind": "cards",
+   "shop": "board",
+   "name": "The Tally Board"
+  },
+  "halloran_tolliver": {
+   "town": "skyforge",
+   "kind": "tailor",
+   "shop": "knots",
+   "name": "Good Knots"
+  },
+  "greta_hale": {
+   "town": "skyforge",
+   "kind": "armor",
+   "shop": "wall",
+   "name": "The Wall"
+  },
+  "hettie_farrow": {
+   "town": "stormroot",
+   "kind": "cook",
+   "shop": "spoon",
+   "name": "The Long Spoon"
+  },
+  "tansy_farrow": {
+   "town": "stormroot",
+   "kind": "inn",
+   "shop": "loft",
+   "name": "The Hammock Loft"
+  },
+  "nell_farrow": {
+   "town": "stormroot",
+   "kind": "smith",
+   "shop": "works",
+   "name": "The Many Hands Works"
+  },
+  "corin_sallow": {
+   "town": "stormroot",
+   "kind": "magic",
+   "shop": "glass",
+   "name": "The Second Ahead"
+  },
+  "bertil_dace": {
+   "town": "stormroot",
+   "kind": "cards",
+   "shop": "twig",
+   "name": "The Tally Twig"
+  },
+  "joss_farrow": {
+   "town": "stormroot",
+   "kind": "tailor",
+   "shop": "rope",
+   "name": "White Rope"
+  },
+  "eamon_farrow": {
+   "town": "stormroot",
+   "kind": "armor",
+   "shop": "rod",
+   "name": "The Grounding Post"
+  },
+  "brynja": {
+   "town": "thornwild_pact",
+   "kind": "cook",
+   "shop": "pit",
+   "name": "The Smoke Pit"
+  },
+  "tovi": {
+   "town": "thornwild_pact",
+   "kind": "inn",
+   "shop": "den",
+   "name": "The Open Den"
+  },
+  "brannoc": {
+   "town": "thornwild_pact",
+   "kind": "smith",
+   "shop": "anvil",
+   "name": "The Horn Anvil"
+  },
+  "ysra": {
+   "town": "thornwild_pact",
+   "kind": "magic",
+   "shop": "briar",
+   "name": "The Listening Briar"
+  },
+  "pip_stroud": {
+   "town": "thornwild_pact",
+   "kind": "cards",
+   "shop": "stump",
+   "name": "Porter's Stump"
+  },
+  "saffi": {
+   "town": "thornwild_pact",
+   "kind": "tailor",
+   "shop": "vat",
+   "name": "The Blue Vat"
+  },
+  "dagny": {
+   "town": "thornwild_pact",
+   "kind": "armor",
+   "shop": "skin",
+   "name": "The Second Skin"
+  },
+  "silvio_rell": {
+   "town": "veilmind",
+   "kind": "cook",
+   "shop": "spoon",
+   "name": "The Borrowed Spoon"
+  },
+  "odette_vane": {
+   "town": "veilmind",
+   "kind": "inn",
+   "shop": "stair",
+   "name": "The Stair That Stops"
+  },
+  "wade_rell": {
+   "town": "veilmind",
+   "kind": "smith",
+   "shop": "edge",
+   "name": "The Quiet Edge"
+  },
+  "imelda_rell": {
+   "town": "veilmind",
+   "kind": "magic",
+   "shop": "jars",
+   "name": "The Jar You Left"
+  },
+  "vesper_sallow": {
+   "town": "veilmind",
+   "kind": "cards",
+   "shop": "half",
+   "name": "The Other Half"
+  },
+  "nico_sallow": {
+   "town": "veilmind",
+   "kind": "tailor",
+   "shop": "sleeve",
+   "name": "The Sewn Sleeve"
+  },
+  "sidony_vane": {
+   "town": "veilmind",
+   "kind": "armor",
+   "shop": "hook",
+   "name": "The Empty Hook"
+  },
+  "wynn_orrin": {
+   "town": "verdant_wardens",
+   "kind": "cook",
+   "shop": "pail",
+   "name": "The Warm Pail"
+  },
+  "alder_orrin": {
+   "town": "verdant_wardens",
+   "kind": "inn",
+   "shop": "tents",
+   "name": "The Leaning Tents"
+  },
+  "sorrel_coll": {
+   "town": "verdant_wardens",
+   "kind": "smith",
+   "shop": "bough",
+   "name": "The Bent Bough"
+  },
+  "robin_coll": {
+   "town": "verdant_wardens",
+   "kind": "magic",
+   "shop": "tree",
+   "name": "The Hollow Tree"
+  },
+  "marigold_bramley": {
+   "town": "verdant_wardens",
+   "kind": "cards",
+   "shop": "notice",
+   "name": "The Notice Tree"
+  },
+  "jonty_bramley": {
+   "town": "verdant_wardens",
+   "kind": "tailor",
+   "shop": "undyed",
+   "name": "Undyed"
+  },
+  "aldis_orrin": {
+   "town": "verdant_wardens",
+   "kind": "armor",
+   "shop": "fleece",
+   "name": "The Second Fleece"
+  },
+  "arni": {
+   "town": "thornwild_pact",
+   "kind": "saddler",
+   "shop": "gate",
+   "name": "Arni's saddles"
+  }
+ }
+}

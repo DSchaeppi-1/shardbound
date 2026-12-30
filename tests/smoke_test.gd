@@ -565,6 +565,21 @@ func run(m: Node) -> void:
 			break
 		await frames(1)
 	check(hc.avatars.size() == 1, "remote Riftwalker shows up as an avatar")
+	cc.send_look({"walker": "thessa", "gear": {"chest": "azure_concord_chest", "head": "iron_helm", "legs": "berries", "nose": "iron_helm"}, "outfit": "", "held": "iron_dagger", "edge": "storm_edge"})
+	var ally: Node3D = hc.avatars.values()[0]
+	for i in 120:
+		if ally.has_meta("look"):
+			break
+		await frames(1)
+	var ab: Node = ally.get_node_or_null("Body")
+	check(ab != null and ab.worn.get("chest", "") == "azure_concord_chest" and ab.worn.get("legs", "") == "" and ab.held_id == "iron_dagger" and (ab.grip.get_child(0) as MeshInstance3D).material_overlay != null, "a partner is seen in the armor they wear, weapon and its spell included; nonsense is ignored")
+	var acts: int = hc.acts_received
+	for i in 60:
+		if hc.acts_received > acts:
+			break
+		cc.send_act("swing")
+		await frames(1)
+	check(hc.acts_received > acts, "partners see each other strike")
 	var cp_slot := "7777,7777,0,floor"
 	var cp: Dictionary = {"piece": "foundation", "tier": "wood", "cell": [7777, 7777], "level": 0, "slot": cp_slot, "hp": 900.0,
 		"origin": [p.global_position.x + 30.0, p.global_position.y, p.global_position.z], "basis": [1, 0, 0, 0, 1, 0, 0, 0, 1]}
@@ -974,6 +989,8 @@ func run(m: Node) -> void:
 	check(wx.particles_on("rain") and wx.wind_mult() > 2.0 and float(main.grass._mat.get_shader_parameter("sway")) > float(sway0 if sway0 != null else 0.18) * 2.0, "storm: rain particles + strong wind on the grass")
 	check(float(main.streamer._ground_mat.get_shader_parameter("wetness")) > 0.9 and Sound.rain_level > 0.5, "storm wets the ground and plays rain")
 	await frames(2)
+	for i in 2:                         # the sky is set on drawn frames, not physics ones
+		await get_tree().process_frame
 	check(absf(main.env.fog_density - (main.fog_base + wx.fog_extra())) < 1e-4 and wx.fog_extra() > 0.0, "weather adds fog on top of the district fog (%.5f = %.5f + %.5f)" % [main.env.fog_density, main.fog_base, wx.fog_extra()])
 	var fl0: int = wx.flashes
 	wx.flash()
@@ -1356,10 +1373,10 @@ func run(m: Node) -> void:
 		arm_min = minf(arm_min, rig.arm_r.rotation.x)
 	check(arm_min < -1.5, "attack raises the sword arm overhead (%.2f rad)" % arm_min)
 	rig.set_held("spear")
-	var held_n: int = rig.grip.get_child_count()
+	var held_n: int = (rig.grip.get_child(0) as MeshInstance3D).mesh.get_surface_count() if rig.grip.get_child_count() == 1 else 0
 	rig.set_held("")
 	await get_tree().process_frame
-	check(held_n >= 2 and rig.grip.get_child_count() == 0, "equipped tool shows in the hand (spear: %d parts) and clears for fists" % held_n)
+	check(held_n >= 3 and rig.grip.get_child_count() == 0, "equipped tool shows in the hand (spear: %d materials) and clears for fists" % held_n)
 	var blinks0: int = rig.blink_count
 	for i in 400:
 		rig.animate(1.0 / 60.0, 0.0, true)
@@ -1478,6 +1495,12 @@ func run(m: Node) -> void:
 		fcb.animate(1.0 / 60.0, 0.0, true, false)
 	check(fang and fcb.expression == "out" and fcb.eye_pivots[0].scale.y < 0.3, "creatures scowl when hunting and shut their eyes when knocked out")
 	fcb.queue_free()
+	var plain_n := rig.find_children("*", "MeshInstance3D", true, false).size()
+	rig.wear({"head": "iron_helm", "chest": "cinderhorde_chest", "legs": "plate_legs", "hands": "hide_hands", "feet": "iron_boots", "offhand": "elemental_shield", "neck": "ember_charm"})
+	var shown: Array = rig._worn_nodes.values().filter(func(a: Array) -> bool: return a.size() > 0)
+	rig.wear({})
+	await get_tree().process_frame
+	check(shown.size() == 7 and rig.find_children("*", "MeshInstance3D", true, false).size() == plain_n, "the classic rig wears armor too, and takes it off again")
 	rig.queue_free()
 	var cav: Node3D = main.coop._make_avatar("Ally")
 	check(cav.get_node_or_null("Body") != null, "co-op avatars use the same rig")
@@ -3796,7 +3819,7 @@ func _m24_bandits(p: Node3D) -> void:
 	var human_ok: bool = b0.human != null and not b0.body.visible and b0.is_in_group("bandit") and b0.is_in_group("creature")
 	check(crew.size() == (want["large"]["crew"] as Array).size() and human_ok, "the crew turns out: %d bandits, skinned humans with weapons (%s)" % [crew.size(), b0.display_name()])
 	b0.take_damage(0.0, 500.0, p)
-	check(b0.torpor == 0.0 and not b0.feed("cooked_meat") and b0.state != Creature.State.UNCONSCIOUS, "bandits can't be knocked out or tamed")
+	check(b0.torpor == 0.0 and not b0.feed("cooked_meat") and b0.state != Creature.State.UNCONSCIOUS, "bandits can't be knocked out or fed into friendship")
 	# Aggro and the leash.
 	var thug: Creature = null
 	var archer: Creature = null

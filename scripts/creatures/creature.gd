@@ -134,7 +134,7 @@ func _recalc() -> void:
 
 func stat(s: String) -> float:
 	match s:
-		"damage": return float(def.get("damage", 10)) * (1.0 + 0.05 * points["damage"]) * maxf(maturity, 0.3) * (1.0 + IMPRINT_BONUS * imprint)
+		"damage": return (1.0 + GameState.set_bonus("tame_damage") if tamed and owner_peer == 0 and not puppet else 1.0) * float(def.get("damage", 10)) * (1.0 + 0.05 * points["damage"]) * maxf(maturity, 0.3) * (1.0 + IMPRINT_BONUS * imprint)
 		"speed": return float(def.get("speed", 6)) * (1.0 + 0.02 * points["speed"]) * (load_speed_mult() if not inventory.is_empty() else 1.0)
 		"carry": return float(def.get("carry", 100)) * (1.0 + 0.05 * points["carry"])
 	return max_hp
@@ -1200,6 +1200,20 @@ func _coop() -> Node:
 	return get_meta("coop") if has_meta("coop") else get_tree().get_first_node_in_group("coop")
 
 
+## The right body for a kind: people of the wilds are bandit.gd, the rest are us.
+static func of(id: String) -> Creature:
+	return load("res://scripts/creatures/bandit.gd").new() if GameData.bandits.has(id) else Creature.new()
+
+
+## What E offers somebody who is not a tame ("" = nothing).
+func parley() -> String:
+	return ""
+
+
+func answer_parley() -> void:
+	pass
+
+
 func toggle_follow() -> void:
 	if not tamed:
 		return
@@ -1468,7 +1482,7 @@ static func inherit(mother: Creature, father: Creature) -> Dictionary:
 	var muts := mother.mutations + father.mutations
 	var shift := mother.color_shift if randf() < 0.5 else father.color_shift
 	var mutated := false
-	if randf() < MUTATION_CHANCE:
+	if randf() < MUTATION_CHANCE + GameState.set_bonus("breed_mutation"):
 		pts[STATS[randi() % STATS.size()]] += 2
 		muts += 1
 		shift += randf_range(-0.15, 0.15)

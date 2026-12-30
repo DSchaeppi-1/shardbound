@@ -4,7 +4,8 @@ extends Control
 ## you carry on the right.
 ##   Crafting (C)  Inventory (I)  Spells (L)  Engrams (O)  Map (M)  Quests (J)
 ## Hovering a piece of gear compares it with the one you have on. Click wears or
-## eats it, dragging works too, X drops one (Shift: all), R repairs.
+## eats it, dragging works too, X drops one (Shift: all), R repairs, Z takes apart.
+## A shopkeeper opens one more page, "trade", which has no tab.
 
 const UITheme := preload("res://scripts/ui/ui_theme.gd")
 const Icons := preload("res://scripts/ui/item_icons.gd")
@@ -13,8 +14,9 @@ const Craft := preload("res://scripts/magic/spellcraft.gd")
 const TABS := [["craft", "CRAFTING", "tab_craft"], ["inventory", "INVENTORY", "tab_all"], ["spells", "SPELLS", "tab_spells"], ["engrams", "ENGRAMS", "tab_engrams"], ["map", "MAP", "recall"], ["quests", "QUESTS", "tab_other"]]
 const SIDE_L := ["head", "neck", "hands", "weapon"]
 const SIDE_R := ["chest", "legs", "feet", "offhand"]
-const FILTERS := [["all", "tab_all", "Everything"], ["gear", "tab_armor", "Armor & weapons"], ["food", "tab_food", "Food"], ["matter", "tab_matter", "Materials"], ["other", "tab_other", "Saddles & keepsakes"]]
-const SORTS := ["type", "rarity", "weight", "name"]
+const FILTERS := [["all", "tab_all", "Everything"], ["gear", "tab_armor", "Armor & weapons"], ["food", "tab_food", "Food"], ["matter", "tab_matter", "Materials"], ["other", "tab_other", "Saddles, arrows & keepsakes"]]
+const SORTS := ["type", "rarity", "value", "weight", "name"]
+const Trade := preload("res://scripts/npc/trade.gd")
 const BRANCHES := [["all", "tab_all", "Everything"], ["arms", "tab_arms", "Tools & weapons"], ["armor", "tab_armor", "Armor"], ["craft", "tab_craft", "Materials & food"], ["saddles", "tab_saddles", "Saddles"]]
 const TIERS := [["cantrip", "Cantrips", "Quick, cheap, always at hand"], ["sorcery", "Sorceries", "Stand your ground: a hard blow breaks them"], ["high", "High magic", "Rooted while casting, and it eats reagents"]]
 const DIM := Color(0.62, 0.62, 0.6)
@@ -45,6 +47,7 @@ var _dirty := false
 var _spin_v := 0.0
 var _scroll: ScrollContainer = null
 var _keep_scroll := 0
+var keeper: Dictionary = {}         # the shopkeeper of the trade page
 
 
 func setup(h: Node) -> void:
@@ -135,6 +138,7 @@ func close() -> void:
 	hide_tip()
 	var was := tab
 	tab = ""
+	_clear_shelf()
 	if was == "map" and hud.world_map_open():
 		hud.toggle_world_map()
 	if was == "quests":
@@ -144,6 +148,8 @@ func close() -> void:
 
 
 func step_tab(by: int) -> void:
+	if tab == "trade":
+		return
 	var names: Array = TABS.map(func(t: Array) -> String: return t[0])
 	open(names[posmod(names.find(tab) + by, names.size())])
 
@@ -171,6 +177,7 @@ func _pic(tex: Texture2D, size: float, tint := Color.WHITE) -> TextureRect:
 	t.custom_minimum_size = Vector2.ONE * size
 	t.self_modulate = tint
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	return t
 
 
@@ -302,7 +309,7 @@ func _fill_header() -> void:
 	bar.value = GameState.xp
 	lv.add_child(bar)
 	head_info.add_child(lv)
-	for v: Array in [["tab_engrams", "%d" % GameState.engram_points, "engram points to spend", Color(0.65, 0.85, 1.0)],
+	for v: Array in [["coin", "%d" % GameState.coins, "tallies, the coin of the Gilded Tally", Color(1.0, 0.82, 0.4)], ["tab_engrams", "%d" % GameState.engram_points, "engram points to spend", Color(0.65, 0.85, 1.0)],
 			["stat_weight", "%.1f / %.0f" % [GameState.carry_weight(), GameState.max_carry()], "carried", BAD if GameState.overloaded() else Color(0.9, 0.88, 0.8)]]:
 		var box := _hbox(6)
 		box.tooltip_text = v[2]
@@ -343,6 +350,7 @@ func refresh() -> void:
 		"craft": _page_craft()
 		"spells": _page_spells()
 		"engrams": _page_engrams()
+		"trade": _page_trade()
 		"quests": footer.text = "Esc  close"
 	if _scroll:
 		var keep := _keep_scroll
@@ -378,9 +386,16 @@ func _input(e: InputEvent) -> void:
 			JOY_BUTTON_Y: _repair(hovered)
 			_: return
 		get_viewport().set_input_as_handled()
-	elif e is InputEventKey and e.pressed and not e.echo and tab == "inventory" and hovered != "":
+	elif e is InputEventKey and e.pressed and not e.echo and tab in ["inventory", "trade"] and hovered != "":
 		var k: int = e.physical_keycode if e.physical_keycode != 0 else e.keycode
-		if k == KEY_X:
+		if tab == "trade":
+			return
+		if k == KEY_Z:
+			_salvage(hovered)
+		elif k >= KEY_2 and k <= KEY_6 and GameState.slot_of(hovered) == "weapon":
+			GameState.set_bar(k - KEY_2, hovered)
+			Events.say("%s is on key %d" % [GameState.piece_name(hovered), k - KEY_0])
+		elif k == KEY_X:
 			_drop(hovered, e.shift_pressed)
 		elif k == KEY_R:
 			_repair(hovered)
@@ -394,7 +409,7 @@ func _input(e: InputEvent) -> void:
 # ------------------------------------------------------------------ inventory
 
 func _page_inventory() -> void:
-	footer.text = "Click  wear / take off / eat      X  drop one   Shift+X  all      R  repair      1-4  put food on a quick key      Drag the figure to turn it      I / Esc  close"
+	footer.text = "Click  wear / take off / eat      X  drop one   Shift+X  all      R  repair      Z  take apart      1-4  food on a quick key      2-6  weapon on a key      Drag the figure to turn it      I / Esc  close"
 	var row := _hbox(26)
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	body.add_child(row)
@@ -481,8 +496,6 @@ func _doll_side() -> Control:
 			_dress_doll()
 			if GameState.worn_outfit != "":
 				frame.add_child(_wrapped("The %s outfit is worn over your armor. Its envoy can take it off you again." % GameData.guild_name(GameState.worn_outfit), 12, DIM, 200))
-			elif not doll_body.has_method("play"):
-				frame.add_child(_wrapped("The classic character model does not show armor. The skinned one does (Settings).", 12, DIM, 200))
 			row.add_child(frame)
 	return row
 
@@ -548,7 +561,7 @@ static func _group(id: String) -> String:
 		return "gear"
 	match str(GameData.items.get(id, {}).get("type", "")):
 		"food": return "food"
-		"saddle": return "other"
+		"saddle", "ammo": return "other"
 	return "other" if id.ends_with("sigil") or id.ends_with("trophy") else "matter"
 
 
@@ -558,7 +571,8 @@ func _carried() -> Array:
 	var key := func(k: String) -> Array:
 		match sort:
 			"rarity": return [-GameState.quality(k) if GameState.is_gear(k) else 1, order.find(_group(k))]
-			"weight": return [-float(GameData.items.get(k, {}).get("weight", 0.5)) * GameState.count(k), 0]
+			"weight": return [-GameState.piece(k, "weight") * GameState.count(k), 0]
+			"value": return [-Trade.worth(k) * GameState.count(k), 0]
 			"name": return [0, 0]
 		return [order.find(_group(k)), Facts.SLOTS.keys().find(GameState.slot_of(k))]
 	ids.sort_custom(func(a: String, b: String) -> bool:
@@ -656,7 +670,7 @@ func _pack() -> Control:
 func _item_cell(id: String) -> Button:
 	var on := GameState.is_gear(id) and GameState.worn(GameState.slot_of(id)) == id
 	var b := _tile(98, Facts.color(id), on)
-	_fill_tile(b, Icons.icon(id), Color.WHITE, 15)
+	_fill_tile(b, Icons.icon(id), Color.WHITE, 7 if GameState.is_gear(id) else 15)
 	var n := GameState.count(id)
 	if n > 1:
 		_corner(b, str(n), Color.WHITE)
@@ -706,6 +720,15 @@ func _repair(id: String) -> void:
 		for k: String in c:
 			parts.append("%d %s" % [c[k], GameData.item_name(k)])
 		Events.say("Repairing it takes %s" % ", ".join(parts))
+
+
+func _salvage(id: String) -> void:
+	if not GameState.is_gear(id):
+		return
+	if GameState.worn(GameState.slot_of(id)) == id:
+		Events.say("Take it off first")
+	else:
+		GameState.salvage(id)
 
 
 func _drop_strip() -> Control:
@@ -869,7 +892,7 @@ func _card(id: String, against: String, flag: String) -> Control:
 	var top := _hbox(10)
 	top.add_child(_pic(Icons.icon(id), 42))
 	var nm := _vbox(-1)
-	nm.add_child(_text(GameData.item_name(id), 17, Color(1, 0.98, 0.93)))
+	nm.add_child(_text(GameState.piece_name(id), 17, Color(1, 0.98, 0.93)))
 	nm.add_child(_text(Facts.kind(id), 13, col))
 	top.add_child(nm)
 	v.add_child(top)
@@ -882,18 +905,40 @@ func _card(id: String, against: String, flag: String) -> Control:
 	var lv := int(GameData.recipe_for(id).get("level", 0))
 	if lv > 1 and GameState.is_gear(id):
 		facts.add_child(_text("Engram level %d" % lv, 13, DIM))
-	facts.add_child(_text("Weight %.1f%s" % [float(GameData.items.get(id, {}).get("weight", 0.5)) * maxi(1, GameState.count(id)), "   (%d)" % GameState.count(id) if GameState.count(id) > 1 else ""], 13, DIM))
+	if GameState.is_gear(id) and not (GameState.made.get(id, {}).get("mods", {}) as Dictionary).is_empty():
+		_mods_line(facts, id)
+	var w := Trade.worth(id)
+	if w >= 1.0:
+		facts.add_child(_text("Worth %.0f %s%s" % [w, "tally" if roundi(w) == 1 else "tallies", "   (%.0f)" % (w * GameState.count(id)) if GameState.count(id) > 1 else ""], 13, Color(0.9, 0.78, 0.45)))
+	facts.add_child(_text("Weight %.1f%s" % [GameState.piece(id, "weight") * maxi(1, GameState.count(id)), "   (%d)" % GameState.count(id) if GameState.count(id) > 1 else ""], 13, DIM))
 	v.add_child(facts)
 	var about := Facts.about(id)
 	if about != "" and not GameState.is_gear(id) or id == "torch":
 		v.add_child(_wrapped(about, 13, Color(0.8, 0.79, 0.74), 230))
+	var set_text := Facts.set_line(id)
+	if set_text != "":
+		v.add_child(_wrapped(set_text, 12, Color(0.6, 0.85, 1.0), 230))
 	c.custom_minimum_size.x = 232
 	return c
 
 
+## How each number came out against the plan: "Damage +12%   Speed -3%".
+func _mods_line(into: VBoxContainer, id: String) -> void:
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 14)
+	g.add_theme_constant_override("v_separation", 0)
+	var mods: Dictionary = GameState.made[id]["mods"]
+	for k: String in mods:
+		var d := (float(mods[k]) - 1.0) * 100.0
+		g.add_child(_text("%s %+.0f%%" % [{"power": "Bonuses", "wear": "Durability", "weight": "Lightness"}.get(k, k.capitalize()), d], 11, GOOD.darkened(0.1) if d > 0.5 else (BAD.lightened(0.1) if d < -0.5 else DIM)))
+	into.add_child(_text("Made against the plan", 11, DIM))
+	into.add_child(g)
+
+
 ## Stat lines; against = another item, whose numbers give the green and red.
-func _number_rows(v: VBoxContainer, id: String, against := "") -> void:
-	var mine := Facts.numbers(id)
+func _number_rows(v: VBoxContainer, id: String, against := "", plan := false) -> void:
+	var mine := Facts.numbers(id, plan)
 	var theirs := Facts.numbers(against) if against != "" else {}
 	for k: String in mine.keys() + theirs.keys().filter(func(x: String) -> bool: return not mine.has(x)):
 		var n: Array = mine[k] if mine.has(k) else theirs[k]
@@ -902,7 +947,11 @@ func _number_rows(v: VBoxContainer, id: String, against := "") -> void:
 		var l := _text(n[0], 14, Color(0.86, 0.85, 0.8) if mine.has(k) else DIM)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		r.add_child(l)
-		r.add_child(_text(str(n[2]) % val if mine.has(k) else "-", 14, Color.WHITE))
+		var range_: Array = n[4] if mine.has(k) else []
+		if plan and not range_.is_empty():               # what you could end up with
+			r.add_child(_text(str(n[2]) % range_[0] + " to " + str(n[2]) % range_[1], 14, Color.WHITE))
+		else:
+			r.add_child(_text(str(n[2]) % val if mine.has(k) else "-", 14, Color.WHITE if not k.begins_with("p_") else Color(0.75, 0.6, 1.0)))
 		if against != "":
 			var d := val - (float(theirs[k][1]) if theirs.has(k) else 0.0)
 			var better := (d < 0.0) if n[3] else (d > 0.0)
@@ -1002,6 +1051,9 @@ func _spring(rv: VBoxContainer) -> void:
 func _learn_button(rv: VBoxContainer, id: String) -> void:
 	var why := GameState.engram_block(id)
 	var pts := int(GameState.engram(id).get("points", 0))
+	var group := str(GameState.engram(id).get("group", ""))
+	if group != "":
+		rv.add_child(_text("Teaches all five pieces of the set." if group.ends_with("armor") else "Teaches arrows and bolts of this kind.", 13, Color(0.65, 0.85, 1.0)))
 	var b := _plain("Learn for %d points" % pts if why == "" else ("Needs %s" % why if why.contains("points") else why), func() -> void:
 		if GameState.learn(id):
 			refresh(), 18)
@@ -1016,7 +1068,11 @@ func _learn_button(rv: VBoxContainer, id: String) -> void:
 
 func _page_craft() -> void:
 	footer.text = "Click  choose      Double click  craft it      C / Esc  close"
-	var parts := _split(_tabs(BRANCHES, branch, func(id: String) -> void: branch = id))
+	var top := _tabs(BRANCHES, branch, func(id: String) -> void: branch = id)
+	top.add_child(_gap())
+	for k: String in GameState.Smith.SKILLS:
+		top.add_child(_skill_badge(k))
+	var parts := _split(top)
 	var list: VBoxContainer = parts[0]
 	var recs: Array = GameData.recipes.filter(func(r: Dictionary) -> bool: return branch == "all" or str(r.get("branch", "")) == branch)
 	var ready: Array = recs.filter(func(r: Dictionary) -> bool: return hud._can_craft(r))
@@ -1035,10 +1091,48 @@ func _page_craft() -> void:
 	_recipe_page(parts[1], str(picked["craft"]))
 
 
+## One crafting skill: picture, level, how far to the next.
+func _skill_badge(k: String) -> Control:
+	var Smith := GameState.Smith
+	var lv := GameState.skill_level(k)
+	var row := _hbox(8)
+	row.tooltip_text = "%s: %s\n%s" % [Smith.SKILLS[k][0], Smith.title(lv), Smith.SKILLS[k][1]]
+	row.mouse_filter = Control.MOUSE_FILTER_STOP
+	row.add_child(_pic(Icons.glyph(Smith.SKILLS[k][2]), 26, Color(0.95, 0.8, 0.5)))
+	var v := _vbox(2)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(_text("%s %d" % [Smith.SKILLS[k][0], GameState.craft_skill(k)], 13))
+	var bar: ProgressBar = hud._bar(Color(0.95, 0.75, 0.4))
+	bar.custom_minimum_size = Vector2(112, 5)
+	bar.min_value = Smith.xp_for(lv)
+	bar.max_value = Smith.xp_for(lv + 1)
+	bar.value = float(GameState.craft_xp.get(k, 0.0))
+	v.add_child(bar)
+	row.add_child(v)
+	return row
+
+
+## What this pair of hands can hope for: the skill, and the odds of each quality.
+func _odds(rv: VBoxContainer, id: String) -> void:
+	var Smith := GameState.Smith
+	var k: String = Smith.skill_of(id)
+	var lv := GameState.craft_skill(k)
+	var h := _hbox(8)
+	h.add_child(_pic(Icons.glyph(Smith.SKILLS[k][2]), 20, Color(0.95, 0.8, 0.5)))
+	var at_home: float = Smith.command_of(id, lv)
+	h.add_child(_text("%s %d  -  %s" % [Smith.SKILLS[k][0], lv, "beyond you for now" if at_home < 0.15 else ("you will manage" if at_home < 0.45 else ("well within your skill" if at_home < 0.85 else "second nature"))], 14, Color(0.95, 0.85, 0.6)))
+	rv.add_child(h)
+	var o: Array = Smith.odds(id, lv)
+	var row := _hbox(10)
+	for q in 5:
+		row.add_child(_text("%s %s%%" % [GameState.QUALITY[q], ("%.1f" if float(o[q]) < 10.0 else "%.0f") % o[q]], 12, GameState.QUALITY_COLORS[q]))
+	rv.add_child(row)
+
+
 func _recipe_cell(r: Dictionary, how: String) -> Button:
 	var id := str(r["out"])
 	var b := _tile(78, UITheme.ACCENT if picked["craft"] == id else (GOOD if how == "Ready to make" else Color(0.6, 0.6, 0.62)), picked["craft"] == id)
-	var pic := _fill_tile(b, Icons.icon(id), Color.WHITE, 11)
+	var pic := _fill_tile(b, Icons.icon(id), Color.WHITE, 6 if GameState.is_gear(id) else 11)
 	if how != "Ready to make":
 		pic.modulate = Color(0.75, 0.75, 0.75, 0.85) if how == "Known" else Color(0.4, 0.4, 0.45, 0.65)
 	if GameState.count(id) > 0:
@@ -1059,10 +1153,13 @@ func _recipe_page(rv: VBoxContainer, id: String) -> void:
 	_title(rv, Icons.icon(id), Color.WHITE, GameData.item_name(id) + ("  x%d" % int(r.get("count", 1)) if int(r.get("count", 1)) > 1 else ""),
 		str(Facts.SLOTS[GameState.slot_of(id)]) if GameState.is_gear(id) else Facts.kind(id), UITheme.ACCENT)
 	if GameState.is_gear(id):
-		var had := GameState.count(id) > 0
-		if had:
-			rv.add_child(_text("Yours: %s, %d%%" % [GameState.QUALITY[GameState.quality(id)], ceili(GameState.durability(id) * 100.0)], 13, Facts.color(id)))
-	_number_rows(rv, id, GameState.worn(GameState.slot_of(id)) if GameState.is_gear(id) and GameState.worn(GameState.slot_of(id)) != id else "")
+		var mine: Array = GameState.inventory.keys().filter(func(k: String) -> bool: return GameState.base_of(k) == id)
+		if not mine.is_empty():
+			mine.sort_custom(func(x: String, y: String) -> bool: return GameState.Smith.score(GameState.made.get(x, {})) > GameState.Smith.score(GameState.made.get(y, {})))
+			rv.add_child(_text("You have %d. The best: %s, %s" % [mine.size(), GameState.piece_name(mine[0]), GameState.QUALITY[GameState.quality(mine[0])].to_lower()], 13, Facts.color(mine[0])))
+	_number_rows(rv, id, GameState.worn(GameState.slot_of(id)) if GameState.is_gear(id) else "", true)
+	if Facts.set_line(id) != "":
+		rv.add_child(_wrapped(Facts.set_line(id), 13, Color(0.6, 0.85, 1.0), 390))
 	var about := Facts.about(id)
 	if about != "" and not GameState.is_gear(id):
 		rv.add_child(_wrapped(about, 13, Color(0.8, 0.79, 0.74), 390))
@@ -1073,7 +1170,8 @@ func _recipe_page(rv: VBoxContainer, id: String) -> void:
 		var near := GameState.near_station(st)
 		rv.add_child(_text("At a burning %s%s" % [str(GameData.building["pieces"].get(st, {}).get("name", st)).to_lower(), "" if near else ": none near you"], 14, GOOD if near else BAD))
 	if GameState.is_gear(id):
-		rv.add_child(_wrapped("What you make may turn out Superior, Rare, Epic or Legendary, and more often so the further you are past level %d. You keep the finer piece." % int(r.get("level", 1)), 12, DIM, 390))
+		_odds(rv, id)
+		rv.add_child(_wrapped("Every number lands somewhere in its range; practice lifts both ends. Rare and finer pieces carry bonuses of their own.", 12, DIM, 390))
 	_spring(rv)
 	if not GameState.knows(id):
 		_learn_button(rv, id)
@@ -1125,7 +1223,11 @@ func _page_engrams() -> void:
 	var rv: VBoxContainer = parts[1]
 	var e := GameState.engram(id)
 	_title(rv, Icons.icon(id), Color.WHITE, GameData.item_name(id), "Known" if GameState.knows(id) else "Engram, level %d" % int(e.get("level", 1)), GOOD if GameState.knows(id) else UITheme.ACCENT)
-	_number_rows(rv, id)
+	_number_rows(rv, id, "", true)
+	if Facts.set_line(id) != "":
+		rv.add_child(_wrapped(Facts.set_line(id), 13, Color(0.6, 0.85, 1.0), 390))
+	if e.has("rep"):
+		rv.add_child(_text("Taught to friends of %s (%d / %d reputation)" % [GameData.guild_name(e["guild"]), int(GameState.reputation.get(e["guild"], 0)), int(e["rep"])], 13, DIM))
 	var about := Facts.about(id)
 	if about != "":
 		rv.add_child(_wrapped(about, 13, Color(0.8, 0.79, 0.74), 390))
@@ -1148,7 +1250,7 @@ func _engram_cell(id: String, page: String, tex: Texture2D, tint: Color, size :=
 	var can := GameState.engram_block(id) == ""
 	var edge := UITheme.ACCENT if on else (GOOD.darkened(0.15) if knows else (Color(0.65, 0.85, 1.0) if can else Color(0.45, 0.45, 0.48)))
 	var b := _tile(size, edge, on or can)
-	var pic := _fill_tile(b, tex, tint, 11)
+	var pic := _fill_tile(b, tex, tint, 6 if GameState.is_gear(id) else 11)
 	if not knows:
 		pic.modulate = Color(0.85, 0.85, 0.9, 0.9) if can else Color(0.42, 0.42, 0.46, 0.7)
 		_corner(b, str(int(GameState.engram(id).get("points", 0))), Color(0.7, 0.88, 1.0) if can else DIM)
@@ -1299,3 +1401,142 @@ func _spell_page(rv: VBoxContainer, id: String) -> void:
 			rv.add_child(_text("After %s" % Craft.def(k)["name"], 14, GOOD if GameState.knows(k) else BAD))
 		_spring(rv)
 		_learn_button(rv, id)
+
+
+# ------------------------------------------------------------------ trade
+
+const ON_SHELF := "#shop"          # shelf pieces are looked up under this name while the page is open
+
+
+func open_shop(who: Dictionary) -> void:
+	keeper = who
+	hud.close_panel()
+	open("trade")
+
+
+func _clear_shelf() -> void:
+	for id: String in GameState.made.keys():
+		if id.ends_with(ON_SHELF):
+			GameState.made.erase(id)
+			GameData.items.erase(id)
+
+
+func _page_trade() -> void:
+	_clear_shelf()
+	var who := str(keeper["id"])
+	var shop := Trade.shop_of(who)
+	var s := Trade.shelf(who)
+	footer.text = "Click  buy or sell one      Shift + click  ten      Shelves and purses are filled again every morning      Esc  leave"
+	var row := _hbox(26)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	body.add_child(row)
+	var theirs := _half(row, str(shop["name"]), "%s, %s" % [keeper["name"], str(keeper["job"]).to_lower()], "has %d tallies to spend" % int(s["purse"]))
+	var serve := _hbox(10)
+	if Trade.bed_price(who) > 0:
+		var b := _plain("A bed for the night  -  %d tallies" % Trade.bed_price(who), func() -> void:
+			if Trade.rest(who):
+				Events.say("You sleep like a stone. It is seven in the morning.")
+				close())
+		b.name = "Bed"
+		b.disabled = GameState.coins < Trade.bed_price(who)
+		serve.add_child(b)
+	if Trade.lesson_price(who) > 0:
+		var b := _plain("Study cards: 3 engram points  -  %d tallies" % Trade.lesson_price(who) if not s["taught"] else "No more study cards today", func() -> void:
+			Trade.lesson(who)
+			refresh())
+		b.name = "Lesson"
+		b.disabled = s["taught"] or GameState.coins < Trade.lesson_price(who)
+		serve.add_child(b)
+	if serve.get_child_count() > 0:
+		(theirs[1] as VBoxContainer).add_child(serve)
+	var stock: Array = s["stock"].keys()
+	stock.sort_custom(func(a: String, b: String) -> bool:
+		var ga := GameState.is_gear(a)
+		var gb := GameState.is_gear(b)
+		return ga if ga != gb else Trade.shelf_price(who, a) > Trade.shelf_price(who, b))
+	for id: String in stock:
+		var as_id := id
+		if s["pieces"].has(id):                       # its own make, for the tooltip
+			as_id = id + ON_SHELF
+			GameData.items[as_id] = GameData.items[id]
+			GameState.made[as_id] = s["pieces"][id]
+		var why := Trade.no_sale(who, id)
+		var b := _goods_cell(as_id, int(s["stock"][id]), Trade.shelf_price(who, id), why == "")
+		b.set_meta("buy", id)
+		if why.contains("reputation"):
+			_corner(b, "FRIENDS", BAD, false, false)
+		b.pressed.connect(func() -> void:
+			var no := Trade.no_sale(who, id)
+			if no != "":
+				Events.say("You need %s" % no if no.ends_with("tallies") else no)
+				Sound.play("ui_click", null, 0.7, -6.0)
+			elif Trade.buy(who, id, 10 if Input.is_key_pressed(KEY_SHIFT) else 1):
+				refresh())
+		(theirs[0] as GridContainer).add_child(b)
+		cells["buy|" + id] = b
+	var yours := _half(row, "Your pack", "They pay best for what they deal in%s" % (", and more as the guild warms to you" if Trade.favor(shop) < 1.0 else ""), "%d tallies" % GameState.coins)
+	filter = "all"
+	var goods: Array = _carried().filter(func(k: String) -> bool: return Trade.offer(shop, k) > 0 and not (GameState.is_gear(k) and GameState.worn(GameState.slot_of(k)) == k))
+	goods.sort_custom(func(a: String, b: String) -> bool:
+		var da := Trade.deals_in(shop, a)
+		var db := Trade.deals_in(shop, b)
+		return da if da != db else Trade.offer(shop, a) > Trade.offer(shop, b))
+	for id: String in goods:
+		var b := _goods_cell(id, GameState.count(id), Trade.offer(shop, id), int(s["purse"]) >= Trade.offer(shop, id))
+		if not Trade.deals_in(shop, id):
+			b.modulate = Color(0.72, 0.72, 0.75)
+		b.pressed.connect(func() -> void:
+			if Trade.sell(who, id, 10 if Input.is_key_pressed(KEY_SHIFT) else 1) > 0:
+				refresh()
+			else:
+				Events.say("%s has no more money today" % keeper["name"]))
+		(yours[0] as GridContainer).add_child(b)
+		cells["sell|" + id] = b
+	if goods.is_empty():
+		(yours[1] as VBoxContainer).add_child(_text("Nothing here they would take.", 14, DIM))
+
+
+## One side of the counter: [grid, box].
+func _half(row: HBoxContainer, title: String, sub: String, money: String) -> Array:
+	var p := _panel(18)
+	p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v := _vbox(10)
+	p.add_child(v)
+	var h := _hbox(8)
+	var names := _vbox(-1)
+	names.add_child(_text(title, 23, Color(1, 0.9, 0.6)))
+	names.add_child(_text(sub, 13, DIM))
+	h.add_child(names)
+	h.add_child(_gap())
+	h.add_child(_pic(Icons.glyph("coin"), 24, Color(1.0, 0.82, 0.4)))
+	h.add_child(_text(money, 16, Color(1.0, 0.82, 0.4)))
+	v.add_child(h)
+	v.add_child(HSeparator.new())
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(sc)
+	var g := GridContainer.new()
+	g.columns = 6
+	g.add_theme_constant_override("h_separation", 8)
+	g.add_theme_constant_override("v_separation", 8)
+	sc.add_child(g)
+	row.add_child(p)
+	return [g, v]
+
+
+func _goods_cell(id: String, n: int, tallies: int, can: bool) -> Button:
+	var b := _tile(104, Facts.color(id))
+	var pic := _fill_tile(b, Icons.icon(id), Color.WHITE, 17)
+	pic.offset_top -= 8
+	pic.offset_bottom -= 8
+	if n > 1:
+		_corner(b, str(n), Color.WHITE, true, false)
+	var tag := _text("%d" % tallies, 14, Color(1.0, 0.82, 0.4) if can else BAD)
+	b.add_child(tag)
+	tag.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	tag.offset_top = -24
+	tag.offset_bottom = -4
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hover(b, id, false)
+	return b

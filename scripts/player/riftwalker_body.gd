@@ -153,47 +153,12 @@ func set_held(item_id: String) -> void:
 		c.queue_free()
 	if item_id == "":
 		return
-	var shape := str(GameData.items.get(item_id, {}).get("held", "club"))
-	match shape:
-		"pick", "hatchet":
-			_part(grip, _cyl(0.022, 0.022, 0.7), "wood", Vector3(0, 0, 0.2), Vector3(PI / 2, 0, 0))
-			var hd := _box(Vector3(0.38, 0.07, 0.06)) if shape == "pick" else _box(Vector3(0.05, 0.16, 0.14))
-			_part(grip, hd, "metal", Vector3(0, 0.0 if shape == "pick" else 0.07, 0.5))
-		"spear":
-			_part(grip, _cyl(0.02, 0.02, 1.6), "wood", Vector3(0, 0, 0.35), Vector3(PI / 2, 0, 0))
-			_part(grip, _cone(0.045, 0.2), "metal", Vector3(0, 0, 1.25), Vector3(PI / 2, 0, 0))
-		"sword":
-			_part(grip, _cyl(0.016, 0.016, 0.16), "leather", Vector3(0, 0, 0.0), Vector3(PI / 2, 0, 0))
-			_part(grip, _box(Vector3(0.2, 0.03, 0.035)), "metal", Vector3(0, 0, 0.1))
-			_part(grip, _box(Vector3(0.055, 0.012, 0.66)), "metal", Vector3(0, 0, 0.44))
-			_part(grip, _cone(0.0275, 0.09), "metal", Vector3(0, 0, 0.81), Vector3(PI / 2, 0, 0)).scale = Vector3(1, 1, 0.25)
-			_part(grip, _sphere(0.026), "metal", Vector3(0, 0, -0.09))
-		"axe", "hammer":
-			_part(grip, _cyl(0.02, 0.022, 0.95), "wood", Vector3(0, 0, 0.3), Vector3(PI / 2, 0, 0))
-			if shape == "hammer":
-				_part(grip, _box(Vector3(0.14, 0.3, 0.16)), "metal", Vector3(0, 0, 0.74))
-			else:
-				for sy in [-1.0, 1.0]:
-					var bl := _part(grip, _cyl(0.17, 0.17, 0.016), "metal", Vector3(0, sy * 0.07, 0.68), Vector3(0, 0, PI / 2))
-					bl.scale = Vector3(0.75, 1, 1)
-		"staff":
-			_part(grip, _cyl(0.018, 0.022, 1.7), "wood", Vector3(0, 0, 0.12), Vector3(PI / 2, 0, 0))
-			for a in 3:
-				_part(grip, _cone(0.018, 0.16), "wood", Vector3(cos(a * TAU / 3) * 0.05, sin(a * TAU / 3) * 0.05, 1.02), Vector3(PI / 2, 0, 0))
-			_part(grip, _sphere(0.055), "glow", Vector3(0, 0, 1.06))
-		"bow":
-			for sy in [-1.0, 1.0]:
-				_part(grip, _cyl(0.012, 0.018, 0.5), "wood", Vector3(0, sy * 0.24, 0.03), Vector3(-sy * 0.25 + (0.0 if sy > 0 else PI), 0, 0))
-			_part(grip, _cyl(0.003, 0.003, 0.96), "leather", Vector3(0, 0, -0.03))
-		"crossbow":
-			_part(grip, _box(Vector3(0.06, 0.06, 0.5)), "wood", Vector3(0, 0, 0.2))
-			_part(grip, _box(Vector3(0.5, 0.04, 0.04)), "metal", Vector3(0, 0, 0.4))
-		"blade":
-			_part(grip, _box(Vector3(0.05, 0.04, 0.16)), "leather", Vector3(0, 0, 0.04))
-			_part(grip, _box(Vector3(0.2, 0.04, 0.04)), "metal", Vector3(0, 0, 0.13))
-			_part(grip, _box(Vector3(0.06, 0.015, 0.8)), "glow", Vector3(0, 0, 0.55))
-		_:
-			_part(grip, _cyl(0.03, 0.06, 0.65), "wood", Vector3(0, 0, 0.28), Vector3(PI / 2, 0, 0))
+	var n: Node3D = Armory.node(item_id)          # scripts/items/armory.gd
+	if n:
+		grip.add_child(n)
+
+
+const Armory := preload("res://scripts/items/armory.gd")
 
 
 var hurt_t := 0.0
@@ -232,9 +197,114 @@ func dress(outfit: Dictionary) -> void:
 		_kit(str(k))
 
 
-## Gear is only drawn on the skinned character (skinned_body.gd).
-func wear(_gear: Dictionary) -> void:
-	pass
+# ------------------------------------------------------------------ gear on the classic rig
+
+const WearLooks := preload("res://scripts/player/wardrobe.gd")
+var worn: Dictionary = {}            # slot -> item id shown
+var _worn_nodes: Dictionary = {}     # slot -> [Node]
+
+
+## Shows what is worn ({slot: item id}) as plates and cloth over the rig's own
+## clothes, in the colors of the set (data/armor_looks.json).
+func wear(gear: Dictionary) -> void:
+	if spine == null:
+		return
+	for slot: String in ["head", "chest", "legs", "hands", "feet", "neck", "offhand"]:
+		var id := str(gear.get(slot, ""))
+		if worn.get(slot, "") == id:
+			continue
+		worn[slot] = id
+		for n: Node in _worn_nodes.get(slot, []):
+			n.queue_free()
+		_worn_nodes[slot] = _plates(slot, id) if id != "" else []
+	for c in head.get_children():        # the hood comes off for a helmet
+		if c is MeshInstance3D and (c as MeshInstance3D).material_override in [_mats["cloak"], _mats["trim"]]:
+			c.visible = worn.get("head", "") == ""
+
+
+func _plates(slot: String, id: String) -> Array:
+	var it: Dictionary = GameData.items.get(id, {})
+	var out: Array = []
+	if slot == "offhand":
+		var n: Node3D = Armory.node(id)
+		if n == null:
+			return out
+		elbow_l.add_child(n)
+		if str(it.get("held", "")) in ["shield_round", "shield_tall", "cogshield", "buckler"]:
+			n.transform = Transform3D(Basis(Vector3(0, 0, 1), Vector3(-1, 0, 0), Vector3(0, -1, 0)), Vector3(-0.09, -0.16, 0))
+		else:
+			n.position = Vector3(0, -0.32, 0.06)
+		return [n]
+	var look: Dictionary = WearLooks.look_of(str(it.get("set", "")))
+	if slot == "neck":
+		var c: Array = it.get("icon_color", [1.0, 0.85, 0.4])
+		look = {"base": "#c9a24a", "metal": 0.8, "rough": 0.3, "glow": Color(c[0], c[1], c[2]).to_html(false)}
+	var base: Material = WearLooks.hard(look, "base")
+	var trim: Material = WearLooks.hard(look, "trim")
+	var glow: Material = WearLooks.hard(look, "glow") if look.has("glow") else trim
+	var put := func(on: Node3D, m: Mesh, mat: Material, at: Vector3, scl := Vector3.ONE, rot := Vector3.ZERO) -> void:
+		var mi := MeshInstance3D.new()
+		mi.mesh = m
+		mi.material_override = mat
+		mi.position = at
+		mi.rotation = rot
+		mi.scale = scl
+		on.add_child(mi)
+		out.append(mi)
+	var parts: Array = (look.get("parts", {}) as Dictionary).get(slot, [])
+	match slot:
+		"head":
+			if parts.has("band") or parts.is_empty():
+				put.call(head, WearLooks.torus(0.13, 0.15), base, Vector3(0, 0.24, 0.02))
+			else:
+				put.call(head, WearLooks.dome(0.165), base, Vector3(0, 0.2, 0.0), Vector3(1, 1.05, 1.1))
+				put.call(head, WearLooks.torus(0.15, 0.178), trim, Vector3(0, 0.205, 0.0), Vector3(1, 1, 1.1))
+			if parts.has("helm") or parts.has("hood"):
+				for sx: float in [-1.0, 1.0]:
+					put.call(head, _box(Vector3(0.02, 0.2, 0.16)), base, Vector3(sx * 0.145, 0.12, 0.0))
+				put.call(head, _box(Vector3(0.28, 0.2, 0.02)), base, Vector3(0, 0.12, -0.14))
+			if parts.has("horns") or parts.has("antlers") or parts.has("ears") or parts.has("wings"):
+				for sx: float in [-1.0, 1.0]:
+					put.call(head, _cone(0.03, 0.2), trim, Vector3(sx * 0.18, 0.36, 0), Vector3.ONE, Vector3(0, 0, -sx * 0.5))
+			if parts.has("crown") or parts.has("flames") or parts.has("crest"):
+				for k in 5:
+					put.call(head, _cone(0.018, 0.12), glow, Vector3((k - 2) * 0.05, 0.39 - absf(k - 2.0) * 0.02, 0.02))
+			if parts.has("goggles") or parts.has("visor"):
+				put.call(head, _box(Vector3(0.22, 0.045, 0.02)), glow, Vector3(0, 0.26 if parts.has("goggles") else 0.19, 0.17))
+		"chest":
+			put.call(spine, _capsule(0.215, 0.46), base, Vector3(0, 0.38, 0), Vector3(1.26, 1.0, 0.96))
+			put.call(spine, _cyl(0.225, 0.21, 0.1), trim, Vector3(0, 0.08, 0), Vector3(1.0, 1, 0.92))
+			for a: Node3D in [arm_l, arm_r]:
+				put.call(a, _capsule(0.07, 0.3), base, Vector3(0, -0.12, 0))
+				put.call(a, WearLooks.dome(0.125), trim if not parts.has("pauldrons") else base, Vector3(0, 0.02, 0), Vector3(1.05, 0.8, 1.05))
+			if look.has("glow"):
+				put.call(spine, _sphere(0.045), glow, Vector3(0, 0.44, 0.2))
+			if parts.has("spikes") or parts.has("crystals"):
+				for a: Node3D in [arm_l, arm_r]:
+					for k in 3:
+						put.call(a, _cone(0.022, 0.13), glow if parts.has("crystals") else trim, Vector3(0, 0.13, (k - 1) * 0.06), Vector3.ONE, Vector3((k - 1) * 0.4, 0, 0))
+			if parts.has("skirt") or parts.has("tassets"):
+				put.call(hips, _cyl(0.22, 0.34 if parts.has("skirt") else 0.3, 0.55 if parts.has("skirt") else 0.3), base, Vector3(0, -0.2 if parts.has("skirt") else -0.12, 0))
+		"legs":
+			for l: Node3D in [leg_l, leg_r]:
+				put.call(l, _capsule(0.092, 0.48), base, Vector3(0, -0.22, 0))
+			for l: Node3D in [knee_l, knee_r]:
+				put.call(l, _sphere(0.085), trim if not parts.has("knees") else base, Vector3(0, 0, 0.03))
+				put.call(l, _cyl(0.088, 0.082, 0.2), base, Vector3(0, -0.12, 0))
+		"feet":
+			for l: Node3D in [knee_l, knee_r]:
+				put.call(l, _cyl(0.09, 0.08, 0.2), base, Vector3(0, -0.32, 0))
+				put.call(l, _cyl(0.098, 0.098, 0.03), trim, Vector3(0, -0.22, 0))
+				put.call(l, _box(Vector3(0.14, 0.11, 0.27)), base, Vector3(0, -0.43, 0.05))
+		"hands":
+			for e: Node3D in [elbow_l, elbow_r]:
+				put.call(e, _box(Vector3(0.09, 0.115, 0.1)), base, Vector3(0, -0.3, 0.01))
+				put.call(e, _cyl(0.072, 0.064, 0.12), base, Vector3(0, -0.2, 0))
+				put.call(e, WearLooks.torus(0.06, 0.08), trim, Vector3(0, -0.14, 0))
+		"neck":
+			put.call(spine, WearLooks.torus(0.13, 0.14), base, Vector3(0, 0.58, 0.05), Vector3.ONE, Vector3(0.7, 0, 0))
+			put.call(spine, _sphere(0.032), glow, Vector3(0, 0.49, 0.19))
+	return out
 
 
 func _kit(k: String) -> void:

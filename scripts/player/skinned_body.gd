@@ -141,9 +141,7 @@ var beard_node: Node3D = null
 
 const Wardrobe := preload("res://scripts/player/wardrobe.gd")
 var mesh_node: MeshInstance3D
-var worn: Dictionary = {}            # slot -> item id shown on the body
 var bare := false                    # painted clothes off: linen underwear and whatever is worn
-var _worn_nodes: Dictionary = {}     # slot -> [Node]
 
 
 ## Show this character in exactly what they wear ({slot: item id}). Under it is
@@ -164,13 +162,13 @@ func wear(gear: Dictionary) -> void:
 			n.queue_free()
 		_worn_nodes[slot] = _put_on(slot, id) if id != "" else []
 	if hair_node:                                # a helmet flattens the lot; a headband doesn't
-		hair_node.visible = worn.get("head", "") in ["", "fiber_head"]
+		hair_node.visible = (worn.get("head", "") == "" or Wardrobe.look_of(str(GameData.items.get(worn["head"], {}).get("set", ""))).get("parts", {}).get("head", ["x"])[0] in ["band", "halo"])
 
 
 func _put_on(slot: String, id: String) -> Array:
 	var it: Dictionary = GameData.items.get(id, {})
 	if slot == "offhand":
-		return _offhand(it)
+		return _offhand(id)
 	if slot == "neck":
 		return _pendant(it)
 	var look := Wardrobe.look_of(str(it.get("set", "")))
@@ -186,12 +184,57 @@ func _put_on(slot: String, id: String) -> Array:
 		out.append(shell)
 	for part: String in (look.get("parts", {}) as Dictionary).get(slot, []):
 		out.append_array(_hard(part, look))
+	return _joined(out)
+
+
+## The hard parts of a slot, one mesh a bone instead of one a rivet.
+func _joined(parts: Array) -> Array:
+	var out: Array = []
+	var by := {}                       # bone -> [attachments]
+	for n: Node3D in parts:
+		if n is BoneAttachment3D and n.get_child_count() == 1 and n.get_child(0) is MeshInstance3D and n.get_child(0).get_child_count() == 0:
+			by.get_or_add((n as BoneAttachment3D).bone_name, []).append(n)
+		else:
+			out.append(n)
+	for b: String in by:
+		var list: Array = by[b]
+		var tools := {}                # material -> SurfaceTool
+		for n: Node3D in list:
+			var mi := n.get_child(0) as MeshInstance3D
+			for s in mi.mesh.get_surface_count():
+				var m: Material = mi.material_override if mi.material_override else mi.mesh.surface_get_material(s)
+				var st: SurfaceTool = tools.get(m)
+				if st == null:
+					st = SurfaceTool.new()
+					st.begin(Mesh.PRIMITIVE_TRIANGLES)
+					tools[m] = st
+				st.append_from(mi.mesh, s, mi.transform)
+		var mesh := ArrayMesh.new()
+		for m: Material in tools:
+			(tools[m] as SurfaceTool).commit(mesh)
+			mesh.surface_set_material(mesh.get_surface_count() - 1, m)
+		var keep: Node3D = list[0]
+		var one := keep.get_child(0) as MeshInstance3D
+		one.mesh = mesh
+		one.material_override = null
+		one.transform = Transform3D.IDENTITY
+		for n: Node3D in list.slice(1):
+			n.free()
+		out.append(keep)
 	return out
 
 
 ## A node on a bone, placed in the T-pose the mesh was made in: `off` is in
 ## metres from the joint (x = the character's left, y up, z forward).
 func _on_bone(bone: String, mesh: Mesh, mat: Material, off: Vector3, rot := Vector3.ZERO, scl := Vector3.ONE) -> Node3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = mat
+	return _hang_on(bone, mi, off, rot, scl)
+
+
+## Any node at a bone: offset and turn as seen in the T-pose, in metres.
+func _hang_on(bone: String, mi: Node3D, off: Vector3, rot := Vector3.ZERO, scl := Vector3.ONE) -> Node3D:
 	var at := BoneAttachment3D.new()
 	at.bone_name = bone
 	skel.add_child(at)
@@ -200,9 +243,6 @@ func _on_bone(bone: String, mesh: Mesh, mat: Material, off: Vector3, rot := Vect
 		if str(mesh_node.skin.get_bind_name(i)) == bone:
 			bind = mesh_node.skin.get_bind_pose(i)
 	var joint := bind.affine_inverse().origin
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	mi.material_override = mat
 	mi.transform = bind * Transform3D(Basis.from_euler(rot).scaled_local(scl / _scale), joint + off / _scale)
 	at.add_child(mi)
 	return at
@@ -244,9 +284,131 @@ func _hard(part: String, look: Dictionary) -> Array:
 	match part:
 		"band":
 			out.append(_on_bone("Head", Wardrobe.torus(0.96, 1.08), base, c + Vector3(0, r.y * 0.28, 0), Vector3(-0.08, 0, 0), Vector3(fit.x, 0.12, fit.z)))
+		"wings":                      # feathers swept back from the temples
+			for sx: float in [-1.0, 1.0]:
+				for k in 4:
+					out.append(_on_bone("Head", _blade_mesh(0.05, 0.24 - k * 0.03, 0.012), trim, Vector3(c.x + sx * r.x * 1.08, c.y + r.y * (0.42 - k * 0.12), c.z + r.z * (0.25 - k * 0.12)), Vector3(-0.5 - k * 0.28, 0, -sx * (0.2 + k * 0.05))))
+		"antlers":
+			for sx: float in [-1.0, 1.0]:
+				for k: Array in [[1.0, 0.8, 0.13, 0.7, 0.026], [1.35, 1.1, 0.15, 0.25, 0.021], [1.5, 1.42, 0.13, -0.25, 0.015], [1.6, 0.98, 0.1, 1.2, 0.014]]:
+					out.append(_on_bone("Head", _cone(k[4], k[2]) if k[4] < 0.016 else _cyl(k[4] * 0.75, k[4], k[2]), trim, Vector3(c.x + sx * r.x * k[0], c.y + r.y * k[1], c.z), Vector3(0, 0, -sx * k[3])))
+		"goggles":
+			for sx: float in [-1.0, 1.0]:
+				out.append(_on_bone("Head", _cyl(0.05, 0.055, 0.045), trim, Vector3(c.x + sx * r.x * 0.42, c.y + r.y * 0.5, c.z + r.z * 1.04), Vector3(PI * 0.5 - 0.25, 0, 0)))
+				out.append(_on_bone("Head", _cyl(0.038, 0.038, 0.05), glow, Vector3(c.x + sx * r.x * 0.42, c.y + r.y * 0.5, c.z + r.z * 1.05), Vector3(PI * 0.5 - 0.25, 0, 0)))
+			out.append(_on_bone("Head", _box(Vector3(0.05, 0.02, 0.02)), trim, Vector3(c.x, c.y + r.y * 0.5, c.z + r.z * 1.06)))
+		"caps":                       # mushrooms: on the crown and the shoulders
+			for k in 5:
+				var am := TAU * k / 5.0 + 0.6
+				var qm := Vector3(c.x + cos(am) * r.x * 0.55, c.y + r.y * (0.98 - 0.1 * (k % 2)), c.z + sin(am) * r.z * 0.5)
+				out.append(_on_bone("Head", _cyl(0.012, 0.016, 0.07), Wardrobe.hard({"base": "#e2d9bf"}, "base"), qm + Vector3(0, 0.02, 0)))
+				out.append(_on_bone("Head", Wardrobe.dome(1.0), glow if k % 2 else trim, qm + Vector3(0, 0.05, 0), Vector3(cos(am) * 0.2, 0, 0), Vector3(0.05, 0.035, 0.05)))
+		"shoulder_caps":
+			for side: String in ["Left", "Right"]:
+				var ss := 1.0 if side == "Left" else -1.0
+				for k in 3:
+					out.append(_on_bone(side + "Arm", Wardrobe.dome(1.0), [trim, base, glow][k], Vector3(ss * (0.0 + k * 0.05), 0.05 - k * 0.006, 0.03 - k * 0.03), Vector3(0, 0, -ss * 0.3), Vector3(0.075 - k * 0.015, 0.05, 0.075 - k * 0.015)))
+		"halo":                       # a coin-edged circlet
+			out.append(_on_bone("Head", Wardrobe.torus(0.97, 1.1), trim, c + Vector3(0, r.y * 0.36, 0), Vector3(-0.08, 0, 0), Vector3(fit.x * 1.03, 0.3, fit.z * 1.05)))
+			for k in 7:
+				var ah := (float(k) - 3.0) * 0.36
+				out.append(_on_bone("Head", _cyl(0.026, 0.026, 0.01), trim, Vector3(c.x + sin(ah) * r.x * 1.1, c.y + r.y * 0.56, c.z + cos(ah) * r.z * 1.12), Vector3(PI * 0.5, 0, 0) + Vector3(0, ah, 0)))
+		"flames":
+			for k in 7:
+				var af := (float(k) - 3.0) * 0.4
+				out.append(_on_bone("Head", _cone(0.03, 0.2 - absf(k - 3.0) * 0.025), glow if k % 2 else base, Vector3(c.x + sin(af) * r.x * 0.8, c.y + r.y * (1.14 - 0.02 * absf(k - 3.0)), c.z - r.z * 0.1), Vector3(-0.25, 0, -af * 0.7)))
+		"veil":
+			out.append(_on_bone("Head", _box(Vector3(r.x * 1.5, r.y * 0.75, 0.012)), base, Vector3(c.x, c.y - r.y * 0.56, c.z + r.z * 1.08), Vector3(0.06, 0, 0)))
+			out.append(_on_bone("Head", _box(Vector3(r.x * 1.55, 0.02, 0.018)), trim, Vector3(c.x, c.y - r.y * 0.2, c.z + r.z * 1.1)))
+			out.append(_on_bone("Head", _sphere(0.028), glow, Vector3(c.x, c.y + r.y * 0.52, c.z + r.z * 1.06)))
+		"leaves":
+			for k in 9:
+				var al := TAU * k / 9.0
+				out.append(_on_bone("Head", _blade_mesh(0.07, 0.17, 0.008), base if k % 2 else trim, Vector3(c.x + sin(al) * r.x * 1.0, c.y + r.y * 0.62, c.z + cos(al) * r.z * 1.0), Vector3(cos(al) * 0.45, 0, -sin(al) * 0.45)))
+		"visor":
+			out.append(_on_bone("Head", _box(Vector3(r.x * 1.75, r.y * 0.34, 0.03)), glow, Vector3(c.x, c.y + r.y * 0.06, c.z + r.z * 1.07)))
+			for sx: float in [-1.0, 1.0]:
+				out.append(_on_bone("Head", _cyl(0.03, 0.03, 0.09), trim, Vector3(c.x + sx * r.x * 1.06, c.y, c.z + r.z * 0.2), Vector3(0, 0, PI * 0.5)))
+		"slats":                      # split wood tied over the chest
+			var wsl := _girth("Chest")
+			for k in 5:
+				out.append(_on_bone("Chest", _box(Vector3(0.062, 0.27, 0.022)), base, Vector3((k - 2) * 0.066, 0.03, wsl.y * (1.14 - 0.06 * absf(k - 2.0))), Vector3(0, (k - 2) * 0.16, 0)))
+			for y: float in [0.1, -0.04]:
+				out.append(_on_bone("Chest", _box(Vector3(0.33, 0.022, 0.012)), trim, Vector3(0, y, wsl.y * 1.24)))
+		"ribs":
+			var wr := _girth("Chest")
+			for k in 4:
+				for sx: float in [-1.0, 1.0]:
+					out.append(_on_bone("Chest", _box(Vector3(0.125, 0.026, 0.024)), trim, Vector3(sx * 0.075, 0.13 - k * 0.062, wr.y * 1.12), Vector3(0, sx * 0.3, sx * 0.22)))
+			out.append(_on_bone("Chest", _box(Vector3(0.034, 0.25, 0.026)), trim, Vector3(0, 0.03, wr.y * 1.17)))
+		"spikes":
+			for side: String in ["Left", "Right"]:
+				var sp := 1.0 if side == "Left" else -1.0
+				for k in 3:
+					out.append(_on_bone(side + "Arm", _cone(0.024, 0.15 - k * 0.025), trim, Vector3(sp * (0.0 + k * 0.055), 0.11 - k * 0.012, 0), Vector3(0, 0, -sp * (0.25 + k * 0.25))))
+		"boiler":                     # a gear on the chest, pipes over the back
+			var wb := _girth("Chest")
+			out.append(_on_bone("Chest", _cyl(0.075, 0.075, 0.03), trim, Vector3(0, 0.08, wb.y * 1.12), Vector3(PI * 0.5, 0, 0)))
+			for k in 8:
+				var ag := TAU * k / 8.0
+				out.append(_on_bone("Chest", _box(Vector3(0.028, 0.028, 0.028)), trim, Vector3(cos(ag) * 0.084, 0.08 + sin(ag) * 0.084, wb.y * 1.12), Vector3(0, 0, ag)))
+			out.append(_on_bone("Chest", _sphere(0.034), glow, Vector3(0, 0.08, wb.y * 1.2)))
+			for sx: float in [-1.0, 1.0]:
+				out.append(_on_bone("Chest", _cyl(0.034, 0.034, 0.3), trim, Vector3(sx * 0.08, 0.07, -wb.y * 1.25)))
+				out.append(_on_bone("Chest", _cone(0.05, 0.05), base, Vector3(sx * 0.08, 0.24, -wb.y * 1.25)))
+		"chain":                      # a treasurer's chain with a great coin
+			var wq := _girth("UpperChest")
+			for k in 13:
+				var aq := PI * (0.08 + 0.84 * k / 12.0)
+				out.append(_on_bone("UpperChest", _cyl(0.021, 0.021, 0.01), trim, Vector3(cos(aq) * 0.15, 0.12 - sin(aq) * 0.15, wq.y * 1.13 + 0.012), Vector3(PI * 0.5, 0, 0)))
+			out.append(_on_bone("UpperChest", _cyl(0.05, 0.05, 0.016), trim, Vector3(0, -0.07, wq.y * 1.2), Vector3(PI * 0.5, 0, 0)))
+		"cracks":                     # molten seams
+			var wk := _girth("Chest")
+			for k: Array in [[0.0, 0.1, 0.5], [0.06, 0.03, -0.6], [-0.07, 0.02, 0.8], [0.02, -0.05, -0.2], [-0.05, 0.13, -0.9]]:
+				out.append(_on_bone("Chest", _box(Vector3(0.014, 0.12, 0.012)), glow, Vector3(k[0], k[1], wk.y * 1.13), Vector3(0, k[0] * 2.0, k[2])))
+		"crystals":
+			for side: String in ["Left", "Right"]:
+				var sc := 1.0 if side == "Left" else -1.0
+				for k in 3:
+					out.append(_on_bone(side + "Arm", _cone(0.03 - k * 0.005, 0.18 - k * 0.04), glow, Vector3(sc * (0.02 + k * 0.045), 0.11 - k * 0.01, (k - 1) * 0.04), Vector3((k - 1) * 0.4, 0, -sc * (0.2 + k * 0.2))))
+		"vines":
+			var wv := _girth("Chest")
+			for k in 16:
+				var av := k * 0.62
+				out.append(_on_bone("Chest", _sphere(0.026), trim, Vector3(cos(av) * wv.x * 0.62, -0.12 + k * 0.022, sin(av) * wv.y * 1.08)))
+				if k % 3 == 0:
+					out.append(_on_bone("Chest", _blade_mesh(0.045, 0.09, 0.006), trim, Vector3(cos(av) * wv.x * 0.66, -0.1 + k * 0.022, sin(av) * wv.y * 1.18), Vector3(sin(av) * 0.9, 0, -cos(av) * 0.9)))
+		"mantle":                     # big leaves over the shoulders
+			for side: String in ["Left", "Right"]:
+				var sm := 1.0 if side == "Left" else -1.0
+				for k in 4:
+					out.append(_on_bone(side + "Arm", _blade_mesh(0.12, 0.2, 0.01), base if k % 2 else trim, Vector3(sm * (0.02 + 0.01 * k), 0.1, (k - 1.5) * 0.05), Vector3((k - 1.5) * 0.5, 0, -sm * 1.75)))
+		"flasks":                     # glowing tubes on the back and arms
+			var wf2 := _girth("Chest")
+			for k in 3:
+				out.append(_on_bone("Chest", _cyl(0.03, 0.03, 0.26), glow, Vector3((k - 1) * 0.085, 0.06, -wf2.y * 1.2)))
+				for y: float in [-0.075, 0.195]:
+					out.append(_on_bone("Chest", _cyl(0.037, 0.037, 0.03), trim, Vector3((k - 1) * 0.085, y, -wf2.y * 1.2)))
+			for side: String in ["Left", "Right"]:
+				var sf := 1.0 if side == "Left" else -1.0
+				out.append(_on_bone(side + "Arm", _cyl(0.016, 0.016, 0.16), glow, Vector3(sf * 0.1, 0.075, 0), Vector3(0, 0, PI * 0.5)))
+		"tassets":
+			var wt := _girth("Spine")
+			for k in 6:
+				var at2 := TAU * (k + 0.5) / 6.0
+				out.append(_on_bone("Hips", _box(Vector3(0.13, 0.19, 0.018)), base, Vector3(sin(at2) * wt.x * 1.1, _above_hips() - 0.12, cos(at2) * wt.y * 1.24), Vector3(-0.2, at2, 0)))
+				out.append(_on_bone("Hips", _box(Vector3(0.13, 0.02, 0.022)), trim, Vector3(sin(at2) * wt.x * 1.18, _above_hips() - 0.21, cos(at2) * wt.y * 1.36), Vector3(-0.2, at2, 0)))
+		"drape":                      # a short cape down the back
+			var wd := _girth("UpperChest")
+			out.append(_on_bone("UpperChest", _box(Vector3(0.36, 0.62, 0.014)), base, Vector3(0, -0.18, -wd.y * 1.45), Vector3(0.13, 0, 0)))
+			out.append(_on_bone("UpperChest", _box(Vector3(0.38, 0.03, 0.02)), trim, Vector3(0, -0.485, -wd.y * 1.45 - 0.04), Vector3(0.13, 0, 0)))
+		"studs":
+			for side: String in ["LeftLeg", "RightLeg"]:
+				for k in 3:
+					out.append(_on_bone(side, _cone(0.017, 0.05), trim, Vector3(0, -0.07 - k * 0.06, 0.075 - k * 0.006), Vector3(PI * 0.5, 0, 0)))
 		"cap", "helm", "hood":
 			var y := c.y + r.y * (0.12 if part != "hood" else -0.05)
-			out.append(_on_bone("Head", Wardrobe.dome(1.0), base, Vector3(c.x, y, c.z - r.z * 0.06), Vector3(-0.16, 0, 0), Vector3(fit.x * 1.04, r.y * (1.0 if part != "hood" else 1.24), fit.z * 1.06)))
+			out.append(_on_bone("Head", Wardrobe.dome(1.0), base, Vector3(c.x, y, c.z - r.z * 0.06), Vector3(-0.16, 0, 0), Vector3(fit.x * 1.07, r.y * (1.04 if part != "hood" else 1.24), fit.z * 1.09)))
 			out.append(_on_bone("Head", Wardrobe.torus(0.98, 1.1), trim, Vector3(c.x, y, c.z - r.z * 0.06), Vector3(-0.16, 0, 0), Vector3(fit.x * 1.06, 0.14, fit.z * 1.08)))
 			if part == "helm":            # cheek plates and a nose guard leave the face open
 				for sx in [-1.0, 1.0]:
@@ -328,25 +490,38 @@ func _girth(bone: String) -> Vector2:
 var _girths := {}
 
 
+## A leaf or feather: a flat pointed blade, `w` wide and `h` high.
+static func _blade_mesh(w: float, h: float, t: float) -> Mesh:
+	var key := "%.3f|%.3f|%.3f" % [w, h, t]
+	if not _leaf.has(key):
+		var a := Armory.new()
+		a.make = {}
+		a.blade("x", [[-h * 0.5, -w * 0.12, w * 0.12], [-h * 0.1, -w * 0.5, w * 0.5], [h * 0.2, -w * 0.36, w * 0.36], [h * 0.5, 0.0, 0.001]], t, Transform3D(Basis(Vector3(1, 0, 0), Vector3(0, 0, 1), Vector3(0, 1, 0)), Vector3.ZERO))
+		_leaf[key] = (a.st["x"] as SurfaceTool).commit()
+	return _leaf[key]
+
+static var _leaf := {}
+
+
 func _above_hips() -> float:
 	return 0.075
 
 
-func _offhand(it: Dictionary) -> Array:
+func _offhand(id: String) -> Array:
 	var out: Array = []
+	var it: Dictionary = GameData.items.get(id, {})
 	var wood: Material = _mats["wood"]
 	var metal: Material = _mats["metal"]
-	match str(it.get("held", "")):
-		"shield_round", "shield_tall":
-			var tall := str(it["held"]) == "shield_tall"
-			var face: Mesh = _cyl(0.27, 0.27, 0.03) if not tall else _box(Vector3(0.4, 0.035, 0.62))
-
+	var kind := str(it.get("held", ""))
+	if kind not in ["torch", "orb"]:
+		var n: Node3D = Armory.node(id)
+		if n == null:
+			return out
+		if kind in ["shield_round", "shield_tall", "cogshield", "buckler"]:
 			# T-pose: the top of the forearm turns outward when the arm hangs.
-			var at := Vector3(0.12, 0.085, 0.0)
-			out.append(_on_bone("LeftForeArm", face, wood if not tall else metal, at, Vector3(0, PI * 0.5 if tall else 0.0, 0)))
-			if not tall:
-				out.append(_on_bone("LeftForeArm", Wardrobe.torus(0.25, 0.29), metal, at))
-			out.append(_on_bone("LeftForeArm", Wardrobe.dome(0.07), metal, at + Vector3(0, 0.015, 0)))
+			return [_hang_on("LeftForeArm", n, Vector3(0.12, 0.085, 0.0), Vector3(0, PI * 0.5, 0))]
+		return [_hang_on("LeftHand", n, Vector3(0.07, -0.02, 0.03), Vector3(0, 0, 0))]
+	match kind:
 		"torch":
 			out.append(_on_bone("LeftHand", _cyl(0.018, 0.014, 0.42), wood, Vector3(0.05, 0.0, 0.16), Vector3(PI * 0.5, 0, 0)))
 			var flame := _on_bone("LeftHand", _sphere(0.055), _ember(), Vector3(0.05, 0.0, 0.4), Vector3.ZERO, Vector3(1, 1, 1.5))

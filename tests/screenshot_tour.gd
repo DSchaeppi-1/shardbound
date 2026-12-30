@@ -1983,8 +1983,8 @@ func _menus(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	GameState.engram_points = 31
 	for it: String in ["wood", "stone", "fiber", "thatch", "hide", "flint", "metal_ore", "metal_ingot", "berries", "cooked_meat", "mushroom", "aether_shard", "mana_draught", "feather", "saddle_quill_lion", "skyforge_sigil"]:
 		GameState.add_item(it, 14 if not it.contains("saddle") and not it.contains("sigil") else 1, true)
-	for g: Array in [["plate_head", 1], ["plate_chest", 3], ["plate_legs", 0], ["hide_hands", 2], ["plate_feet", 1], ["iron_sword", 4], ["iron_shield", 2], ["shard_pendant", 1], ["fiber_chest", 0], ["war_hammer", 1], ["hide_chest", 1], ["spellweave_chest", 2], ["storm_staff", 0], ["stone_pick", 0]]:
-		GameState.gain_gear(g[0], g[1])
+	for g: Array in [["plate_head", 1], ["plate_chest", 3], ["plate_legs", 0], ["hide_hands", 2], ["plate_feet", 1], ["iron_sword", 4], ["iron_shield", 2], ["shard_pendant", 1], ["fiber_chest", 0], ["war_hammer", 1], ["hide_chest", 1], ["spellweave_chest", 2], ["storm_staff", 0], ["stone_pick", 0], ["cinderhorde_weapon", 3], ["azure_concord_offhand", 2], ["iron_dagger", 2], ["iron_dagger", 1]]:
+		GameState.gain_gear(g[0], g[1], 45.0)
 	for r: Dictionary in GameData.recipes:
 		if int(r.get("level", 1)) < 17:
 			GameState.known[r["out"]] = true
@@ -2000,11 +2000,18 @@ func _menus(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	GameState.set_quick(1, "mana_draught")
 	GameState.health = GameState.max_health * 0.8
 	GameState.mana = GameState.max_mana()
+	GameState.craft_xp = {"smith": 2100.0, "armor": 900.0, "tool": 300.0, "arcane": 90.0}
+	GameState.coins = 1240
+	GameState.add_item("iron_arrows", 40, true)
 	var menu: Control = main.hud.menu
+	menu.open_shop({"id": "ivo_hale", "name": "Ivo Hale", "job": "Weaponsmith"})
+	for i in 6:
+		await get_tree().process_frame
+	await _snap(out_dir, "menu_trade")
 	menu.open("inventory")
 	for i in 20:
 		await get_tree().process_frame
-	menu.show_tip(menu.cells["hide_chest"], "hide_chest")
+	menu.show_tip(menu.cells["iron_dagger"], "iron_dagger")
 	await _snap(out_dir, "menu_inventory")
 	menu.picked["craft"] = "iron_sword"
 	menu.open("craft")
