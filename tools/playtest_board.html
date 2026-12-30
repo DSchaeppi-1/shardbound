@@ -57,7 +57,7 @@ function render(){
 	const sure = bugs.filter(b => b.verdict === "confirmed").length;
 	const vr = b => ({"confirmed":0, "false alarm":3}[b.verdict] ?? 1);
 	const runs = new Set(data.board.map(m => m.run)).size;
-	$("stats").textContent = `${runs} run(s), ${names.length} bot(s), ${open} open bug report(s), ${sure} confirmed`;
+	$("stats").textContent = `${runs} run(s), ${names.filter(n => !n.startsWith("Verifier")).length} bot(s), ${open} open bug report(s), ${sure} confirmed${EMBEDDED ? " · saved copy" : ""}`;
 	let html = "";
 	if(view === "bugs"){
 		bugs.filter(b => !who || b.bots.includes(who))
