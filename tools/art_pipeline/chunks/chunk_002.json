@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_002",
- "sha": "f1e1108aea01",
+ "sha": "e5de6edcf178",
  "items": [
   {
    "id": "elemental_crossbow",
    "name": "Elemental Crossbow",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "heavy crossbow, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: heavy crossbow, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 2618219556,
-   "sha": "2c261cfac216"
+   "sha": "b357f6afa048"
   },
   {
    "id": "elemental_dagger",
    "name": "Elemental Dagger",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "short dagger, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: short dagger, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 766538048,
-   "sha": "c25a9eceed17"
+   "sha": "661b9be6b290"
   },
   {
    "id": "elemental_hammer",
    "name": "Elemental Warhammer",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "heavy two-handed warhammer, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: heavy two-handed warhammer, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 505949092,
-   "sha": "4a87788a4028"
+   "sha": "4e9b4851f16d"
   },
   {
    "id": "elemental_mace",
    "name": "Elemental Mace",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "flanged mace, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: flanged mace, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 1438948268,
-   "sha": "5508905ec6bb"
+   "sha": "de091449e4ae"
   },
   {
    "id": "elemental_shield",
    "name": "Elemental Shield",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "round shield, front face visible, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 2006867987,
-   "sha": "d9fa6ed4d496"
+   "sha": "b175cacab201"
   },
   {
    "id": "elemental_spear",
    "name": "Elemental Spear",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "long hunting spear, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: long hunting spear, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 2507624378,
-   "sha": "ac9ae4d3f6cf"
+   "sha": "6e6f743c4bd5"
   }
  ]
 }

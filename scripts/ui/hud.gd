@@ -3,6 +3,7 @@ extends CanvasLayer
 ## quest tracker, boss bar, crafting / inventory panel (C), quest log (J),
 ## NPC dialog, help (F1) and the Riftwalker select title screen.
 
+const Sources := preload("res://scripts/items/sources.gd")
 const DialogueBridge := preload("res://scripts/npc/dialogue_bridge.gd")
 const UITheme := preload("res://scripts/ui/ui_theme.gd")
 const BookReader := preload("res://scripts/ui/book_reader.gd")
@@ -653,12 +654,23 @@ var world_map: Control = null
 var _explore_t := 0.0
 
 
+## Have the chart ready before anybody asks for it.
+func chart_world() -> void:
+	if world_map == null:
+		_make_world_map()
+	world_map.prepare()
+
+
+func _make_world_map() -> void:
+	world_map = preload("res://scripts/ui/world_map.gd").new()
+	world_map.name = "WorldMap"
+	world_map.theme = UITheme.build()
+	add_child(world_map)
+
+
 func toggle_world_map() -> void:
 	if world_map == null:
-		world_map = preload("res://scripts/ui/world_map.gd").new()
-		world_map.name = "WorldMap"
-		world_map.theme = UITheme.build()
-		add_child(world_map)
+		_make_world_map()
 	if world_map.visible:
 		world_map.close()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -974,8 +986,101 @@ func _slider(key: String, lo: float, hi: float, step: float, label: String) -> H
 	return row
 
 
+var settings_tab := "game"         # game | world
+
+
+func _settings_tabs() -> void:
+	var row := HBoxContainer.new()
+	row.name = "Tabs"
+	for t: Array in [["game", "Sound, picture and keys"], ["world", "World rules"]]:
+		var b := Button.new()
+		b.name = t[0]
+		b.text = t[1]
+		b.toggle_mode = true
+		b.button_pressed = settings_tab == t[0]
+		b.custom_minimum_size = Vector2(250, 38)
+		b.pressed.connect(func() -> void:
+			settings_tab = t[0]
+			_fill_settings(), CONNECT_DEFERRED)
+		row.add_child(b)
+	panel_body.add_child(row)
+
+
+## Sliders for how the game plays (data/world_rules.json).
+func _world_rules() -> void:
+	var guest: bool = not Settings.host_rules.is_empty()
+	var intro := _label("You play by the host's rules while you are in their world." if guest else "How the world treats you. x1 is the game as designed; changes work at once, in every game you load.", 13, Color(0.75, 0.75, 0.72))
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD
+	intro.custom_minimum_size = Vector2(590, 0)
+	panel_body.add_child(intro)
+	for g: Dictionary in Settings.rule_groups():
+		panel_body.add_child(_label("\n" + str(g["name"]), 18, Color(1, 0.9, 0.5)))
+		for r: Array in g["rules"]:
+			panel_body.add_child(_rule_row(r, guest))
+	var back := Button.new()
+	back.name = "RulesBack"
+	back.text = "Set everything back to x1"
+	back.disabled = guest or Settings.my_rules().is_empty()
+	back.pressed.connect(func() -> void:
+		Settings.reset_rules()
+		Settings.save_settings()
+		_rules_moved()
+		_fill_settings(), CONNECT_DEFERRED)
+	panel_body.add_child(back)
+
+
+func _rule_row(r: Array, guest: bool) -> Control:
+	var key := str(r[0])
+	var box := VBoxContainer.new()
+	box.name = "Rule_" + key
+	box.add_theme_constant_override("separation", 0)
+	var row := HBoxContainer.new()
+	var l := _label(str(r[1]), 14)
+	l.custom_minimum_size = Vector2(210, 0)
+	row.add_child(l)
+	var s := HSlider.new()
+	s.name = "Slider"
+	s.min_value = float(r[2])
+	s.max_value = float(r[3])
+	s.step = float(r[4])
+	s.value = Settings.rule(key)
+	s.editable = not guest
+	s.custom_minimum_size = Vector2(290, 24)
+	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var show_ := func(v: Label) -> void:
+		v.text = "x%s" % String.num(s.value, 2)
+		v.modulate = Color.WHITE if is_equal_approx(s.value, 1.0) else Color(1, 0.85, 0.4)
+	var val := _label("", 15)
+	val.custom_minimum_size = Vector2(60, 0)
+	show_.call(val)
+	s.value_changed.connect(func(v: float) -> void:
+		Settings.set_rule(key, v)
+		show_.call(val)
+		Settings.save_settings()
+		_rules_moved()
+		var back := panel_body.get_node_or_null("RulesBack") as Button
+		if back:
+			back.disabled = Settings.my_rules().is_empty())
+	row.add_child(s)
+	row.add_child(val)
+	box.add_child(row)
+	var about := _label(str(r[5]), 12, Color(0.68, 0.68, 0.66))
+	about.autowrap_mode = TextServer.AUTOWRAP_WORD
+	about.custom_minimum_size = Vector2(590, 0)
+	box.add_child(about)
+	return box
+
+
+func _rules_moved() -> void:
+	get_tree().call_group("creature", "rules_moved")
+
+
 func _fill_settings() -> void:
 	_clear_panel("Settings (F2)")
+	_settings_tabs()
+	if settings_tab == "world":
+		_world_rules()
+		return
 	for spec in [["master", 0, 1, 0.05, "Master volume"], ["music", 0, 1, 0.05, "Music"], ["sfx", 0, 1, 0.05, "Effects"],
 			["ambience", 0, 1, 0.05, "Ambience"], ["mouse_sens", 0.2, 3, 0.05, "Mouse sensitivity"], ["fov", 55, 100, 1, "Field of view"]]:
 		panel_body.add_child(_slider(spec[0], spec[1], spec[2], spec[3], spec[4]))
@@ -1169,6 +1274,20 @@ func _fill_bestiary() -> void:
 	preload("res://scripts/ui/bestiary.gd").fill(self, panel_body, bestiary_sel)
 
 
+## "600 XP, 10 Metal Ingot, teaches Smith's Breath".
+func quest_reward(q: Dictionary) -> String:
+	var rw: Dictionary = q.get("reward", {})
+	var parts: Array = ["%d XP" % int(rw.get("xp", 0))]
+	for id: String in rw.get("items", {}):
+		parts.append("%d %s" % [int(rw["items"][id]), GameData.item_name(id)] if int(rw["items"][id]) > 1 else GameData.item_name(id))
+	if rw.get("sigil", false):
+		parts.append("the guild's sigil")
+	var spell := GameState.spell_of_quest(q["id"])
+	if spell != "":
+		parts.append(("the spell %s" if not GameState.knows(spell) else "%s (you know it)") % GameData.spells[spell]["name"])
+	return ", ".join(parts)
+
+
 func _fill_quests() -> void:
 	_clear_panel("Quest Log")
 	var bbox := HBoxContainer.new()     # wrapped: the journal's page list counts direct buttons
@@ -1180,7 +1299,7 @@ func _fill_quests() -> void:
 	for key in GameState.active_quests:
 		var a: Dictionary = GameState.active_quests[key]
 		var q := GameState.quest_def(a["id"])
-		var l := _label("%s  (%d/%d)\n   %s\n   Goal: %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"], quest_goal(q)], 14)
+		var l := _label("%s  (%d/%d)\n   %s\n   Goal: %s. %s\n   Reward: %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"], quest_goal(q), Sources.hint(q), quest_reward(q)], 14)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)
@@ -1445,6 +1564,10 @@ func _side_part(who: String, again: Callable) -> void:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)
+		var plain := _label(sq.summary(q), 13, Color(0.75, 0.85, 0.95))       # what it asks, in plain words
+		plain.autowrap_mode = TextServer.AUTOWRAP_WORD
+		plain.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(plain)
 		press.call("I'll do it", true, func() -> void:
 			sq.accept(who)
 			again.call(str(q["offer"])))
@@ -1502,16 +1625,7 @@ var _done_text := ""
 
 ## What a quest asks, in words (bridging quests name who takes it in).
 static func quest_goal(q: Dictionary) -> String:
-	match str(q.get("kind", "")):
-		"deliver":
-			var gname := str(q.get("turn_in", ""))
-			for g in GameData.guilds:
-				if g["id"] == q.get("turn_in", ""):
-					gname = "%s (%s)" % [g["npc"], g["name"]]
-			return "take the %s to %s" % [GameData.item_name(q["target"]), gname]
-		"tell":
-			return "read the names to %d different townsfolk" % int(q["count"])
-	return "%s %d x %s" % [q["kind"], int(q["count"]), GameData.item_name(q["target"])]
+	return Sources.goal(q)
 
 
 func _fill_npc(npc: Node) -> void:
@@ -1551,7 +1665,7 @@ func _fill_npc(npc: Node) -> void:
 		panel_body.add_child(b)
 	var avail := GameState.available_quests(g["id"])
 	for q in avail:
-		var l := _label("\n%s\n\"%s\"\nGoal: %s" % [q["title"], q["text"], quest_goal(q)], 14)
+		var l := _label("\n%s\n\"%s\"\nGoal: %s. %s\nReward: %s" % [q["title"], q["text"], quest_goal(q), Sources.hint(q), quest_reward(q)], 14)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)

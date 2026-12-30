@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_024",
- "sha": "e540329783ae",
+ "sha": "7ac7a19dd88b",
  "items": [
   {
    "id": "thornwild_pact_gloves",
    "name": "Thornwild Gauntlets",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "pair of gauntlets, displayed alone, no hands inside, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty gauntlets, floating, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": false,
    "seed": 4245753438,
-   "sha": "6a2a72632855"
+   "sha": "f2f42c31bf45"
   },
   {
    "id": "thornwild_pact_helm",
    "name": "Thornwild Helm",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "helmet, displayed alone, no head inside, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty helmet, floating, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": false,
    "seed": 926976784,
-   "sha": "23b2d492c8a9"
+   "sha": "8abbc5a3511d"
   },
   {
    "id": "thornwild_pact_legs",
    "name": "Thornwild Greaves",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "leg armor, displayed alone, no legs inside, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored greaves, floating, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": false,
    "seed": 82139480,
-   "sha": "98e251b9d074"
+   "sha": "b0ae5104d967"
   },
   {
    "id": "veilmind_boots",
    "name": "Veil Boots",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "pair of armored boots, displayed alone, Veilmind Syndicate guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored boots, floating, Veilmind Syndicate guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 2752795109,
-   "sha": "b40ed554dfa2"
+   "sha": "0ac2352ec5f3"
   },
   {
    "id": "veilmind_chest",
    "name": "Veil Cuirass",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "chest armor, displayed alone on no body, Veilmind Syndicate guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty breastplate cuirass, floating, Veilmind Syndicate guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 310594968,
-   "sha": "154b1208ee95"
+   "sha": "487407036e29"
   },
   {
    "id": "veilmind_gloves",
    "name": "Veil Gauntlets",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "pair of gauntlets, displayed alone, no hands inside, Veilmind Syndicate guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty gauntlets, floating, Veilmind Syndicate guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 3562964731,
-   "sha": "a91c56c2f648"
+   "sha": "abed161012d4"
   }
  ]
 }

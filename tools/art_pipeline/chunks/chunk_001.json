@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_001",
- "sha": "2add35de0737",
+ "sha": "89709856ab9c",
  "items": [
   {
    "id": "aethersteel_mace",
    "name": "Aethersteel Mace",
    "kind": "weapon",
    "tier": "aethersteel",
-   "prompt": "flanged mace, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: flanged mace, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": true,
    "seed": 4178862080,
-   "sha": "f52d647b038c"
+   "sha": "08d0b1889127"
   },
   {
    "id": "aethersteel_shield",
    "name": "Aethersteel Shield",
    "kind": "weapon",
    "tier": "aethersteel",
-   "prompt": "round shield, front face visible, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": true,
    "seed": 1613905039,
-   "sha": "a5c986aaca02"
+   "sha": "18fd52e07319"
   },
   {
    "id": "aethersteel_spear",
    "name": "Aethersteel Spear",
    "kind": "weapon",
    "tier": "aethersteel",
-   "prompt": "long hunting spear, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: long hunting spear, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": true,
    "seed": 1966657331,
-   "sha": "d94ddcd6bcc5"
+   "sha": "951b6736efd2"
   },
   {
    "id": "aethersteel_staff",
    "name": "Aethersteel Rift Staff",
    "kind": "weapon",
    "tier": "aethersteel",
-   "prompt": "spellcaster staff topped with a focus crystal, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: spellcaster staff topped with a focus crystal, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": true,
    "seed": 3646301208,
-   "sha": "2ac085a0c648"
+   "sha": "343d958fcccf"
   },
   {
    "id": "elemental_axe",
    "name": "Elemental War Axe",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "one-handed bearded war axe, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: one-handed bearded war axe, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 2712766064,
-   "sha": "918785818a99"
+   "sha": "ed54a8053a13"
   },
   {
    "id": "elemental_bow",
    "name": "Elemental Bow",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "recurve bow, unstrung arrow not included, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: recurve bow, unstrung arrow not included, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 1071664698,
-   "sha": "0020ec7d6732"
+   "sha": "151da55c0736"
   }
  ]
 }

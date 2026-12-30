@@ -40,7 +40,7 @@ func display_name() -> String:
 
 
 func walker_bonus(key: String, default_value: float = 1.0) -> float:
-	return float(walker().get("bonus", {}).get(key, default_value)) * artifact_bonus(key) * companion_bonus(key) * gear_bonus(key)
+	return float(walker().get("bonus", {}).get(key, default_value)) * artifact_bonus(key) * companion_bonus(key) * gear_bonus(key) * (Settings.rule(key) if key in ["harvest", "carry"] else 1.0)
 
 
 # ---------------------------------------------------------------- M23 companions
@@ -64,7 +64,7 @@ func companion_bonus(key: String, default_value: float = 1.0) -> float:
 	var b := float(_companion.get(key, default_value))
 	if buffs.has(key):
 		b *= float(buffs[key]["mult"])
-	return b
+	return b * meal_bonus(key)
 
 
 func add_buff(key: String, mult: float, t: float) -> void:
@@ -109,6 +109,7 @@ func _process(dt: float) -> void:
 		if float(enchants[k]["t"]) <= 0.0:
 			enchants.erase(k)
 			Events.gear_changed.emit()
+	_digest(dt)
 	for k in buffs.keys():
 		buffs[k]["t"] = float(buffs[k]["t"]) - dt
 		if float(buffs[k]["t"]) <= 0.0:
@@ -183,6 +184,105 @@ func set_quick(i: int, id: String) -> void:
 			quick[k] = ""
 	quick[i] = id
 	Events.inventory_changed.emit()
+
+
+# ---------------------------------------------------------------- what you ate (scripts/items/kitchen.gd)
+
+const Kitchen := preload("res://scripts/items/kitchen.gd")
+var meals: Dictionary = {}         # course -> {"id", "t": seconds left, "total", "over": {what: [a second, seconds left]}}
+var pantry: Dictionary = {}        # every ingredient ever held: item id -> true
+
+
+## A bonus of all the dishes at work (1 = none).
+func meal_bonus(key: String) -> float:
+	var b := 1.0
+	for c: String in meals:
+		if float(meals[c]["t"]) > 0.0:
+			var v: Dictionary = GameData.items.get(meals[c]["id"], {}).get("buffs", {})
+			if v.has(key) and key not in Kitchen.FLAT:
+				b *= float(v[key])
+	return b
+
+
+## Seconds until the last of a dish's effects ends.
+func meal_left(course: String) -> float:
+	var m: Dictionary = meals[course]
+	var left := float(m["t"])
+	for o: Array in m["over"].values():
+		left = maxf(left, float(o[1]))
+	return left
+
+
+## Armor points and life steal: added up.
+func meal_plus(key: String) -> float:
+	var b := 0.0
+	for c: String in meals:
+		if float(meals[c]["t"]) > 0.0:
+			b += float((GameData.items.get(meals[c]["id"], {}).get("buffs", {}) as Dictionary).get(key, 0.0))
+	return b
+
+
+## The share of an element's harm that gets through.
+func resist_mult(element: String) -> float:
+	var b := 1.0
+	for c: String in meals:
+		if float(meals[c]["t"]) > 0.0:
+			b *= 1.0 - float((GameData.items.get(meals[c]["id"], {}).get("resist", {}) as Dictionary).get(element, 0.0))
+	return b
+
+
+func _serve(id: String) -> void:
+	var it: Dictionary = GameData.items[id]
+	var now: Dictionary = it.get("now", {})
+	health = minf(max_health, health + float(now.get("health", 0.0)))
+	mana = minf(max_mana(), mana + float(now.get("mana", 0.0)))
+	stamina = minf(100.0, stamina + float(now.get("stamina", 0.0)))
+	if now.has("cure"):
+		var p := get_tree().get_first_node_in_group("player")
+		if p and p.get("dots") is Array:
+			p.dots.clear()
+	var last := float(it.get("minutes", 0.0)) * 60.0 * (1.0 + 0.005 * craft_skill("cook"))
+	var over := {}
+	for k: String in it.get("over", {}):
+		over[k] = [float(it["over"][k][0]), float(it["over"][k][1])]
+	if last > 0.0 or not over.is_empty():
+		meals[it["course"]] = {"id": id, "t": last, "total": maxf(last, 1.0), "over": over}
+		_gear_moved()                       # most health, mana and what the stats page shows
+
+
+func _digest(dt: float) -> void:
+	for c: String in meals.keys():
+		var m: Dictionary = meals[c]
+		var had := float(m["t"]) > 0.0
+		m["t"] = maxf(0.0, float(m["t"]) - dt)
+		var over: Dictionary = m["over"]
+		for k: String in over.keys():
+			var part := minf(dt, float(over[k][1]))
+			match k:
+				"health": health = minf(max_health, health + float(over[k][0]) * part)
+				"mana": mana = minf(max_mana(), mana + float(over[k][0]) * part)
+				"stamina": stamina = minf(100.0, stamina + float(over[k][0]) * part)
+			over[k][1] = float(over[k][1]) - dt
+			if float(over[k][1]) <= 0.0:
+				over.erase(k)
+		if float(m["t"]) <= 0.0 and over.is_empty():
+			meals.erase(c)
+		if had and float(m["t"]) <= 0.0:
+			_gear_moved()
+
+
+## Something new in the pack: does it complete a dish? You know how to cook
+## what you have once held every part of.
+func _taste(id: String) -> void:
+	if pantry.has(id) or GameData.items.get(id, {}).get("type", "") != "food":
+		return
+	pantry[id] = true
+	for d: String in Kitchen.dishes():
+		var needs: Dictionary = Kitchen.dishes()[d]["needs"]
+		if needs.has(id) and not known.has(d) and needs.keys().all(func(k: String) -> bool: return pantry.has(k)):
+			known[d] = true
+			Events.say("You could make %s of that (C)" % GameData.item_name(d))
+			Sound.play("chime", null, 1.2, -6.0)
 
 
 func eat_quick(i: int) -> bool:
@@ -303,7 +403,7 @@ func gear_plus(key: String) -> float:
 	for id: String in gear.values() + [equipped]:
 		if id != "" and durability(id) > 0.0:
 			b += float((made.get(id, {}).get("plus", {}) as Dictionary).get(key, 0.0))
-	return b
+	return b + meal_plus(key)
 
 
 ## Pieces of a guild's armor set worn now.
@@ -332,7 +432,7 @@ func block() -> float:
 
 
 func armor() -> float:
-	var a := 0.0
+	var a := meal_plus("armor")
 	for id: String in gear.values():
 		a += piece(id, "armor")
 	if enchants.has("armor"):
@@ -362,7 +462,7 @@ func wear_down(id: String, amount: float) -> void:
 		return
 	var m: Dictionary = made.get_or_add(id, {"q": 0, "dur": 1.0})
 	var was := float(m["dur"])
-	m["dur"] = maxf(0.0, was - amount / (1.0 + 0.35 * int(m["q"])) / mod(id, "wear"))
+	m["dur"] = maxf(0.0, was - Settings.rule("wear") * amount / (1.0 + 0.35 * int(m["q"])) / mod(id, "wear"))
 	if was > 0.0 and float(m["dur"]) <= 0.0:
 		Events.say("Your %s is worn out - repair it in your inventory (I)" % GameData.item_name(id))
 		Events.gear_changed.emit()
@@ -432,6 +532,46 @@ func _forget_pieces() -> void:
 
 
 ## Take a piece apart: 40% of what went into it, more from a fine one.
+## Starmetal folded into a finished piece: one step finer, every number a little
+## better and one bonus more. Needs a forge.
+func temper_cost(id: String) -> int:
+	return 2 + quality(id)
+
+
+func temper_block(id: String) -> String:
+	if not is_gear(id) or not made.has(id):
+		return "Only gear can be tempered"
+	if quality(id) >= 4:
+		return "%s is as fine as it can be" % piece_name(id)
+	if count("starmetal") < temper_cost(id):
+		return "Tempering it takes %d Starmetal" % temper_cost(id)
+	return "" if near_station("forge") else "Tempering needs a burning forge"
+
+
+func temper(id: String) -> bool:
+	var why := temper_block(id)
+	if why != "":
+		Events.say(why)
+		return false
+	remove_item("starmetal", temper_cost(id))
+	var m: Dictionary = made[id]
+	var fresh := Smith.roll(id, quality(id) + 1, maxf(craft_skill(Smith.skill_of(id)), Smith.difficulty(id)))
+	m["q"] = quality(id) + 1
+	m["dur"] = 1.0
+	for k: String in m.get("mods", {}):
+		m["mods"][k] = snappedf(maxf(float(m["mods"][k]) + 0.02, float(fresh["mods"].get(k, 0.0))), 0.01) if k != "weight" else m["mods"][k]
+	var plus: Dictionary = m.get_or_add("plus", {})
+	for k: String in fresh["plus"]:
+		if plus.size() < clampi(int(m["q"]) - 1, 0, 3) and not plus.has(k):
+			plus[k] = fresh["plus"][k]
+	Events.say("%s is %s now" % [GameData.item_name(id), QUALITY[int(m["q"])]])
+	Sound.play("harvest_stone", null, 0.8)
+	Sound.play("chime", null, 0.7, -4.0)
+	practise(Smith.skill_of(id), Smith.lesson(id, craft_skill(Smith.skill_of(id))))
+	_gear_moved()
+	return true
+
+
 func salvage_yield(id: String) -> Dictionary:
 	var out := {}
 	var r := GameData.recipe_for(id)
@@ -517,7 +657,7 @@ func engram(id: String) -> Dictionary:
 
 
 func knows(id: String) -> bool:
-	return known.has(id) or int(engram(id).get("points", 0)) == 0
+	return known.has(id) or (int(engram(id).get("points", 0)) == 0 and not engram(id).get("found", false) and not engram(id).has("earned"))
 
 
 ## Why you can't learn this yet ("" = you can).
@@ -525,16 +665,66 @@ func engram_block(id: String) -> String:
 	var e := engram(id)
 	if e.is_empty() or knows(id):
 		return "Known"
+	if e.has("earned"):
+		return earned_by(id)
 	if level < int(e.get("level", 1)):
 		return "Level %d" % int(e["level"])
 	if e.has("rep") and int(reputation.get(e["guild"], 0)) < int(e["rep"]):
 		return "%d reputation with %s" % [int(e["rep"]), GameData.guild_name(e["guild"])]
+	if e.get("found", false):
+		return "Find what goes into it"
 	if bosses_beaten() < int(e.get("bosses", 0)):
 		return "Defeat a guardian"
 	for k: String in e.get("after", []):
 		if not knows(k):
 			return "Learn %s first" % engram(k).get("name", GameData.item_name(k))
 	return "" if engram_points >= int(e["points"]) else "%d points" % int(e["points"])
+
+
+## Magic that is not for points (data/magic.json "earned"): what teaches it.
+func earned_by(id: String) -> String:
+	var e: Dictionary = engram(id).get("earned", {})
+	if e.has("quest"):
+		var q := quest_def(e["quest"])
+		return "Quest: %s" % q.get("title", "?") + (" (%s)" % GameData.guild_name(q["guild"]) if str(q.get("guild", "*")) != "*" else " (any guild)")
+	if e.has("guardian"):
+		return "Defeat %s" % GameData.bosses.get(e["guardian"], {}).get("name", "a guardian")
+	return "Find every note one explorer left"
+
+
+## The spell a quest teaches ("" = none).
+func spell_of_quest(quest_id: String) -> String:
+	for id: String in GameData.spells:
+		if GameData.spells[id].get("earned", {}).get("quest", "") == quest_id:
+			return id
+	return ""
+
+
+## Something was done that may teach a spell: kind = quest | guardian | notes.
+func earn_spell(kind: String, what: String) -> void:
+	for id: String in GameData.spells:
+		if str(GameData.spells[id].get("earned", {}).get(kind, "")) != what or known.has(id):
+			continue
+		known[id] = true
+		if belt.size() < 8:
+			belt.append(id)
+		Events.say("You have learned %s (L)" % GameData.spells[id]["name"])
+		Sound.play("chime", null, 0.8)
+		Events.gear_changed.emit()
+
+
+## Saves from before spells were earned: what was done then counts too.
+func _earn_what_was_done() -> void:
+	for id: String in GameData.spells:
+		var e: Dictionary = GameData.spells[id].get("earned", {})
+		if e.has("quest") and done_quests.has(e["quest"]) or e.has("guardian") and bosses_defeated.has(e["guardian"]) or e.has("notes") and _a_whole_set():
+			known[id] = true
+
+
+func _a_whole_set() -> bool:
+	return GameData.guilds.any(func(g: Dictionary) -> bool:
+		var of: Array = GameData.notes_cfg.get("notes", []).filter(func(n: Dictionary) -> bool: return n["guild"] == g["id"])
+		return not of.is_empty() and of.all(func(n: Dictionary) -> bool: return notes_read.has(n["id"])))
 
 
 func learn(id: String) -> bool:
@@ -572,6 +762,8 @@ func _fresh_gear() -> void:
 	gear = {}
 	made = {}
 	craft_xp = {}
+	meals = {}
+	pantry = {}
 	coins = 0
 	shops = {}
 	lessons = 0
@@ -582,7 +774,7 @@ func _fresh_gear() -> void:
 	enchants = {}
 	quick = ["", "", "", ""]
 	bar = ["", "", "", "", ""]
-	belt = GameData.spells.keys().filter(func(k: String) -> bool: return int(GameData.spells[k].get("points", 0)) == 0)
+	belt = GameData.spells.keys().filter(func(k: String) -> bool: return int(GameData.spells[k].get("points", 0)) == 0 and not GameData.spells[k].has("earned"))
 
 
 # ---------------------------------------------------------------- artifacts
@@ -704,6 +896,7 @@ func add_item(id: String, n: int = 1, quiet: bool = false) -> void:
 	if not quiet:
 		Events.say("+%d %s" % [n, GameData.item_name(id)])
 	Events.inventory_changed.emit()
+	_taste(id)
 	_progress_quests("collect", base_of(id), 0)
 
 
@@ -757,6 +950,9 @@ func craft(item_id: String) -> bool:
 	if level < int(r.get("level", 1)):
 		Events.say("Requires level %d" % int(r["level"]))
 		return false
+	if r.get("found", false) and not knows(item_id):
+		Events.say("Find everything that goes into %s first" % GameData.item_name(item_id))
+		return false
 	if not knows(item_id):
 		Events.say("Learn how to make %s first (engrams, O)" % GameData.item_name(item_id))
 		return false
@@ -774,12 +970,14 @@ func craft(item_id: String) -> bool:
 		Events.say("Missing materials for " + GameData.item_name(item_id))
 		return false
 	var n := int(r.get("count", 1))
-	if st == "campfire" or st == "forge":
+	if st in ["campfire", "forge", "cook_pot"]:
 		# M23: a fire-breathing companion's cooking / smelting bonus, and a
 		# blazing hearth (stoked by fire breath / Kindle), add extra output.
-		var y := companion_bonus("cook_yield" if st == "campfire" else "smelt_yield") * station_blaze(st)
+		var y := companion_bonus("smelt_yield" if st == "forge" else "cook_yield") * station_blaze(st)
 		var extra := float(n) * (y - 1.0)
 		n += int(extra) + (1 if randf() < extra - int(extra) else 0)
+	if Smith.skill_of(item_id) == "cook" and randf() < 0.6 * Smith.command_of(item_id, craft_skill("cook")):
+		n += 1                                # a good cook gets more out of a pot
 	if is_gear(item_id):
 		var k := Smith.skill_of(item_id)
 		gain_gear(item_id, Smith.roll_quality(item_id, craft_skill(k)), craft_skill(k))
@@ -819,7 +1017,7 @@ func station_node(kind: String) -> Node3D:
 		return null
 	var best: Node3D = null
 	for s in get_tree().get_nodes_in_group("station"):
-		if s.get_meta("station", "") == kind and (s as Node3D).global_position.distance_to(p.global_position) <= STATION_RANGE:
+		if (s.get_meta("station", "") == kind or (kind == "campfire" and s.get_meta("station", "") == "cook_pot")) and (s as Node3D).global_position.distance_to(p.global_position) <= STATION_RANGE:
 			if best == null or s.get("lit"):
 				best = s
 	return best
@@ -843,6 +1041,8 @@ func eat(item_id: String) -> bool:
 		Events.say("Your favourite! %s is extra filling and puts a spring in your step." % str(it.get("name", item_id)))
 	if it.has("mana"):
 		mana = minf(max_mana(), mana + float(it["mana"]))
+	if it.get("dish", false):
+		_serve(item_id)
 	Events.stats_changed.emit()
 	return true
 
@@ -850,7 +1050,7 @@ func eat(item_id: String) -> bool:
 # ---------------------------------------------------------------- progression
 
 func gain_xp(amount: int) -> void:
-	amount = int(round(amount * companion_bonus("xp")))
+	amount = int(round(amount * companion_bonus("xp") * Settings.rule("xp")))
 	xp += amount
 	while xp >= GameData.xp_for_level(level):
 		xp -= GameData.xp_for_level(level)
@@ -986,6 +1186,7 @@ func turn_in(key: String) -> bool:
 	active_quests.erase(key)
 	done_quests[key] = true
 	Events.say("Quest complete: " + q["title"])
+	earn_spell("quest", q["id"])
 	Events.quest_updated.emit()
 	return true
 
@@ -1028,6 +1229,7 @@ func read_note(id: String) -> bool:
 	if all_notes_read():
 		Events.say("Every page is found. There is something folded at the bottom of your pack - open the journal (J)")
 	elif set_done:
+		earn_spell("notes", "set")
 		Events.say("You have every page %s left behind" % n["author"])
 	return true
 
@@ -1073,7 +1275,7 @@ func save_game(slot: String = "") -> bool:
 		"inventory": inventory, "equipped": equipped,
 		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "candles": candles, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen, "people_met": people_met,
 		"side": side, "side_done": side_done, "side_track": side_track, "bandit_camps": bandit_camps, "waystones": waystones_known,
-		"gear": gear, "made": made, "craft_xp": craft_xp, "bar": bar, "coins": coins, "shops": shops, "lessons": lessons, "known": known, "engram_points": engram_points, "belt": belt, "mastery": mastery, "enchants": enchants, "quick": quick,
+		"gear": gear, "made": made, "craft_xp": craft_xp, "meals": meals, "pantry": pantry, "bar": bar, "coins": coins, "shops": shops, "lessons": lessons, "known": known, "engram_points": engram_points, "belt": belt, "mastery": mastery, "enchants": enchants, "quick": quick,
 		"time_of_day": float(get_tree().current_scene.get("time_of_day")) if get_tree().current_scene and get_tree().current_scene.get("time_of_day") != null else 0.3,
 		"day_count": int(get_tree().current_scene.get("day_count")) if get_tree().current_scene and get_tree().current_scene.get("day_count") != null else 0, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
@@ -1202,6 +1404,13 @@ func load_game(slot: String = "") -> Dictionary:
 			made[k]["q"] = int(made[k]["q"])
 			_name_piece(k)
 		craft_xp = (d.get("craft_xp", {}) as Dictionary).duplicate()
+		meals = (d.get("meals", {}) as Dictionary).duplicate(true)
+		for c: String in meals.keys():
+			if not GameData.items.has(meals[c]["id"]):
+				meals.erase(c)
+		pantry = (d.get("pantry", {}) as Dictionary).duplicate()
+		for k: String in inventory:
+			_taste(k)
 		bar = (d.get("bar", bar) as Array).duplicate()
 		coins = int(d.get("coins", 0))
 		shops = (d.get("shops", {}) as Dictionary).duplicate(true)
@@ -1254,6 +1463,7 @@ func load_game(slot: String = "") -> Dictionary:
 	active_quests = d.get("active_quests", {})
 	done_quests = d.get("done_quests", {})
 	bosses_defeated = d.get("bosses_defeated", {})
+	_earn_what_was_done()
 	Events.inventory_changed.emit()
 	Events.stats_changed.emit()
 	Events.quest_updated.emit()

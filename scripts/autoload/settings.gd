@@ -3,6 +3,8 @@ extends Node
 ## sensitivity / invert Y, field of view, shadow quality and key rebinding.
 ## Applied on startup; the HUD settings panel (F2) edits them live.
 
+signal rules_changed
+
 const PATH := "user://settings.cfg"
 const BUSES := ["Music", "SFX", "Ambience"]
 const DEFAULTS := {"master": 0.8, "music": 0.6, "sfx": 0.8, "ambience": 0.7,
@@ -45,6 +47,49 @@ func _ensure_buses() -> void:
 
 func get_value(key: String):
 	return values.get(key, DEFAULTS.get(key))
+
+
+# ---------------------------------------------------------------- world rules (data/world_rules.json)
+
+var host_rules: Dictionary = {}   # as a guest in co-op: the host's, instead of our own
+static var _rule_doc: Array = []
+
+
+static func rule_groups() -> Array:
+	if _rule_doc.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/world_rules.json"))
+		_rule_doc = d["groups"] if d is Dictionary else []
+	return _rule_doc
+
+
+## How the world is set: 1 = as designed. Read by whatever it changes.
+func rule(key: String) -> float:
+	if not host_rules.is_empty():
+		return float(host_rules.get(key, 1.0))
+	return float(values.get("rule_" + key, 1.0))
+
+
+func set_rule(key: String, v: float) -> void:
+	if is_equal_approx(v, 1.0):
+		values.erase("rule_" + key)
+	else:
+		values["rule_" + key] = v
+	rules_changed.emit()
+
+
+## Only those that are not 1.
+func my_rules() -> Dictionary:
+	var out := {}
+	for k: String in values:
+		if k.begins_with("rule_"):
+			out[k.trim_prefix("rule_")] = values[k]
+	return out
+
+
+func reset_rules() -> void:
+	for k: String in my_rules():
+		values.erase("rule_" + k)
+	rules_changed.emit()
 
 
 func set_value(key: String, v) -> void:

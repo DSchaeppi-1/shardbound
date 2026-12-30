@@ -12,7 +12,8 @@ extends RefCounted
 const SKILLS := {
 	"smith": ["Weaponsmith", "Blades, bows, hammers and what they shoot", "skill_smith"],
 	"armor": ["Armorer", "Everything you wear, and shields", "skill_armor"],
-	"tool": ["Toolwright", "Tools, saddles, smelting and cooking", "skill_tool"],
+	"tool": ["Toolwright", "Tools, saddles and smelting", "skill_tool"],
+	"cook": ["Cook", "Meals, drinks and feed: more from a pot, and they last longer", "skill_cook"],
 	"arcane": ["Enchanter", "Staffs, charms, robes and draughts", "skill_arcane"]}
 const TOP := 100
 const TITLES := [[0, "Novice"], [15, "Apprentice"], [35, "Journeyman"], [55, "Adept"], [75, "Expert"], [95, "Master"]]
@@ -108,6 +109,8 @@ static func _recipe(id: String, e: Dictionary, it: Dictionary) -> Dictionary:
 static func skill_of(id: String) -> String:
 	var it: Dictionary = GameData.items.get(id, {})
 	var cl := str(it.get("class", it.get("held", "")))
+	if it.get("type", "") == "food" and id != "mana_draught":
+		return "cook"
 	if str(it.get("set", "")) == "spellweave" or cl in ["staff", "orb", "totem", "lantern", "tome", "stormorb", "eye", "talisman", "censer"] or it.get("slot", "") == "neck" or id == "mana_draught":
 		return "arcane"
 	if it.get("type", "") == "armor" and id != "torch":

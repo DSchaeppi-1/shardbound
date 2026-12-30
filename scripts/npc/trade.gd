@@ -5,6 +5,7 @@ extends RefCounted
 ## for people the guild likes.
 
 const Smith := preload("res://scripts/items/smithing.gd")
+const Kitchen := preload("res://scripts/items/kitchen.gd")
 static var _cfg := {}
 static var _worth := {}
 
@@ -35,6 +36,8 @@ static func plain_worth(id: String, depth := 0) -> float:
 	var v := 0.0
 	if cfg()["worth"].has(id):
 		v = float(cfg()["worth"][id])
+	elif it.has("worth"):
+		v = float(it["worth"])
 	elif it.get("type", "") not in ["key", "trophy"] and depth < 6:
 		var r := GameData.recipe_for(id)
 		if not r.is_empty():
@@ -57,7 +60,12 @@ static func group(id: String) -> Array:
 	var it: Dictionary = GameData.items.get(id, {})
 	var out: Array = [id.get_slice("#", 0), "any"]
 	match str(it.get("type", "")):
-		"food": out.append("food")
+		"food":
+			out.append("food")
+			if it.get("ingredient", false):
+				out.append("spice")
+			elif it.get("dish", false):
+				out.append("dish")
 		"saddle": out.append("saddle")
 		"ammo": out.append("ammo")
 		"tool": out.append("arcane" if Smith.skill_of(id) == "arcane" else "weapon")
@@ -83,13 +91,14 @@ static func favor(shop: Dictionary) -> float:
 
 
 static func price(shop: Dictionary, id: String) -> int:
-	return maxi(1, ceili(worth(id) * lerpf(1.7, 1.25, favor(shop))))
+	return maxi(1, ceili(worth(id) * lerpf(1.7, 1.25, favor(shop)) * Settings.rule("prices")))
 
 
 static func offer(shop: Dictionary, id: String) -> int:
 	if GameState.is_keepsake(id):
 		return 0
 	var v := worth(id) * lerpf(0.5, 0.7, favor(shop)) * (1.0 if deals_in(shop, id) else 0.5)
+	v = minf(v, price(shop, id) * 0.8)         # never more than they ask for it, however low prices are set
 	return int(v) if v >= 1.0 else 0
 
 
@@ -133,6 +142,13 @@ static func shelf(who: String) -> Dictionary:
 				var lv := Smith.difficulty(id) + rng.randf_range(-5.0, 45.0)
 				s["pieces"][id] = Smith.roll(id, Smith.roll_quality(id, lv), lv)
 		randomize()
+	for a: Array in k.get("fresh", []):               # what came in today: [group, how many kinds, how many of each]
+		var pool: Array = GameData.items.keys().filter(func(id: String) -> bool:
+			return group(id).has(a[0]) and not s["stock"].has(id) and int(GameData.items[id].get("tier_no", 9)) <= 4 and float(Kitchen.tier(int(GameData.items[id]["tier_no"]))["level"]) <= GameState.level + 6.0)
+		pool.sort()
+		for i in mini(int(a[1]), pool.size()):
+			var id: String = pool.pop_at(rng.randi() % pool.size())
+			s["stock"][id] = maxi(1, floori(float(a[2]) / float([1, 1, 2, 3, 6][int(GameData.items[id]["tier_no"])])))
 	GameState.shops[who] = s
 	return s
 

@@ -37,6 +37,7 @@ var _pose_t := 0.0
 
 func _ready() -> void:
 	add_to_group("coop")
+	Settings.rules_changed.connect(send_rules)
 	Events.gear_changed.connect(func() -> void: _look_due = true)
 	multiplayer.peer_connected.connect(func(_id: int) -> void: _look_due = true)      # newcomers have not seen us yet
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -83,6 +84,8 @@ func leave() -> void:
 	if multiplayer.multiplayer_peer and not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer):
 		multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	if apply_world:
+		Settings.host_rules = {}
 	for id in avatars.keys():
 		_drop_avatar(id)
 	for id in puppets.keys():
@@ -115,7 +118,21 @@ func _on_peer_connected(id: int) -> void:
 			pieces.append(s.to_save())
 	var tod: float = world.time_of_day if world else 0.3
 	_welcome.rpc_id(id, GameData.world_seed, tod, pieces)
+	_take_rules.rpc_id(id, Settings.my_rules())
 	_status("A Riftwalker joined (%d connected)" % peer_count())
+
+
+## Everybody plays by the host's world rules (settings).
+func send_rules() -> void:
+	if online() and is_host() and peer_count() > 0:
+		_take_rules.rpc(Settings.my_rules())
+
+
+@rpc("authority", "call_remote", "reliable")
+func _take_rules(r: Dictionary) -> void:
+	if apply_world:
+		Settings.host_rules = r.merged({"_": 1.0})         # never empty: that would mean our own
+		Settings.rules_changed.emit()
 
 
 @rpc("authority", "call_remote", "reliable")
@@ -204,20 +221,22 @@ func _look(l: Dictionary) -> void:
 
 
 ## A blow or a cast, seen by the others.
-func send_act(what: String) -> void:
+func send_act(what: String, within := 0.0, which := -1) -> void:
 	if online():
-		_act.rpc(what)
+		_act.rpc(what, within, which)
 
 
 @rpc("any_peer", "call_remote", "unreliable")
-func _act(what: String) -> void:
+func _act(what: String, within := 0.0, which := -1) -> void:
 	acts_received += 1
 	var a: Node3D = avatars.get(multiplayer.get_remote_sender_id())
 	if a == null or not is_instance_valid(a):
 		return
 	var rig := a.get_node_or_null("Body")
-	if rig and what in ["swing", "cast"]:
-		rig.call(what)
+	if rig and what == "swing":
+		rig.swing(clampf(within, 0.0, 3.0), clampi(which, -1, 9))      # the same swing they see
+	elif rig and what == "cast":
+		rig.cast()
 
 
 ## What came over the wire is checked: only items and heroes this game knows.

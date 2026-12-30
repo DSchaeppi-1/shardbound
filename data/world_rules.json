@@ -1,0 +1,33 @@
+{
+"_doc": "The world rules in the settings (F2): sliders that change how the game plays. 1 is the game as designed. [key, label, least, most, step, what it does]. Code asks Settings.rule(key); in co-op everybody plays by the host's.",
+"groups": [
+{"name": "Day and night", "rules": [
+ ["day_length", "Length of the day", 0.25, 5, 0.25, "2 = daylight lasts twice as long (29 minutes at 1)."],
+ ["night_length", "Length of the night", 0.25, 5, 0.25, "0.5 = the dark is over in half the time (19 minutes at 1)."]]},
+{"name": "Your creatures", "rules": [
+ ["tame_hunger", "Creature hunger", 0, 5, 0.1, "Higher: they need more food to keep, but take bigger mouthfuls while you tame them, so they are won over in fewer feedings. 0 = never hungry."],
+ ["tame_time", "Taming time", 0.1, 5, 0.1, "0.5 = half the feeding until a creature is yours."],
+ ["breed_time", "Breeding time", 0.1, 5, 0.1, "0.5 = young are born in half the time, and parents rest half as long."],
+ ["grow_time", "Growing-up time", 0.1, 5, 0.1, "0.5 = young are grown in half the time."],
+ ["mutation", "Mutations", 0, 10, 0.5, "How often young are born with a mutation."],
+ ["tame_regen", "Healing out of combat", 0, 10, 0.5, "How fast fed creatures of yours heal when nobody fights them. 0 = not at all."],
+ ["tame_damage", "Damage they deal", 0.25, 5, 0.25, "What your creatures' attacks do."]]},
+{"name": "Wild creatures and bandits", "rules": [
+ ["wild_number", "How many there are", 0.25, 2, 0.25, "More creatures ask more of your computer."],
+ ["wild_health", "Health", 0.25, 5, 0.25, "For creatures met from now on. Guardians stay as they are."],
+ ["wild_damage", "Damage they deal", 0, 5, 0.25, "What a hit from them costs you and yours. Guardians stay as they are."],
+ ["wild_regen", "Healing out of combat", 0, 10, 0.5, "How fast wild creatures heal once the fight is over. 0 = not at all."],
+ ["raids", "Raids and attacks", 0, 3, 0.25, "How often beasts come for your base and the cities. 0 = never."]]},
+{"name": "You", "rules": [
+ ["xp", "Experience", 0.25, 10, 0.25, "How fast you gain levels."],
+ ["harvest", "Harvest", 0.25, 10, 0.25, "How much trees, rocks, plants and beasts yield."],
+ ["damage", "Damage you deal", 0.25, 5, 0.25, "Weapons, fists and spells."],
+ ["hunger", "Hunger", 0, 5, 0.1, "How fast you get hungry. 0 = never."],
+ ["regen", "Healing", 0, 10, 0.5, "How fast your own wounds close when you have eaten."],
+ ["carry", "Carrying", 0.5, 10, 0.5, "How much you can carry."],
+ ["wear", "Wear of gear", 0, 5, 0.25, "How fast weapons, tools and armor wear out. 0 = never."]]},
+{"name": "The land", "rules": [
+ ["regrow", "Time to grow back", 0.1, 5, 0.1, "Trees, rocks, veins and plants. 0.5 = back in half the time."],
+ ["decay", "Decay of empty bases", 0, 5, 0.25, "How fast buildings you leave alone crumble. 0 = never."],
+ ["prices", "Prices in shops", 0.25, 5, 0.25, "What shopkeepers ask."]]}
+]}

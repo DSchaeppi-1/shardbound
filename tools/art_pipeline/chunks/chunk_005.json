@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_005",
- "sha": "264cdaf3e14c",
+ "sha": "9c77a7fb119c",
  "items": [
   {
    "id": "iron_bow",
    "name": "Iron Bow",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "recurve bow, unstrung arrow not included, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: recurve bow, unstrung arrow not included, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 1984525758,
-   "sha": "365516d65f93"
+   "sha": "143fb961ed84"
   },
   {
    "id": "iron_crossbow",
    "name": "Iron Crossbow",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "heavy crossbow, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: heavy crossbow, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 175436980,
-   "sha": "e13506a2df95"
+   "sha": "78a5712d6eee"
   },
   {
    "id": "iron_dagger",
    "name": "Iron Dagger",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "short dagger, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: short dagger, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 2180890662,
-   "sha": "216b2c902b23"
+   "sha": "d5f073b58a18"
   },
   {
    "id": "iron_hammer",
    "name": "Iron Warhammer",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "heavy two-handed warhammer, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: heavy two-handed warhammer, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 1666851172,
-   "sha": "b6a63dc48e71"
+   "sha": "1f3255481acf"
   },
   {
    "id": "iron_mace",
    "name": "Iron Mace",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "flanged mace, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: flanged mace, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 973296351,
-   "sha": "26e18882cff0"
+   "sha": "2dbc7337a1e0"
   },
   {
    "id": "iron_shield",
    "name": "Tower Shield",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "round shield, front face visible, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 2523758241,
-   "sha": "a3be2bed6b5a"
+   "sha": "6e30bee2727c"
   }
  ]
 }

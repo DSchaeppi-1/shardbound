@@ -12,7 +12,6 @@ var map_tex: ImageTexture
 var fog_tex: ImageTexture
 var _fog_count := -1
 var _task := -1
-var _img: Image
 var builds := 0
 
 
@@ -24,27 +23,42 @@ func _ready() -> void:
 
 func open() -> void:
 	visible = true
+	prepare()
+	queue_redraw()
+
+
+## Draw the chart in the background, on two threads: started a little after the
+## game begins, so that the first look at the map does not wait for it.
+func prepare() -> void:
 	if map_tex == null and _task < 0:
 		GameData.water_def("jungle")   # data loaded on the main thread first
-		_task = WorkerThreadPool.add_task(_build)
-	queue_redraw()
+		_rows.resize(RES)
+		_began = Time.get_ticks_msec()
+		_task = WorkerThreadPool.add_group_task(_build_row, RES, 2, false, "world map")
 
 
 func close() -> void:
 	visible = false
 
 
-func _build() -> void:
-	var img := Image.create(RES, RES, false, Image.FORMAT_RGB8)
-	for py in RES:
-		for px in RES:
-			var x := (float(px) + 0.5) / RES * 2.0 * EXTENT - EXTENT
-			var z := (float(py) + 0.5) / RES * 2.0 * EXTENT - EXTENT
-			var c: Color = MiniMap.pixel_color(x, z)
-			if Vector2(x, z).length() > GameData.WORLD_RADIUS:
-				c = c.darkened(0.55)
-			img.set_pixel(px, py, c)
-	_img = img
+var _rows: Array = []              # one PackedByteArray a line of the chart; every thread fills its own
+var _began := 0
+var took_ms := 0
+
+
+func _build_row(py: int) -> void:
+	var line := PackedByteArray()
+	line.resize(RES * 3)
+	var z := (float(py) + 0.5) / RES * 2.0 * EXTENT - EXTENT
+	for px in RES:
+		var x := (float(px) + 0.5) / RES * 2.0 * EXTENT - EXTENT
+		var c: Color = MiniMap.pixel_color(x, z)
+		if Vector2(x, z).length() > GameData.WORLD_RADIUS:
+			c = c.darkened(0.55)
+		line[px * 3] = c.r8
+		line[px * 3 + 1] = c.g8
+		line[px * 3 + 2] = c.b8
+	_rows[py] = line
 
 
 func ready_now() -> bool:
@@ -54,14 +68,19 @@ func ready_now() -> bool:
 ## Block until the terrain image exists (tests).
 func wait_built() -> void:
 	if _task >= 0:
-		WorkerThreadPool.wait_for_task_completion(_task)
+		WorkerThreadPool.wait_for_group_task_completion(_task)
 		_task = -1
-		map_tex = ImageTexture.create_from_image(_img)
+		var all_ := PackedByteArray()
+		for line: PackedByteArray in _rows:
+			all_.append_array(line)
+		_rows.clear()
+		took_ms = Time.get_ticks_msec() - _began
+		map_tex = ImageTexture.create_from_image(Image.create_from_data(RES, RES, false, Image.FORMAT_RGB8, all_))
 		builds += 1
 
 
 func _process(_dt: float) -> void:
-	if _task >= 0 and WorkerThreadPool.is_task_completed(_task):
+	if _task >= 0 and WorkerThreadPool.is_group_task_completed(_task):
 		wait_built()
 		queue_redraw()
 	if visible:
@@ -72,7 +91,7 @@ func _process(_dt: float) -> void:
 
 func _exit_tree() -> void:
 	if _task >= 0:
-		WorkerThreadPool.wait_for_task_completion(_task)
+		WorkerThreadPool.wait_for_group_task_completion(_task)
 		_task = -1
 
 
@@ -119,6 +138,11 @@ func _draw() -> void:
 		var b := to_screen(Vector3(float(n - n / 2) * cell, 0, float(n - n / 2) * cell))
 		draw_texture_rect(fog_tex, Rect2(a, b - a), false, Color(0.05, 0.055, 0.07, 0.86))
 	draw_rect(r, Color(0.95, 0.78, 0.4, 0.7), false, 2.0)
+	# Where the quests under way want you: a ring round the town, explored or not.
+	for at: Vector3 in preload("res://scripts/ui/compass.gd").quest_towns():
+		var qc := to_screen(at) - Vector2(0, 5)
+		draw_arc(qc, 24.0, 0.0, TAU, 40, Color(0, 0, 0, 0.7), 5.0, true)
+		draw_arc(qc, 24.0, 0.0, TAU, 40, Color(1.0, 0.85, 0.2), 2.5, true)
 	# District names (the map knows the guilds even where you have not been).
 	for i in GameData.guilds.size():
 		var g: Dictionary = GameData.guilds[i]
@@ -186,7 +210,7 @@ func _draw() -> void:
 	# Legend.
 	var ly := r.end.y + 6.0
 	var lx := r.position.x
-	for item in [["altar", Color(0.9, 0.25, 0.2)], ["envoy !", Color(1, 0.85, 0.2)], ["side quest ?", Color(0.55, 0.85, 1.0)], ["ley spring", Color(0.5, 0.8, 1.0)], ["your build", Color(0.95, 0.75, 0.35)], ["tame", Color(0.35, 0.95, 0.4)]]:
+	for item in [["altar", Color(0.9, 0.25, 0.2)], ["envoy !", Color(1, 0.85, 0.2)], ["your quest", Color(1, 0.85, 0.2)], ["side quest ?", Color(0.55, 0.85, 1.0)], ["ley spring", Color(0.5, 0.8, 1.0)], ["your build", Color(0.95, 0.75, 0.35)], ["tame", Color(0.35, 0.95, 0.4)]]:
 		draw_circle(Vector2(lx + 5, ly + 9), 4.0, item[1])
 		draw_string(font, Vector2(lx + 14, ly + 14), item[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.8, 0.8, 0.78))
 		lx += 110.0

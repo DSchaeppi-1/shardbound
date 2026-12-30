@@ -74,13 +74,20 @@ var net_id := 0
 var net_goal := Vector3.INF
 var net_yaw := 0.0           # LimboAI BTPlayer when the extension is installed
 var _attack_cd := 0.0
-var _windup_end := 0              # msec when the telegraphed strike lands (0 = none)
+var _windup_end := 0              # game_msec() when the telegraphed strike lands (0 = none)
 var windups := 0                  # tests
 var whiffs := 0
 
 
 ## Attack tell: rear back with jaw parting and an eye glint, then strike.
 ## Bigger creatures wind up longer (0.38 s at size 1 .. ~0.7 s for giants).
+## Milliseconds of play so far. Blows are timed by this, not by the clock on the
+## wall: after a hitch the game makes up its ticks at once, and what was about
+## to land must not wait (nor land early) because of it.
+static func game_msec() -> int:
+	return Engine.get_physics_frames() * 1000 / Engine.physics_ticks_per_second
+
+
 func windup_time() -> float:
 	return clampf(0.3 + float(def.get("size", 1.0)) * 0.08, 0.3, 0.75)
 
@@ -91,7 +98,7 @@ func start_windup(move_id: String = "") -> void:
 	_move_id = move_id
 	var m := GameData.move_def(move_id)
 	var wt := windup_time() * float(m.get("windup", 1.0))
-	_windup_end = Time.get_ticks_msec() + int(wt * 1000.0)
+	_windup_end = game_msec() + int(wt * 1000.0)
 	windups += 1
 	body.windup(wt, str(m.get("anim", "bite")))
 	if body.head:
@@ -132,15 +139,48 @@ func setup(id: String, lvl: int, data: Dictionary = {}) -> void:
 		touch_element(element_touch, false)
 
 
+## A world rule for wild creatures and bandits; tames and guardians: 1.
+func wild_rule(key: String) -> float:
+	return 1.0 if tamed or is_boss() else Settings.rule(key)
+
+
+const HEAL_AFTER := 10.0            # seconds without a blow before wounds begin to close
+const TAME_HEAL := 0.004            # of its health a second (tames: about four minutes from nothing to whole)
+const WILD_HEAL := 0.008
+var _calm_t := 0.0                 # seconds since the last blow taken
+
+
+## Out of combat wounds close by themselves; how fast is a world rule each for
+## the wild ones and yours. Starving or knocked out creatures do not heal.
+func _tick_healing(dt: float) -> void:
+	_calm_t += dt
+	if hp >= max_hp or hp <= 0.0 or _calm_t < HEAL_AFTER or is_boss() or (target != null and is_instance_valid(target)) or (tamed and food <= 0.0):
+		return
+	var was := int(hp / max_hp * 20.0)
+	hp = minf(max_hp, hp + max_hp * dt * (TAME_HEAL * Settings.rule("tame_regen") if tamed else WILD_HEAL * Settings.rule("wild_regen")))
+	if int(hp / max_hp * 20.0) != was or hp >= max_hp:
+		_update_label()
+
+
+## A slider moved: health stays the same share, taming what it takes now.
+func rules_moved() -> void:
+	if puppet or state == State.DEAD:
+		return
+	var share := hp / maxf(max_hp, 1.0)
+	_recalc()
+	hp = max_hp * share
+	_update_label()
+
+
 func _recalc() -> void:
-	max_hp = float(def.get("hp", 100)) * (1.0 + 0.05 * points["hp"]) * (1.0 + IMPRINT_BONUS * imprint)
+	max_hp = float(def.get("hp", 100)) * (1.0 + 0.05 * points["hp"]) * (1.0 + IMPRINT_BONUS * imprint) * wild_rule("wild_health")
 	max_torpor = float(def.get("torpor", 100)) * (1.0 + 0.04 * (level - 1))
-	taming_needed = 40.0 + level * 6.0
+	taming_needed = (40.0 + level * 6.0) * Settings.rule("tame_time")
 
 
 func stat(s: String) -> float:
 	match s:
-		"damage": return (1.0 + GameState.set_bonus("tame_damage") if tamed and owner_peer == 0 and not puppet else 1.0) * float(def.get("damage", 10)) * (1.0 + 0.05 * points["damage"]) * maxf(maturity, 0.3) * (1.0 + IMPRINT_BONUS * imprint)
+		"damage": return (1.0 + GameState.set_bonus("tame_damage") if tamed and owner_peer == 0 and not puppet else 1.0) * float(def.get("damage", 10)) * (1.0 + 0.05 * points["damage"]) * maxf(maturity, 0.3) * (1.0 + IMPRINT_BONUS * imprint) * wild_rule("wild_damage") * (Settings.rule("tame_damage") if tamed else 1.0)
 		"speed": return float(def.get("speed", 6)) * (1.0 + 0.02 * points["speed"]) * (load_speed_mult() if not inventory.is_empty() else 1.0)
 		"carry": return float(def.get("carry", 100)) * (1.0 + 0.05 * points["carry"])
 	return max_hp
@@ -358,6 +398,7 @@ func _physics_process(dt: float) -> void:
 		return
 	_tick_breeding(dt)
 	_tick_hunger(dt)
+	_tick_healing(dt)
 	if rider == null:
 		regen_mount_stamina(dt)
 	if state == State.DEAD:
@@ -610,8 +651,8 @@ func _player_dist() -> float:
 	if p == null:
 		return 9999.0
 	var dd := global_position.distance_to(p.global_position)
-	if not tamed and GameState.veil_t > 0.0:
-		dd /= GameState.veil_detect      # veiled: noticed only at a fraction of the range
+	if not tamed:
+		dd /= (GameState.veil_detect if GameState.veil_t > 0.0 else 1.0) * GameState.meal_bonus("veil_detect")      # veiled, or full of moonpetals: noticed only at a fraction of the range
 	return dd
 
 
@@ -659,10 +700,13 @@ func bt_wander(r) -> bool:
 			return true
 		idle_action = ""
 	if _wander_goal == Vector3.ZERO or global_position.distance_to(_wander_goal) < 2.0 or randf() < 0.03:
+		if browse():
+			return true
 		if _wander_goal != Vector3.ZERO and randf() < 0.55 and start_idle_action():
 			return true
 		var rr := float(r)
 		_wander_goal = global_position + Vector3(randf_range(-rr, rr), 0, randf_range(-rr, rr))
+		_smell_food()
 	return true
 
 
@@ -699,6 +743,47 @@ func start_idle_action(force: String = "") -> bool:
 	idle_action = a
 	_idle_left = randf_range(60.0, 140.0) if a == "sleep" else randf_range(3.0, 8.0)
 	_wander_goal = global_position
+	return true
+
+
+var _bite = null                   # forage.gd Plant this one is on its way to
+var bites := 0                     # tests
+
+
+## A plant-eater that is about to wander off goes for something ripe instead,
+## half of the time: the berries you were after may be gone.
+func _smell_food() -> void:
+	_bite = null
+	if str(def.get("diet", "")) != "herbivore" or tamed or can_fly() or randf() > 0.5:
+		return
+	var main := get_tree().current_scene
+	if main == null or main.get("streamer") == null:
+		return
+	var fav := str(def.get("favorite_food", ""))
+	var F = main.streamer.forage
+	var found: Array = F.near(global_position, 26.0, func(x: Variant) -> bool: return F.tempts(x, fav))
+	if not found.is_empty():
+		_bite = found[randi() % mini(3, found.size())]
+		_wander_goal = _bite.pos
+
+
+## There: head down, and it is gone. True while it eats.
+func browse() -> bool:
+	if _bite == null:
+		return false
+	var b = _bite
+	if not b.ripe():
+		_bite = null
+		return false
+	if Vector2(b.pos.x - global_position.x, b.pos.z - global_position.z).length() > 2.2 + float(def.get("size", 1.0)):
+		return false
+	_bite = null
+	start_idle_action("graze")
+	bites += 1
+	get_tree().create_timer(2.0).timeout.connect(func() -> void:
+		var main := get_tree().current_scene if is_inside_tree() else null
+		if main and main.get("streamer") and is_instance_valid(self) and state == State.WANDER and b.ripe():
+			main.streamer.forage.take(b))
 	return true
 
 
@@ -794,7 +879,7 @@ func _attack_or_chase(spd: float) -> Vector3:
 		# Mid wind-up: hold still, then strike - it only lands if the target is
 		# still in reach, so stepping back or a timed roll avoids it.
 		_face(target.global_position)
-		if Time.get_ticks_msec() >= _windup_end:
+		if game_msec() >= _windup_end:
 			_windup_end = 0
 			_attack_cd = ATTACK_GAP
 			if not perform_move(_move_id, target):
@@ -1061,6 +1146,7 @@ func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
 		amount *= 1.0 - float(GameData.ability_def(str(def.get("ability", ""))).get("reduce", 0.6))
 	var dealt := minf(amount, maxf(hp, 0.0))   # numbers show real damage, not overkill
 	hp -= amount
+	_calm_t = 0.0
 	torpor += torpor_amount
 	body.flash(true)
 	_hurt_flash = 0.12
@@ -1116,7 +1202,7 @@ func _die(attacker: Node) -> void:
 	var by_player: bool = attacker != null and (attacker.is_in_group("player") or (attacker is Creature and attacker.tamed))
 	if by_player and not tamed:
 		for item in def.get("harvest", {}):
-			var lm := GameState.companion_bonus("loot") * GameState.companion_bonus("loot_" + item)
+			var lm := Settings.rule("harvest") * GameState.companion_bonus("loot") * GameState.companion_bonus("loot_" + item)
 			GameState.add_item(item, int(round(float(int(def["harvest"][item]) + level / 10) * lm)), true)
 		GameState.gain_xp(10 + level * 4)
 		GameState.notify("slay", species_id)
@@ -1175,11 +1261,12 @@ func taming_value(item_id: String) -> float:
 		mult = 2.0
 	mult *= float(it.get("taming_mult", 1.0))
 	mult *= GameState.walker_bonus("taming")
-	var diet: String = def.get("diet", "herbivore")
-	var meat := item_id.contains("meat")
-	if (diet == "carnivore") != meat and item_id != "kibble" and item_id != def.get("favorite_food", ""):
+	if not GameState.Kitchen.suits(item_id, str(def.get("diet", "herbivore"))) and item_id != def.get("favorite_food", ""):
 		mult *= 0.25
 	return float(it.get("food", 5)) * mult
+
+
+var _mouthful := 0.0                   # what is left over of the last mouthful
 
 
 func feed(item_id: String) -> bool:
@@ -1188,13 +1275,25 @@ func feed(item_id: String) -> bool:
 	var it: Dictionary = GameData.items.get(item_id, {})
 	if it.get("type", "") != "food" and item_id != str(def.get("favorite_food", "")):
 		return false   # ore and shards are food only to the creatures that favour them
-	if not GameState.remove_item(item_id):
+	# Hungry creatures (world rule) take more at a time: fewer feedings, the same
+	# food in all. Below 1 they nibble: not every feeding takes a whole piece.
+	var bite := 1.0 if it.has("torpor") else maxf(Settings.rule("tame_hunger"), 0.5)
+	if GameState.count(item_id) < 1:
 		return false
+	_mouthful += bite
+	var pieces := mini(int(_mouthful + 0.001), GameState.count(item_id))
+	if float(pieces) < int(_mouthful + 0.001):
+		bite = float(pieces)               # that was all there is
+		_mouthful = 0.0
+	else:
+		_mouthful -= pieces
+	if pieces > 0:
+		GameState.remove_item(item_id, pieces)
 	if puppet:
 		# Co-op client: our food, the host's creature. The host tames it for us.
 		var coop: Node = get_meta("coop") if has_meta("coop") else get_tree().get_first_node_in_group("coop")
 		if coop and is_instance_valid(coop):
-			coop.send_feed(net_id, float(it["torpor"]) if it.has("torpor") else 0.0, 0.0 if it.has("torpor") else taming_value(item_id))
+			coop.send_feed(net_id, float(it["torpor"]) if it.has("torpor") else 0.0, 0.0 if it.has("torpor") else taming_value(item_id) * bite)
 		FX.play("tame", global_position + Vector3.UP * 2.0, 0.6)
 		return true
 	if it.has("torpor"):
@@ -1202,7 +1301,7 @@ func feed(item_id: String) -> bool:
 		Events.say("Torpor restored")
 		_update_label()
 		return true
-	taming += taming_value(item_id)
+	taming += taming_value(item_id) * bite
 	FX.play("tame", global_position + Vector3.UP * 2.0, 0.6)
 	if taming >= taming_needed:
 		_become_tamed()
@@ -1211,9 +1310,15 @@ func feed(item_id: String) -> bool:
 
 
 func best_food() -> String:
-	var fav: String = def.get("favorite_food", "")
-	for c in ["kibble", fav, "prime_meat", "raw_meat", "cooked_meat", "berries", "mushroom", "nectar"]:
-		if c != "" and GameState.count(c) > 0:
+	var have: Array = GameState.inventory.keys().filter(func(k: String) -> bool: return GameState.count(k) > 0)
+	var fav := str(def.get("favorite_food", ""))
+	if have.has(fav) and GameData.items.get(fav, {}).get("type", "") != "food":
+		return fav if have.size() == 1 else str((GameState.Kitchen.fodder(have, str(def.get("diet", "herbivore")), fav) + [fav])[0])
+	var list: Array = GameState.Kitchen.fodder(have, str(def.get("diet", "herbivore")), fav)
+	if not list.is_empty():
+		return list[0]
+	for c in ["prime_meat", "raw_meat", "cooked_meat", "berries", "mushroom", "nectar"]:      # better than nothing
+		if have.has(c):
 			return c
 	return ""
 
@@ -1343,7 +1448,7 @@ func toggle_breeding() -> void:
 func _tick_hunger(dt: float) -> void:
 	if not tamed:
 		return
-	var drain := float(def.get("food_drain", 0.12)) * float(def.get("size", 1.0))
+	var drain := float(def.get("food_drain", 0.12)) * float(def.get("size", 1.0)) * Settings.rule("tame_hunger")
 	if maturity < 1.0:
 		drain *= 1.5   # growing babies eat more
 	var was := food
@@ -1504,18 +1609,19 @@ func _tick_breeding(dt: float) -> void:
 	if not tamed:
 		return
 	if maturity < 1.0 and not wants_care and imprint < 1.0:
-		_care_t -= dt
+		_care_t -= dt / maxf(Settings.rule("grow_time"), 0.05)     # as many cuddles, however fast they grow
 		if _care_t <= 0.0:
 			wants_care = true
 			_update_label()
 	if maturity < 1.0:
-		maturity = minf(1.0, maturity + dt / MATURATION * GameState.walker_bonus("breeding_speed"))
+		maturity = minf(1.0, maturity + dt / (MATURATION * maxf(Settings.rule("grow_time"), 0.05)) * GameState.walker_bonus("breeding_speed"))
 		_apply_maturity_scale()
 		if int(maturity * 100.0) % 5 == 0:
 			_update_label()
-	mate_cooldown = maxf(0.0, mate_cooldown - dt)
+	var quick := 1.0 / maxf(Settings.rule("breed_time"), 0.05)
+	mate_cooldown = maxf(0.0, mate_cooldown - dt * quick)
 	if gestation >= 0.0:
-		gestation -= dt * GameState.walker_bonus("breeding_speed")
+		gestation -= dt * quick * GameState.walker_bonus("breeding_speed")
 		if gestation <= 0.0:
 			gestation = -1.0
 			_give_birth()
@@ -1547,7 +1653,7 @@ static func inherit(mother: Creature, father: Creature) -> Dictionary:
 	var muts := mother.mutations + father.mutations
 	var shift := mother.color_shift if randf() < 0.5 else father.color_shift
 	var mutated := false
-	if randf() < MUTATION_CHANCE + GameState.set_bonus("breed_mutation"):
+	if randf() < (MUTATION_CHANCE + GameState.set_bonus("breed_mutation")) * Settings.rule("mutation"):
 		pts[STATS[randi() % STATS.size()]] += 2
 		muts += 1
 		shift += randf_range(-0.15, 0.15)
@@ -1746,6 +1852,9 @@ func move_damage(m: Dictionary) -> float:
 
 
 ## Apply a move's damage and effects to one victim.
+var hit_element := ""              # of the harm being dealt right now (what food protects from)
+
+
 func _land_move(v: Node3D, m: Dictionary) -> void:
 	if not is_instance_valid(v) or not v.has_method("take_damage"):
 		return
@@ -1755,7 +1864,9 @@ func _land_move(v: Node3D, m: Dictionary) -> void:
 			dmg = minf(dmg * WALKER_ABILITY_MULT, GameState.max_health * WALKER_ABILITY_CAP)
 		else:
 			dmg = minf(dmg, GameState.max_health * WALKER_HIT_CAP)
+	hit_element = str(m.get("element", ability().get("element", def.get("element", "")) if m.get("ability", false) else element_touch))
 	v.take_damage(dmg, float(m.get("torpor", 0.0)), self)
+	hit_element = ""
 	var away := v.global_position - global_position
 	away.y = 0.0
 	away = away.normalized() if away.length() > 0.01 else global_transform.basis.z
@@ -2089,6 +2200,7 @@ func _ability_breath(a: Dictionary, fwd: Vector3, col: Color) -> void:
 		to.y = 0.0
 		if to.length() <= rng and (to.length() < 1.5 or fwd.dot(to.normalized()) >= cos(half)):
 			var m := {"dmg": float(a.get("dmg", 2.0)), "ability": true}
+			m["element"] = str(a.get("element", "ember"))
 			for k in ["burn", "poison", "stagger"]:
 				if a.has(k):
 					m[k] = a[k]
@@ -2176,11 +2288,11 @@ func _harvest_around(r: float, kinds: Array, mult: float) -> Dictionary:
 			continue
 		var ok := false
 		for k in kinds:
-			if str(h.kind) == str(k) or str(h.kind).begins_with(str(k) + "_") or (str(k) == "tree" and str(h.kind).begins_with("tree")):
+			if (str(k) in ["ore", "crystal", "rock"] and h.mined and (str(k) == str(h.kind) or (str(k) == "ore" and h.Mining.is_ore(h.kind) and str(h.kind) != "crystal") or (str(k) == "rock" and h.Mining.hard(h.kind) == 0))) or str(h.kind) == str(k) or str(h.kind).begins_with(str(k) + "_") or (str(k) == "tree" and str(h.kind).begins_with("tree")):
 				ok = true
 		if not ok:
 			continue
-		var g: Dictionary = h.harvest(float(h.hp) + 1.0, "", mult)
+		var g: Dictionary = h.harvest(float(h.hp) + 1.0, "", mult * (h.Mining.BEAST if h.mined else 1.0), h.Mining.beast_power(level))
 		for item in g:
 			got[item] = int(got.get(item, 0)) + int(g[item])
 	return got

@@ -34,17 +34,39 @@ func x_for(b: float) -> float:
 
 
 ## [{pos, color, text}] for everything worth pointing at.
+## Towns where a quest under way wants you: to hand it in, or because what it
+## asks for lives there.
+static func quest_towns() -> Array:
+	var out: Array = []
+	for key: String in GameState.active_quests:
+		var q := GameState.quest_def(GameState.active_quests[key]["id"]).duplicate()
+		var ready := GameState.quest_ready(key)
+		if ready:
+			q["turn_in"] = GameState.quest_turn_in_guild(key)
+		var i: int = preload("res://scripts/items/sources.gd").guild_for(q, ready)
+		if i >= 0 and not out.has(GameData.town_centre(i)):
+			out.append(GameData.town_centre(i))
+	return out
+
+
 func markers() -> Array:
 	var out: Array = []
 	if player == null:
 		return out
-	for n in get_tree().get_nodes_in_group("guild_npc"):
+	# Altars lie in the same direction as their towns: drawn first and small, so
+	# that they never cover a quest mark.
+	for a in get_tree().get_nodes_in_group("boss_altar"):
+		out.append({"pos": a.global_position, "color": Color(0.9, 0.3, 0.25, 0.75), "text": "◆", "size": 11 if a.global_position.distance_to(player.global_position) > 400.0 else 15})
+	for n in get_tree().get_nodes_in_group("guild_npc") + get_tree().get_nodes_in_group("envoy_post"):
 		var mk: String = n.marker.text if n.get("marker") and n.marker.visible else ""
 		if mk != "":
 			out.append({"pos": n.global_position, "color": Color(1.0, 0.85, 0.2), "text": mk})
 	for sq in get_tree().get_nodes_in_group("side_quests"):
 		for sp: Vector3 in sq.points():
 			out.append({"pos": sp, "color": sq.BLUE, "text": "?"})
+	for at: Vector3 in quest_towns():
+		if at.distance_to(player.global_position) > 160.0:      # nearer than that the people have marks of their own
+			out.append({"pos": at, "color": Color(1.0, 0.85, 0.2), "text": "◎", "size": 20, "clear": true})
 	for ls in get_tree().get_nodes_in_group("ley_spring"):
 		if ls.charge >= 1.0 and ls.global_position.distance_to(player.global_position) < 400.0:
 			out.append({"pos": ls.global_position, "color": GameData.element_color(ls.element), "text": "✦"})
@@ -57,8 +79,6 @@ func markers() -> Array:
 	for bc in get_tree().get_nodes_in_group("bandit_camp"):      # M24: camps within sight
 		if bc.global_position.distance_to(player.global_position) < 320.0 and GameState.bandit_camp_state(bc.site["id"]) != "looted":
 			out.append({"pos": bc.global_position, "color": Color(0.95, 0.3, 0.2) if GameState.bandit_camp_state(bc.site["id"]) == "" else Color(1.0, 0.85, 0.3), "text": "⚔"})
-	for a in get_tree().get_nodes_in_group("boss_altar"):
-		out.append({"pos": a.global_position, "color": Color(0.9, 0.3, 0.25), "text": "◆"})
 	var boss = get_tree().get_first_node_in_group("hud").get("boss") if get_tree().get_first_node_in_group("hud") else null
 	if boss and is_instance_valid(boss):
 		out.append({"pos": boss.global_position, "color": Color(0.8, 0.4, 1.0), "text": "☠"})
@@ -100,7 +120,8 @@ func _draw() -> void:
 			continue
 		var dist := player.global_position.distance_to(m["pos"])
 		var txt: String = m["text"]
-		var tw := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-		draw_string_outline(font, Vector2(x - tw * 0.5, 33), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0, 0, 0, 0.9))
-		draw_string(font, Vector2(x - tw * 0.5, 33), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, m["color"] * Color(1, 1, 1, clampf(1.2 - dist / 900.0, 0.45, 1.0)))
+		var big := int(m.get("size", 15))
+		var tw := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x
+		draw_string_outline(font, Vector2(x - tw * 0.5, 33), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, big, 4, Color(0, 0, 0, 0.9))
+		draw_string(font, Vector2(x - tw * 0.5, 33), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, big, m["color"] * Color(1, 1, 1, 1.0 if m.get("clear", false) else clampf(1.2 - dist / 900.0, 0.45, 1.0)))
 	draw_line(Vector2(w * 0.5, 0), Vector2(w * 0.5, 5), Color(1.0, 0.85, 0.45), 2.0)

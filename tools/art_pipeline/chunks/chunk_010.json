@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_010",
- "sha": "3eacf2e2856b",
+ "sha": "8c1aa5439227",
  "items": [
   {
    "id": "aethersteel_hatchet",
    "name": "Aethersteel Hatchet",
    "kind": "tool",
    "tier": "aethersteel",
-   "prompt": "wood-cutting hatchet, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: wood-cutting hatchet, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 8000,
    "tex": 1024,
+   "mesh": true,
    "seed": 3058411215,
-   "sha": "4652a6b4e51b"
+   "sha": "8ac4e0337710"
   },
   {
    "id": "aethersteel_pick",
    "name": "Aethersteel Pick",
    "kind": "tool",
    "tier": "aethersteel",
-   "prompt": "mining pickaxe, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: mining pickaxe, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 8000,
    "tex": 1024,
+   "mesh": true,
    "seed": 2932177755,
-   "sha": "f4ef269b2d3b"
+   "sha": "1cee1b4a5ff2"
   },
   {
    "id": "elemental_hatchet",
    "name": "Elemental Hatchet",
    "kind": "tool",
    "tier": "elemental",
-   "prompt": "wood-cutting hatchet, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: wood-cutting hatchet, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 6000,
    "tex": 1024,
+   "mesh": true,
    "seed": 1515603091,
-   "sha": "e7524fba5481"
+   "sha": "3142e12b7cf4"
   },
   {
    "id": "elemental_pick",
    "name": "Elemental Pick",
    "kind": "tool",
    "tier": "elemental",
-   "prompt": "mining pickaxe, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: mining pickaxe, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 6000,
    "tex": 1024,
+   "mesh": true,
    "seed": 1681864808,
-   "sha": "316d7c0c70fa"
+   "sha": "40ce28832da0"
   },
   {
    "id": "hunter_hatchet",
    "name": "Hunter Hatchet",
    "kind": "tool",
    "tier": "hunter",
-   "prompt": "wood-cutting hatchet, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: wood-cutting hatchet, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3500,
    "tex": 768,
+   "mesh": true,
    "seed": 729125328,
-   "sha": "9aefaf7d6c8e"
+   "sha": "e078b7a1828a"
   },
   {
    "id": "hunter_pick",
    "name": "Hunter Pick",
    "kind": "tool",
    "tier": "hunter",
-   "prompt": "mining pickaxe, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: mining pickaxe, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3500,
    "tex": 768,
+   "mesh": true,
    "seed": 1395206708,
-   "sha": "7a03ff82f627"
+   "sha": "85cb772c2998"
   }
  ]
 }

@@ -28,6 +28,11 @@ var _pending: Dictionary = {}          # Vector2i -> task id
 var _results: Dictionary = {}          # Vector2i -> PackedFloat32Array
 var _ground_prep: Dictionary = {}      # Vector2i -> [mesh arrays, collision heights] (worker-built)
 var _mutex := Mutex.new()
+var forage = preload("res://scripts/world/forage.gd").new(self)
+var _forage_t := 0.0
+const Mining := preload("res://scripts/world/mining.gd")
+var _defs := {}                    # RESOURCE_DEFS and the veins of data/mining.json
+var veins: Array = []              # what stands in the chunks around and is worth a name
 var harvested: Dictionary = {}         # scatter id -> unix time harvested
 
 var _ground_mat: Material
@@ -56,6 +61,7 @@ func _ready() -> void:
 		_ground_mat = _make_fallback_material()
 	_build_shared_meshes()
 	GroundPlants.warm()        # CC0 plant glTFs, loaded once
+	forage.prepare()
 	_scanned_boulders()
 	# Warm-up: decode the building / roof textures now instead of on the first city chunk.
 	for base in [PROPS_TEX + "plastered_wall_04", PROPS_TEX + "roof_tiles_14"]:
@@ -116,6 +122,12 @@ var last_usec := 0      # cost of the last frame's update (bench)
 func _process(_dt: float) -> void:
 	var t0 := Time.get_ticks_usec()
 	_process_inner(_dt)
+	_forage_t += _dt
+	if _forage_t > 1.0:
+		_forage_t = 0.0
+		forage.tick()
+		veins = veins.filter(func(v: Variant) -> bool: return is_instance_valid(v) and not v.is_queued_for_deletion())
+	_name_vein(_dt)
 	last_usec = Time.get_ticks_usec() - t0
 
 
@@ -233,6 +245,7 @@ func _build_chunk(key: Vector2i, h: PackedFloat32Array, staged: bool = false) ->
 		_stage_queue.append([key, h, root, phase])
 		return
 	_finish_chunk(root, key, h)
+	_plant(root, key, h)
 
 
 var city_stages := 0      # chunks whose buildings ran in their own slot (tests)
@@ -259,6 +272,14 @@ func _finish_inner(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: St
 	stages_finished += 1
 
 
+## What can be picked, cooked and grazed (data/foods.json), once the chunk stands.
+func _plant(root: Node3D, key: Vector2i, h: PackedFloat32Array) -> void:
+	if root.has_meta("forage"):
+		var m: Array = root.get_meta("forage")
+		root.remove_meta("forage")
+		forage.plant(root, key, h, m[0], m[1])
+
+
 ## Run queued second stages; returns how many ran. Drops chunks unloaded meanwhile.
 func _drain_stages(t0: int) -> int:
 	var n := 0
@@ -268,7 +289,13 @@ func _drain_stages(t0: int) -> int:
 		var e: Array = _stage_queue.pop_front()
 		if not is_instance_valid(e[2]) or _chunks.get(e[0]) != e[2]:
 			continue   # unloaded before its second stage ran
-		_finish_chunk(e[2], e[0], e[1], str(e[3]) if e.size() > 3 else "all")
+		var phase := str(e[3]) if e.size() > 3 else "all"
+		if phase == "forage":
+			_plant(e[2], e[0], e[1])
+		else:
+			_finish_chunk(e[2], e[0], e[1], phase)
+			if phase != "city" and e[2].has_meta("forage"):
+				_stage_queue.append([e[0], e[1], e[2], "forage"])
 		n += 1
 	return n
 
@@ -449,6 +476,14 @@ func _build_shared_meshes() -> void:
 	cm.emission_energy_multiplier = 1.5
 	cm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_mats["crystal"] = cm
+	Mining.make_looks(_meshes, _mats, func(c: Color) -> StandardMaterial3D:
+		var m := textured_mat(TERRAIN_TEX + "rock_face", c.lightened(0.2), 0.35)
+		if m == null:
+			m = StandardMaterial3D.new()
+			m.albedo_color = c
+		m.roughness = 0.9
+		return m)
+	_defs = Mining.defs(RESOURCE_DEFS)
 
 
 ## Moss curtain: thin hanging strands of varying length around a ring
@@ -730,6 +765,10 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 			kind = "ore"
 		elif roll > 0.97 - tier_dist * 0.12:
 			kind = "crystal"
+		var gy := grid_height(h, key, p.x, p.z)
+		var vein: String = Mining.turn(kind, forage.tier_at(p.x, p.z, gy, biome), forage.country(g), gy > 60.0, float(absi(hash("vein|%d|%d|%d" % [key.x, key.y, idx])) % 9973) / 9973.0)
+		if vein != kind and not [Vector3(1.6, 0, 0), Vector3(-1.6, 0, 0), Vector3(0, 0, 1.6), Vector3(0, 0, -1.6)].any(func(o: Vector3) -> bool: return _is_blocked(p + o, blocked)):
+			kind = vein                 # the big ones keep clear of doors and streets
 		_place_resource(root, key, idx, kind, p, rng, batch)
 		idx += 1
 	if biome in ["jungle", "swamp"]:
@@ -748,6 +787,7 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 		_light_shafts(root, ox, oz, rng)
 	props_placed += DistrictProps.build(root, key, rng, g, blocked, self)   # M19 guild dressing
 	GroundPlants.build(root, key, rng, biome, blocked, self, h)              # CC0 fern / reed / flower beds
+	root.set_meta("forage", [g, blocked])         # planted in a slot of its own (_plant)
 	_flush_batch(root, batch)
 
 
@@ -938,6 +978,43 @@ func _scatter_plaza(root: Node3D, rng: RandomNumberGenerator) -> void:
 	pass  # The plaza is decorated once by World (fountain, waystones).
 
 
+var vein_label: Label3D = null
+var _label_t := 0.0
+
+
+## The vein in front of you says what it is and what it takes.
+func _name_vein(dt: float) -> void:
+	_label_t -= dt
+	if _label_t > 0.0 or target == null:
+		return
+	_label_t = 0.2
+	var best: Node3D = null
+	var near := 6.5
+	for v: Variant in veins:
+		if not is_instance_valid(v) or v.is_queued_for_deletion() or not v.is_inside_tree():
+			continue
+		var d: float = v.global_position.distance_to(target.global_position)
+		if d < near:
+			near = d
+			best = v
+	if vein_label == null:
+		vein_label = Label3D.new()
+		vein_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		vein_label.pixel_size = 0.0045
+		vein_label.font_size = 48
+		vein_label.outline_size = 14
+		vein_label.no_depth_test = true
+		add_child(vein_label)
+	vein_label.visible = best != null
+	if best == null:
+		return
+	var kind: String = best.kind
+	var can: bool = maxi(Mining.power(GameState.equipped), Mining.spell_power("stonebreak")) >= Mining.hard(kind)
+	vein_label.text = Mining.title(kind) + ("" if can else "\ntakes %s" % Mining.needs(kind))
+	vein_label.modulate = Color(1, 0.97, 0.88) if can else Color(1.0, 0.55, 0.45)
+	vein_label.global_position = best.global_position + Vector3.UP * (1.3 * best.scale.y + 0.7)
+
+
 ## Ground height from a chunk's sampled grid (bilinear, matches the rendered
 ## mesh); falls back to the analytic height outside the chunk.
 func grid_height(h: PackedFloat32Array, key: Vector2i, x: float, z: float) -> float:
@@ -999,11 +1076,11 @@ const RESOURCE_DEFS := {
 
 func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vector3, rng: RandomNumberGenerator, batch: Dictionary) -> void:
 	var id := "%d,%d,%d" % [key.x, key.y, idx]
-	var s := rng.randf_range(RESOURCE_DEFS[kind]["scale"][0], RESOURCE_DEFS[kind]["scale"][1])
+	var def: Dictionary = _defs[kind]
+	var s := rng.randf_range(def["scale"][0], def["scale"][1])
 	var rot := rng.randf() * TAU
-	if harvested.has(id) and Time.get_unix_time_from_system() - harvested[id] < 600.0:
+	if harvested.has(id) and Time.get_unix_time_from_system() - harvested[id] < 600.0 * Settings.rule("regrow"):
 		return   # respawns after 10 minutes
-	var def: Dictionary = RESOURCE_DEFS[kind]
 	var body := StaticBody3D.new()
 	body.set_script(HarvestableScript)
 	body.setup(id, kind, def["yield"], float(def["hp"]) * s, self)
@@ -1051,6 +1128,10 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 		cs.position.y = 0.5
 	body.add_child(cs)
 	root.add_child(body)
+	if Mining.is_ore(kind) or kind == "streaked_rock":
+		veins.append(body)
+	if kind in ["berry_bush", "narco_bush", "mushroom"]:
+		forage.add_bush(key, body, p)
 
 
 var _arch: RefCounted = null

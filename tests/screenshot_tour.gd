@@ -524,6 +524,10 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	await _spells(p, only.split(","), out_dir)
 	await _people(p, only.split(","), out_dir)
 	await _company(p, only.split(","), out_dir)
+	await _arms(p, only.split(","), out_dir)
+	await _food(p, only.split(","), out_dir)
+	await _veins(p, only.split(","), out_dir)
+	await _quest_texts(p, only.split(","), out_dir)
 	# M20 panels: bestiary page and crafting cards.
 	if only.split(",").has("bestiary"):
 		for sid in GameData.species:
@@ -572,6 +576,72 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("front.png"))
 		print("saved front")
 		main.weather.force("clear")
+	# M27 VFX library: each effect alone, caught partway through its life.
+	if only.contains("vfx_"):
+		var VF = load("res://scripts/fx/vfx.gd")
+		var MF = load("res://scripts/magic/magic_fx.gd")
+		var vc: Vector3 = _dry(Vector3(-6, 0, 118))
+		vc.y = GameData.height(vc.x, vc.z) + 1.0
+		main.streamer.ensure_loaded(vc)
+		p.global_position = vc
+		p._yaw = 0.25
+		p._pitch = -0.1
+		p.spring.spring_length = 5.0
+		main.time_of_day = 0.36
+		for i in 20:
+			await get_tree().process_frame
+		var tgt: Vector3 = vc + Vector3(-2.5, 0, -7)
+		tgt.y = GameData.height(tgt.x, tgt.z) + 1.0
+		var shots := {"vfx_burst": func(): VF.burst(tgt, Color(1.0, 0.45, 0.12), 3.0),
+			"vfx_ring": func(): VF.ring(tgt, Color(0.4, 0.75, 1.0), 6.0, 0.8),
+			"vfx_column": func(): VF.column(tgt, Color(0.61, 0.77, 1.0), 22.0, 0.8),
+			"vfx_shell": func(): VF.shell(p, Color(0.55, 1.0, 0.6), 1.1, 2.0),
+			"vfx_glyph": func(): VF.glyph(vc + Vector3(0, 1.4, -1.5), Vector3(0, 0, -1), Color(0.75, 0.5, 1.0), 1.4),
+			"vfx_lightning": func(): MF.lightning(vc + Vector3(0, 1.6, -1), tgt, Color(0.7, 0.85, 1.0)),
+			"vfx_wings": func(): VF.wings(p.model, Color(0.85, 0.92, 1.0)),
+			"vfx_cracks": func(): VF.cracks(tgt, Color(0.56, 0.82, 0.35), 8.0, 3.0),
+			"vfx_tempest": func():
+				var tn := Node3D.new()
+				main.add_child(tn)
+				tn.global_position = tgt + Vector3(0, -1, -8)
+				VF.tempest(tn, Color(0.79, 0.72, 1.0), 6.0)}
+		for nm: String in shots:
+			if not only.split(",").has(nm):
+				continue
+			Engine.time_scale = 1.0
+			for i in 30:
+				await get_tree().process_frame
+			Engine.time_scale = 0.08
+			shots[nm].call()
+			var waited := 0.0
+			while waited < {"vfx_lightning": 0.04, "vfx_wings": 0.6, "vfx_cracks": 0.6, "vfx_tempest": 1.4}.get(nm, 0.16):
+				await get_tree().process_frame
+				waited += get_process_delta_time()
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join(nm + ".png"))
+			print("saved ", nm)
+		Engine.time_scale = 1.0
+	# M27 enchantments: the weapon (and the body for Ironbark) up close, one school per shot.
+	if only.contains("vfx_enchant"):
+		var ec: Vector3 = _dry(Vector3(-6, 0, 118))
+		ec.y = GameData.height(ec.x, ec.z) + 1.0
+		main.streamer.ensure_loaded(ec)
+		p.global_position = ec
+		GameState.add_item("iron_sword", 1, true)
+		GameState.equipped = "iron_sword"
+		p._yaw = 0.0
+		p._pitch = -0.05
+		p.spring.spring_length = 2.4
+		main.time_of_day = 0.7
+		for eid in ["burning_edge", "rimed_edge", "storm_edge", "leeching_edge", "ironbark"]:
+			GameState.enchants = {("armor" if eid == "ironbark" else "weapon"): {"id": eid, "t": 999.0}}
+			p._show_gear()
+			for i in 40:
+				p.model.rotation.y = PI * 0.15
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("vfx_enchant_%s.png" % eid))
+			print("saved vfx_enchant_", eid)
+		GameState.enchants = {}
+		p._show_gear()
 	# M19 guild spells: Plumbfall's beam, Low Note's ring and Stay of Harm's aura.
 	if only.split(",").has("spells"):
 		var sc0: Vector3 = Vector3(-6, 0, 118)
@@ -2269,3 +2339,224 @@ func _company(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	for b: Creature in band:
 		GameState.tames.erase(b)
 		b.queue_free()
+
+
+## All the veins in a row, then one where it lies, and a spell that has to be earned.
+func _veins(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("veins"):
+		return
+	var S: Node = main.streamer
+	RenderingServer.render_loop_enabled = false           # needs --fixed-fps: waits are counted in frames
+	main.time_of_day = 10.5
+	var at := Vector3(60, 0, 60)
+	at.y = GameData.height(at.x, at.z)
+	p.global_position = at + Vector3(0, 0.5, 30)
+	S.ensure_loaded(at)
+	var batch := {}
+	var root := Node3D.new()
+	main.add_child(root)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var i := 0
+	for kind: String in S.Mining.veins():
+		var q := at + Vector3((i % 5) * 4.6 - 9.0, 0, float(i / 5) * -5.0)
+		q.y = GameData.height(q.x, q.z)
+		S._place_resource(root, Vector2i(900, 900), i, kind, q, rng, batch)
+		var l := Label3D.new()
+		l.text = "%s\n%s" % [S.Mining.title(kind), S.Mining.needs(kind)]
+		l.position = q + Vector3.UP * 2.7
+		l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		l.pixel_size = 0.006
+		root.add_child(l)
+		i += 1
+	S._flush_batch(root, batch)
+	main.hud.visible = false
+	var cam := Camera3D.new()
+	cam.fov = 48.0
+	add_child(cam)
+	cam.global_position = at + Vector3(0, 6.5, 15.0)
+	cam.look_at(at + Vector3(0, 0.8, -1.5))
+	cam.make_current()
+	for f in 40:
+		await get_tree().process_frame
+	RenderingServer.render_loop_enabled = true
+	await _snap(out_dir, "veins")
+	cam.queue_free()
+	root.queue_free()
+	p.camera.make_current()
+	main.hud.visible = true
+	RenderingServer.render_loop_enabled = false
+	GameState.level = 12
+	GameState.equip(GameState.gain_gear("iron_pick", 2))
+	for v: Variant in S.veins:
+		if is_instance_valid(v) and v.is_inside_tree() and S.Mining.hard(v.kind) >= 1:
+			p.global_position = v.global_position + Vector3(1.4, 0.6, 3.4)
+			p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 0.3
+			break
+	p._yaw = 0.3
+	p._pitch = -0.2
+	for f in 60:
+		await get_tree().process_frame
+	RenderingServer.render_loop_enabled = true
+	await _snap(out_dir, "vein_near")
+	var menu: Control = main.hud.menu
+	menu.picked["spells"] = "fly"
+	menu.open("spells")
+	await _snap(out_dir, "spell_earned")
+	menu.close()
+
+
+## What quests say: the box beside the map, the log, and a giver's offer.
+func _quest_texts(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("quests"):
+		return
+	p.global_position = Vector3(60, GameData.height(60, 60) + 0.6, 60)
+	for q: Array in [["skyforge_deep", "skyforge"], ["concord_hunt", "azure_concord"], ["bridge_low_half", "cinderhorde"], ["first_steps", "skyforge"]]:
+		GameState.accept_quest(GameState.quest_def(q[0]), q[1])
+	GameState.add_item("thatch", 20, true)
+	for f in 30:
+		await get_tree().process_frame
+	await _snap(out_dir, "quest_box")
+	main.hud.toggle_panel("quests")
+	await _snap(out_dir, "quest_log")
+	main.hud.close_panel()
+	main.hud.settings_tab = "world"
+	Settings.values["rule_tame_time"] = 0.5
+	Settings.values["rule_xp"] = 2.0
+	main.hud.toggle_panel("settings")
+	await _snap(out_dir, "world_rules")
+	Settings.reset_rules()
+	main.hud.settings_tab = "game"
+	main.hud.close_panel()
+	main.hud.chart_world()
+	main.hud.world_map.wait_built()
+	main.hud.menu.open("map")
+	await get_tree().process_frame
+	await _snap(out_dir, "quest_map")
+	main.hud.menu.close()
+
+
+## Plants where they grow, the cook's page and what you ate.
+func _food(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("food"):
+		return
+	GameState.level = 26
+	main.time_of_day = 10.5
+	var S: Node = main.streamer
+	var K: GDScript = GameState.Kitchen
+	RenderingServer.render_loop_enabled = false
+	var cam := Camera3D.new()
+	cam.fov = 50.0
+	add_child(cam)
+	for stop: Array in [["meadow", "plains", 1], ["lakes", "lakes", 2], ["fen", "fen", 3], ["heights", "", 4], ["edge", "", 5]]:
+		var best := Vector3.INF
+		var most := -1.0
+		var tried := 0
+		for n in 700:
+			if tried >= 9:
+				break
+			var c := Vector3.RIGHT.rotated(Vector3.UP, n * 2.399) * (300.0 + n * 7.4)
+			var g: Dictionary = GameData.guild_at(c.x, c.z)
+			var y := GameData.height(c.x, c.z)
+			if not g.get("wild", false) or S.forage.tier_at(c.x, c.z, y) != stop[2] or (stop[1] != "" and S.forage.country(g) != stop[1]) or (stop[0] == "heights" and y < 62.0):
+				continue
+			tried += 1
+			S.ensure_loaded(c)
+			for q: RefCounted in S.forage.near(c, 50.0):
+				if q.node == null:
+					var trees: int = get_tree().get_nodes_in_group("harvestable").filter(func(h: Node3D) -> bool: return h.global_position.distance_to(q.pos) < 7.0).size()
+					var v: float = S.forage.near(q.pos, 5.0).size() + int(K.plants()[q.id]["tier"]) * 3.0 - trees * 2.0
+					if v > most:
+						most = v
+						best = q.pos
+		if best == Vector3.INF:
+			print("no place for ", stop[0])
+			continue
+		p.global_position = best + Vector3(7, 1.0, 7)
+		p.velocity = Vector3.ZERO
+		main.hud.visible = false
+		var from := best + Vector3(2.6, 0, 2.9)
+		from.y = maxf(GameData.height(from.x, from.z), best.y) + 1.5
+		cam.global_position = from
+		cam.look_at(best + Vector3.UP * 0.25)
+		cam.make_current()
+		if stop[0] == "meadow":
+			var pot: Node3D = preload("res://scripts/player/build_piece.gd").new()
+			pot.init("cook_pot", "wood", Vector2i.ZERO, 0, "cook_pot")
+			main.add_child(pot)
+			pot.global_position = best + Vector3(-1.2, 0, 1.0)
+			pot.global_position.y = GameData.height(pot.global_position.x, pot.global_position.z)
+		for f in 60:
+			await get_tree().process_frame
+		var names: Array = S.forage.near(best, 6.0).map(func(x: RefCounted) -> String: return S.forage.name_of(x))
+		print("food_", stop[0], " ", names)
+		RenderingServer.render_loop_enabled = true
+		await _snap(out_dir, "food_" + str(stop[0]))
+		RenderingServer.render_loop_enabled = false
+	cam.queue_free()
+	p.camera.make_current()
+	main.hud.visible = true
+	for id: String in K.plants():
+		if int(K.plants()[id]["tier"]) <= 3 or id in ["saffron", "frostcap"]:
+			GameState.add_item(id, 6, true)
+	for id: String in ["prime_meat", "raw_meat", "nectar", "mushroom", "berries"]:
+		GameState.add_item(id, 6, true)
+	for id: String in ["sage_tea", "frostcap_soup", "nut_mix"]:
+		GameState.add_item(id, 1, true)
+		GameState.eat(id)
+	RenderingServer.render_loop_enabled = true
+	var menu: Control = main.hud.menu
+	menu.branch = "food"
+	for id: String in ["saffron_rice", "phoenix_stew"]:
+		menu.picked["craft"] = id
+		menu.open("craft")
+		await _snap(out_dir, "food_page_" + id)
+	menu.close()
+	menu.branch = "all"
+
+
+## The walker with weapons in hand, by the game's own controls: standing, running, striking.
+func _arms(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("arms"):
+		return
+	GameState.level = 25
+	for id: String in ["iron_helm", "iron_chest", "iron_legs", "iron_gloves", "iron_boots"]:
+		GameState.equip(GameState.gain_gear(id, 1))
+	main.hud.visible = false
+	for w: Array in [["iron_sword", "stand"], ["iron_sword", "run"], ["iron_sword", "strike"], ["azure_concord_weapon", "stand"], ["azure_concord_weapon", "run"], ["azure_concord_weapon", "strike"]]:
+		RenderingServer.render_loop_enabled = false        # needs --fixed-fps: waits are counted in frames
+		if GameState.count(w[0]) == 0:
+			GameState.gain_gear(w[0], 1)
+		GameState.equipped = w[0]
+		var at := Vector3(60, 0, 40)
+		at.y = GameData.height(at.x, at.z) + 0.6
+		main.streamer.ensure_loaded(at)
+		p.global_position = at
+		p.velocity = Vector3.ZERO
+		p._yaw = 0.0
+		p._pitch = -0.12
+		if w[1] == "run":
+			Input.action_press("move_forward")
+			Input.action_press("sprint")
+		for i in 70:
+			await get_tree().physics_frame
+		if w[1] == "strike":
+			p._attack_cd = 0.0
+			p.attack()
+			while p.body.moves.until_hit() > 0.02:
+				await get_tree().physics_frame
+		var cam := Camera3D.new()
+		cam.fov = 40
+		main.add_child(cam)
+		var mid: Vector3 = p.global_position + Vector3(0, 1.0, -0.4)
+		cam.global_position = mid + Vector3(3.6, 0.5, -1.7)
+		cam.look_at(mid)
+		cam.make_current()
+		RenderingServer.render_loop_enabled = true
+		await RenderingServer.frame_post_draw
+		await _snap(out_dir, "arms_%s_%s" % [w[0], w[1]])
+		Input.action_release("move_forward")
+		Input.action_release("sprint")
+		cam.queue_free()
+		p.camera.make_current()
+	main.hud.visible = true

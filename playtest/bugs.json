@@ -156,11 +156,12 @@
   ],
   "times": 5,
   "last_run": 13,
-  "status": "open",
-  "note": "E takes the nearest thing whatever you face, and a tame gets a head start by size. Reproduced: a tame 2.5 m behind you wins over what you are looking at.",
+  "status": "fixed",
+  "note": "E prefers what you look at (player.gd interact_target); a tame behind you no longer wins.",
   "fixed_in": "round 0 fixes",
   "regressed": 13,
-  "seen_at": "Day 1, 23:49"
+  "seen_at": "Day 1, 23:49",
+  "verdict": "confirmed"
  },
  "c8fd4a738d": {
   "title": "A tool you own cannot be equipped: only 6 hotkeys, slot 1 is fists",
@@ -1131,7 +1132,9 @@
   "times": 2,
   "status": "open",
   "last_run": 13,
-  "seen_at": "Day 1, 23:00"
+  "seen_at": "Day 1, 23:00",
+  "verdict": "unconfirmed",
+  "note": "Pictures from two testers show the camera inside big scenery. Not reproduced."
  },
  "664ff03683": {
   "title": "Cannot target an unconscious creature to feed it",
@@ -1250,6 +1253,8 @@
   "times": 1,
   "status": "open",
   "last_run": 13,
-  "seen_at": "Day 5, 04:00"
+  "seen_at": "Day 5, 04:00",
+  "verdict": "unconfirmed",
+  "note": "Seen once. Not reproduced."
  }
 }

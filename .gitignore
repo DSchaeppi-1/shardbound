@@ -14,3 +14,5 @@ addons/limboai/
 playtest/runs/
 playtest/board.html
 __pycache__/
+# Screenshots are generated locally and kept on Hugging Face (see docs/SCREENSHOTS.md), not in git.
+docs/screenshots/

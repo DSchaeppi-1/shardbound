@@ -13,6 +13,10 @@ static func kind(id: String) -> String:
 		return "%s %s" % [GameState.QUALITY[GameState.quality(id)], str(SLOTS[GameState.slot_of(id)]).to_lower()]
 	if id.ends_with("sigil") or id.ends_with("trophy"):
 		return "Keepsake"
+	if it.get("dish", false):
+		return GameState.Kitchen.COURSES[it["course"]]
+	if it.get("ingredient", false):
+		return "Ingredient"
 	return {"food": "Food", "saddle": "Saddle", "ammo": "Ammunition"}.get(str(it.get("type", "")), "Material")
 
 
@@ -80,7 +84,7 @@ static func set_line(id: String) -> String:
 static func about(id: String) -> String:
 	var it: Dictionary = GameData.items.get(id, {})
 	if it.has("text"):
-		return str(it["text"])
+		return str(it["text"]) + (" " + GameState.Kitchen.where(id) if it.get("ingredient", false) else "")
 	if id.ends_with("sigil"):
 		return "Proof that a guild trusts you."
 	if id.ends_with("trophy"):

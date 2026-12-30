@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_022",
- "sha": "9705c2b4814f",
+ "sha": "c63a0b76a9b8",
  "items": [
   {
    "id": "skyforge_boots",
    "name": "Skyforge Boots",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "pair of armored boots, displayed alone, Skyforge Collective guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored boots, floating, Skyforge Collective guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": false,
    "seed": 3007623074,
-   "sha": "293159348b17"
+   "sha": "7eb8981ce5fd"
   },
   {
    "id": "skyforge_chest",
    "name": "Skyforge Cuirass",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "chest armor, displayed alone on no body, Skyforge Collective guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty breastplate cuirass, floating, Skyforge Collective guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": false,
    "seed": 2453645964,
-   "sha": "1060be005e9d"
+   "sha": "e039fb910cb2"
   },
   {
    "id": "skyforge_gloves",
    "name": "Skyforge Gauntlets",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "pair of gauntlets, displayed alone, no hands inside, Skyforge Collective guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty gauntlets, floating, Skyforge Collective guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": false,
    "seed": 4071129724,
-   "sha": "0a9d27d93021"
+   "sha": "f4f362f7c95e"
   },
   {
    "id": "skyforge_helm",
    "name": "Skyforge Helm",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "helmet, displayed alone, no head inside, Skyforge Collective guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty helmet, floating, Skyforge Collective guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": false,
    "seed": 3981440289,
-   "sha": "1982b9e117ae"
+   "sha": "58adb77a807c"
   },
   {
    "id": "skyforge_legs",
    "name": "Skyforge Greaves",
    "kind": "armor",
    "tier": "iron",
-   "prompt": "leg armor, displayed alone, no legs inside, Skyforge Collective guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored greaves, floating, Skyforge Collective guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": false,
    "seed": 1495082593,
-   "sha": "8eafc0099e09"
+   "sha": "8f7252f4b48a"
   },
   {
    "id": "stormroot_boots",
    "name": "Stormroot Boots",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "pair of armored boots, displayed alone, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored boots, floating, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 1964793205,
-   "sha": "558ee700900e"
+   "sha": "a5400de156d5"
   }
  ]
 }

@@ -1,0 +1,317 @@
+{
+	"_doc": [
+		"How every weapon is held and swung (scripts/player/weapon_moves.gd). See and tune it live: res://tools/weapon_studio.tscn. Guide: docs/WEAPON_MOVES.md.",
+		"All directions are the character's own: [right, up, forward]. hand / other = where the fist is, from the shoulder of that hand, in arm lengths (0.99 = arm straight). point = where the weapon points. edge = where its edge faces (left out: the knuckles follow the forearm). elbow = where the elbow would rather be. twist = body turned to its left, lean = bent forward, degrees. step = feet apart front to back when standing, in leg lengths (+ left foot in front). haft 1 = the other hand holds the weapon too.",
+		"kinds: which family of movements a weapon uses, and how its model sits in the fist: length in metres, hold = where the fist is along it (0 butt .. 1 tip), off = where the other hand holds on, metres from the fist along the weapon (minus = towards the butt). lies: fist (runs through the fist), bow / gun (points along the knuckles), claw (over the hand).",
+		"items: the same numbers for one item, where its model differs from its kind. turn = degrees to turn a model that does not lie along +Z.",
+		"families: hold = the pose standing; walk, run, air, ride only say what differs. swings = played in this order when blows follow each other.",
+		"swings: time = seconds at an easy pace (a faster weapon squeezes it), hit = when it lands (0..1), legs = clip for the legs when standing still. Each key says only what changes from the key before; t = when (0..1). It starts from wherever the hands are and ends in the hold by itself."
+	],
+	"kinds": {
+		"dagger":   {"moves": "dagger", "length": 0.51, "hold": 0.22},
+		"sword":    {"moves": "sword", "length": 1.01, "hold": 0.11},
+		"rapier":   {"moves": "rapier", "length": 1.13, "hold": 0.1},
+		"cleaver":  {"moves": "great_sword", "length": 1.04, "hold": 0.11, "off": -0.09},
+		"claw":     {"moves": "claw", "length": 0.66, "hold": 0.24, "lies": "claw"},
+		"axe":      {"moves": "axe", "length": 0.86, "hold": 0.22},
+		"hatchet":  {"moves": "axe", "length": 0.68, "hold": 0.23},
+		"club":     {"moves": "mace", "length": 0.82, "hold": 0.17},
+		"mace":     {"moves": "mace", "length": 0.92, "hold": 0.19},
+		"pick":     {"moves": "pick", "length": 0.8, "hold": 0.23, "off": -0.1},
+		"hammer":   {"moves": "great", "length": 1.3, "hold": 0.38, "off": -0.28},
+		"maul":     {"moves": "great", "length": 1.31, "hold": 0.38, "off": -0.3},
+		"greataxe": {"moves": "great", "length": 1.42, "hold": 0.4, "off": -0.32},
+		"spear":    {"moves": "spear", "length": 2.0, "hold": 0.36, "off": 0.42},
+		"javelin":  {"moves": "spear", "length": 1.72, "hold": 0.36, "off": 0.38},
+		"halberd":  {"moves": "pole", "length": 2.06, "hold": 0.36, "off": 0.4},
+		"glaive":   {"moves": "pole", "length": 2.1, "hold": 0.34, "off": 0.4},
+		"scythe":   {"moves": "scythe", "length": 1.72, "hold": 0.34, "off": 0.4},
+		"staff":    {"moves": "staff", "length": 1.86, "hold": 0.45, "off": -0.34},
+		"bow":      {"moves": "bow", "length": 1.3, "hold": 0.5, "lies": "bow"},
+		"longbow":  {"moves": "bow", "length": 1.78, "hold": 0.5, "lies": "bow"},
+		"crossbow": {"moves": "crossbow", "length": 0.8, "hold": 0.32, "lies": "gun", "off": 0.26}
+	},
+	"items": {},
+	"families": {
+		"sword": {
+			"hold": {
+				"idle": {"hand": [0.34, -0.64, 0.46], "point": [0.1, 0.84, 0.53], "elbow": [0.9, -0.9, -0.6]},
+				"walk": {"point": [-0.05, 0.74, 0.67]},
+				"run":  {"hand": [0.36, -0.52, 0.46], "point": [0.06, 0.42, 0.91], "elbow": [0.8, -0.8, -0.7]},
+				"air":  {"hand": [0.4, -0.35, 0.5], "point": [0.25, 0.7, 0.66]},
+				"ride": {"hand": [0.3, -0.45, 0.5], "point": [0.15, 0.8, 0.58]}
+			},
+			"swings": ["cut_left", "cut_right", "chop"]
+		},
+		"rapier": {
+			"hold": {
+				"idle": {"hand": [0.24, -0.5, 0.6], "point": [-0.02, 0.6, 0.8], "twist": 10},
+				"walk": {"point": [-0.05, 0.42, 0.9]},
+				"run":  {"hand": [0.2, -0.5, 0.55], "point": [0.0, 0.24, 0.97], "twist": 0},
+				"ride": {"hand": [0.3, -0.4, 0.55], "point": [0.1, 0.6, 0.8]}
+			},
+			"swings": ["lunge", "flick", "lunge_high"]
+		},
+		"dagger": {
+			"hold": {
+				"idle": {"hand": [0.26, -0.55, 0.52], "point": [-0.05, 0.72, 0.69]},
+				"walk": {"point": [-0.08, 0.6, 0.8]},
+				"run":  {"hand": [0.22, -0.5, 0.42], "point": [0.0, 0.3, 0.95], "elbow": [0.7, -0.6, -0.8]},
+				"ride": {"hand": [0.25, -0.45, 0.5], "point": [0.0, 0.7, 0.7]}
+			},
+			"swings": ["stab", "slash_left", "slash_right"]
+		},
+		"claw": {
+			"knuckles": true,
+			"hold": {
+				"idle": {"hand": [0.14, -0.42, 0.62], "point": [-0.05, 0.42, 0.9], "top": [-0.4, 0.9, -0.3]},
+				"run":  {"hand": [0.3, -0.62, 0.3], "point": [0.1, 0.1, 1.0], "top": [-0.5, 0.85, 0.0]}
+			},
+			"swings": ["rake", "rake_back", "rake_up"]
+		},
+		"axe": {
+			"hold": {
+				"idle": {"hand": [0.34, -0.66, 0.44], "point": [0.1, 0.83, 0.55], "elbow": [0.9, -0.9, -0.6]},
+				"walk": {"point": [0.0, 0.72, 0.69]},
+				"run":  {"hand": [0.26, -0.55, 0.46], "point": [0.05, 0.38, 0.92], "elbow": [0.7, -0.8, -0.6]},
+				"ride": {"hand": [0.3, -0.45, 0.5], "point": [0.15, 0.8, 0.58]}
+			},
+			"swings": ["hew", "hew_back", "chop"]
+		},
+		"mace": {
+			"hold": {
+				"idle": {"hand": [0.34, -0.64, 0.46], "point": [0.1, 0.81, 0.58], "elbow": [0.9, -0.9, -0.6]},
+				"walk": {"point": [0.0, 0.7, 0.71]},
+				"run":  {"hand": [0.26, -0.55, 0.46], "point": [0.05, 0.36, 0.93], "elbow": [0.7, -0.8, -0.6]},
+				"ride": {"hand": [0.3, -0.45, 0.5], "point": [0.15, 0.8, 0.58]}
+			},
+			"swings": ["smash", "club_left", "club_right"]
+		},
+		"pick": {
+			"hold": {
+				"idle": {"hand": [0.34, -0.66, 0.44], "point": [0.1, 0.83, 0.55], "elbow": [0.9, -0.9, -0.6]},
+				"walk": {"point": [0.0, 0.72, 0.69]},
+				"run":  {"hand": [0.26, -0.55, 0.46], "point": [0.05, 0.38, 0.92], "elbow": [0.7, -0.8, -0.6]},
+				"ride": {"hand": [0.3, -0.45, 0.5], "point": [0.15, 0.8, 0.58]}
+			},
+			"swings": ["dig"]
+		},
+		"great_sword": {
+			"haft": 1,
+			"hold": {
+				"idle": {"hand": [0.05, -0.58, 0.6], "point": [0.24, 0.8, 0.55]},
+				"walk": {"point": [0.22, 0.68, 0.7]},
+				"run":  {"hand": [0.08, -0.52, 0.56], "point": [0.2, 0.4, 0.89]},
+				"ride": {"hand": [0.2, -0.45, 0.5], "point": [0.15, 0.8, 0.58], "haft": 0}
+			},
+			"swings": ["great_left", "great_right", "slam"]
+		},
+		"great": {
+			"haft": 1,
+			"hold": {
+				"idle": {"hand": [0.05, -0.5, 0.64], "point": [0.34, 0.8, 0.5]},
+				"walk": {"point": [0.32, 0.68, 0.66]},
+				"run":  {"hand": [0.08, -0.46, 0.58], "point": [0.28, 0.42, 0.86]},
+				"ride": {"hand": [0.2, -0.45, 0.5], "point": [0.15, 0.85, 0.5], "haft": 0}
+			},
+			"swings": ["slam", "great_left", "great_right"]
+		},
+		"spear": {
+			"hold": {
+				"idle": {"hand": [0.34, -0.5, 0.42], "point": [0.02, 0.95, 0.3]},
+				"walk": {"point": [0.02, 0.8, 0.6]},
+				"run":  {"hand": [0.24, -0.68, 0.2], "point": [-0.04, 0.24, 0.97], "elbow": [0.5, -0.5, -1.0]},
+				"ride": {"hand": [0.34, -0.5, 0.35], "point": [0.0, 0.45, 0.9]}
+			},
+			"swings": ["thrust", "thrust_high", "sweep"]
+		},
+		"pole": {
+			"hold": {
+				"idle": {"hand": [0.34, -0.5, 0.42], "point": [0.02, 0.95, 0.3]},
+				"walk": {"point": [0.02, 0.8, 0.6]},
+				"run":  {"hand": [0.24, -0.66, 0.22], "point": [-0.04, 0.3, 0.95], "elbow": [0.5, -0.5, -1.0]},
+				"ride": {"hand": [0.34, -0.5, 0.35], "point": [0.0, 0.5, 0.87]}
+			},
+			"swings": ["sweep", "sweep_back", "pole_chop"]
+		},
+		"scythe": {
+			"hold": {
+				"idle": {"hand": [0.34, -0.5, 0.42], "point": [0.02, 0.96, 0.26], "edge": [-0.3, 0, 1]},
+				"walk": {"point": [0.02, 0.84, 0.54]},
+				"run":  {"hand": [0.24, -0.62, 0.26], "point": [0.02, 0.42, 0.9], "elbow": [0.5, -0.5, -1.0], "edge": [0, -1, 0.3]},
+				"ride": {"hand": [0.34, -0.5, 0.35], "point": [0.1, 0.75, 0.65]}
+			},
+			"swings": ["reap", "reap_back"]
+		},
+		"staff": {
+			"hold": {
+				"idle": {"hand": [0.36, -0.38, 0.5], "point": [0.0, 0.97, 0.22]},
+				"walk": {"point": [0.0, 0.88, 0.47]},
+				"run":  {"hand": [0.28, -0.6, 0.28], "point": [-0.02, 0.36, 0.93], "elbow": [0.5, -0.5, -1.0]},
+				"ride": {"hand": [0.34, -0.45, 0.4], "point": [0.1, 0.8, 0.6]}
+			},
+			"swings": ["staff_strike", "staff_sweep", "staff_thrust"],
+			"cast": "staff_raise"
+		},
+		"bow": {
+			"main": "left", "knuckles": true, "other_free": false,
+			"hold": {
+				"idle": {"hand": [-0.2, -0.68, 0.36], "point": [0.15, -0.25, 0.95], "top": [-0.1, 0.95, 0.3]},
+				"walk": {"point": [0.15, -0.3, 0.94]},
+				"run":  {"hand": [-0.28, -0.62, 0.3], "point": [0.3, -0.65, 0.7], "top": [-0.05, 0.6, 0.8]},
+				"ride": {"hand": [-0.25, -0.5, 0.45], "point": [0.1, -0.1, 1.0]}
+			},
+			"swings": ["loose"]
+		},
+		"crossbow": {
+			"knuckles": true, "haft": 1,
+			"hold": {
+				"idle": {"hand": [0.0, -0.5, 0.56], "point": [-0.3, 0.42, 0.86], "top": [0, 1, 0]},
+				"walk": {"point": [-0.25, 0.34, 0.9]},
+				"run":  {"hand": [0.06, -0.52, 0.48], "point": [-0.35, 0.16, 0.92]},
+				"ride": {"hand": [0.1, -0.4, 0.5], "point": [-0.1, 0.3, 0.95]}
+			},
+			"swings": ["fire"]
+		}
+	},
+	"swings": {
+		"cut_left": {"time": 0.46, "hit": 0.45, "keys": [
+			{"t": 0.24, "step": -0.1, "hand": [0.62, 0.1, 0.1], "point": [0.75, 0.65, -0.25], "edge": [0.3, 0.2, 1], "twist": -30, "elbow": [1, -0.6, -0.5]},
+			{"t": 0.45, "step": 0.35, "hand": [0.25, -0.12, 0.92], "point": [0.35, 0.12, 0.93], "edge": [-1, -0.25, 0.3], "twist": 12, "lean": 7, "elbow": [0.8, -1, 0]},
+			{"t": 0.62, "step": 0.4, "hand": [-0.5, -0.38, 0.6], "point": [-0.9, -0.2, 0.4], "edge": [-0.45, -0.3, -1], "twist": 34, "elbow": [0.4, -1, 0.4]}]},
+		"cut_right": {"time": 0.44, "hit": 0.42, "keys": [
+			{"t": 0.22, "step": 0.4, "hand": [-0.55, -0.05, 0.5], "point": [-0.8, 0.6, -0.1], "edge": [-0.2, 0.1, 1], "twist": 34, "elbow": [0.3, -0.7, 0.8]},
+			{"t": 0.42, "step": 0.1, "hand": [0.1, -0.2, 0.93], "point": [-0.3, 0.1, 0.95], "edge": [1, -0.15, 0.3], "twist": 2, "lean": 6, "elbow": [0.8, -1, 0]},
+			{"t": 0.6, "step": -0.3, "hand": [0.72, -0.25, 0.42], "point": [0.92, -0.05, 0.3], "edge": [0.35, -0.2, -1], "twist": -26, "elbow": [1, -0.8, -0.4]}]},
+		"chop": {"time": 0.52, "hit": 0.5, "keys": [
+			{"t": 0.3, "step": -0.1, "hand": [0.42, 0.62, 0.2], "point": [0.2, 0.75, -0.65], "edge": [0, 0.65, 0.75], "twist": -14, "lean": -6, "elbow": [1, 0.2, -0.2]},
+			{"t": 0.5, "step": 0.45, "hand": [0.12, -0.08, 0.97], "point": [0, 0.35, 0.94], "edge": [0, -0.94, 0.35], "twist": 10, "lean": 14, "elbow": [0.9, -0.6, 0]},
+			{"t": 0.64, "step": 0.5, "hand": [-0.02, -0.68, 0.62], "point": [-0.05, -0.55, 0.83], "edge": [0, -0.83, -0.55], "twist": 14, "lean": 18, "elbow": [0.7, -1, -0.2]}]},
+		"lunge": {"time": 0.4, "hit": 0.42, "keys": [
+			{"t": 0.2, "step": 0.1, "hand": [0.3, -0.35, 0.1], "point": [-0.05, 0.12, 0.99], "twist": -28, "elbow": [0.6, -0.4, -1]},
+			{"t": 0.42, "step": 0.75, "hand": [-0.05, 0.0, 0.99], "point": [-0.02, 0.02, 1], "edge": [0, -1, 0], "twist": 34, "lean": 14, "elbow": [0.8, -1, 0]},
+			{"t": 0.55, "step": 0.75, "hand": [-0.05, 0.0, 0.98], "point": [-0.02, 0.04, 1], "edge": [0, -1, 0], "twist": 34, "lean": 14}]},
+		"lunge_high": {"time": 0.42, "hit": 0.42, "keys": [
+			{"t": 0.2, "step": 0.1, "hand": [0.4, 0.25, 0.15], "point": [-0.1, -0.05, 0.99], "edge": [1, 0, 0], "twist": -26, "elbow": [1, 0.3, -0.6]},
+			{"t": 0.42, "step": 0.7, "hand": [-0.05, 0.22, 0.95], "point": [-0.02, -0.18, 0.98], "edge": [1, 0, 0], "twist": 32, "lean": 10, "elbow": [1, 0, 0]},
+			{"t": 0.54, "step": 0.7, "hand": [-0.05, 0.2, 0.95], "point": [-0.02, -0.18, 0.98], "edge": [1, 0, 0], "twist": 32}]},
+		"flick": {"time": 0.36, "hit": 0.45, "keys": [
+			{"t": 0.24, "step": 0.3, "hand": [-0.4, -0.05, 0.6], "point": [-0.75, 0.55, 0.35], "edge": [0.3, 0, 1], "twist": 24, "elbow": [0.5, -1, 0.5]},
+			{"t": 0.45, "step": 0.35, "hand": [0.2, -0.08, 0.93], "point": [0.15, 0.15, 0.98], "edge": [1, -0.1, 0], "twist": -4, "lean": 6},
+			{"t": 0.62, "step": 0.3, "hand": [0.5, -0.2, 0.72], "point": [0.7, 0.25, 0.66], "edge": [0.7, 0, -0.7], "twist": -16}]},
+		"stab": {"time": 0.3, "hit": 0.42, "keys": [
+			{"t": 0.2, "step": 0.05, "hand": [0.35, -0.42, 0.02], "point": [-0.05, 0.1, 0.99], "twist": -22, "elbow": [0.6, -0.3, -1]},
+			{"t": 0.42, "step": 0.5, "hand": [-0.12, -0.05, 0.98], "point": [-0.05, 0.08, 1], "edge": [0, -1, 0], "twist": 30, "lean": 12, "elbow": [0.8, -1, 0]},
+			{"t": 0.55, "step": 0.5, "hand": [-0.12, -0.08, 0.95], "point": [-0.05, 0.1, 1], "edge": [0, -1, 0], "twist": 28}]},
+		"slash_left": {"time": 0.28, "hit": 0.42, "keys": [
+			{"t": 0.2, "step": 0, "hand": [0.55, -0.02, 0.35], "point": [0.6, 0.75, 0.1], "edge": [0, 0, 1], "twist": -20, "elbow": [1, -0.6, -0.4]},
+			{"t": 0.42, "step": 0.25, "hand": [0.05, -0.15, 0.93], "point": [0.2, 0.35, 0.92], "edge": [-1, 0, 0.2], "twist": 14, "lean": 6, "elbow": [0.8, -1, 0]},
+			{"t": 0.6, "step": 0.3, "hand": [-0.5, -0.32, 0.55], "point": [-0.8, 0.2, 0.55], "edge": [-0.5, 0, -0.9], "twist": 28, "elbow": [0.4, -1, 0.4]}]},
+		"slash_right": {"time": 0.28, "hit": 0.42, "keys": [
+			{"t": 0.2, "step": 0.3, "hand": [-0.5, -0.12, 0.5], "point": [-0.7, 0.7, 0.1], "edge": [0, 0, 1], "twist": 26, "elbow": [0.4, -0.9, 0.6]},
+			{"t": 0.42, "step": 0.1, "hand": [0.08, -0.12, 0.94], "point": [-0.15, 0.3, 0.94], "edge": [1, 0, 0.2], "twist": 0, "lean": 5, "elbow": [0.8, -1, 0]},
+			{"t": 0.6, "step": -0.15, "hand": [0.62, -0.18, 0.5], "point": [0.85, 0.3, 0.4], "edge": [0.4, 0, -0.9], "twist": -20, "elbow": [1, -0.8, -0.3]}]},
+		"rake": {"time": 0.3, "hit": 0.45, "keys": [
+			{"t": 0.24, "step": 0, "hand": [0.62, 0.15, 0.2], "point": [0.35, 0.75, 0.55], "top": [-0.3, 0.6, -0.75], "twist": -26, "elbow": [1, -0.4, -0.5]},
+			{"t": 0.45, "step": 0.4, "hand": [0.12, -0.1, 0.94], "point": [0.0, 0.15, 1], "top": [-0.75, 0.65, 0], "twist": 14, "lean": 10, "elbow": [0.8, -1, 0]},
+			{"t": 0.64, "step": 0.45, "hand": [-0.45, -0.45, 0.55], "point": [-0.65, -0.45, 0.6], "top": [-0.5, 0.85, 0.1], "twist": 30, "elbow": [0.4, -1, 0.3]}]},
+		"rake_back": {"time": 0.3, "hit": 0.45, "keys": [
+			{"t": 0.24, "step": 0.4, "hand": [-0.5, -0.05, 0.45], "point": [-0.6, 0.4, 0.7], "top": [-0.3, 0.8, -0.5], "twist": 28, "elbow": [0.4, -0.8, 0.6]},
+			{"t": 0.45, "step": 0.1, "hand": [0.1, -0.12, 0.94], "point": [0.1, 0.1, 1], "top": [-0.2, 1, 0], "twist": -2, "lean": 6, "elbow": [0.8, -1, 0]},
+			{"t": 0.62, "step": -0.2, "hand": [0.65, -0.15, 0.45], "point": [0.75, 0.1, 0.6], "top": [-0.2, 1, 0.1], "twist": -24, "elbow": [1, -0.8, -0.3]}]},
+		"rake_up": {"time": 0.34, "hit": 0.46, "keys": [
+			{"t": 0.24, "step": -0.3, "hand": [0.3, -0.85, 0.05], "point": [0.1, -0.6, 0.75], "top": [-0.3, 0.7, 0.6], "twist": -20, "lean": 14, "elbow": [0.6, -0.4, -1]},
+			{"t": 0.46, "step": 0.2, "hand": [0.0, -0.15, 0.95], "point": [-0.05, 0.35, 0.93], "top": [-0.2, 0.92, -0.35], "twist": 18, "lean": 4, "elbow": [0.8, -1, 0]},
+			{"t": 0.62, "step": 0.3, "hand": [-0.1, 0.45, 0.65], "point": [-0.15, 0.9, 0.35], "top": [-0.2, 0.35, -0.9], "twist": 24, "lean": -4, "elbow": [0.9, -0.6, 0.2]}]},
+		"hew": {"time": 0.54, "hit": 0.5, "keys": [
+			{"t": 0.3, "step": -0.15, "hand": [0.66, 0.42, 0.0], "point": [0.55, 0.75, -0.4], "edge": [0.2, 0.5, 0.85], "twist": -34, "lean": -4, "elbow": [1, -0.1, -0.5]},
+			{"t": 0.5, "step": 0.45, "hand": [0.12, -0.15, 0.95], "point": [0.2, 0.3, 0.93], "edge": [-0.65, -0.75, 0.3], "twist": 14, "lean": 14, "elbow": [0.8, -0.9, 0]},
+			{"t": 0.66, "step": 0.5, "hand": [-0.42, -0.62, 0.48], "point": [-0.65, -0.5, 0.57], "edge": [-0.45, -0.5, -0.75], "twist": 34, "lean": 16, "elbow": [0.4, -1, 0.2]}]},
+		"hew_back": {"time": 0.5, "hit": 0.46, "keys": [
+			{"t": 0.26, "step": 0.45, "hand": [-0.55, 0.1, 0.4], "point": [-0.7, 0.7, -0.15], "edge": [-0.1, 0.25, 1], "twist": 36, "elbow": [0.4, -0.6, 0.8]},
+			{"t": 0.46, "step": 0.1, "hand": [0.12, -0.2, 0.93], "point": [-0.15, 0.2, 0.96], "edge": [0.95, -0.3, 0.2], "twist": 0, "lean": 10, "elbow": [0.8, -1, 0]},
+			{"t": 0.64, "step": -0.3, "hand": [0.72, -0.35, 0.35], "point": [0.88, -0.1, 0.4], "edge": [0.4, -0.35, -0.85], "twist": -28, "elbow": [1, -0.8, -0.4]}]},
+		"smash": {"time": 0.56, "hit": 0.5, "keys": [
+			{"t": 0.32, "step": -0.1, "hand": [0.5, 0.62, -0.05], "point": [0.25, 0.55, -0.8], "edge": [0, 0.8, 0.55], "twist": -22, "lean": -8, "elbow": [1, 0.3, -0.2]},
+			{"t": 0.5, "step": 0.5, "hand": [0.1, -0.05, 0.97], "point": [0.02, 0.3, 0.95], "edge": [0, -0.95, 0.3], "twist": 12, "lean": 18, "elbow": [0.9, -0.6, 0]},
+			{"t": 0.62, "step": 0.55, "hand": [0.0, -0.62, 0.68], "point": [-0.04, -0.4, 0.9], "edge": [0, -0.9, -0.4], "twist": 16, "lean": 22, "elbow": [0.7, -1, -0.2]}]},
+		"club_left": {"time": 0.52, "hit": 0.48, "keys": [
+			{"t": 0.28, "step": -0.1, "hand": [0.7, 0.05, -0.1], "point": [0.8, 0.5, -0.45], "edge": [0.5, 0.2, 0.85], "twist": -36, "elbow": [1, -0.5, -0.6]},
+			{"t": 0.48, "step": 0.35, "hand": [0.2, -0.12, 0.93], "point": [0.3, 0.12, 0.94], "edge": [-1, -0.2, 0.3], "twist": 14, "lean": 8, "elbow": [0.8, -1, 0]},
+			{"t": 0.66, "step": 0.4, "hand": [-0.5, -0.25, 0.6], "point": [-0.92, 0.05, 0.35], "edge": [-0.4, -0.1, -1], "twist": 38, "elbow": [0.4, -1, 0.4]}]},
+		"club_right": {"time": 0.5, "hit": 0.46, "keys": [
+			{"t": 0.26, "step": 0.4, "hand": [-0.55, 0.0, 0.45], "point": [-0.85, 0.5, -0.15], "edge": [-0.2, 0.1, 1], "twist": 36, "elbow": [0.4, -0.7, 0.8]},
+			{"t": 0.46, "step": 0.1, "hand": [0.12, -0.15, 0.94], "point": [-0.2, 0.12, 0.97], "edge": [1, -0.1, 0.25], "twist": 0, "lean": 8, "elbow": [0.8, -1, 0]},
+			{"t": 0.64, "step": -0.3, "hand": [0.72, -0.18, 0.42], "point": [0.92, 0.1, 0.35], "edge": [0.35, 0, -0.95], "twist": -28, "elbow": [1, -0.8, -0.4]}]},
+		"dig": {"time": 0.6, "hit": 0.54, "keys": [
+			{"t": 0.34, "step": 0.25, "hand": [0.42, 0.6, 0.05], "point": [0.15, 0.6, -0.78], "edge": [0, 0.78, 0.6], "twist": -16, "lean": -8, "elbow": [1, 0.2, -0.2]},
+			{"t": 0.54, "step": 0.35, "hand": [0.05, -0.35, 0.9], "point": [0, 0.2, 0.98], "edge": [0, -0.98, 0.2], "twist": 8, "lean": 24, "elbow": [0.8, -0.8, 0]},
+			{"t": 0.66, "step": 0.35, "hand": [0.02, -0.52, 0.8], "point": [0, 0.0, 1], "edge": [0, -1, 0], "twist": 8, "lean": 27, "elbow": [0.8, -1, 0]}]},
+		"slam": {"time": 0.78, "hit": 0.52, "keys": [
+			{"t": 0.36, "step": -0.1, "hand": [0.3, 0.6, 0.35], "point": [0.3, 0.7, -0.65], "edge": [0, 0.65, 0.75], "twist": -24, "lean": -10, "elbow": [1, 0.1, 0]},
+			{"t": 0.52, "step": 0.55, "hand": [-0.08, -0.05, 0.96], "point": [0, 0.25, 0.97], "edge": [0, -0.97, 0.25], "twist": 6, "lean": 20, "elbow": [0.9, -0.5, 0]},
+			{"t": 0.6, "step": 0.6, "hand": [-0.12, -0.5, 0.78], "point": [0, -0.35, 0.94], "edge": [0, -0.94, -0.35], "twist": 8, "lean": 28, "elbow": [0.8, -1, 0]},
+			{"t": 0.74, "step": 0.6, "hand": [-0.12, -0.52, 0.76], "point": [0, -0.32, 0.95], "edge": [0, -0.95, -0.32], "twist": 8, "lean": 26, "elbow": [0.8, -1, 0]}]},
+		"great_left": {"time": 0.74, "hit": 0.5, "keys": [
+			{"t": 0.32, "step": -0.2, "hand": [0.42, -0.1, 0.35], "point": [0.8, 0.5, -0.35], "edge": [0.4, 0.2, 0.9], "twist": -44, "lean": 2, "elbow": [1, -0.5, -0.4]},
+			{"t": 0.5, "step": 0.45, "hand": [-0.02, -0.2, 0.92], "point": [0.35, 0.1, 0.93], "edge": [-1, -0.1, 0.35], "twist": 14, "lean": 12, "elbow": [0.8, -1, 0]},
+			{"t": 0.66, "step": 0.5, "hand": [-0.55, -0.22, 0.6], "point": [-0.9, 0.12, 0.4], "edge": [-0.45, 0, -0.9], "twist": 46, "lean": 8, "elbow": [0.3, -1, 0.4]}]},
+		"great_right": {"time": 0.72, "hit": 0.48, "keys": [
+			{"t": 0.3, "step": 0.5, "hand": [-0.55, -0.1, 0.45], "point": [-0.85, 0.5, -0.1], "edge": [-0.15, 0.1, 1], "twist": 46, "lean": 4, "elbow": [0.3, -0.8, 0.6]},
+			{"t": 0.48, "step": 0.1, "hand": [0.02, -0.22, 0.92], "point": [-0.25, 0.1, 0.96], "edge": [1, -0.1, 0.25], "twist": 0, "lean": 12, "elbow": [0.8, -1, 0]},
+			{"t": 0.66, "step": -0.4, "hand": [0.5, -0.25, 0.55], "point": [0.9, 0.15, 0.4], "edge": [0.4, 0, -0.9], "twist": -40, "lean": 6, "elbow": [1, -0.8, -0.2]}]},
+		"thrust": {"time": 0.5, "hit": 0.45, "keys": [
+			{"t": 0.24, "step": 0.35, "hand": [0.3, -0.5, -0.3], "point": [-0.1, 0.12, 0.98], "haft": 1, "twist": -34, "elbow": [0.6, 0.1, -1]},
+			{"t": 0.45, "step": 0.7, "hand": [-0.02, -0.28, 0.86], "point": [-0.06, 0.06, 1], "haft": 1, "twist": 20, "lean": 16, "elbow": [0.8, -1, -0.2]},
+			{"t": 0.58, "step": 0.7, "hand": [0.0, -0.3, 0.82], "point": [-0.06, 0.07, 1], "haft": 1, "twist": 18, "lean": 14}]},
+		"thrust_high": {"time": 0.52, "hit": 0.46, "keys": [
+			{"t": 0.26, "step": 0.1, "hand": [0.5, 0.45, -0.05], "point": [-0.12, -0.02, 0.99], "edge": [0, 1, 0], "haft": 0, "twist": -34, "elbow": [1, 0.1, -0.7]},
+			{"t": 0.46, "step": 0.6, "hand": [0.02, 0.3, 0.92], "point": [-0.05, -0.28, 0.96], "edge": [0, 1, 0.2], "haft": 0, "twist": 24, "lean": 16, "elbow": [1, 0, 0]},
+			{"t": 0.58, "step": 0.6, "hand": [0.02, 0.24, 0.92], "point": [-0.05, -0.28, 0.96], "edge": [0, 1, 0.2], "haft": 0, "twist": 22, "lean": 14}]},
+		"sweep": {"time": 0.66, "hit": 0.48, "keys": [
+			{"t": 0.3, "step": 0.2, "hand": [0.45, -0.3, 0.05], "point": [0.8, 0.35, 0.3], "edge": [-0.2, 0.2, 1], "haft": 1, "twist": -46, "elbow": [0.9, -0.4, -0.8]},
+			{"t": 0.48, "step": 0.45, "hand": [0.1, -0.35, 0.72], "point": [0.2, 0.08, 0.97], "edge": [-1, -0.1, 0.2], "haft": 1, "twist": 8, "lean": 10, "elbow": [0.8, -1, -0.2]},
+			{"t": 0.66, "step": 0.5, "hand": [-0.25, -0.4, 0.62], "point": [-0.85, 0.05, 0.5], "edge": [-0.5, 0, -0.85], "haft": 1, "twist": 44, "lean": 6, "elbow": [0.5, -1, 0]}]},
+		"sweep_back": {"time": 0.64, "hit": 0.46, "keys": [
+			{"t": 0.28, "step": 0.5, "hand": [-0.3, -0.3, 0.55], "point": [-0.85, 0.35, 0.35], "edge": [0.2, 0.1, 1], "haft": 1, "twist": 44, "elbow": [0.5, -0.9, 0.3]},
+			{"t": 0.46, "step": 0.4, "hand": [0.1, -0.35, 0.7], "point": [-0.15, 0.08, 0.98], "edge": [1, -0.1, 0.15], "haft": 1, "twist": 0, "lean": 10, "elbow": [0.8, -1, -0.2]},
+			{"t": 0.64, "step": 0.3, "hand": [0.45, -0.35, 0.3], "point": [0.85, 0.1, 0.5], "edge": [0.5, 0, -0.85], "haft": 1, "twist": -40, "lean": 4, "elbow": [0.9, -0.8, -0.6]}]},
+		"pole_chop": {"time": 0.74, "hit": 0.52, "keys": [
+			{"t": 0.36, "step": 0.2, "hand": [0.35, 0.2, 0.4], "point": [0.15, 0.95, -0.25], "edge": [0, 0.25, 1], "haft": 1, "twist": -20, "lean": -8, "elbow": [1, -0.3, -0.2]},
+			{"t": 0.52, "step": 0.55, "hand": [0.08, -0.35, 0.72], "point": [0, 0.3, 0.95], "edge": [0, -0.95, 0.3], "haft": 1, "twist": 6, "lean": 18, "elbow": [0.8, -0.9, -0.2]},
+			{"t": 0.66, "step": 0.6, "hand": [0.05, -0.55, 0.55], "point": [0, -0.1, 1], "edge": [0, -1, -0.1], "haft": 1, "twist": 8, "lean": 22, "elbow": [0.7, -0.9, -0.5]}]},
+		"reap": {"time": 0.72, "hit": 0.5, "keys": [
+			{"t": 0.32, "step": 0.25, "hand": [0.5, -0.25, 0.1], "point": [0.8, 0.25, 0.35], "edge": [-0.35, -0.1, 0.9], "haft": 1, "twist": -48, "lean": 6, "elbow": [0.9, -0.4, -0.8]},
+			{"t": 0.5, "step": 0.45, "hand": [0.12, -0.42, 0.7], "point": [0.2, 0.0, 0.98], "edge": [-1, -0.1, 0.2], "haft": 1, "twist": 8, "lean": 16, "elbow": [0.8, -1, -0.2]},
+			{"t": 0.7, "step": 0.5, "hand": [-0.25, -0.45, 0.58], "point": [-0.85, 0.05, 0.45], "edge": [-0.45, -0.1, -0.85], "haft": 1, "twist": 48, "lean": 10, "elbow": [0.5, -1, 0]}]},
+		"reap_back": {"time": 0.7, "hit": 0.48, "keys": [
+			{"t": 0.3, "step": 0.5, "hand": [-0.3, -0.25, 0.52], "point": [-0.8, 0.45, 0.35], "edge": [0.25, 0.1, 0.95], "haft": 1, "twist": 46, "elbow": [0.5, -0.9, 0.3]},
+			{"t": 0.48, "step": 0.4, "hand": [0.1, -0.38, 0.7], "point": [-0.15, 0.05, 0.98], "edge": [1, -0.1, 0.15], "haft": 1, "twist": 0, "lean": 12, "elbow": [0.8, -1, -0.2]},
+			{"t": 0.66, "step": 0.3, "hand": [0.45, -0.35, 0.3], "point": [0.85, 0.15, 0.45], "edge": [0.45, 0, -0.85], "haft": 1, "twist": -42, "lean": 4, "elbow": [0.9, -0.8, -0.6]}]},
+		"staff_strike": {"time": 0.56, "hit": 0.48, "keys": [
+			{"t": 0.28, "step": 0, "hand": [0.5, 0.2, 0.2], "point": [0.35, 0.8, -0.5], "haft": 1, "twist": -28, "lean": -4, "elbow": [1, -0.3, -0.3]},
+			{"t": 0.48, "step": 0.45, "hand": [0.05, -0.08, 0.92], "point": [0.0, 0.3, 0.95], "edge": [0, -0.95, 0.3], "haft": 1, "twist": 16, "lean": 14, "elbow": [0.8, -0.9, 0]},
+			{"t": 0.64, "step": 0.5, "hand": [-0.1, -0.4, 0.75], "point": [-0.15, -0.25, 0.95], "edge": [0, -0.95, -0.25], "haft": 1, "twist": 20, "lean": 16, "elbow": [0.7, -1, 0]}]},
+		"staff_sweep": {"time": 0.54, "hit": 0.48, "keys": [
+			{"t": 0.28, "step": 0, "hand": [0.55, -0.15, 0.1], "point": [0.85, 0.35, -0.2], "edge": [0.2, 0.1, 1], "haft": 1, "twist": -40, "elbow": [1, -0.4, -0.7]},
+			{"t": 0.48, "step": 0.4, "hand": [0.12, -0.25, 0.88], "point": [0.25, 0.1, 0.96], "edge": [-1, 0, 0.25], "haft": 1, "twist": 10, "lean": 8, "elbow": [0.8, -1, 0]},
+			{"t": 0.66, "step": 0.4, "hand": [-0.4, -0.3, 0.65], "point": [-0.9, 0.1, 0.4], "edge": [-0.4, 0, -0.9], "haft": 1, "twist": 38, "elbow": [0.4, -1, 0.3]}]},
+		"staff_thrust": {"time": 0.46, "hit": 0.44, "keys": [
+			{"t": 0.24, "step": 0.1, "hand": [0.35, -0.4, -0.1], "point": [-0.1, 0.2, 0.97], "haft": 0, "twist": -28, "elbow": [0.6, 0, -1]},
+			{"t": 0.44, "step": 0.6, "hand": [-0.02, -0.12, 0.96], "point": [-0.05, 0.1, 1], "edge": [0, -1, 0.1], "haft": 0, "twist": 24, "lean": 14, "elbow": [0.8, -1, 0]},
+			{"t": 0.58, "step": 0.6, "hand": [0.0, -0.15, 0.93], "point": [-0.05, 0.12, 1], "edge": [0, -1, 0.1], "haft": 0, "twist": 20, "lean": 12}]},
+		"staff_raise": {"time": 0.7, "hit": 0.4, "keys": [
+			{"t": 0.25, "step": 0.1, "hand": [0.35, -0.45, 0.35], "point": [0.05, 0.95, 0.1], "twist": -12, "lean": 6},
+			{"t": 0.42, "step": 0.2, "hand": [0.12, 0.28, 0.85], "point": [0, 0.82, 0.57], "twist": 14, "lean": -4, "elbow": [0.9, -0.8, 0]},
+			{"t": 0.72, "step": 0.2, "hand": [0.14, 0.24, 0.85], "point": [0, 0.84, 0.54], "twist": 12, "lean": -4, "elbow": [0.9, -0.8, 0]}]},
+		"loose": {"time": 0.62, "hit": 0.55, "keys": [
+			{"t": 0.2, "step": 0.35, "hand": [0.12, -0.05, 0.96], "point": [0, 0, 1], "top": [0, 1, 0], "twist": -26, "other": [-0.35, -0.02, 0.62], "elbow": [-1, -0.6, 0]},
+			{"t": 0.5, "step": 0.4, "hand": [0.2, 0.02, 0.97], "point": [0, 0, 1], "top": [0, 1, 0], "twist": -44, "other": [0.08, 0.12, 0.28], "elbow": [-1, -0.6, 0]},
+			{"t": 0.58, "step": 0.4, "hand": [0.2, 0.02, 0.98], "point": [0, 0, 1], "top": [0, 1, 0.05], "twist": -48, "other": [0.3, 0.15, 0.05], "elbow": [-1, -0.6, 0]},
+			{"t": 0.75, "step": 0.4, "hand": [0.18, 0.0, 0.97], "point": [0, 0, 1], "top": [0, 0.97, 0.25], "twist": -40, "other": [0.35, -0.1, 0.0], "elbow": [-1, -0.6, 0]}]},
+		"fire": {"time": 0.6, "hit": 0.3, "keys": [
+			{"t": 0.26, "step": 0.3, "hand": [-0.05, -0.02, 0.62], "point": [0, 0, 1], "top": [0, 1, 0], "twist": -14, "elbow": [1, -0.6, -0.2]},
+			{"t": 0.36, "step": 0.35, "hand": [-0.05, 0.05, 0.5], "point": [0, 0.22, 0.97], "top": [0, 0.97, -0.22], "twist": -20, "lean": -5, "elbow": [1, -0.6, -0.2]},
+			{"t": 0.6, "step": 0.3, "hand": [-0.05, -0.02, 0.6], "point": [0, 0.02, 1], "top": [0, 1, 0], "twist": -14, "lean": 0, "elbow": [1, -0.6, -0.2]}]}
+	}
+}

@@ -331,7 +331,12 @@ def run_round(args, godot):
     run_dir.mkdir(parents=True, exist_ok=True)
     board = Board()
     roster = json.loads((ROOT / "tests" / "playtest" / "testers.json").read_text(encoding="utf-8"))["testers"]
-    team = [Bot(i, t, run, run_dir, board) for i, t in enumerate(roster)]
+    wanted = [n.strip().lower() for n in args.testers.split(",") if n.strip()]
+    unknown = set(wanted) - {t["name"].lower() for t in roster}
+    if unknown:
+        sys.exit(f"No such tester: {', '.join(sorted(unknown))}. There are {', '.join(t['name'] for t in roster)}.")
+    team = [Bot(i, t, run, run_dir, board) for i, t in enumerate(roster)
+            if (t["name"].lower() in wanted if wanted else not t.get("on_call"))]
     screen = None if args.blind else screen_command()
     if screen is None:
         print("The testers cannot see the game this round (" + ("--blind" if args.blind else "no screen: install xvfb") + ").")
@@ -608,6 +613,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="play one round")
     r.add_argument("--godot", help="path to the Godot 4.7.2 executable")
+    r.add_argument("--testers", default="", help="names, e.g. Chad,Beth (default: everyone who is not on call)")
     r.add_argument("--days", type=float, default=5.0, help="in-game days each tester plays (less than 2 is a trial)")
     r.add_argument("--timeout", type=int, default=28800, help="real seconds before a tester counts as hung")
     r.add_argument("--stall", type=int, default=300, help="real seconds of silence before a tester counts as hung")

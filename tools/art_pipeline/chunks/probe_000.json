@@ -1,72 +1,78 @@
 {
  "chunk": "probe_000",
- "sha": "2a1b44ab1171",
+ "sha": "5a9e2feadcaf",
  "items": [
   {
    "id": "wooden_club",
    "name": "Wooden Club",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a club: one thick length of hardwood, wider and heavier at the striking end, bark stripped, a worn grip, nothing else, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a club: one thick length of hardwood, wider and heavier at the striking end, bark stripped, a worn grip, nothing else, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
+   "mesh": true,
    "seed": 1438138884,
-   "sha": "3eaed7ecf8e4"
+   "sha": "593c985f1a7e"
   },
   {
    "id": "primitive_sword",
    "name": "Primitive Sword",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a flat paddle of hardwood with flint chips set along both edges and a plain wrapped grip, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a long sharp rock blade tied to a wooden stick handle with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
+   "mesh": true,
    "seed": 3262129501,
-   "sha": "6ef397bd337e"
+   "sha": "8bd9b809edf8"
   },
   {
    "id": "hunter_sword",
    "name": "Hunter Sword",
    "kind": "weapon",
    "tier": "hunter",
-   "prompt": "a long sword-shaped blade of sharpened bone with a hide-wrapped grip, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a long sword-shaped blade of sharpened bone with a hide-wrapped grip, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4200,
    "tex": 768,
+   "mesh": true,
    "seed": 1967273807,
-   "sha": "2e56bb5bbcb1"
+   "sha": "b2872aea8e4f"
   },
   {
    "id": "iron_sword",
    "name": "Iron Sword",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "one-handed straight sword, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: one-handed straight sword, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 2915531799,
-   "sha": "325a08251530"
+   "sha": "95a698cffe07"
   },
   {
    "id": "elemental_sword",
    "name": "Elemental Sword",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "one-handed straight sword, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: one-handed straight sword, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
+   "mesh": true,
    "seed": 1803408820,
-   "sha": "22fb1e5a897c"
+   "sha": "2f78f3d2d17c"
   },
   {
    "id": "aether_blade",
    "name": "Aether Blade",
    "kind": "weapon",
    "tier": "aethersteel",
-   "prompt": "one-handed straight sword, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: one-handed straight sword, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": true,
    "seed": 1279222563,
-   "sha": "fde3ad4794ad"
+   "sha": "c6af815201da"
   }
  ]
 }

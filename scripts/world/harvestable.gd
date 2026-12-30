@@ -7,6 +7,10 @@ var kind := ""
 var yields: Dictionary = {}
 var hp := 100.0
 var streamer: Node
+const Mining := preload("res://scripts/world/mining.gd")
+var full := 100.0                  # hp of the whole node
+var mined := false                 # a vein: `yields` is all there is in it, dealt out as it breaks
+var _owed := {}
 var visual_refs: Array = []   # [[MultiMesh, instance index], ...]
 var visuals_hidden := false
 
@@ -16,12 +20,20 @@ func setup(id: String, k: String, y: Dictionary, h: float, s: Node) -> void:
 	kind = k
 	yields = y
 	hp = h
+	full = maxf(h, 1.0)
+	mined = Mining.is_vein(k)
 	streamer = s
 	add_to_group("harvestable")
 
 
-## Returns the items granted for one hit.
-func harvest(damage: float, tool_id: String, extra_mult: float = 1.0) -> Dictionary:
+## Returns the items granted for one hit. `can`: how hard a rock it breaks, for
+## magic and beasts (-1: as hard as the tool does).
+func harvest(damage: float, tool_id: String, extra_mult: float = 1.0, can := -1) -> Dictionary:
+	if mined:
+		can = Mining.power(tool_id) if can < 0 else can
+		if can < Mining.hard(kind):
+			Mining.refuse(kind, global_position + Vector3.UP)
+			return {}
 	var tool: Dictionary = GameData.items.get(tool_id, {})
 	var mults: Dictionary = tool.get("harvest", {})
 	var bonus := GameState.walker_bonus("harvest")
@@ -29,6 +41,12 @@ func harvest(damage: float, tool_id: String, extra_mult: float = 1.0) -> Diction
 	for item in yields:
 		var m := float(mults.get(item, 1.0)) * bonus * GameState.companion_bonus("harvest_" + item) * extra_mult
 		var n := int(round(float(yields[item]) * m * randf_range(0.7, 1.3)))
+		if mined:
+			if not mults.has(item) and Mining.hard(kind) > 0:
+				m *= 1.0 + 0.15 * (can - Mining.hard(kind))
+			var due := float(_owed.get(item, randf() * 0.6)) + float(yields[item]) * m * minf(damage, hp) / full
+			n = int(due)
+			_owed[item] = due - n
 		if n > 0:
 			got[item] = n
 			GameState.add_item(item, n, true)
@@ -37,15 +55,20 @@ func harvest(damage: float, tool_id: String, extra_mult: float = 1.0) -> Diction
 	FX.play("hit", global_position + Vector3.UP, 0.6)
 	_feedback()
 	if hp <= 0.0:
-		if streamer:
-			streamer.harvested[scatter_id] = Time.get_unix_time_from_system()
-		visuals_hidden = true
-		for ref in visual_refs:
-			var mm: MultiMesh = ref[0]
-			if is_instance_valid(mm):
-				mm.set_instance_transform(ref[1], Transform3D(Basis().scaled(Vector3.ZERO), Vector3.ZERO))
-		queue_free()
+		wither()
 	return got
+
+
+## Used up (or eaten): gone until it grows back.
+func wither() -> void:
+	if streamer:
+		streamer.harvested[scatter_id] = Time.get_unix_time_from_system()
+	visuals_hidden = true
+	for ref in visual_refs:
+		var mm: MultiMesh = ref[0]
+		if is_instance_valid(mm):
+			mm.set_instance_transform(ref[1], Transform3D(Basis().scaled(Vector3.ZERO), Vector3.ZERO))
+	queue_free()
 
 
 var shakes := 0                     # tests

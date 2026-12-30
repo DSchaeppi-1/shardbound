@@ -39,8 +39,9 @@ var smoke := false
 
 func _ready() -> void:
 	InputSetup.register()
-	smoke = "--smoke" in OS.get_cmdline_user_args() or "--gear" in OS.get_cmdline_user_args()   # --gear: only tests/gear_magic_test.gd
+	smoke = "--smoke" in OS.get_cmdline_user_args() or "--gear" in OS.get_cmdline_user_args() or "--audit" in OS.get_cmdline_user_args()   # --gear: only tests/gear_magic_test.gd
 	_build_environment()
+	preload("res://scripts/fx/vfx.gd").warm(self)      # compile spell shaders now, not on the first cast
 	streamer = preload("res://scripts/world/terrain_streamer.gd").new()
 	streamer.name = "Terrain"
 	add_child(streamer)
@@ -238,6 +239,7 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	player.global_position = start
 	if not smoke:
 		hud.show_loading(start)
+		get_tree().create_timer(15.0).timeout.connect(hud.chart_world)      # when the first chunks stand
 	streamer.target = player
 	spawner.target = player
 	keeper.player = player
@@ -307,6 +309,12 @@ func _restore_world(save: Dictionary) -> void:
 var day_count := 0                 # whole days passed (moon phase)
 
 
+## How fast the clock runs now against the usual 48 minutes a day: day and
+## night have a slider each (settings, world rules). Night as creatures know it.
+func clock_rate() -> float:
+	return 1.0 / maxf(Settings.rule("night_length" if time_of_day < 0.2 or time_of_day > 0.8 else "day_length"), 0.05)
+
+
 ## 0 new .. 0.5 full .. 1, an 8-day cycle that starts at full moon.
 func moon_phase() -> float:
 	return fposmod(0.5 + (float(day_count) + time_of_day) / 8.0, 1.0)
@@ -314,7 +322,7 @@ func moon_phase() -> float:
 
 func _process(dt: float) -> void:
 	var tod_prev := time_of_day
-	time_of_day = fposmod(time_of_day + dt * Creature.time_rate / DAY_LENGTH, 1.0)
+	time_of_day = fposmod(time_of_day + dt * Creature.time_rate * clock_rate() / DAY_LENGTH, 1.0)
 	if time_of_day < tod_prev:
 		day_count += 1
 	if title_cam:

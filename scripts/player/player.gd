@@ -142,23 +142,32 @@ func _show_gear() -> void:
 ## An enchanted weapon shines in the color of the spell on it.
 func _edge_glow() -> void:
 	shine(body, str(GameState.enchants.get("weapon", {}).get("id", "")))
+	ward_shine(body, str(GameState.enchants.get("armor", {}).get("id", "")))
 
 
 ## The spell's color over whatever a body holds ("" = none); co-op partners too.
 static func shine(on: Node3D, id: String) -> void:
-	var over: StandardMaterial3D = null
-	if id != "":
-		over = StandardMaterial3D.new()
-		over.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		over.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		over.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		over.albedo_color = Color(Color.html(str(GameData.magic_schools[GameData.spells[id]["school"]]["color"])), 0.55)
-		over.grow = true
-		over.grow_amount = 0.012
+	const VFX := preload("res://scripts/fx/vfx.gd")
+	var school := str(GameData.spells.get(id, {}).get("school", "")) if id != "" else ""
+	var over: Material = VFX.enchant_material(school, 0.012, 5.0, true) if school != "" else null
 	if on and on.get("grip"):
-		for m in on.grip.find_children("*", "MeshInstance3D", true, false):
+		var grip: Node3D = on.grip
+		for m in grip.find_children("*", "MeshInstance3D", true, false):
 			if not m.is_queued_for_deletion():
 				(m as MeshInstance3D).material_overlay = over
+		for old in grip.find_children("EnchantMotes*", "", true, false):
+			old.free()
+		if school != "" and grip.get_child_count() > 0:
+			VFX.enchant_motes(grip, school)
+
+
+## A warding enchantment on the body (Ironbark): the walker's own skin carries it.
+static func ward_shine(on: Node3D, id: String) -> void:
+	const VFX := preload("res://scripts/fx/vfx.gd")
+	var school := str(GameData.spells.get(id, {}).get("school", "")) if id != "" else ""
+	var mesh_node = on.get("mesh_node") if on else null
+	if mesh_node is MeshInstance3D:
+		(mesh_node as MeshInstance3D).material_overlay = VFX.enchant_material(school, 0.02) if school != "" else null
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -300,6 +309,7 @@ func _physics_process(dt: float) -> void:
 	if riding:
 		spring.spring_length = maxf(spring.spring_length, 8.0 + float(riding.def.get("size", 1)) * 2.0)
 	_attack_cd = maxf(0.0, _attack_cd - dt)
+	_tick_blow(dt)
 	_q_cd = maxf(0.0, _q_cd - dt)
 	_f_cd = maxf(0.0, _f_cd - dt)
 	_tick_guild_spells(dt)
@@ -354,6 +364,9 @@ func _physics_process(dt: float) -> void:
 	if lock_target != null and is_instance_valid(lock_target) and _dodge_t <= 0.0:
 		var tl := lock_target.global_position - global_position
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(tl.x, tl.z), dt * 12.0)   # strafe, facing it
+	elif body and body.attack_t > 0.0 and _dodge_t <= 0.0:      # a blow goes where you look
+		var to := _forward()
+		model.rotation.y = lerp_angle(model.rotation.y, atan2(to.x, to.z), minf(1.0, dt * 20.0))
 	elif dir != Vector3.ZERO and _dodge_t <= 0.0:
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), dt * 12.0)
 	var fall_speed := -velocity.y
@@ -519,7 +532,7 @@ func _fluid_check(dt: float) -> void:
 		if not f.is_empty() and global_position.y < float(f["level"]) + 0.3:
 			in_fluid = str(f["kind"])
 			if in_fluid == "lava":
-				GameState.health -= float(f.get("dps", 15.0)) * dt   # direct: no per-frame camera shake
+				GameState.health -= float(f.get("dps", 15.0)) * GameState.resist_mult("ember") * dt   # direct: no per-frame camera shake
 				Events.stats_changed.emit()
 				if GameState.health <= 0.0:
 					_respawn()
@@ -530,14 +543,14 @@ func _fluid_check(dt: float) -> void:
 
 func _survival(dt: float) -> void:
 	GameState.mana = minf(GameState.max_mana(), GameState.mana + dt * GameState.mana_regen_at(global_position.x, global_position.z))
-	GameState.food = maxf(0.0, GameState.food - dt * 0.12 * GameState.companion_bonus("food_drain"))
+	GameState.food = maxf(0.0, GameState.food - dt * 0.12 * GameState.companion_bonus("food_drain") * Settings.rule("hunger"))
 	if GameState.food <= 0.0:
 		_starve_tick += dt
 		if _starve_tick > 1.0:
 			_starve_tick = 0.0
 			take_damage(2.0, 0.0, null)
 	elif GameState.health < GameState.max_health and GameState.food > 30.0:
-		GameState.health = minf(GameState.max_health, GameState.health + dt * 0.8 * (1.0 + GameState.set_bonus("health_regen")))
+		GameState.health = minf(GameState.max_health, GameState.health + dt * 0.8 * (1.0 + GameState.set_bonus("health_regen")) * Settings.rule("regen"))
 
 
 func _district_check() -> void:
@@ -746,8 +759,44 @@ func attack() -> void:
 	_attack_cd = 1.0 / GameState.attack_speed()
 	magic.cancel()
 	if body:
-		body.swing()
-		_tell("swing")
+		body.swing(_attack_cd)
+		_tell("swing", _attack_cd, body.moves.swing_no)
+	drop_blow(false)
+	if riding or body == null:             # a mount bites at once; its moves have their own wind-up
+		_land_blow()
+		return
+	blow = {"t": body.until_hit(), "with": GameState.equipped}
+
+
+# ------------------------------------------------------------------ a blow lands when the weapon does
+
+var blow := {}                     # the blow under way: {"t": seconds until it lands, "with": weapon}
+var blows_landed := 0              # tests
+
+
+## What the blow meets is decided when it lands: where you look and who is in
+## reach at that moment, not when the button was pressed.
+func _tick_blow(dt: float) -> void:
+	if blow.is_empty():
+		return
+	if str(blow["with"]) != GameState.equipped or riding:
+		drop_blow()
+		return
+	blow["t"] = float(blow["t"]) - dt
+	if float(blow["t"]) <= 0.0:
+		blow = {}
+		_land_blow()
+
+
+## A roll, a spell, another weapon or a fall breaks the blow off.
+func drop_blow(stop := true) -> void:
+	if not blow.is_empty() and stop and body:
+		body.stop_swing()
+	blow = {}
+
+
+func _land_blow() -> void:
+	blows_landed += 1
 	var tool: Dictionary = GameData.items.get(GameState.equipped, {})
 	var dmg := GameState.weapon_damage()
 	var torp := float(tool.get("torpor", 8 if GameState.equipped == "" else 0)) * GameState.worth(GameState.equipped) * GameState.mod(GameState.equipped, "torpor")
@@ -772,12 +821,14 @@ func attack() -> void:
 	fwd.y = 0
 	fwd = fwd.normalized()
 	for group in ["creature", "harvestable"]:
+		if best != null:
+			break                      # a bush never takes the blow meant for a foe
 		for n in get_tree().get_nodes_in_group(group):
 			var node := n as Node3D
 			if node == riding or node == self:
 				continue
-			if riding and node is Creature and node.tamed:
-				continue   # a mount doesn't maul the rest of the pack
+			if node is Creature and (node.tamed or node.state == Creature.State.DEAD):
+				continue   # a tame in the way doesn't take the blow meant for the foe behind it
 			var to := node.global_position - origin
 			to.y = 0
 			var d := to.length() - (float(node.def.get("size", 1.0)) * 0.6 if node is Creature else 0.4)
@@ -800,8 +851,9 @@ func attack() -> void:
 		_hit_creature(best, dmg, torp)
 		_struck(best, dmg)
 	elif best and best.has_method("harvest"):
-		GameState.wear_down(GameState.equipped, 0.003)
+		var hp0: float = best.hp
 		show_haul(best.harvest(dmg, GameState.equipped, GameState.worth(GameState.equipped) * GameState.mod(GameState.equipped, "harvest")), best.global_position)
+		GameState.wear_down(GameState.equipped, 0.003 if best.hp < hp0 else 0.008)      # blunting it on what is too hard
 
 
 ## What was gathered: a line of text, and the things flying to the pack.
@@ -845,6 +897,7 @@ func _dig() -> void:
 func _hit_creature(c: Creature, dmg: float, torp: float) -> void:
 	if c.tamed:
 		return
+	dmg *= Settings.rule("damage")
 	if buff_t > 0.0:
 		dmg *= buff_mult
 	combat_target = c
@@ -893,6 +946,20 @@ func interact_target() -> Node3D:
 	return best
 
 
+## The ripe plant within reach, unless something better is: people, a sleeping
+## beast, a tame that is nearer.
+func plant_target(best: Node3D) -> RefCounted:
+	if best != null and not (best is Creature and (best as Creature).tamed and not (best as Creature).wants_care):
+		return null
+	var main := get_tree().current_scene
+	if main == null or main.get("streamer") == null or in_undercroft:
+		return null
+	var here: Array = main.streamer.forage.near(global_position, main.streamer.forage.REACH)
+	if here.is_empty() or (best != null and best.global_position.distance_to(global_position) < here[0].pos.distance_to(global_position) + 1.0):
+		return null
+	return here[0]
+
+
 ## Prompt text for the current interact target ("" = no prompt).
 func interact_prompt() -> String:
 	if builder.active:
@@ -900,6 +967,9 @@ func interact_prompt() -> String:
 	if riding:
 		return "Dismount"
 	var best := interact_target()
+	var plant := plant_target(best)
+	if plant != null:
+		return "Pick %s" % get_tree().current_scene.streamer.forage.name_of(plant)
 	if best == null:
 		return ""
 	if best is Creature:
@@ -924,6 +994,10 @@ func interact() -> void:
 		dismount()
 		return
 	var best := interact_target()
+	var plant := plant_target(best)
+	if plant != null:
+		show_haul(get_tree().current_scene.streamer.forage.pick(plant), plant.pos)
+		return
 	if best == null:
 		return
 	if best is Creature:
@@ -977,6 +1051,7 @@ func dodge() -> bool:
 	var dir := (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y)).normalized()
 	if dir == Vector3.ZERO:
 		dir = Vector3(sin(model.rotation.y), 0, cos(model.rotation.y))
+	drop_blow()
 	_dodge_dir = dir
 	model.rotation.y = atan2(dir.x, dir.z)
 	_dodge_t = 0.42
@@ -1136,6 +1211,12 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 		dodged += 1
 		return    # rolled clear
 	amount *= GameState.armor_mult()
+	if attacker is Creature:
+		var el: String = (attacker as Creature).hit_element
+		if el == "" and (attacker as Creature).is_boss():
+			el = GameData.element_at((attacker as Creature).global_position.x, (attacker as Creature).global_position.z)
+		if el != "":
+			amount *= GameState.resist_mult(el)
 	if attacker is Creature and (attacker as Creature).is_boss():
 		amount *= 1.0 + GameState.set_bonus("boss_damage_taken")
 	var guard := GameState.block()
@@ -1207,6 +1288,7 @@ func cooldowns() -> Vector2:
 func _respawn() -> void:
 	if magic.refuse_death():
 		return
+	drop_blow()
 	Events.say("You fell... the Plaza waystone pulls you back.")
 	GameState.health = GameState.max_health * 0.5
 	GameState.food = maxf(GameState.food, 40.0)
@@ -1348,7 +1430,7 @@ func _tick_m23(dt: float) -> void:
 	var total := 0.0
 	for i in range(dots.size() - 1, -1, -1):
 		var dd: Dictionary = dots[i]
-		total += float(dd["dps"]) * minf(dt, float(dd["t"]))
+		total += float(dd["dps"]) * minf(dt, float(dd["t"])) * GameState.resist_mult({"burn": "ember", "poison": "gloom"}.get(str(dd["kind"]), "none"))
 		dd["t"] = float(dd["t"]) - dt
 		if float(dd["t"]) <= 0.0:
 			dots.remove_at(i)
@@ -1409,7 +1491,7 @@ func fast_travel(id: String) -> bool:
 
 
 ## Co-op partners see the blow or the cast.
-func _tell(what: String) -> void:
+func _tell(what: String, within := 0.0, which := -1) -> void:
 	var co := get_tree().get_first_node_in_group("coop")
 	if co:
-		co.send_act(what)
+		co.send_act(what, within, which)

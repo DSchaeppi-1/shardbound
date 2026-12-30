@@ -36,7 +36,13 @@ static func make_of(id: String) -> String:
 		"aether_blade": "aethersteel", "walking_staff": "primitive", "storm_staff": "elemental", "wooden_shield": "primitive"}.get(id, "iron")
 
 
-## The model of an item, ready to hang on a hand ("" kinds give null).
+## Is there a finished model for this item? (else it is built here in code)
+static func has_model(id: String) -> bool:
+	return ResourceLoader.exists(GLB % id.get_slice("#", 0))
+
+
+## The model of an item as it was made ("" kinds give null); weapon_moves.gd
+## mount() lays it in a fist.
 static func node(id: String) -> Node3D:
 	id = id.get_slice("#", 0)
 	var path := GLB % id
@@ -50,8 +56,6 @@ static func node(id: String) -> Node3D:
 		return null
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh(kind, make_of(id))
-	if kind in ["bow", "longbow"]:           # limbs up and down in a hanging hand
-		mi.basis = Basis(Vector3(1, 0, 0), PI * 0.5)
 	return mi
 
 

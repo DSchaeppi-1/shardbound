@@ -662,12 +662,204 @@ func _follow() -> void:
 		var n: Node3D = get(k)
 		var bt := skel.global_transform * skel.get_bone_global_pose(bi)
 		if k == "grip":
-			# Tool along the fist: the hand bone's frame, turned so the handle
-			# points forward-up out of the closed hand.
-			var hb := bt.basis.orthonormalized()
-			n.global_transform = Transform3D(Basis(hb.x, hb.z, -hb.y).orthonormalized(), bt.origin)
+			# In the fist: out of the thumb side, edge along the knuckles.
+			if _b.is_empty():
+				_learn_bones()
+			var side := "Left" if moves.main_left() else "Right"
+			if side == "Left":
+				bt = skel.global_transform * _at("LeftHand")
+			var palm: Transform3D = _palm[side]
+			n.global_transform = Transform3D(bt.basis.orthonormalized() * palm.basis, bt.origin + bt.basis * palm.origin)
 		else:
 			n.global_transform = Transform3D(mb.scaled(Vector3.ONE * float(_anchor_scale[k])), bt.origin + mb * _anchor_off[k])
+
+
+# ------------------------------------------------------------------ the arms that hold a weapon
+
+const SPINE := ["Spine", "Chest", "UpperChest"]
+var _b := {}                       # bone name -> index
+var _rest := {}                    # bone index -> global rest basis
+var _unbend := {}                  # limb bone -> undoes the direction it has at rest
+var _palm := {}                    # side -> the fist in the hand bone's frame (Transform3D)
+
+
+func _hands() -> Moves:
+	return Moves.new()
+
+
+## The weapon layer runs right after the clip has been put on the bones, and
+## only for somebody who has something in hand.
+func _armed() -> void:
+	if anim == null or skel == null:
+		return
+	if held_id != "" and not anim.mixer_applied.is_connected(_pose_arms):
+		if _b.is_empty():
+			_learn_bones()
+		anim.mixer_applied.connect(_pose_arms)
+	elif held_id == "" and anim.mixer_applied.is_connected(_pose_arms):
+		anim.mixer_applied.disconnect(_pose_arms)
+		_undo()
+		moves.weight = 0.0
+
+
+## The model was made standing with its arms out, palms down, facing +Z: that
+## tells how a fist lies in a hand bone, whatever way the bone's own axes go.
+func _learn_bones() -> void:
+	for n: String in SPINE + ["HipsCtrl", "Neck", "LeftArm", "LeftForeArm", "LeftHand", "RightArm", "RightForeArm", "RightHand", "LeftUpLeg", "LeftLeg", "LeftFoot", "RightUpLeg", "RightLeg", "RightFoot"]:
+		var i := skel.find_bone(n)
+		_b[n] = i
+		if i >= 0:
+			_rest[i] = skel.get_bone_global_rest(i).basis.orthonormalized()
+	for side: String in ["Left", "Right"]:
+		for l: Array in [["Arm", "ForeArm", "Hand", Vector3.FORWARD], ["UpLeg", "Leg", "Foot", Vector3.BACK]]:      # joints bulge back / forward
+			for i in 2:
+				var d: Vector3 = (skel.get_bone_global_rest(_b[side + l[i + 1]]).origin - skel.get_bone_global_rest(_b[side + l[i]]).origin).normalized()
+				_unbend[side + l[i]] = _aim(d, l[3]).inverse()
+		var out := Vector3(1.0 if side == "Left" else -1.0, 0, 0)       # along the fingers
+		var fist := Basis(out, Vector3.BACK.cross(out), Vector3.BACK)     # +X knuckles, +Z out of the thumb side
+		var h: Basis = _rest[_b[side + "Hand"]]
+		_palm[side] = Transform3D(h.inverse() * fist, h.inverse() * (out * 0.125 + Vector3.DOWN * 0.05))
+
+
+func _at(n: String) -> Transform3D:
+	return skel.get_bone_global_pose(_b[n])
+
+
+## Turn a bone so that its basis in the skeleton is `want`, k of the way there.
+func _turn_bone(n: String, want: Basis, k: float) -> void:
+	var i: int = _b[n]
+	var up := skel.get_bone_global_pose(skel.get_bone_parent(i)).basis.orthonormalized()
+	var was := skel.get_bone_pose_rotation(i)
+	skel.set_bone_pose_rotation(i, was.slerp((up.inverse() * want).get_rotation_quaternion(), k))
+	_mine[i] = [_mine[i][0] if _mine.has(i) else was, skel.get_bone_pose_rotation(i)]
+
+
+var _mine := {}                    # bone -> [as the clip left it, as we left it]
+var _hips := []                    # the same for the place of the hips
+
+
+## Not every clip moves every bone. One it leaves alone still stands as we
+## turned it a frame ago: put that back before turning it again.
+func _undo() -> void:
+	for i: int in _mine:
+		if skel.get_bone_pose_rotation(i) == _mine[i][1]:
+			skel.set_bone_pose_rotation(i, _mine[i][0])
+	_mine.clear()
+	if not _hips.is_empty() and skel.get_bone_pose_position(_b["HipsCtrl"]) == _hips[1]:
+		skel.set_bone_pose_position(_b["HipsCtrl"], _hips[0])
+	_hips.clear()
+
+
+func _pose_arms() -> void:
+	_undo()
+	var p: Moves.Pose = moves.now
+	var k := smoothstep(0.0, 1.0, moves.weight)
+	if p == null or k <= 0.0 or clip == "death":
+		_follow()
+		return
+	if absf(p.step) > 0.01 and _still > 0.01:
+		_plant_feet(p.step, k * _still)
+	if absf(p.twist) > 0.002 or absf(p.lean) > 0.002:
+		var part := Quaternion(Vector3.UP, p.twist * k / 3.0) * Quaternion(Vector3.RIGHT, p.lean * k / 3.0)
+		for n: String in SPINE:
+			_turn_bone(n, Basis(part) * _at(n).basis.orthonormalized(), 1.0)
+		_turn_bone("Neck", Basis(Quaternion(Vector3.UP, -p.twist * k * 0.75)) * _at("Neck").basis.orthonormalized(), 1.0)      # eyes on the target
+	var main := "Left" if moves.main_left() else "Right"
+	var rest_hand := "Right" if main == "Left" else "Left"
+	var turn := Basis(p.turn)
+	var fist := _reach_arm(main, p.hand, turn, p.elbow, k)
+	var on := p.haft * float(absf(moves.off) > 0.01)
+	if on > 0.03:
+		# the other hand slides along the shaft until it can reach
+		var a := _arm_length(rest_hand)
+		var from := _at(rest_hand + "Arm").origin
+		var bend := Vector3(-p.elbow.x, p.elbow.y, p.elbow.z)
+		var s := moves.off / _scale
+		var along: Vector3 = turn * (Moves.lay(str(moves.hold.get("lies", "fist"))).basis.z)
+		var to := (fist + along * s - from) / a
+		for i in 6:
+			if to.length() < 1.12:
+				break
+			s *= 0.82
+			to = (fist + along * s - from) / a
+		var fore: Vector3 = Moves.reach(to, bend)[1]
+		_reach_arm(rest_hand, to, Basis(Moves.turned(turn.z, fore)), bend, k * on)
+	elif p.other_on > 0.03:
+		var bend2 := Vector3(-p.elbow.x, p.elbow.y, p.elbow.z)
+		var fore2: Vector3 = Moves.reach(p.other, bend2)[1]
+		_reach_arm(rest_hand, p.other, Basis(Moves.turned(Vector3.UP, fore2)), bend2, k * p.other_on)
+	_follow()
+
+
+## Feet apart for a blow, and down into the knees. The feet stay flat.
+func _plant_feet(step: float, k: float) -> void:
+	var leg := skel.get_bone_rest(_b["LeftLeg"]).origin.length() + skel.get_bone_rest(_b["LeftFoot"]).origin.length()
+	var feet := {}
+	for side: String in ["Left", "Right"]:
+		feet[side] = _at(side + "Foot")
+	var hips: int = _b["HipsCtrl"]
+	var sink := leg * (1.0 - sqrt(maxf(0.0, 1.0 - step * step * 0.36))) + absf(step) * leg * 0.06
+	var stood := skel.get_bone_pose_position(hips)
+	skel.set_bone_pose_position(hips, stood + Vector3(0, -sink, absf(step) * leg * 0.16) * k)
+	_hips = [stood, skel.get_bone_pose_position(hips)]
+	for side: String in ["Left", "Right"]:
+		var x: Transform3D = feet[side]
+		var to := x.origin + Vector3(0, 0, step * leg * (0.6 if side == "Left" else -0.42) + absf(step) * leg * 0.1) * k
+		var from := _at(side + "UpLeg").origin
+		var up := skel.get_bone_rest(_b[side + "Leg"]).origin.length()
+		var low := skel.get_bone_rest(_b[side + "Foot"]).origin.length()
+		var out := Vector3(0.25 if side == "Left" else -0.25, 0, 1)
+		var r := Moves.reach((to - from) / (up + low), out, up / (up + low), low / (up + low))
+		_turn_bone(side + "UpLeg", _aim(r[0], out) * _unbend[side + "UpLeg"] * _rest[_b[side + "UpLeg"]], 1.0)
+		_turn_bone(side + "Leg", _aim(r[1], out) * _unbend[side + "Leg"] * _rest[_b[side + "Leg"]], 1.0)
+		_turn_bone(side + "Foot", x.basis.orthonormalized(), 1.0)
+
+
+var _still := 1.0                  # 1 = standing: a blow may move the feet
+
+
+func _arm_length(side: String) -> float:
+	return skel.get_bone_rest(_b[side + "ForeArm"]).origin.length() + skel.get_bone_rest(_b[side + "Hand"]).origin.length()
+
+
+## Bring a fist to `to` (arm lengths from its shoulder) with the thing in it
+## turned as asked; the wrist, forearm and elbow follow. Returns the fist.
+func _reach_arm(side: String, to: Vector3, turn: Basis, elbow: Vector3, k: float) -> Vector3:
+	var up := skel.get_bone_rest(_b[side + "ForeArm"]).origin.length()
+	var fore := skel.get_bone_rest(_b[side + "Hand"]).origin.length()
+	var a := up + fore
+	var from := _at(side + "Arm").origin
+	var palm: Transform3D = _palm[side]
+	var hand := turn * palm.basis.inverse()
+	var wrist := from + to * a - hand * palm.origin
+	var r := Moves.reach((wrist - from) / a, elbow, up / a, fore / a)
+	var upper: Basis = _aim(r[0], elbow) * _unbend[side + "Arm"] * _rest[_b[side + "Arm"]]
+	var lower: Basis = _aim(r[1], elbow) * _unbend[side + "ForeArm"]
+	# half of the wrist's turning is done by the forearm
+	var bent: Quaternion = (hand * (lower * _rest[_b[side + "Hand"]]).inverse()).get_rotation_quaternion()
+	var axis: Vector3 = r[1]
+	var roll := 2.0 * atan2(Vector3(bent.x, bent.y, bent.z).dot(axis), bent.w)
+	lower = Basis(axis, wrapf(roll, -PI, PI) * 0.55) * lower
+	_turn_bone(side + "Arm", upper, k)
+	_turn_bone(side + "ForeArm", lower * _rest[_b[side + "ForeArm"]], k)
+	_turn_bone(side + "Hand", hand, k)
+	var h := _at(side + "Hand")
+	return h.origin + h.basis.orthonormalized() * palm.origin
+
+
+## A frame with X along a limb and Y towards the side its joint bends out to.
+static func _aim(dir: Vector3, side: Vector3) -> Basis:
+	var y := side - dir * side.dot(dir)
+	y = y.normalized() if y.length() > 0.01 else dir.cross(Vector3.RIGHT).normalized()
+	return Basis(dir, y, dir.cross(y))
+
+
+## How far the wrist is bent back from the forearm, radians (tests, the studio).
+func wrist_bend() -> float:
+	var side := "Left" if moves.main_left() else "Right"
+	var fore := (_at(side + "Hand").origin - _at(side + "ForeArm").origin).normalized()
+	var hand := _at(side + "Hand").basis.orthonormalized() * (_palm[side] as Transform3D).basis
+	return fore.angle_to(hand.x)
 
 
 ## Anchors keep following the bones even when nobody calls animate()
@@ -708,8 +900,18 @@ func animate(dt: float, ground_speed: float, on_floor: bool, vertical_speed: flo
 		play("crouch", 1.5, 0.05)
 	elif attack_t > 0.0:
 		pose = "attack"
-		var a := "punch" if held_id == "" else "attack"
-		play(a, anim.get_animation(a).length / ATTACK_TIME if anim.has_animation(a) else 1.0, 0.05)
+		if moves.ready_():                # the arms are the weapon layer's; the legs go on with what they do
+			var l: String = moves.legs()
+			if ground_speed > 6.0:
+				play("run", clampf(ground_speed / RUN_SPEED, 0.7, 1.5))
+			elif ground_speed > 0.4:
+				play("walk", clampf(ground_speed / 3.2, 0.6, 1.6))
+			elif l != "" and anim.has_animation(l):
+				play(l, anim.get_animation(l).length / attack_time, 0.06)
+			else:
+				play("idle")
+		else:
+			play("punch", anim.get_animation("punch").length / attack_time if anim.has_animation("punch") else 1.0, 0.05)
 	elif cast_t > 0.0:
 		pose = "cast"
 		play("shoot", 1.6, 0.08)
@@ -725,4 +927,7 @@ func animate(dt: float, ground_speed: float, on_floor: bool, vertical_speed: flo
 	else:
 		pose = "idle"
 		play("idle")
+	_still = move_toward(_still, 1.0 if on_floor and not riding and ground_speed < 0.4 else 0.0, dt * 8.0)
+	moves.other_busy = str(worn.get("offhand", "")) != ""
+	moves.update(dt, ground_speed, "ride" if riding else ("ground" if on_floor else "air"), global_transform.basis.get_euler().y, roll_t <= 0.0 and clip != "death")
 	_follow()

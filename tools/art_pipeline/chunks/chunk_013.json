@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_013",
- "sha": "67d8b1ca3e25",
+ "sha": "8a0ab4b6c8e0",
  "items": [
   {
    "id": "stormroot_offhand",
    "name": "Storm Orb",
    "kind": "offhand",
    "tier": "elemental",
-   "prompt": "floating orb of storm crystal held in a cage of roots, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: floating orb of storm crystal held in a cage of roots, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 8400,
    "tex": 1024,
+   "mesh": true,
    "seed": 3160787600,
-   "sha": "bd3d7a7fd004"
+   "sha": "fdb36a220725"
   },
   {
    "id": "thornwild_pact_offhand",
    "name": "Pack Totem",
    "kind": "offhand",
    "tier": "iron",
-   "prompt": "carved bone totem wrapped in thorny vines, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: carved bone totem wrapped in thorny vines, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 6300,
    "tex": 1024,
+   "mesh": true,
    "seed": 2269661187,
-   "sha": "f50bbce28e97"
+   "sha": "c2c8cb928193"
   },
   {
    "id": "veilmind_offhand",
    "name": "Seer's Eye",
    "kind": "offhand",
    "tier": "elemental",
-   "prompt": "violet glass orb with a silver eye-shaped frame, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: violet glass orb with a silver eye-shaped frame, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 8400,
    "tex": 1024,
+   "mesh": true,
    "seed": 2146355785,
-   "sha": "8b868f88278e"
+   "sha": "5e8300afbf61"
   },
   {
    "id": "verdant_wardens_offhand",
    "name": "Seedheart Talisman",
    "kind": "offhand",
    "tier": "iron",
-   "prompt": "large seed-shaped talisman of wood and gold leaf, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: large seed-shaped talisman of wood and gold leaf, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 6300,
    "tex": 1024,
+   "mesh": true,
    "seed": 242662297,
-   "sha": "8ca1ba08e3c5"
+   "sha": "c9c973f6d9f9"
   },
   {
    "id": "aethersteel_boots",
    "name": "Aethersteel Boots",
    "kind": "armor",
    "tier": "aethersteel",
-   "prompt": "pair of armored boots, displayed alone, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a pair of empty armored boots, floating, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 12800,
    "tex": 1024,
+   "mesh": false,
    "seed": 4141189480,
-   "sha": "dab3530945f5"
+   "sha": "b66a95fb9bb9"
   },
   {
    "id": "aethersteel_chest",
    "name": "Aethersteel Cuirass",
    "kind": "armor",
    "tier": "aethersteel",
-   "prompt": "chest armor, displayed alone on no body, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: an empty breastplate cuirass, floating, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 12800,
    "tex": 1024,
+   "mesh": false,
    "seed": 2778013870,
-   "sha": "759407e574d2"
+   "sha": "0addb7e2d9c8"
   }
  ]
 }

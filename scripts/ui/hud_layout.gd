@@ -74,6 +74,9 @@ func _place_minimap_and_quests() -> void:
 	refresh_quests()
 
 
+var side_next: Label = null          # the followed side quest's "Next: ..." line
+
+
 ## One card per active quest: title, objective, progress bar (gold when ready).
 func refresh_quests() -> void:
 	if quest_box == null:
@@ -100,6 +103,10 @@ func refresh_quests() -> void:
 				sl.autowrap_mode = TextServer.AUTOWRAP_WORD
 				sl.custom_minimum_size = Vector2(268, 0)
 				sv.add_child(sl)
+		side_next = hud._label(sq.next_hint(sid), 12, sq.BLUE.lightened(0.3))    # who / where next, and how far (kept fresh in _process)
+		side_next.autowrap_mode = TextServer.AUTOWRAP_WORD
+		side_next.custom_minimum_size = Vector2(268, 0)
+		sv.add_child(side_next)
 		quest_box.add_child(sc)
 	for key in GameState.active_quests:
 		if n >= 4:
@@ -120,8 +127,16 @@ func refresh_quests() -> void:
 		top.add_child(t)
 		top.add_child(hud._label("%d / %d" % [GameState.quest_progress(key), int(q.get("count", 1))], 13, Color(1, 0.85, 0.4) if ready else Color(0.85, 0.85, 0.8)))
 		col.add_child(top)
-		var sub: Label = hud._label("Ready to turn in" if ready else "%s %s" % [str(q.get("kind", "")).capitalize(), GameData.item_name(str(q.get("target", "")))], 11, Color(0.75, 0.75, 0.72))
+		var sub: Label = hud._label(_turn_in(key) if ready else hud.Sources.goal(q), 11, Color(1, 0.85, 0.4) if ready else Color(0.75, 0.75, 0.72))
+		sub.autowrap_mode = TextServer.AUTOWRAP_WORD
+		sub.custom_minimum_size = Vector2(268, 0)
 		col.add_child(sub)
+		if not ready and str(q.get("guild", "")) == "*":          # the first hour: how, on the card itself
+			var how: Label = hud._label(hud.Sources.hint(q), 10, Color(0.62, 0.68, 0.72))
+			how.autowrap_mode = TextServer.AUTOWRAP_WORD
+			how.custom_minimum_size = Vector2(268, 0)
+			if how.text != "":
+				col.add_child(how)
 		var pb: ProgressBar = hud._bar(UITheme.ACCENT if ready else Color(0.85, 0.6, 0.25))
 		pb.custom_minimum_size = Vector2(270, 5)
 		pb.max_value = maxf(1.0, float(q.get("count", 1)))
@@ -129,7 +144,32 @@ func refresh_quests() -> void:
 		col.add_child(pb)
 		quest_box.add_child(card)
 	if n == 0:
-		quest_box.add_child(hud._label("Find a guild quest giver (yellow !)", 13, Color(0.85, 0.85, 0.8)))
+		giver_hint = hud._label(nearest_giver(), 13, Color(0.85, 0.85, 0.8))
+		giver_hint.autowrap_mode = TextServer.AUTOWRAP_WORD
+		giver_hint.custom_minimum_size = Vector2(268, 0)
+		quest_box.add_child(giver_hint)
+
+
+var giver_hint: Label = null
+
+
+## With no quest: who to go to, how far and which way (kept fresh in _process).
+func nearest_giver() -> String:
+	var p := get_tree().get_first_node_in_group("player") as Node3D
+	var best: Node3D = null
+	# The envoys, and their boards by the Plaza road (work is taken there while they are away).
+	for n in get_tree().get_nodes_in_group("guild_npc") + get_tree().get_nodes_in_group("envoy_post"):
+		if n.get("marker") and n.marker.text == "!" and n.marker.visible and p:
+			if best == null or (n as Node3D).global_position.distance_to(p.global_position) < best.global_position.distance_to(p.global_position):
+				best = n
+	if best == null or p == null:
+		return "Find a guild quest giver (yellow !)"
+	var d := Vector2(best.global_position.x - p.global_position.x, best.global_position.z - p.global_position.z).length()
+	var g: Dictionary = best.guild if best.get("guild") is Dictionary else best.envoy.guild
+	var who := ("%s of the %s" if not best.is_in_group("envoy_post") else "The board of %s, %s,") % [g["npc"], g["name"]]
+	if d < 6.0:
+		return "%s has work for you: press E" % who
+	return "%s has work for you (yellow !): %d m %s" % [who, int(d), preload("res://scripts/npc/side_quests.gd").heading_word(p.global_position, best.global_position)]
 
 
 # ------------------------------------------------------------------ vitals
@@ -400,8 +440,22 @@ func _process(dt: float) -> void:
 		return
 	_t = 0.2
 	_refresh_hotbar(p)
+	if is_instance_valid(giver_hint):
+		giver_hint.text = nearest_giver()
+	if is_instance_valid(side_next):
+		var sq: Node = get_tree().get_first_node_in_group("side_quests")
+		if sq:
+			side_next.text = sq.next_hint(str(GameState.side_track))
 
 
 func _hidden_by_intro() -> bool:
 	var main := get_tree().current_scene
 	return main != null and main.get("intro") != null and main.intro.active
+
+
+## "Done: go and see Seren of the Azure Concord."
+static func _turn_in(key: String) -> String:
+	for g: Dictionary in GameData.guilds:
+		if g["id"] == GameState.quest_turn_in_guild(key):
+			return "Done: go and see %s of the %s" % [g["npc"], g["name"]]
+	return "Ready to turn in"

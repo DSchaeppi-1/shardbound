@@ -125,23 +125,39 @@ func _process(dt: float) -> void:
 		(foods[i]["panel"] as Panel).visible = id != ""
 		if id != "":
 			_paint(foods[i], Icons.icon(id), Color.WHITE, ["X", ",", ".", "/"][i], str(GameState.count(id)), false, GameState.count(id) < 1)
-	for c in lasting.get_children():
-		c.queue_free()
-	var shown: Array = []
+	var shown: Array = []                              # [key, icon, color, seconds left (-1 = no clock)]
+	for c: String in GameState.meals:                 # what you ate
+		shown.append(["meal " + str(GameState.meals[c]["id"]), Icons.icon(GameState.meals[c]["id"]), Color.WHITE, GameState.meal_left(c)])
 	for k: String in GameState.enchants:
-		shown.append([str(GameState.enchants[k]["id"]), float(GameState.enchants[k]["t"])])
+		shown.append([str(GameState.enchants[k]["id"]), null, Color.WHITE, float(GameState.enchants[k]["t"])])
 	for v: Array in [["slow_time", m.slow_time_t], ["veil", m.veil_t], ["featherfall", m.feather_t], ["rejuvenate", m.regen_t], ["fly", 1.0 if m.flying else 0.0], ["quicken", float(GameState.buffs.get("haste", {}).get("t", 0.0))]]:
 		if float(v[1]) > 0.0:
-			shown.append(v)
-	for v: Array in shown:
-		var pic := TextureRect.new()
-		pic.texture = Icons.glyph(v[0])
-		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pic.custom_minimum_size = Vector2(20, 20)
-		pic.self_modulate = Craft.color(v[0])
-		lasting.add_child(pic)
-		if v[0] != "fly":
-			lasting.add_child(hud._label("%d:%02d" % [int(v[1]) / 60, int(v[1]) % 60], 12, Craft.color(v[0]).lightened(0.35)))
+			shown.append([v[0], null, Color.WHITE, -1.0 if v[0] == "fly" else float(v[1])])
+	_show_lasting(shown)
+
+
+var _lasting_now: Array = []       # keys of what the row shows; the nodes stay while it is the same
+
+
+func _show_lasting(shown: Array) -> void:
+	var keys: Array = shown.map(func(e: Array) -> String: return e[0])
+	if keys != _lasting_now:
+		_lasting_now = keys
+		for c in lasting.get_children():
+			lasting.remove_child(c)
+			c.queue_free()
+		for e: Array in shown:
+			var meal: bool = e[1] != null
+			var pic := TextureRect.new()
+			pic.texture = e[1] if meal else Icons.glyph(e[0])
+			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			pic.custom_minimum_size = Vector2.ONE * (22.0 if meal else 20.0)
+			pic.self_modulate = Color.WHITE if meal else Craft.color(e[0])
+			lasting.add_child(pic)
+			lasting.add_child(hud._label("", 12, Color(0.8, 0.95, 0.7) if meal else Craft.color(e[0]).lightened(0.35)))
+	for i in shown.size():
+		var left := float(shown[i][3])
+		(lasting.get_child(i * 2 + 1) as Label).text = "" if left < 0.0 else "%d:%02d" % [int(left) / 60, int(left) % 60]
 
 
 # ------------------------------------------------------------------ the wheel

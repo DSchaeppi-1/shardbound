@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_006",
- "sha": "92dbe7c6e2cb",
+ "sha": "8bc730a31891",
  "items": [
   {
    "id": "iron_spear",
    "name": "Iron Spear",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "long hunting spear, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: long hunting spear, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 925806097,
-   "sha": "0842622ffb7e"
+   "sha": "8a3c130ffd69"
   },
   {
    "id": "iron_staff",
    "name": "Iron Rift Staff",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "spellcaster staff topped with a focus crystal, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: spellcaster staff topped with a focus crystal, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 3795548119,
-   "sha": "6cac6a7e71ec"
+   "sha": "493abace62d8"
   },
   {
    "id": "iron_sword",
    "name": "Iron Sword",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "one-handed straight sword, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: one-handed straight sword, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
+   "mesh": true,
    "seed": 2915531799,
-   "sha": "325a08251530"
+   "sha": "95a698cffe07"
   },
   {
    "id": "primitive_axe",
    "name": "Primitive War Axe",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a rough stone axe head tied into a split wooden handle with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a rough stone axe head tied into a split wooden handle with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
+   "mesh": true,
    "seed": 1004166154,
-   "sha": "232b362160b8"
+   "sha": "033be3da5ad7"
   },
   {
    "id": "primitive_bow",
    "name": "Primitive Bow",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a simple bent stave of wood with a plain cord string, no arrow, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a simple bent stave of wood with a plain cord string, no arrow, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
+   "mesh": true,
    "seed": 110663293,
-   "sha": "05465cd210a9"
+   "sha": "040b5604e61a"
   },
   {
    "id": "primitive_crossbow",
    "name": "Primitive Crossbow",
    "kind": "weapon",
    "tier": "primitive",
-   "prompt": "a crude crossbow: a wooden stock with a short bent stick bow tied across it, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a crude crossbow: a wooden stock with a short bent stick bow tied across it, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 3000,
    "tex": 512,
+   "mesh": true,
    "seed": 335020132,
-   "sha": "e0d00ef56a80"
+   "sha": "a821dd475114"
   }
  ]
 }

@@ -237,7 +237,7 @@ func _tick_incursion(dt: float, g: Dictionary) -> void:
 		return
 	if g.is_empty():
 		return
-	_incursion_t -= dt
+	_incursion_t -= dt * Settings.rule("raids")
 	if _incursion_t <= 0.0:
 		start_incursion()
 

@@ -9,7 +9,7 @@
 {"out": "cooked_meat", "count": 1, "needs": {"raw_meat": 1, "wood": 1}, "level": 1, "station": "campfire", "points": 0, "branch": "craft"},
 {"out": "mana_draught", "count": 1, "needs": {"aether_shard": 1, "berries": 3}, "level": 3, "station": "campfire", "points": 5, "branch": "craft"},
 {"out": "kibble", "count": 1, "needs": {"cooked_meat": 1, "berries": 5, "fiber": 5}, "level": 12, "station": "kibble_mill", "points": 10, "branch": "craft"},
-{"out": "aethersteel", "count": 1, "needs": {"metal_ingot": 2, "aether_shard": 3}, "level": 25, "station": "forge", "bosses": 1, "points": 13, "branch": "craft"},
+{"out": "aethersteel", "count": 1, "needs": {"metal_ingot": 2, "aether_shard": 3, "moonsilver": 1}, "level": 25, "station": "forge", "bosses": 1, "points": 13, "branch": "craft"},
 {"out": "aether_blade", "count": 1, "needs": {"aethersteel": 10, "storm_crystal": 2, "hide": 10}, "level": 28, "station": "forge", "points": 20, "branch": "arms"},
 {"out": "saddle_sporeback", "count": 1, "needs": {"hide": 16, "fiber": 17, "wood": 6}, "level": 6, "points": 6, "branch": "saddles"},
 {"out": "saddle_ridgeback_saurid", "count": 1, "needs": {"hide": 17, "fiber": 18, "wood": 7}, "level": 8, "points": 7, "branch": "saddles"},

@@ -27,9 +27,9 @@ func _process(dt: float) -> void:
 		return
 	_tick -= dt
 	if _tick <= 0.0:
-		decay_tick(TICK - _tick)
+		decay_tick((TICK - _tick) * Settings.rule("decay"))
 		_tick = TICK
-	_raid_timer -= dt
+	_raid_timer -= dt * Settings.rule("raids")
 	if _raid_timer <= 0.0:
 		_raid_timer = _cfg("interval", 900.0)
 		start_raid()

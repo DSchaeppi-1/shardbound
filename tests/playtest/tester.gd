@@ -892,11 +892,22 @@ func fight(c, done: Callable, max_secs: float) -> bool:   # c may be freed mid-f
 
 # ------------------------------------------------------------------ gathering and hunting
 
+const Mining := preload("res://scripts/world/mining.gd")
+
+
+## The label over a vein says which pick it takes.
+func _too_hard(n: Node3D) -> bool:
+	var best := 0
+	for id: String in player().tools_owned():
+		best = maxi(best, Mining.power(id))
+	return Mining.hard(str(n.kind)) > best
+
+
 func nearest_harvestable(item: String, skip: Dictionary) -> Node3D:
 	var best: Node3D = null
 	var best_d := 120.0
 	for n in get_tree().get_nodes_in_group("harvestable"):
-		if not n.yields.has(item) or skip.has(n.get_instance_id()):
+		if not n.yields.has(item) or skip.has(n.get_instance_id()) or _too_hard(n):
 			continue
 		var d: float = n.global_position.distance_to(player().global_position)
 		if d < best_d:

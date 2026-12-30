@@ -21,6 +21,13 @@ func run(smoke: Node) -> void:
 	_gear()
 	_smithing()
 	_trade()
+	await _holding()
+	await _landing()
+	await _kitchen()
+	await _mining()
+	await _earned()
+	await _audit()
+	await _world_rules()
 	_engrams()
 	await _magic()
 	await _menu()
@@ -325,6 +332,790 @@ func _keeper() -> void:
 	hud.toggle_panel("settings")
 	t.check(hud.panel_body.find_child("GraphicsSteps", true, false) != null and hud.panel_body.find_child("RateTest", true, false) != null, "graphics settings and the frame rate test are in the settings")
 	hud.close_panel()
+
+
+## How weapons are held and swung: data/weapon_moves.json, weapon_moves.gd.
+func _holding() -> void:
+	var Moves := preload("res://scripts/player/weapon_moves.gd")
+	var Armory := preload("res://scripts/items/armory.gd")
+	var cfg: Dictionary = Moves.cfg()
+	var lost: Array = []
+	for id: String in GameData.items:
+		if GameData.items[id].get("type", "") == "tool":
+			var fam_ := str(Moves.hold_of(id).get("moves", ""))
+			if not cfg["families"].has(fam_) or not cfg["kinds"].has(str(GameData.items[id].get("class", ""))):
+				lost.append(id)
+	for f: String in cfg["families"]:
+		for w: String in cfg["families"][f]["swings"]:
+			if not cfg["swings"].has(w):
+				lost.append(f + " " + w)
+	t.check(lost.is_empty() and cfg["families"].size() >= 14, "every weapon has a family of movements (%d families, %d swings) %s" % [cfg["families"].size(), cfg["swings"].size(), lost])
+	var b: Node3D = SB.new()
+	b.look = {"model": "character-medium", "skin": "#e0a47c", "hair": "#4a2218"}
+	t.main.add_child(b)
+	b.build(Color.WHITE)
+	b.set_process(false)
+	b.anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL      # frames by hand
+	var go := func(speed: float, n: int) -> void:
+		for i in n:
+			b.animate(1.0 / 60.0, speed, true)
+			b.anim.advance(1.0 / 60.0)
+	var up := func() -> float:             # how steeply the weapon stands, degrees; negative when it points backwards
+		var d: Vector3 = b.tip_at() - b.grip.global_position
+		return rad_to_deg(asin(clampf(d.normalized().y, -1.0, 1.0))) * (1.0 if d.z > 0.0 else -1.0)
+	var wrong: Array = []
+	var loose_: Array = []
+	var bent: Array = []
+	var small: Array = []
+	var worst := 0.0
+	var jumps: Array = []
+	var seen := {}
+	for id: String in ["iron_sword", "iron_dagger", "gilded_accord_weapon", "cinderhorde_weapon", "war_axe", "iron_mace", "iron_pick", "war_hammer", "iron_spear", "azure_concord_weapon", "rotbloom_circle_weapon", "storm_staff", "iron_bow", "iron_crossbow", "quickgene_lab_weapon"]:
+		b.set_held(id)
+		go.call(0.0, 40)
+		var stand: float = up.call()
+		var hand: String = "LeftHand" if b.moves.main_left() else "RightHand"
+		var far: float = b.grip.global_position.distance_to((b.skel.global_transform * b._at(hand)).origin)
+		go.call(10.0, 60)
+		var run_: float = up.call()
+		var far2: float = b.grip.global_position.distance_to((b.skel.global_transform * b._at(hand)).origin)
+		if far > 0.09 or far2 > 0.09 or b.clip != "run":
+			loose_.append("%s %.2f %.2f" % [id, far, far2])
+		if b.moves.fam not in ["bow", "crossbow", "claw"] and not (stand > 30.0 and stand < 82.0 and run_ > 8.0 and run_ < stand - 12.0):
+			wrong.append("%s %.0f -> %.0f" % [id, stand, run_])
+		go.call(0.0, 40)
+		seen[b.moves.fam] = true
+		var row: Array = Moves.set_of(b.moves.fam, false)["swings"]
+		for s_ in row.size():
+			b.moves.freeze(s_, 0.0)
+			var last: Vector3 = b.tip_at()
+			var way := 0.0
+			var was: Quaternion = b.grip.global_basis.orthonormalized().get_rotation_quaternion()
+			for i in 21:
+				b.moves.freeze(s_, i / 20.0)
+				b.anim.advance(0.0)
+				way += last.distance_to(b.tip_at()) if i > 0 else 0.0
+				last = b.tip_at()
+				worst = maxf(worst, rad_to_deg(b.wrist_bend()))
+				if rad_to_deg(b.wrist_bend()) > 110.0:
+					bent.append("%s %s %.2f: %.0f" % [id, row[s_]["id"], i / 20.0, rad_to_deg(b.wrist_bend())])
+			for i in 61:                       # a sixtieth of a second apart at the most
+				b.moves.freeze(s_, i / 60.0)
+				b.anim.advance(0.0)
+				var q: Quaternion = b.grip.global_basis.orthonormalized().get_rotation_quaternion()
+				if i > 0 and rad_to_deg(was.angle_to(q)) > 42.0:
+					jumps.append("%s %s %.2f: %.0f" % [id, row[s_]["id"], i / 60.0, rad_to_deg(was.angle_to(q))])
+				was = q
+			if way < 0.6 and b.moves.fam not in ["bow", "crossbow"] and str(row[s_]["id"]) != "staff_raise":
+				small.append("%s %.2f" % [row[s_]["id"], way])
+	t.check(wrong.is_empty(), "standing, weapons stand up and lean forward; running, they lie down further that way %s" % [wrong])
+	t.check(loose_.is_empty(), "the weapon stays in the fist, standing and running %s" % [loose_])
+	t.check(bent.is_empty(), "no wrist bends further than a wrist can (%.0f degrees at most) %s" % [worst, bent.slice(0, 14)])
+	t.check(jumps.is_empty(), "no swing jumps from one frame to the next %s" % [jumps.slice(0, 12)])
+	t.check(small.is_empty() and seen.size() >= 14, "every swing travels (%d families) %s" % [seen.size(), small])
+	# blows follow each other
+	b.set_held("iron_sword")
+	go.call(0.0, 20)
+	var order: Array = []
+	for i in 4:
+		b.swing(0.5)
+		order.append(b.moves.swing_id)
+		go.call(0.0, 34)
+	b.swing(0.2)
+	var quick: float = b.attack_t
+	b.set_held("war_hammer")
+	b.swing(0.8)
+	t.check(order == ["cut_left", "cut_right", "chop", "cut_left"] and b.attack_t > quick * 2.0 and b.moves.until_hit() > 0.1, "blows follow each other in a row, a hammer's slower than a sword's %s" % [order])
+	b.set_held("iron_sword")
+	go.call(8.0, 10)
+	b.swing(0.5)
+	go.call(8.0, 5)
+	t.check(b.pose == "attack" and b.clip == "run", "the legs run on through a blow")
+	b.set_held("gilded_accord_weapon")
+	go.call(3.0, 200)
+	var chest: Vector3 = b._at("UpperChest").basis.z
+	t.check(chest.z > 0.7, "the body doesn't wind itself up over time (%.2f)" % chest.z)
+	b.set_held("")
+	go.call(0.0, 5)
+	t.check(not b.anim.mixer_applied.is_connected(b._pose_arms) and b.moves.now == null, "empty hands cost nothing")
+	# models that are still to come
+	var model := Node3D.new()
+	var part := MeshInstance3D.new()
+	var bx := BoxMesh.new()
+	bx.size = Vector3(0.2, 0.05, 1.0)          # the art pipeline's unit-sized, centered model
+	part.mesh = bx
+	model.add_child(part)
+	var how: Dictionary = Moves.mount("iron_sword", model, false)
+	var box: AABB = Moves.bounds(model, model.transform)
+	var kind_: Dictionary = cfg["kinds"]["sword"]
+	t.check(is_equal_approx(box.size.z, float(kind_["length"])) and absf(box.position.z + float(kind_["length"]) * float(kind_["hold"])) < 0.001 and absf(box.end.z - float(how["tip"])) < 0.001, "a new model is brought to its kind's length and laid in the fist at the grip")
+	var mark := Node3D.new()
+	mark.name = "Grip"
+	mark.position = Vector3(0, 0, -0.25)
+	model.add_child(mark)
+	Moves.mount("iron_sword", model, false)
+	t.check((model.transform * mark.position).length() < 0.001, "or at its own Grip node")
+	model.free()
+	b.queue_free()
+	var rig: Node3D = preload("res://scripts/player/riftwalker_body.gd").new()
+	t.main.add_child(rig)
+	rig.build(Color.WHITE)
+	rig.set_held("iron_sword")
+	for i in 40:
+		rig.animate(1.0 / 60.0, 0.0, true)
+	var out: Vector3 = (rig.tip_at() - rig.grip.global_position).normalized()
+	t.check(out.y > 0.5 and out.z > 0.2 and rig.grip.global_position.distance_to(rig.elbow_r.global_position) < 0.4, "the classic model holds it the same way")
+	rig.queue_free()
+	await t.frames(1)
+
+
+## Damage falls when the weapon lands, not at the press of the button.
+func _landing() -> void:
+	GameState.reset_state()
+	GameState.level = 20
+	for c: Creature in p.magic.foes(p.global_position, 80.0):
+		c.global_position += Vector3(0, 0, 220)
+	for c in t.get_tree().get_nodes_in_group("creature"):     # tames following from earlier tests would stand in the way
+		if is_instance_valid(c) and c.get("tamed") and (c as Node3D).global_position.distance_to(p.global_position) < 80.0:
+			c.set("state", Creature.State.STAY)
+			(c as Node3D).global_position += Vector3(0, 0, -220)
+	p.magic.casting = {}
+	p._pitch = 0.0
+	p.velocity = Vector3.ZERO
+	var why: Array = []
+	var strike := func(id: String) -> Array:       # [seconds foretold, seconds it took, hurt at the press?]
+		GameState.equipped = GameState.gain_gear(id, 0) if id != "" else ""
+		await t.frames(12)
+		var foe := _foe(_ahead(2.0))
+		foe.set_physics_process(false)
+		p._attack_cd = 0.0
+		var hp0 := foe.hp
+		p.attack()
+		var told := float(p.blow.get("t", 0.0))
+		var early := foe.hp < hp0
+		var n := 0
+		while foe.hp >= hp0 and n < 90:
+			await t.get_tree().physics_frame
+			n += 1
+		if n >= 90 and why.is_empty():
+			for g: String in ["creature", "harvestable"]:
+				for x: Node3D in t.get_tree().get_nodes_in_group(g):
+					if x.global_position.distance_to(p.global_position) < 5.0:
+						why.append("%s %.1f m %s" % [x.name, x.global_position.distance_to(p.global_position), x.get("state")])
+			why.append("landed %d riding %s under %s at %s look %s foe %.2f" % [p.blows_landed, p.riding != null, p.in_undercroft, p.global_position, p._forward(), foe.global_position.distance_to(p.global_position)])
+		foe.queue_free()
+		return [told, n / 60.0, early]
+	var sword: Array = await strike.call("iron_sword")
+	var hammer: Array = await strike.call("war_hammer")
+	var bow: Array = await strike.call("iron_bow")
+	var fist: Array = await strike.call("")
+	var off: Array = [sword, hammer, bow, fist].filter(func(r: Array) -> bool: return r[2] or absf(float(r[0]) - float(r[1])) > 0.035)
+	t.check(off.is_empty() and float(hammer[1]) > float(sword[1]) + 0.05 and float(sword[1]) > 0.08 and float(fist[1]) < 0.3, "blows land with the swing: sword %.2f s, hammer %.2f s, bow %.2f s, fist %.2f s after the press %s" % [sword[1], hammer[1], bow[1], fist[1], why])
+	# broken off, or too late
+	GameState.equipped = GameState.gain_gear("war_hammer", 0)
+	await t.frames(12)
+	var foe2 := _foe(_ahead(2.0))
+	foe2.set_physics_process(false)
+	var h := foe2.hp
+	p._attack_cd = 0.0
+	GameState.stamina = 100.0
+	p.attack()
+	await t.frames(4)
+	p.dodge()
+	await t.frames(50)
+	t.check(foe2.hp == h and p.blow.is_empty() and p.body.moves.swing_id == "", "a roll breaks the blow off")
+	foe2.global_position = _ahead(2.0)
+	p._attack_cd = 0.0
+	p.attack()
+	await t.frames(4)
+	foe2.global_position = _ahead(9.0)
+	await t.frames(50)
+	t.check(foe2.hp == h, "who gets out of the way in time is not hit")
+	foe2.global_position = _ahead(2.0)
+	p._attack_cd = 0.0
+	p.attack()
+	await t.frames(4)
+	GameState.equipped = ""
+	await t.frames(40)
+	t.check(foe2.hp == h, "nor by a weapon that was put away")
+	foe2.queue_free()
+	# a bandit's weapon lands when it hurts
+	var b: Creature = Creature.of("bandit_thug")
+	b.setup("bandit_thug", 5)
+	t.main.add_child(b)
+	b.global_position = _ahead(1.6)
+	b.state = Creature.State.CHASE
+	b.target = p
+	GameState.max_health = 9000.0
+	GameState.health = 9000.0
+	p.invuln = 0.0
+	var apart := 9.0
+	var swung_first := false
+	for i in 240:
+		var hp1 := GameState.health
+		swung_first = swung_first or (b._windup_end > 0 and b.human.moves.swing_id != "")
+		await t.get_tree().physics_frame
+		p.invuln = 0.0
+		if GameState.health < hp1 - 0.5:
+			var m: RefCounted = b.human.moves
+			apart = absf(float(m._sw.get("hit", 0.0)) - float(m._u)) * float(m._dur) if m.swing_id != "" else 9.0
+			break
+	t.check(swung_first and apart < 0.06, "a bandit's weapon is where it hurts when it hurts (%.3f s apart)" % apart)
+	b.queue_free()
+	GameState.reset_state()
+	await t.frames(2)
+
+
+## What grows, what is cooked of it and what that does: data/foods.json.
+func _kitchen() -> void:
+	var K := preload("res://scripts/items/kitchen.gd")
+	var F := preload("res://scripts/world/forage.gd")
+	GameState.reset_state()
+	var plants: Dictionary = K.plants()
+	var dishes: Dictionary = K.dishes()
+	var wrong: Array = []
+	for d: String in dishes:
+		var it: Dictionary = GameData.items.get(d, {})
+		if GameData.recipe_for(d).is_empty() or not K.COURSES.has(it.get("course", "")) or (K.effects(d).is_empty()):
+			wrong.append(d)
+		var most := 1
+		for k: String in dishes[d]["needs"]:
+			if not GameData.items.has(k):
+				wrong.append("%s: %s" % [d, k])
+			most = maxi(most, int(GameData.items[k].get("tier_no", 1)))
+		if most > int(dishes[d]["tier"]):
+			wrong.append("%s asks for something harder than itself" % d)
+	t.check(plants.size() >= 50 and dishes.size() >= 55 and wrong.is_empty(), "%d wild plants, %d dishes, everything that goes into them exists %s" % [plants.size(), dishes.size(), wrong])
+	# where it grows: the whole map, a point every 80 m
+	var spots := {}
+	var soft: Array = []
+	for x in range(-5500, 5501, 80):
+		for z in range(-5500, 5501, 80):
+			if Vector2(x, z).length() > GameData.WORLD_RADIUS - 60.0:
+				continue
+			var g: Dictionary = GameData.guild_at(x, z)
+			if g.is_empty() or not GameData.fluid_at(x, z).is_empty():
+				continue
+			var y := GameData.height(x, z)
+			var tier: int = F.tier_at(x, z, y, str(g.get("biome", "")))
+			var here: Array = F.choices(F.country(g), tier, y > 60.0)
+			var sum: float = here.reduce(func(a: float, c: Array) -> float: return a + float(c[1]), 0.0)
+			for c: Array in here:          # plants a patch, on average
+				spots[c[0]] = float(spots.get(c[0], 0.0)) + float(c[1]) / sum * float([4.0, 4.0, 3.0, 1.5, 1.0][int(plants[c[0]]["tier"]) - 1])
+				if int(plants[c[0]]["tier"]) > tier:
+					soft.append(c[0])
+	var nowhere: Array = plants.keys().filter(func(id: String) -> bool: return float(spots.get(id, 0.0)) < 3.0)
+	var share := [0.0, 0.0, 0.0, 0.0, 0.0]
+	for id: String in spots:
+		share[int(plants[id]["tier"]) - 1] += float(spots[id]) / plants.values().filter(func(p_: Dictionary) -> bool: return p_["tier"] == plants[id]["tier"]).size()
+	t.check(nowhere.is_empty() and soft.is_empty(), "every plant grows somewhere, and none in easier country than its own %s" % [nowhere])
+	t.check(share[4] < share[2] * 0.6 and F.tier_at(300, 0, 5.0) == 1 and F.tier_at(3000, 0, 5.0) == 3 and F.tier_at(5000, 0, 5.0) == 5, "the best of them are the hardest to come by %s" % [share.map(func(v: float) -> int: return int(v))])
+	# in the world
+	var S = t.main.streamer
+	var at := Vector3(420, 0, 260)
+	var got_plant: RefCounted = null
+	for i in 12:
+		S.ensure_loaded(at + Vector3((i % 4) * 64, 0, (i / 4) * 64))
+	for q: RefCounted in S.forage.near(at + Vector3(96, 0, 64), 160.0):
+		if q.node == null:
+			got_plant = q
+			break
+	t.check(got_plant != null and S.forage.placed > 20, "plants stand in the chunks around (%d in %d so far, %.2f ms a chunk, %.1f at worst)" % [S.forage.placed, S.forage.chunks, S.forage.total_usec / 1000.0 / S.forage.chunks, S.forage.worst_usec / 1000.0])
+	var hill := Vector3.ZERO           # up in the mountains: only where one can stand
+	for i in 900:
+		hill = Vector3.RIGHT.rotated(Vector3.UP, i * 2.399) * (1500.0 + i * 4.0)
+		if GameData.height(hill.x, hill.z) > 70.0:
+			break
+	for i in 9:
+		S.ensure_loaded(hill + Vector3((i % 3 - 1) * 64, 0, (i / 3 - 1) * 64))
+	await t.frames(3)
+	var up: Array = S.forage.near(hill, 130.0, func(q: RefCounted) -> bool: return q.node == null)
+	var walls: Array = up.filter(func(q: RefCounted) -> bool:
+		var ray := PhysicsRayQueryParameters3D.create(q.pos + Vector3.UP * 3.0, q.pos - Vector3.UP * 3.0, 1)
+		var under: Dictionary = p.get_world_3d().direct_space_state.intersect_ray(ray)
+		return under.is_empty() or (under["normal"] as Vector3).y < 0.62)          # 52 degrees
+	t.check(up.size() >= 3 and walls.is_empty(), "in the mountains too, but never on a cliff (%d plants, %d out of reach)" % [up.size(), walls.size()])
+	for tm in GameState.tames:          # tames left following from earlier tests would jump to us and take the E
+		if is_instance_valid(tm) and tm.state == Creature.State.FOLLOW:
+			tm.state = Creature.State.STAY
+	p.global_position = got_plant.pos + Vector3(0.8, 0.6, 0)
+	p.velocity = Vector3.ZERO
+	await t.frames(2)
+	for cr in p.get_tree().get_nodes_in_group("creature"):          # and nobody else stands in reach of the E
+		if is_instance_valid(cr) and (cr as Node3D).global_position.distance_to(p.global_position) < 6.0:
+			cr.set("state", Creature.State.STAY)
+			(cr as Node3D).global_position += Vector3(0, 0, 14)
+	await t.frames(1)
+	var there: Array = S.forage.near(p.global_position, 2.4)
+	var first: RefCounted = there[0]
+	var said: String = p.interact_prompt()
+	var before := GameState.inventory.duplicate()
+	p.interact()
+	t.check(said.begins_with("Pick ") and GameState.inventory != before and not first.ripe(), "E picks what is ripe (%s)" % said)
+	S.forage.tick()
+	var still: bool = first.node == null and not first.ripe()
+	first.back_at = 1.0
+	S.forage.tick()
+	t.check(first.node != null or (still and first.ripe()), "and it grows back where it stood")
+	# plant-eaters get there first
+	var cow := Creature.of("bell_ewe")
+	cow.setup("bell_ewe", 2)
+	t.main.spawner.add_child(cow)
+	cow.set_physics_process(false)
+	cow.global_position = got_plant.pos + Vector3(1, 0.5, 0)
+	got_plant.back_at = 0.0
+	for i in 60:
+		cow._smell_food()
+		if cow._bite != null:
+			break
+	var on_way: RefCounted = cow._bite
+	if on_way:
+		cow.global_position = on_way.pos + Vector3(0.5, 0.5, 0)
+	var ate: bool = cow.browse()
+	await t.get_tree().create_timer(2.3).timeout
+	t.check(on_way != null and ate and cow.idle_action == "graze" and not on_way.ripe(), "wild plant-eaters go to plants and eat them")
+	cow.queue_free()
+	# learning by finding
+	GameState.reset_state()
+	GameState.level = 40
+	GameState.add_item("carrot", 9, true)
+	var one := GameState.knows("roast_roots")
+	GameState.add_item("potato", 9, true)
+	t.check(not one and GameState.knows("roast_roots") and not GameState.knows("feast_of_ten"), "hold everything that goes into a dish and you know how to make it")
+	t.check(not GameState.craft("roast_roots"), "but not without a fire")
+	var fire := Node3D.new()
+	fire.set_meta("station", "cook_pot")
+	fire.add_to_group("station")
+	t.main.add_child(fire)
+	fire.global_position = p.global_position + Vector3(1, 0, 0)
+	t.check(GameState.craft("roast_roots") and GameState.count("roast_roots") >= 1 and float(GameState.craft_xp.get("cook", 0.0)) > 0.0, "a cooking pot does for a campfire, and cooking teaches cooking")
+	fire.queue_free()
+	# what it does
+	var feel := func() -> Array: return [GameState.weapon_damage(), GameState.armor(), GameState.max_health, GameState.max_mana(), GameState.spell_power(), GameState.attack_speed(), GameState.max_carry(), GameState.walker_bonus("mana_regen"), GameState.companion_bonus("swift"), GameState.companion_bonus("xp"),
+		GameState.walker_bonus("harvest"), GameState.companion_bonus("food_drain"), GameState.companion_bonus("loot"), GameState.gear_plus("lifesteal"), GameState.companion_bonus("stamina_regen"), GameState.meal_bonus("veil_detect"), GameState.resist_mult("ember"), GameState.resist_mult("gloom"), GameState.resist_mult("aether")]
+	GameState._gear_moved()
+	var plain: Array = feel.call()
+	var dull: Array = []
+	for d: String in dishes:
+		if dishes[d]["course"] == "feed":
+			continue
+		GameState.meals = {}
+		GameState._gear_moved()
+		GameState.health = 10.0
+		GameState.mana = 5.0
+		GameState.stamina = 5.0
+		p.dots = [{"dps": 1.0, "t": 9.0, "kind": "poison", "src": null}]
+		GameState.add_item(d, 1, true)
+		GameState.eat(d)
+		var it: Dictionary = GameData.items[d]
+		var ok := true
+		if it.has("buffs") or it.has("resist"):
+			ok = feel.call() != plain and float(GameState.meals[it["course"]]["t"]) >= float(it["minutes"]) * 60.0
+		if (it.get("now", {}) as Dictionary).has("health"):
+			ok = ok and GameState.health > 20.0
+		if (it.get("now", {}) as Dictionary).has("cure"):
+			ok = ok and p.dots.is_empty()
+		if it.has("over"):
+			var h := GameState.health
+			GameState.health = minf(h, 100.0)
+			h = GameState.health
+			GameState._digest(5.0)
+			ok = ok and absf(GameState.health - h - 5.0 * float(it["over"]["health"][0])) < 0.2
+		if not ok:
+			dull.append(d)
+	p.dots = []
+	t.check(dull.is_empty(), "every dish does what it says %s" % [dull])
+	GameState.meals = {}
+	for d: String in ["phoenix_stew", "titan_roast", "sage_tea"]:
+		GameState.add_item(d, 1, true)
+		GameState.eat(d)
+	t.check(GameState.meals.size() == 2 and GameState.meals["meal"]["id"] == "titan_roast", "one meal, one drink and one snack work at a time")
+	var strong := GameState.max_health
+	GameState._digest(60.0 * 90.0)
+	t.check(GameState.meals.is_empty() and GameState.max_health < strong and feel.call() == plain, "and wear off")
+	# fire and poison
+	GameState.meals = {}
+	var brand := func() -> float:
+		GameState.health = 90.0
+		p._dot_acc = 0.0
+		p.dots = [{"dps": 20.0, "t": 1.0, "kind": "burn", "src": null}]
+		for i in 70:
+			p._tick_m23(1.0 / 60.0)
+		return 90.0 - GameState.health
+	var raw_: float = brand.call()
+	GameState.add_item("frostcap_soup", 1, true)
+	GameState.eat("frostcap_soup")
+	GameState.meals["meal"]["over"] = {}
+	var eased: float = brand.call()
+	t.check(raw_ > 15.0 and eased < raw_ * 0.6, "Frostcap Soup takes the bite out of fire (%.0f instead of %.0f)" % [eased, raw_])
+	# taming
+	GameState.reset_state()
+	var ewe := Creature.of("bell_ewe")
+	ewe.setup("bell_ewe", 5)
+	var wants: Array = []
+	for sid: String in GameData.species:
+		if GameData.species[sid]["diet"] == "herbivore":
+			var fv := str(GameData.species[sid]["favorite_food"])
+			if not GameData.items.has(fv):
+				wants.append(sid)
+	t.check(wants.is_empty() and ewe.taming_value("clover") > ewe.taming_value("carrot") and ewe.taming_value("grazers_mash") > ewe.taming_value("clover") * 2.0 and ewe.taming_value("raw_meat") < 5.0, "plant-eaters are tamed with plants: favorites count double, cooked feed more %s" % [wants])
+	for k: String in ["saffron", "oats", "raw_meat"]:
+		GameState.add_item(k, 3, true)
+	var a1: String = ewe.best_food()
+	GameState.add_item("clover", 1, true)
+	var a2: String = ewe.best_food()
+	GameState.add_item("golden_feed", 1, true)
+	t.check([a1, a2, ewe.best_food()] == ["oats", "clover", "golden_feed"], "the right food is offered first, and never your saffron %s" % [[a1, a2, ewe.best_food()]])
+	ewe.free()
+	# in the shops and on the page
+	var Trade := preload("res://scripts/npc/trade.gd")
+	GameState.level = 12
+	var spice: Array = (Trade.shelf("tilda_thwaite")["stock"] as Dictionary).keys().filter(func(id: String) -> bool: return GameData.items[id].get("ingredient", false))
+	t.check(spice.size() >= 8 and spice.all(func(id: String) -> bool: return int(plants[id]["tier"]) <= 3) and Trade.plain_worth("saffron") > Trade.plain_worth("carrot") * 10.0, "grocers sell what grows in country you could walk yourself %s" % [spice])
+	var menu: Control = t.main.hud.menu
+	menu.branch = "food"
+	menu.picked["craft"] = "saffron_rice"
+	menu.open("craft")
+	t.check(menu.cells.size() == dishes.size(), "the cook's page shows all %d dishes" % menu.cells.size())
+	menu.branch = "all"
+	menu.close()
+	GameState.add_item("saffron", 1, true)
+	GameState.add_item("sage_tea", 1, true)
+	GameState.eat("sage_tea")
+	GameState.save_game("slot3")
+	GameState.reset_state()
+	var gone := GameState.meals.is_empty() and GameState.pantry.is_empty()
+	GameState.load_game("slot3")
+	t.check(gone and GameState.pantry.has("saffron") and GameState.meals["drink"]["id"] == "sage_tea" and GameState.meal_bonus("spell_power") > 1.0, "what you ate and what you know survive a save")
+	GameState.delete_save("slot3")
+	GameState.reset_state()
+	p.global_position = Vector3(60, GameData.height(60, 60) + 1.0, 60)
+	await t.frames(10)
+
+
+## Veins: what is in them, what breaks them, where they are.
+func _mining() -> void:
+	var M := preload("res://scripts/world/mining.gd")
+	var HS := preload("res://scripts/world/harvestable.gd")
+	var F := preload("res://scripts/world/forage.gd")
+	GameState.reset_state()
+	GameState.level = 5
+	var vein := func(kind: String) -> StaticBody3D:
+		var v := StaticBody3D.new()
+		v.set_script(HS)
+		v.setup("t_" + kind, kind, M.total(kind), 200.0, null)
+		t.main.add_child(v)
+		v.global_position = p.global_position + Vector3(2, 0, 2)
+		return v
+	var odd: Array = []
+	for k: String in M.veins():
+		for i: String in M.total(k):
+			if not GameData.items.has(i):
+				odd.append(i)
+		if not t.main.streamer._defs.has(k):
+			odd.append(k)
+	t.check(odd.is_empty() and [M.power(""), M.power("stone_pick"), M.power("hunter_pick"), M.power("iron_pick"), M.power("elemental_pick"), M.power("aethersteel_pick"), M.power("iron_sword")] == [0, 1, 2, 2, 3, 4, 0], "picks go from soft rock to fallen stars %s" % [odd])
+	var wrong: Array = []
+	for pair: Array in [["ore", "", "stone_pick"], ["rich_ore", "stone_pick", "iron_pick"], ["drake_fossil", "stone_pick", "hunter_pick"], ["moonsilver_vein", "iron_pick", "elemental_pick"], ["fallen_star", "elemental_pick", "aethersteel_pick"]]:
+		var v: StaticBody3D = vein.call(pair[0])
+		var none: Dictionary = v.harvest(60.0, pair[1])
+		var whole: bool = v.hp == 200.0
+		var got := {}
+		for i in 40:
+			if v.hp > 0.0:
+				var g: Dictionary = v.harvest(25.0, pair[2])
+				for k: String in g:
+					got[k] = int(got.get(k, 0)) + int(g[k])
+		var first: String = M.total(pair[0]).keys()[0]
+		if not none.is_empty() or not whole or int(got.get(first, 0)) < int(M.total(pair[0])[first]) - 1:
+			wrong.append([pair, none, whole, got])
+	t.check(wrong.is_empty(), "a vein does not give to a tool too soft for it, and gives all it has to the right one %s" % [wrong])
+	var sums: Array = []
+	for tool_: Array in [["", 8.0], ["stone_pick", 12.0], ["iron_pick", 22.0], ["aethersteel_pick", 36.0]]:
+		var v: StaticBody3D = vein.call("rock")
+		var n := GameState.count("stone")
+		while v.hp > 0.0:
+			v.harvest(tool_[1], tool_[0])
+		sums.append(GameState.count("stone") - n)
+	t.check(sums[0] >= 30 and sums[1] > sums[0] and sums[2] > sums[1] and sums[3] > sums[2], "any rock gives stone, and more to a better pick %s" % [sums])
+	# magic
+	var hard: Array = []
+	for lv: int in [1, 9, 22]:
+		GameState.level = lv
+		hard.append(M.spell_power("stonebreak"))
+	t.check(hard == [1, 2, 3] and M.spell_power("deepcall") == 4 and M.beast_power(5) == 1 and M.beast_power(40) == 4, "Stonebreak grows with you, Deepcall opens anything")
+	var star: StaticBody3D = vein.call("fallen_star")
+	star.global_position = p.global_position + Vector3(0, 0, -5)
+	p._yaw = 0.0
+	await t.frames(3)
+	GameState.known["deepcall"] = true
+	var cast := _cast("deepcall")
+	t.check(cast and GameState.count("starmetal") >= 5 and GameState.senses.has("ore"), "Deepcall brings up a fallen star and shows the veins around (%d Starmetal)" % GameState.count("starmetal"))
+	GameState.senses.erase("ore")
+	# where
+	var seen := {}
+	var soon := {}
+	for x in range(-5500, 5501, 110):
+		for z in range(-5500, 5501, 110):
+			var g: Dictionary = GameData.guild_at(x, z)
+			if g.is_empty() or Vector2(x, z).length() > GameData.WORLD_RADIUS - 60.0:
+				continue
+			var y := GameData.height(x, z)
+			var tier: int = F.tier_at(x, z, y, str(g.get("biome", "")))
+			for d in 5:
+				var k: String = M.turn("ore" if d < 3 else "rock", tier, F.country(g), y > 60.0, randf())
+				seen[k] = int(seen.get(k, 0)) + 1
+				if tier == 1:
+					soon[k] = true
+	t.check(seen.size() == 8 and not soon.has("moonsilver_vein") and not soon.has("rich_ore") and soon.has("streaked_rock") and int(seen["fallen_star"]) < int(seen["moonsilver_vein"]) and int(seen["moonsilver_vein"]) < int(seen["ore"]), "streaked rocks near home, rich veins farther out, the best at the edge of the world %s" % [seen])
+	t.check(GameData.recipe_for("aethersteel")["needs"].has("moonsilver"), "aethersteel wants Moonsilver")
+	# tempering
+	GameState.reset_state()
+	var pick := GameState.gain_gear("iron_pick", 1, 40.0)
+	GameState.add_item("starmetal", 30, true)
+	var cold := GameState.temper(pick)
+	var fire := Node3D.new()
+	fire.set_meta("station", "forge")
+	fire.add_to_group("station")
+	t.main.add_child(fire)
+	fire.global_position = p.global_position + Vector3(1, 0, 0)
+	var Smith := GameState.Smith
+	var was: float = Smith.score(GameState.made[pick])
+	var hot := GameState.temper(pick)
+	var up: float = Smith.score(GameState.made[pick])
+	var left := GameState.count("starmetal")
+	GameState.temper(pick)
+	GameState.temper(pick)
+	var top := GameState.temper(pick)
+	t.check(not cold and hot and up > was and left == 27 and GameState.quality(pick) == 4 and not top and (GameState.made[pick]["plus"] as Dictionary).size() == 3, "Starmetal at a forge makes a piece finer, up to Legendary")
+	t.check(M.power(pick) == 3, "and a Legendary pick manages harder rock")
+	fire.queue_free()
+	GameState.reset_state()
+
+
+## Magic for deeds: quests, guardians, explorer notes.
+func _earned() -> void:
+	GameState.reset_state()
+	var ways := {}
+	var bad: Array = []
+	for id: String in GameData.spells:
+		var e: Dictionary = GameData.spells[id].get("earned", {})
+		var way: String = "start" if e.is_empty() and int(GameData.spells[id]["points"]) == 0 else ("points" if e.is_empty() else str(e.keys()[0]))
+		ways[way] = int(ways.get(way, 0)) + 1
+		if e.has("quest") and GameState.quest_def(e["quest"]).is_empty() or e.has("guardian") and not GameData.bosses.has(e["guardian"]):
+			bad.append(id)
+		if not e.is_empty() and (GameState.knows(id) or GameState.learn(id)):
+			bad.append(id)
+	t.check(bad.is_empty() and ways["start"] == 5 and ways["points"] >= 10 and ways["quest"] >= 14 and ways["guardian"] == 10, "spells come from the start, from points, from quests and from guardians %s %s" % [ways, bad])
+	GameState.accept_quest(GameState.quest_def("first_steps"), "skyforge")
+	GameState.add_item("thatch", 20, true)
+	var key: String = GameState.active_quests.keys()[0]
+	var says: String = t.main.hud.quest_reward(GameState.quest_def("first_steps"))
+	t.check(GameState.turn_in(key) and GameState.knows("gather") and says.contains("Gathering Wind"), "the first quest teaches Gathering Wind, and says so (%s)" % says)
+	GameState.earn_spell("guardian", "the_tempest_wyrm")
+	t.check(GameState.knows("tempest") and not GameState.knows("great_wave") and GameState.engram_block("great_wave").contains("Hollow Mind"), "a guardian leaves its magic to whoever beats it")
+	var who: String = GameData.notes_cfg["notes"][0]["guild"]
+	for n: Dictionary in GameData.notes_cfg["notes"]:
+		if n["guild"] == who:
+			GameState.read_note(n["id"])
+	t.check(GameState.knows("blink"), "one explorer's whole set of notes teaches Blink")
+	GameState.known = {}
+	GameState.save_game("slot3")
+	GameState.reset_state()
+	GameState.load_game("slot3")
+	t.check(GameState.knows("gather") and GameState.knows("blink") and not GameState.knows("mend"), "deeds done before count in an old save")
+	GameState.delete_save("slot3")
+	GameState.reset_state()
+	await t.frames(2)
+
+
+## Everything can be found, made and finished (tests/audit.gd).
+func _audit() -> void:
+	var A := preload("res://tests/audit.gd")
+	var bad: Array = A.run()
+	t.check(bad.is_empty(), "audit: every item can be had, every recipe made, every quest finished (%d wrong) %s" % [bad.size(), bad.slice(0, 12)])
+	p.global_position = Vector3(60, GameData.height(60, 60) + 1.0, 60)
+	bad = A.craft_all(t, p)
+	t.check(bad.is_empty(), "all %d recipes made at their station, worn or eaten (%d wrong) %s" % [GameData.recipes.size(), bad.size(), bad.slice(0, 12)])
+	bad = A.finish_all()
+	t.check(bad.is_empty(), "all %d guild quests run from the offer to the reward (%d wrong) %s" % [GameData.quests.size(), bad.size(), bad.slice(0, 12)])
+	var S := preload("res://scripts/items/sources.gd")
+	GameState.accept_quest(GameState.quest_def("skyforge_beetles"), "skyforge")
+	t.check(preload("res://scripts/ui/compass.gd").quest_towns().size() == 1 and S.text("moonsilver").contains("Elemental Pick"), "the compass shows where a quest wants you, and the texts say where things are")
+	# the drinks that hide you do so by themselves
+	GameState.reset_state()
+	var hare := _foe(p.global_position + Vector3(10, 0, 0))
+	hare.set_physics_process(false)
+	var plain := hare._player_dist()
+	GameState.add_item("gloomcap_elixir", 1, true)
+	GameState.eat("gloomcap_elixir")
+	t.check(hare._player_dist() > plain * 1.9, "a Gloomcap Elixir hides you without any other veil")
+	hare.queue_free()
+	var menu: Control = t.main.hud.menu
+	menu.branch = "food"
+	menu.open("engrams")
+	var tabs_ok: bool = menu.branch == "all" and not menu.cells.is_empty()
+	for b: Array in menu.BRANCHES:
+		if b[0] == "food":
+			continue
+		menu.branch = b[0]
+		menu.open("engrams")
+		tabs_ok = tabs_ok and menu.cells.size() == GameData.recipes.filter(func(r: Dictionary) -> bool: return not r.get("found", false) and (b[0] == "all" or str(r.get("branch", "")) == b[0])).size()
+	menu.branch = "all"
+	menu.close()
+	t.check(tabs_ok, "every tab of the engrams page shows what it says")
+	GameState.reset_state()
+
+
+## The sliders of the settings: each moves what it says, both ways.
+func _world_rules() -> void:
+	var keep: Dictionary = Settings.values.duplicate()
+	var real := Settings.path
+	Settings.path = "user://rules_test.cfg"
+	Settings.reset_rules()
+	GameState.reset_state()
+	p.global_position = Vector3(60, GameData.height(60, 60) + 1.0, 60)
+	await t.frames(2)
+	var Trade := preload("res://scripts/npc/trade.gd")
+	var ewe := Creature.of("bell_ewe")
+	ewe.setup("bell_ewe", 10)
+	t.main.add_child(ewe)
+	ewe.set_physics_process(false)
+	ewe.global_position = p.global_position + Vector3(6, 0, 0)
+	var pet := Creature.of("bell_ewe")
+	pet.setup("bell_ewe", 10, {"species": "bell_ewe", "level": 10, "tamed": true, "maturity": 1.0, "points": {"hp": 2, "damage": 2, "speed": 2, "carry": 3}, "hp": 50.0})
+	t.main.add_child(pet)
+	pet.set_physics_process(false)
+	pet.global_position = p.global_position + Vector3(9, 0, 0)
+	var hut: Node = preload("res://scripts/player/building_system.gd").spawn_piece(t.main, "foundation", "stone", Transform3D(Basis(), p.global_position + Vector3(400, 0, 400)), Vector2i(9970, 9970), 0, "9970,9970,0,rules")
+	# each returns a number that must grow in step with its slider (or shrink: -1)
+	var tests := {
+		"day_length": [-1, func() -> float: t.main.time_of_day = 0.5; return t.main.clock_rate()],
+		"night_length": [-1, func() -> float: t.main.time_of_day = 0.05; return t.main.clock_rate()],
+		"tame_hunger": [1, func() -> float: pet.food = 90.0; pet._eat_check = 9.0; pet._tick_hunger(1.0); return 90.0 - pet.food],
+		"tame_time": [1, func() -> float: ewe.rules_moved(); return ewe.taming_needed],
+		"breed_time": [-1, func() -> float: pet.gestation = 50.0; pet._tick_breeding(1.0); var d: float = 50.0 - pet.gestation; pet.gestation = -1.0; return d],
+		"grow_time": [-1, func() -> float: pet.maturity = 0.5; pet._tick_breeding(1.0); var d: float = pet.maturity - 0.5; pet.maturity = 1.0; return d],
+		"tame_regen": [1, func() -> float: pet.food = 90.0; pet.hp = 10.0; pet._calm_t = 60.0; pet._tick_healing(1.0); return pet.hp - 10.0],
+		"tame_damage": [1, func() -> float: return pet.stat("damage")],
+		"wild_health": [1, func() -> float: ewe.rules_moved(); return ewe.max_hp],
+		"wild_damage": [1, func() -> float: return ewe.stat("damage")],
+		"wild_regen": [1, func() -> float: ewe.hp = 10.0; ewe._calm_t = 60.0; ewe.target = null; ewe._tick_healing(1.0); return ewe.hp - 10.0],
+		"raids": [1, func() -> float: t.main.keeper._tick = 99.0; t.main.keeper._raid_timer = 500.0; t.main.keeper._process(1.0); return 500.0 - t.main.keeper._raid_timer],
+		"xp": [1, func() -> float: GameState.level = 40; GameState.xp = 0; GameState.gain_xp(100); return float(GameState.xp)],
+		"harvest": [1, func() -> float: return GameState.walker_bonus("harvest")],
+		"damage": [1, func() -> float: ewe.max_hp = 9000.0; ewe.hp = 9000.0; p._hit_creature(ewe, 10.0, 0.0); return 9000.0 - ewe.hp],
+		"hunger": [1, func() -> float: GameState.food = 90.0; p._survival(1.0); return 90.0 - GameState.food],
+		"regen": [1, func() -> float: GameState.food = 90.0; GameState.max_health = 500.0; GameState.health = 100.0; p._survival(1.0); return GameState.health - 100.0],
+		"carry": [1, func() -> float: return GameState.max_carry()],
+		"wear": [1, func() -> float: GameState.made["stone_pick"] = {"q": 0, "dur": 1.0}; GameState.wear_down("stone_pick", 0.01); return 1.0 - float(GameState.made["stone_pick"]["dur"])],
+		"regrow": [1, func() -> float: return t.main.streamer.forage.minutes_back("carrot")],
+		"prices": [1, func() -> float: return float(Trade.price(Trade.shop_of("tilda_thwaite"), "aethersteel"))],
+		"decay": [1, func() -> float: hut.idle = 0.0; t.main.keeper._raid_timer = 500.0; t.main.keeper._tick = 0.0; t.main.keeper._process(0.0); return hut.idle],
+		"mutation": [1, func() -> float:
+			seed(77)                       # the same dice for all three
+			var n := 0
+			for i in 6000:
+				n += int(int(Creature.inherit(pet, pet)["mutations"]) > 0)
+			randomize()
+			return float(n)],
+		"wild_number": [1, func() -> float: return float(t.main.spawner.room())]}
+	var keys: Array = []
+	var wrong: Array = []
+	for g: Dictionary in Settings.rule_groups():
+		for r: Array in g["rules"]:
+			keys.append(r[0])
+			if not tests.has(r[0]) or str(r[5]).length() < 10 or float(r[2]) > 1.0 or float(r[3]) < 2.0:
+				wrong.append("%s: not covered" % r[0])
+				continue
+			var plain: float = tests[r[0]][1].call()
+			Settings.set_rule(r[0], 2.0)
+			var twice: float = tests[r[0]][1].call()
+			Settings.set_rule(r[0], 0.5)
+			var half: float = tests[r[0]][1].call()
+			Settings.set_rule(r[0], 1.0)
+			var up: float = twice / plain if tests[r[0]][0] == 1 else plain / twice
+			var down: float = plain / half if tests[r[0]][0] == 1 else half / plain
+			var slack := 0.3 if r[0] == "mutation" else 0.06
+			if absf(up - 2.0) > slack or absf(down - 2.0) > slack:
+				wrong.append("%s: x2 gave %.2f, x0.5 gave 1/%.2f" % [r[0], up, down])
+	ewe.rules_moved()
+	t.check(wrong.is_empty() and keys.size() >= 20 and keys.size() == tests.size(), "%d world rules, each doubles and halves what it says %s" % [keys.size(), wrong])
+	# hungry creatures: fewer feedings, as much food
+	var feeds := func(h: float) -> Array:
+		Settings.set_rule("tame_hunger", h)
+		var c := Creature.of("bell_ewe")
+		c.setup("bell_ewe", 10)
+		t.main.add_child(c)
+		c.set_physics_process(false)
+		c.state = Creature.State.UNCONSCIOUS
+		c.torpor = c.max_torpor
+		GameState.inventory["oats"] = 200
+		var n := 0
+		while not c.tamed and n < 100:
+			c.feed("oats")
+			n += 1
+		var used := 200 - GameState.count("oats")
+		GameState.tames.erase(c)
+		c.queue_free()
+		return [n, used]
+	var a: Array = feeds.call(1.0)
+	var b: Array = feeds.call(3.0)
+	var s_: Array = feeds.call(0.5)
+	Settings.set_rule("tame_hunger", 1.0)
+	t.check(b[0] < a[0] * 0.5 and s_[0] > a[0] * 1.7 and absi(b[1] - a[1]) <= 3 and absi(s_[1] - a[1]) <= 2, "a hungrier creature is won over in fewer feedings with as much food (feedings, pieces: x1 %s, x3 %s, x0.5 %s)" % [a, b, s_])
+	# healing waits for the end of the fight
+	ewe.hp = ewe.max_hp * 0.5
+	ewe.take_damage(1.0, 0.0, null)
+	var hurt := ewe.hp
+	ewe.target = null
+	for i in 9:
+		ewe._tick_healing(1.0)
+	var waits: bool = ewe.hp == hurt
+	for i in 20:
+		ewe._tick_healing(1.0)
+	Settings.set_rule("wild_regen", 0.0)
+	var healed := ewe.hp
+	ewe._tick_healing(5.0)
+	t.check(waits and healed > hurt and ewe.hp == healed, "wounds close ten seconds after the last blow, and never at 0")
+	# no money machine
+	Settings.set_rule("prices", 0.25)
+	var shop: Dictionary = Trade.shop_of("tilda_thwaite")
+	var cheap: bool = ["berries", "saffron", "aethersteel", "iron_sword"].all(func(id: String) -> bool: return Trade.offer(shop, id) < Trade.price(shop, id) or Trade.offer(shop, id) == 0)
+	t.check(cheap, "nobody buys dearer than they sell, even at the lowest prices")
+	# the page
+	Settings.set_rule("prices", 1.0)
+	Settings.set_rule("xp", 3.0)
+	var hud: Node = t.main.hud
+	hud.settings_tab = "world"
+	hud.toggle_panel("settings")
+	await t.frames(2)
+	var sl: HSlider = hud.panel_body.find_child("Rule_xp", true, false).find_child("Slider", true, false) if hud.panel_body.find_child("Rule_xp", true, false) else null
+	var all_: int = hud.panel_body.get_children().filter(func(c: Node) -> bool: return str(c.name).begins_with("Rule_")).size()
+	var there: bool = sl != null and is_equal_approx(sl.value, 3.0) and all_ == keys.size()
+	if sl:
+		sl.value = 5.0
+	Settings.values = {}
+	Settings.load_settings()
+	t.check(there and is_equal_approx(Settings.rule("xp"), 5.0), "the settings show all %d and remember them" % all_)
+	hud.settings_tab = "game"
+	hud.close_panel()
+	Settings.host_rules = {"_": 1.0, "xp": 2.0}
+	var guest: bool = Settings.rule("xp") == 2.0 and Settings.rule("harvest") == 1.0
+	Settings.host_rules = {}
+	t.check(guest, "guests play by the host's rules")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://rules_test.cfg"))
+	Settings.path = real
+	Settings.values = keep
+	Settings.reset_rules()
+	Settings.values = keep
+	preload("res://scripts/player/building_system.gd").remove_piece(hut)
+	GameState.tames.erase(pet)
+	pet.queue_free()
+	ewe.queue_free()
+	t.main.time_of_day = 0.4
+	GameState.reset_state()
+	await t.frames(2)
 
 
 func _engrams() -> void:
@@ -664,7 +1455,8 @@ func _menu() -> void:
 	await t.frames(2)
 	t.check(menu.visible and hud.busy() and menu.cells.size() == 4 and menu.doll_body != null and menu.tab_row.get_child_count() >= 8, "the inventory page: what you carry, and you")
 	menu.cells["hide_chest"].pressed.emit()
-	await t.frames(3)
+	for i in 3:                         # the page is drawn anew on drawn frames
+		await t.get_tree().process_frame
 	t.check(GameState.worn("chest") == "hide_chest" and menu.doll_body.get("worn") == null or menu.doll_body.worn.has("chest"), "a click puts it on, and the figure wears it")
 	menu.show_tip(menu.cells["fiber_chest"], "fiber_chest")
 	t.check(menu.tip != null and menu.tip.get_child_count() == 2, "hovering shows it beside what you wear")
@@ -692,7 +1484,7 @@ func _menu() -> void:
 	menu._pick("engrams", "wooden_club")
 	await t.frames(1)
 	var lb: Button = menu.body.find_child("Learn", true, false)
-	t.check(menu.tab == "engrams" and menu.cells.size() == GameData.recipes.size() and lb != null and not lb.disabled, "the engram page shows all %d" % GameData.recipes.size())
+	t.check(menu.tab == "engrams" and menu.cells.size() == GameData.recipes.filter(func(r: Dictionary) -> bool: return not r.get("found", false)).size() and lb != null and not lb.disabled, "the engram page shows all %d (dishes are found, not learned)" % menu.cells.size())
 	lb.pressed.emit()
 	t.check(GameState.knows("wooden_club"), "and teaches one")
 	hud.toggle_panel("spells")

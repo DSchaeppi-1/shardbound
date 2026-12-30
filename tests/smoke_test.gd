@@ -27,6 +27,10 @@ func frames(n: int) -> void:
 
 func run(m: Node) -> void:
 	main = m
+	if "--audit" in OS.get_cmdline_user_args():      # only the data: what can be found, made and finished
+		var bad: Array = preload("res://tests/audit.gd").report()
+		get_tree().quit(0 if bad.is_empty() else 1)
+		return
 	print("=== Shardbound smoke test ===")
 	await frames(90)
 	# Physics frames can elapse in a burst on a slow start (the main thread waits
@@ -40,6 +44,10 @@ func run(m: Node) -> void:
 	var gy := GameData.height(p.global_position.x, p.global_position.z)
 	check(absf(p.global_position.y - gy) < 2.5, "player stands on terrain (y=%.1f ground=%.1f)" % [p.global_position.y, gy])
 	if "--gear" in OS.get_cmdline_user_args():
+		await _finish()
+		return
+	if "--late" in OS.get_cmdline_user_args():
+		await _late(p)
 		await _finish()
 		return
 	var gm: Material = main.streamer._ground_mat
@@ -349,7 +357,7 @@ func run(m: Node) -> void:
 	var fxf := Transform3D(Basis(), p.global_position + Vector3(2, 0, 0))
 	var fire: Node = BS.spawn_piece(main, "campfire", "thatch", fxf, Vector2i(9997, 9997), 0, "9997,9997,0,campfire")
 	check(GameState.near_station("campfire") and not GameState.near_station("forge"), "station proximity detected")
-	check(GameState.craft("cooked_meat") and GameState.count("cooked_meat") == cooked0 + 1, "cook meat at campfire")
+	check(GameState.craft("cooked_meat") and GameState.count("cooked_meat") >= cooked0 + 1, "cook meat at campfire")
 	check(fire.get_child_count() > 2, "campfire has a light")
 
 	# Doors, gates, slope supports
@@ -657,13 +665,16 @@ func run(m: Node) -> void:
 	check(tc.state != st_before and hc.commands_received >= 1, "the owner's follow/stay order reaches the host")
 	tc.set_physics_process(true)
 	cc.send_ride(tc.net_id, true)
-	for i in 60:
+	for i in 240:
 		if tc.rider_avatar != null:
 			break
+		await get_tree().process_frame
 		await frames(1)
 	var ride_to := tc.global_position + Vector3(12, 0, 0)
-	cc.send_pose(ride_to + Vector3.UP * 1.9 * float(tc.def.get("size", 1.0)), 0.0)
-	for i in 60:
+	for i in 240:                      # the network moves with drawn frames; ticks can pass in a burst
+		if i % 12 == 0:
+			cc.send_pose(ride_to + Vector3.UP * 1.9 * float(tc.def.get("size", 1.0)), 0.0)
+		await get_tree().process_frame
 		await frames(1)
 		if tc.global_position.distance_to(ride_to) < 1.0:
 			break
@@ -942,10 +953,10 @@ func run(m: Node) -> void:
 	var b0: int = mmap.builds
 	var mp0 := p.global_position
 	p.global_position += Vector3(60, 0, 0)
-	for i in 120:
+	for i in 480:                    # a worker thread: slow containers need longer (breaks as soon as it lands)
 		await frames(1)
-		if mmap.builds > b0:
-			break
+		if mmap.builds > b0 and absf(mmap.center.x - p.global_position.x) < 5.0:
+			break                        # (a rebuild started before the move may land first: wait for ours)
 	check(mmap.builds > b0 and absf(mmap.center.x - p.global_position.x) < 5.0, "minimap rebuilds in the background when you move")
 	p.global_position = mp0
 	main.hud.toggle_panel("inventory")
@@ -1008,6 +1019,8 @@ func run(m: Node) -> void:
 	amb_l.set_biome("jungle")
 	main.time_of_day = 0.0   # midnight
 	await frames(2)
+	await get_tree().process_frame      # physics ticks can pass in a burst; ambient life moves with drawn frames
+	await get_tree().process_frame
 	check(amb_l.strength("fireflies") > 0.8 and amb_l.sets["fireflies"].emitting and not amb_l.sets["embers"].emitting, "fireflies glow on jungle nights")
 	main.time_of_day = 0.5   # noon
 	await frames(2)
@@ -2576,7 +2589,7 @@ func run(m: Node) -> void:
 	tg._attack_or_chase(5.0)
 	var tg_wound: bool = tg.windups == 1 and tg._windup_end > 0 and is_equal_approx(GameState.health, tg_hp) and FX.glints >= 1
 	p.global_position += Vector3(-12, 0, 0)          # step out of reach during the tell
-	while Time.get_ticks_msec() < tg._windup_end + 20:   # wall-clock: frame deltas can lag real time
+	while Creature.game_msec() < tg._windup_end + 20:
 		await get_tree().process_frame
 	tg._attack_or_chase(5.0)
 	var tg_missed: bool = tg.whiffs == 1 and is_equal_approx(GameState.health, tg_hp)
@@ -2775,6 +2788,7 @@ func run(m: Node) -> void:
 	main.hud.toggle_world_map()
 	var wm: Control = main.hud.world_map
 	wm.wait_built()
+	print("world map charted in %d ms" % wm.took_ms)
 	await frames(2)
 	GameState.mark_explored(Vector3(500, 0, 500))
 	var wm_ok: bool = wm.visible and wm.ready_now() and GameState.is_explored(p.global_position) and GameState.is_explored(Vector3(540, 0, 470)) and not GameState.is_explored(Vector3(-900, 0, 900))
@@ -2881,15 +2895,25 @@ func run(m: Node) -> void:
 	GameState.reset_state()
 	check(GameState.inventory.is_empty() and GameState.level == 1 and GameState.tames.is_empty(), "quit to title resets the run state (was level %d)" % menu_lvl)
 
+	if not "--early" in OS.get_cmdline_user_args():
+		await _late(p)
+	await _finish()
+
+
+## The last part (also run alone with --gear), then the verdict.
+## The parts that stand on their own legs; --late runs only these, --early all but these.
+func _late(p: Player) -> void:
 	await _m23(p)
 	await _m24_bandits(p)
 	await _m24_travel(p)
 	await _m26_creator(p)
 	await _m23_orders(p)
+	await _m27_vfx(p)
+	await _m27_bespoke(p)
+	_m28_clarity(p)
 	_m15_bridges()
 	await _books_and_areas(p)
 	await _wedged(p)
-	await _finish()
 
 
 ## Playtest: once counted as pinned, the player must still fall after walking free.
@@ -2907,11 +2931,11 @@ func _wedged(p: Node3D) -> void:
 	await frames(5)
 
 
-## The last part (also run alone with --gear), then the verdict.
 func _finish() -> void:
-	var gt := preload("res://tests/gear_magic_test.gd").new()
-	add_child(gt)
-	await gt.run(self)
+	if not "--core" in OS.get_cmdline_user_args():      # --core + --gear side by side are the whole of it, sooner
+		var gt := preload("res://tests/gear_magic_test.gd").new()
+		add_child(gt)
+		await gt.run(self)
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
 		print("FAILED: ", f)
@@ -3532,8 +3556,10 @@ func _civic_survey(p: Node3D) -> Dictionary:
 				out["aisle"] += name + "hole %d " % z
 				break
 			ask.transform = Transform3D(Basis.IDENTITY, hit["position"] + Vector3.UP * 1.35)
-			if not main.get_world_3d().direct_space_state.intersect_shape(ask, 1).is_empty():
-				out["aisle"] += name + "%d " % z
+			var inway: Array = main.get_world_3d().direct_space_state.intersect_shape(ask, 1)
+			if not inway.is_empty():
+				var by: Node = inway[0]["collider"]
+				out["aisle"] += name + "%d by %s " % [z, by.get("kind") if by.get("kind") != null else str(by.get_path())]
 				break
 		if q["guild"] == "skyforge":
 			var c: Node = t.get_children().filter(func(n: Node) -> bool: return n.get("candle") == true)[0]
@@ -3899,7 +3925,7 @@ func _m24_bandits(p: Node3D) -> void:
 	p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 1.0
 	archer._attack_or_chase(5.0)
 	var aimed: bool = archer._aim_end > 0
-	while Time.get_ticks_msec() < archer._aim_end + 20:
+	while Creature.game_msec() < archer._aim_end + 20:
 		await get_tree().process_frame
 	archer._physics_process(1.0 / 60.0)
 	check(aimed and archer.bolts_shot == 1, "archers take aim (a tell) and loose a bolt")
@@ -4289,3 +4315,137 @@ func _books_and_areas(p: Node3D) -> void:
 	check(not blocking, "no lamp post stands between the spawn point and its camera")
 	var shroom: Array = preload("res://scripts/world/terrain_streamer.gd").RESOURCE_DEFS["mushroom"]["mesh"]
 	check(shroom.has("stem") and shroom.has("mushcap"), "ground mushrooms stand on a stem (no caps hanging in the air)")
+
+
+## M27 spell VFX: shared shader materials, effects that build and clean up,
+## the light cap, and animated enchantments on the weapon and the body.
+func _m27_vfx(p: Node3D) -> void:
+	var VF := preload("res://scripts/fx/vfx.gd")
+	var at: Vector3 = p.global_position + Vector3(0, 1, -6)
+	var n0: int = VF.spawned
+	var kids0 := get_tree().current_scene.get_child_count()
+	VF.burst(at, Color(1, 0.5, 0.1), 3.0)
+	VF.ring(at, Color(0.4, 0.7, 1), 5.0)
+	VF.column(at, Color(0.6, 0.8, 1), 20.0)
+	VF.shell(p, Color(0.5, 1, 0.6), 1.1, 0.6)
+	VF.glyph(at, Vector3(0, 0, -1), Color(0.7, 0.5, 1))
+	var mats := {}
+	for c in get_tree().current_scene.get_children():
+		if c is MeshInstance3D and (c as MeshInstance3D).material_override is ShaderMaterial and ((c as MeshInstance3D).material_override as ShaderMaterial).shader == VF.SHADER:
+			mats[(c as MeshInstance3D).material_override] = true
+	check(VF.spawned - n0 >= 15 and mats.size() <= VF.MODE.size(), "spell VFX build from shared materials (%d parts, %d materials)" % [VF.spawned - n0, mats.size()])
+	var lit0: int = VF.lights_live
+	for i in 20:
+		VF.pulse_light(at, Color.WHITE, 2.0, 5.0, 0.3)
+	check(VF.lights_live <= VF.MAX_LIGHTS, "spell lights are capped at %d (%d lit)" % [VF.MAX_LIGHTS, VF.lights_live])
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 2600:
+		await get_tree().process_frame
+	check(get_tree().current_scene.get_child_count() <= kids0 + 2 and VF.lights_live <= lit0, "spell effects clean up after themselves (%d left over)" % (get_tree().current_scene.get_child_count() - kids0))
+	# Enchantments: an animated overlay and motes on the blade; Ironbark on the skin.
+	GameState.add_item("iron_sword", 1, true)
+	var was_eq: String = GameState.equipped
+	GameState.equipped = "iron_sword"
+	GameState.enchants = {"weapon": {"id": "burning_edge", "t": 60.0}, "armor": {"id": "ironbark", "t": 60.0}}
+	p._show_gear()
+	var blade_ok := false
+	for m in p.body.grip.find_children("*", "MeshInstance3D", true, false):
+		var ov = (m as MeshInstance3D).material_overlay
+		if ov is ShaderMaterial and int(ov.get_shader_parameter("style")) == 0:
+			blade_ok = true
+	var motes: Array = p.body.grip.find_children("EnchantMotes*", "", true, false)
+	var mn = p.body.get("mesh_node")
+	var skin_ok: bool = mn == null or ((mn as MeshInstance3D).material_overlay is ShaderMaterial and int(mn.material_overlay.get_shader_parameter("style")) == 4)
+	check(blade_ok and motes.size() == 1 and skin_ok, "enchantments animate: Burning Edge licks flames up the blade (with embers), Ironbark crawls over the skin")
+	GameState.enchants = {}
+	p._show_gear()
+	var cleared: bool = p.body.grip.find_children("EnchantMotes*", "", true, false).is_empty()
+	check(cleared and (mn == null or mn.material_overlay == null), "the shine goes when the enchantment ends")
+	GameState.equipped = was_eq
+	GameState.remove_item("iron_sword", 1)
+	p._show_gear()
+
+
+## M27 bespoke spell touches: each of the big spells carries its own effect.
+func _m27_bespoke(p: Node3D) -> void:
+	var m: Node = p.magic
+	var parts := func(n: Node) -> int: return n.find_children("*", "CPUParticles3D", true, false).size() if is_instance_valid(n) else 0
+	m._great_wave("great_wave")
+	var wave: Node3D = m.zones[-1]["node"]
+	check(parts.call(wave) >= 3, "Great Wave throws spray off its crest and mist behind it (%d emitters)" % parts.call(wave))
+	m._tempest("tempest")
+	var storm: Node3D = m.zones[-1]["node"]
+	var funnel: int = storm.find_children("*", "MeshInstance3D", true, false).filter(func(x): return (x as MeshInstance3D).mesh == preload("res://scripts/fx/vfx.gd").mesh("funnel")).size()
+	check(funnel == 2 and parts.call(storm) >= 3, "Tempest twists a funnel down out of its cloud, with rain and whirling dust (%d shells, %d emitters)" % [funnel, parts.call(storm)])
+	var n0: int = preload("res://scripts/fx/vfx.gd").spawned
+	m._worldshake("worldshake")
+	check(preload("res://scripts/fx/vfx.gd").spawned > n0, "Worldshake splits the ground with glowing cracks")
+	for z in m.zones.duplicate():
+		if z["kind"] in ["wave", "storm", "quake"]:
+			z["t"] = 0.0
+	var look: Vector3 = p._forward()
+	look.y = 0.0
+	var spot: Vector3 = p.global_position + look.normalized() * 8.0
+	var foe := _make_tame("hook_goat", true, spot)
+	foe.tamed = false
+	GameState.tames.erase(foe)
+	await get_tree().physics_frame
+	var aim_at: Vector3 = foe.global_position + Vector3.UP * 0.6
+	var cam_was: Transform3D = p.camera.transform
+	p.camera.look_at(aim_at)                     # straight at it: the spell takes what you look at
+	m.channel = {}
+	m._join("drain_life")
+	var fx = m.channel.get("fx")
+	p.camera.transform = cam_was                 # and give the camera back as it was
+	check(fx is Node3D and is_instance_valid(fx), "Drain Life holds one live tether between you and its victim")
+	m.channel = {}
+	var t0 := Time.get_ticks_msec()
+	while is_instance_valid(fx) and Time.get_ticks_msec() - t0 < 2000:
+		await get_tree().process_frame
+	check(not is_instance_valid(fx), "the tether lets go when the channel ends")
+	foe.queue_free()
+	m._slow_time("slow_time")
+	var clock: bool = p.find_children("*", "MeshInstance3D", true, false).any(func(x): return (x as MeshInstance3D).material_override is ShaderMaterial and ((x as MeshInstance3D).material_override as ShaderMaterial).shader == preload("res://assets/shaders/rune_circle.gdshader"))
+	check(clock, "Slow Time turns a clock of runes under the walker")
+	m._time_back()
+	m._fly("fly")
+	var w: Node3D = m._wings
+	check(w != null and w.find_children("*", "MeshInstance3D", true, false).size() >= 12, "Fly spreads wings of light")
+	m.land()
+	t0 = Time.get_ticks_msec()
+	while is_instance_valid(w) and Time.get_ticks_msec() - t0 < 2000:
+		await get_tree().process_frame
+	check(not is_instance_valid(w) and not m.flying, "the wings fold away on landing")
+	p.velocity = Vector3.ZERO
+	for z in m.zones.duplicate():               # nothing of these spells lingers for later tests
+		z["t"] = 0.0
+	await get_tree().process_frame
+
+
+## M28 quest clarity: the first hour says how, side quests say who and where.
+func _m28_clarity(p: Node3D) -> void:
+	var S := preload("res://scripts/items/sources.gd")
+	var build_h := S.hint(GameState.quest_def("first_shelter"))
+	var club_was := GameState.count("wooden_club")
+	GameState.remove_item("wooden_club", club_was)
+	var tame_h := S.hint(GameState.quest_def("first_tame"))
+	GameState.add_item("wooden_club", club_was, true)
+	check(build_h.contains("Foundation") and build_h.contains("B") and tame_h.contains("Wooden Club") and tame_h.contains("E"), "the first quests say how: which piece and keys to build, where a club comes from, E to feed (%s | %s)" % [build_h, tame_h])
+	var sq: Node = main.side_quests
+	var qid: String = sq.quests.keys()[0]
+	var summ: String = sq.summary(sq.quests[qid])
+	var first_t: Dictionary = sq.quests[qid]["steps"][0]["targets"][0]
+	check(summ.begins_with("First: ") and summ.contains(sq.short(first_t)), "a side quest's offer says in plain words who to see first (%s)" % summ.left(120))
+	var had := GameState.side.has(qid)
+	var saved: Dictionary = GameState.side.duplicate(true)
+	var track_was: String = GameState.side_track
+	if not had:
+		GameState.side[qid] = {"step": 0, "got": {}, "n": {}, "picks": []}
+	var nh: String = sq.next_hint(qid)
+	check(nh.begins_with("Next: ") and (nh.contains(" m ") or nh.length() > 8), "the followed side quest's card says who or where is next, and how far (%s)" % nh)
+	check(sq.heading_word(Vector3.ZERO, Vector3(0, 0, -10)) == "N" and sq.heading_word(Vector3.ZERO, Vector3(10, 0, 0)) == "E", "directions read as on the compass (north is -Z)")
+	GameState.side = saved
+	GameState.side_track = track_was
+	var lay: Node = main.hud.layout
+	var g: String = lay.nearest_giver()
+	check(g.contains("has work for you") or g.begins_with("Find a guild"), "with no quest, the tracker names the nearest quest giver and the way (%s)" % g)

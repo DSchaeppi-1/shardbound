@@ -1,0 +1,26 @@
+{
+"_doc": ["What can be broken out of the ground (scripts/world/mining.gd). hard: the least a tool must manage (see tools): 0 bare hands, 1 a stone pick, 2 a hunter or iron pick, 3 an elemental pick, 4 an aethersteel pick. A Legendary pick manages one more.",
+"total: what a node of plain size holds, dealt out as it comes apart; better picks get more out of it (the tool's harvest numbers, or 15% a step above what it needs).",
+"becomes: what a rock, ore or crystal of the scatter turns into, by how hard the country is (tier 1..5, as for plants) and where (ash, heights, or any). share = how many of them; the first that comes up wins.",
+"spells: what each piece of magic manages, by the walker's level."],
+"tools": {"pick": {"primitive": 1, "hunter": 2, "iron": 2, "elemental": 3, "aethersteel": 4}, "other": 1},
+"needs": ["bare hands", "a Stone Pick", "a Hunter or Iron Pick", "an Elemental Pick", "an Aethersteel Pick"],
+"spells": {"stonebreak": [[1, 1], [9, 2], [22, 3]], "worldshake": [[1, 3]], "deepcall": [[1, 4]]},
+"veins": {
+"rock": {"name": "Rock", "hard": 0, "total": {"stone": 45, "flint": 26}},
+"streaked_rock": {"name": "Rust-streaked Rock", "hard": 0, "total": {"stone": 36, "flint": 8, "metal_ore": 12}, "hp": 170, "scale": [1.0, 1.7], "stone": "rock", "vein": "iron", "bits": "small"},
+"ore": {"name": "Iron Vein", "hard": 1, "total": {"metal_ore": 40, "stone": 16}, "vein": "iron", "bits": "nuggets"},
+"rich_ore": {"name": "Rich Iron Vein", "hard": 2, "total": {"metal_ore": 80, "stone": 14}, "hp": 380, "scale": [1.7, 2.2], "stone": "ore", "vein": "rich", "bits": "nuggets"},
+"crystal": {"name": "Aether Crystal", "hard": 1, "total": {"aether_shard": 13, "stone": 8}},
+"drake_fossil": {"name": "Drake Fossil", "hard": 2, "total": {"ember_scale": 5, "stone": 14}, "hp": 320, "scale": [1.2, 1.7], "stone": "ash", "vein": "ember", "bits": "scales"},
+"storm_geode": {"name": "Storm Geode", "hard": 2, "total": {"storm_crystal": 4, "stone": 12}, "hp": 320, "scale": [1.1, 1.6], "stone": "rock_dark", "vein": "storm", "bits": "shards"},
+"moonsilver_vein": {"name": "Moonsilver Vein", "hard": 3, "total": {"moonsilver": 11, "stone": 14}, "hp": 460, "scale": [1.2, 1.8], "stone": "rock_dark", "vein": "moon", "bits": "nuggets"},
+"fallen_star": {"name": "Fallen Star", "hard": 4, "total": {"starmetal": 5, "aether_shard": 6}, "hp": 700, "scale": [1.4, 1.9], "stone": "star_rock", "vein": "star", "bits": "shards"}
+},
+"becomes": {
+"rock": [{"to": "streaked_rock", "tier": 1, "share": 0.16}, {"to": "storm_geode", "tier": 4, "in": "heights", "share": 0.05}],
+"ore": [{"to": "fallen_star", "tier": 5, "share": 0.09}, {"to": "drake_fossil", "tier": 2, "in": "ash", "share": 0.34}, {"to": "storm_geode", "tier": 3, "in": "heights", "share": 0.28}, {"to": "storm_geode", "tier": 3, "in": "plains", "share": 0.12}, {"to": "moonsilver_vein", "tier": 3, "share": 0.24}, {"to": "rich_ore", "tier": 2, "share": 0.18}],
+"crystal": []
+},
+"colors": {"iron": ["#c8682c", 0.0], "rich": ["#ff9a3c", 0.25], "ember": ["#ff5a22", 1.0], "storm": ["#b8a0ff", 1.1], "moon": ["#dfeeff", 0.45], "star": ["#62ffe0", 1.7]}
+}
