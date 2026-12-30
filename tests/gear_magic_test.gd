@@ -27,6 +27,7 @@ func run(smoke: Node) -> void:
 	await _mining()
 	await _earned()
 	await _audit()
+	await _world_rules()
 	_engrams()
 	await _magic()
 	await _menu()
@@ -964,6 +965,157 @@ func _audit() -> void:
 	menu.close()
 	t.check(tabs_ok, "every tab of the engrams page shows what it says")
 	GameState.reset_state()
+
+
+## The sliders of the settings: each moves what it says, both ways.
+func _world_rules() -> void:
+	var keep: Dictionary = Settings.values.duplicate()
+	var real := Settings.path
+	Settings.path = "user://rules_test.cfg"
+	Settings.reset_rules()
+	GameState.reset_state()
+	p.global_position = Vector3(60, GameData.height(60, 60) + 1.0, 60)
+	await t.frames(2)
+	var Trade := preload("res://scripts/npc/trade.gd")
+	var ewe := Creature.of("bell_ewe")
+	ewe.setup("bell_ewe", 10)
+	t.main.add_child(ewe)
+	ewe.set_physics_process(false)
+	ewe.global_position = p.global_position + Vector3(6, 0, 0)
+	var pet := Creature.of("bell_ewe")
+	pet.setup("bell_ewe", 10, {"species": "bell_ewe", "level": 10, "tamed": true, "maturity": 1.0, "points": {"hp": 2, "damage": 2, "speed": 2, "carry": 3}, "hp": 50.0})
+	t.main.add_child(pet)
+	pet.set_physics_process(false)
+	pet.global_position = p.global_position + Vector3(9, 0, 0)
+	var hut: Node = preload("res://scripts/player/building_system.gd").spawn_piece(t.main, "foundation", "stone", Transform3D(Basis(), p.global_position + Vector3(400, 0, 400)), Vector2i(9970, 9970), 0, "9970,9970,0,rules")
+	# each returns a number that must grow in step with its slider (or shrink: -1)
+	var tests := {
+		"day_length": [-1, func() -> float: t.main.time_of_day = 0.5; return t.main.clock_rate()],
+		"night_length": [-1, func() -> float: t.main.time_of_day = 0.05; return t.main.clock_rate()],
+		"tame_hunger": [1, func() -> float: pet.food = 90.0; pet._eat_check = 9.0; pet._tick_hunger(1.0); return 90.0 - pet.food],
+		"tame_time": [1, func() -> float: ewe.rules_moved(); return ewe.taming_needed],
+		"breed_time": [-1, func() -> float: pet.gestation = 50.0; pet._tick_breeding(1.0); var d: float = 50.0 - pet.gestation; pet.gestation = -1.0; return d],
+		"grow_time": [-1, func() -> float: pet.maturity = 0.5; pet._tick_breeding(1.0); var d: float = pet.maturity - 0.5; pet.maturity = 1.0; return d],
+		"tame_regen": [1, func() -> float: pet.food = 90.0; pet.hp = 10.0; pet._calm_t = 60.0; pet._tick_healing(1.0); return pet.hp - 10.0],
+		"tame_damage": [1, func() -> float: return pet.stat("damage")],
+		"wild_health": [1, func() -> float: ewe.rules_moved(); return ewe.max_hp],
+		"wild_damage": [1, func() -> float: return ewe.stat("damage")],
+		"wild_regen": [1, func() -> float: ewe.hp = 10.0; ewe._calm_t = 60.0; ewe.target = null; ewe._tick_healing(1.0); return ewe.hp - 10.0],
+		"raids": [1, func() -> float: t.main.keeper._tick = 99.0; t.main.keeper._raid_timer = 500.0; t.main.keeper._process(1.0); return 500.0 - t.main.keeper._raid_timer],
+		"xp": [1, func() -> float: GameState.level = 40; GameState.xp = 0; GameState.gain_xp(100); return float(GameState.xp)],
+		"harvest": [1, func() -> float: return GameState.walker_bonus("harvest")],
+		"damage": [1, func() -> float: ewe.max_hp = 9000.0; ewe.hp = 9000.0; p._hit_creature(ewe, 10.0, 0.0); return 9000.0 - ewe.hp],
+		"hunger": [1, func() -> float: GameState.food = 90.0; p._survival(1.0); return 90.0 - GameState.food],
+		"regen": [1, func() -> float: GameState.food = 90.0; GameState.max_health = 500.0; GameState.health = 100.0; p._survival(1.0); return GameState.health - 100.0],
+		"carry": [1, func() -> float: return GameState.max_carry()],
+		"wear": [1, func() -> float: GameState.made["stone_pick"] = {"q": 0, "dur": 1.0}; GameState.wear_down("stone_pick", 0.01); return 1.0 - float(GameState.made["stone_pick"]["dur"])],
+		"regrow": [1, func() -> float: return t.main.streamer.forage.minutes_back("carrot")],
+		"prices": [1, func() -> float: return float(Trade.price(Trade.shop_of("tilda_thwaite"), "aethersteel"))],
+		"decay": [1, func() -> float: hut.idle = 0.0; t.main.keeper._raid_timer = 500.0; t.main.keeper._tick = 0.0; t.main.keeper._process(0.0); return hut.idle],
+		"mutation": [1, func() -> float:
+			seed(77)                       # the same dice for all three
+			var n := 0
+			for i in 6000:
+				n += int(int(Creature.inherit(pet, pet)["mutations"]) > 0)
+			randomize()
+			return float(n)],
+		"wild_number": [1, func() -> float: return float(t.main.spawner.room())]}
+	var keys: Array = []
+	var wrong: Array = []
+	for g: Dictionary in Settings.rule_groups():
+		for r: Array in g["rules"]:
+			keys.append(r[0])
+			if not tests.has(r[0]) or str(r[5]).length() < 10 or float(r[2]) > 1.0 or float(r[3]) < 2.0:
+				wrong.append("%s: not covered" % r[0])
+				continue
+			var plain: float = tests[r[0]][1].call()
+			Settings.set_rule(r[0], 2.0)
+			var twice: float = tests[r[0]][1].call()
+			Settings.set_rule(r[0], 0.5)
+			var half: float = tests[r[0]][1].call()
+			Settings.set_rule(r[0], 1.0)
+			var up: float = twice / plain if tests[r[0]][0] == 1 else plain / twice
+			var down: float = plain / half if tests[r[0]][0] == 1 else half / plain
+			var slack := 0.3 if r[0] == "mutation" else 0.06
+			if absf(up - 2.0) > slack or absf(down - 2.0) > slack:
+				wrong.append("%s: x2 gave %.2f, x0.5 gave 1/%.2f" % [r[0], up, down])
+	ewe.rules_moved()
+	t.check(wrong.is_empty() and keys.size() >= 20 and keys.size() == tests.size(), "%d world rules, each doubles and halves what it says %s" % [keys.size(), wrong])
+	# hungry creatures: fewer feedings, as much food
+	var feeds := func(h: float) -> Array:
+		Settings.set_rule("tame_hunger", h)
+		var c := Creature.of("bell_ewe")
+		c.setup("bell_ewe", 10)
+		t.main.add_child(c)
+		c.set_physics_process(false)
+		c.state = Creature.State.UNCONSCIOUS
+		c.torpor = c.max_torpor
+		GameState.inventory["oats"] = 200
+		var n := 0
+		while not c.tamed and n < 100:
+			c.feed("oats")
+			n += 1
+		var used := 200 - GameState.count("oats")
+		GameState.tames.erase(c)
+		c.queue_free()
+		return [n, used]
+	var a: Array = feeds.call(1.0)
+	var b: Array = feeds.call(3.0)
+	var s_: Array = feeds.call(0.5)
+	Settings.set_rule("tame_hunger", 1.0)
+	t.check(b[0] < a[0] * 0.5 and s_[0] > a[0] * 1.7 and absi(b[1] - a[1]) <= 3 and absi(s_[1] - a[1]) <= 2, "a hungrier creature is won over in fewer feedings with as much food (feedings, pieces: x1 %s, x3 %s, x0.5 %s)" % [a, b, s_])
+	# healing waits for the end of the fight
+	ewe.hp = ewe.max_hp * 0.5
+	ewe.take_damage(1.0, 0.0, null)
+	var hurt := ewe.hp
+	ewe.target = null
+	for i in 9:
+		ewe._tick_healing(1.0)
+	var waits: bool = ewe.hp == hurt
+	for i in 20:
+		ewe._tick_healing(1.0)
+	Settings.set_rule("wild_regen", 0.0)
+	var healed := ewe.hp
+	ewe._tick_healing(5.0)
+	t.check(waits and healed > hurt and ewe.hp == healed, "wounds close ten seconds after the last blow, and never at 0")
+	# no money machine
+	Settings.set_rule("prices", 0.25)
+	var shop: Dictionary = Trade.shop_of("tilda_thwaite")
+	var cheap: bool = ["berries", "saffron", "aethersteel", "iron_sword"].all(func(id: String) -> bool: return Trade.offer(shop, id) < Trade.price(shop, id) or Trade.offer(shop, id) == 0)
+	t.check(cheap, "nobody buys dearer than they sell, even at the lowest prices")
+	# the page
+	Settings.set_rule("prices", 1.0)
+	Settings.set_rule("xp", 3.0)
+	var hud: Node = t.main.hud
+	hud.settings_tab = "world"
+	hud.toggle_panel("settings")
+	await t.frames(2)
+	var sl: HSlider = hud.panel_body.find_child("Rule_xp", true, false).find_child("Slider", true, false) if hud.panel_body.find_child("Rule_xp", true, false) else null
+	var all_: int = hud.panel_body.get_children().filter(func(c: Node) -> bool: return str(c.name).begins_with("Rule_")).size()
+	var there: bool = sl != null and is_equal_approx(sl.value, 3.0) and all_ == keys.size()
+	if sl:
+		sl.value = 5.0
+	Settings.values = {}
+	Settings.load_settings()
+	t.check(there and is_equal_approx(Settings.rule("xp"), 5.0), "the settings show all %d and remember them" % all_)
+	hud.settings_tab = "game"
+	hud.close_panel()
+	Settings.host_rules = {"_": 1.0, "xp": 2.0}
+	var guest: bool = Settings.rule("xp") == 2.0 and Settings.rule("harvest") == 1.0
+	Settings.host_rules = {}
+	t.check(guest, "guests play by the host's rules")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://rules_test.cfg"))
+	Settings.path = real
+	Settings.values = keep
+	Settings.reset_rules()
+	Settings.values = keep
+	preload("res://scripts/player/building_system.gd").remove_piece(hut)
+	GameState.tames.erase(pet)
+	pet.queue_free()
+	ewe.queue_free()
+	t.main.time_of_day = 0.4
+	GameState.reset_state()
+	await t.frames(2)
 
 
 func _engrams() -> void:

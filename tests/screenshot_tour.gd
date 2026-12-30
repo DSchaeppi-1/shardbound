@@ -2420,6 +2420,14 @@ func _quest_texts(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	main.hud.toggle_panel("quests")
 	await _snap(out_dir, "quest_log")
 	main.hud.close_panel()
+	main.hud.settings_tab = "world"
+	Settings.values["rule_tame_time"] = 0.5
+	Settings.values["rule_xp"] = 2.0
+	main.hud.toggle_panel("settings")
+	await _snap(out_dir, "world_rules")
+	Settings.reset_rules()
+	main.hud.settings_tab = "game"
+	main.hud.close_panel()
 	main.hud.chart_world()
 	main.hud.world_map.wait_built()
 	main.hud.menu.open("map")

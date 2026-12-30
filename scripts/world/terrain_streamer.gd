@@ -1076,7 +1076,7 @@ func _place_resource(root: Node3D, key: Vector2i, idx: int, kind: String, p: Vec
 	var def: Dictionary = _defs[kind]
 	var s := rng.randf_range(def["scale"][0], def["scale"][1])
 	var rot := rng.randf() * TAU
-	if harvested.has(id) and Time.get_unix_time_from_system() - harvested[id] < 600.0:
+	if harvested.has(id) and Time.get_unix_time_from_system() - harvested[id] < 600.0 * Settings.rule("regrow"):
 		return   # respawns after 10 minutes
 	var body := StaticBody3D.new()
 	body.set_script(HarvestableScript)

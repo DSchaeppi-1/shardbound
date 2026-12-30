@@ -91,11 +91,12 @@ static func favor(shop: Dictionary) -> float:
 
 
 static func price(shop: Dictionary, id: String) -> int:
-	return maxi(1, ceili(worth(id) * lerpf(1.7, 1.25, favor(shop))))
+	return maxi(1, ceili(worth(id) * lerpf(1.7, 1.25, favor(shop)) * Settings.rule("prices")))
 
 
 static func offer(shop: Dictionary, id: String) -> int:
 	var v := worth(id) * lerpf(0.5, 0.7, favor(shop)) * (1.0 if deals_in(shop, id) else 0.5)
+	v = minf(v, price(shop, id) * 0.8)         # never more than they ask for it, however low prices are set
 	return int(v) if v >= 1.0 else 0
 
 

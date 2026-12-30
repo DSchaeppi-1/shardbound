@@ -170,7 +170,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	if _t < 0.25 or player == null or not is_instance_valid(player):
 		return
-	wait(_t * 1440.0 / float(main.DAY_LENGTH))
+	wait(_t * 1440.0 / float(main.DAY_LENGTH) * float(main.clock_rate()))
 	_t = 0.0
 
 

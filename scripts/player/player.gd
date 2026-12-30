@@ -528,14 +528,14 @@ func _fluid_check(dt: float) -> void:
 
 func _survival(dt: float) -> void:
 	GameState.mana = minf(GameState.max_mana(), GameState.mana + dt * GameState.mana_regen_at(global_position.x, global_position.z))
-	GameState.food = maxf(0.0, GameState.food - dt * 0.12 * GameState.companion_bonus("food_drain"))
+	GameState.food = maxf(0.0, GameState.food - dt * 0.12 * GameState.companion_bonus("food_drain") * Settings.rule("hunger"))
 	if GameState.food <= 0.0:
 		_starve_tick += dt
 		if _starve_tick > 1.0:
 			_starve_tick = 0.0
 			take_damage(2.0, 0.0, null)
 	elif GameState.health < GameState.max_health and GameState.food > 30.0:
-		GameState.health = minf(GameState.max_health, GameState.health + dt * 0.8 * (1.0 + GameState.set_bonus("health_regen")))
+		GameState.health = minf(GameState.max_health, GameState.health + dt * 0.8 * (1.0 + GameState.set_bonus("health_regen")) * Settings.rule("regen"))
 
 
 func _district_check() -> void:
@@ -882,6 +882,7 @@ func _dig() -> void:
 func _hit_creature(c: Creature, dmg: float, torp: float) -> void:
 	if c.tamed:
 		return
+	dmg *= Settings.rule("damage")
 	if buff_t > 0.0:
 		dmg *= buff_mult
 	combat_target = c

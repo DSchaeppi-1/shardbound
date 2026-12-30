@@ -280,7 +280,7 @@ func _process(dt: float) -> void:
 func tick(dt: float) -> void:
 	if player == null or not is_instance_valid(player):
 		return
-	var per_s: float = 1440.0 / float(main.DAY_LENGTH)       # game minutes per real second
+	var per_s: float = 1440.0 / float(main.DAY_LENGTH) * float(main.clock_rate())       # game minutes per real second
 	var hud: Node = main.hud
 	if talking and (not is_instance_valid(talking) or not (hud.panel.visible and hud._panel_mode == "npc") or player.global_position.distance_to(talking.global_position) > 9.0):
 		talking = null

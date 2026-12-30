@@ -973,8 +973,101 @@ func _slider(key: String, lo: float, hi: float, step: float, label: String) -> H
 	return row
 
 
+var settings_tab := "game"         # game | world
+
+
+func _settings_tabs() -> void:
+	var row := HBoxContainer.new()
+	row.name = "Tabs"
+	for t: Array in [["game", "Sound, picture and keys"], ["world", "World rules"]]:
+		var b := Button.new()
+		b.name = t[0]
+		b.text = t[1]
+		b.toggle_mode = true
+		b.button_pressed = settings_tab == t[0]
+		b.custom_minimum_size = Vector2(250, 38)
+		b.pressed.connect(func() -> void:
+			settings_tab = t[0]
+			_fill_settings(), CONNECT_DEFERRED)
+		row.add_child(b)
+	panel_body.add_child(row)
+
+
+## Sliders for how the game plays (data/world_rules.json).
+func _world_rules() -> void:
+	var guest: bool = not Settings.host_rules.is_empty()
+	var intro := _label("You play by the host's rules while you are in their world." if guest else "How the world treats you. x1 is the game as designed; changes work at once, in every game you load.", 13, Color(0.75, 0.75, 0.72))
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD
+	intro.custom_minimum_size = Vector2(590, 0)
+	panel_body.add_child(intro)
+	for g: Dictionary in Settings.rule_groups():
+		panel_body.add_child(_label("\n" + str(g["name"]), 18, Color(1, 0.9, 0.5)))
+		for r: Array in g["rules"]:
+			panel_body.add_child(_rule_row(r, guest))
+	var back := Button.new()
+	back.name = "RulesBack"
+	back.text = "Set everything back to x1"
+	back.disabled = guest or Settings.my_rules().is_empty()
+	back.pressed.connect(func() -> void:
+		Settings.reset_rules()
+		Settings.save_settings()
+		_rules_moved()
+		_fill_settings(), CONNECT_DEFERRED)
+	panel_body.add_child(back)
+
+
+func _rule_row(r: Array, guest: bool) -> Control:
+	var key := str(r[0])
+	var box := VBoxContainer.new()
+	box.name = "Rule_" + key
+	box.add_theme_constant_override("separation", 0)
+	var row := HBoxContainer.new()
+	var l := _label(str(r[1]), 14)
+	l.custom_minimum_size = Vector2(210, 0)
+	row.add_child(l)
+	var s := HSlider.new()
+	s.name = "Slider"
+	s.min_value = float(r[2])
+	s.max_value = float(r[3])
+	s.step = float(r[4])
+	s.value = Settings.rule(key)
+	s.editable = not guest
+	s.custom_minimum_size = Vector2(290, 24)
+	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var show_ := func(v: Label) -> void:
+		v.text = "x%s" % String.num(s.value, 2)
+		v.modulate = Color.WHITE if is_equal_approx(s.value, 1.0) else Color(1, 0.85, 0.4)
+	var val := _label("", 15)
+	val.custom_minimum_size = Vector2(60, 0)
+	show_.call(val)
+	s.value_changed.connect(func(v: float) -> void:
+		Settings.set_rule(key, v)
+		show_.call(val)
+		Settings.save_settings()
+		_rules_moved()
+		var back := panel_body.get_node_or_null("RulesBack") as Button
+		if back:
+			back.disabled = Settings.my_rules().is_empty())
+	row.add_child(s)
+	row.add_child(val)
+	box.add_child(row)
+	var about := _label(str(r[5]), 12, Color(0.68, 0.68, 0.66))
+	about.autowrap_mode = TextServer.AUTOWRAP_WORD
+	about.custom_minimum_size = Vector2(590, 0)
+	box.add_child(about)
+	return box
+
+
+func _rules_moved() -> void:
+	get_tree().call_group("creature", "rules_moved")
+
+
 func _fill_settings() -> void:
 	_clear_panel("Settings (F2)")
+	_settings_tabs()
+	if settings_tab == "world":
+		_world_rules()
+		return
 	for spec in [["master", 0, 1, 0.05, "Master volume"], ["music", 0, 1, 0.05, "Music"], ["sfx", 0, 1, 0.05, "Effects"],
 			["ambience", 0, 1, 0.05, "Ambience"], ["mouse_sens", 0.2, 3, 0.05, "Mouse sensitivity"], ["fov", 55, 100, 1, "Field of view"]]:
 		panel_body.add_child(_slider(spec[0], spec[1], spec[2], spec[3], spec[4]))

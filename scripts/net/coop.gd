@@ -37,6 +37,7 @@ var _pose_t := 0.0
 
 func _ready() -> void:
 	add_to_group("coop")
+	Settings.rules_changed.connect(send_rules)
 	Events.gear_changed.connect(func() -> void: _look_due = true)
 	multiplayer.peer_connected.connect(func(_id: int) -> void: _look_due = true)      # newcomers have not seen us yet
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -83,6 +84,8 @@ func leave() -> void:
 	if multiplayer.multiplayer_peer and not (multiplayer.multiplayer_peer is OfflineMultiplayerPeer):
 		multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	if apply_world:
+		Settings.host_rules = {}
 	for id in avatars.keys():
 		_drop_avatar(id)
 	for id in puppets.keys():
@@ -115,7 +118,21 @@ func _on_peer_connected(id: int) -> void:
 			pieces.append(s.to_save())
 	var tod: float = world.time_of_day if world else 0.3
 	_welcome.rpc_id(id, GameData.world_seed, tod, pieces)
+	_take_rules.rpc_id(id, Settings.my_rules())
 	_status("A Riftwalker joined (%d connected)" % peer_count())
+
+
+## Everybody plays by the host's world rules (settings).
+func send_rules() -> void:
+	if online() and is_host() and peer_count() > 0:
+		_take_rules.rpc(Settings.my_rules())
+
+
+@rpc("authority", "call_remote", "reliable")
+func _take_rules(r: Dictionary) -> void:
+	if apply_world:
+		Settings.host_rules = r.merged({"_": 1.0})         # never empty: that would mean our own
+		Settings.rules_changed.emit()
 
 
 @rpc("authority", "call_remote", "reliable")

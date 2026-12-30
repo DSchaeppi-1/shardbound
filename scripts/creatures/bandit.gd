@@ -375,14 +375,14 @@ func _recalc() -> void:
 	var sc: Dictionary = GameData.bandit_cfg.get("scaling", {})
 	var r: Dictionary = GameData.bandit_cfg.get("roles", {}).get(species_id, {})
 	var k := float(r.get("scale_hp", sc.get("hp", 0.05)))
-	max_hp = float(def.get("hp", 100)) * (1.0 + k * float(level - 1))
+	max_hp = float(def.get("hp", 100)) * (1.0 + k * float(level - 1)) * wild_rule("wild_health")
 
 
 func stat(s: String) -> float:
 	var v := super.stat(s)
 	if s == "damage":
 		var sc: Dictionary = GameData.bandit_cfg.get("scaling", {})
-		v = float(def.get("damage", 10)) * (1.0 + float(sc.get("damage", 0.05)) * float(level - 1))
+		v = float(def.get("damage", 10)) * (1.0 + float(sc.get("damage", 0.05)) * float(level - 1)) * wild_rule("wild_damage") * (Settings.rule("tame_damage") if tamed else 1.0)
 	if berserk:
 		if s == "speed":
 			v *= 1.35

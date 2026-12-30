@@ -40,7 +40,7 @@ func display_name() -> String:
 
 
 func walker_bonus(key: String, default_value: float = 1.0) -> float:
-	return float(walker().get("bonus", {}).get(key, default_value)) * artifact_bonus(key) * companion_bonus(key) * gear_bonus(key)
+	return float(walker().get("bonus", {}).get(key, default_value)) * artifact_bonus(key) * companion_bonus(key) * gear_bonus(key) * (Settings.rule(key) if key in ["harvest", "carry"] else 1.0)
 
 
 # ---------------------------------------------------------------- M23 companions
@@ -462,7 +462,7 @@ func wear_down(id: String, amount: float) -> void:
 		return
 	var m: Dictionary = made.get_or_add(id, {"q": 0, "dur": 1.0})
 	var was := float(m["dur"])
-	m["dur"] = maxf(0.0, was - amount / (1.0 + 0.35 * int(m["q"])) / mod(id, "wear"))
+	m["dur"] = maxf(0.0, was - Settings.rule("wear") * amount / (1.0 + 0.35 * int(m["q"])) / mod(id, "wear"))
 	if was > 0.0 and float(m["dur"]) <= 0.0:
 		Events.say("Your %s is worn out - repair it in your inventory (I)" % GameData.item_name(id))
 		Events.gear_changed.emit()
@@ -1038,7 +1038,7 @@ func eat(item_id: String) -> bool:
 # ---------------------------------------------------------------- progression
 
 func gain_xp(amount: int) -> void:
-	amount = int(round(amount * companion_bonus("xp")))
+	amount = int(round(amount * companion_bonus("xp") * Settings.rule("xp")))
 	xp += amount
 	while xp >= GameData.xp_for_level(level):
 		xp -= GameData.xp_for_level(level)

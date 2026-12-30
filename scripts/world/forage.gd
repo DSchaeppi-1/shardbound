@@ -206,7 +206,7 @@ func add_bush(key: Vector2i, node: Node3D, at: Vector3) -> void:
 
 
 static func minutes_back(id: String) -> float:
-	return float(Kitchen.tier(int(Kitchen.plants().get(id, {}).get("tier", 1)))["back"])
+	return float(Kitchen.tier(int(Kitchen.plants().get(id, {}).get("tier", 1)))["back"]) * Settings.rule("regrow")
 
 
 ## Once a second: what was picked long enough ago stands there again.

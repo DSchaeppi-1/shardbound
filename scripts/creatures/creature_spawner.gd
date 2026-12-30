@@ -41,8 +41,13 @@ func _process_inner(dt: float) -> void:
 			wild += 1
 	if target.get("in_undercroft"):
 		return
-	if wild < max_wild:
+	if wild < room():
 		spawn_one()
+
+
+## How many wild ones may be about (a world rule scales it).
+func room() -> int:
+	return roundi(max_wild * Settings.rule("wild_number"))
 
 
 func spawn_one() -> Creature:
@@ -93,7 +98,7 @@ func _spawn_herd(id: String, p: Vector3, lvl: int, g: Dictionary) -> int:
 		return 0
 	var made := 0
 	var extra := randi_range(int(herd[0]), int(herd[1])) - 1
-	for k in mini(extra, max_wild + 6 - get_child_count()):
+	for k in mini(extra, room() + 6 - get_child_count()):
 		var q := p + Vector3(randf_range(-9.0, 9.0), 0, randf_range(-9.0, 9.0))
 		if not GameData.fluid_at(q.x, q.z).is_empty():
 			continue
