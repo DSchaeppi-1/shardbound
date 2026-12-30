@@ -333,6 +333,13 @@ def stage_img(ctx: Ctx) -> None:
 
 # ------------------------------------------------------------------ stage: mesh
 
+def signed_volume(v, f) -> float:
+    """Positive when faces wind counter-clockwise seen from outside."""
+    import numpy as np
+    t = v[f]
+    return float(np.einsum("ij,ij->i", t[:, 0], np.cross(t[:, 1], t[:, 2])).sum() / 6.0)
+
+
 class MeshMaker:
     def __init__(self, ctx: Ctx):
         self.ctx = ctx
@@ -340,6 +347,11 @@ class MeshMaker:
             return
         import torch
         sys.path.insert(0, ctx.args.triposr)
+        try:
+            import torchmcubes  # noqa: F401  (compiled original, if it built)
+        except ImportError:
+            sys.path.insert(0, str(HERE / "shims"))   # scikit-image stand-in
+            log("mesh", "torchmcubes not installed - using the scikit-image marching cubes shim")
         from tsr.system import TSR
         from tsr.utils import remove_background, resize_foreground
         import rembg
@@ -373,13 +385,17 @@ class MeshMaker:
                 meshes = self.model.extract_mesh(codes, resolution=self.ctx.args.mc_res)
         m = meshes[0]
         code = codes[0]
+        v = np.asarray(m.vertices, dtype=np.float32)
+        f = np.asarray(m.faces)
+        if signed_volume(v, f) < 0:      # inside-out winding (marching-cubes flavours differ)
+            f = f[:, ::-1].copy()
 
         def color_fn(pts):
             with torch.no_grad():
                 q = self.model.renderer.query_triplane(self.model.decoder,
                                                        torch.as_tensor(pts, dtype=torch.float32, device="cuda"), code)
             return q["color"].float().cpu().numpy()
-        return np.asarray(m.vertices, dtype=np.float32), np.asarray(m.faces), color_fn
+        return v, f, color_fn
 
 
 def stage_mesh(ctx: Ctx) -> None:
