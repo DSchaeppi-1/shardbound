@@ -158,7 +158,7 @@ static func shelf_price(who: String, id: String) -> int:
 	var m: Dictionary = shelf(who)["pieces"].get(id, {})
 	if not m.is_empty():
 		v *= pow(Smith.score(m), 1.8)
-	return maxi(1, ceili(v * lerpf(1.7, 1.25, favor(shop))))
+	return maxi(1, ceili(v * lerpf(1.7, 1.25, favor(shop)) * Settings.rule("prices")))
 
 
 ## Why you can't buy it ("" = you can).
@@ -223,7 +223,7 @@ static func sell(who: String, id: String, n := 1) -> int:
 
 ## A bed for the night: up at seven, rested, fed and whole.
 static func bed_price(who: String) -> int:
-	return int(kind(shop_of(who)).get("bed", 0))
+	return ceili(float(kind(shop_of(who)).get("bed", 0)) * Settings.rule("prices"))
 
 
 static func rest(who: String) -> bool:
@@ -247,7 +247,7 @@ static func rest(who: String) -> bool:
 
 ## The card seller's study cards: three engram points, once a day, dearer each time.
 static func lesson_price(who: String) -> int:
-	return int(float(kind(shop_of(who)).get("lesson", 0)) * (1.0 + 0.35 * GameState.lessons))
+	return int(float(kind(shop_of(who)).get("lesson", 0)) * (1.0 + 0.35 * GameState.lessons) * Settings.rule("prices"))
 
 
 static func lesson(who: String) -> bool:
