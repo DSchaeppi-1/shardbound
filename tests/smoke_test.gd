@@ -2859,6 +2859,7 @@ func run(m: Node) -> void:
 	await _m24_bandits(p)
 	await _m24_travel(p)
 	await _m26_creator(p)
+	await _m23_orders(p)
 	await _finish()
 
 
@@ -4089,3 +4090,59 @@ func _waist(m: Mesh) -> float:
 			lo = minf(lo, v.x)
 			hi = maxf(hi, v.x)
 	return hi - lo
+
+
+## M23 tame orders: attack my target, stances, holding abilities.
+func _m23_orders(p: Node3D) -> void:
+	var CBT := preload("res://scripts/creatures/creature_bt.gd")
+	var at: Vector3 = p.global_position
+	var t1 := _make_tame("hook_goat", true, at + Vector3(3, 0, 0))
+	var t2 := _make_tame("hook_goat", false, at + Vector3(-3, 0, 0))
+	t1.state = Creature.State.FOLLOW
+	t2.state = Creature.State.FOLLOW
+	var foe := Creature.new()
+	foe.setup("hook_goat", 5)
+	main.spawner.add_child(foe)
+	foe.global_position = at + Vector3(0, 0, 14)
+	foe.state = Creature.State.WANDER
+	var n: int = p.order_tames_attack(foe)
+	check(n >= 2 and t1.target == foe and t1.ordered and t2.target == foe, "Attack my target sends every nearby tame at it (%d)" % n)
+	CBT.tick(t1)
+	check(t1.target == foe, "an attack order holds through the tame's thinking")
+	# Passive: drops fights it wasn't ordered into, ignores your foe and its attackers.
+	t1.bt_drop_target()
+	check(not t1.ordered and t1.target == null, "dropping the target ends the order")
+	while t1.stance != "passive":
+		t1.cycle_stance()
+	p.combat_target = foe
+	CBT.tick(t1)
+	t1.take_damage(1.0, 0.0, foe)
+	CBT.tick(t1)
+	check(t1.target == null, "a passive tame doesn't join your fight or hit back")
+	t1.order_attack(foe)
+	CBT.tick(t1)
+	check(t1.target == foe, "a passive tame still obeys an attack order")
+	# Aggressive: picks fights with wild creatures nearby.
+	t1.bt_drop_target()
+	p.combat_target = null
+	t1.cycle_stance()
+	var mid: String = t1.stance
+	t1.cycle_stance()
+	check(mid == "defensive" and t1.stance == "aggressive", "stances cycle passive -> defensive -> aggressive (%s)" % t1.stance)
+	CBT.tick(t1)
+	check(t1.target != null and not t1.target.tamed, "an aggressive tame attacks wild creatures near it")
+	t2.bt_drop_target()
+	p.combat_target = null
+	CBT.tick(t2)
+	check(t2.stance == "defensive" and (t2.target == null or not t2.target.tamed), "a defensive tame waits for your fight")
+	# Holding abilities.
+	t1.toggle_abilities()
+	var d := t1.to_save()
+	var t3 := _make_tame("hook_goat", true, at + Vector3(5, 0, 0))
+	t3._apply_save(d)
+	check(t3.stance == "aggressive" and t3.hold_abilities, "stance and held abilities are saved with the tame")
+	for c in [t1, t2, t3, foe]:
+		GameState.tames.erase(c)
+		c.queue_free()
+	p.combat_target = null
+	await get_tree().process_frame

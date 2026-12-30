@@ -285,7 +285,7 @@ func _set_help(full: bool) -> void:
 		return
 	help_label.text = """WASD move   Shift sprint   Space jump / fly up   Ctrl fly down
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
-1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame   N tame / mount ability
+1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame   N tame / mount ability   ; tames attack my target   ' tame stance   \\ tame holds ability
 7 8 9 0 spells   right button: readied spell   T (held) spell wheel   , . / quick food
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
 I inventory   C crafting   L spells   O engrams   J quests   F2 settings   F3 co-op   F5 save   F9 load   R guild spell (K cycle)   MMB lock-on   M map   P photo mode   Tab mouse
@@ -927,7 +927,7 @@ func toggle_panel(mode: String) -> void:
 # ------------------------------------------------------------------ settings
 
 const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "jump", "sprint", "descend",
-	"interact", "ability_q", "ability_f", "summon", "artifact_cycle", "dodge", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload",
+	"interact", "ability_q", "ability_f", "summon", "artifact_cycle", "dodge", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload", "tame_attack", "tame_stance", "tame_abilities",
 	"build_mode", "build_rotate", "build_tier", "craft_menu", "inventory", "spellbook", "engrams", "spell_wheel", "spell_1", "spell_2", "spell_3", "spell_4", "quick_2", "quick_3", "quick_4", "quest_log", "settings_menu", "coop_menu", "save", "load"]
 var rebinding := ""          # action waiting for a key press ("" = none)
 

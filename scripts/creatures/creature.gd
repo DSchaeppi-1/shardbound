@@ -39,6 +39,13 @@ var owner_name := ""
 var state := State.WANDER
 var maturity := 1.0                  # 0 baby .. 1 adult
 var breeding_enabled := false
+# Tame orders (M23): stance = "passive" (never starts a fight, not even when hit),
+# "defensive" (fights your foe and whatever hits it), "aggressive" (also attacks any
+# wild creature near it or you). ordered = sent at a target by "Attack my target".
+const STANCES := ["passive", "defensive", "aggressive"]
+var stance := "defensive"
+var hold_abilities := false
+var ordered := false
 var mate_cooldown := 0.0
 var gestation := -1.0
 var pending_baby: Dictionary = {}
@@ -286,6 +293,8 @@ func _update_label() -> void:
 	elif tamed:
 		var tags: Array = []
 		tags.append("Following" if state == State.FOLLOW else "Staying")
+		if stance != "defensive": tags.append(stance.capitalize())
+		if hold_abilities: tags.append("Abilities held")
 		if breeding_enabled: tags.append("Breeding")
 		if maturity < 1.0: tags.append("Baby %d%%" % int(maturity * 100))
 		if imprint > 0.0: tags.append("Imprint %d%%" % int(imprint * 100))
@@ -533,13 +542,68 @@ func bt_no_target(_a = null) -> bool:
 
 
 func bt_target_invalid(r) -> bool:
+	if tamed and ordered:          # an order holds until the target falls or gets far away
+		r = maxf(float(r), 60.0)
 	return target == null or not is_instance_valid(target) or target.get("state") == State.DEAD \
 		or global_position.distance_to(target.global_position) > float(r)
 
 
 func bt_drop_target(_a = null) -> bool:
 	target = null
+	ordered = false
 	return true
+
+
+## Passive tames drop any fight they weren't ordered into.
+func bt_passive_hold(_a = null) -> bool:
+	if stance == "passive" and not ordered:
+		target = null
+	return true
+
+
+## Aggressive tames attack any wild creature within r of them or of you.
+func bt_hunt_nearby(r) -> bool:
+	if stance != "aggressive" or (target and is_instance_valid(target)):
+		return false
+	var p := _player()
+	var best: Node3D = null
+	var bd := float(r)
+	for n in get_tree().get_nodes_in_group("creature"):
+		var cr := n as Creature
+		if cr == null or cr == self or cr.tamed or cr.state in [State.DEAD, State.UNCONSCIOUS]:
+			continue
+		var d := cr.global_position.distance_to(global_position)
+		if p:
+			d = minf(d, cr.global_position.distance_to(p.global_position))
+		if d < bd:
+			bd = d
+			best = cr
+	target = best
+	return best != null
+
+
+## "Attack my target": go for `t` and keep at it until it falls.
+func order_attack(t: Node3D) -> bool:
+	if t == null or not is_instance_valid(t) or t == self or (t is Creature and (t.tamed or t.state == State.DEAD)):
+		return false
+	target = t
+	ordered = true
+	stop_idle_action()
+	return true
+
+
+func cycle_stance() -> String:
+	stance = STANCES[(STANCES.find(stance) + 1) % STANCES.size()]
+	if stance == "passive" and not ordered:
+		target = null
+	_update_label()
+	return stance
+
+
+func toggle_abilities() -> bool:
+	hold_abilities = not hold_abilities
+	_update_label()
+	return hold_abilities
 
 
 func _player_dist() -> float:
@@ -577,7 +641,7 @@ func bt_chase_player(_a = null) -> bool:
 
 func bt_adopt_owner_foe(r) -> bool:
 	var p := _player()
-	if p == null:
+	if p == null or stance == "passive":
 		return false
 	var pt = p.get("combat_target")
 	if pt and is_instance_valid(pt) and pt != self and pt.global_position.distance_to(global_position) < float(r):
@@ -739,7 +803,7 @@ func _attack_or_chase(spd: float) -> Vector3:
 		return Vector3.ZERO
 	# Combat ability (fire breath, lightning, spores ...): wild creatures use it
 	# for free; a tame fighting beside you draws on your mana while you have plenty.
-	if _ability_cd <= 0.0 and _attack_cd <= 0.0 and d <= ability_reach() and bool(ability().get("combat", false)):
+	if _ability_cd <= 0.0 and _attack_cd <= 0.0 and d <= ability_reach() and bool(ability().get("combat", false)) and not (tamed and hold_abilities):
 		var can := not tamed or (rider == null and GameState.mana >= GameState.max_mana() * 0.6)
 		if can and use_ability(tamed, target):
 			_attack_cd = 1.2
@@ -1018,7 +1082,7 @@ func take_damage(amount: float, torpor_amount: float, attacker: Node) -> void:
 	if state == State.UNCONSCIOUS:
 		return
 	if tamed:
-		if attacker and attacker != _player() and attacker != self:
+		if attacker and attacker != _player() and attacker != self and stance != "passive":
 			target = attacker
 		return
 	var temper: String = def.get("temperament", "passive")
@@ -1248,6 +1312,8 @@ func bt_guard_post(r) -> bool:
 	if guard_post == Vector3.INF:
 		guard_post = global_position
 	var radius := float(r) if r != null else GUARD_RADIUS
+	if stance == "passive" and not ordered:
+		return false
 	if target and is_instance_valid(target) and target.global_position.distance_to(guard_post) > radius * 1.6:
 		target = null
 	if target == null:
@@ -1522,7 +1588,7 @@ func _give_birth() -> void:
 func to_save() -> Dictionary:
 	return {"species": species_id, "level": level, "points": points, "mutations": mutations,
 		"color_shift": color_shift, "male": male, "nickname": nickname, "hp": hp, "tamed": tamed,
-		"maturity": maturity, "owner_name": owner_name, "food": food, "saddled": saddled, "mount_stamina": mount_stamina, "inventory": inventory, "state": state, "breeding": breeding_enabled,
+		"maturity": maturity, "owner_name": owner_name, "food": food, "saddled": saddled, "mount_stamina": mount_stamina, "inventory": inventory, "state": state, "breeding": breeding_enabled, "stance": stance, "hold_abilities": hold_abilities,
 		"element_touch": element_touch, "imprint": imprint, "guard_post": [guard_post.x, guard_post.y, guard_post.z] if guard_post != Vector3.INF else [], "pos": [global_position.x, global_position.y, global_position.z]}
 
 
@@ -1543,6 +1609,8 @@ func _apply_save(d: Dictionary) -> void:
 	for k in d.get("inventory", {}):
 		inventory[k] = int(d["inventory"][k])
 	breeding_enabled = bool(d.get("breeding", false))
+	stance = str(d.get("stance", "defensive")) if str(d.get("stance", "")) in STANCES else "defensive"
+	hold_abilities = bool(d.get("hold_abilities", false))
 	element_touch = str(d.get("element_touch", ""))
 	imprint = float(d.get("imprint", 0.0))
 	var gp: Array = d.get("guard_post", [])
