@@ -27,7 +27,7 @@ const GATHERABLE := ["wood", "thatch", "fiber", "stone", "flint", "metal_ore", "
 const BUDGET := {"quests": 900, "gather": 240, "craft": 300, "build": 420, "tame": 360, "pets": 180,
 	"hunt": 240, "talk": 420, "side": 600, "explore": 420, "travel": 180, "camp": 480, "guardian": 600,
 	"magic": 120, "menus": 90, "pairs": 600, "breed": 700, "army": 900, "sigil": 1200, "boss": 1200,
-	"outfit": 900, "practice": 420}
+	"outfit": 900, "practice": 420, "ready": 420, "sell": 900, "goods": 420, "settle": 480, "farm": 420, "herd": 300}
 
 
 var eyes: Node = null               # eyes.gd, when there is a screen to look at
@@ -860,6 +860,10 @@ func fight(c, done: Callable, max_secs: float) -> bool:   # c may be freed mid-f
 			return false
 		if GameState.health < GameState.max_health * 0.3:
 			await eat_if_needed()
+			p = player()
+			if p == null or not is_instance_valid(c):
+				release_all()
+				return p != null and done.call()
 			if GameState.health < GameState.max_health * 0.3:
 				release_all()
 				face(p.global_position * 2.0 - c.global_position)      # turn and run
@@ -926,6 +930,9 @@ func gather(item: String, n: int, max_secs: float = 90.0) -> void:
 		if str(GameData.items[t].get("held", "")) == tool_id:
 			await equip(t)
 			break
+	if GameData.items.get(GameState.equipped, {}).get("ranged", false):
+		await tap("slot_1")                    # a bow gathers nothing: bare hands do
+		await frames(4)
 	var end := frame + int(max_secs * TPS)
 	var skip: Dictionary = {}
 	var moved := 0

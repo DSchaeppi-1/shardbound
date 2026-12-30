@@ -47,21 +47,93 @@ func base_spot() -> Vector3:
 	return site()
 
 
-func goal_choice() -> String:
+func wishes() -> Array:
+	return ["wooden_club", "hide_chest", "hide_legs", "hide_head", "tranq_bolt", "kibble"]
+
+
+## Tools, a first few walls and a trough, then the herd; the house grows between.
+func choose() -> String:
 	if player() == null:
-		return ""
-	if _ok("settle") and _built_n < HOUSE.size() and rng.randf() < (0.75 if _built_n < 7 else 0.35):
+		return "explore"
+	if lacks_tools() and _last != "ready":
+		return "ready"
+	if _built_n < 6 and _ok("settle"):
 		return "settle"
-	if not my_tames().is_empty() and _ok("farm") and _food_left() < 60 + 15 * my_tames().size():
+	if not my_tames().is_empty() and _ok("farm") and _food_left() < 25 + 10 * my_tames().size():
 		return "farm"
+	if my_tames().any(func(t: Creature) -> bool: return t.state == Creature.State.FOLLOW and flat_dist(t.global_position, site()) > 60.0) and _ok("herd"):
+		return "herd"
 	var pair := mates()
-	if not pair.is_empty() and _ok("breed") and pair[0].mate_cooldown <= 0.0 and pair[1].mate_cooldown <= 0.0 and _young() < LITTERS and rng.randf() < 0.6:
+	if not pair.is_empty() and _ok("breed") and pair[0].mate_cooldown <= 0.0 and pair[1].mate_cooldown <= 0.0 and _young() < LITTERS:
 		return "breed"
-	if _built_n >= 5 and _ok("army") and rng.randf() < 0.75:
+	if _last != "army" and frame >= int(_rest.get("army", 0)):
 		return "army"
-	if _built_n >= 5 and _ok("pairs") and pair.is_empty() and rng.randf() < 0.6:
+	if pair.is_empty() and not my_tames().is_empty() and _ok("pairs"):
 		return "pairs"
+	if _built_n < HOUSE.size() and _ok("settle"):
+		return "settle"
+	return super.choose()
+
+
+func goal_choice() -> String:
 	return ""
+
+
+## Bring the ones that follow home.
+func do_herd() -> void:
+	await bring_home()
+
+
+# ------------------------------------------------------------------ whom to win over
+
+var _clubbable := {}               # "species level" -> can a club put it out before it dies
+
+
+## The nearest one she can manage, not simply the nearest one.
+func nearest_wild(species: String, radius: float = 90.0) -> Creature:
+	if species != "any" or goal_name not in ["army", "pairs"]:
+		return super.nearest_wild(species, radius)
+	var best: Creature = null
+	var best_score := 1.0e9
+	for n in get_tree().get_nodes_in_group("creature"):
+		var c := n as Creature
+		if c == null or c.tamed or c.is_boss() or c.state == Creature.State.DEAD or c.species_id.begins_with("bandit") or not GameData.species.has(c.species_id):
+			continue
+		if c.level > GameState.level + 5 or (_want_male >= 0 and int(c.male) != _want_male) or not str(c.def.get("temperament", "")) in (["passive", "skittish"] if GameState.level < 8 else ["passive", "skittish", "territorial"]):
+			continue
+		if float(c.def.get("damage", 0)) > GameState.max_health * 0.12 or frame < int(_gave_up.get(c.species_id, 0)):
+			continue
+		var d := c.global_position.distance_to(player().global_position)
+		if d > 140.0:
+			continue
+		var key := "%s %d" % [c.species_id, c.level]
+		if not _clubbable.has(key):
+			_clubbable[key] = _can_club(c.species_id, c.level)
+		if not _clubbable[key]:
+			continue
+		var score := d + float(c.def.get("damage", 0)) * 4.0 + float(c.level) * 6.0 + (25.0 if c.def.get("temperament", "") == "skittish" else 0.0)
+		if score < best_score:
+			best = c
+			best_score = score
+	return best
+
+
+## Round and round the homestead, not off into somebody's district.
+func find_wild(species: String) -> Creature:
+	if goal_name not in ["army", "pairs"]:
+		return await super.find_wild(species)
+	var turn := rng.randf() * TAU
+	for i in 7:
+		var c := nearest_wild(species)
+		if c or expired() or player() == null:
+			return c
+		turn += TAU / 6.0
+		var r := 200.0 + 40.0 * i
+		var at := site() + Vector3(sin(turn), 0, cos(turn)) * r
+		if GameData.guild_at(at.x, at.z).is_empty():      # nothing lives in the Plaza
+			continue
+		await go(ground(at.x, at.z), 10.0, 60.0)
+	return nearest_wild(species)
 
 
 func _young() -> int:
@@ -185,7 +257,7 @@ func do_army() -> void:
 		await go(site(), 20.0, 400.0)
 	var c: Creature = null
 	var known := prospects()
-	if known.is_empty() or rng.randf() < 0.3:
+	if known.is_empty() or GameState.level < 8 or rng.randf() < 0.3:
 		c = await tame("any")
 	else:
 		c = await tame(known[rng.randi() % mini(4, known.size())])

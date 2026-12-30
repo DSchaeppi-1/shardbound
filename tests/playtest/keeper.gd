@@ -90,6 +90,54 @@ func tame_sex(species: String, male: int) -> Creature:
 	return c
 
 
+# ------------------------------------------------------------------ setting out with a plan (chad.gd, beth.gd)
+
+const FIRST_THINGS := ["wooden_club", "stone_pick", "stone_hatchet"]
+
+
+func lacks_tools() -> bool:
+	return FIRST_THINGS.any(func(id: String) -> bool: return GameState.count(id) < 1 and frame >= int(_gave_up.get("tool_" + id, 0)))
+
+
+## The tools everything else needs, before anything else.
+func do_ready() -> void:
+	for id: String in FIRST_THINGS:
+		if expired():
+			return
+		await defend()
+		if GameState.count(id) < 1 and not await craft(id):
+			_gave_up["tool_" + id] = frame + 600 * TPS
+	for id: String in ["fiber_chest", "fiber_legs", "fiber_head", "fiber_feet", "fiber_hands"]:      # better than nothing
+		if expired():
+			break
+		await defend()
+		if GameData.items.has(id) and GameState.count(id) < 1 and GameState.worn(GameState.slot_of(id)) == "":
+			await craft(id)
+	await wear_best()
+
+
+## Engram points go to what is on this list first, not to whatever comes up.
+func wishes() -> Array:
+	return []
+
+
+func learn_something(action: String) -> void:
+	if wishes().has("wooden_club") and not GameState.knows("wooden_club"):      # nothing else before the club
+		if action == "engrams" and GameState.engram_block("wooden_club") == "":
+			await learn_something_exact("wooden_club")
+		return
+	if action == "engrams":
+		for id: String in wishes():
+			if not GameState.knows(id) and GameState.engram_block(id) == "":
+				await learn_something_exact(id)
+				if GameState.knows(id):
+					say("Learned %s." % GameData.item_name(id), "tip", {"learned": id})
+				return
+			if not GameState.knows(id) and GameState.level >= int(GameState.engram(id).get("level", 1)) and GameState.engram_block(id).contains("points"):
+				return                     # save up for it
+	await super.learn_something(action)
+
+
 # ------------------------------------------------------------------ home and food
 
 func _trough() -> Node3D:

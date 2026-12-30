@@ -95,11 +95,45 @@ func _best_deal() -> Array:
 
 # ------------------------------------------------------------------ choosing
 
-func goal_choice() -> String:
-	if _ok("sell") and _pack_worth() > 60.0 + GameState.level * 15.0:
+## Plans that turn cheap things into dear ones.
+func wishes() -> Array:
+	var out: Array = ["wooden_club"]
+	var by: Array = []
+	for r: Dictionary in GameData.recipes:
+		var id := str(r["out"])
+		if int(r.get("level", 1)) <= GameState.level + 2 and not r.has("rep") and int(r.get("bosses", 0)) == 0 and not GameState.knows(id) \
+			and (r["needs"] as Dictionary).keys().all(func(k: String) -> bool: return k in GATHERABLE):
+			by.append([Trade.plain_worth(id) * float(r.get("count", 1)), id])
+	by.sort_custom(func(x: Array, y: Array) -> bool: return x[0] > y[0])
+	return out + by.slice(0, 2).map(func(x: Array) -> String: return x[1])
+
+
+## How far the nearest town is, by foot or waystone.
+func _to_market() -> float:
+	var best := INF
+	for c: Vector2 in GameData.town_centres:
+		best = minf(best, _road_left(c))
+	return best
+
+
+func choose() -> String:
+	if player() == null:
+		return "explore"
+	if lacks_tools() and _last != "ready":
+		return "ready"
+	# A pack worth the walk: little when the market is round the corner, more from afar.
+	if _ok("sell") and _pack_worth() > clampf(_to_market() * 0.06, 25.0, 140.0) and not _counters().is_empty():
 		return "sell"
-	if _ok("goods") and rng.randf() < 0.55:
+	if _to_market() < 700.0 and _ok("quests") and rng.randf() < 0.5:
+		return "quests"
+	if _ok("goods"):
 		return "goods"
+	if GameState.active_quests.is_empty() == false and _ok("quests"):
+		return "quests"
+	return super.choose()
+
+
+func goal_choice() -> String:
 	return ""
 
 
