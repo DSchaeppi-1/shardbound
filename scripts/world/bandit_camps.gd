@@ -33,7 +33,7 @@ class CampNode extends Node3D:
 			return
 		alerted = true
 		for b in crew:
-			if is_instance_valid(b) and b.state != Creature.State.DEAD and b.state != Creature.State.CHASE:
+			if is_instance_valid(b) and b.state != Creature.State.DEAD and b.state != Creature.State.CHASE and not b.get("yielded"):
 				b.state = Creature.State.CHASE
 				b.target = who
 
@@ -266,8 +266,9 @@ func loot(site: Dictionary, at: Vector3) -> Dictionary:
 	for item in lt:
 		var n := rng.randi_range(int(lt[item][0]), int(lt[item][1]))
 		if n > 0 and GameData.items.has(item):
-			GameState.add_item(item, n, true)
+			GameState.give(item, n)
 			got[item] = n
+	GameState.gain_coins({"small": 45, "medium": 110, "large": 240}.get(str(site["size"]), 600), "from their strongbox")
 	GameState.set_bandit_camp(site["id"], "looted")
 	var parts: Array = []
 	for k in got:

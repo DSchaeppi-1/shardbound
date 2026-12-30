@@ -3,7 +3,9 @@ extends Creature
 ## tames, spells, damage numbers and the health bar all just work), with the
 ## procedural body kept hidden as the pose driver and a skinned human (the
 ## townsfolk's model, in bandit colours, weapon in hand) as what you see.
-## Never tamed or knocked out. Stays near its camp (home) unless chasing, and
+## Never knocked out or fed into friendship; but one who is beaten may give up and
+## can be taken on for pay (parley), and Subdue wins them over outright. Then they
+## are a companion like any tame: follow, guard, carry, fight. Stays near its camp (home) unless chasing, and
 ## gives up the chase past the leash. Archers shoot telegraphed bolts.
 
 var human: Node3D = null
@@ -18,6 +20,7 @@ var _wander_t := 0.0
 
 
 func setup(id: String, lvl: int, data: Dictionary = {}) -> void:
+	look_seed = int(data.get("look_seed", randi() % 1000000))      # before the body is built
 	super.setup(id, lvl, data)
 	role = GameData.bandit_cfg.get("roles", {}).get(id, {})
 	add_to_group("bandit")
@@ -31,7 +34,7 @@ func _build() -> void:
 		smooth_skin.visible = false
 	var looks: Dictionary = GameData.bandit_cfg.get("looks", {}).get(str(GameData.bandit_cfg.get("roles", {}).get(species_id, {}).get("look", "rough")), {})
 	var rng := RandomNumberGenerator.new()
-	rng.seed = get_instance_id()
+	rng.seed = look_seed
 	var SB := preload("res://scripts/player/skinned_body.gd")
 	var lk: Dictionary = SB.random_look(rng.randi())
 	var tun: Array = looks.get("tunic", ["#5a3a24"])
@@ -49,19 +52,145 @@ func _build() -> void:
 
 
 func display_name() -> String:
+	if tamed and nickname != "":
+		return "%s  Lv %d" % [nickname, level]
 	return "%s  Lv %d" % [def.get("name", "Bandit"), level]
 
 
 func _update_label() -> void:
+	if tamed:
+		super._update_label()
+		return
 	if label:
 		label.text = display_name()
 		label.modulate = Color(1.0, 0.45, 0.35)
+
+
+# ------------------------------------------------------------------ giving up, changing sides
+
+const NAMES := ["Bram", "Odda", "Wick", "Tamsel", "Corrie", "Hob", "Merrin", "Dask", "Ysolt", "Pell", "Garrick", "Nettie", "Rusk", "Jory", "Sable", "Fenn", "Orla", "Tuck", "Maud", "Brannic"]
+const MOST := 3                    # sworn blades who will share one walker
+const YIELD_AT := 0.22
+var look_seed := 0
+var resolve := 1.0                 # what Subdue wears down
+var yielded := false               # on their knees, open to an offer
+var _yield_t := 0.0
+var _asked := false                # nobody gives up twice
+
+
+func price() -> int:
+	return 30 + level * 9
+
+
+func parley() -> String:
+	if not yielded:
+		return ""
+	return "Take on the %s for %d tallies" % [str(def.get("name", "bandit")).to_lower(), price()]
+
+
+## E beside one who gave up.
+func answer_parley() -> void:
+	if not yielded:
+		return
+	if sworn_count() >= MOST:
+		Events.say("\"You've swords enough already.\" Three will follow you, no more.")
+	elif GameState.pay_coins(price()):
+		Sound.play("coin", global_position)
+		recruit()
+	else:
+		Events.say("They want %d tallies to change sides" % price())
+
+
+static func sworn_count() -> int:
+	return GameState.tames.filter(func(t: Variant) -> bool: return is_instance_valid(t) and (t as Node).is_in_group("bandit")).size()
+
+
+func _give_up() -> void:
+	_asked = true
+	yielded = true
+	_yield_t = 25.0
+	state = State.WANDER
+	target = null
+	calm_t = 25.0
+	root_t = 25.0
+	if human and human.has_method("play"):
+		human.play("crouch", 1.0, 0.15)
+		human.set_process(false)
+	Events.say("%s: \"Enough! Pay me and I'm yours. Or let me go.\" (E)" % def.get("name", "Bandit"))
+
+
+func _get_up() -> void:
+	yielded = false
+	root_t = 0.0
+	if human:
+		human.set_process(true)
+	state = State.FLEE
+	target = _player()
+
+
+## Changes sides: from now on a companion. True when they did.
+func recruit() -> bool:
+	if tamed or state == State.DEAD or role.get("king", false) or sworn_count() >= MOST:
+		return false
+	yielded = false
+	root_t = 0.0
+	if human:
+		human.set_process(true)
+	tamed = true
+	state = State.FOLLOW
+	target = null
+	var taken: Array = GameState.tames.filter(func(t: Variant) -> bool: return is_instance_valid(t)).map(func(t: Creature) -> String: return t.nickname)
+	for i in NAMES.size():                  # no two of the same name
+		nickname = NAMES[(look_seed + i) % NAMES.size()]
+		if not taken.has(nickname):
+			break
+	hp = max_hp
+	var old := camp
+	camp = null
+	if old and is_instance_valid(old):
+		old.crew.erase(self)
+		old.member_died(self)              # one fewer to beat
+	var main := get_tree().current_scene
+	if main and main.get("spawner") and get_parent() != main.spawner:
+		reparent(main.spawner)              # the camp may be put away; they are not part of it now
+	if not GameState.tames.has(self):
+		GameState.tames.append(self)
+	FX.play("tame", global_position + Vector3.UP * 1.5, 1.0)
+	Events.say("%s swears to you. G: stay or follow." % nickname)
+	Events.creature_tamed.emit(self)
+	GameState.gain_xp(50 + level * 10)
+	_update_label()
+	return true
+
+
+## Subdue: the will goes before the body does.
+func bend(by: float) -> void:
+	resolve -= by
+	if resolve <= 0.0:
+		resolve = 1.0
+		if not recruit() and sworn_count() >= MOST:
+			_give_up()
+
+
+func toggle_breeding() -> void:
+	if tamed:
+		Events.say("%s suggests you mind your own business." % nickname)
+
+
+func to_save() -> Dictionary:
+	var d := super.to_save()
+	d["look_seed"] = look_seed
+	return d
 
 
 # ------------------------------------------------------------------ never tamed
 
 func take_damage(amount: float, _torpor_amount: float, attacker: Node) -> void:
 	super.take_damage(amount, 0.0, attacker)
+	if not _asked and not tamed and not puppet and state != State.DEAD and hp < max_hp * YIELD_AT and not role.get("king", false):
+		_asked = true
+		if randf() < 0.45:
+			_give_up()
 	if role.get("king", false) and state != State.DEAD:
 		_announce()
 		_king_check()
@@ -72,11 +201,11 @@ func take_damage(amount: float, _torpor_amount: float, attacker: Node) -> void:
 
 
 func best_food() -> String:
-	return ""
+	return super.best_food() if tamed else ""
 
 
-func feed(_item_id: String) -> bool:
-	return false
+func feed(item_id: String) -> bool:
+	return super.feed(item_id) if tamed else false
 
 
 func _knock_out() -> void:
@@ -90,6 +219,11 @@ func _physics_process(dt: float) -> void:
 	if state == State.DEAD:
 		return
 	_shot_cd = maxf(0.0, _shot_cd - dt)
+	if yielded:
+		_yield_t -= dt
+		if _yield_t <= 0.0:
+			_get_up()
+		return
 	if _aim_end > 0 and Time.get_ticks_msec() >= _aim_end:
 		_aim_end = 0
 		_loose_bolt()
@@ -100,6 +234,11 @@ func _physics_process(dt: float) -> void:
 
 func _decide() -> void:
 	if state == State.DEAD:
+		return
+	if tamed:
+		super._decide()
+		return
+	if yielded:
 		return
 	var p := _player()
 	var leash := float(GameData.bandit_cfg.get("leash", 46.0))
@@ -192,6 +331,8 @@ func _die(attacker: Node) -> void:
 		human.set_process(false)
 		human.play("death", 1.0, 0.1)
 	super._die(attacker)
+	if attacker is Player or (attacker is Creature and (attacker as Creature).tamed):
+		GameState.gain_coins(400 if role.get("king", false) else randi_range(3, 7) + int(level * 0.7), "from %s" % def.get("name", "a bandit").to_lower())
 	if camp and is_instance_valid(camp):
 		camp.member_died(self)
 

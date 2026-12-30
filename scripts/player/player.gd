@@ -30,6 +30,9 @@ func _new_body() -> Node3D:
 	if str(Settings.get_value("character_model")) != "classic" and SKINNED_BODY.available():
 		var sb = SKINNED_BODY.new()
 		sb.walker_id = GameState.riftwalker_id
+		if not GameState.walker_look.is_empty():
+			sb.look = GameState.walker_look.duplicate()
+			sb.scale = Vector3.ONE * preload("res://scripts/player/walker_look.gd").height(sb.look)
 		return sb
 	return RIFTWALKER_BODY.new()
 var builder: Node
@@ -137,21 +140,24 @@ func _show_gear() -> void:
 
 ## An enchanted weapon shines in the color of the spell on it.
 func _edge_glow() -> void:
-	var id := str(GameState.enchants.get("weapon", {}).get("id", ""))
-	var shine: StandardMaterial3D = null
-	if id != "" and magic:
-		var col: Color = magic.color(id)
-		shine = StandardMaterial3D.new()
-		shine.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		shine.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		shine.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-		shine.albedo_color = Color(col, 0.55)
-		shine.grow = true
-		shine.grow_amount = 0.012
-	if body.grip:
-		for m in body.grip.find_children("*", "MeshInstance3D", true, false):
+	shine(body, str(GameState.enchants.get("weapon", {}).get("id", "")))
+
+
+## The spell's color over whatever a body holds ("" = none); co-op partners too.
+static func shine(on: Node3D, id: String) -> void:
+	var over: StandardMaterial3D = null
+	if id != "":
+		over = StandardMaterial3D.new()
+		over.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		over.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		over.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		over.albedo_color = Color(Color.html(str(GameData.magic_schools[GameData.spells[id]["school"]]["color"])), 0.55)
+		over.grow = true
+		over.grow_amount = 0.012
+	if on and on.get("grip"):
+		for m in on.grip.find_children("*", "MeshInstance3D", true, false):
 			if not m.is_queued_for_deletion():
-				(m as MeshInstance3D).material_overlay = shine
+				(m as MeshInstance3D).material_overlay = over
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -309,7 +315,7 @@ func _physics_process(dt: float) -> void:
 	var speed := SPRINT if sprinting else WALK
 	if heavy:
 		speed = WALK * (OVERLOAD_SPEED if GameState.overloaded() else WADE_SPEED)
-	speed *= GameState.companion_bonus("swift") * magic.pace()
+	speed *= GameState.companion_bonus("swift") * magic.pace() * (1.0 + GameState.set_bonus("move_speed"))
 	if sprinting:
 		GameState.stamina = maxf(0.0, GameState.stamina - dt * 15.0)
 	else:
@@ -530,7 +536,7 @@ func _survival(dt: float) -> void:
 			_starve_tick = 0.0
 			take_damage(2.0, 0.0, null)
 	elif GameState.health < GameState.max_health and GameState.food > 30.0:
-		GameState.health = minf(GameState.max_health, GameState.health + dt * 0.8)
+		GameState.health = minf(GameState.max_health, GameState.health + dt * 0.8 * (1.0 + GameState.set_bonus("health_regen")))
 
 
 func _district_check() -> void:
@@ -642,6 +648,14 @@ func _process(_dt: float) -> void:
 	if Input.is_action_just_pressed("tame_breed"):
 		var t := _nearest_tame(15.0)
 		if t: t.toggle_breeding()
+	if Input.is_action_just_pressed("tame_attack"):
+		order_tames_attack()
+	if Input.is_action_just_pressed("tame_stance"):
+		var t := _nearest_tame(15.0)
+		if t: Events.say("%s is now %s" % [t.display_name(), t.cycle_stance()])
+	if Input.is_action_just_pressed("tame_abilities"):
+		var t := _nearest_tame(15.0)
+		if t: Events.say("%s: %s" % [t.display_name(), "holds its ability" if t.toggle_abilities() else "uses its ability in fights"])
 	if Input.is_action_just_pressed("tame_load"):
 		var t := _nearest_tame(8.0)
 		if t: t.load_from_player()
@@ -659,7 +673,13 @@ func tools_owned() -> Array:
 		if GameData.items.get(id, {}).get("type", "") == "tool":
 			out.append(id)
 	out.sort()
-	return out
+	var pinned: Array = GameState.bar.map(func(x: Variant) -> String: return str(x) if out.has(str(x)) else "")
+	var rest: Array = out.filter(func(x: String) -> bool: return not pinned.has(x))
+	var bar: Array = []                     # keys 2-6: what was put there, the gaps filled with the rest
+	for x: String in pinned:
+		bar.append(x if x != "" else (rest.pop_front() if not rest.is_empty() else ""))
+	bar = bar.filter(func(x: String) -> bool: return x != "")
+	return bar + rest
 
 
 func _equip_slot(i: int) -> void:
@@ -669,7 +689,8 @@ func _equip_slot(i: int) -> void:
 		Events.say("Fists")
 	elif i < t.size() + 1 and i > 0:
 		GameState.equipped = t[i - 1]
-		Events.say("Equipped " + GameData.item_name(GameState.equipped))
+		Events.say("Equipped " + GameState.piece_name(GameState.equipped))
+	Events.gear_changed.emit()             # partners see it too
 	Events.inventory_changed.emit()
 
 
@@ -725,11 +746,14 @@ func attack() -> void:
 	magic.cancel()
 	if body:
 		body.swing()
+		_tell("swing")
 	var tool: Dictionary = GameData.items.get(GameState.equipped, {})
 	var dmg := GameState.weapon_damage()
-	var torp := float(tool.get("torpor", 8 if GameState.equipped == "" else 0)) * GameState.worth(GameState.equipped)
+	var torp := float(tool.get("torpor", 8 if GameState.equipped == "" else 0)) * GameState.worth(GameState.equipped) * GameState.mod(GameState.equipped, "torpor")
 	if tool.get("ranged", false):
 		var hit := _ray(80.0)
+		dmg *= GameState.shoot(GameState.equipped, hit and hit.collider is Creature)
+		FX.arrow(global_position + Vector3.UP * 1.35 + _forward() * 0.6, hit.get("position", camera.global_position + _forward() * 60.0))
 		if hit and hit.collider is Creature:
 			_hit_creature(hit.collider, dmg, torp)
 			_struck(hit.collider, dmg)
@@ -776,7 +800,7 @@ func attack() -> void:
 		_struck(best, dmg)
 	elif best and best.has_method("harvest"):
 		GameState.wear_down(GameState.equipped, 0.003)
-		show_haul(best.harvest(dmg, GameState.equipped, GameState.worth(GameState.equipped)), best.global_position)
+		show_haul(best.harvest(dmg, GameState.equipped, GameState.worth(GameState.equipped) * GameState.mod(GameState.equipped, "harvest")), best.global_position)
 
 
 ## What was gathered: a line of text, and the things flying to the pack.
@@ -823,9 +847,11 @@ func _hit_creature(c: Creature, dmg: float, torp: float) -> void:
 	if buff_t > 0.0:
 		dmg *= buff_mult
 	combat_target = c
+	if not c.dots.is_empty() and c.dots.any(func(d: Dictionary) -> bool: return d["kind"] == "burn"):
+		dmg *= 1.0 + GameState.set_bonus("fire_damage")
 	c.take_damage(dmg, torp, self)
 	FX.play("hit", c.global_position + Vector3.UP, 0.8)
-	var steal := GameState.walker_bonus("lifesteal", 0.0)
+	var steal := GameState.walker_bonus("lifesteal", 0.0) + GameState.gear_plus("lifesteal")
 	if steal > 0.0:
 		GameState.health = minf(GameState.max_health, GameState.health + dmg * steal)
 
@@ -844,7 +870,7 @@ func interact_target() -> Node3D:
 			var d := node.global_position.distance_to(global_position)
 			if node is Creature:
 				d -= float(node.def.get("size", 1.0)) * 0.8
-				if not node.tamed and node.state != Creature.State.UNCONSCIOUS:
+				if not node.tamed and node.state != Creature.State.UNCONSCIOUS and node.parley() == "":
 					continue
 				if node.tamed and ((node.puppet and not node.owned_by_me) or (not node.puppet and node.owner_peer != 0) or (not node.puppet and node.owner_name != "" and not GameState.tames.has(node))):
 					continue   # someone else's tame
@@ -878,6 +904,8 @@ func interact_prompt() -> String:
 	if best is Creature:
 		var c := best as Creature
 		var cn: String = c.nickname if c.nickname != "" else str(c.def.get("name", c.species_id))
+		if c.parley() != "":
+			return c.parley()
 		if c.state == Creature.State.UNCONSCIOUS:
 			return ("Feed the " + cn) if c.best_food() != "" else ("No food the %s will eat" % cn)
 		if c.wants_care:
@@ -899,7 +927,9 @@ func interact() -> void:
 		return
 	if best is Creature:
 		var c := best as Creature
-		if c.state == Creature.State.UNCONSCIOUS:
+		if c.parley() != "":
+			c.answer_parley()
+		elif c.state == Creature.State.UNCONSCIOUS:
 			var food := c.best_food()
 			if food == "":
 				Events.say("You have no food it will eat")
@@ -960,6 +990,7 @@ func dodge() -> bool:
 func summon() -> Creature:
 	if body:
 		body.cast()
+		_tell("cast")
 	return preload("res://scripts/magic/summoning.gd").summon(self)
 
 
@@ -1053,9 +1084,10 @@ func cast_q() -> void:
 	if not GameState.spend_mana(float(q.get("mana", GameData.mana_cost("q") / GameState.walker_bonus("spell_cost"))) * GameState.walker_bonus("spell_cost")):
 		_no_mana()
 		return
-	_q_cd = float(q.get("cooldown", 3.0))
+	_q_cd = float(q.get("cooldown", 3.0)) * (1.0 + GameState.set_bonus("ability_cooldown"))
 	if body:
 		body.cast()
+		_tell("cast")
 	var hit := _ray(60.0)
 	var pos: Vector3 = hit.get("position", camera.global_position + _forward() * 40.0)
 	FX.cast_circle(global_position + Vector3.UP * 1.15 + _forward() * 1.0, _forward(), FX._color(q.get("fx", "hit")), 0.9)
@@ -1074,9 +1106,10 @@ func cast_f() -> void:
 	if not GameState.spend_mana(float(f.get("mana", GameData.mana_cost("f") / GameState.walker_bonus("spell_cost"))) * GameState.walker_bonus("spell_cost")):
 		_no_mana()
 		return
-	_f_cd = float(f.get("cooldown", 60.0))
+	_f_cd = float(f.get("cooldown", 60.0)) * (1.0 + GameState.set_bonus("ability_cooldown"))
 	if body:
 		body.cast()
+		_tell("cast")
 	FX.play(f.get("fx", "hit"), global_position + Vector3.UP, 4.0)
 	FX.cast_circle(global_position + Vector3.UP * 0.08, Vector3.ZERO, FX._color(f.get("fx", "hit")), 4.0)
 	FX.scorch(global_position, FX._color(f.get("fx", "hit")), 5.0)
@@ -1102,6 +1135,16 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 		dodged += 1
 		return    # rolled clear
 	amount *= GameState.armor_mult()
+	if attacker is Creature and (attacker as Creature).is_boss():
+		amount *= 1.0 + GameState.set_bonus("boss_damage_taken")
+	var guard := GameState.block()
+	if guard > 0.0 and attacker is Node3D and magic.casting.is_empty():
+		var to: Vector3 = (attacker as Node3D).global_position - global_position
+		if Vector2(to.x, to.z).normalized().dot(Vector2(_forward().x, _forward().z).normalized()) > 0.2:
+			amount *= 1.0 - guard           # the shield is between you
+			blocked += 1
+			GameState.wear_down(GameState.gear["offhand"], 0.006)
+			FX.sparks(global_position + Vector3.UP * 1.2 + to.normalized() * 0.5, to.normalized(), 0.6)
 	for g: String in GameState.gear.values():
 		GameState.wear_down(g, 0.004)
 	magic.jolted(amount)
@@ -1201,6 +1244,46 @@ var _dot_acc := 0.0
 
 
 ## N: the mount's ability while riding, else the nearest tame's (within 15 m).
+## "Attack my target" (P): every tame following you (or standing guard) within
+## 40 m goes for your lock-on / combat target, else the wild creature nearest
+## the crosshair. Returns how many answered.
+func order_tames_attack(t: Node3D = null) -> int:
+	if t == null:
+		t = lock_target if lock_target and is_instance_valid(lock_target) else combat_target as Node3D
+	if t == null or not is_instance_valid(t) or (t is Creature and t.tamed):
+		t = _aimed_creature(40.0)
+	if t == null:
+		Events.say("No target for your tames - lock on (middle mouse) or aim at a creature")
+		return 0
+	var n := 0
+	for c in GameState.tames:
+		if is_instance_valid(c) and c != riding and c.state in [Creature.State.FOLLOW, Creature.State.STAY] \
+				and c.global_position.distance_to(global_position) < 40.0 and c.order_attack(t):
+			n += 1
+	var tn: String = t.display_name() if t.has_method("display_name") else str(t.name)
+	Events.say(("%d tame%s attack %s" % [n, "" if n == 1 else "s", tn]) if n > 0 else "No tames close enough to attack")
+	return n
+
+
+## The wild creature closest to the middle of the screen within `r` metres.
+func _aimed_creature(r: float) -> Creature:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return null
+	var fwd := -cam.global_transform.basis.z
+	var best: Creature = null
+	var bs := 0.9
+	for n in get_tree().get_nodes_in_group("creature"):
+		var c := n as Creature
+		if c == null or c.tamed or c.state == Creature.State.DEAD or c.global_position.distance_to(global_position) > r:
+			continue
+		var s := fwd.dot((c.global_position + Vector3.UP - cam.global_position).normalized())
+		if s > bs:
+			bs = s
+			best = c
+	return best
+
+
 func creature_ability() -> bool:
 	var c: Creature = riding if riding else _nearest_tame(15.0)
 	if c == null:
@@ -1239,6 +1322,9 @@ func lantern(t: float, col: Color) -> void:
 
 func add_dot(dps: float, t: float, kind: String, src: Node) -> void:
 	dots.append({"dps": dps, "t": t, "kind": kind, "src": src})
+
+
+var blocked := 0          # blows a shield took a share of (tests)
 
 
 func _tick_m23(dt: float) -> void:
@@ -1319,3 +1405,10 @@ func fast_travel(id: String) -> bool:
 	Events.say("You step through the waystone to %s" % w["name"])
 	travels += 1
 	return true
+
+
+## Co-op partners see the blow or the cast.
+func _tell(what: String) -> void:
+	var co := get_tree().get_first_node_in_group("coop")
+	if co:
+		co.send_act(what)

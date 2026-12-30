@@ -106,6 +106,7 @@ func start(id: String) -> bool:
 	casting = {"id": id, "t": 0.0, "total": cast_time(id)}
 	if p.body:
 		p.body.cast()
+		p._tell("cast")
 	Sound.play("cast", p.global_position, 0.9 if def(id)["tier"] == "cantrip" else 0.65, -8.0)
 	var rings: int = {"cantrip": 1, "sorcery": 2, "high": 3}[def(id)["tier"]]
 	_circle = MFX.circle(p, color(id), rings, 0.8 + 0.7 * rings)
@@ -210,6 +211,7 @@ func _finish(id: String) -> void:
 	GameState.notify("cast", id)
 	if p.body:
 		p.body.cast()
+		p._tell("cast")
 	FX.cast_circle(_hand(), p._forward(), color(id), 0.6 if def(id)["tier"] == "cantrip" else 1.1)
 
 
@@ -912,9 +914,12 @@ func _tick_channel(dt: float) -> void:
 		elif c.is_boss():
 			hurt(c, 30.0 * power(id))
 			c.stagger = maxf(c.stagger, 0.3)
-		elif c.is_in_group("bandit"):        # people break, they are not tamed
+		elif c.is_in_group("bandit"):        # their will breaks, not their head: they change sides
 			hold(c, 0.8)
-			hurt(c, 30.0 * power(id))
+			c.bend(1.0 / 7.0)
+			if c.tamed:
+				channel = {}
+				return
 		else:
 			hold(c, 0.8)
 			hurt(c, 0.0, c.max_torpor / 7.0)

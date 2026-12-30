@@ -26,6 +26,8 @@ var creature_pools: Dictionary = {}    # M21: creatures.json "pools" (wilds, gla
 var bosses: Dictionary = {}
 var items: Dictionary = {}
 var recipes: Array = []
+var armor_sets: Dictionary = {}      # equipment.json "sets": guild armor set -> its bonus
+var _recipe_of: Dictionary = {}
 var magic_schools: Dictionary = {}
 var spells: Dictionary = {}          # data/magic.json: the walker's own magic (guild spells: spells.json)
 var building: Dictionary = {}
@@ -68,7 +70,7 @@ func _ready() -> void:
 		# A Creature-shaped definition: humanoid, aggressive, never tamed.
 		bandits[rid] = {"name": r["name"], "body": "biped", "size": float(r.get("size", 1.0)), "hp": r["hp"], "damage": r["damage"],
 			"speed": r["speed"], "torpor": 1000000, "temperament": "aggressive", "diet": "carnivore", "active": "any",
-			"moves": r.get("moves", ["slash"]), "ability": r.get("ability", ""), "bandit": true, "role": rid,
+			"moves": r.get("moves", ["slash"]), "ability": r.get("ability", ""), "bandit": true, "role": rid, "carry": 110, "synergy": {"carry": 1.1},
 			"harvest": {"hide": 1, "fiber": 2, "flint": 1}, "color": [0.5, 0.4, 0.32], "accent": [0.3, 0.2, 0.15],
 			"shape": {"pitch": 0.05, "girth": 0.8, "chest": 1.0, "head": 0.8, "snout": 0.2, "tail": 0.0, "legs": 1.0, "arm_len": 1.0}}
 	artifacts_cfg = _load("artifacts.json")
@@ -85,6 +87,9 @@ func _ready() -> void:
 	creature_pools = c.get("pools", {})
 	items = _load("items.json").get("items", {})
 	recipes = _load("recipes.json").get("recipes", [])
+	armor_sets = load("res://scripts/items/smithing.gd").merge(items, recipes)
+	for r: Dictionary in recipes:
+		_recipe_of[r["out"]] = r
 	spells = _load("magic.json").get("spells", {})
 	magic_schools = _load("magic.json").get("schools", {})
 	for sid: String in spells:
@@ -479,10 +484,7 @@ func item_name(id: String) -> String:
 
 
 func recipe_for(id: String) -> Dictionary:
-	for r in recipes:
-		if r["out"] == id:
-			return r
-	return {}
+	return _recipe_of.get(id.get_slice("#", 0), {})
 
 
 func xp_for_level(level: int) -> int:

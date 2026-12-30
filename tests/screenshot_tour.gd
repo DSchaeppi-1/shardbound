@@ -523,6 +523,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	await _menus(p, only.split(","), out_dir)
 	await _spells(p, only.split(","), out_dir)
 	await _people(p, only.split(","), out_dir)
+	await _company(p, only.split(","), out_dir)
 	# M20 panels: bestiary page and crafting cards.
 	if only.split(",").has("bestiary"):
 		for sid in GameData.species:
@@ -755,6 +756,60 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("waystone_list.png"))
 		print("saved waystone_list")
 		main.hud.close_panel()
+	# M26 walker creator: every page, thumbnails rendered.
+	if only.split(",").has("creator"):
+		var wc = load("res://scripts/ui/walker_creator.gd").new()
+		wc.look = load("res://scripts/player/walker_look.gd").random(4242)
+		wc.look["tattoo"] = 4
+		main.hud.add_child(wc)
+		for pg in ["presets", "body", "face", "eyes", "hair", "markings", "food"]:
+			wc.show_page(pg)
+			for i in 200:
+				await get_tree().process_frame
+				if wc._thumb_jobs.is_empty() and not wc._thumbing:
+					break
+			for i in 6:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("creator_" + pg + ".png"))
+			print("saved creator_", pg)
+		wc.framing = "head"
+		wc._aim()
+		for i in 6:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("creator_face_zoom.png"))
+		wc.queue_free()
+	if only.split(",").has("walker_ingame"):
+		GameState.walker_look = load("res://scripts/player/walker_look.gd").random(4242).merged({"tattoo": 4, "body": 5, "eyes": 2}, true)
+		GameState.walker_name = "Ysolde"
+		p.wear_outfit("")
+		main.hud.layout.refresh_portrait()
+		var wpos := _dry(Vector3(0, 0, 26))
+		wpos.y = GameData.height(wpos.x, wpos.z) + 1.0
+		p.global_position = wpos
+		p._pitch = -0.08
+		p._yaw = 0.25
+		p.spring.spring_length = 3.2
+		main.time_of_day = 0.4
+		for i in 60:
+			p.model.rotation.y = p._yaw + PI * 0.85
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("walker_ingame.png"))
+		print("saved walker_ingame")
+	if only.split(",").has("walker_sheet"):
+		var WPs = load("res://scripts/ui/walker_portrait.gd")
+		var sheet := Image.create(256 * 8, 256, false, Image.FORMAT_RGBA8)
+		sheet.fill(Color(0.16, 0.42, 0.45))
+		for i in 8:
+			var lk: Dictionary = load("res://scripts/player/walker_look.gd").random(100 + i)
+			lk["eyes"] = 1 + i % 4
+			lk["tattoo"] = [0, 1, 2, 3, 5, 8, 9, 10][i]
+			lk["head"] = 1 + i
+			var t: Texture2D = await WPs.render(main, lk, 256, "head")
+			var im := t.get_image()
+			im.convert(Image.FORMAT_RGBA8)
+			sheet.blend_rect(im, Rect2i(0, 0, 256, 256), Vector2i(i * 256, 0))
+		sheet.save_png(out_dir.path_join("walker_sheet.png"))
+		print("saved walker_sheet")
 	# M24 the Bandit Keep, from the road side (outside the gate) and from above.
 	for kshot in ["keep", "keep_air"]:
 		if not only.split(",").has(kshot):
@@ -1536,6 +1591,9 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		await _room_shots(out_dir, only)
 	if only.contains("arch_skyforge"):
 		await _arch_shots("arch_skyforge", 2, out_dir, only)
+	for ast in [["arch_gilded", 4], ["arch_veilmind", 7], ["arch_quickgene", 9]]:
+		if only.contains(ast[0]):
+			await _arch_shots(ast[0], ast[1], out_dir, only)
 	# Story: a guardian's last words on screen, then the journal page.
 	if only.split(",").has("guardian_truth"):
 		var gt_saved := GameState.bosses_defeated.duplicate()
@@ -1983,8 +2041,8 @@ func _menus(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	GameState.engram_points = 31
 	for it: String in ["wood", "stone", "fiber", "thatch", "hide", "flint", "metal_ore", "metal_ingot", "berries", "cooked_meat", "mushroom", "aether_shard", "mana_draught", "feather", "saddle_quill_lion", "skyforge_sigil"]:
 		GameState.add_item(it, 14 if not it.contains("saddle") and not it.contains("sigil") else 1, true)
-	for g: Array in [["plate_head", 1], ["plate_chest", 3], ["plate_legs", 0], ["hide_hands", 2], ["plate_feet", 1], ["iron_sword", 4], ["iron_shield", 2], ["shard_pendant", 1], ["fiber_chest", 0], ["war_hammer", 1], ["hide_chest", 1], ["spellweave_chest", 2], ["storm_staff", 0], ["stone_pick", 0]]:
-		GameState.gain_gear(g[0], g[1])
+	for g: Array in [["plate_head", 1], ["plate_chest", 3], ["plate_legs", 0], ["hide_hands", 2], ["plate_feet", 1], ["iron_sword", 4], ["iron_shield", 2], ["shard_pendant", 1], ["fiber_chest", 0], ["war_hammer", 1], ["hide_chest", 1], ["spellweave_chest", 2], ["storm_staff", 0], ["stone_pick", 0], ["cinderhorde_weapon", 3], ["azure_concord_offhand", 2], ["iron_dagger", 2], ["iron_dagger", 1]]:
+		GameState.gain_gear(g[0], g[1], 45.0)
 	for r: Dictionary in GameData.recipes:
 		if int(r.get("level", 1)) < 17:
 			GameState.known[r["out"]] = true
@@ -2000,11 +2058,18 @@ func _menus(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	GameState.set_quick(1, "mana_draught")
 	GameState.health = GameState.max_health * 0.8
 	GameState.mana = GameState.max_mana()
+	GameState.craft_xp = {"smith": 2100.0, "armor": 900.0, "tool": 300.0, "arcane": 90.0}
+	GameState.coins = 1240
+	GameState.add_item("iron_arrows", 40, true)
 	var menu: Control = main.hud.menu
+	menu.open_shop({"id": "ivo_hale", "name": "Ivo Hale", "job": "Weaponsmith"})
+	for i in 6:
+		await get_tree().process_frame
+	await _snap(out_dir, "menu_trade")
 	menu.open("inventory")
 	for i in 20:
 		await get_tree().process_frame
-	menu.show_tip(menu.cells["hide_chest"], "hide_chest")
+	menu.show_tip(menu.cells["iron_dagger"], "iron_dagger")
 	await _snap(out_dir, "menu_inventory")
 	menu.picked["craft"] = "iron_sword"
 	menu.open("craft")
@@ -2137,3 +2202,70 @@ func _people(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	await _snap(out_dir, "people")
 	main.hud.visible = true
 	p.camera.make_current()
+
+
+## A walker in guild armor among sworn blades, a co-op partner and the classic model.
+func _company(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("company"):
+		return
+	RenderingServer.render_loop_enabled = false        # nothing to see until everybody stands (needs --fixed-fps)
+	var at := Vector3(60, 0, 60)
+	at.y = GameData.height(at.x, at.z) + 0.5
+	main.streamer.ensure_loaded(at)
+	p.global_position = at
+	GameState.level = 25
+	for id: String in ["cinderhorde_helm", "cinderhorde_chest", "cinderhorde_legs", "cinderhorde_gloves", "cinderhorde_boots", "cinderhorde_weapon", "cinderhorde_offhand"]:
+		GameState.equip(GameState.gain_gear(id, 2))
+	var side := func(x: float, z: float) -> Vector3:
+		var q := at + Vector3(x, 0, z)
+		q.y = GameData.height(q.x, q.z) + 0.1
+		return q
+	var band: Array = []
+	for i in 3:
+		var kind: String = ["bandit_brute", "bandit_archer", "bandit_cutthroat"][i]
+		var b := Creature.of(kind)
+		b.setup(kind, 18)
+		main.spawner.add_child(b)
+		b.global_position = side.call(-1.9 - i * 1.3, 0.4 + i * 0.5)
+		b.rotation.y = 0.2
+		b.recruit()
+		b.toggle_follow()
+		band.append(b)
+	var looks: Array = [{"walker": "thessa", "gear": {"head": "azure_concord_helm", "chest": "azure_concord_chest", "legs": "azure_concord_legs", "hands": "azure_concord_gloves", "feet": "azure_concord_boots", "offhand": "azure_concord_offhand"}, "held": "azure_concord_weapon", "edge": "storm_edge", "outfit": ""}]
+	var ally: Node3D = main.coop._make_avatar("Partner")
+	main.coop._dress(ally, looks[0])
+	ally.global_position = side.call(1.7, 0.4)
+	var rig: Node3D = preload("res://scripts/player/riftwalker_body.gd").new()
+	main.add_child(rig)
+	rig.build(Color(0.4, 0.6, 1.0))
+	rig.wear({"head": "elemental_helm", "chest": "elemental_chest", "legs": "elemental_legs", "hands": "elemental_gloves", "feet": "elemental_boots", "offhand": "elemental_shield"})
+	rig.set_held("elemental_sword")
+	rig.global_position = side.call(3.2, 0.8)
+	for i in 60:
+		rig.animate(1.0 / 60.0, 0.0, true)
+		await get_tree().physics_frame
+	p.model.rotation.y = 0.0
+	var cam := Camera3D.new()
+	cam.fov = 48
+	main.add_child(cam)
+	cam.global_position = side.call(-0.4, 7.2) + Vector3.UP * 1.7
+	cam.look_at(side.call(-0.4, 0.4) + Vector3.UP * 1.05)
+	cam.make_current()
+	main.hud.visible = false
+	RenderingServer.render_loop_enabled = true
+	for i in 6:
+		await get_tree().process_frame
+	await _snap(out_dir, "company")
+	cam.queue_free()
+	p.camera.make_current()
+	main.hud.visible = true
+	main.hud.toggle_panel("settings")
+	await _snap(out_dir, "settings")
+	main.hud.toggle_panel("credits")
+	await _snap(out_dir, "credits")
+	main.hud.close_panel()
+	ally.queue_free()
+	rig.queue_free()
+	for b: Creature in band:
+		GameState.tames.erase(b)
+		b.queue_free()

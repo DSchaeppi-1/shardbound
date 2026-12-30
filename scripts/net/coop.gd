@@ -37,6 +37,8 @@ var _pose_t := 0.0
 
 func _ready() -> void:
 	add_to_group("coop")
+	Events.gear_changed.connect(func() -> void: _look_due = true)
+	multiplayer.peer_connected.connect(func(_id: int) -> void: _look_due = true)      # newcomers have not seen us yet
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(func(): _status("Connected - waiting for the host's world"))
@@ -146,6 +148,9 @@ func _on_peer_disconnected(id: int) -> void:
 func _process(dt: float) -> void:
 	if not online() or local_player == null or not is_instance_valid(local_player):
 		return
+	if _look_due:
+		_look_due = false
+		send_look(my_look())
 	_pose_t -= dt
 	if _pose_t <= 0.0:
 		_pose_t = 1.0 / POSE_HZ
@@ -169,6 +174,89 @@ func _process(dt: float) -> void:
 				rig.animate(dt, Vector2(mv.x, mv.z).length() / dt, absf(mv.y) / dt < 3.0, mv.y / dt)
 
 
+# ------------------------------------------------------------------ what the others wear
+
+var _look_due := true
+var looks: Dictionary = {}         # peer id -> what they said they look like
+var acts_received := 0             # tests
+
+
+## Everything needed to draw this player: hero, armor, guild outfit, what is in
+## the hand and the spell on it.
+func my_look() -> Dictionary:
+	var g := {}
+	for s: String in GameState.gear:
+		g[s] = GameState.base_of(str(GameState.gear[s]))
+	return {"walker": GameState.riftwalker_id, "gear": g, "outfit": GameState.worn_outfit, "held": GameState.base_of(GameState.equipped), "edge": str(GameState.enchants.get("weapon", {}).get("id", ""))}
+
+
+func send_look(l: Dictionary) -> void:
+	if online():
+		_look.rpc(l)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func _look(l: Dictionary) -> void:
+	var id := multiplayer.get_remote_sender_id()
+	looks[id] = l
+	if avatars.has(id) and is_instance_valid(avatars[id]):
+		_dress(avatars[id], l)
+
+
+## A blow or a cast, seen by the others.
+func send_act(what: String) -> void:
+	if online():
+		_act.rpc(what)
+
+
+@rpc("any_peer", "call_remote", "unreliable")
+func _act(what: String) -> void:
+	acts_received += 1
+	var a: Node3D = avatars.get(multiplayer.get_remote_sender_id())
+	if a == null or not is_instance_valid(a):
+		return
+	var rig := a.get_node_or_null("Body")
+	if rig and what in ["swing", "cast"]:
+		rig.call(what)
+
+
+## What came over the wire is checked: only items and heroes this game knows.
+func _dress(a: Node3D, l: Dictionary) -> void:
+	var hero := str(l.get("walker", ""))
+	if not GameData.riftwalkers.has(hero):
+		return
+	var outfit := str(l.get("outfit", ""))
+	var key := hero + "|" + outfit
+	var rig: Node3D = a.get_node_or_null("Body")
+	if rig == null or str(a.get_meta("look", "")) != key:
+		if rig:
+			rig.name = "Old"
+			rig.queue_free()
+		rig = preload("res://scripts/player/skinned_body.gd").create({})
+		if rig.get("walker_id") != null:
+			rig.walker_id = hero
+		rig.name = "Body"
+		a.add_child(rig)
+		var c: Array = GameData.riftwalkers[hero].get("color", [0.35, 0.7, 1.0])
+		rig.build(Color(c[0], c[1], c[2]))
+		var kit: Dictionary = GameData._load("outfits.json").get(outfit, {}) if outfit != "" else {}
+		if not kit.is_empty():
+			rig.dress(kit)
+		a.set_meta("look", key)
+	var on := {}
+	var sent: Variant = l.get("gear", {})
+	if sent is Dictionary and outfit == "":
+		for s: Variant in sent:
+			if GameState.GEAR_SLOTS.has(str(s)) and str(GameData.items.get(str(sent[s]), {}).get("slot", "")) == str(s):
+				on[str(s)] = str(sent[s])
+	if outfit == "":
+		rig.wear(on)
+	var held := str(l.get("held", ""))
+	rig.set_held(held if GameData.items.get(held, {}).get("type", "") == "tool" else "")
+	var edge := str(l.get("edge", ""))
+	Player.shine(rig, edge if GameData.spells.has(edge) else "")
+
+
 func send_pose(pos: Vector3, yaw: float) -> void:
 	_pose.rpc(pos, yaw, display_name)
 
@@ -182,6 +270,8 @@ func _pose(pos: Vector3, yaw: float, who: String) -> void:
 		avatars[id] = a
 		a.global_position = pos
 		peer_names[id] = who
+		if looks.has(id):
+			_dress(a, looks[id])
 		if multiplayer.is_server():
 			reclaim_tames(id, who)
 	a.set_meta("goal", pos)
@@ -319,7 +409,7 @@ func _snapshot(snap: Array) -> void:
 		var id: int = e[0]
 		var c: Creature = puppets.get(id)
 		if c == null or not is_instance_valid(c):
-			c = Creature.new()
+			c = Creature.of(str(e[1]))
 			c.setup(str(e[1]), int(e[2]), {"male": bool(e[8])})
 			c.puppet = true
 			c.net_id = id

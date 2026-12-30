@@ -7,7 +7,10 @@ volcanic badlands.
 
 * **Early game:** gather, craft, build a base (thatch → wood → stone → metal → aethersteel), knock out and tame creatures, breed them for better stats and mutations.
 * **Side quests:** 101 residents ask a favour of their own once they trust you (a pale blue `!`): carry a letter, sit up with somebody, choose. People talk about it afterward.
-* **Gear and engrams:** six armor sets, shields, charms and weapons that show on your character, in five qualities, with wear and repair. Every level gives engram points to spend on recipes and spells.
+* **Gear and engrams:** 20 armor sets (ten of them made for a guild), 11 kinds of weapon and tool in five materials, a weapon and a charm or shield for every guild, arrows and bolts, all shown on your character. Every level gives engram points to spend on recipes and spells.
+* **Crafting skills:** Weaponsmith, Armorer, Toolwright and Enchanter grow with use. Every piece you make is rolled: a quality, and a modifier on each of its numbers from a range your skill sets. Fine pieces carry bonuses of their own. Take apart what you don't want.
+* **Money and shops:** 71 shops in the ten towns, each with its keeper, a shelf that changes daily and a purse that empties. Inns let you sleep till morning.
+* **Sworn blades:** a beaten bandit may give up and change sides for pay, or for good under *Subdue*.
 * **Magic:** 43 spells in six schools. Cantrips light fires, bring water, break rock and fell trees; sorceries take time and hit hard (Bolt, Fireball, Fly, enchanted weapons); high magic slows time, subdues creatures and drains the life out of them.
 * **Mid game:** WoW-style quest givers in every guild, reputation, riding and flying mounts.
 * **Late game:** earn each guild's sigil and summon its guardian at the altar for a three-phase boss fight.
@@ -46,6 +49,8 @@ volcanic badlands.
 | | |
 |---|---|
 | ![inventory](docs/screenshots/inventory.png) | ![spellbook](docs/screenshots/spellbook.png) |
+| ![crafting](docs/screenshots/crafting.png) | ![a weaponsmith's shop](docs/screenshots/shop.png) |
+| ![armor of the tiers and guilds](docs/screenshots/armor_sets.png) | ![sworn blades, a partner and the classic model](docs/screenshots/company.png) |
 | ![townsfolk](docs/screenshots/people.png) | ![high magic](docs/screenshots/falling_star.png) |
 | ![skins](docs/screenshots/skins.png) | ![new creatures](docs/screenshots/roster.png) |
 | ![guild outfits](docs/screenshots/outfits.png) | ![guild spells](docs/screenshots/spells.png) |
@@ -63,6 +68,10 @@ volcanic badlands.
 
 Headless test: `godot --headless --path . -- --smoke`
 
+Quick test of gear, crafting, shops and magic only: `godot --headless --path . -- --gear`
+
+**Runs slowly?** Settings (F2) > Graphics is on Automatic and eases itself. *Test this computer* there tries every setting and picks the best that holds 60 frames a second.
+
 ## Controls
 | Key | Action |
 |---|---|
@@ -78,6 +87,7 @@ Headless test: `godot --headless --path . -- --smoke`
 | 7 8 9 0 | cast the four spells at hand; same key again or a dodge breaks off a casting |
 | T, right mouse | hold T and point: spell wheel; right mouse button casts the spell it points at |
 | X `,` `.` `/` | the four quick food slots |
+| in the inventory | hover and press R repair, Z take apart, X drop, 1–4 food on a quick key, 2–6 weapon on a key |
 | J / F1 | quest log + journal + bestiary / controls |
 | F5 / F9 / Tab / Esc | save / load / free the mouse / pause menu |
 | R / K | cast your equipped guild spell / cycle the ones you know (learned from guild reputation: 10 and 30) |

@@ -144,6 +144,7 @@ static func dome(r: float) -> Mesh:
 		var n := pow(pow(absf(p.x), 3.4) + pow(absf(p.y), 3.4) + pow(absf(p.z), 3.4), 1.0 / 3.4)
 		st.add_vertex(p / maxf(n, 0.001) * r if p.y > 0.001 else Vector3(p.x, p.y, p.z) / maxf(n, 0.001) * r)
 	st.generate_normals()
+	st.index()                       # unindexed, it would vanish when joined with other parts
 	var out := st.commit()
 	_cuts[key] = out
 	return out

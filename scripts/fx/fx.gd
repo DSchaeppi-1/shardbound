@@ -884,3 +884,29 @@ func puff(where: Vector3, color: Color, scale: float = 1.0, splash: bool = false
 	p.restart()
 	p.emitting = true
 	puffs_fired += 1
+
+
+## An arrow or bolt in flight: seen for a moment on its way, then stuck where it hit.
+func arrow(from: Vector3, to: Vector3) -> void:
+	var tree := get_tree()
+	if tree == null or tree.current_scene == null or from.distance_to(to) < 0.6:
+		return
+	var a := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 0.012
+	c.bottom_radius = 0.012
+	c.height = 0.8
+	c.radial_segments = 5
+	c.rings = 1
+	a.mesh = c
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.5, 0.38, 0.24)
+	a.material_override = m
+	tree.current_scene.add_child(a)
+	var d := (to - from).normalized()
+	a.global_position = from
+	a.basis = Basis(Quaternion(Vector3.UP, d)) if absf(d.y) < 0.999 else Basis()
+	var tw := a.create_tween()
+	tw.tween_property(a, "global_position", to - d * 0.3, clampf(from.distance_to(to) / 90.0, 0.04, 0.6))
+	tw.tween_interval(1.6)
+	tw.tween_callback(a.queue_free)

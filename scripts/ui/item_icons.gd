@@ -23,6 +23,8 @@ static func color_for(id: String) -> Color:
 	if named.has(id):
 		return named[id]
 	var h := float(hash(id) % 997) / 997.0
+	if it.get("type", "") == "saddle":        # leathers, from tan to oxblood
+		return Color.from_hsv(0.015 + 0.085 * h, 0.42 + 0.25 * fposmod(h * 7.0, 1.0), 0.5 + 0.32 * fposmod(h * 13.0, 1.0))
 	return Color.from_hsv(h, 0.55, 0.85)
 
 
@@ -91,9 +93,35 @@ static func _drawn(place: String, c: Color) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 
+static var _gear_sheet: Image = null
+static var _gear: Dictionary = {}
+
+
+## A picture of the thing itself (tools/bake_item_icons.gd), for all gear.
+static func _photo(id: String) -> ImageTexture:
+	if _gear.is_empty():
+		_gear = GameData._load("gear_icons.json")
+	var i := int((_gear.get("icons", {}) as Dictionary).get(id, -1))
+	if i < 0:
+		return null
+	if _gear_sheet == null:
+		_gear_sheet = (load("res://assets/ui/gear_icons.png") as Texture2D).get_image()
+		if _gear_sheet.is_compressed():
+			_gear_sheet.decompress()
+	var n := int(_gear["size"])
+	var cut := _gear_sheet.get_region(Rect2i(i % int(_gear["columns"]) * n, i / int(_gear["columns"]) * n, n, n))
+	cut.generate_mipmaps()
+	return ImageTexture.create_from_image(cut)
+
+
 static func icon(id: String) -> ImageTexture:
+	id = id.get_slice("#", 0)
 	if _cache.has(id):
 		return _cache[id]
+	var photo := _photo(id)
+	if photo:
+		_cache[id] = photo
+		return photo
 	var place := _kindly(id)
 	if place != "":
 		_cache[id] = _drawn(place, color_for(id))

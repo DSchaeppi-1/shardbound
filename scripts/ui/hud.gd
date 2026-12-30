@@ -285,7 +285,7 @@ func _set_help(full: bool) -> void:
 		return
 	help_label.text = """WASD move   Shift sprint   Space jump / fly up   Ctrl fly down
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
-1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame   N tame / mount ability
+1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame   N tame / mount ability   ; tames attack my target   ' tame stance   \\ tame holds ability
 7 8 9 0 spells   right button: readied spell   T (held) spell wheel   , . / quick food
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
 I inventory   C crafting   L spells   O engrams   J quests   F2 settings   F3 co-op   F5 save   F9 load   R guild spell (K cycle)   MMB lock-on   M map   P photo mode   Tab mouse
@@ -575,7 +575,7 @@ func _process(dt: float) -> void:
 	if hurt_rect:
 		hurt_strength = move_toward(hurt_strength, 0.0, dt * 1.8)
 		(hurt_rect.material as ShaderMaterial).set_shader_parameter("strength", hurt_strength)
-	level_label.text = "%s  -  Level %d" % [GameState.walker().get("name", "?"), GameState.level]
+	level_label.text = "%s  -  Level %d" % [GameState.display_name(), GameState.level]
 	bars["health"].max_value = GameState.max_health
 	bars["health"].value = GameState.health
 	_update_trail(dt)
@@ -920,13 +920,14 @@ func toggle_panel(mode: String) -> void:
 		"settings": _fill_settings()
 		"coop": _fill_coop()
 		"bestiary": _fill_bestiary()
+		"credits": _fill_credits()
 		"travel": _fill_travel()
 
 
 # ------------------------------------------------------------------ settings
 
 const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "jump", "sprint", "descend",
-	"interact", "ability_q", "ability_f", "summon", "artifact_cycle", "dodge", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload",
+	"interact", "ability_q", "ability_f", "summon", "artifact_cycle", "dodge", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload", "tame_attack", "tame_stance", "tame_abilities",
 	"build_mode", "build_rotate", "build_tier", "craft_menu", "inventory", "spellbook", "engrams", "spell_wheel", "spell_1", "spell_2", "spell_3", "spell_4", "quick_2", "quick_3", "quick_4", "quest_log", "settings_menu", "coop_menu", "save", "load"]
 var rebinding := ""          # action waiting for a key press ("" = none)
 
@@ -973,6 +974,7 @@ func _fill_settings() -> void:
 		var key: String = spec[0]
 		cb.toggled.connect(func(on): Settings.set_value(key, on); Settings.save_settings(); apply_accessibility())
 		panel_body.add_child(cb)
+	_graphics_part()
 	panel_body.add_child(_label("\nKeys  (click, then press a key; Esc cancels)", 18, Color(1, 0.9, 0.5)))
 	var grid := GridContainer.new()
 	grid.columns = 4
@@ -988,6 +990,76 @@ func _fill_settings() -> void:
 	reset.text = "Reset keys to defaults"
 	reset.pressed.connect(func(): Settings.reset_bindings(); Settings.save_settings(); _fill_settings())
 	panel_body.add_child(reset)
+	var cr := Button.new()
+	cr.text = "Credits"
+	cr.pressed.connect(func() -> void: toggle_panel("credits"), CONNECT_DEFERRED)
+	panel_body.add_child(cr)
+
+
+var _rate_text := ""             # what the last frame rate test found
+
+
+func _graphics_part() -> void:
+	var keeper: Node = get_tree().get_first_node_in_group("frame_keeper")
+	if keeper == null:
+		return
+	panel_body.add_child(_label("\nGraphics", 18, Color(1, 0.9, 0.5)))
+	var row := HBoxContainer.new()
+	row.name = "GraphicsSteps"
+	var auto := bool(Settings.get_value("auto_quality"))
+	var pick := func(text: String, on: bool, what: Callable) -> void:
+		var b := Button.new()
+		b.text = text
+		b.toggle_mode = true
+		b.button_pressed = on
+		b.pressed.connect(func() -> void:
+			what.call()
+			Settings.save_settings()
+			_fill_settings(), CONNECT_DEFERRED)
+		row.add_child(b)
+	pick.call("Automatic", auto, func() -> void: Settings.set_value("auto_quality", true))
+	for i: int in [0, 1, 2, 4, 5]:
+		pick.call(["Ultra", "High", "Medium", "", "Low", "Lowest"][i], not auto and keeper.step == i, func() -> void:
+			Settings.set_value("auto_quality", false)
+			keeper.use(i))
+	panel_body.add_child(row)
+	panel_body.add_child(_label("Automatic eases the graphics by itself when the game runs slowly. Now: %s." % keeper.NAMES[keeper.step], 13, Color(0.75, 0.75, 0.72)))
+	var cb := CheckBox.new()
+	cb.text = "Show the frame rate"
+	cb.button_pressed = bool(Settings.get_value("show_fps"))
+	cb.toggled.connect(func(on: bool) -> void:
+		Settings.set_value("show_fps", on)
+		Settings.save_settings()
+		keeper.show_rate(on))
+	panel_body.add_child(cb)
+	var t := Button.new()
+	t.name = "RateTest"
+	t.text = "Test this computer and pick the best setting (up to 20 seconds)"
+	t.disabled = title_screen != null or keeper.testing
+	t.tooltip_text = "Start or load a game first" if title_screen != null else "Looks round once at each setting, where you stand"
+	t.pressed.connect(func() -> void:
+		_rate_text = ""
+		resume()
+		close_panel()
+		visible = false
+		keeper.test(func(text: String) -> void:
+			_rate_text = text
+			visible = true
+			toggle_panel("settings")), CONNECT_DEFERRED)
+	panel_body.add_child(t)
+	if _rate_text != "":
+		panel_body.add_child(_label(_rate_text, 14, Color(0.7, 0.95, 0.7)))
+
+
+func _fill_credits() -> void:
+	_clear_panel("Credits")
+	panel_body.add_child(_label("Shardbound is made with Godot Engine (godotengine.org, MIT license).\nWith thanks to the people whose work is in it:", 14, Color(0.85, 0.84, 0.8)))
+	for e: Array in preload("res://scripts/ui/credits.gd").entries():
+		panel_body.add_child(_label(str(e[0]), 15, Color(1, 0.88, 0.55)))
+		var l := _label("%s\n%s" % [e[1], e[2]], 13, Color(0.85, 0.85, 0.82))
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(l)
 
 
 # ------------------------------------------------------------------ co-op
@@ -1095,7 +1167,7 @@ func _fill_quests() -> void:
 	for key in GameState.active_quests:
 		var a: Dictionary = GameState.active_quests[key]
 		var q := GameState.quest_def(a["id"])
-		var l := _label("%s  (%d/%d)\n   %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"]], 14)
+		var l := _label("%s  (%d/%d)\n   %s\n   Goal: %s" % [q["title"], GameState.quest_progress(key), int(q["count"]), q["text"], quest_goal(q)], 14)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)
@@ -1299,7 +1371,21 @@ func _fill_person(c: Node, said: Dictionary) -> void:
 	panel_body.add_child(l)
 	if int(said["left"]) > 0:
 		panel_body.add_child(_label("Has more to tell you. Come back in a while.", 13, Color(0.7, 0.7, 0.7)))
+	_shop_part(c.info)
 	_side_part(str(c.info["id"]), func(text: String) -> void: _fill_person(c, {"text": text, "left": 0}))
+
+
+## A shopkeeper trades wherever you meet them.
+func _shop_part(info: Dictionary) -> void:
+	var Trade := preload("res://scripts/npc/trade.gd")
+	var shop: Dictionary = Trade.shop_of(str(info["id"]))
+	if shop.is_empty():
+		return
+	var b := Button.new()
+	b.name = "Trade"
+	b.text = "Trade  -  %s (%s)" % [shop["name"], str(Trade.kind(shop)["title"]).to_lower()]
+	b.pressed.connect(func() -> void: menu.open_shop(info), CONNECT_DEFERRED)
+	panel_body.add_child(b)
 
 
 var _side_open: Array = []       # [quest id, target index] of the question just asked
@@ -1398,6 +1484,23 @@ func _greet_async(label: Label, g: Dictionary) -> void:
 		label.text = txt
 
 
+var _done_text := ""
+
+
+## What a quest asks, in words (bridging quests name who takes it in).
+static func quest_goal(q: Dictionary) -> String:
+	match str(q.get("kind", "")):
+		"deliver":
+			var gname := str(q.get("turn_in", ""))
+			for g in GameData.guilds:
+				if g["id"] == q.get("turn_in", ""):
+					gname = "%s (%s)" % [g["npc"], g["name"]]
+			return "take the %s to %s" % [GameData.item_name(q["target"]), gname]
+		"tell":
+			return "read the names to %d different townsfolk" % int(q["count"])
+	return "%s %d x %s" % [q["kind"], int(q["count"]), GameData.item_name(q["target"])]
+
+
 func _fill_npc(npc: Node) -> void:
 	var g: Dictionary = npc.guild
 	_clear_panel("%s  -  %s" % [g["npc"], g["name"]])
@@ -1412,6 +1515,12 @@ func _fill_npc(npc: Node) -> void:
 		if DialogueBridge.available():
 			_greet_async(greet, g)
 		_npc_line()
+	if _done_text != "":                 # a bridging quest's answer, spoken on turn-in
+		var dl := _label(_done_text, 16, Color(1, 0.92, 0.7))
+		dl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		dl.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(dl)
+		_done_text = ""
 	if not _npc_away and not npc.info.is_empty():
 		_side_part(str(npc.info["id"]), func(text: String) -> void:
 			_npc_said = {"text": text, "left": 0}
@@ -1422,11 +1531,14 @@ func _fill_npc(npc: Node) -> void:
 		var q := GameState.quest_def(GameState.active_quests[key]["id"])
 		var b := Button.new()
 		b.text = "Turn in: " + q["title"]
-		b.pressed.connect(func(): GameState.turn_in(key); _fill_npc(npc))
+		b.pressed.connect(func():
+			if GameState.turn_in(key):
+				_done_text = str(q.get("done_text", ""))
+			_fill_npc(npc))
 		panel_body.add_child(b)
 	var avail := GameState.available_quests(g["id"])
 	for q in avail:
-		var l := _label("\n%s\n\"%s\"\nGoal: %s %d x %s" % [q["title"], q["text"], q["kind"], int(q["count"]), GameData.item_name(q["target"])], 14)
+		var l := _label("\n%s\n\"%s\"\nGoal: %s" % [q["title"], q["text"], quest_goal(q)], 14)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l.custom_minimum_size = Vector2(600, 0)
 		panel_body.add_child(l)
@@ -1518,13 +1630,14 @@ func title_page_main() -> void:
 	var last := GameState.latest_slot()
 	if last != "":
 		var info := GameState.save_info(last)
-		var wname := str(GameData.riftwalkers.get(info["riftwalker"], {}).get("name", info["riftwalker"]))
+		var wname: String = info["name"] if str(info.get("name", "")) != "" else str(GameData.riftwalkers.get(info["riftwalker"], {}).get("name", info["riftwalker"]))
 		_title_button("Continue  -  %s, level %d" % [wname, int(info["level"])],
 			func(): _begin(str(info["riftwalker"]), true, last if last != "autosave" else GameState.SLOTS[0], last))
 	_title_button("New game", title_page_new)
 	if last != "":
 		_title_button("Load game", title_page_load)
 	_title_button("Settings", func(): toggle_panel("settings"))
+	_title_button("Credits", func(): toggle_panel("credits"))
 	_title_button("Quit", func(): get_tree().quit())
 	_focus_first(title_box)
 	title_box.add_child(_label("\nTen guilds, one shattered city. Tame, build, survive.", 15, Color(0.75, 0.78, 0.85)))
@@ -1546,12 +1659,12 @@ func title_page_new() -> void:
 		var ss: String = s
 		b.pressed.connect(func(): new_slot = ss)
 		row.add_child(b)
-	title_box.add_child(_label("\nChoose your Riftwalker", 18, Color(0.8, 0.9, 1)))
+	title_box.add_child(_label("\nChoose your calling, then create your walker", 18, Color(0.8, 0.9, 1)))
 	for id in GameData.riftwalkers:
 		var w: Dictionary = GameData.riftwalkers[id]
 		var wid: String = id
 		_title_button("%s  (%s)  -  Q: %s, F: %s" % [w["name"], w["element"], w["q"]["name"], w["f"]["name"]],
-			func(): _begin(wid, false, new_slot), 16)
+			func(): open_creator(wid), 16)
 	_title_button("Back", title_page_main, 18)
 	_focus_first(title_box)
 
@@ -1566,13 +1679,43 @@ func title_page_load() -> void:
 		if info.is_empty():
 			label += "empty"
 		else:
-			var wname := str(GameData.riftwalkers.get(info["riftwalker"], {}).get("name", info["riftwalker"]))
+			var wname: String = info["name"] if str(info.get("name", "")) != "" else str(GameData.riftwalkers.get(info["riftwalker"], {}).get("name", info["riftwalker"]))
 			var when := Time.get_datetime_string_from_unix_time(int(info["saved_at"]), true) if int(info["saved_at"]) > 0 else "?"
 			label += "%s, level %d, %d guardians  (%s)" % [wname, int(info["level"]), int(info["bosses"]), when]
 		var ss: String = s
 		var b := _title_button(label, func(): _begin(str(info.get("riftwalker", "")), true, ss if ss != "autosave" else GameState.SLOTS[0], ss), 16)
 		b.disabled = info.is_empty()
+		if not info.is_empty() and not (info.get("look", {}) as Dictionary).is_empty():
+			_slot_face(b, info["look"])
 	_title_button("Back", title_page_main, 18)
+
+
+## M26: the walker creator over the title (scripts/ui/walker_creator.gd);
+## Start begins a new run in `new_slot` with the created look and name.
+var creator: Control = null
+
+
+func open_creator(wid: String) -> void:
+	if creator:
+		creator.queue_free()
+	creator = preload("res://scripts/ui/walker_creator.gd").new()
+	creator.name = "WalkerCreator"
+	creator.walker_name = str(GameData.riftwalkers.get(wid, {}).get("name", "Riftwalker")).split(" ")[0]
+	if title_screen:
+		title_screen.visible = false
+	add_child(creator)
+	creator.done.connect(func(lk: Dictionary, nm: String):
+		GameState.walker_look = lk
+		GameState.walker_name = nm
+		creator.queue_free()
+		creator = null
+		_begin(wid, false, new_slot))
+	creator.cancelled.connect(func():
+		creator.queue_free()
+		creator = null
+		if title_screen:
+			title_screen.visible = true
+			_focus_first(title_box))
 
 
 ## Start a run. `slot` is where it saves; `from` is the file it loads (autosave
@@ -1583,6 +1726,15 @@ func _begin(id: String, cont: bool, slot: String = "slot1", from: String = "") -
 	close_title()
 	_set_mouse(true)
 	start_game.emit(id, cont, slot)
+
+
+## A save slot's button shows that walker's face (M26 portraits).
+func _slot_face(b: Button, lk: Dictionary) -> void:
+	b.custom_minimum_size.y = 64
+	b.expand_icon = false
+	var tex: Texture2D = await preload("res://scripts/ui/walker_portrait.gd").render(b, lk, 56, "head")
+	if is_instance_valid(b):
+		b.icon = tex
 
 
 ## Remove the title screen and bring the gameplay HUD back.

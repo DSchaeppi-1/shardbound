@@ -67,6 +67,11 @@ items use candidate 0. The import step is milestone M25 in PROGRESS.md: the
 builder downloads the picks into `assets/models/equipment/`, renders the
 inventory icons in Godot with the game's own lighting, and records credits.
 
+Until then every item has a model built in code (`scripts/items/armory.gd`, `data/makes.json`) and a
+picture of it (`tools/bake_item_icons.gd`). `scripts/items/armory.gd` picks up
+`assets/models/equipment/<item id>.glb` by itself when it is there. Entries with `same_as` are drawn
+for the item named there (`data/equipment.json`).
+
 ## Licenses
 
 | component | license |

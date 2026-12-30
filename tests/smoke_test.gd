@@ -565,6 +565,21 @@ func run(m: Node) -> void:
 			break
 		await frames(1)
 	check(hc.avatars.size() == 1, "remote Riftwalker shows up as an avatar")
+	cc.send_look({"walker": "thessa", "gear": {"chest": "azure_concord_chest", "head": "iron_helm", "legs": "berries", "nose": "iron_helm"}, "outfit": "", "held": "iron_dagger", "edge": "storm_edge"})
+	var ally: Node3D = hc.avatars.values()[0]
+	for i in 120:
+		if ally.has_meta("look"):
+			break
+		await frames(1)
+	var ab: Node = ally.get_node_or_null("Body")
+	check(ab != null and ab.worn.get("chest", "") == "azure_concord_chest" and ab.worn.get("legs", "") == "" and ab.held_id == "iron_dagger" and (ab.grip.get_child(0) as MeshInstance3D).material_overlay != null, "a partner is seen in the armor they wear, weapon and its spell included; nonsense is ignored")
+	var acts: int = hc.acts_received
+	for i in 60:
+		if hc.acts_received > acts:
+			break
+		cc.send_act("swing")
+		await frames(1)
+	check(hc.acts_received > acts, "partners see each other strike")
 	var cp_slot := "7777,7777,0,floor"
 	var cp: Dictionary = {"piece": "foundation", "tier": "wood", "cell": [7777, 7777], "level": 0, "slot": cp_slot, "hp": 900.0,
 		"origin": [p.global_position.x + 30.0, p.global_position.y, p.global_position.z], "basis": [1, 0, 0, 0, 1, 0, 0, 0, 1]}
@@ -974,6 +989,8 @@ func run(m: Node) -> void:
 	check(wx.particles_on("rain") and wx.wind_mult() > 2.0 and float(main.grass._mat.get_shader_parameter("sway")) > float(sway0 if sway0 != null else 0.18) * 2.0, "storm: rain particles + strong wind on the grass")
 	check(float(main.streamer._ground_mat.get_shader_parameter("wetness")) > 0.9 and Sound.rain_level > 0.5, "storm wets the ground and plays rain")
 	await frames(2)
+	for i in 2:                         # the sky is set on drawn frames, not physics ones
+		await get_tree().process_frame
 	check(absf(main.env.fog_density - (main.fog_base + wx.fog_extra())) < 1e-4 and wx.fog_extra() > 0.0, "weather adds fog on top of the district fog (%.5f = %.5f + %.5f)" % [main.env.fog_density, main.fog_base, wx.fog_extra()])
 	var fl0: int = wx.flashes
 	wx.flash()
@@ -1154,6 +1171,12 @@ func run(m: Node) -> void:
 	check(fk.size() == 3, "Skyforge builds works, cranes and casting gantries %s (worst chunk %.1f ms)" % [fk, sf["ms"]])
 	check(sf["inside"], "Skyforge buildings stay inside the lots kept clear for them")
 	check(sf["horn"] > 0 and sf["horn"] == int(fk.get("crane", 0)) and sf["aim"] > 0.9999, "every crane's storm horn points at the crack in the sky (%d horns, worst aim %.5f)" % [sf["horn"], sf["aim"]])
+	for spec in [[4, "Gilded Tally", ["comb", "tower", "court"]], [7, "Veilmind", ["house", "arcade", "pool"]], [9, "Quickgene", ["ward", "glasshouse", "nursery"]]]:
+		var asv := _arch_survey(int(spec[0]))
+		var kk: Dictionary = asv["kinds"]
+		var want: Array = spec[2]
+		check(want.all(func(k): return kk.has(k)) and asv["inside"] and asv["ms"] < 120.0,
+			"%s builds its own shapes %s, inside their lots (worst chunk %.1f ms)" % [spec[1], kk, asv["ms"]])
 
 	# Thornwild's planned town (data/villages.json): grown homes, shops and yards
 	var vil := _village_survey()
@@ -1356,10 +1379,10 @@ func run(m: Node) -> void:
 		arm_min = minf(arm_min, rig.arm_r.rotation.x)
 	check(arm_min < -1.5, "attack raises the sword arm overhead (%.2f rad)" % arm_min)
 	rig.set_held("spear")
-	var held_n: int = rig.grip.get_child_count()
+	var held_n: int = (rig.grip.get_child(0) as MeshInstance3D).mesh.get_surface_count() if rig.grip.get_child_count() == 1 else 0
 	rig.set_held("")
 	await get_tree().process_frame
-	check(held_n >= 2 and rig.grip.get_child_count() == 0, "equipped tool shows in the hand (spear: %d parts) and clears for fists" % held_n)
+	check(held_n >= 3 and rig.grip.get_child_count() == 0, "equipped tool shows in the hand (spear: %d materials) and clears for fists" % held_n)
 	var blinks0: int = rig.blink_count
 	for i in 400:
 		rig.animate(1.0 / 60.0, 0.0, true)
@@ -1439,6 +1462,22 @@ func run(m: Node) -> void:
 		of_min = mini(of_min, int(onpc.body.outfit_parts))
 		of_cols[(onpc.body._mats["cloak"] as StandardMaterial3D).albedo_color.to_html()] = true
 	check(main.npcs.size() == 10 and of_min >= 2 and of_cols.size() == 10, "each guild envoy wears its guild outfit (>= %d kit parts, 10 distinct cloaks)" % of_min)
+	# Every kit follows its guild's brief and builds parts (no silent misses).
+	var kit_bad: Array = []
+	var outs_k: Dictionary = GameData._load("outfits.json")
+	var retired := ["goggles", "back_tank", "bead_strands", "halo_disc", "spiked_pauldrons", "chain_sash", "wing_pauldrons", "crest_plume", "rag_tails", "leaf_mantle", "antler_circlet", "frill_collar", "quill_crest", "bone_spaulders"]
+	for ogid in outs_k:
+		if ogid.begins_with("_"):
+			continue
+		for kit in outs_k[ogid]["kit"]:
+			var kr = load("res://scripts/player/riftwalker_body.gd").new()
+			add_child(kr)
+			kr.build(Color.GRAY)
+			kr.dress({"kit": [kit]})
+			if int(kr.outfit_parts) < 1 or retired.has(kit):
+				kit_bad.append(kit)
+			kr.free()
+	check(kit_bad.is_empty(), "every outfit kit builds and follows the guild briefs (harness, knot belt, throat wrap, horns...) %s" % [kit_bad])
 	# M19 skins
 	var skc := Creature.new()
 	skc.setup("ember_drake", 3)
@@ -1478,6 +1517,12 @@ func run(m: Node) -> void:
 		fcb.animate(1.0 / 60.0, 0.0, true, false)
 	check(fang and fcb.expression == "out" and fcb.eye_pivots[0].scale.y < 0.3, "creatures scowl when hunting and shut their eyes when knocked out")
 	fcb.queue_free()
+	var plain_n := rig.find_children("*", "MeshInstance3D", true, false).size()
+	rig.wear({"head": "iron_helm", "chest": "cinderhorde_chest", "legs": "plate_legs", "hands": "hide_hands", "feet": "iron_boots", "offhand": "elemental_shield", "neck": "ember_charm"})
+	var shown: Array = rig._worn_nodes.values().filter(func(a: Array) -> bool: return a.size() > 0)
+	rig.wear({})
+	await get_tree().process_frame
+	check(shown.size() == 7 and rig.find_children("*", "MeshInstance3D", true, false).size() == plain_n, "the classic rig wears armor too, and takes it off again")
 	rig.queue_free()
 	var cav: Node3D = main.coop._make_avatar("Ally")
 	check(cav.get_node_or_null("Body") != null, "co-op avatars use the same rig")
@@ -2793,9 +2838,9 @@ func run(m: Node) -> void:
 	for mc in hud_m.title_box.get_children():
 		if mc is Button:
 			tbtn += 1
-	var want_btn := 5 if GameState.latest_slot() != "" else 3     # continue + load only with a save
+	var want_btn := 6 if GameState.latest_slot() != "" else 4     # continue + load only with a save
 	check(hud_m.menu_buttons_wired >= tbtn and Sound.has_sound("ui_hover") and Sound.has_sound("ui_confirm"), "menu buttons tick on hover and chime on confirm")
-	check(tbtn == want_btn, "title screen offers continue / new / load / settings / quit (%d/%d buttons)" % [tbtn, want_btn])
+	check(tbtn == want_btn, "title screen offers continue / new / load / settings / credits / quit (%d/%d buttons)" % [tbtn, want_btn])
 	hud_m.title_page_new()
 	var slot_btns := 0
 	var walker_btns := 0
@@ -2835,6 +2880,9 @@ func run(m: Node) -> void:
 	await _m23(p)
 	await _m24_bandits(p)
 	await _m24_travel(p)
+	await _m26_creator(p)
+	await _m23_orders(p)
+	_m15_bridges()
 	await _finish()
 
 
@@ -3796,7 +3844,7 @@ func _m24_bandits(p: Node3D) -> void:
 	var human_ok: bool = b0.human != null and not b0.body.visible and b0.is_in_group("bandit") and b0.is_in_group("creature")
 	check(crew.size() == (want["large"]["crew"] as Array).size() and human_ok, "the crew turns out: %d bandits, skinned humans with weapons (%s)" % [crew.size(), b0.display_name()])
 	b0.take_damage(0.0, 500.0, p)
-	check(b0.torpor == 0.0 and not b0.feed("cooked_meat") and b0.state != Creature.State.UNCONSCIOUS, "bandits can't be knocked out or tamed")
+	check(b0.torpor == 0.0 and not b0.feed("cooked_meat") and b0.state != Creature.State.UNCONSCIOUS, "bandits can't be knocked out or fed into friendship")
 	# Aggro and the leash.
 	var thug: Creature = null
 	var archer: Creature = null
@@ -3940,3 +3988,232 @@ func _m24_travel(p: Node3D) -> void:
 	GameState.tames.erase(tame)
 	tame.queue_free()
 	await frames(2)
+
+
+# ---------------------------------------------------------------- M26 walker creation
+
+const Wardrobe_ := preload("res://scripts/player/wardrobe.gd")
+const WLook_ := preload("res://scripts/player/walker_look.gd")
+const WPortrait_ := preload("res://scripts/ui/walker_portrait.gd")
+const WCreator_ := preload("res://scripts/ui/walker_creator.gd")
+
+
+func _m26_creator(p: Node3D) -> void:
+	var c := WLook_.cfg()
+	check(c["sexes"].size() == 2 and c["heads"].size() == 8 and c["eyes"].size() == 4 and c["bodies"].size() == 10
+		and c["hair"].size() == 10 and c["tattoos"].size() == 11 and c["skins"].size() >= 8 and c["eye_cols"].size() >= 8 and c["foods"].size() >= 4,
+		"walker creator offers 2 builds, 8 heads, 4 eye shapes, 10 bodies, 10 hair styles, 10 tattoos, skin / eye colours and foods")
+	var bad_food: Array = c["foods"].filter(func(f): return GameData.items.get(f, {}).get("type", "") != "food")
+	var bad_cut: Array = c["hair"].filter(func(h): return not Wardrobe_.HAIR.has(h))
+	check(bad_food.is_empty() and bad_cut.is_empty(), "every favourite food is a food item and every hair style is a real cut %s %s" % [bad_food, bad_cut])
+	var a := WLook_.random(77)
+	check(JSON.stringify(a) == JSON.stringify(WLook_.random(77)) and a.has("head") and a.has("eyes") and a.has("body") and a.has("food"), "random walker looks are deterministic per seed")
+	# Face layer: a painted eye where the sheet's eye was; tattoos add ink.
+	var lk := a.duplicate()
+	lk["tattoo"] = 0
+	var plain := WLook_.face_layer(lk).get_image()
+	var ep := WLook_._lp(WLook_.EYES[0])
+	var eye_px := plain.get_pixel(int(ep.x), int(ep.y))
+	lk["tattoo"] = 9
+	var inked := WLook_.face_layer(lk).get_image()
+	var diff := 0
+	for y in range(0, 256, 4):
+		for x in range(0, 256, 4):
+			if not plain.get_pixel(x, y).is_equal_approx(inked.get_pixel(x, y)):
+				diff += 1
+	check(eye_px.a > 0.9 and diff > 20, "the face layer draws the chosen eyes (alpha %.2f) and the tattoo adds ink (%d px)" % [eye_px.a, diff])
+	var e1 := WLook_.face_layer(WLook_.random(5).merged({"eyes": 1, "tattoo": 0}, true)).get_image()
+	var e3 := WLook_.face_layer(WLook_.random(5).merged({"eyes": 3, "tattoo": 0}, true)).get_image()
+	var ed := 0
+	for y in range(int(ep.y) - 20, int(ep.y) + 20):
+		for x in range(int(ep.x) - 20, int(ep.x) + 20):
+			if not e1.get_pixel(x, y).is_equal_approx(e3.get_pixel(x, y)):
+				ed += 1
+	check(ed > 60, "eye shapes differ on the face (%d px)" % ed)
+	# The body: shapes, head bone, face layer on, height.
+	var host := Node3D.new()
+	add_child(host)
+	var thin := WPortrait_.make_body(a.merged({"body": 1, "h": 0.9}, true))
+	var big := WPortrait_.make_body(a.merged({"body": 8, "head": 8, "h": 1.1}, true))
+	host.add_child(thin)
+	host.add_child(big)
+	thin.build(WPortrait_.CLOTH)
+	big.build(WPortrait_.CLOTH)
+	var wt := _waist(thin.mesh_node.mesh)
+	var wb := _waist(big.mesh_node.mesh)
+	var hs = big.skel.get_node_or_null("HeadShape")
+	var fon: float = big._mats["body"].get_shader_parameter("face_on")
+	check(wb > wt * 1.05 and hs != null and fon > 0.5 and big.scale.y > thin.scale.y * 1.15,
+		"body shapes change the mesh (%.2f vs %.2f wide), the head shape scales the head bone, the face layer is on, height scales the walker" % [wb, wt])
+	host.queue_free()
+	# The player wears the created look.
+	GameState.walker_look = a.merged({"body": 6, "h": 1.05}, true)
+	GameState.walker_name = "Test Walker"
+	var nb: Node3D = p._new_body()
+	check(nb.get("look") is Dictionary and int(nb.look.get("body", 0)) == 6 and absf(nb.scale.y - WLook_.height(GameState.walker_look)) < 0.001, "the player's body is built from the created look")
+	nb.free()
+	check(GameState.display_name() == "Test Walker", "the HUD and dialogue use the created walker's name")
+	# Saved and loaded.
+	check(GameState.save_game("smoke_walker"), "save with a created walker")
+	var info := GameState.save_info("smoke_walker")
+	var keep := GameState.walker_look.duplicate()
+	GameState.walker_look = {}
+	GameState.walker_name = ""
+	GameState.load_game("smoke_walker")
+	check(int(GameState.walker_look.get("body", 0)) == 6 and GameState.walker_name == "Test Walker" and (info.get("look", {}) as Dictionary).has("eyes") and info["name"] == "Test Walker",
+		"the created look and name survive save / load and show on the save slot")
+	GameState.delete_save("smoke_walker")
+	# Favourite food: extra filling and a stamina buff.
+	var fav := str(keep.get("food", "berries"))
+	GameState.walker_look = keep
+	GameState.food = 10.0
+	GameState.buffs.erase("stamina_regen")
+	GameState.add_item(fav, 1, true)
+	GameState.eat(fav)
+	var gain := GameState.food - 10.0
+	var base := float(GameData.items[fav].get("food", 0))
+	check(absf(gain - minf(90.0, base * float(c["favourite"]["food_mult"]))) < 0.01 and GameState.buffs.has("stamina_regen"), "eating your favourite food fills %.0f (not %.0f) and energises you" % [gain, base])
+	GameState.buffs.erase("stamina_regen")
+	# The creator screen: every page builds, choices change the look, Start hands it over.
+	var hud_c := get_tree().get_first_node_in_group("hud")
+	var wc = WCreator_.new()
+	wc.look = WLook_.random(3)
+	hud_c.add_child(wc)
+	var pages_ok := true
+	for pg in WCreator_.PAGES:
+		wc.show_page(pg[0])
+		if wc._right.get_child_count() < 2:
+			pages_ok = false
+	check(pages_ok, "every creator page has its choices")
+	wc._apply({"head": 5, "eyes": 2, "body": 9, "cut": "braids", "tattoo": 7, "eye_col": "#3aa0a0"})
+	var got := {}
+	wc.done.connect(func(l: Dictionary, n: String): got.merge({"look": l, "name": n}, true))
+	wc.walker_name = "Ysolde"
+	wc.finish()
+	var gl: Dictionary = got.get("look", {})
+	check(int(gl.get("head", 0)) == 5 and int(gl.get("eyes", 0)) == 2 and int(gl.get("body", 0)) == 9 and gl.get("cut") == "braids" and int(gl.get("tattoo", -1)) == 7 and got.get("name") == "Ysolde" and gl.has("food"),
+		"the creator's choices and name come back on Start")
+	wc.queue_free()
+	var t0 := Time.get_ticks_msec()
+	var tex: Texture2D = await WPortrait_.render(self, gl, 64, "head")
+	check(tex != null, "a portrait renders for menus (%d ms)" % (Time.get_ticks_msec() - t0))
+	GameState.walker_look = {}
+	GameState.walker_name = ""
+
+
+## Width of a mesh around the belly (bind pose, 45-60 % of its height).
+func _waist(m: Mesh) -> float:
+	var pos: PackedVector3Array = m.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var box := m.get_aabb()
+	var lo := INF
+	var hi := -INF
+	for v in pos:
+		var up := (v.y - box.position.y) / box.size.y
+		if up > 0.45 and up < 0.6:
+			lo = minf(lo, v.x)
+			hi = maxf(hi, v.x)
+	return hi - lo
+
+
+## M23 tame orders: attack my target, stances, holding abilities.
+func _m23_orders(p: Node3D) -> void:
+	var CBT := preload("res://scripts/creatures/creature_bt.gd")
+	var at: Vector3 = p.global_position
+	var t1 := _make_tame("hook_goat", true, at + Vector3(3, 0, 0))
+	var t2 := _make_tame("hook_goat", false, at + Vector3(-3, 0, 0))
+	t1.state = Creature.State.FOLLOW
+	t2.state = Creature.State.FOLLOW
+	var foe := Creature.new()
+	foe.setup("hook_goat", 5)
+	main.spawner.add_child(foe)
+	foe.global_position = at + Vector3(0, 0, 14)
+	foe.state = Creature.State.WANDER
+	var n: int = p.order_tames_attack(foe)
+	check(n >= 2 and t1.target == foe and t1.ordered and t2.target == foe, "Attack my target sends every nearby tame at it (%d)" % n)
+	CBT.tick(t1)
+	check(t1.target == foe, "an attack order holds through the tame's thinking")
+	# Passive: drops fights it wasn't ordered into, ignores your foe and its attackers.
+	t1.bt_drop_target()
+	check(not t1.ordered and t1.target == null, "dropping the target ends the order")
+	while t1.stance != "passive":
+		t1.cycle_stance()
+	p.combat_target = foe
+	CBT.tick(t1)
+	t1.take_damage(1.0, 0.0, foe)
+	CBT.tick(t1)
+	check(t1.target == null, "a passive tame doesn't join your fight or hit back")
+	t1.order_attack(foe)
+	CBT.tick(t1)
+	check(t1.target == foe, "a passive tame still obeys an attack order")
+	# Aggressive: picks fights with wild creatures nearby.
+	t1.bt_drop_target()
+	p.combat_target = null
+	t1.cycle_stance()
+	var mid: String = t1.stance
+	t1.cycle_stance()
+	check(mid == "defensive" and t1.stance == "aggressive", "stances cycle passive -> defensive -> aggressive (%s)" % t1.stance)
+	CBT.tick(t1)
+	check(t1.target != null and not t1.target.tamed, "an aggressive tame attacks wild creatures near it")
+	t2.bt_drop_target()
+	p.combat_target = null
+	CBT.tick(t2)
+	check(t2.stance == "defensive" and (t2.target == null or not t2.target.tamed), "a defensive tame waits for your fight")
+	# Holding abilities.
+	t1.toggle_abilities()
+	var d := t1.to_save()
+	var t3 := _make_tame("hook_goat", true, at + Vector3(5, 0, 0))
+	t3._apply_save(d)
+	check(t3.stance == "aggressive" and t3.hold_abilities, "stance and held abilities are saved with the tame")
+	for c in [t1, t2, t3, foe]:
+		GameState.tames.erase(c)
+		c.queue_free()
+	p.combat_target = null
+	await get_tree().process_frame
+
+
+## M15 bridging quests: carried between guilds, or read out to townsfolk.
+func _m15_bridges() -> void:
+	var ids := ["bridge_blank_page", "bridge_low_half", "bridge_high_half", "bridge_ten_thousand"]
+	var missing := ids.filter(func(i): return GameState.quest_def(i).is_empty())
+	check(missing.is_empty(), "the three bridging stories are quests (blank page, the shared song in two halves, ten thousand names) %s" % [missing])
+	var saved_done := GameState.done_quests.duplicate()
+	var saved_active := GameState.active_quests.duplicate(true)
+	var q := GameState.quest_def("bridge_blank_page")
+	check(not GameState.available_quests("gilded_accord").has(q), "the blank page waits for the Gilded questline")
+	GameState.done_quests["gilded_vault"] = true
+	check(GameState.available_quests("gilded_accord").has(q), "after A Vault Worth Guarding, the Gilded Tally hands you the blank page")
+	var rv := int(GameState.reputation.get("veilmind", 0))
+	GameState.accept_quest(q, "gilded_accord")
+	check(GameState.count("blank_page") == 1 and GameState.quest_ready("bridge_blank_page") and GameState.quest_turn_in_guild("bridge_blank_page") == "veilmind",
+		"you carry the page, and it is taken in at the Veilmind canals")
+	var NPC := preload("res://scripts/npc/guild_npc.gd")
+	var at_gilded = NPC.new()
+	at_gilded.guild = {"id": "gilded_accord"}
+	var at_veil = NPC.new()
+	at_veil.guild = {"id": "veilmind"}
+	check(not at_gilded.ready_quests().has("bridge_blank_page") and at_veil.ready_quests().has("bridge_blank_page"), "only the Whisper can take the page in")
+	at_gilded.free()
+	at_veil.free()
+	check(GameState.turn_in("bridge_blank_page") and GameState.count("blank_page") == 0 and int(GameState.reputation.get("veilmind", 0)) == rv + 150,
+		"handing it over spends the page and earns the Veilmind's trust too")
+	var song := GameState.quest_def("bridge_high_half")
+	check(song.get("requires") == "bridge_low_half" and str(song.get("done_text", "")).contains("someone's coming with the bread"), "the Wardens' half follows the Horde's, and the whole song is heard on turn-in")
+	var names := GameState.quest_def("bridge_ten_thousand")
+	GameState.accept_quest(names, "rotbloom_circle")
+	var l1 := GameState.tell("person_a")
+	var l2 := GameState.tell("person_a")
+	for pid in ["person_b", "person_c", "person_d", "person_e"]:
+		GameState.tell(pid)
+	check(l1 != "" and l2 == "" and GameState.quest_ready("bridge_ten_thousand") and GameState.tell("person_f") == "",
+		"reading the names counts five different townsfolk, once each")
+	GameState.turn_in("bridge_ten_thousand")
+	check(GameState.done_quests.has("bridge_ten_thousand") and hud_quest_goal_ok(), "Ten Thousand Names is done; the goals read in words")
+	GameState.remove_item("ring_list", GameState.count("ring_list"))
+	GameState.done_quests = saved_done
+	GameState.active_quests = saved_active
+
+
+func hud_quest_goal_ok() -> bool:
+	var Hud := preload("res://scripts/ui/hud.gd")
+	return Hud.quest_goal(GameState.quest_def("bridge_blank_page")).contains("The Whisper") \
+		and Hud.quest_goal(GameState.quest_def("bridge_ten_thousand")).contains("5 different townsfolk")
