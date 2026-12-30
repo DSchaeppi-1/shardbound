@@ -524,6 +524,7 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 	await _spells(p, only.split(","), out_dir)
 	await _people(p, only.split(","), out_dir)
 	await _company(p, only.split(","), out_dir)
+	await _arms(p, only.split(","), out_dir)
 	# M20 panels: bestiary page and crafting cards.
 	if only.split(",").has("bestiary"):
 		for sid in GameData.species:
@@ -2269,3 +2270,50 @@ func _company(p: Player, only: PackedStringArray, out_dir: String) -> void:
 	for b: Creature in band:
 		GameState.tames.erase(b)
 		b.queue_free()
+
+
+## The walker with weapons in hand, by the game's own controls: standing, running, striking.
+func _arms(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("arms"):
+		return
+	GameState.level = 25
+	for id: String in ["iron_helm", "iron_chest", "iron_legs", "iron_gloves", "iron_boots"]:
+		GameState.equip(GameState.gain_gear(id, 1))
+	main.hud.visible = false
+	for w: Array in [["iron_sword", "stand"], ["iron_sword", "run"], ["iron_sword", "strike"], ["azure_concord_weapon", "stand"], ["azure_concord_weapon", "run"], ["azure_concord_weapon", "strike"]]:
+		RenderingServer.render_loop_enabled = false        # needs --fixed-fps: waits are counted in frames
+		if GameState.count(w[0]) == 0:
+			GameState.gain_gear(w[0], 1)
+		GameState.equipped = w[0]
+		var at := Vector3(60, 0, 40)
+		at.y = GameData.height(at.x, at.z) + 0.6
+		main.streamer.ensure_loaded(at)
+		p.global_position = at
+		p.velocity = Vector3.ZERO
+		p._yaw = 0.0
+		p._pitch = -0.12
+		if w[1] == "run":
+			Input.action_press("move_forward")
+			Input.action_press("sprint")
+		for i in 70:
+			await get_tree().physics_frame
+		if w[1] == "strike":
+			p._attack_cd = 0.0
+			p.attack()
+			while p.body.moves.until_hit() > 0.02:
+				await get_tree().physics_frame
+		var cam := Camera3D.new()
+		cam.fov = 40
+		main.add_child(cam)
+		var mid: Vector3 = p.global_position + Vector3(0, 1.0, -0.4)
+		cam.global_position = mid + Vector3(3.6, 0.5, -1.7)
+		cam.look_at(mid)
+		cam.make_current()
+		RenderingServer.render_loop_enabled = true
+		await RenderingServer.frame_post_draw
+		await _snap(out_dir, "arms_%s_%s" % [w[0], w[1]])
+		Input.action_release("move_forward")
+		Input.action_release("sprint")
+		cam.queue_free()
+		p.camera.make_current()
+	main.hud.visible = true

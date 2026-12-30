@@ -114,6 +114,10 @@ picture of it (`tools/bake_item_icons.gd`). `scripts/items/armory.gd` picks up
 `assets/models/equipment/<item id>.glb` by itself when it is there. Entries with `same_as` are drawn
 for the item named there (`data/equipment.json`).
 
+**Which way round:** longest side along +Z with the blade or head at the +Z end, cutting edge towards +X. The game brings a
+model to the length of its kind and lays it in the fist; if one lies wrong, a line in `data/weapon_moves.json` turns it. See
+`docs/WEAPON_MOVES.md`.
+
 ## Licenses
 
 | component | license |
