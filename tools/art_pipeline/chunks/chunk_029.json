@@ -1,78 +1,78 @@
 {
  "chunk": "chunk_029",
- "sha": "8b501f5244c7",
+ "sha": "95a941eb429c",
  "items": [
   {
    "id": "saddle_hook_goat",
    "name": "Hookhorn Goat Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Hookhorn Goat with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 1184610637,
-   "sha": "663942a3f466"
+   "sha": "8e60442a1ba6"
   },
   {
    "id": "saddle_jawback_croc",
    "name": "Jawback Croc Saddle",
    "kind": "saddle",
    "tier": "iron",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Jawback with straps, buckles and a padded seat, floating by itself, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 2793185334,
-   "sha": "11aea2cacad8"
+   "sha": "d33a8940e5de"
   },
   {
    "id": "saddle_mosshulk",
    "name": "Mosshulk Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Mosshulk with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 1779186172,
-   "sha": "86908faf6e61"
+   "sha": "8e60442a1ba6"
   },
   {
    "id": "saddle_plumb_ox",
    "name": "Plumbline Ox Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Plumbline Ox with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 1030983569,
-   "sha": "e5f43533cf65"
+   "sha": "8e60442a1ba6"
   },
   {
    "id": "saddle_quill_lion",
    "name": "Quill Lion Saddle",
    "kind": "saddle",
    "tier": "iron",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Quill Lion with straps, buckles and a padded seat, floating by itself, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 3176314116,
-   "sha": "13f45decdcb0"
+   "sha": "d33a8940e5de"
   },
   {
    "id": "saddle_ridge_bear",
    "name": "Ridge Bear Saddle",
    "kind": "saddle",
    "tier": "iron",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Ridge Bear with straps, buckles and a padded seat, floating by itself, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": false,
    "seed": 1043463936,
-   "sha": "6b336110ac59"
+   "sha": "d33a8940e5de"
   }
  ]
 }

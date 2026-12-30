@@ -447,9 +447,15 @@ def stage_mesh(ctx: Ctx) -> None:
                         if want_mesh:
                             v, f, color_fn = maker.make(cut, it["kind"])
                             v, f = bake.decimate(v, f, int(it.get("faces") or FACES.get(it["kind"], 7000)))
+                            v = bake.smooth(v, f, ctx.args.smooth)
                             verts, idx, uv, tex = bake.bake(v, f, color_fn, tex=ctx.args.tex or int(it.get("tex") or 1024))
+                            vcol = np.clip(color_fn(v.astype(np.float32)), 0, 1)
+                            if ctx.args.toon:
+                                toon = bake.Toon(cut)
+                                tex = toon.texture(tex)
+                                vcol = toon.apply(vcol)
                             bake.export_glb(str(glb), verts, idx, uv, tex, name=it["id"])
-                            bake.preview(v, f, np.clip(color_fn(v.astype(np.float32)), 0, 1)).save(prev)
+                            bake.preview(v, f, vcol).save(prev)
                     ims += [concept, Image.open(prev) if want_mesh else Image.open(icon)]
                 except Exception as e:
                     failed.append("%s_c%d" % (it["id"], k))
@@ -478,6 +484,9 @@ def main() -> int:
     ap.add_argument("--te", default="auto", choices=["auto", "bf16", "fp16", "fp32cpu"], help="text encoder precision")
     ap.add_argument("--mc-res", type=int, default=256, help="TripoSR marching-cubes resolution")
     ap.add_argument("--tex", type=int, default=0, help="force one baked texture size (default: per item, 512-1024 by tier)")
+    ap.add_argument("--smooth", type=int, default=10, help="Taubin smoothing passes on each mesh (0 = off)")
+    ap.add_argument("--no-toon", dest="toon", action="store_false",
+                    help="keep TripoSR's raw colours (default: cartoon colour pass from the concept image)")
     ap.add_argument("--limit", type=int, default=0, help="only the first N chunks (0 = all)")
     ap.add_argument("--only", default="", help="comma list of chunk ids")
     ap.add_argument("--probe", action="store_true", help="run the style probe chunks instead of the roster")

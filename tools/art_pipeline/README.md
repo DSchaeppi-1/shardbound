@@ -63,6 +63,12 @@ positive words.
   offhands get a 3D model. Armor and saddles are worn, and the game builds them
   fitted to the rig, so they get concept art and icons only. Override per item
   with `"mesh": true` in `art_overrides.json`.
+* **Cartoon finish on the 3D models**: TripoSR's colours come out darker,
+  greyer and noisier than the concept, and its surfaces are lumpy. Each mesh
+  gets Taubin smoothing (`--smooth 10`), and its texture gets a colour pass built
+  from its own concept image (`bake.Toon`): colours matched to the concept,
+  noise removed, then pulled towards an 8-colour palette from the concept for
+  a soft cel look (`--no-toon` turns it off).
 * **Icons for everything**: the mesh stage cuts each concept image out of its
   background into a 256 px transparent `<item>_c<k>_icon.png`.
 * **Style probe**: `PROBE = True` in the notebook renders 3 chunks (about 10 GPU

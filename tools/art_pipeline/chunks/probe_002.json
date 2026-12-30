@@ -1,6 +1,6 @@
 {
  "chunk": "probe_002",
- "sha": "ea4b41d7874d",
+ "sha": "00307957c6a8",
  "items": [
   {
    "id": "hunter_bow",
@@ -67,12 +67,12 @@
    "name": "Mosshulk Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Mosshulk with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 1779186172,
-   "sha": "86908faf6e61"
+   "sha": "8e60442a1ba6"
   }
  ]
 }
