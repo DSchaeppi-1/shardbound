@@ -732,6 +732,40 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for mcr in mcs:
 			mcr.queue_free()
 		p.visible = true
+	# M24 bandit camps: one of each size, crew out, seen from outside the wall.
+	for csz in ["camp_small", "camp_medium", "camp_large"]:
+		if not only.split(",").has(csz):
+			continue
+		var bcm: Node = main.bandit_camps
+		var cs_site: Dictionary = {}
+		for st: Dictionary in bcm.sites:
+			if "camp_" + str(st["size"]) == csz:
+				cs_site = st
+				break
+		var cpos: Vector3 = cs_site["pos"]
+		main.streamer.ensure_loaded(cpos)
+		var ccn = bcm.build_camp(cs_site)
+		bcm._live[cs_site["id"]] = ccn
+		bcm.spawn_crew(ccn)
+		for b in ccn.crew:
+			b.set_physics_process(false)
+		var R: float = float(GameData.bandit_cfg["camps"][cs_site["size"]]["radius"])
+		var gate: Vector3 = ccn.global_transform * Vector3(R + 14.0, 0, 0)
+		gate.y = GameData.height(gate.x, gate.z) + 1.0
+		p.global_position = gate
+		var look := cpos - gate
+		p._yaw = atan2(-look.x, -look.z)
+		p._pitch = -0.2
+		p.spring.spring_length = 6.0 + R * 0.3
+		main.time_of_day = 0.45 if csz != "camp_large" else 0.8
+		for i in 60:
+			for b in ccn.crew:
+				if is_instance_valid(b) and b.human:
+					b.human.animate(1.0 / 30.0, 0.0, true, 0.0)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(csz + ".png"))
+		print("saved ", csz, " at ", cpos)
+		bcm.drop(cs_site["id"])
 	# M24 roads: stand on the road to a town, looking along it toward the town.
 	if only.split(",").has("road"):
 		var rt: Vector3 = GameData.town_centre(5)

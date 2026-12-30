@@ -2843,6 +2843,7 @@ func run(m: Node) -> void:
 	check(GameState.inventory.is_empty() and GameState.level == 1 and GameState.tames.is_empty(), "quit to title resets the run state (was level %d)" % menu_lvl)
 
 	await _m23(p)
+	await _m24_bandits(p)
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
 		print("FAILED: ", f)
@@ -3738,4 +3739,102 @@ func _m23(p: Node3D) -> void:
 			c.queue_free()
 	GameState.senses.clear()
 	GameState.refresh_companions()
+	await frames(2)
+
+
+
+## M24 phase 3: bandit camps (sites, structures, crews, archers, clearing, loot).
+func _m24_bandits(p: Node3D) -> void:
+	var bc: Node = main.bandit_camps
+	var by_size := {}
+	var spread_ok := true
+	for st: Dictionary in bc.sites:
+		by_size[st["size"]] = int(by_size.get(st["size"], 0)) + 1
+		var sp3: Vector3 = st["pos"]
+		spread_ok = spread_ok and GameData.is_wild(sp3.x, sp3.z) and GameData.fluid_at(sp3.x, sp3.z).is_empty()
+		for ti in 10:
+			spread_ok = spread_ok and GameData.territory_dist(ti, sp3.x, sp3.z) >= 900.0
+	var want: Dictionary = GameData.bandit_cfg["camps"]
+	check(int(by_size.get("small", 0)) >= int(want["small"]["count"]) * 0.8 and int(by_size.get("medium", 0)) >= int(want["medium"]["count"]) * 0.8 \
+		and int(by_size.get("large", 0)) >= int(want["large"]["count"]) * 0.8 and spread_ok,
+		"bandit camps spread over the wilds, clear of towns, roads and water: %s" % by_size)
+	# Build a large camp and put its crew out.
+	var site: Dictionary = {}
+	for st: Dictionary in bc.sites:
+		if st["size"] == "large":
+			site = st
+			break
+	var pos0 := p.global_position
+	var site_p: Vector3 = site["pos"]
+	main.streamer.ensure_loaded(site_p)
+	var cn = bc.build_camp(site)
+	bc._live[site["id"]] = cn
+	var towers: Array = cn.get_meta("tower_tops", [])
+	check(cn.chest != null and towers.size() == 2 and cn.find_children("*", "MultiMeshInstance3D", true, false).size() >= 1,
+		"a large camp has tents, a stake palisade, two gate towers, a longhouse and a chest")
+	p.global_position = site_p + Vector3(60, 0, 0)
+	p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 1.0
+	bc.spawn_crew(cn)
+	var crew: Array = cn.crew
+	var b0: Creature = crew[0]
+	var human_ok: bool = b0.human != null and not b0.body.visible and b0.is_in_group("bandit") and b0.is_in_group("creature")
+	check(crew.size() == (want["large"]["crew"] as Array).size() and human_ok, "the crew turns out: %d bandits, skinned humans with weapons (%s)" % [crew.size(), b0.display_name()])
+	b0.take_damage(0.0, 500.0, p)
+	check(b0.torpor == 0.0 and not b0.feed("cooked_meat") and b0.state != Creature.State.UNCONSCIOUS, "bandits can't be knocked out or tamed")
+	# Aggro and the leash.
+	var thug: Creature = null
+	var archer: Creature = null
+	for b in crew:
+		if b.species_id == "bandit_thug" and thug == null:
+			thug = b
+		if b.species_id == "bandit_archer" and archer == null and b.home.y < site_p.y + 3.0:
+			archer = b
+	if archer == null:
+		for b in crew:
+			if b.species_id == "bandit_archer":
+				archer = b
+	for b in crew:
+		b.set_physics_process(false)
+	cn.alerted = true          # isolate one at a time
+	thug.state = Creature.State.WANDER
+	thug.target = null
+	p.global_position = thug.global_position + Vector3(8, 0, 0)
+	var pdist: float = thug._player_dist()
+	thug._decide()
+	var chased: bool = thug.state == Creature.State.CHASE and thug.target == p
+	thug.global_position = thug.home + Vector3(80, 0, 0)
+	p.global_position = thug.global_position + Vector3(30, 0, 0)
+	thug._decide()
+	check(chased and thug.state == Creature.State.WANDER and thug._wander_goal == thug.home, "bandits charge you when you come close and give up past the leash (noticed at %.1f m)" % pdist)
+	# The archer takes aim, then the bolt flies at where you stood.
+	archer.state = Creature.State.CHASE
+	archer.target = p
+	archer._shot_cd = 0.0
+	p.global_position = archer.global_position + Vector3(14, 0, 0)
+	p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 1.0
+	archer._attack_or_chase(5.0)
+	var aimed: bool = archer._aim_end > 0
+	while Time.get_ticks_msec() < archer._aim_end + 20:
+		await get_tree().process_frame
+	archer._physics_process(1.0 / 60.0)
+	check(aimed and archer.bolts_shot == 1, "archers take aim (a tell) and loose a bolt")
+	# Beat the crew: the camp is cleared and the chest opens once.
+	var xp0 := GameState.xp + GameState.level * 100000
+	for b in crew:
+		if is_instance_valid(b) and b.state != Creature.State.DEAD:
+			b.take_damage(b.max_hp + 10.0, 0.0, p)
+	await frames(2)
+	check(GameState.bandit_camp_state(site["id"]) == "cleared" and bc.camps_cleared >= 1 and GameState.xp + GameState.level * 100000 > xp0, "beating the whole crew clears the camp (xp)")
+	var inv0 := GameState.inventory.duplicate()
+	cn.chest.interact(p)
+	var gained := 0
+	for k in GameState.inventory:
+		gained += maxi(0, int(GameState.inventory[k]) - int(inv0.get(k, 0)))
+	check(gained > 10 and GameState.bandit_camp_state(site["id"]) == "looted" and cn.chest.interact_label() == "", "the bandits' chest pays out (+%d items) and only once" % gained)
+	var sv: Dictionary = {}
+	sv["bandit_camps"] = GameState.bandit_camps.duplicate(true)
+	check(sv["bandit_camps"].has(site["id"]), "camp state is part of the save")
+	bc.drop(site["id"])
+	GameState.bandit_camps.erase(site["id"])
+	p.global_position = pos0
 	await frames(2)

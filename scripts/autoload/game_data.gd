@@ -43,6 +43,8 @@ var world_seed := 1337
 
 var mana_cfg: Dictionary = {}
 var combat_cfg: Dictionary = {}       # M23: creature_combat.json (moves, abilities, synergy names)
+var bandit_cfg: Dictionary = {}       # M24: bandits.json
+var bandits: Dictionary = {}          # M24: bandit role id -> Creature-shaped definition
 var artifacts_cfg: Dictionary = {}
 var lore_cfg: Dictionary = {}
 var notes_cfg: Dictionary = {}      # explorer notes (data/explorer_notes.json)
@@ -58,6 +60,15 @@ var architecture: Dictionary = {}   # per-guild city building styles
 func _ready() -> void:
 	mana_cfg = _load("mana.json")
 	combat_cfg = _load("creature_combat.json")
+	bandit_cfg = _load("bandits.json")
+	for rid in bandit_cfg.get("roles", {}):
+		var r: Dictionary = bandit_cfg["roles"][rid]
+		# A Creature-shaped definition: humanoid, aggressive, never tamed.
+		bandits[rid] = {"name": r["name"], "body": "biped", "size": float(r.get("size", 1.0)), "hp": r["hp"], "damage": r["damage"],
+			"speed": r["speed"], "torpor": 1000000, "temperament": "aggressive", "diet": "carnivore", "active": "any",
+			"moves": r.get("moves", ["slash"]), "ability": r.get("ability", ""), "bandit": true, "role": rid,
+			"harvest": {"hide": 1, "fiber": 2, "flint": 1}, "color": [0.5, 0.4, 0.32], "accent": [0.3, 0.2, 0.15],
+			"shape": {"pitch": 0.05, "girth": 0.8, "chest": 1.0, "head": 0.8, "snout": 0.2, "tail": 0.0, "legs": 1.0, "arm_len": 1.0}}
 	artifacts_cfg = _load("artifacts.json")
 	lore_cfg = _load("lore.json")
 	var dprops := _load("district_props.json")
@@ -607,7 +618,8 @@ func _carve_river(x: float, z: float, raw: float) -> float:
 
 ## M23: a creature move / ability definition (data/creature_combat.json).
 func move_def(id: String) -> Dictionary:
-	return combat_cfg.get("moves", {}).get(id, {})
+	var m: Dictionary = combat_cfg.get("moves", {}).get(id, {})
+	return m if not m.is_empty() else bandit_cfg.get("moves", {}).get(id, {})
 
 
 func ability_def(id: String) -> Dictionary:

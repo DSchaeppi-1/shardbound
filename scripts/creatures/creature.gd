@@ -104,7 +104,7 @@ static func roll_level(at: Vector3) -> int:
 
 func setup(id: String, lvl: int, data: Dictionary = {}) -> void:
 	species_id = id
-	def = GameData.species.get(id, GameData.bosses.get(id, {}))
+	def = GameData.species.get(id, GameData.bosses.get(id, GameData.bandits.get(id, {})))
 	level = lvl
 	male = randf() < 0.5
 	if data.is_empty():
@@ -2093,6 +2093,8 @@ func _loot_text(got: Dictionary) -> String:
 ## is noticed only at a fraction of the usual range; drains mana each second.
 func set_veil(on: bool) -> void:
 	veiled = on
+	if not on:
+		GameState.veil_t = 0.0       # off means off, this instant
 	body.set_veil(on)
 	AFX.veil(body, on)
 	if not on and _veil_rider and is_instance_valid(_veil_rider):
