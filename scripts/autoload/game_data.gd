@@ -273,6 +273,13 @@ func ground_color(x: float, z: float) -> Color:
 
 # ---------------------------------------------------------------- items
 
+func guild_name(id: String) -> String:
+	for g in guilds:
+		if g["id"] == id:
+			return str(g["name"])
+	return id
+
+
 func item_name(id: String) -> String:
 	return items.get(id, {}).get("name", id.capitalize())
 

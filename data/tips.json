@@ -1,6 +1,6 @@
 {
   "_comment": "Loading-screen tips (original text). One is picked at random each time a game starts.",
-  "tips": [
+  "tips": ["Townspeople tell you more each time you come back. After a few talks some of them ask a favour: look for a pale blue ! over their heads.", 
     "A creature knocked unconscious can be tamed: feed it while it sleeps. Its favourite food tames it far faster.",
     "Ley springs refill your mana and attune you to their element. Spells cost less to sustain in a district of your own element.",
     "Ward stones keep raiders off your base, but only while they hold charge. Stand at one and press E to feed it mana.",

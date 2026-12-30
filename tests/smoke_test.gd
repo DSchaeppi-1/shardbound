@@ -2826,6 +2826,7 @@ func _town_life(p: Node3D) -> void:
 	check(through.is_empty(), "nobody walks through a planned house, a temple or a hall %s" % [through])
 	check(hops.is_empty() and jump < 3.2 and dash < 6.5, "residents walk their routes without jumping (fastest second %.1f m, running %.1f m) %s" % [jump, dash, hops])
 	await _envoys(p)
+	await _side_quests(p)
 	# In the street: bodies near the player, a talk, and the walk waits for it.
 	var keep: Array = [p.global_position, main.time_of_day, GameState.people_met.duplicate(true)]
 	GameState.people_met = {}
@@ -2921,6 +2922,164 @@ func _envoys(p: Node3D) -> void:
 	main.time_of_day = keep[1]
 	p.global_position = keep[0]
 	main.streamer.ensure_loaded(keep[0])
+
+
+## Every side quest, played from the offer to the echo, once with the first and once with the last choice.
+func _side_quests(p: Node3D) -> void:
+	var sq: Node = main.side_quests
+	var tl: Node3D = main.town_life
+	var keep := {"pos": p.global_position, "time": main.time_of_day, "inv": GameState.inventory.duplicate(true), "met": GameState.people_met.duplicate(true),
+		"rep": GameState.reputation.duplicate(true), "level": GameState.level, "xp": GameState.xp, "boss": GameState.bosses_defeated.duplicate(true), "stats": [GameState.health, GameState.mana]}
+	var stuck: Array = []
+	var picks := 0
+	var echoes := 0
+	var deep: Array = []
+	for turn in 2:
+		GameState.side = {}
+		GameState.side_done = {}
+		for id: String in sq.quests:
+			GameState.people_met[id] = [3, -1e9]
+			var early: bool = not sq.offer_of(id).is_empty()
+			GameState.people_met[id] = [4, -1e9]
+			if early or sq.offer_of(id).is_empty():
+				stuck.append(id + " offer")
+			sq.accept(id)
+			for guard in 12:
+				if not GameState.side.has(id):
+					break
+				var at := int(GameState.side[id]["step"])
+				var ts: Array = sq.step(id)["targets"]
+				for i in ts.size():
+					if not GameState.side.has(id) or int(GameState.side[id]["step"]) != at:
+						break
+					var t: Dictionary = ts[i]
+					if t.has("who"):
+						if sq.asks(t["who"]).is_empty() or sq.marks.get(t["who"], "") != "?" or str(sq.line(id, i)) == "" or sq.where(t).length() < 20.0 or sq.describe(id, i).contains(": -"):
+							stuck.append("%s step %d %s" % [id, at, t["who"]])
+						for it: String in t.get("items", {}):
+							GameState.inventory.erase(it)
+							if sq.can_give(t) or sq.meet(id, i):
+								stuck.append(id + " takes nothing for something")
+							GameState.inventory[it] = int(t["items"][it])
+						var ks: Array = t.get("picks", [])
+						picks += int(not ks.is_empty())
+						sq.meet(id, i, "" if ks.is_empty() else str(ks[0 if turn == 0 else -1]["key"]))
+					elif t.has("place"):
+						p.global_position = sq.where(t)
+						if turn == 0:
+							var fl := GameData.fluid_at(p.global_position.x, p.global_position.z)
+							if float(fl.get("level", -INF)) - p.global_position.y > 1.2:
+								deep.append("%s %s" % [id, t["place"]])
+						if t.has("from"):
+							main.time_of_day = fposmod(float(t["to"]) + 0.5, 24.0) / 24.0
+							sq.wait(float(t["min"]) + 1.0)
+							if sq.is_open(t) or sq.got(id, i):
+								stuck.append(id + " at any hour")
+							main.time_of_day = (float(t["from"]) + 0.2) / 24.0
+						sq.wait(float(t["min"]) * 0.5)
+						if sq.got(id, i):
+							stuck.append(id + " too soon")
+						if turn == 1:                   # saved and loaded halfway
+							GameState.side = JSON.parse_string(JSON.stringify(GameState.side))
+						sq.wait(float(t["min"]) * 0.6)
+						if main.hud._panel_mode != "tale" or not main.hud.panel.visible:
+							stuck.append(id + " tells nothing")
+						main.hud.close_panel()
+					else:
+						for k in int(t["count"]):
+							GameState.notify(t["kind"], t["target"])
+			if not GameState.side_done.has(id):
+				stuck.append(id + " never ends")
+				GameState.side.erase(id)
+				continue
+			for a: Dictionary in sq.quests[id]["after"]:
+				if not a.has("pick") or GameState.side_done[id]["picks"].has(a["pick"]):
+					echoes += int(sq.news(a["who"]) != "")
+			if sq.news(id) != "":
+				stuck.append(id + " repeats itself")
+	check(sq.quests.size() == 101 and stuck.is_empty() and picks == 120 and echoes >= 202, "all %d side quests can be played to the end, twice (%d choices, %d echoes) %s" % [sq.quests.size(), picks, echoes, str(stuck.slice(0, 6))])
+	# Whoever is asked for can be met: in the open, or in a room with a seat left for them.
+	var hidden: Array = []
+	var asked_for := {}
+	for q: Dictionary in sq.quests.values():
+		asked_for[q["id"]] = true
+		for st: Dictionary in q["steps"]:
+			for t: Dictionary in st["targets"]:
+				if t.has("who"):
+					asked_for[t["who"]] = true
+	var least := 48
+	for who: String in asked_for:
+		var found: Array = tl._found[who]
+		var open_h := 0
+		for h in 48:
+			var w: Dictionary = tl.at(found[0], found[1], h * 30.0 + 5.0)
+			open_h += int(w["out"] or (main.interiors.towns[found[0]["guild"]] as Dictionary).has(w["place"]))
+		least = mini(least, open_h)
+		if open_h < 24:
+			hidden.append("%s %d" % [who, open_h])
+	check(hidden.is_empty(), "all %d people the side quests send you to can be met at least half the day (least %.1f h) %s" % [asked_for.size(), least * 0.5, str(hidden)])
+	check(deep.is_empty(), "nobody is sent to wait under water %s" % str(deep))
+	# In conversation: the favour is offered, taken, and followed on the compass, the card and the journal.
+	GameState.side = {}
+	GameState.side_done = {}
+	GameState.people_met = {"oriel_thwaite": [3, -1e9]}
+	GameState.inventory = {}
+	var o: Node3D = main.npcs[0]
+	var labels := func() -> String:
+		var out := ""
+		for l in main.hud.panel_body.find_children("*", "Label", true, false):
+			out += l.text + "\n"
+		return out
+	var press := func(what: String) -> bool:
+		for b: Button in main.hud.panel_body.find_children("*", "Button", true, false):
+			if b.text.begins_with(what) and not b.disabled:
+				b.pressed.emit()
+				return true
+		return false
+	main.hud.open_npc(o)
+	var offered: bool = labels.call().contains("The Dented Page") and o.get_node("SideMark").text == "!"
+	press.call("I'll do it")
+	await frames(2)
+	main.hud.close_panel()
+	var taken: bool = GameState.side_track == "oriel_thwaite" and sq.points().size() == 4 and main.hud.compass.markers().filter(func(m: Dictionary) -> bool: return m["color"] == sq.BLUE).size() == 4
+	main.hud.toggle_panel("quests")
+	var book: String = labels.call()
+	main.hud.close_panel()
+	for i in 3:
+		sq.meet("oriel_thwaite", i)
+	main.hud.open_npc(o)
+	press.call("Tell her what the hands found")
+	await frames(2)
+	var asked: bool = labels.call().contains("a ten, begun and not finished") and GameState.side.has("oriel_thwaite")
+	press.call("Put it in the record")
+	await frames(2)
+	var ended: bool = labels.call().contains("a member of the public") and GameState.side_done.has("oriel_thwaite") and GameState.count("aether_shard") == 4
+	main.hud.close_panel()
+	check(offered and taken and book.contains("Henrietta Marsh, Gilded Tally: ") and asked and ended, "a side quest runs through talk, compass and journal (%s %s %s %s)" % [offered, taken, asked, ended])
+	var said: Array = []
+	for i in 2:
+		GameState.people_met["ansel_thwaite"] = [2, -1e9]
+		var who := Node3D.new()
+		who.set_script(preload("res://scripts/npc/townsperson.gd"))
+		who.info = tl._found["ansel_thwaite"][1]
+		said.append(tl.next_line(who)["text"])
+		who.free()
+	check(str(said[0]).begins_with("Oriel has entered my page") and said[1] != said[0], "people speak of what you did, once")
+	GameState.side = {}
+	GameState.side_done = {}
+	GameState.side_track = ""
+	GameState.people_met = keep["met"]
+	GameState.inventory = keep["inv"]
+	GameState.reputation = keep["rep"]
+	GameState.level = keep["level"]
+	GameState.xp = keep["xp"]
+	GameState.bosses_defeated = keep["boss"]
+	GameState.health = keep["stats"][0]
+	GameState.mana = keep["stats"][1]
+	main.time_of_day = keep["time"]
+	p.global_position = keep["pos"]
+	main.streamer.ensure_loaded(keep["pos"])
+	Events.quest_updated.emit()
 
 
 func _explorer_notes(p: Node3D) -> void:

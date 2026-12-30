@@ -852,6 +852,10 @@ func _refresh_quests() -> void:
 		var q := GameState.quest_def(a["id"])
 		var mark := "  [ready]" if GameState.quest_ready(key) else ""
 		lines.append("- %s  %d/%d%s" % [q["title"], GameState.quest_progress(key), int(q["count"]), mark])
+	for id: String in GameState.side:
+		var sq: Node = get_tree().get_first_node_in_group("side_quests")
+		if sq:
+			lines.append("- %s: %s" % [sq.quests[id]["title"], sq.step(id)["goal"]])
 	if lines.size() == 1:
 		lines.append("Find a guild quest giver (yellow !)")
 	quest_tracker.text = "\n".join(lines)
@@ -1158,6 +1162,7 @@ func _fill_quests() -> void:
 		panel_body.add_child(l)
 	if GameState.active_quests.is_empty():
 		panel_body.add_child(_label("No active quests.", 14))
+	_fill_side_list()
 	var RB := preload("res://scripts/magic/rebinding.gd")
 	panel_body.add_child(_label("\nThe Rebinding%s" % ("  - complete: the Accord is whole" if GameState.accord_rebound else "  - then channel the shard above the Plaza fountain"), 18, Color(1.0, 0.85, 0.5)))
 	for rl in RB.lines(get_tree()):
@@ -1304,6 +1309,7 @@ func open_npc(npc: Node, away := false) -> void:
 	panel.visible = true
 	_set_mouse(false)
 	_npc_away = away
+	_side_open = []
 	_npc_said = {} if away or npc.town == null or npc.info.is_empty() else npc.town.next_line(npc)
 	_fill_npc(npc)
 
@@ -1341,6 +1347,11 @@ func open_person(c: Node, said: Dictionary) -> void:
 	_panel_mode = "npc"
 	panel.visible = true
 	_set_mouse(false)
+	_side_open = []
+	_fill_person(c, said)
+
+
+func _fill_person(c: Node, said: Dictionary) -> void:
 	_clear_panel(str(c.info["name"]))
 	panel_body.add_child(_label("%s\n%s" % [c.info["job"], c.town.describe(c)], 14, Color(0.75, 0.8, 0.88)))
 	var l := _label("\n\"%s\"\n" % said["text"], 17, Color(0.95, 0.9, 0.75))
@@ -1349,6 +1360,97 @@ func open_person(c: Node, said: Dictionary) -> void:
 	panel_body.add_child(l)
 	if int(said["left"]) > 0:
 		panel_body.add_child(_label("Has more to tell you. Come back in a while.", 13, Color(0.7, 0.7, 0.7)))
+	_side_part(str(c.info["id"]), func(text: String) -> void: _fill_person(c, {"text": text, "left": 0}))
+
+
+var _side_open: Array = []       # [quest id, target index] of the question just asked
+
+
+## Side quests in a conversation: what they ask of you, and what you came for.
+## again.call(text) draws the panel anew with their answer.
+func _side_part(who: String, again: Callable) -> void:
+	var sq: Node = get_tree().get_first_node_in_group("side_quests")
+	if sq == null:
+		return
+	var press := func(text: String, on: bool, what: Callable) -> void:
+		var b := Button.new()
+		b.text = text
+		b.disabled = not on
+		b.pressed.connect(what, CONNECT_DEFERRED)      # it clears the panel, this button with it
+		panel_body.add_child(b)
+	if not _side_open.is_empty():
+		var id: String = _side_open[0]
+		var i: int = _side_open[1]
+		for k: Dictionary in sq.target(id, i)["picks"]:
+			press.call(k["ask"], sq.can_give(sq.target(id, i)), func() -> void:
+				_side_open = []
+				sq.meet(id, i, k["key"])
+				again.call(k["say"]))
+		return
+	for a: Array in sq.asks(who):
+		var t: Dictionary = sq.target(a[0], a[1])
+		var text := str(t["ask"])
+		for it: String in t.get("items", {}):
+			text += "  (%d / %d %s)" % [mini(GameState.count(it), int(t["items"][it])), int(t["items"][it]), GameData.item_name(it)]
+		panel_body.add_child(_label("\n" + str(sq.quests[a[0]]["title"]), 15, sq.BLUE))
+		press.call(text, sq.can_give(t), func() -> void:
+			var said: String = sq.line(a[0], a[1])
+			if t.has("picks"):
+				_side_open = a
+			else:
+				sq.meet(a[0], a[1])
+			again.call(said))
+	var q: Dictionary = sq.offer_of(who)
+	if not q.is_empty():
+		panel_body.add_child(_label("\n" + str(q["title"]), 17, sq.BLUE))
+		var l := _label("\"%s\"" % q["offer"], 15, Color(0.95, 0.9, 0.75))
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(l)
+		press.call("I'll do it", true, func() -> void:
+			sq.accept(who)
+			again.call(str(q["offer"])))
+
+
+## What you saw when you waited somewhere for a side quest.
+func open_tale(title: String, text: String) -> void:
+	_panel_mode = "tale"
+	panel.visible = true
+	_set_mouse(false)
+	_clear_panel(title)
+	var l := _label("\n%s\n" % text, 17, Color(0.88, 0.92, 1.0))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2(600, 0)
+	panel_body.add_child(l)
+
+
+## Journal: side quests under way, with everybody still waited for.
+func _fill_side_list() -> void:
+	var sq: Node = get_tree().get_first_node_in_group("side_quests")
+	if sq == null or (GameState.side.is_empty() and GameState.side_done.is_empty()):
+		return
+	var put := func(text: String, size: int, col: Color) -> void:
+		var l := _label(text, size, col)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(l)
+	panel_body.add_child(_label("\nSide quests (%d / %d done)" % [GameState.side_done.size(), sq.quests.size()], 18, sq.BLUE))
+	for id: String in GameState.side:
+		var many := "  (%d / %d)" % [sq.have(id), sq.need(id)] if sq.need(id) > 1 else ""
+		put.call("%s, for %s\n   %s%s" % [sq.quests[id]["title"], sq.main.town_life.whereabouts(id)["name"], sq.step(id)["goal"], many], 14, Color(0.95, 0.95, 0.9))
+		for i in (sq.step(id)["targets"] as Array).size():
+			put.call("      " + sq.describe(id, i), 13, Color(0.6, 0.65, 0.6) if sq.got(id, i) else Color(0.78, 0.85, 0.92))
+		var row := HBoxContainer.new()
+		var b := Button.new()
+		b.text = "On the compass" if GameState.side_track == id else "Show on the compass"
+		b.disabled = GameState.side_track == id
+		b.pressed.connect(func() -> void:
+			GameState.side_track = id
+			Events.quest_updated.emit(), CONNECT_DEFERRED)
+		row.add_child(b)
+		panel_body.add_child(row)
+	if not GameState.side_done.is_empty():
+		put.call("Done: " + ", ".join(GameState.side_done.keys().filter(func(k: String) -> bool: return sq.quests.has(k)).map(func(k: String) -> String: return sq.quests[k]["title"])), 13, Color(0.7, 0.75, 0.7))
 
 
 func _greet_async(label: Label, g: Dictionary) -> void:
@@ -1371,6 +1473,12 @@ func _fill_npc(npc: Node) -> void:
 		if DialogueBridge.available():
 			_greet_async(greet, g)
 		_npc_line()
+	if not _npc_away and not npc.info.is_empty():
+		_side_part(str(npc.info["id"]), func(text: String) -> void:
+			_npc_said = {"text": text, "left": 0}
+			_fill_npc(npc))
+		if not _side_open.is_empty():
+			return                       # one thing at a time
 	for key in npc.ready_quests():
 		var q := GameState.quest_def(GameState.active_quests[key]["id"])
 		var b := Button.new()
