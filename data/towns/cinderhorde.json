@@ -1467,13 +1467,16 @@
 			"id": "kesh_coll",
 			"name": "Kesh Coll",
 			"job": "Warlord, guild leader",
-			"size": 1.0,
+			"size": 1.12,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8a5b40",
 				"hair": "#2c2c3a",
 				"tunic": "#8a5a3a",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "ponytail",
+				"beard": "long",
+				"w": 1.3
 			},
 			"home": "drum",
 			"lines": [
@@ -1578,13 +1581,15 @@
 			"id": "yeva_coll",
 			"name": "Yeva Coll",
 			"job": "Third drum, retired",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#e6e2dc",
 				"tunic": "#5a4038",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "long",
+				"w": 1.22
 			},
 			"home": "yevat",
 			"lines": [
@@ -1674,13 +1679,16 @@
 			"id": "bero_crook",
 			"name": "Bero Crook",
 			"job": "Ember-cook",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#9a9a9a",
 				"tunic": "#6d6460",
-				"pants": "#23201f"
+				"pants": "#23201f",
+				"cut": "short",
+				"beard": "braided",
+				"w": 1.0
 			},
 			"home": "crook",
 			"lines": [
@@ -1738,13 +1746,15 @@
 			"id": "juna_crook",
 			"name": "Juna Crook",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#a33a22",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "braids",
+				"w": 0.86
 			},
 			"home": "tents",
 			"lines": [
@@ -1807,13 +1817,15 @@
 			"id": "tarn_coll",
 			"name": "Tarn Coll",
 			"job": "Weaponsmith",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#b77a53",
 				"hair": "#6b4a2a",
 				"tunic": "#5a4038",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "bald",
+				"w": 0.96
 			},
 			"home": "tents",
 			"lines": [
@@ -1876,13 +1888,15 @@
 			"id": "ash_coll",
 			"name": "Ash Coll",
 			"job": "Magic shop, the low songs",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d1a384",
 				"hair": "#2c2c3a",
 				"tunic": "#a33a22",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "crop",
+				"w": 0.84
 			},
 			"home": "bells",
 			"lines": [
@@ -1973,13 +1987,15 @@
 			"id": "zeb_crook",
 			"name": "Zeb Crook",
 			"job": "Card stall",
-			"size": 0.98,
+			"size": 1.049,
 			"look": {
 				"model": "character-medium",
 				"skin": "#af724c",
 				"hair": "#6b4a2a",
 				"tunic": "#5a4038",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "long",
+				"w": 1.0
 			},
 			"home": "tents",
 			"lines": [
@@ -2067,13 +2083,15 @@
 			"id": "marta_gault",
 			"name": "Marta Gault",
 			"job": "Armorer in slag and drumhide",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#b5452a",
 				"tunic": "#6d6460",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "braids",
+				"w": 1.0
 			},
 			"home": "drum",
 			"lines": [
@@ -2153,13 +2171,15 @@
 			"id": "petra_crook",
 			"name": "Petra Crook",
 			"job": "Feltmaker and clothier",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#e6e2dc",
 				"tunic": "#8a5a3a",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "short",
+				"w": 0.96
 			},
 			"home": "crook",
 			"lines": [
@@ -2247,13 +2267,15 @@
 			"id": "osk_korrunson",
 			"name": "Osk Korrunson",
 			"job": "Keeper of the horn towers",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#c7a07a",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "mohawk",
+				"w": 1.0
 			},
 			"home": "tower",
 			"lines": [
@@ -2322,13 +2344,15 @@
 			"id": "hilda_korrunson",
 			"name": "Hilda Korrunson",
 			"job": "Horn-tuner",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#b78c71",
 				"hair": "#4a2218",
 				"tunic": "#c7a07a",
-				"pants": "#23201f"
+				"pants": "#23201f",
+				"cut": "bun",
+				"w": 1.13
 			},
 			"home": "tower",
 			"lines": [
@@ -2421,13 +2445,16 @@
 			"id": "brand_korrunson",
 			"name": "Brand Korrunson",
 			"job": "Horn-runner and hunter",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c38a66",
 				"hair": "#4a2218",
 				"tunic": "#a33a22",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "bald",
+				"beard": "beard",
+				"w": 1.13
 			},
 			"home": "ridgehut",
 			"lines": [
@@ -2506,13 +2533,15 @@
 			"id": "embla_korrunson",
 			"name": "Embla Korrunson",
 			"job": "Choir alto",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#bf8b69",
 				"hair": "#4a2218",
 				"tunic": "#c7a07a",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "curls",
+				"w": 0.92
 			},
 			"home": "tents",
 			"lines": [
@@ -2620,7 +2649,8 @@
 				"skin": "#bc8b6c",
 				"hair": "#4a2218",
 				"tunic": "#c7a07a",
-				"pants": "#23201f"
+				"pants": "#23201f",
+				"cut": "bun"
 			},
 			"home": "tower",
 			"lines": [
@@ -2708,7 +2738,8 @@
 				"skin": "#ae714b",
 				"hair": "#2c2c3a",
 				"tunic": "#a33a22",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "braid"
 			},
 			"home": "tents",
 			"lines": [
@@ -2796,7 +2827,8 @@
 				"skin": "#cea082",
 				"hair": "#2c2c3a",
 				"tunic": "#5a4038",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "crop"
 			},
 			"home": "drum",
 			"lines": [
@@ -2884,7 +2916,10 @@
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#8a5a3a",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "crop",
+				"beard": "moustache",
+				"w": 1.22
 			},
 			"home": "low",
 			"lines": [
@@ -2961,13 +2996,15 @@
 			"id": "wilda_crook",
 			"name": "Wilda Crook",
 			"job": "Laundress of the warm pools",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#9a9a9a",
 				"tunic": "#5a4038",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "curls",
+				"w": 0.96
 			},
 			"home": "low",
 			"lines": [
@@ -3035,13 +3072,16 @@
 			"id": "anders_crook",
 			"name": "Anders Crook",
 			"job": "Drum-maker",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-medium",
 				"skin": "#b67b56",
 				"hair": "#4a2218",
 				"tunic": "#c7a07a",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "crop",
+				"beard": "goatee",
+				"w": 1.1
 			},
 			"home": "hoop",
 			"lines": [
@@ -3120,13 +3160,15 @@
 			"id": "katla_crook",
 			"name": "Katla Crook",
 			"job": "Whisper-teacher",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#6b4a2a",
 				"tunic": "#5a4038",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "braid",
+				"w": 0.92
 			},
 			"home": "hoop",
 			"lines": [
@@ -3215,7 +3257,8 @@
 				"skin": "#9b6544",
 				"hair": "#6b4a2a",
 				"tunic": "#c7a07a",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "long"
 			},
 			"home": "hoop",
 			"lines": [
@@ -3308,7 +3351,8 @@
 				"skin": "#9d6645",
 				"hair": "#6b4a2a",
 				"tunic": "#6d6460",
-				"pants": "#23201f"
+				"pants": "#23201f",
+				"cut": "crop"
 			},
 			"home": "hoop",
 			"lines": [
@@ -3390,13 +3434,15 @@
 			"id": "solveig_crook",
 			"name": "Solveig Crook",
 			"job": "Ash-rhino herder",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a26b49",
 				"hair": "#3b2416",
 				"tunic": "#5a4038",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "long",
+				"w": 1.0
 			},
 			"home": "herders",
 			"lines": [
@@ -3490,13 +3536,16 @@
 			"id": "torben_crook",
 			"name": "Torben Crook",
 			"job": "Hunter",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#a33a22",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "quiff",
+				"beard": "long",
+				"w": 1.26
 			},
 			"home": "herders",
 			"lines": [
@@ -3587,7 +3636,9 @@
 				"skin": "#c98a62",
 				"hair": "#8a3a1c",
 				"tunic": "#6d6460",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "long",
+				"w": 1.1
 			},
 			"home": "ridgehut",
 			"lines": [
@@ -3691,7 +3742,8 @@
 				"skin": "#c68a63",
 				"hair": "#8a3a1c",
 				"tunic": "#8a5a3a",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "full"
 			},
 			"home": "ridgehut",
 			"lines": [
@@ -3773,7 +3825,8 @@
 				"skin": "#c69372",
 				"hair": "#3b2416",
 				"tunic": "#8a5a3a",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "bun"
 			},
 			"home": "herders",
 			"lines": [
@@ -3865,7 +3918,8 @@
 				"skin": "#b27853",
 				"hair": "#3b2416",
 				"tunic": "#b5622a",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "full"
 			},
 			"home": "low",
 			"lines": [
@@ -3947,13 +4001,16 @@
 			"id": "halvard",
 			"name": "Halvard Stoor",
 			"job": "First drum, long retired",
-			"size": 0.94,
+			"size": 1.053,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#b5622a",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "full",
+				"beard": "stubble",
+				"w": 1.3
 			},
 			"home": "tower",
 			"lines": [
@@ -4043,13 +4100,16 @@
 			"id": "espen_stoor",
 			"name": "Espen Stoor",
 			"job": "Felt-dyer",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a77d63",
 				"hair": "#4a2218",
 				"tunic": "#6d6460",
-				"pants": "#23201f"
+				"pants": "#23201f",
+				"cut": "full",
+				"beard": "beard",
+				"w": 1.0
 			},
 			"home": "bolt",
 			"lines": [

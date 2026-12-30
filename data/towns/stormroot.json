@@ -1500,13 +1500,15 @@
 			"id": "aru_sallow",
 			"name": "Aru Sallow",
 			"job": "Storm-Singer, guild leader",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#8a3a1c",
 				"tunic": "#7a5a40",
-				"pants": "#3a3f44"
+				"pants": "#3a3f44",
+				"cut": "full",
+				"w": 0.9
 			},
 			"home": "sallow",
 			"lines": [
@@ -1594,13 +1596,16 @@
 			"id": "imre_sallow",
 			"name": "Imre Sallow",
 			"job": "Vote-keeper",
-			"size": 0.94,
+			"size": 0.912,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#e8e0cc",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bun",
+				"beard": "beard",
+				"w": 1.0
 			},
 			"home": "imre",
 			"lines": [
@@ -1667,13 +1672,16 @@
 			"id": "eamon_farrow",
 			"name": "Eamon Farrow",
 			"job": "Armorer, rod-smith",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9a27c",
 				"hair": "#9a9a9a",
 				"tunic": "#e8e0cc",
-				"pants": "#5a4a3a"
+				"pants": "#5a4a3a",
+				"cut": "topknot",
+				"beard": "goatee",
+				"w": 0.96
 			},
 			"home": "farrow",
 			"lines": [
@@ -1750,7 +1758,9 @@
 				"skin": "#6b4430",
 				"hair": "#9a9a9a",
 				"tunic": "#e8e0cc",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "curls",
+				"w": 1.22
 			},
 			"home": "farrow",
 			"lines": [
@@ -1813,13 +1823,15 @@
 			"id": "tansy_farrow",
 			"name": "Tansy Farrow",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#bb7f59",
 				"hair": "#d9b25a",
 				"tunic": "#9a3f35",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "bun",
+				"w": 1.1
 			},
 			"home": "loft",
 			"lines": [
@@ -1866,13 +1878,15 @@
 			"id": "perrin_farrow",
 			"name": "Perrin Farrow",
 			"job": "Glider mail pilot",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-medium",
 				"skin": "#dea57f",
 				"hair": "#4a2218",
 				"tunic": "#9a3f35",
-				"pants": "#5a4a3a"
+				"pants": "#5a4a3a",
+				"cut": "bald",
+				"w": 0.9
 			},
 			"home": "perch",
 			"lines": [
@@ -1945,13 +1959,15 @@
 			"id": "nell_farrow",
 			"name": "Nell Farrow",
 			"job": "Weaponsmith and wagon-builder",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a17255",
 				"hair": "#d9b25a",
 				"tunic": "#6f8a96",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "long",
+				"w": 1.0
 			},
 			"home": "works",
 			"lines": [
@@ -2014,13 +2030,16 @@
 			"id": "corin_sallow",
 			"name": "Corin Sallow",
 			"job": "Magic shop, storm-glass and struck wood",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9a27c",
 				"hair": "#2c2c3a",
 				"tunic": "#6f8a96",
-				"pants": "#5a4a3a"
+				"pants": "#5a4a3a",
+				"cut": "curls",
+				"beard": "moustache",
+				"w": 0.84
 			},
 			"home": "glass",
 			"lines": [
@@ -2089,13 +2108,15 @@
 			"id": "bertil_dace",
 			"name": "Bertil Dace",
 			"job": "Card shop and beast almanac",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-medium",
 				"skin": "#b27a56",
 				"hair": "#6b4a2a",
 				"tunic": "#9a3f35",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "quiff",
+				"w": 1.1
 			},
 			"home": "loft",
 			"lines": [
@@ -2175,13 +2196,16 @@
 			"id": "joss_farrow",
 			"name": "Joss Farrow",
 			"job": "Clothier, rope and sailcloth",
-			"size": 1.0,
+			"size": 1.07,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#b5652a",
 				"tunic": "#c8763a",
-				"pants": "#5a4a3a"
+				"pants": "#5a4a3a",
+				"cut": "bald",
+				"beard": "beard",
+				"w": 1.1
 			},
 			"home": "sallow",
 			"lines": [
@@ -2269,13 +2293,16 @@
 			"id": "rory_farrow",
 			"name": "Rory Farrow",
 			"job": "Rope foreman",
-			"size": 1.0,
+			"size": 1.07,
 			"look": {
 				"model": "character-medium",
 				"skin": "#9e7053",
 				"hair": "#3b2416",
 				"tunic": "#9a3f35",
-				"pants": "#3a3f44"
+				"pants": "#3a3f44",
+				"cut": "curls",
+				"beard": "beard",
+				"w": 0.86
 			},
 			"home": "bough",
 			"lines": [
@@ -2347,13 +2374,15 @@
 			"id": "maeve_farrow",
 			"name": "Maeve Farrow",
 			"job": "Teacher",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#6b4430",
 				"hair": "#3b2416",
 				"tunic": "#c8763a",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "short",
+				"w": 1.0
 			},
 			"home": "bough",
 			"lines": [
@@ -2445,7 +2474,8 @@
 				"skin": "#7c523b",
 				"hair": "#3b2416",
 				"tunic": "#9a3f35",
-				"pants": "#3a3f44"
+				"pants": "#3a3f44",
+				"cut": "ponytail"
 			},
 			"home": "bough",
 			"lines": [
@@ -2522,7 +2552,8 @@
 				"skin": "#7b523b",
 				"hair": "#3b2416",
 				"tunic": "#6f8a96",
-				"pants": "#3a3f44"
+				"pants": "#3a3f44",
+				"cut": "bob"
 			},
 			"home": "bough",
 			"lines": [
@@ -2599,7 +2630,8 @@
 				"skin": "#8a5f45",
 				"hair": "#3b2416",
 				"tunic": "#e8e0cc",
-				"pants": "#5a4a3a"
+				"pants": "#5a4a3a",
+				"cut": "quiff"
 			},
 			"home": "bough",
 			"lines": [
@@ -2704,13 +2736,15 @@
 			"id": "shona_farrow",
 			"name": "Shona Farrow",
 			"job": "Glider pilot",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8e6248",
 				"hair": "#3b2416",
 				"tunic": "#e8e0cc",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "short",
+				"w": 0.86
 			},
 			"home": "perch",
 			"lines": [
@@ -2804,7 +2838,8 @@
 				"skin": "#b77d57",
 				"hair": "#d9b25a",
 				"tunic": "#6f8a96",
-				"pants": "#3a3f44"
+				"pants": "#3a3f44",
+				"cut": "bun"
 			},
 			"home": "loft",
 			"lines": [
@@ -2886,13 +2921,15 @@
 			"id": "elowen_sallow",
 			"name": "Elowen Sallow",
 			"job": "Pupil and speech-writer",
-			"size": 0.98,
+			"size": 0.941,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#b5652a",
 				"tunic": "#7a5a40",
-				"pants": "#3a3f44"
+				"pants": "#3a3f44",
+				"cut": "braids",
+				"w": 0.96
 			},
 			"home": "sallow",
 			"lines": [
@@ -2974,13 +3011,15 @@
 			"id": "dorcas_blythe",
 			"name": "Dorcas Blythe",
 			"job": "Opener of debates",
-			"size": 0.94,
+			"size": 0.846,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#e6e2dc",
 				"tunic": "#6f8a96",
-				"pants": "#3a3f44"
+				"pants": "#3a3f44",
+				"cut": "short",
+				"w": 1.13
 			},
 			"home": "stead",
 			"lines": [
@@ -3082,13 +3121,16 @@
 			"id": "fergus_blythe",
 			"name": "Fergus Blythe",
 			"job": "Ram-herder",
-			"size": 0.94,
+			"size": 0.987,
 			"look": {
 				"model": "character-medium",
 				"skin": "#6b4430",
 				"hair": "#e6e2dc",
 				"tunic": "#9a3f35",
-				"pants": "#3a3f44"
+				"pants": "#3a3f44",
+				"cut": "quiff",
+				"beard": "moustache",
+				"w": 0.92
 			},
 			"home": "stead",
 			"lines": [
@@ -3190,13 +3232,16 @@
 			"id": "conall_blythe",
 			"name": "Conall Blythe",
 			"job": "Wagon crew chief",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#96694e",
 				"hair": "#d9b25a",
 				"tunic": "#c8763a",
-				"pants": "#5a4a3a"
+				"pants": "#5a4a3a",
+				"cut": "mohawk",
+				"beard": "beard",
+				"w": 1.26
 			},
 			"home": "axle",
 			"lines": [
@@ -3278,13 +3323,15 @@
 			"id": "una_blythe",
 			"name": "Una Blythe",
 			"job": "Keeper of the rain basins",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#cd9d7d",
 				"hair": "#4a2218",
 				"tunic": "#6f8a96",
-				"pants": "#3a3f44"
+				"pants": "#3a3f44",
+				"cut": "curls",
+				"w": 1.0
 			},
 			"home": "axle",
 			"lines": [
@@ -3352,13 +3399,15 @@
 			"id": "niall_blythe",
 			"name": "Niall Blythe",
 			"job": "Wagon hand, rope nine",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#ac7d60",
 				"hair": "#4a2218",
 				"tunic": "#c8763a",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "ponytail",
+				"w": 0.86
 			},
 			"home": "axle",
 			"lines": [
@@ -3428,7 +3477,8 @@
 				"skin": "#ad7e61",
 				"hair": "#4a2218",
 				"tunic": "#c8763a",
-				"pants": "#5a4a3a"
+				"pants": "#5a4a3a",
+				"cut": "curls"
 			},
 			"home": "axle",
 			"lines": [
@@ -3497,13 +3547,15 @@
 			"id": "moira_blythe",
 			"name": "Moira Blythe",
 			"job": "Infirmarer",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#9b6d51",
 				"hair": "#6b4a2a",
 				"tunic": "#6f8a96",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "braids",
+				"w": 1.18
 			},
 			"home": "splint",
 			"lines": [
@@ -3595,13 +3647,16 @@
 			"id": "hamish_blythe",
 			"name": "Hamish Blythe",
 			"job": "Hunter",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#7a5a40",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "ponytail",
+				"beard": "stubble",
+				"w": 1.26
 			},
 			"home": "splint",
 			"lines": [
@@ -3675,7 +3730,8 @@
 				"skin": "#b37c59",
 				"hair": "#4a2218",
 				"tunic": "#c8763a",
-				"pants": "#5a4a3a"
+				"pants": "#5a4a3a",
+				"cut": "crop"
 			},
 			"home": "splint",
 			"lines": [
@@ -3746,7 +3802,8 @@
 				"skin": "#ae7958",
 				"hair": "#6b4a2a",
 				"tunic": "#9a3f35",
-				"pants": "#3a3f44"
+				"pants": "#3a3f44",
+				"cut": "crop"
 			},
 			"home": "splint",
 			"lines": [
@@ -3811,13 +3868,15 @@
 			"id": "ailsa_sallow",
 			"name": "Ailsa Sallow",
 			"job": "Storm-glass maker",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#3b2416",
 				"tunic": "#7a5a40",
-				"pants": "#5a4a3a"
+				"pants": "#5a4a3a",
+				"cut": "curls",
+				"w": 1.04
 			},
 			"home": "glass",
 			"lines": [
@@ -3891,13 +3950,15 @@
 			"id": "padraig",
 			"name": "Padraig Roe",
 			"job": "Oldest wagon-hand",
-			"size": 0.94,
+			"size": 0.921,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#e6e2dc",
 				"tunic": "#6f8a96",
-				"pants": "#5a4a3a"
+				"pants": "#5a4a3a",
+				"cut": "ponytail",
+				"w": 1.04
 			},
 			"home": "axle",
 			"lines": [

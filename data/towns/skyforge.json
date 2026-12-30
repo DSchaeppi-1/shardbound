@@ -1598,13 +1598,15 @@
 			"id": "vell_tolliver",
 			"name": "Vell Tolliver",
 			"job": "Artificer, guild leader",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#4a2218",
 				"tunic": "#8a5534",
-				"pants": "#2b3f4c"
+				"pants": "#2b3f4c",
+				"cut": "crop",
+				"w": 0.96
 			},
 			"home": "door",
 			"lines": [
@@ -1681,13 +1683,15 @@
 			"id": "nan_tolliver",
 			"name": "Nan Tolliver",
 			"job": "Rigger, second shift",
-			"size": 0.94,
+			"size": 0.846,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#c98a4a",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "braid",
+				"w": 1.0
 			},
 			"home": "eleven",
 			"lines": [
@@ -1773,13 +1777,16 @@
 			"id": "dunstan_pike",
 			"name": "Dunstan Pike",
 			"job": "Canteen cook",
-			"size": 1.0,
+			"size": 1.05,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#6e5a48",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "short",
+				"beard": "beard",
+				"w": 1.18
 			},
 			"home": "bunk",
 			"lines": [
@@ -1854,13 +1861,15 @@
 			"id": "ottoline_pike",
 			"name": "Ottoline Pike",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9b8a0",
 				"hair": "#3b2416",
 				"tunic": "#4a7488",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "bun",
+				"w": 1.04
 			},
 			"home": "bunk",
 			"lines": [
@@ -1923,13 +1932,15 @@
 			"id": "rook_tolliver",
 			"name": "Rook Tolliver",
 			"job": "Weaponsmith",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#4a2218",
 				"tunic": "#6e5a48",
-				"pants": "#2b3f4c"
+				"pants": "#2b3f4c",
+				"cut": "bun",
+				"w": 0.96
 			},
 			"home": "shed",
 			"lines": [
@@ -1992,13 +2003,16 @@
 			"id": "ignace_farrow",
 			"name": "Ignace Farrow",
 			"job": "Magic shop, storms by the jar",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#9a9a9a",
 				"tunic": "#6e5a48",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "short",
+				"beard": "beard",
+				"w": 0.9
 			},
 			"home": "weather",
 			"lines": [
@@ -2061,7 +2075,9 @@
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#a8683c",
-				"pants": "#2b3f4c"
+				"pants": "#2b3f4c",
+				"cut": "bun",
+				"w": 0.9
 			},
 			"home": "bunk",
 			"lines": [
@@ -2138,13 +2154,15 @@
 			"id": "greta_hale",
 			"name": "Greta Hale",
 			"job": "Armorer",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#b59a74",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "crop",
+				"w": 1.13
 			},
 			"home": "door",
 			"lines": [
@@ -2207,13 +2225,16 @@
 			"id": "halloran_tolliver",
 			"name": "Halloran Tolliver",
 			"job": "Harness-maker and clothier",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#4a2218",
 				"tunic": "#b59a74",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "mohawk",
+				"beard": "braided",
+				"w": 1.18
 			},
 			"home": "cage",
 			"lines": [
@@ -2307,7 +2328,9 @@
 				"skin": "#6b4430",
 				"hair": "#2c2c3a",
 				"tunic": "#a8683c",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "long",
+				"w": 1.04
 			},
 			"home": "cage",
 			"lines": [
@@ -2376,7 +2399,8 @@
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#b59a74",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "long"
 			},
 			"home": "bunk",
 			"lines": [
@@ -2454,7 +2478,8 @@
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#8a5534",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "braids"
 			},
 			"home": "bunk",
 			"lines": [
@@ -2525,13 +2550,15 @@
 			"id": "hester_voss",
 			"name": "Hester Voss",
 			"job": "Crane forewoman",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#4a7488",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "full",
+				"w": 1.13
 			},
 			"home": "riveters",
 			"lines": [
@@ -2616,13 +2643,16 @@
 			"id": "albrecht_voss",
 			"name": "Albrecht Voss",
 			"job": "Boiler-minder",
-			"size": 1.0,
+			"size": 1.07,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#9a9a9a",
 				"tunic": "#c98a4a",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bald",
+				"beard": "beard",
+				"w": 1.18
 			},
 			"home": "riveters",
 			"lines": [
@@ -2716,13 +2746,16 @@
 			"id": "dieter_voss",
 			"name": "Dieter Voss",
 			"job": "Rigger",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#8a5534",
-				"pants": "#2b3f4c"
+				"pants": "#2b3f4c",
+				"cut": "long",
+				"beard": "beard",
+				"w": 1.0
 			},
 			"home": "hook",
 			"lines": [
@@ -2801,13 +2834,15 @@
 			"id": "karin_voss",
 			"name": "Karin Voss",
 			"job": "Tram conductor",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#b59a74",
-				"pants": "#2b3f4c"
+				"pants": "#2b3f4c",
+				"cut": "full",
+				"w": 1.0
 			},
 			"home": "riveters",
 			"lines": [
@@ -2895,7 +2930,8 @@
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#4a7488",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "short"
 			},
 			"home": "riveters",
 			"lines": [
@@ -2969,7 +3005,8 @@
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#a8683c",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "curls"
 			},
 			"home": "door",
 			"lines": [
@@ -3063,7 +3100,8 @@
 				"skin": "#e3a982",
 				"hair": "#3b2416",
 				"tunic": "#c98a4a",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "quiff"
 			},
 			"home": "riveters",
 			"lines": [
@@ -3148,13 +3186,15 @@
 			"id": "winifred_bell",
 			"name": "Winifred Bell",
 			"job": "Keeper of the steam laundry",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#6e5a48",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bob",
+				"w": 1.22
 			},
 			"home": "mangle",
 			"lines": [
@@ -3223,13 +3263,16 @@
 			"id": "cyrus_bell",
 			"name": "Cyrus Bell",
 			"job": "Shift-bell keeper",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#2c2c3a",
 				"tunic": "#c98a4a",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "ponytail",
+				"beard": "long",
+				"w": 1.04
 			},
 			"home": "mangle",
 			"lines": [
@@ -3309,13 +3352,15 @@
 			"id": "nora_bell",
 			"name": "Nora Bell",
 			"job": "Welder",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#4a7488",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "full",
+				"w": 1.0
 			},
 			"home": "spark",
 			"lines": [
@@ -3392,13 +3437,15 @@
 			"id": "alfie_bell",
 			"name": "Alfie Bell",
 			"job": "Weapons apprentice",
-			"size": 0.96,
+			"size": 0.922,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a86b46",
 				"hair": "#4a2218",
 				"tunic": "#8a5534",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "full",
+				"w": 0.92
 			},
 			"home": "mangle",
 			"lines": [
@@ -3484,7 +3531,8 @@
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#b59a74",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "ponytail"
 			},
 			"home": "mangle",
 			"lines": [
@@ -3549,13 +3597,15 @@
 			"id": "anneke_voss",
 			"name": "Anneke Voss",
 			"job": "Yard medic",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#4a7488",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bun",
+				"w": 0.92
 			},
 			"home": "hook",
 			"lines": [
@@ -3638,7 +3688,8 @@
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#b59a74",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "full"
 			},
 			"home": "hook",
 			"lines": [
@@ -3720,13 +3771,16 @@
 			"id": "jasper_bell",
 			"name": "Jasper Bell",
 			"job": "Scale-hunter",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#6e5a48",
-				"pants": "#2b3f4c"
+				"pants": "#2b3f4c",
+				"cut": "short",
+				"beard": "braided",
+				"w": 0.96
 			},
 			"home": "spark",
 			"lines": [
@@ -3811,13 +3865,16 @@
 			"id": "gus_voss",
 			"name": "Gus Voss",
 			"job": "Retired hoistman",
-			"size": 0.94,
+			"size": 0.959,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#4a7488",
-				"pants": "#2b3f4c"
+				"pants": "#2b3f4c",
+				"cut": "ponytail",
+				"beard": "stubble",
+				"w": 1.0
 			},
 			"home": "riveters",
 			"lines": [
@@ -3935,13 +3992,15 @@
 			"id": "elspeth_voss",
 			"name": "Elspeth Voss",
 			"job": "Teacher",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#a8683c",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "curls",
+				"w": 1.04
 			},
 			"home": "class",
 			"lines": [
@@ -4027,7 +4086,8 @@
 				"skin": "#d9b8a0",
 				"hair": "#b5452a",
 				"tunic": "#b59a74",
-				"pants": "#2b3f4c"
+				"pants": "#2b3f4c",
+				"cut": "bob"
 			},
 			"home": "class",
 			"lines": [

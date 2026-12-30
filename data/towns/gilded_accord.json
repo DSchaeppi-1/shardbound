@@ -1389,13 +1389,15 @@
 			"id": "dremm_oakes",
 			"name": "Dremm Oakes",
 			"job": "Comptroller, guild leader (title in the game today: Cardinal)",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9b8a0",
 				"hair": "#9a9a9a",
 				"tunic": "#c9a55a",
-				"pants": "#23222a"
+				"pants": "#23222a",
+				"cut": "curls",
+				"w": 0.96
 			},
 			"home": "oakes",
 			"lines": [
@@ -1466,13 +1468,16 @@
 			"id": "bram_oakes",
 			"name": "Bram Oakes",
 			"job": "Teller, still technically junior",
-			"size": 0.94,
+			"size": 0.921,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9b8a0",
 				"hair": "#e6e2dc",
 				"tunic": "#23222a",
-				"pants": "#4a4238"
+				"pants": "#4a4238",
+				"cut": "ring",
+				"beard": "braided",
+				"w": 1.04
 			},
 			"home": "cell",
 			"lines": [
@@ -1540,13 +1545,15 @@
 			"id": "honor_vane",
 			"name": "Honor Vane",
 			"job": "Honey-cook and grocer",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#d8c89a",
-				"pants": "#23222a"
+				"pants": "#23222a",
+				"cut": "curls",
+				"w": 1.0
 			},
 			"home": "word",
 			"lines": [
@@ -1604,13 +1611,16 @@
 			"id": "lucan_vane",
 			"name": "Lucan Vane",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 1.06,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#e9ddb8",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "crop",
+				"beard": "long",
+				"w": 1.26
 			},
 			"home": "word",
 			"lines": [
@@ -1673,13 +1683,15 @@
 			"id": "sabine_oakes",
 			"name": "Sabine Oakes",
 			"job": "Weaponsmith",
-			"size": 1.0,
+			"size": 0.93,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#2c2c3a",
 				"tunic": "#23222a",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "bob",
+				"w": 0.9
 			},
 			"home": "oakes",
 			"lines": [
@@ -1767,13 +1779,15 @@
 			"id": "theodora_oakes",
 			"name": "Theodora Oakes",
 			"job": "Magic shop, binder of promises",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#c98a4a",
 				"tunic": "#e9ddb8",
-				"pants": "#23222a"
+				"pants": "#23222a",
+				"cut": "braid",
+				"w": 1.0
 			},
 			"home": "oakes",
 			"lines": [
@@ -1859,7 +1873,9 @@
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#3a3238",
-				"pants": "#4a4238"
+				"pants": "#4a4238",
+				"cut": "curls",
+				"w": 1.0
 			},
 			"home": "word",
 			"lines": [
@@ -1921,13 +1937,16 @@
 			"id": "casimir_stroud",
 			"name": "Casimir Stroud",
 			"job": "Armorer in lacquer",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#2c2c3a",
 				"tunic": "#23222a",
-				"pants": "#4a4238"
+				"pants": "#4a4238",
+				"cut": "bun",
+				"beard": "moustache",
+				"w": 0.86
 			},
 			"home": "coats",
 			"lines": [
@@ -2012,13 +2031,15 @@
 			"id": "perpetua_stroud",
 			"name": "Perpetua Stroud",
 			"job": "Clothier, knotwork",
-			"size": 0.94,
+			"size": 0.987,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#e6e2dc",
 				"tunic": "#d8c89a",
-				"pants": "#4a4238"
+				"pants": "#4a4238",
+				"cut": "braid",
+				"w": 0.86
 			},
 			"home": "loop",
 			"lines": [
@@ -2075,13 +2096,15 @@
 			"id": "thea_orrin",
 			"name": "Thea Orrin",
 			"job": "Hound-keeper and bank courier",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#4a2218",
 				"tunic": "#2e2b33",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "braid",
+				"w": 0.9
 			},
 			"home": "coats",
 			"lines": [
@@ -2155,13 +2178,16 @@
 			"id": "adrian_oakes",
 			"name": "Adrian Oakes",
 			"job": "Clerk of small promises",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#4a2218",
 				"tunic": "#d8c89a",
-				"pants": "#4a4238"
+				"pants": "#4a4238",
+				"cut": "mohawk",
+				"beard": "moustache",
+				"w": 1.0
 			},
 			"home": "oakes",
 			"lines": [
@@ -2232,7 +2258,8 @@
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#23222a",
-				"pants": "#23222a"
+				"pants": "#23222a",
+				"cut": "full"
 			},
 			"home": "oakes",
 			"lines": [
@@ -2320,7 +2347,8 @@
 				"skin": "#d9a27c",
 				"hair": "#6b4a2a",
 				"tunic": "#e9ddb8",
-				"pants": "#23222a"
+				"pants": "#23222a",
+				"cut": "bun"
 			},
 			"home": "word",
 			"lines": [
@@ -2388,13 +2416,16 @@
 			"id": "lorenz_stroud",
 			"name": "Lorenz Stroud",
 			"job": "Kennel hand",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#23222a",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "short",
+				"beard": "stubble",
+				"w": 1.0
 			},
 			"home": "kennel",
 			"lines": [
@@ -2462,7 +2493,8 @@
 				"skin": "#a86b46",
 				"hair": "#4a2218",
 				"tunic": "#e9ddb8",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "braids"
 			},
 			"home": "coats",
 			"lines": [
@@ -2529,13 +2561,15 @@
 			"id": "henrietta_marsh",
 			"name": "Henrietta Marsh",
 			"job": "Lacemaker",
-			"size": 1.0,
+			"size": 0.93,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#e9ddb8",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "braids",
+				"w": 0.96
 			},
 			"home": "selvage",
 			"lines": [
@@ -2624,13 +2658,16 @@
 			"id": "ambrose_marsh",
 			"name": "Ambrose Marsh",
 			"job": "Retired vault clerk",
-			"size": 0.94,
+			"size": 0.996,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#c9a55a",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "crop",
+				"beard": "moustache",
+				"w": 1.0
 			},
 			"home": "selvage",
 			"lines": [
@@ -2732,13 +2769,16 @@
 			"id": "julius_marsh",
 			"name": "Julius Marsh",
 			"job": "Notary",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#2c2c3a",
 				"tunic": "#d8c89a",
-				"pants": "#4a4238"
+				"pants": "#4a4238",
+				"cut": "short",
+				"beard": "beard",
+				"w": 0.92
 			},
 			"home": "seal",
 			"lines": [
@@ -2820,13 +2860,15 @@
 			"id": "estelle_marsh",
 			"name": "Estelle Marsh",
 			"job": "Ledger laundress",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#2c2c3a",
 				"tunic": "#23222a",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "curls",
+				"w": 1.26
 			},
 			"home": "seal",
 			"lines": [
@@ -2895,13 +2937,15 @@
 			"id": "tibalt_marsh",
 			"name": "Tibalt Marsh",
 			"job": "Junior-junior teller",
-			"size": 0.96,
+			"size": 1.018,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#2c2c3a",
 				"tunic": "#3a3238",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "curls",
+				"w": 1.13
 			},
 			"home": "seal",
 			"lines": [
@@ -2987,7 +3031,8 @@
 				"skin": "#e3a982",
 				"hair": "#2c2c3a",
 				"tunic": "#e9ddb8",
-				"pants": "#4a4238"
+				"pants": "#4a4238",
+				"cut": "short"
 			},
 			"home": "seal",
 			"lines": [
@@ -3069,13 +3114,15 @@
 			"id": "adela_marsh",
 			"name": "Adela Marsh",
 			"job": "Teacher of sums",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#2c2c3a",
 				"tunic": "#3a3238",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "bun",
+				"w": 0.86
 			},
 			"home": "sums",
 			"lines": [
@@ -3138,13 +3185,15 @@
 			"id": "rosamund_marsh",
 			"name": "Rosamund Marsh",
 			"job": "Night guard",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#6b4430",
 				"hair": "#2c2c3a",
 				"tunic": "#3a3238",
-				"pants": "#23222a"
+				"pants": "#23222a",
+				"cut": "long",
+				"w": 1.26
 			},
 			"home": "sums",
 			"lines": [
@@ -3213,7 +3262,8 @@
 				"skin": "#f2c4a4",
 				"hair": "#b5452a",
 				"tunic": "#3a3238",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "bob"
 			},
 			"home": "sums",
 			"lines": [
@@ -3281,7 +3331,8 @@
 				"skin": "#c98a62",
 				"hair": "#3b2416",
 				"tunic": "#c9a55a",
-				"pants": "#23222a"
+				"pants": "#23222a",
+				"cut": "topknot"
 			},
 			"home": "cell",
 			"lines": [
@@ -3364,13 +3415,16 @@
 			"id": "lionel_crane",
 			"name": "Lionel Crane",
 			"job": "Porter",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#9a9a9a",
 				"tunic": "#3a3238",
-				"pants": "#23222a"
+				"pants": "#23222a",
+				"cut": "mohawk",
+				"beard": "chops",
+				"w": 1.18
 			},
 			"home": "under",
 			"lines": [
@@ -3458,13 +3512,15 @@
 			"id": "vera_crane",
 			"name": "Vera Crane",
 			"job": "Honey-kitchen hand",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#9a9a9a",
 				"tunic": "#23222a",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "bun",
+				"w": 1.1
 			},
 			"home": "under",
 			"lines": [
@@ -3518,13 +3574,16 @@
 			"id": "marcus_crane",
 			"name": "Marcus Crane",
 			"job": "Bee-hand",
-			"size": 1.0,
+			"size": 1.06,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#4a2218",
 				"tunic": "#e9ddb8",
-				"pants": "#6e5a48"
+				"pants": "#6e5a48",
+				"cut": "bald",
+				"beard": "moustache",
+				"w": 1.0
 			},
 			"home": "hut",
 			"lines": [
@@ -3584,13 +3643,15 @@
 			"id": "ines_crane",
 			"name": "Ines Crane",
 			"job": "Hound courier",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#2c2c3a",
 				"tunic": "#23222a",
-				"pants": "#3a3530"
+				"pants": "#3a3530",
+				"cut": "braid",
+				"w": 0.96
 			},
 			"home": "hut",
 			"lines": [
@@ -3670,7 +3731,8 @@
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#23222a",
-				"pants": "#4a4238"
+				"pants": "#4a4238",
+				"cut": "ponytail"
 			},
 			"home": "under",
 			"lines": [

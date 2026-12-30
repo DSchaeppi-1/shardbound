@@ -304,9 +304,20 @@ func _update_label() -> void:
 
 # ------------------------------------------------------------------ physics
 
+static var time_rate := 1.0         # Slow Time (spellcraft.gd)
+
+
+func time_mult() -> float:
+	return time_rate if not is_boss() else lerpf(1.0, time_rate, 0.5)
+
+
 func _physics_process(dt: float) -> void:
 	if state == State.DEAD:
 		return
+	if time_rate < 1.0:
+		if _windup_end > 0:
+			_windup_end += int(dt * 1000.0 * (1.0 - time_mult()))
+		dt *= time_mult()
 	if puppet:
 		if rider == null:
 			_puppet_tick(dt)
@@ -412,7 +423,10 @@ func _move(desired: Vector3, dt: float) -> void:
 	if flat.length() > 0.3:
 		var yaw := atan2(flat.x, flat.z)
 		rotation.y = lerp_angle(rotation.y, yaw, dt * 6.0)
+	var tm := time_mult()
+	velocity *= tm
 	move_and_slide()
+	velocity /= tm
 	# Safety net: never fall through unloaded terrain.
 	var gy := GameData.height(global_position.x, global_position.z)
 	if global_position.y < gy - 2.0:
@@ -1717,7 +1731,9 @@ func _tick_combat(dt: float) -> void:
 		if float(dd["t"]) <= 0.0:
 			dots.remove_at(i)
 	_dot_acc += total
-	if _dot_acc >= 1.0:
+	_dot_t -= dt
+	if _dot_acc >= 1.0 and (_dot_t <= 0.0 or dots.is_empty()):      # twice a second, not a number every frame
+		_dot_t = 0.5
 		var src = dots[0]["src"] if not dots.is_empty() else null
 		var n := floorf(_dot_acc)
 		_dot_acc -= n
@@ -1725,6 +1741,7 @@ func _tick_combat(dt: float) -> void:
 
 
 var _dot_acc := 0.0
+var _dot_t := 0.0
 
 
 ## Ridden: the walker's attack button plays the mount's moves in turn (heavy

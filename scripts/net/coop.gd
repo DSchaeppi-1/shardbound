@@ -196,6 +196,7 @@ func _make_avatar(who: String) -> Node3D:
 	rig.name = "Body"
 	a.add_child(rig)
 	rig.build(Color(0.35, 0.7, 1.0))     # allies wear blue
+	rig.scale = Vector3.ONE * float(rig.look.get("h", 1.0))
 	var l := Label3D.new()
 	l.text = who
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED

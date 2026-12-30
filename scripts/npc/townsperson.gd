@@ -33,6 +33,9 @@ func setup(p: Dictionary, t: Node) -> void:
 		add_child(body)
 		body.build(Color.html(str(p["look"]["tunic"])))
 		body.scale = Vector3.ONE * float(p["size"])
+		for grown: Node3D in [body.get("hair_node"), body.get("beard_node")]:      # painted scalp is enough from far off
+			if grown:
+				(grown.get_child(0) as GeometryInstance3D).visibility_range_end = 50.0
 	if envoy == null and body.get("_bones") is Dictionary:      # no outfit or tool to carry: skip the anchors (perf)
 		body._bones.clear()
 		body.set_process(false)

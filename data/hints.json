@@ -10,6 +10,8 @@
     "rain_front":      "A front is coming - its rain curtains are on the horizon.",
     "guild_spell":     "You've learned a guild spell. Press R to cast it, K to switch between the ones you know.",
     "first_tame":      "Your first tame! G makes it follow or stay; a staying tame guards the spot.",
+    "engrams":         "New level: you have engram points. Press O to learn recipes, L to learn spells.",
+    "magic":           "You know a few cantrips already. 7 8 9 0 cast them; hold T for the wheel, right mouse button casts what it points at.",
     "build_mode":      "Building: [ ] pick a piece, R rotates, T changes the material, left click places."
   }
 }

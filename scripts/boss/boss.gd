@@ -80,6 +80,7 @@ func _decide() -> void:
 
 func _physics_process(dt: float) -> void:
 	super._physics_process(dt)
+	dt *= time_mult()
 	if state == State.DEAD:
 		return
 	var frac := hp / max_hp

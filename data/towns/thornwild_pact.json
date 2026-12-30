@@ -1309,13 +1309,16 @@
 			"id": "grask",
 			"name": "Grask",
 			"job": "Chieftain, guild leader",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#6e4a30",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "braid",
+				"beard": "stubble",
+				"w": 1.26
 			},
 			"home": "hall",
 			"lines": [
@@ -1415,7 +1418,10 @@
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#a07a4e",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "ring",
+				"beard": "braided",
+				"w": 0.84
 			},
 			"home": "ringhut",
 			"lines": [
@@ -1522,13 +1528,15 @@
 			"id": "brynja",
 			"name": "Brynja",
 			"job": "Cook, smokehouse keeper",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#8c3b24",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "braids",
+				"w": 1.22
 			},
 			"home": "hall",
 			"lines": [
@@ -1609,13 +1617,16 @@
 			"id": "tovi",
 			"name": "Tovi",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d99e76",
 				"hair": "#6b4a2a",
 				"tunic": "#4e6b35",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "short",
+				"beard": "braided",
+				"w": 1.13
 			},
 			"home": "den",
 			"lines": [
@@ -1672,13 +1683,16 @@
 			"id": "brannoc",
 			"name": "Brannoc",
 			"job": "Weaponsmith",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d69a73",
 				"hair": "#9a9a9a",
 				"tunic": "#a07a4e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "mohawk",
+				"beard": "stubble",
+				"w": 1.04
 			},
 			"home": "anvil",
 			"lines": [
@@ -1752,13 +1766,15 @@
 			"id": "ysra",
 			"name": "Ysra",
 			"job": "Magic shop, thorn-speaker",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#9a9a9a",
 				"tunic": "#b8925e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bun",
+				"w": 0.96
 			},
 			"home": "briar",
 			"lines": [
@@ -1855,7 +1871,9 @@
 				"skin": "#dca581",
 				"hair": "#d9b25a",
 				"tunic": "#4e6b35",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "crop",
+				"w": 1.0
 			},
 			"home": "stump",
 			"lines": [
@@ -1941,13 +1959,15 @@
 			"id": "dagny",
 			"name": "Dagny",
 			"job": "Armorer in hide and horn",
-			"size": 1.0,
+			"size": 0.9,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d79e77",
 				"hair": "#4a2218",
 				"tunic": "#5a6b3a",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "mohawk",
+				"w": 0.96
 			},
 			"home": "skin",
 			"lines": [
@@ -2027,13 +2047,15 @@
 			"id": "saffi",
 			"name": "Saffi",
 			"job": "Tanner, dyer and clothier",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#4a2218",
 				"tunic": "#5a6b3a",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "braids",
+				"w": 1.0
 			},
 			"home": "anvil",
 			"lines": [
@@ -2113,13 +2135,15 @@
 			"id": "ulla",
 			"name": "Ulla",
 			"job": "Warden of the beast road",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d79a73",
 				"hair": "#6b4a2a",
 				"tunic": "#4e6b35",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "full",
+				"w": 0.9
 			},
 			"home": "gate",
 			"lines": [
@@ -2182,13 +2206,15 @@
 			"id": "marra",
 			"name": "Marra",
 			"job": "Hide-washer",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#9a6c50",
 				"hair": "#4a2218",
 				"tunic": "#b8925e",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "full",
+				"w": 0.96
 			},
 			"home": "fordhut",
 			"lines": [
@@ -2273,13 +2299,16 @@
 			"id": "stig",
 			"name": "Stig",
 			"job": "Hunter",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#6b4430",
 				"hair": "#6b4a2a",
 				"tunic": "#8c3b24",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "short",
+				"beard": "beard",
+				"w": 0.9
 			},
 			"home": "fordhut",
 			"lines": [
@@ -2345,7 +2374,8 @@
 				"skin": "#80563e",
 				"hair": "#6b4a2a",
 				"tunic": "#a07a4e",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "crop"
 			},
 			"home": "fordhut",
 			"lines": [
@@ -2420,7 +2450,8 @@
 				"skin": "#825840",
 				"hair": "#6b4a2a",
 				"tunic": "#4e6b35",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "crop"
 			},
 			"home": "fordhut",
 			"lines": [
@@ -2485,13 +2516,15 @@
 			"id": "eska",
 			"name": "Eska",
 			"job": "Gatherer and den-keeper",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#b8925e",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "bun",
+				"w": 1.13
 			},
 			"home": "den",
 			"lines": [
@@ -2582,7 +2615,8 @@
 				"skin": "#e6b38f",
 				"hair": "#d9b25a",
 				"tunic": "#8c3b24",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "short"
 			},
 			"home": "den",
 			"lines": [
@@ -2670,7 +2704,8 @@
 				"skin": "#e2ac87",
 				"hair": "#d9b25a",
 				"tunic": "#2f5d73",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "quiff"
 			},
 			"home": "den",
 			"lines": [
@@ -2743,13 +2778,16 @@
 			"id": "arni",
 			"name": "Arni",
 			"job": "Saddle-maker",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#b8925e",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "ponytail",
+				"beard": "braided",
+				"w": 1.04
 			},
 			"home": "girth",
 			"lines": [
@@ -2843,13 +2881,15 @@
 			"id": "gerda",
 			"name": "Gerda",
 			"job": "Rope-braider and scold of the ford",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#8a3a1c",
 				"tunic": "#b8925e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "ponytail",
+				"w": 0.96
 			},
 			"home": "girth",
 			"lines": [
@@ -2934,13 +2974,16 @@
 			"id": "sten",
 			"name": "Sten",
 			"job": "Beast-road rider",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d7a482",
 				"hair": "#d9b25a",
 				"tunic": "#a07a4e",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "bald",
+				"beard": "braided",
+				"w": 0.92
 			},
 			"home": "gate",
 			"lines": [
@@ -3025,13 +3068,15 @@
 			"id": "frida",
 			"name": "Frida",
 			"job": "Hunter and trapper",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#ce9977",
 				"hair": "#8a3a1c",
 				"tunic": "#6e4a30",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "bun",
+				"w": 1.18
 			},
 			"home": "girth",
 			"lines": [
@@ -3117,7 +3162,8 @@
 				"skin": "#d6a280",
 				"hair": "#8a3a1c",
 				"tunic": "#6e4a30",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "topknot"
 			},
 			"home": "anvil",
 			"lines": [
@@ -3185,7 +3231,10 @@
 				"skin": "#d79e77",
 				"hair": "#4a2218",
 				"tunic": "#6e4a30",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "ponytail",
+				"beard": "stubble",
+				"w": 1.1
 			},
 			"home": "halfway",
 			"lines": [
@@ -3262,13 +3311,15 @@
 			"id": "halla",
 			"name": "Halla",
 			"job": "Beast-midwife",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#5a6b3a",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "crop",
+				"w": 1.26
 			},
 			"home": "halfway",
 			"lines": [
@@ -3376,7 +3427,8 @@
 				"skin": "#d2976f",
 				"hair": "#4a2218",
 				"tunic": "#b8925e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "short"
 			},
 			"home": "halfway",
 			"lines": [
@@ -3447,7 +3499,8 @@
 				"skin": "#cc9674",
 				"hair": "#d9b25a",
 				"tunic": "#8c3b24",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "curls"
 			},
 			"home": "girth",
 			"lines": [
@@ -3538,7 +3591,8 @@
 				"skin": "#d1936c",
 				"hair": "#6b4a2a",
 				"tunic": "#4e6b35",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "full"
 			},
 			"home": "hall",
 			"lines": [
@@ -3606,13 +3660,15 @@
 			"id": "torunn",
 			"name": "Torunn",
 			"job": "Elder and teacher",
-			"size": 0.94,
+			"size": 0.912,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#8c3b24",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "long",
+				"w": 1.04
 			},
 			"home": "stonehut",
 			"lines": [
@@ -3717,13 +3773,16 @@
 			"id": "ivar",
 			"name": "Ivar",
 			"job": "Charcoal-burner",
-			"size": 1.0,
+			"size": 1.07,
 			"look": {
 				"model": "character-medium",
 				"skin": "#da9f78",
 				"hair": "#9a9a9a",
 				"tunic": "#2f5d73",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "full",
+				"beard": "chops",
+				"w": 0.86
 			},
 			"home": "clearing",
 			"lines": [
@@ -3809,7 +3868,9 @@
 				"skin": "#c68a64",
 				"hair": "#8a3a1c",
 				"tunic": "#b8925e",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "full",
+				"w": 1.0
 			},
 			"home": "clearing",
 			"lines": [

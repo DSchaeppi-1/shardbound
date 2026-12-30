@@ -91,6 +91,10 @@ func _check(main: Node, p: Node3D) -> void:
 		return
 	if p.get("builder") and p.builder.active and show("build_mode"):
 		return
+	if GameState.level >= 2 and GameState.engram_points > 0 and show("engrams"):
+		return
+	if GameState.level >= 2 and GameState.hints_shown.has("engrams") and show("magic"):
+		return
 	if p.has_method("equipped_guild_spell") and p.equipped_guild_spell() != "" and show("guild_spell"):
 		return
 	for n in get_tree().get_nodes_in_group("creature"):

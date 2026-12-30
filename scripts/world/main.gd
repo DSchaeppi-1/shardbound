@@ -38,7 +38,7 @@ var smoke := false
 
 func _ready() -> void:
 	InputSetup.register()
-	smoke = "--smoke" in OS.get_cmdline_user_args()
+	smoke = "--smoke" in OS.get_cmdline_user_args() or "--gear" in OS.get_cmdline_user_args()   # --gear: only tests/gear_magic_test.gd
 	_build_environment()
 	streamer = preload("res://scripts/world/terrain_streamer.gd").new()
 	streamer.name = "Terrain"
@@ -305,7 +305,7 @@ func moon_phase() -> float:
 
 func _process(dt: float) -> void:
 	var tod_prev := time_of_day
-	time_of_day = fposmod(time_of_day + dt / DAY_LENGTH, 1.0)
+	time_of_day = fposmod(time_of_day + dt * Creature.time_rate / DAY_LENGTH, 1.0)
 	if time_of_day < tod_prev:
 		day_count += 1
 	if title_cam:

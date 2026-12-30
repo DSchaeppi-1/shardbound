@@ -10,7 +10,7 @@ const KEYS := {
 	"build_mode": [KEY_B], "build_next": [KEY_BRACKETRIGHT], "build_prev": [KEY_BRACKETLEFT],
 	"build_rotate": [KEY_R], "build_tier": [KEY_T],
 	"craft_menu": [KEY_C], "quest_log": [KEY_J], "help": [KEY_F1], "settings_menu": [KEY_F2], "coop_menu": [KEY_F3],
-	"summon": [KEY_Z], "creature_ability": [KEY_N], "dodge": [KEY_ALT], "artifact_cycle": [KEY_Y], "save": [KEY_F5], "load": [KEY_F9], "toggle_mouse": [KEY_TAB], "pause": [KEY_ESCAPE], "world_map": [KEY_M], "guild_spell": [KEY_R], "spell_cycle": [KEY_K],
+	"summon": [KEY_Z], "creature_ability": [KEY_N], "dodge": [KEY_ALT], "artifact_cycle": [KEY_Y], "save": [KEY_F5], "load": [KEY_F9], "toggle_mouse": [KEY_TAB], "pause": [KEY_ESCAPE], "world_map": [KEY_M], "inventory": [KEY_I], "spellbook": [KEY_L], "engrams": [KEY_O], "spell_wheel": [KEY_T], "spell_1": [KEY_7], "spell_2": [KEY_8], "spell_3": [KEY_9], "spell_4": [KEY_0], "quick_2": [KEY_COMMA], "quick_3": [KEY_PERIOD], "quick_4": [KEY_SLASH], "guild_spell": [KEY_R], "spell_cycle": [KEY_K],
 	"slot_1": [KEY_1], "slot_2": [KEY_2], "slot_3": [KEY_3], "slot_4": [KEY_4], "slot_5": [KEY_5], "slot_6": [KEY_6],
 }
 
@@ -67,6 +67,11 @@ static func register(force: bool = false) -> void:
 		var mb := InputEventMouseButton.new()
 		mb.button_index = MOUSE_BUTTON_LEFT
 		InputMap.action_add_event("attack", mb)
+	if not InputMap.has_action("cast_ready"):
+		InputMap.add_action("cast_ready")
+		var mr := InputEventMouseButton.new()
+		mr.button_index = MOUSE_BUTTON_RIGHT
+		InputMap.action_add_event("cast_ready", mr)
 	if not InputMap.has_action("lock_on"):
 		InputMap.add_action("lock_on")
 		var mm := InputEventMouseButton.new()

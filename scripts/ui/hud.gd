@@ -42,6 +42,9 @@ var title_screen: Control
 var help_label: Label
 var _district_fade := 0.0
 var _panel_mode := ""
+var menu: Control = null           # scripts/ui/character_menu.gd (full screen: crafting, inventory, spells, engrams)
+var spells: Control = null         # scripts/ui/spell_hud.gd
+const MENU_TABS := {"craft": "craft", "inventory": "inventory", "spells": "spells", "engrams": "engrams", "quests": "quests"}
 
 
 func _ready() -> void:
@@ -265,6 +268,13 @@ func _build() -> void:
 	add_child(layout)
 	layout.apply(self)
 	_refresh_hotbar()
+	menu = preload("res://scripts/ui/character_menu.gd").new()
+	root.add_child(menu)
+	menu.setup(self)
+	spells = preload("res://scripts/ui/spell_hud.gd").new()
+	root.add_child(spells)
+	root.move_child(spells, menu.get_index())
+	spells.setup(self)
 	_refresh_quests()
 	_set_help(false)
 
@@ -276,8 +286,9 @@ func _set_help(full: bool) -> void:
 	help_label.text = """WASD move   Shift sprint   Space jump / fly up   Ctrl fly down
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
 1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame   N tame / mount ability
+7 8 9 0 spells   right button: readied spell   T (held) spell wheel   , . / quick food
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
-C crafting & inventory   J quest log   F2 settings   F3 co-op   F5 save   F9 load   R guild spell (K cycle)   MMB lock-on   M map   P photo mode   Tab mouse
+I inventory   C crafting   L spells   O engrams   J quests   F2 settings   F3 co-op   F5 save   F9 load   R guild spell (K cycle)   MMB lock-on   M map   P photo mode   Tab mouse
 Taming: club or tranq it until unconscious, then E to feed.
 Breeding: tame a male + female, press H on both, keep them close.
 Riding: LMB uses the mount's own attacks. Tames ridden or following give their companion bonus (bestiary, J)."""
@@ -663,7 +674,8 @@ func toggle_world_map() -> void:
 		if pl:
 			GameState.mark_explored(pl.global_position)
 		world_map.open()
-		move_child(world_map, get_child_count() - 1)
+		if world_map.get_parent() == self:
+			move_child(world_map, get_child_count() - 1)
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		Sound.play("ui_open")
 
@@ -673,6 +685,10 @@ func world_map_open() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if menu and menu.visible and (event.is_action_pressed("pause") or (menu.tab == "map" and event.is_action_pressed("world_map"))):
+		menu.close()
+		get_viewport().set_input_as_handled()
+		return
 	if world_map_open() and (event.is_action_pressed("pause") or event.is_action_pressed("world_map")):
 		toggle_world_map()
 		get_viewport().set_input_as_handled()
@@ -695,6 +711,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("craft_menu"):
 		toggle_panel("craft")
+	elif event.is_action_pressed("inventory"):
+		toggle_panel("inventory")
+	elif event.is_action_pressed("spellbook"):
+		toggle_panel("spells")
+	elif event.is_action_pressed("engrams"):
+		toggle_panel("engrams")
 	elif event.is_action_pressed("quest_log"):
 		toggle_panel("quests")
 	elif event.is_action_pressed("settings_menu"):
@@ -703,8 +725,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_panel("coop")
 	elif event.is_action_pressed("help"):
 		_set_help(help_label.text.length() < 20)
-	elif event.is_action_pressed("world_map") and not panel.visible:
-		toggle_world_map()
+	elif event.is_action_pressed("world_map") and (menu.visible or not panel.visible):
+		menu.toggle("map")
 
 
 var title_card: VBoxContainer = null
@@ -841,8 +863,7 @@ func _hotbar_text(p: Node) -> String:
 
 
 func _refresh_hotbar() -> void:
-	if _panel_mode == "craft":
-		_fill_craft()
+	pass                          # the layout's slots refresh themselves (hud_layout.gd)
 
 
 func _refresh_quests() -> void:
@@ -867,7 +888,26 @@ func _refresh_quests() -> void:
 
 # ------------------------------------------------------------------ panel
 
+## Something on the screen is taking the keys: a menu, a panel, the map, a pause.
+func busy() -> bool:
+	return panel.visible or (menu != null and menu.visible) or world_map_open() or paused() or (title_screen != null and title_screen.visible)
+
+
+## The quest log inside the full-screen menu (its Quests tab).
+func show_quests() -> void:
+	_panel_mode = "quests"
+	panel.visible = true
+	panel.move_to_front()
+	_fill_quests()
+
+
 func toggle_panel(mode: String) -> void:
+	if MENU_TABS.has(mode):
+		if panel.visible and _panel_mode != "quests":
+			close_panel()
+		menu.toggle(mode)
+		return
+	menu.close()
 	if panel.visible and _panel_mode == mode:
 		close_panel()
 		return
@@ -877,8 +917,6 @@ func toggle_panel(mode: String) -> void:
 	Sound.play("ui_open", null, 1.0, -6.0)
 	_set_mouse(false)
 	match mode:
-		"craft": _fill_craft()
-		"quests": _fill_quests()
 		"settings": _fill_settings()
 		"coop": _fill_coop()
 		"bestiary": _fill_bestiary()
@@ -889,7 +927,7 @@ func toggle_panel(mode: String) -> void:
 
 const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "jump", "sprint", "descend",
 	"interact", "ability_q", "ability_f", "summon", "artifact_cycle", "dodge", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload",
-	"build_mode", "build_rotate", "build_tier", "craft_menu", "quest_log", "settings_menu", "coop_menu", "save", "load"]
+	"build_mode", "build_rotate", "build_tier", "craft_menu", "inventory", "spellbook", "engrams", "spell_wheel", "spell_1", "spell_2", "spell_3", "spell_4", "quick_2", "quick_3", "quick_4", "quest_log", "settings_menu", "coop_menu", "save", "load"]
 var rebinding := ""          # action waiting for a key press ("" = none)
 
 
@@ -998,6 +1036,9 @@ func _on_coop_status(t: String) -> void:
 
 
 func close_panel() -> void:
+	if menu and menu.visible:
+		menu.close()
+		return
 	panel.visible = false
 	_panel_mode = ""
 	_set_mouse(title_screen == null and not paused())
@@ -1025,117 +1066,7 @@ func _clear_panel(title: String) -> void:
 
 func _can_craft(r: Dictionary) -> bool:
 	var st: String = r.get("station", "")
-	return GameState.has_all(r["needs"]) and GameState.level >= int(r.get("level", 1)) and (st == "" or GameState.near_station(st))
-
-
-## M20: recipe cards - output icon, name, level badge, ingredient chips with
-## have / need counts (green when you have enough), station, Craft button.
-## Craftable recipes come first.
-func _fill_craft() -> void:
-	_clear_panel("Crafting")
-	var recs: Array = GameData.recipes.duplicate()
-	var ready: Array = recs.filter(func(r): return _can_craft(r))
-	var rest: Array = recs.filter(func(r): return not _can_craft(r))
-	panel_body.add_child(_label("Can craft now: %d" % ready.size(), 16, Color(0.6, 1.0, 0.6) if ready.size() > 0 else Color(0.7, 0.7, 0.7)))
-	var cards := GridContainer.new()
-	cards.columns = 2
-	cards.add_theme_constant_override("h_separation", 8)
-	cards.add_theme_constant_override("v_separation", 8)
-	cards.add_to_group("recipe_cards")
-	for r in ready + rest:
-		cards.add_child(_recipe_card(r))
-	panel_body.add_child(cards)
-	_fill_craft_inventory()
-
-
-func _recipe_card(r: Dictionary) -> Control:
-	var ok := _can_craft(r)
-	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(292, 0)
-	var edge := Color(0.55, 0.95, 0.55, 0.8) if ok else Color(UITheme.ACCENT, 0.25)
-	card.add_theme_stylebox_override("panel", UITheme.box(Color(0.08, 0.09, 0.12, 0.9) if ok else Color(0.06, 0.06, 0.08, 0.75), edge, 1, 6, 6))
-	var col := VBoxContainer.new()
-	card.add_child(col)
-	var head := HBoxContainer.new()
-	var ic := TextureRect.new()
-	ic.texture = ItemIcons.icon(r["out"])
-	ic.custom_minimum_size = Vector2(30, 30)
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	head.add_child(ic)
-	var nm := _label(GameData.item_name(r["out"]) + ("  x%d" % int(r.get("count", 1)) if int(r.get("count", 1)) > 1 else ""), 15, Color(1, 1, 1) if ok else Color(0.75, 0.75, 0.72))
-	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(nm)
-	var lv := int(r.get("level", 1))
-	head.add_child(_label("Lv%d" % lv, 12, Color(1, 0.85, 0.4) if GameState.level >= lv else Color(1, 0.45, 0.4)))
-	col.add_child(head)
-	var chips := HFlowContainer.new()
-	for k in r["needs"]:
-		var have := GameState.count(k)
-		var need := int(r["needs"][k])
-		var chip := HBoxContainer.new()
-		chip.tooltip_text = GameData.item_name(k)
-		var ci := TextureRect.new()
-		ci.texture = ItemIcons.icon(k)
-		ci.custom_minimum_size = Vector2(18, 18)
-		ci.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ci.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		chip.add_child(ci)
-		chip.add_child(_label("%d/%d" % [have, need], 12, Color(0.6, 1.0, 0.6) if have >= need else Color(1.0, 0.5, 0.45)))
-		chips.add_child(chip)
-	col.add_child(chips)
-	var st: String = r.get("station", "")
-	var foot := HBoxContainer.new()
-	if st != "":
-		var near := GameState.near_station(st)
-		var sl := _label("at a %s%s" % [GameData.building["pieces"].get(st, {}).get("name", st), "" if near else " (not near)"], 11, Color(0.7, 0.85, 1.0) if near else Color(1.0, 0.5, 0.45))
-		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		foot.add_child(sl)
-	else:
-		var sp := Control.new()
-		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		foot.add_child(sp)
-	var b := Button.new()
-	b.text = "Craft"
-	b.disabled = not ok
-	var out: String = r["out"]
-	b.pressed.connect(func(): GameState.craft(out); _fill_craft())
-	foot.add_child(b)
-	col.add_child(foot)
-	return card
-
-
-func _fill_craft_inventory() -> void:
-	panel_body.add_child(_label("\nInventory", 20, Color(1, 0.9, 0.5)))
-	var ids: Array = GameState.inventory.keys().filter(func(k): return GameState.count(k) > 0)
-	ids.sort_custom(func(a, b): return GameData.item_name(a) < GameData.item_name(b))
-	if ids.is_empty():
-		panel_body.add_child(_label("(empty)", 14))
-	var grid := GridContainer.new()
-	grid.columns = 6
-	grid.add_to_group("inventory_grid")
-	for k: String in ids:
-		var cell := VBoxContainer.new()
-		cell.custom_minimum_size = Vector2(96, 0)
-		cell.tooltip_text = "%s x%d" % [GameData.item_name(k), GameState.count(k)]
-		var ic := TextureRect.new()
-		ic.texture = ItemIcons.icon(k)
-		ic.custom_minimum_size = Vector2(36, 36)
-		ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-		ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		cell.add_child(ic)
-		var nl := _label("%s x%d" % [GameData.item_name(k), GameState.count(k)], 11)
-		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		nl.autowrap_mode = TextServer.AUTOWRAP_WORD
-		nl.custom_minimum_size = Vector2(96, 0)
-		cell.add_child(nl)
-		grid.add_child(cell)
-	panel_body.add_child(grid)
-	var tames: Array = []
-	for t in GameState.tames:
-		if is_instance_valid(t):
-			tames.append(t.display_name())
-	panel_body.add_child(_label("\nTames: " + (", ".join(tames) if tames.size() > 0 else "none"), 14))
+	return GameState.knows(r["out"]) and GameState.has_all(r["needs"]) and GameState.level >= int(r.get("level", 1)) and (st == "" or GameState.near_station(st))
 
 
 var bestiary_sel := ""

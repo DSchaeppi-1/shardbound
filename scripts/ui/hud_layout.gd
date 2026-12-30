@@ -221,7 +221,6 @@ func _slot(id: String) -> Control:
 	icon.offset_bottom = -12
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(icon)
 	var glyph: Label = hud._label("", 20, Color(1, 1, 1))     # ability glyph when there's no item icon
@@ -323,7 +322,7 @@ func _build_portrait() -> void:
 	portrait.name = "Portrait"
 	portrait.custom_minimum_size = Vector2(74, 74)
 	portrait.focus_mode = Control.FOCUS_NONE
-	portrait.tooltip_text = "Inventory & crafting (C)"
+	portrait.tooltip_text = "Inventory (I)"
 	var w := GameState.walker()
 	var c: Array = w.get("color", [0.8, 0.5, 0.3])
 	var col := Color(c[0], c[1], c[2])
@@ -333,7 +332,7 @@ func _build_portrait() -> void:
 	portrait.text = str(w.get("name", "R")).substr(0, 1)
 	portrait.add_theme_font_size_override("font_size", 34)
 	portrait.add_theme_color_override("font_color", col.lightened(0.5))
-	portrait.pressed.connect(func(): hud.toggle_panel("craft"))
+	portrait.pressed.connect(func(): hud.toggle_panel("inventory"))
 	box.add_child(portrait)
 	# Minimap moved to the top: the old bottom-right corner is the portrait now.
 
@@ -353,8 +352,8 @@ func _place_boss_bar() -> void:
 	# Message feed: a narrow bottom-left column that stops short of the hotbar.
 	hud.log_box.custom_minimum_size = Vector2(400, 200)
 	hud.log_box.offset_left = 16.0
-	hud.log_box.offset_top = -250.0
-	hud.log_box.offset_bottom = -30.0
+	hud.log_box.offset_top = -280.0
+	hud.log_box.offset_bottom = -66.0
 
 
 func _process(dt: float) -> void:

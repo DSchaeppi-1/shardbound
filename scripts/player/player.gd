@@ -102,7 +102,12 @@ func _build_model() -> void:
 	body.build(Color(c[0], c[1], c[2]))
 	if GameState.worn_outfit != "":
 		body.dress(GameData._load("outfits.json").get(GameState.worn_outfit, {}))
-	body.set_held(GameState.equipped)
+	_show_gear()
+	Events.gear_changed.connect(_show_gear)
+	magic = preload("res://scripts/magic/spellcraft.gd").new()
+	magic.name = "Magic"
+	magic.p = self
+	add_child(magic)
 	# A glowing spark marks every Riftwalker.
 	var spark := OmniLight3D.new()
 	spark.light_color = Color(c[0], c[1], c[2])
@@ -111,6 +116,38 @@ func _build_model() -> void:
 	spark.omni_attenuation = 2.0
 	spark.position = Vector3(0, 1.3, 0.7)
 	model.add_child(spark)
+
+
+var magic: Node = null              # scripts/magic/spellcraft.gd
+
+
+## The body wears what you wear; a guild's outfit goes over all of it.
+func _show_gear() -> void:
+	if body == null:
+		return
+	if GameState.worn_outfit == "":
+		body.wear(GameState.gear)
+	body.set_held(GameState.equipped)
+	_edge_glow()
+
+
+## An enchanted weapon shines in the color of the spell on it.
+func _edge_glow() -> void:
+	var id := str(GameState.enchants.get("weapon", {}).get("id", ""))
+	var shine: StandardMaterial3D = null
+	if id != "" and magic:
+		var col: Color = magic.color(id)
+		shine = StandardMaterial3D.new()
+		shine.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		shine.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		shine.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		shine.albedo_color = Color(col, 0.55)
+		shine.grow = true
+		shine.grow_amount = 0.012
+	if body.grip:
+		for m in body.grip.find_children("*", "MeshInstance3D", true, false):
+			if not m.is_queued_for_deletion():
+				(m as MeshInstance3D).material_overlay = shine
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -264,10 +301,11 @@ func _physics_process(dt: float) -> void:
 		return
 	_fluid_check(dt)
 	var heavy := GameState.overloaded() or in_fluid == "water"
-	var sprinting := not heavy and Input.is_action_pressed("sprint") and GameState.stamina > 1.0 and dir != Vector3.ZERO
+	var sprinting: bool = not heavy and Input.is_action_pressed("sprint") and GameState.stamina > 1.0 and dir != Vector3.ZERO and magic.casting.is_empty()
 	var speed := SPRINT if sprinting else WALK
 	if heavy:
 		speed = WALK * (OVERLOAD_SPEED if GameState.overloaded() else WADE_SPEED)
+	speed *= GameState.companion_bonus("swift") * magic.pace()
 	if sprinting:
 		GameState.stamina = maxf(0.0, GameState.stamina - dt * 15.0)
 	else:
@@ -285,14 +323,21 @@ func _physics_process(dt: float) -> void:
 		velocity.x = _dodge_dir.x * DODGE_SPEED
 		velocity.z = _dodge_dir.z * DODGE_SPEED
 	shove = shove.move_toward(Vector3.ZERO, 28.0 * dt)
-	if is_on_floor():
+	if magic.flying:
+		var rise := float(Input.is_action_pressed("jump")) - float(Input.is_action_pressed("descend"))
+		velocity.y = lerpf(velocity.y, rise * 8.0, clampf(dt * 5.0, 0.0, 1.0))
+		velocity.x *= 1.35
+		velocity.z *= 1.35
+	elif is_on_floor():
 		if _leap_up > 0.0:
 			velocity.y = _leap_up
 			_leap_up = 0.0
 		elif Input.is_action_just_pressed("jump") and not heavy:
-			velocity.y = JUMP
+			velocity.y = JUMP * (1.45 if magic.feather_t > 0.0 else 1.0)
 	else:
 		velocity.y -= GRAVITY * dt
+		if magic.feather_t > 0.0:
+			velocity.y = maxf(velocity.y, -3.2)
 	if lock_target != null and is_instance_valid(lock_target) and _dodge_t <= 0.0:
 		var tl := lock_target.global_position - global_position
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(tl.x, tl.z), dt * 12.0)   # strafe, facing it
@@ -553,6 +598,7 @@ func _process(_dt: float) -> void:
 		return
 	if Input.is_action_just_pressed("attack") and mouse_captured:
 		attack()
+	magic.keys()
 	if Input.is_action_just_pressed("interact"):
 		interact()
 	if Input.is_action_just_pressed("ability_q"):
@@ -573,6 +619,9 @@ func _process(_dt: float) -> void:
 		creature_ability()
 	if Input.is_action_just_pressed("eat"):
 		_eat_best()
+	for qi in [1, 2, 3]:
+		if Input.is_action_just_pressed("quick_%d" % (qi + 1)):
+			GameState.eat_quick(qi)
 	if Input.is_action_just_pressed("tame_follow"):
 		var t := _nearest_tame(15.0)
 		if t: t.toggle_follow()
@@ -611,6 +660,8 @@ func _equip_slot(i: int) -> void:
 
 
 func _eat_best() -> void:
+	if GameState.eat_quick(0):
+		return
 	if GameState.mana < GameState.max_mana() * 0.35 and GameState.count("mana_draught") > 0:
 		GameState.eat("mana_draught")
 		Events.say("Drank a Mana Draught")
@@ -644,7 +695,9 @@ func _animate_body(dt: float, ground_speed: float, was_floor: bool, fall_speed: 
 	if body == null:
 		return
 	body.riding = riding != null
-	body.set_held(GameState.equipped)
+	if body.held_id != GameState.equipped:
+		body.set_held(GameState.equipped)
+		_edge_glow()
 	var on_floor := is_on_floor() or riding != null
 	if on_floor and not was_floor and fall_speed > 4.0:
 		body.land(fall_speed / 20.0)
@@ -654,16 +707,18 @@ func _animate_body(dt: float, ground_speed: float, was_floor: bool, fall_speed: 
 func attack() -> void:
 	if _attack_cd > 0.0:
 		return
-	_attack_cd = 0.55
+	_attack_cd = 1.0 / GameState.attack_speed()
+	magic.cancel()
 	if body:
 		body.swing()
 	var tool: Dictionary = GameData.items.get(GameState.equipped, {})
-	var dmg := float(tool.get("damage", 5)) * GameState.walker_bonus("damage") * (1.0 + GameState.level * 0.02)
-	var torp := float(tool.get("torpor", 8 if GameState.equipped == "" else 0))
+	var dmg := GameState.weapon_damage()
+	var torp := float(tool.get("torpor", 8 if GameState.equipped == "" else 0)) * GameState.worth(GameState.equipped)
 	if tool.get("ranged", false):
 		var hit := _ray(80.0)
 		if hit and hit.collider is Creature:
 			_hit_creature(hit.collider, dmg, torp)
+			_struck(hit.collider, dmg)
 		FX.play("hit", hit.get("position", global_position + _forward() * 20.0), 0.5)
 		return
 	var reach := 3.2 + (2.0 * float(riding.def.get("size", 1)) if riding else 0.0)
@@ -704,18 +759,32 @@ func attack() -> void:
 			return
 	if best is Creature:
 		_hit_creature(best, dmg, torp)
+		_struck(best, dmg)
 	elif best and best.has_method("harvest"):
-		var got: Dictionary = best.harvest(dmg, GameState.equipped)
-		if not got.is_empty():
-			var parts: Array = []
-			var hud := get_tree().get_first_node_in_group("hud")
-			var fly_i := 0
-			for k in got:
-				parts.append("+%d %s" % [got[k], GameData.item_name(k)])
-				if hud and hud.has_method("fly_pickup"):
-					hud.fly_pickup(k, int(got[k]), best.global_position + Vector3.UP * 1.2, fly_i * 0.08)
-				fly_i += 1
-			Events.say("  ".join(parts))
+		GameState.wear_down(GameState.equipped, 0.003)
+		show_haul(best.harvest(dmg, GameState.equipped, GameState.worth(GameState.equipped)), best.global_position)
+
+
+## What was gathered: a line of text, and the things flying to the pack.
+func show_haul(got: Dictionary, from: Vector3) -> void:
+	if got.is_empty():
+		return
+	var parts: Array = []
+	var hud := get_tree().get_first_node_in_group("hud")
+	var fly_i := 0
+	for k in got:
+		parts.append("+%d %s" % [got[k], GameData.item_name(k)])
+		if hud and hud.has_method("fly_pickup"):
+			hud.fly_pickup(k, int(got[k]), from + Vector3.UP * 1.2, fly_i * 0.08)
+		fly_i += 1
+	Events.say("  ".join(parts))
+
+
+## After a blow with the weapon in hand: it wears, and its enchantment acts.
+func _struck(c: Creature, dmg: float) -> void:
+	GameState.wear_down(GameState.equipped, 0.004)
+	if is_instance_valid(c):
+		magic.edge(c, dmg)
 
 
 func _dig() -> void:
@@ -909,7 +978,7 @@ func wear_outfit(gid: String) -> bool:
 	body.build(Color(c[0], c[1], c[2]))
 	if gid != "":
 		body.dress(GameData._load("outfits.json").get(gid, {}))
-	body.set_held(GameState.equipped)
+	_show_gear()
 	old.queue_free()
 	FX.spell_aura(self, Color.html(str(GameData._load("outfits.json").get(gid, {}).get("glow", "#ffffff"))), 1.0)
 	return true
@@ -1004,6 +1073,10 @@ func take_damage(amount: float, _torpor: float, attacker: Node) -> void:
 	if invuln > 0.0:
 		dodged += 1
 		return    # rolled clear
+	amount *= GameState.armor_mult()
+	for g: String in GameState.gear.values():
+		GameState.wear_down(g, 0.004)
+	magic.jolted(amount)
 	if ward_t > 0.0:
 		amount *= 1.0 - ward_reduce
 	if ward_hp > 0.0:
@@ -1060,6 +1133,8 @@ func cooldowns() -> Vector2:
 
 
 func _respawn() -> void:
+	if magic.refuse_death():
+		return
 	Events.say("You fell... the Plaza waystone pulls you back.")
 	GameState.health = GameState.max_health * 0.5
 	GameState.food = maxf(GameState.food, 40.0)
