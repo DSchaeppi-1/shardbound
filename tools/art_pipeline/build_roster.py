@@ -17,9 +17,67 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
-STYLE = ("painterly fantasy game prop, hand-painted texture, {desc}, single object, "
-         "centered, whole object in frame with margin, three-quarter view, soft even studio light, "
-         "plain light grey background, no text, no hands, no character")
+# ------------------------------------------------------------------ art direction
+# Prompt order matters: FLUX's CLIP encoder only reads the first ~77 tokens and
+# schnell ignores negative prompts, so subject + craftsmanship come first and
+# plainness is described in positive words.
+#   prompt = <subject>, <craftsmanship>, made of <materials>, <STYLE_TAIL>
+STYLE_TAIL = ("painterly fantasy game prop, hand-painted texture, single object, centered, whole object in "
+              "frame with margin, three-quarter view, soft even studio light, plain light grey background, "
+              "no text, no hands, no character")
+
+# Craftsmanship ladder, one rung per tier. detail scales the mesh triangle budget,
+# tex is the baked texture size: plain items get simple meshes, masterworks the most.
+CRAFT = {
+    "primitive": {"detail": 0.5, "tex": 512, "text":
+        "crude and purely functional, the simplest possible form, made by an unskilled hand from raw "
+        "natural materials, no decoration at all, rough uneven surfaces, muted natural colours"},
+    "hunter": {"detail": 0.7, "tex": 768, "text":
+        "simple practical hunter's craft, sturdy and functional, almost no decoration, only a few "
+        "lashings and carved notches, earthy colours"},
+    "iron": {"detail": 0.9, "tex": 1024, "text":
+        "solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain "
+        "fuller, no gems, no engraving, utilitarian"},
+    "elemental": {"detail": 1.2, "tex": 1024, "text":
+        "fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, "
+        "softly glowing elemental inlays, rich colours"},
+    "aethersteel": {"detail": 1.6, "tex": 1024, "text":
+        "transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, "
+        "flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, "
+        "awe-inspiring, sacred and ceremonial"},
+}
+# Guild gear is commissioned work: prouder than common gear of the same tier.
+GUILD_CRAFT = {
+    "iron": "skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament",
+    "elemental": CRAFT["elemental"]["text"] + ", bearing the guild's emblems",
+    "aethersteel": CRAFT["aethersteel"]["text"] + ", bearing the guild's emblems",
+}
+BASE_FACES = {"weapon": 6000, "tool": 5000, "ammo": 4000, "offhand": 7000, "armor": 8000, "saddle": 8000}
+
+# The bare-minimum archetype of each thing, used for Primitive so low tiers read
+# as "a proper shaped object", not fantasy props. FORMS gives other tiers a
+# different shape where the plain one would be wrong.
+PLAIN = {
+    "dagger": "a sharpened flint flake lashed to a short stick handle with twine",
+    "sword": "a flat paddle of hardwood with flint chips set along both edges and a plain wrapped grip",
+    "axe": "a rough stone axe head tied into a split wooden handle with twine",
+    "mace": "a round river stone bound to the end of a stout stick with twine",
+    "hammer": "a heavy block of stone lashed across the end of a long thick branch",
+    "spear": "a long straight stick with a sharpened fire-hardened point",
+    "bow": "a simple bent stave of wood with a plain cord string, no arrow",
+    "crossbow": "a crude crossbow: a wooden stock with a short bent stick bow tied across it",
+    "staff": "a plain gnarled walking stick with a small dull crystal tied to the top",
+    "shield": "a few rough planks lashed together into a round shield, front face visible",
+    "pick": "a pointed stone tied crosswise to a short wooden handle",
+    "hatchet": "a chipped flint blade wedged into a short wooden handle and bound with twine",
+    "arrows": "bundle of five straight sticks with sharpened stone tips and a few feathers, tied with cord",
+    "helm": "a simple cap of woven bark and hide, displayed alone, no head inside",
+    "chest": "a plain vest of woven reeds and bark strips, displayed alone on no body",
+    "gloves": "a pair of plain wrappings of hide and twine, displayed alone, no hands inside",
+    "legs": "plain leg wraps of bark and hide tied with twine, displayed alone, no legs inside",
+    "boots": "a pair of simple hide foot wraps tied with twine, displayed alone",
+}
+FORMS = {("hunter", "sword"): "a long sword-shaped blade of sharpened bone with a hide-wrapped grip"}
 
 # ------------------------------------------------------------------ tiers
 TIERS = [
@@ -167,18 +225,43 @@ EXISTING_MAP = {           # roster slot -> existing item id
     ("hunter", "spear"): "spear",
     ("aethersteel", "sword"): "aether_blade",
 }
-EXISTING_EXTRA = {
-    "wooden_club": "heavy wooden club studded with flint shards",
-    "tranq_bolt": "compact crossbow with a padded drugged bolt loaded, purple narcotic wrap",
+EXISTING_EXTRA = {   # id -> (tier, subject)
+    "wooden_club": ("primitive", "a club: one thick length of hardwood, wider and heavier at the striking end, "
+                                 "bark stripped, a worn grip, nothing else"),
+    "tranq_bolt": ("hunter", "compact hunter's crossbow with a padded bolt loaded, its tip wrapped in purple cloth"),
 }
+
+# Owner overrides, applied last: art_overrides.json {item_id: {subject|craft|materials|prompt|detail|tex}}
+OVERRIDES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "art_overrides.json")
 
 
 def scale_cost(base, mult):
     return {k: max(1, round(v * mult)) for k, v in base.items()}
 
 
-def art(kind, desc):
-    return {"kind": kind, "prompt": STYLE.format(desc=desc)}
+def art(kind, subject, tier, materials, craft=None):
+    c = CRAFT[tier]
+    return {"kind": kind, "tier": tier, "subject": subject, "craft": craft or c["text"], "materials": materials,
+            "faces": int(BASE_FACES[kind] * c["detail"]), "tex": c["tex"]}
+
+
+def subject_for(thing_id: str, desc: str, tier: str) -> str:
+    if tier == "primitive" and thing_id in PLAIN:
+        return PLAIN[thing_id]
+    return FORMS.get((tier, thing_id), desc)
+
+
+def finish_art(a: dict, ov: dict) -> dict:
+    a.update({k: v for k, v in ov.items() if k in ("subject", "craft", "materials", "tex", "faces")})
+    if "detail" in ov:
+        a["faces"] = int(BASE_FACES[a["kind"]] * float(ov["detail"]))
+    mats = ", made of %s" % a["materials"] if a.get("materials") else ""
+    a["prompt"] = ov.get("prompt") or "%s, %s%s, %s" % (a["subject"], a["craft"], mats, STYLE_TAIL)
+    return a
+
+
+def saddle_tier(level: int) -> str:
+    return "primitive" if level < 8 else "hunter" if level < 15 else "iron" if level < 22 else "elemental"
 
 
 def build():
@@ -199,7 +282,7 @@ def build():
                  "damage": round(w["dmg"] * t["mult"]), "weight": w["weight"],
                  "level": t["level"] + (2 if w["cost"] > 1.2 else 0), "bosses": t["boss"],
                  "cost": scale_cost(t["cost"], w["cost"]),
-                 "art": art("tool" if w in TOOLS else "weapon", "%s made of %s" % (w["desc"], t["look"]))}
+                 "art": art("tool" if w in TOOLS else "weapon", subject_for(w["id"], w["desc"], t["id"]), t["id"], t["look"])}
             if "torpor" in w:
                 e["torpor"] = round(w["dmg"] * w["torpor"] * t["mult"])
             e["class"] = w["id"]
@@ -218,7 +301,7 @@ def build():
                     "name": "%s %s" % (t["name"], a["name"]), "type": "ammo", "tier": t["id"],
                     "damage_mult": round(a["dmg"] * (1 + 0.15 * ti), 2), "weight": a["weight"], "stack": 50,
                     "level": t["level"], "bosses": t["boss"], "cost": scale_cost(t["cost"], 0.3), "count": 10,
-                    "art": art("ammo", "%s with heads of %s" % (a["desc"], t["look"]))})
+                    "art": art("ammo", subject_for(a["id"], a["desc"], t["id"]), t["id"], "heads of " + t["look"])})
         for a in ARMOR:
             add("%s_%s" % (t["id"], a["id"]), {
                 "name": "%s %s" % (t["name"], a["name"]), "type": "armor", "slot": a["id"], "tier": t["id"],
@@ -226,7 +309,7 @@ def build():
                 "level": t["level"], "bosses": t["boss"], "cost": scale_cost(t["cost"], a["cost"]),
                 **({"station": t["station"]} if "station" in t else {}),
                 **({"existing": True} if "%s_%s" % (t["id"], a["id"]) in items else {}),
-                "art": art("armor", "%s made of %s" % (a["desc"], t["look"]))})
+                "art": art("armor", subject_for(a["id"], a["desc"], t["id"]), t["id"], t["look"])})
 
     for gid, g in GUILDS.items():
         t = TIERS[g["tier"] - 1]
@@ -238,7 +321,8 @@ def build():
                 "armor": round(t["armor"] * a["share"] * 1.1, 1), "weight": round(a["weight"] * 0.9, 1),
                 "level": t["level"] + 2, "bosses": t["boss"], "rep": 500, "station": "forge",
                 "cost": scale_cost(t["cost"], a["cost"] * 1.2),
-                "art": art("armor", "%s, %s guild armor of %s" % (a["desc"], guild_names[gid], g["look"]))})
+                "art": art("armor", "%s, %s guild armor" % (a["desc"], guild_names[gid]), t["id"], g["look"],
+                           GUILD_CRAFT.get(t["id"]))})
         wname, wdesc, held, dmg, wt = g["weapon"]
         add("%s_weapon" % gid, {
             "name": wname, "type": "weapon", "slot": "hand", "held": held, "tier": t["id"], "guild": gid,
@@ -247,12 +331,12 @@ def build():
             "station": "forge", "cost": scale_cost(t["cost"], 1.8),
             **({"ranged": True} if held == "bow" else {}),
             **({"torpor": round(GUILD_WEAPON[gid]["dmg"] * GUILD_WEAPON[gid]["torpor"] * t["mult"])} if "torpor" in GUILD_WEAPON[gid] else {}),
-            "art": art("weapon", "%s, made of %s" % (wdesc, g["look"]))})
+            "art": art("weapon", wdesc, t["id"], g["look"], GUILD_CRAFT.get(t["id"]))})
         oname, odesc, oheld = g["offhand"]
         off = {"name": oname, "type": "offhand", "slot": "offhand", "held": oheld, "class": GUILD_OFFHAND[gid], "tier": t["id"], "guild": gid,
                "weight": 3.0, "level": t["level"] + 3, "bosses": max(1, t["boss"]), "rep": 1000,
                "station": "forge", "cost": scale_cost(t["cost"], 1.4),
-               "art": art("offhand", "%s, made of %s" % (odesc, g["look"]))}
+               "art": art("offhand", odesc, t["id"], g["look"], GUILD_CRAFT.get(t["id"]))}
         off["block" if oheld == "shield" else "spell"] = 0.3 if oheld == "shield" else 0.15
         add("%s_offhand" % gid, off)
         out["_sets"] = out.get("_sets", {})
@@ -263,17 +347,28 @@ def build():
         out[iid]["same_as"] = other
     sets = out.pop("_sets")
     # Art-only entries for existing items not mapped above.
-    for iid, desc in EXISTING_EXTRA.items():
+    for iid, (tier, subject) in EXISTING_EXTRA.items():
         it = items[iid]
         add(iid, {"name": it["name"], "type": it["type"], "existing": True,
-                  "art": art("weapon", desc + ", painterly primitive style")})
+                  "art": art("weapon", subject, tier, "")})
+    levels = {r["out"]: int(r.get("level", 1)) for r in
+              json.load(open(os.path.join(ROOT, "data", "recipes.json")))["recipes"]}
     for iid, it in items.items():
         if it.get("type") == "saddle":
             sp = species.get(it.get("species", ""), {})
             beast = sp.get("name", it.get("species", "beast").replace("_", " "))
+            tier = saddle_tier(levels.get(iid, 10))
             add(iid, {"name": it["name"], "type": "saddle", "existing": True, "species": it.get("species"),
-                      "art": art("saddle", "riding saddle for a %s, leather, straps, buckles and a padded seat, "
-                                 "displayed alone with no animal" % beast)})
+                      "art": art("saddle", "riding saddle for a %s with straps, buckles and a padded seat, "
+                                 "displayed alone with no animal" % beast, tier,
+                                 "leather, rope and wood" if tier in ("primitive", "hunter")
+                                 else "tooled leather with iron buckles")})
+    overrides = json.load(open(OVERRIDES_FILE)) if os.path.exists(OVERRIDES_FILE) else {}
+    unknown = [k for k in overrides if k not in out and not k.startswith("_")]
+    if unknown:
+        raise SystemExit("art_overrides.json: unknown item ids %s" % unknown)
+    for iid, e in out.items():
+        finish_art(e["art"], overrides.get(iid, {}))
     return out, sets
 
 

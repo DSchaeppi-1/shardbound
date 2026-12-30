@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_000",
+ "sha": "6387ea6616d9",
  "items": [
   {
    "id": "aether_blade",
    "name": "Aether Blade",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, one-handed straight sword made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1279222563
+   "tier": "aethersteel",
+   "prompt": "one-handed straight sword, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 1279222563,
+   "sha": "fde3ad4794ad"
   },
   {
    "id": "aethersteel_axe",
    "name": "Aethersteel War Axe",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, one-handed bearded war axe made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3347750466
+   "tier": "aethersteel",
+   "prompt": "one-handed bearded war axe, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 3347750466,
+   "sha": "caf0ae806e15"
   },
   {
    "id": "aethersteel_bow",
    "name": "Aethersteel Bow",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, recurve bow, unstrung arrow not included made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 412178148
+   "tier": "aethersteel",
+   "prompt": "recurve bow, unstrung arrow not included, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 412178148,
+   "sha": "7219b2f96258"
   },
   {
    "id": "aethersteel_crossbow",
    "name": "Aethersteel Crossbow",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, heavy crossbow made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2450737208
+   "tier": "aethersteel",
+   "prompt": "heavy crossbow, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 2450737208,
+   "sha": "a7fcf18c4591"
   },
   {
    "id": "aethersteel_dagger",
    "name": "Aethersteel Dagger",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, short dagger made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1691850813
+   "tier": "aethersteel",
+   "prompt": "short dagger, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 1691850813,
+   "sha": "cbfa675eb3d3"
   },
   {
    "id": "aethersteel_hammer",
    "name": "Aethersteel Warhammer",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, heavy two-handed warhammer made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1919689459
+   "tier": "aethersteel",
+   "prompt": "heavy two-handed warhammer, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 1919689459,
+   "sha": "d678f38c2136"
   }
  ]
 }

@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_023",
+ "sha": "a29b3a043a68",
  "items": [
   {
    "id": "stormroot_chest",
    "name": "Stormroot Cuirass",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body, Stormroot Assembly guild armor of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3649772299
+   "tier": "elemental",
+   "prompt": "chest armor, displayed alone on no body, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 3649772299,
+   "sha": "cab5b7c3987f"
   },
   {
    "id": "stormroot_gloves",
    "name": "Stormroot Gauntlets",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside, Stormroot Assembly guild armor of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3342012215
+   "tier": "elemental",
+   "prompt": "pair of gauntlets, displayed alone, no hands inside, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 3342012215,
+   "sha": "9179749ea77a"
   },
   {
    "id": "stormroot_helm",
    "name": "Stormroot Helm",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside, Stormroot Assembly guild armor of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2937984827
+   "tier": "elemental",
+   "prompt": "helmet, displayed alone, no head inside, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 2937984827,
+   "sha": "c053e6eb12b4"
   },
   {
    "id": "stormroot_legs",
    "name": "Stormroot Greaves",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Stormroot Assembly guild armor of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3390477238
+   "tier": "elemental",
+   "prompt": "leg armor, displayed alone, no legs inside, Stormroot Assembly guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 3390477238,
+   "sha": "9ad968bc71fd"
   },
   {
    "id": "thornwild_pact_boots",
    "name": "Thornwild Boots",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone, Thornwild Pact guild armor of living dark wood, curling thorns, beast-tooth studs and moss, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2140168791
+   "tier": "iron",
+   "prompt": "pair of armored boots, displayed alone, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 2140168791,
+   "sha": "f27c22365048"
   },
   {
    "id": "thornwild_pact_chest",
    "name": "Thornwild Cuirass",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body, Thornwild Pact guild armor of living dark wood, curling thorns, beast-tooth studs and moss, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3704397432
+   "tier": "iron",
+   "prompt": "chest armor, displayed alone on no body, Thornwild Pact guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 3704397432,
+   "sha": "5c76fad13848"
   }
  ]
 }

@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_008",
+ "sha": "316b4a820d52",
  "items": [
   {
    "id": "primitive_sword",
    "name": "Primitive Sword",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, one-handed straight sword made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3262129501
+   "tier": "primitive",
+   "prompt": "a flat paddle of hardwood with flint chips set along both edges and a plain wrapped grip, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 3000,
+   "tex": 512,
+   "seed": 3262129501,
+   "sha": "6ef397bd337e"
   },
   {
    "id": "spear",
    "name": "Thorn Spear",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, long hunting spear made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 240647012
+   "tier": "hunter",
+   "prompt": "long hunting spear, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4200,
+   "tex": 768,
+   "seed": 240647012,
+   "sha": "022065bc6f8e"
   },
   {
    "id": "azure_concord_weapon",
    "name": "Warden Halberd",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, halberd with a crescent blade, made of polished white plate with azure enamel, silver trim and small feathered wing crests, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1121821056
+   "tier": "iron",
+   "prompt": "halberd with a crescent blade, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 5400,
+   "tex": 1024,
+   "seed": 1121821056,
+   "sha": "c7eeb69ef547"
   },
   {
    "id": "cinderhorde_weapon",
    "name": "Cinder Cleaver",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, huge jagged obsidian cleaver with glowing molten edge, made of jagged black obsidian plates with molten orange cracks and ember spikes, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1321859451
+   "tier": "elemental",
+   "prompt": "huge jagged obsidian cleaver with glowing molten edge, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 1321859451,
+   "sha": "ad15523f4d9f"
   },
   {
    "id": "gilded_accord_weapon",
    "name": "Tallyman's Rapier",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, slender rapier with an ornate gold basket hilt, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3854442341
+   "tier": "elemental",
+   "prompt": "slender rapier with an ornate gold basket hilt, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 3854442341,
+   "sha": "0021c80c6be1"
   },
   {
    "id": "quickgene_lab_weapon",
    "name": "Graft-Blade Claw",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, forearm-mounted triple claw blade with teal fluid tubes, made of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2545057279
+   "tier": "aethersteel",
+   "prompt": "forearm-mounted triple claw blade with teal fluid tubes, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, bearing the guild's emblems, made of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 2545057279,
+   "sha": "d8027b702e6f"
   }
  ]
 }

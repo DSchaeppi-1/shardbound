@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_009",
+ "sha": "37e17ff87ed5",
  "items": [
   {
    "id": "rotbloom_circle_weapon",
    "name": "Blight Scythe",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, long war scythe with a curved bone blade and fungus growths, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2850169252
+   "tier": "iron",
+   "prompt": "long war scythe with a curved bone blade and fungus growths, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 5400,
+   "tex": 1024,
+   "seed": 2850169252,
+   "sha": "72e9a3be58fc"
   },
   {
    "id": "skyforge_weapon",
    "name": "Piston Maul",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, two-handed maul with a brass piston head, made of riveted brass and copper plates with exposed gears and small steam vents, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2405307244
+   "tier": "iron",
+   "prompt": "two-handed maul with a brass piston head, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of riveted brass and copper plates with exposed gears and small steam vents, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 5400,
+   "tex": 1024,
+   "seed": 2405307244,
+   "sha": "f4cf75d33b72"
   },
   {
    "id": "stormroot_weapon",
    "name": "Thunder Javelin",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, javelin with a storm-crystal tip and vine-wrapped shaft, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2250168205
+   "tier": "elemental",
+   "prompt": "javelin with a storm-crystal tip and vine-wrapped shaft, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 2250168205,
+   "sha": "8c5148fce800"
   },
   {
    "id": "thornwild_pact_weapon",
    "name": "Thornmaw Greataxe",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, two-handed greataxe with a jagged tooth-lined head, made of living dark wood, curling thorns, beast-tooth studs and moss, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2372796401
+   "tier": "iron",
+   "prompt": "two-handed greataxe with a jagged tooth-lined head, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 5400,
+   "tex": 1024,
+   "seed": 2372796401,
+   "sha": "c52f8e4d9706"
   },
   {
    "id": "veilmind_weapon",
    "name": "Whisper Glaive",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, elegant glaive with a violet glass blade, made of smoky violet glass, draped dark silk veils and small silver eye motifs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3131920355
+   "tier": "elemental",
+   "prompt": "elegant glaive with a violet glass blade, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 3131920355,
+   "sha": "aa78d9ad593c"
   },
   {
    "id": "verdant_wardens_weapon",
    "name": "Living Longbow",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, tall longbow grown from a single bough with blossoms, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 4149472957
+   "tier": "iron",
+   "prompt": "tall longbow grown from a single bough with blossoms, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 5400,
+   "tex": 1024,
+   "seed": 4149472957,
+   "sha": "fc44a7d97e83"
   }
  ]
 }

@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_026",
+ "sha": "3f42793e6a27",
  "items": [
   {
    "id": "verdant_wardens_legs",
    "name": "Warden Greaves",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Verdant Wardens guild armor of leaf-shaped green steel plates, flowering vines and drops of golden sap, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2641503074
+   "tier": "iron",
+   "prompt": "leg armor, displayed alone, no legs inside, Verdant Wardens guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 2641503074,
+   "sha": "8491c6f3b409"
   },
   {
    "id": "aethersteel_arrows",
    "name": "Aethersteel Arrows",
    "kind": "ammo",
-   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five arrows tied with cord with heads of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1669388813
+   "tier": "aethersteel",
+   "prompt": "bundle of five arrows tied with cord, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of heads of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 6400,
+   "tex": 1024,
+   "seed": 1669388813,
+   "sha": "caf32fa36017"
   },
   {
    "id": "aethersteel_bolts",
    "name": "Aethersteel Bolts",
    "kind": "ammo",
-   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five crossbow bolts tied with cord with heads of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2357208727
+   "tier": "aethersteel",
+   "prompt": "bundle of five crossbow bolts tied with cord, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of heads of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 6400,
+   "tex": 1024,
+   "seed": 2357208727,
+   "sha": "3d1e373e576f"
   },
   {
    "id": "elemental_arrows",
    "name": "Elemental Arrows",
    "kind": "ammo",
-   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five arrows tied with cord with heads of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 4079018702
+   "tier": "elemental",
+   "prompt": "bundle of five arrows tied with cord, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of heads of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4800,
+   "tex": 1024,
+   "seed": 4079018702,
+   "sha": "d2afc5ac7d49"
   },
   {
    "id": "elemental_bolts",
    "name": "Elemental Bolts",
    "kind": "ammo",
-   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five crossbow bolts tied with cord with heads of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1849222497
+   "tier": "elemental",
+   "prompt": "bundle of five crossbow bolts tied with cord, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of heads of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4800,
+   "tex": 1024,
+   "seed": 1849222497,
+   "sha": "db8e34eca828"
   },
   {
    "id": "hunter_arrows",
    "name": "Hunter Arrows",
    "kind": "ammo",
-   "prompt": "painterly fantasy game prop, hand-painted texture, bundle of five arrows tied with cord with heads of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1757432719
+   "tier": "hunter",
+   "prompt": "bundle of five arrows tied with cord, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of heads of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 2800,
+   "tex": 768,
+   "seed": 1757432719,
+   "sha": "e17561c55923"
   }
  ]
 }
