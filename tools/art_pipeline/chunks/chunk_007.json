@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_007",
+ "sha": "a715dc3677dc",
  "items": [
   {
    "id": "primitive_dagger",
    "name": "Primitive Dagger",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, short dagger made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 930639953
+   "tier": "primitive",
+   "prompt": "a sharpened flint flake lashed to a short stick handle with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 3000,
+   "tex": 512,
+   "seed": 930639953,
+   "sha": "c873e4d3f871"
   },
   {
    "id": "primitive_hammer",
    "name": "Primitive Warhammer",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, heavy two-handed warhammer made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 807134899
+   "tier": "primitive",
+   "prompt": "a heavy block of stone lashed across the end of a long thick branch, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 3000,
+   "tex": 512,
+   "seed": 807134899,
+   "sha": "7bf318858663"
   },
   {
    "id": "primitive_mace",
    "name": "Primitive Mace",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, flanged mace made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1255701614
+   "tier": "primitive",
+   "prompt": "a round river stone bound to the end of a stout stick with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 3000,
+   "tex": 512,
+   "seed": 1255701614,
+   "sha": "03d639912b31"
   },
   {
    "id": "primitive_shield",
    "name": "Primitive Shield",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, round shield, front face visible made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3957950699
+   "tier": "primitive",
+   "prompt": "a few rough planks lashed together into a round shield, front face visible, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 3000,
+   "tex": 512,
+   "seed": 3957950699,
+   "sha": "180d70d57708"
   },
   {
    "id": "primitive_spear",
    "name": "Primitive Spear",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, long hunting spear made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2649866290
+   "tier": "primitive",
+   "prompt": "a long straight stick with a sharpened fire-hardened point, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 3000,
+   "tex": 512,
+   "seed": 2649866290,
+   "sha": "6a8480fc2828"
   },
   {
    "id": "primitive_staff",
    "name": "Primitive Rift Staff",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, spellcaster staff topped with a focus crystal made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2863098016
+   "tier": "primitive",
+   "prompt": "a plain gnarled walking stick with a small dull crystal tied to the top, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 3000,
+   "tex": 512,
+   "seed": 2863098016,
+   "sha": "3a400852cd88"
   }
  ]
 }

@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_013",
+ "sha": "67d8b1ca3e25",
  "items": [
   {
    "id": "stormroot_offhand",
    "name": "Storm Orb",
    "kind": "offhand",
-   "prompt": "painterly fantasy game prop, hand-painted texture, floating orb of storm crystal held in a cage of roots, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3160787600
+   "tier": "elemental",
+   "prompt": "floating orb of storm crystal held in a cage of roots, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of braided living vines around pale blue storm crystals crackling with small lightning arcs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 8400,
+   "tex": 1024,
+   "seed": 3160787600,
+   "sha": "bd3d7a7fd004"
   },
   {
    "id": "thornwild_pact_offhand",
    "name": "Pack Totem",
    "kind": "offhand",
-   "prompt": "painterly fantasy game prop, hand-painted texture, carved bone totem wrapped in thorny vines, made of living dark wood, curling thorns, beast-tooth studs and moss, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2269661187
+   "tier": "iron",
+   "prompt": "carved bone totem wrapped in thorny vines, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of living dark wood, curling thorns, beast-tooth studs and moss, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 6300,
+   "tex": 1024,
+   "seed": 2269661187,
+   "sha": "f50bbce28e97"
   },
   {
    "id": "veilmind_offhand",
    "name": "Seer's Eye",
    "kind": "offhand",
-   "prompt": "painterly fantasy game prop, hand-painted texture, violet glass orb with a silver eye-shaped frame, made of smoky violet glass, draped dark silk veils and small silver eye motifs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2146355785
+   "tier": "elemental",
+   "prompt": "violet glass orb with a silver eye-shaped frame, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of smoky violet glass, draped dark silk veils and small silver eye motifs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 8400,
+   "tex": 1024,
+   "seed": 2146355785,
+   "sha": "8b868f88278e"
   },
   {
    "id": "verdant_wardens_offhand",
    "name": "Seedheart Talisman",
    "kind": "offhand",
-   "prompt": "painterly fantasy game prop, hand-painted texture, large seed-shaped talisman of wood and gold leaf, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 242662297
+   "tier": "iron",
+   "prompt": "large seed-shaped talisman of wood and gold leaf, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of leaf-shaped green steel plates, flowering vines and drops of golden sap, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 6300,
+   "tex": 1024,
+   "seed": 242662297,
+   "sha": "8ca1ba08e3c5"
   },
   {
    "id": "aethersteel_boots",
    "name": "Aethersteel Boots",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 4141189480
+   "tier": "aethersteel",
+   "prompt": "pair of armored boots, displayed alone, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 12800,
+   "tex": 1024,
+   "seed": 4141189480,
+   "sha": "dab3530945f5"
   },
   {
    "id": "aethersteel_chest",
    "name": "Aethersteel Cuirass",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body made of pale luminous blue aethersteel with glowing rune channels and small floating shards, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2778013870
+   "tier": "aethersteel",
+   "prompt": "chest armor, displayed alone on no body, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 12800,
+   "tex": 1024,
+   "seed": 2778013870,
+   "sha": "759407e574d2"
   }
  ]
 }

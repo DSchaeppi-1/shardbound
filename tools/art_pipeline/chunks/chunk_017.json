@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_017",
+ "sha": "078a2a57aa0a",
  "items": [
   {
    "id": "primitive_boots",
    "name": "Primitive Boots",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2765048325
+   "tier": "primitive",
+   "prompt": "a pair of simple hide foot wraps tied with twine, displayed alone, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4000,
+   "tex": 512,
+   "seed": 2765048325,
+   "sha": "d5f0e0a4831b"
   },
   {
    "id": "primitive_chest",
    "name": "Primitive Cuirass",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1674492642
+   "tier": "primitive",
+   "prompt": "a plain vest of woven reeds and bark strips, displayed alone on no body, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4000,
+   "tex": 512,
+   "seed": 1674492642,
+   "sha": "b8794e8f1984"
   },
   {
    "id": "primitive_gloves",
    "name": "Primitive Gauntlets",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1244706697
+   "tier": "primitive",
+   "prompt": "a pair of plain wrappings of hide and twine, displayed alone, no hands inside, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4000,
+   "tex": 512,
+   "seed": 1244706697,
+   "sha": "89b7b59cfa65"
   },
   {
    "id": "primitive_helm",
    "name": "Primitive Helm",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 632028350
+   "tier": "primitive",
+   "prompt": "a simple cap of woven bark and hide, displayed alone, no head inside, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4000,
+   "tex": 512,
+   "seed": 632028350,
+   "sha": "5bed1f537e68"
   },
   {
    "id": "primitive_legs",
    "name": "Primitive Greaves",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1645828497
+   "tier": "primitive",
+   "prompt": "plain leg wraps of bark and hide tied with twine, displayed alone, no legs inside, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4000,
+   "tex": 512,
+   "seed": 1645828497,
+   "sha": "0de48346f595"
   },
   {
    "id": "azure_concord_boots",
    "name": "Concord Boots",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone, Azure Concord guild armor of polished white plate with azure enamel, silver trim and small feathered wing crests, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1899353257
+   "tier": "iron",
+   "prompt": "pair of armored boots, displayed alone, Azure Concord guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 1899353257,
+   "sha": "4c39fc8d7fb7"
   }
  ]
 }

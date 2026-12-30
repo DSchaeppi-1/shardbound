@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_011",
+ "sha": "d835ee16a7f0",
  "items": [
   {
    "id": "iron_hatchet",
    "name": "Iron Hatchet",
    "kind": "tool",
-   "prompt": "painterly fantasy game prop, hand-painted texture, wood-cutting hatchet made of forged dark iron with rivets and a worn leather grip, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 4136487710
+   "tier": "iron",
+   "prompt": "wood-cutting hatchet, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4500,
+   "tex": 1024,
+   "seed": 4136487710,
+   "sha": "15395ae0f04c"
   },
   {
    "id": "iron_pick",
    "name": "Iron Pick",
    "kind": "tool",
-   "prompt": "painterly fantasy game prop, hand-painted texture, mining pickaxe made of forged dark iron with rivets and a worn leather grip, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3757897707
+   "tier": "iron",
+   "prompt": "mining pickaxe, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4500,
+   "tex": 1024,
+   "seed": 3757897707,
+   "sha": "d1f282aa5740"
   },
   {
    "id": "stone_hatchet",
    "name": "Stone Hatchet",
    "kind": "tool",
-   "prompt": "painterly fantasy game prop, hand-painted texture, wood-cutting hatchet made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1684056267
+   "tier": "primitive",
+   "prompt": "a chipped flint blade wedged into a short wooden handle and bound with twine, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 2500,
+   "tex": 512,
+   "seed": 1684056267,
+   "sha": "6674bf921d40"
   },
   {
    "id": "stone_pick",
    "name": "Stone Pick",
    "kind": "tool",
-   "prompt": "painterly fantasy game prop, hand-painted texture, mining pickaxe made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1177851218
+   "tier": "primitive",
+   "prompt": "a pointed stone tied crosswise to a short wooden handle, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, made of rough-hewn wood, knapped flint and twine wraps, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 2500,
+   "tex": 512,
+   "seed": 1177851218,
+   "sha": "ed18d4ee3bb6"
   },
   {
    "id": "tranq_bolt",
    "name": "Tranq Crossbow",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, compact crossbow with a padded drugged bolt loaded, purple narcotic wrap, painterly primitive style, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2617134196
+   "tier": "hunter",
+   "prompt": "compact hunter's crossbow with a padded bolt loaded, its tip wrapped in purple cloth, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 4200,
+   "tex": 768,
+   "seed": 2617134196,
+   "sha": "2fc000d80080"
   },
   {
    "id": "wooden_club",
    "name": "Wooden Club",
    "kind": "weapon",
-   "prompt": "painterly fantasy game prop, hand-painted texture, heavy wooden club studded with flint shards, painterly primitive style, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1438138884
+   "tier": "primitive",
+   "prompt": "a club: one thick length of hardwood, wider and heavier at the striking end, bark stripped, a worn grip, nothing else, crude and purely functional, the simplest possible form, made by an unskilled hand from raw natural materials, no decoration at all, rough uneven surfaces, muted natural colours, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 3000,
+   "tex": 512,
+   "seed": 1438138884,
+   "sha": "3eaed7ecf8e4"
   }
  ]
 }

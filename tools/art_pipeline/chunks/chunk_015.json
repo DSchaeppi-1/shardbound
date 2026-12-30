@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_015",
+ "sha": "1882d85d3e51",
  "items": [
   {
    "id": "elemental_helm",
    "name": "Elemental Helm",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 245983229
+   "tier": "elemental",
+   "prompt": "helmet, displayed alone, no head inside, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 245983229,
+   "sha": "e6aba92618ad"
   },
   {
    "id": "elemental_legs",
    "name": "Elemental Greaves",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2993898983
+   "tier": "elemental",
+   "prompt": "leg armor, displayed alone, no legs inside, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 2993898983,
+   "sha": "47f4c6b4755f"
   },
   {
    "id": "hunter_boots",
    "name": "Hunter Boots",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 4193285226
+   "tier": "hunter",
+   "prompt": "pair of armored boots, displayed alone, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 5600,
+   "tex": 768,
+   "seed": 4193285226,
+   "sha": "e390d6fbd56a"
   },
   {
    "id": "hunter_chest",
    "name": "Hunter Cuirass",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1350359421
+   "tier": "hunter",
+   "prompt": "chest armor, displayed alone on no body, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 5600,
+   "tex": 768,
+   "seed": 1350359421,
+   "sha": "ebbaefa760d6"
   },
   {
    "id": "hunter_gloves",
    "name": "Hunter Gauntlets",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 765831995
+   "tier": "hunter",
+   "prompt": "pair of gauntlets, displayed alone, no hands inside, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 5600,
+   "tex": 768,
+   "seed": 765831995,
+   "sha": "6b5028a5df10"
   },
   {
    "id": "hunter_helm",
    "name": "Hunter Helm",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside made of carved bone, cured hide straps, chitin plates and thorn barbs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 3903662612
+   "tier": "hunter",
+   "prompt": "helmet, displayed alone, no head inside, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 5600,
+   "tex": 768,
+   "seed": 3903662612,
+   "sha": "b2d8407e58b7"
   }
  ]
 }

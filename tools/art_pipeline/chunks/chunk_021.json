@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_021",
+ "sha": "fb1e06094491",
  "items": [
   {
    "id": "quickgene_lab_legs",
    "name": "Quickgene Greaves",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Quickgene Laboratory guild armor of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 576764459
+   "tier": "aethersteel",
+   "prompt": "leg armor, displayed alone, no legs inside, Quickgene Laboratory guild armor, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, bearing the guild's emblems, made of white ceramic and teal glass plates with glowing bio-luminescent tubes and grafted chitin, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 12800,
+   "tex": 1024,
+   "seed": 576764459,
+   "sha": "c1c750adf1d2"
   },
   {
    "id": "rotbloom_circle_boots",
    "name": "Rotbloom Boots",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone, Rotbloom Circle guild armor of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2543972496
+   "tier": "iron",
+   "prompt": "pair of armored boots, displayed alone, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 2543972496,
+   "sha": "ca635320f682"
   },
   {
    "id": "rotbloom_circle_chest",
    "name": "Rotbloom Cuirass",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body, Rotbloom Circle guild armor of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1359285455
+   "tier": "iron",
+   "prompt": "chest armor, displayed alone on no body, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 1359285455,
+   "sha": "1ffb51cedba0"
   },
   {
    "id": "rotbloom_circle_gloves",
    "name": "Rotbloom Gauntlets",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside, Rotbloom Circle guild armor of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2786246163
+   "tier": "iron",
+   "prompt": "pair of gauntlets, displayed alone, no hands inside, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 2786246163,
+   "sha": "327249e75e8d"
   },
   {
    "id": "rotbloom_circle_helm",
    "name": "Rotbloom Helm",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside, Rotbloom Circle guild armor of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 4226146471
+   "tier": "iron",
+   "prompt": "helmet, displayed alone, no head inside, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 4226146471,
+   "sha": "60ec906f5d0a"
   },
   {
    "id": "rotbloom_circle_legs",
    "name": "Rotbloom Greaves",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Rotbloom Circle guild armor of dark chitin, pale bone, fungal caps and glowing green spore sacs, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1590653385
+   "tier": "iron",
+   "prompt": "leg armor, displayed alone, no legs inside, Rotbloom Circle guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of dark chitin, pale bone, fungal caps and glowing green spore sacs, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 1590653385,
+   "sha": "afad66a194e3"
   }
  ]
 }

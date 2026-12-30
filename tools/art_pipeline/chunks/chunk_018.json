@@ -1,47 +1,72 @@
 {
  "chunk": "chunk_018",
+ "sha": "a7bf1b22e2f3",
  "items": [
   {
    "id": "azure_concord_chest",
    "name": "Concord Cuirass",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body, Azure Concord guild armor of polished white plate with azure enamel, silver trim and small feathered wing crests, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2465165482
+   "tier": "iron",
+   "prompt": "chest armor, displayed alone on no body, Azure Concord guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 2465165482,
+   "sha": "88f4b1e54c1a"
   },
   {
    "id": "azure_concord_gloves",
    "name": "Concord Gauntlets",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of gauntlets, displayed alone, no hands inside, Azure Concord guild armor of polished white plate with azure enamel, silver trim and small feathered wing crests, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 257341125
+   "tier": "iron",
+   "prompt": "pair of gauntlets, displayed alone, no hands inside, Azure Concord guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 257341125,
+   "sha": "5d116530c6eb"
   },
   {
    "id": "azure_concord_helm",
    "name": "Concord Helm",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, helmet, displayed alone, no head inside, Azure Concord guild armor of polished white plate with azure enamel, silver trim and small feathered wing crests, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 317921254
+   "tier": "iron",
+   "prompt": "helmet, displayed alone, no head inside, Azure Concord guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 317921254,
+   "sha": "720158bd7f9d"
   },
   {
    "id": "azure_concord_legs",
    "name": "Concord Greaves",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, leg armor, displayed alone, no legs inside, Azure Concord guild armor of polished white plate with azure enamel, silver trim and small feathered wing crests, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2137516786
+   "tier": "iron",
+   "prompt": "leg armor, displayed alone, no legs inside, Azure Concord guild armor, skilled guild armorer's work, clean and proud, bearing the guild's emblems, restrained ornament, made of polished white plate with azure enamel, silver trim and small feathered wing crests, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 7200,
+   "tex": 1024,
+   "seed": 2137516786,
+   "sha": "84b6cbd44062"
   },
   {
    "id": "cinderhorde_boots",
    "name": "Cinder Boots",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, pair of armored boots, displayed alone, Cinderhorde guild armor of jagged black obsidian plates with molten orange cracks and ember spikes, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 1072784974
+   "tier": "elemental",
+   "prompt": "pair of armored boots, displayed alone, Cinderhorde guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 1072784974,
+   "sha": "c7ee39eecf90"
   },
   {
    "id": "cinderhorde_chest",
    "name": "Cinder Cuirass",
    "kind": "armor",
-   "prompt": "painterly fantasy game prop, hand-painted texture, chest armor, displayed alone on no body, Cinderhorde guild armor of jagged black obsidian plates with molten orange cracks and ember spikes, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
-   "seed": 2301913851
+   "tier": "elemental",
+   "prompt": "chest armor, displayed alone on no body, Cinderhorde guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "faces": 9600,
+   "tex": 1024,
+   "seed": 2301913851,
+   "sha": "a029996fe6eb"
   }
  ]
 }

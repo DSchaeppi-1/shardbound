@@ -33,11 +33,40 @@ Kaggle notebook ─ run_kaggle.py ─┬─ GPU 1: embed (T5 + CLIP prompts) →
 * Every model is centred and scaled to fit 1 unit (longest side). The import
   step fixes the orientation and scales each item type.
 
+## Art direction (set before generating)
+
+Prompts are built as **subject, craftsmanship, materials, style**. Subject and
+craftsmanship come first because FLUX's CLIP encoder reads only the first ~77
+tokens, and schnell ignores negative prompts, so "plain" has to be said in
+positive words.
+
+* **Craftsmanship ladder** (`CRAFT` in `build_roster.py`): one rung per tier,
+  from *"crude and purely functional, the simplest possible form, made by an
+  unskilled hand"* (Primitive) up to *"transcendent masterpiece, divinely
+  inspired work that only the greatest artisans could achieve"* (Aethersteel).
+  Guild gear uses a prouder rung (`GUILD_CRAFT`).
+* **Plain archetypes** (`PLAIN`): Primitive items are described as the
+  bare-minimum object. The Wooden Club is *"one thick length of hardwood, wider
+  and heavier at the striking end"*; a primitive sword is a hardwood paddle with
+  flint chips.
+* **Detail follows the ladder**: about 3k triangles and a 512 px texture at
+  Primitive, up to about 9.6k triangles and 1024 px at Aethersteel.
+* **Per-item overrides** in `art_overrides.json`: `subject`, `craft`,
+  `materials`, `detail`, `tex`, or a full `prompt`. No code changes needed.
+* **Review before spending GPU**: `prompt_review.md` lists every prompt by tier.
+* **Style probe**: `PROBE = True` in the notebook renders the club, a sword and
+  a helm at every tier (2 chunks, about 5 GPU minutes).
+
+After any change: `python3 tools/art_pipeline/build_roster.py && python3 tools/art_pipeline/make_chunks.py`,
+then commit and push. Each item carries a fingerprint of its prompt and
+settings, so the next run regenerates only the chunks whose prompts changed.
+Everything else is skipped.
+
 ## Running it
 
 Open `shardbound_art_kaggle.ipynb` on Kaggle and follow the first cell. In short:
 GPU T4 x2, internet on, an `HF_TOKEN` (write) secret, and the FLUX.1-schnell
-terms accepted on Hugging Face. Test with `LIMIT = 1`, then run everything.
+terms accepted on Hugging Face. Start with the style probe (`PROBE = True`), then run everything.
 The same notebook also runs on Colab with one GPU: the stages then run one
 after another.
 
