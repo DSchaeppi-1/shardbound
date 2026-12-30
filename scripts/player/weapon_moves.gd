@@ -389,6 +389,24 @@ func until_hit() -> float:
 	return maxf(0.0, (float(_sw["hit"]) - _u) * _dur) if swing_id != "" else 0.0
 
 
+## Seconds from the start of the next swing to its landing, at an easy pace.
+func next_hit() -> float:
+	var s := set_of(fam, mirrored) if fam != "" else {}
+	if s.is_empty() or int(s["row"]) == 0:
+		return 0.0
+	var sw: Dictionary = s["swings"][(swing_no + 1 if _since < COMBO else 0) % int(s["row"])]
+	return float(sw["time"]) * float(sw["hit"])
+
+
+## Break off: the hands go back to the hold from wherever they are.
+func stop() -> void:
+	if swing_id != "":
+		swing_id = ""
+		_hold = now.copy() if now else null
+		if _hold:
+			_hold.step = 0.0
+
+
 func legs() -> String:
 	return str(_sw.get("legs", "")) if swing_id != "" else ""
 

@@ -22,6 +22,7 @@ func run(smoke: Node) -> void:
 	_smithing()
 	_trade()
 	await _holding()
+	await _landing()
 	_engrams()
 	await _magic()
 	await _menu()
@@ -461,6 +462,99 @@ func _holding() -> void:
 	t.check(out.y > 0.5 and out.z > 0.2 and rig.grip.global_position.distance_to(rig.elbow_r.global_position) < 0.4, "the classic model holds it the same way")
 	rig.queue_free()
 	await t.frames(1)
+
+
+## Damage falls when the weapon lands, not at the press of the button.
+func _landing() -> void:
+	GameState.reset_state()
+	GameState.level = 20
+	for c: Creature in p.magic.foes(p.global_position, 80.0):
+		c.global_position += Vector3(0, 0, 220)
+	p.magic.casting = {}
+	p._pitch = 0.0
+	p.velocity = Vector3.ZERO
+	var why: Array = []
+	var strike := func(id: String) -> Array:       # [seconds foretold, seconds it took, hurt at the press?]
+		GameState.equipped = GameState.gain_gear(id, 0) if id != "" else ""
+		await t.frames(12)
+		var foe := _foe(_ahead(2.0))
+		foe.set_physics_process(false)
+		p._attack_cd = 0.0
+		var hp0 := foe.hp
+		p.attack()
+		var told := float(p.blow.get("t", 0.0))
+		var early := foe.hp < hp0
+		var n := 0
+		while foe.hp >= hp0 and n < 90:
+			await t.get_tree().physics_frame
+			n += 1
+		if n >= 90 and why.is_empty():
+			for g: String in ["creature", "harvestable"]:
+				for x: Node3D in t.get_tree().get_nodes_in_group(g):
+					if x.global_position.distance_to(p.global_position) < 5.0:
+						why.append("%s %.1f m %s" % [x.name, x.global_position.distance_to(p.global_position), x.get("state")])
+			why.append("landed %d riding %s under %s at %s look %s foe %.2f" % [p.blows_landed, p.riding != null, p.in_undercroft, p.global_position, p._forward(), foe.global_position.distance_to(p.global_position)])
+		foe.queue_free()
+		return [told, n / 60.0, early]
+	var sword: Array = await strike.call("iron_sword")
+	var hammer: Array = await strike.call("war_hammer")
+	var bow: Array = await strike.call("iron_bow")
+	var fist: Array = await strike.call("")
+	var off: Array = [sword, hammer, bow, fist].filter(func(r: Array) -> bool: return r[2] or absf(float(r[0]) - float(r[1])) > 0.035)
+	t.check(off.is_empty() and float(hammer[1]) > float(sword[1]) + 0.05 and float(sword[1]) > 0.08 and float(fist[1]) < 0.3, "blows land with the swing: sword %.2f s, hammer %.2f s, bow %.2f s, fist %.2f s after the press %s" % [sword[1], hammer[1], bow[1], fist[1], why])
+	# broken off, or too late
+	GameState.equipped = GameState.gain_gear("war_hammer", 0)
+	await t.frames(12)
+	var foe2 := _foe(_ahead(2.0))
+	foe2.set_physics_process(false)
+	var h := foe2.hp
+	p._attack_cd = 0.0
+	GameState.stamina = 100.0
+	p.attack()
+	await t.frames(4)
+	p.dodge()
+	await t.frames(50)
+	t.check(foe2.hp == h and p.blow.is_empty() and p.body.moves.swing_id == "", "a roll breaks the blow off")
+	foe2.global_position = _ahead(2.0)
+	p._attack_cd = 0.0
+	p.attack()
+	await t.frames(4)
+	foe2.global_position = _ahead(9.0)
+	await t.frames(50)
+	t.check(foe2.hp == h, "who gets out of the way in time is not hit")
+	foe2.global_position = _ahead(2.0)
+	p._attack_cd = 0.0
+	p.attack()
+	await t.frames(4)
+	GameState.equipped = ""
+	await t.frames(40)
+	t.check(foe2.hp == h, "nor by a weapon that was put away")
+	foe2.queue_free()
+	# a bandit's weapon lands when it hurts
+	var b: Creature = Creature.of("bandit_thug")
+	b.setup("bandit_thug", 5)
+	t.main.add_child(b)
+	b.global_position = _ahead(1.6)
+	b.state = Creature.State.CHASE
+	b.target = p
+	GameState.max_health = 9000.0
+	GameState.health = 9000.0
+	p.invuln = 0.0
+	var apart := 9.0
+	var swung_first := false
+	for i in 240:
+		var hp1 := GameState.health
+		swung_first = swung_first or (b._windup_end > 0 and b.human.moves.swing_id != "")
+		await t.get_tree().physics_frame
+		p.invuln = 0.0
+		if GameState.health < hp1 - 0.5:
+			var m: RefCounted = b.human.moves
+			apart = absf(float(m._sw.get("hit", 0.0)) - float(m._u)) * float(m._dur) if m.swing_id != "" else 9.0
+			break
+	t.check(swung_first and apart < 0.06, "a bandit's weapon is where it hurts when it hurts (%.3f s apart)" % apart)
+	b.queue_free()
+	GameState.reset_state()
+	await t.frames(2)
 
 
 func _engrams() -> void:

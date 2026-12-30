@@ -103,6 +103,7 @@ func start(id: String) -> bool:
 	if id == "fly" and flying:
 		land()
 		return true
+	p.drop_blow()
 	casting = {"id": id, "t": 0.0, "total": cast_time(id)}
 	if p.body:
 		p.body.cast()

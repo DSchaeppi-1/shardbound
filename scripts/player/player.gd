@@ -295,6 +295,7 @@ func _physics_process(dt: float) -> void:
 	if riding:
 		spring.spring_length = maxf(spring.spring_length, 8.0 + float(riding.def.get("size", 1)) * 2.0)
 	_attack_cd = maxf(0.0, _attack_cd - dt)
+	_tick_blow(dt)
 	_q_cd = maxf(0.0, _q_cd - dt)
 	_f_cd = maxf(0.0, _f_cd - dt)
 	_tick_guild_spells(dt)
@@ -736,6 +737,42 @@ func attack() -> void:
 	if body:
 		body.swing(_attack_cd)
 		_tell("swing", _attack_cd, body.moves.swing_no)
+	drop_blow(false)
+	if riding or body == null:             # a mount bites at once; its moves have their own wind-up
+		_land_blow()
+		return
+	blow = {"t": body.until_hit(), "with": GameState.equipped}
+
+
+# ------------------------------------------------------------------ a blow lands when the weapon does
+
+var blow := {}                     # the blow under way: {"t": seconds until it lands, "with": weapon}
+var blows_landed := 0              # tests
+
+
+## What the blow meets is decided when it lands: where you look and who is in
+## reach at that moment, not when the button was pressed.
+func _tick_blow(dt: float) -> void:
+	if blow.is_empty():
+		return
+	if str(blow["with"]) != GameState.equipped or riding:
+		drop_blow()
+		return
+	blow["t"] = float(blow["t"]) - dt
+	if float(blow["t"]) <= 0.0:
+		blow = {}
+		_land_blow()
+
+
+## A roll, a spell, another weapon or a fall breaks the blow off.
+func drop_blow(stop := true) -> void:
+	if not blow.is_empty() and stop and body:
+		body.stop_swing()
+	blow = {}
+
+
+func _land_blow() -> void:
+	blows_landed += 1
 	var tool: Dictionary = GameData.items.get(GameState.equipped, {})
 	var dmg := GameState.weapon_damage()
 	var torp := float(tool.get("torpor", 8 if GameState.equipped == "" else 0)) * GameState.worth(GameState.equipped) * GameState.mod(GameState.equipped, "torpor")
@@ -764,8 +801,8 @@ func attack() -> void:
 			var node := n as Node3D
 			if node == riding or node == self:
 				continue
-			if riding and node is Creature and node.tamed:
-				continue   # a mount doesn't maul the rest of the pack
+			if node is Creature and (node.tamed or node.state == Creature.State.DEAD):
+				continue   # a tame in the way doesn't take the blow meant for the foe behind it
 			var to := node.global_position - origin
 			to.y = 0
 			var d := to.length() - (float(node.def.get("size", 1.0)) * 0.6 if node is Creature else 0.4)
@@ -951,6 +988,7 @@ func dodge() -> bool:
 	var dir := (Basis(Vector3.UP, _yaw) * Vector3(input.x, 0, input.y)).normalized()
 	if dir == Vector3.ZERO:
 		dir = Vector3(sin(model.rotation.y), 0, cos(model.rotation.y))
+	drop_blow()
 	_dodge_dir = dir
 	model.rotation.y = atan2(dir.x, dir.z)
 	_dodge_t = 0.42
@@ -1181,6 +1219,7 @@ func cooldowns() -> Vector2:
 func _respawn() -> void:
 	if magic.refuse_death():
 		return
+	drop_blow()
 	Events.say("You fell... the Plaza waystone pulls you back.")
 	GameState.health = GameState.max_health * 0.5
 	GameState.food = maxf(GameState.food, 40.0)
