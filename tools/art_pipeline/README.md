@@ -110,7 +110,7 @@ for the item named there (`data/equipment.json`).
 | diffusers, transformers, accelerate | Apache-2.0 |
 | bitsandbytes | MIT |
 | rembg | MIT; its U2-Net model is Apache-2.0 |
-| torchmcubes | MIT |
+| scikit-image (marching cubes, replaces torchmcubes) | BSD-3 |
 | xatlas-python, trimesh, fast-simplification | MIT |
 
 TripoSR's optional moderngl texture baker is not used.
