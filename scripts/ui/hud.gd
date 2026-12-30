@@ -575,7 +575,7 @@ func _process(dt: float) -> void:
 	if hurt_rect:
 		hurt_strength = move_toward(hurt_strength, 0.0, dt * 1.8)
 		(hurt_rect.material as ShaderMaterial).set_shader_parameter("strength", hurt_strength)
-	level_label.text = "%s  -  Level %d" % [GameState.walker().get("name", "?"), GameState.level]
+	level_label.text = "%s  -  Level %d" % [GameState.display_name(), GameState.level]
 	bars["health"].max_value = GameState.max_health
 	bars["health"].value = GameState.health
 	_update_trail(dt)
@@ -1597,7 +1597,7 @@ func title_page_main() -> void:
 	var last := GameState.latest_slot()
 	if last != "":
 		var info := GameState.save_info(last)
-		var wname := str(GameData.riftwalkers.get(info["riftwalker"], {}).get("name", info["riftwalker"]))
+		var wname: String = info["name"] if str(info.get("name", "")) != "" else str(GameData.riftwalkers.get(info["riftwalker"], {}).get("name", info["riftwalker"]))
 		_title_button("Continue  -  %s, level %d" % [wname, int(info["level"])],
 			func(): _begin(str(info["riftwalker"]), true, last if last != "autosave" else GameState.SLOTS[0], last))
 	_title_button("New game", title_page_new)
@@ -1626,12 +1626,12 @@ func title_page_new() -> void:
 		var ss: String = s
 		b.pressed.connect(func(): new_slot = ss)
 		row.add_child(b)
-	title_box.add_child(_label("\nChoose your Riftwalker", 18, Color(0.8, 0.9, 1)))
+	title_box.add_child(_label("\nChoose your calling, then create your walker", 18, Color(0.8, 0.9, 1)))
 	for id in GameData.riftwalkers:
 		var w: Dictionary = GameData.riftwalkers[id]
 		var wid: String = id
 		_title_button("%s  (%s)  -  Q: %s, F: %s" % [w["name"], w["element"], w["q"]["name"], w["f"]["name"]],
-			func(): _begin(wid, false, new_slot), 16)
+			func(): open_creator(wid), 16)
 	_title_button("Back", title_page_main, 18)
 	_focus_first(title_box)
 
@@ -1646,13 +1646,43 @@ func title_page_load() -> void:
 		if info.is_empty():
 			label += "empty"
 		else:
-			var wname := str(GameData.riftwalkers.get(info["riftwalker"], {}).get("name", info["riftwalker"]))
+			var wname: String = info["name"] if str(info.get("name", "")) != "" else str(GameData.riftwalkers.get(info["riftwalker"], {}).get("name", info["riftwalker"]))
 			var when := Time.get_datetime_string_from_unix_time(int(info["saved_at"]), true) if int(info["saved_at"]) > 0 else "?"
 			label += "%s, level %d, %d guardians  (%s)" % [wname, int(info["level"]), int(info["bosses"]), when]
 		var ss: String = s
 		var b := _title_button(label, func(): _begin(str(info.get("riftwalker", "")), true, ss if ss != "autosave" else GameState.SLOTS[0], ss), 16)
 		b.disabled = info.is_empty()
+		if not info.is_empty() and not (info.get("look", {}) as Dictionary).is_empty():
+			_slot_face(b, info["look"])
 	_title_button("Back", title_page_main, 18)
+
+
+## M26: the walker creator over the title (scripts/ui/walker_creator.gd);
+## Start begins a new run in `new_slot` with the created look and name.
+var creator: Control = null
+
+
+func open_creator(wid: String) -> void:
+	if creator:
+		creator.queue_free()
+	creator = preload("res://scripts/ui/walker_creator.gd").new()
+	creator.name = "WalkerCreator"
+	creator.walker_name = str(GameData.riftwalkers.get(wid, {}).get("name", "Riftwalker")).split(" ")[0]
+	if title_screen:
+		title_screen.visible = false
+	add_child(creator)
+	creator.done.connect(func(lk: Dictionary, nm: String):
+		GameState.walker_look = lk
+		GameState.walker_name = nm
+		creator.queue_free()
+		creator = null
+		_begin(wid, false, new_slot))
+	creator.cancelled.connect(func():
+		creator.queue_free()
+		creator = null
+		if title_screen:
+			title_screen.visible = true
+			_focus_first(title_box))
 
 
 ## Start a run. `slot` is where it saves; `from` is the file it loads (autosave
@@ -1663,6 +1693,15 @@ func _begin(id: String, cont: bool, slot: String = "slot1", from: String = "") -
 	close_title()
 	_set_mouse(true)
 	start_game.emit(id, cont, slot)
+
+
+## A save slot's button shows that walker's face (M26 portraits).
+func _slot_face(b: Button, lk: Dictionary) -> void:
+	b.custom_minimum_size.y = 64
+	b.expand_icon = false
+	var tex: Texture2D = await preload("res://scripts/ui/walker_portrait.gd").render(b, lk, 56, "head")
+	if is_instance_valid(b):
+		b.icon = tex
 
 
 ## Remove the title screen and bring the gameplay HUD back.

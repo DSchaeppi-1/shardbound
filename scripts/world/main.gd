@@ -251,7 +251,9 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	Sound.set_ambience("plaza")
 	Sound.set_music("plaza")
 	coop.local_player = player
-	coop.display_name = GameState.walker().get("name", "Riftwalker")
+	coop.display_name = GameState.display_name()
+	if hud.layout:
+		hud.layout.refresh_portrait()
 	var args := OS.get_cmdline_user_args()
 	if "--host" in args:
 		var i := args.find("--host")
@@ -266,7 +268,7 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 		GameState.max_health = (100.0 + GameState.level * 10.0) * GameState.walker_bonus("health")
 		GameState.health = GameState.max_health
 		GameState.add_item("berries", 10, true)
-		Events.say("Welcome, %s. Speak to a guild quest giver (yellow !) to begin." % GameState.walker()["name"])
+		Events.say("Welcome, %s. Speak to a guild quest giver (yellow !) to begin." % GameState.display_name())
 
 
 func _restore_world(save: Dictionary) -> void:

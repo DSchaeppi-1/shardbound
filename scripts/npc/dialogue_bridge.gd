@@ -25,7 +25,7 @@ static func manager(tree: SceneTree) -> Node:
 
 
 static func greeting_state(npc_name: String, guild: Dictionary) -> Dictionary:
-	return {"npc": npc_name, "guild": guild.get("name", "guild"), "player": GameState.walker().get("name", "Riftwalker"),
+	return {"npc": npc_name, "guild": guild.get("name", "guild"), "player": GameState.display_name(),
 		"rep": int(GameState.reputation.get(guild.get("id", ""), 0))}
 
 

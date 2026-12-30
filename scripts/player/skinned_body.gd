@@ -109,8 +109,21 @@ func _skin(mi: MeshInstance3D, cloak_color: Color) -> void:
 		mi.set_surface_override_material(s, m)
 	_mats["body"] = m
 	mesh_node = mi
+	if look.has("eyes") or int(look.get("tattoo", 0)) > 0:
+		m.set_shader_parameter("face_tex", WalkerLook.face_layer(look))
+		m.set_shader_parameter("face_rect", Vector4(WalkerLook.FACE_RECT.position.x, WalkerLook.FACE_RECT.position.y, WalkerLook.FACE_RECT.size.x, WalkerLook.FACE_RECT.size.y))
+		m.set_shader_parameter("face_on", 1.0)
 	if skel:
-		mi.mesh = Wardrobe.shaped(mi.mesh, mi.skin, float(look.get("w", 1.0)))
+		if look.has("body"):
+			mi.mesh = WalkerLook.shaped_body(mi.mesh, mi.skin, WalkerLook.pick("bodies", int(look["body"]) - 1))
+		else:
+			mi.mesh = Wardrobe.shaped(mi.mesh, mi.skin, float(look.get("w", 1.0)))
+		if look.has("head"):
+			var hs := WalkerLook.HeadShape.new()
+			var sc: Array = WalkerLook.pick("heads", int(look["head"]) - 1).get("scale", [1, 1, 1])
+			hs.scale_v = Vector3(float(sc[0]), float(sc[1]), float(sc[2]))
+			hs.name = "HeadShape"
+			skel.add_child(hs)
 		_groom(m)
 
 
@@ -140,6 +153,7 @@ var beard_node: Node3D = null
 # ------------------------------------------------------------------ gear (wardrobe.gd)
 
 const Wardrobe := preload("res://scripts/player/wardrobe.gd")
+const WalkerLook := preload("res://scripts/player/walker_look.gd")
 var mesh_node: MeshInstance3D
 var bare := false                    # painted clothes off: linen underwear and whatever is worn
 

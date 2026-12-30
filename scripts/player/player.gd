@@ -30,6 +30,9 @@ func _new_body() -> Node3D:
 	if str(Settings.get_value("character_model")) != "classic" and SKINNED_BODY.available():
 		var sb = SKINNED_BODY.new()
 		sb.walker_id = GameState.riftwalker_id
+		if not GameState.walker_look.is_empty():
+			sb.look = GameState.walker_look.duplicate()
+			sb.scale = Vector3.ONE * preload("res://scripts/player/walker_look.gd").height(sb.look)
 		return sb
 	return RIFTWALKER_BODY.new()
 var builder: Node

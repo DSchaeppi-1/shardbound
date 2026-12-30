@@ -1,0 +1,331 @@
+{
+  "_doc": "Walker creation (scripts/ui/walker_creator.gd, applied by scripts/player/walker_look.gd). A look = {model, head 1-8, eyes 1-4, eye_col, h (height scale), body 1-10, cut (hair style), beard, hair, skin, tattoo 0-10, ink, food}. heads: bone scale of the head [x, y, z]. eyes: drawn into the face layer (w, h = size in px of the 256 px face layer, tilt = outer-corner lift, lid = upper-lid weight). bodies: mesh pushes (w = overall girth, shoulders, hips, arms, legs, belly) and a height nudge. tattoos: patterns drawn on the face layer in the ink colour.",
+  "sexes": [
+    {
+      "id": "masc",
+      "name": "Masculine",
+      "model": "character-medium"
+    },
+    {
+      "id": "fem",
+      "name": "Feminine",
+      "model": "character-feminine"
+    }
+  ],
+  "heads": [
+    {
+      "name": "Classic",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "name": "Broad",
+      "scale": [
+        1.1,
+        0.97,
+        1.04
+      ]
+    },
+    {
+      "name": "Long",
+      "scale": [
+        0.94,
+        1.1,
+        0.97
+      ]
+    },
+    {
+      "name": "Round",
+      "scale": [
+        1.07,
+        1.03,
+        1.08
+      ]
+    },
+    {
+      "name": "Narrow",
+      "scale": [
+        0.89,
+        1.03,
+        0.95
+      ]
+    },
+    {
+      "name": "Heavy-browed",
+      "scale": [
+        1.04,
+        0.95,
+        1.12
+      ]
+    },
+    {
+      "name": "Small",
+      "scale": [
+        0.92,
+        0.92,
+        0.92
+      ]
+    },
+    {
+      "name": "Large",
+      "scale": [
+        1.1,
+        1.1,
+        1.08
+      ]
+    }
+  ],
+  "eyes": [
+    {
+      "name": "Round",
+      "w": 17,
+      "h": 17,
+      "tilt": 0.0,
+      "lid": 0.25
+    },
+    {
+      "name": "Almond",
+      "w": 22,
+      "h": 13,
+      "tilt": 2.5,
+      "lid": 0.45
+    },
+    {
+      "name": "Narrow",
+      "w": 23,
+      "h": 9,
+      "tilt": 3.5,
+      "lid": 0.7
+    },
+    {
+      "name": "Wide",
+      "w": 21,
+      "h": 19,
+      "tilt": -1.0,
+      "lid": 0.15
+    }
+  ],
+  "bodies": [
+    {
+      "name": "Slender",
+      "w": 0.84,
+      "shoulders": -0.04,
+      "hips": -0.02,
+      "arms": -0.03,
+      "legs": -0.02,
+      "belly": 0.0,
+      "h": 1.02
+    },
+    {
+      "name": "Lean",
+      "w": 0.92,
+      "shoulders": 0.0,
+      "hips": -0.01,
+      "arms": -0.01,
+      "legs": 0.0,
+      "belly": 0.0,
+      "h": 1.0
+    },
+    {
+      "name": "Average",
+      "w": 1.0,
+      "shoulders": 0.0,
+      "hips": 0.0,
+      "arms": 0.0,
+      "legs": 0.0,
+      "belly": 0.0,
+      "h": 1.0
+    },
+    {
+      "name": "Athletic",
+      "w": 0.98,
+      "shoulders": 0.05,
+      "hips": -0.01,
+      "arms": 0.02,
+      "legs": 0.02,
+      "belly": 0.0,
+      "h": 1.0
+    },
+    {
+      "name": "Muscular",
+      "w": 1.04,
+      "shoulders": 0.09,
+      "hips": 0.0,
+      "arms": 0.05,
+      "legs": 0.03,
+      "belly": 0.0,
+      "h": 1.01
+    },
+    {
+      "name": "Broad",
+      "w": 1.08,
+      "shoulders": 0.12,
+      "hips": 0.03,
+      "arms": 0.04,
+      "legs": 0.03,
+      "belly": 0.0,
+      "h": 1.0
+    },
+    {
+      "name": "Stocky",
+      "w": 1.12,
+      "shoulders": 0.05,
+      "hips": 0.04,
+      "arms": 0.03,
+      "legs": 0.04,
+      "belly": 0.02,
+      "h": 0.94
+    },
+    {
+      "name": "Heavy",
+      "w": 1.22,
+      "shoulders": 0.03,
+      "hips": 0.05,
+      "arms": 0.03,
+      "legs": 0.04,
+      "belly": 0.06,
+      "h": 0.98
+    },
+    {
+      "name": "Curvy",
+      "w": 1.04,
+      "shoulders": -0.02,
+      "hips": 0.09,
+      "arms": 0.0,
+      "legs": 0.04,
+      "belly": 0.0,
+      "h": 0.99
+    },
+    {
+      "name": "Towering",
+      "w": 0.96,
+      "shoulders": 0.04,
+      "hips": 0.0,
+      "arms": 0.0,
+      "legs": 0.0,
+      "belly": 0.0,
+      "h": 1.1
+    }
+  ],
+  "hair": [
+    "crop",
+    "short",
+    "quiff",
+    "curls",
+    "bob",
+    "long",
+    "ponytail",
+    "braids",
+    "mohawk",
+    "bald"
+  ],
+  "hair_names": {
+    "crop": "Cropped",
+    "short": "Short",
+    "quiff": "Quiff",
+    "curls": "Curls",
+    "bob": "Bob",
+    "long": "Long",
+    "ponytail": "Ponytail",
+    "braids": "Braids",
+    "mohawk": "Ridge",
+    "bald": "Shaved"
+  },
+  "beards": [
+    "",
+    "stubble",
+    "moustache",
+    "goatee",
+    "beard",
+    "chops",
+    "long",
+    "braided"
+  ],
+  "tattoos": [
+    "None",
+    "Cheek lines",
+    "Brow rune",
+    "Tear marks",
+    "Jaw tribal",
+    "Forehead sun",
+    "Eye slash",
+    "Chin dots",
+    "Temple vines",
+    "Warpaint",
+    "Guild sigil"
+  ],
+  "skins": [
+    "#fbe0cc",
+    "#f2c4a4",
+    "#e9b48e",
+    "#e3a982",
+    "#d39468",
+    "#c08055",
+    "#a86a45",
+    "#8d5a3b",
+    "#6f4530",
+    "#573525",
+    "#c9a3a0",
+    "#9fb5a5"
+  ],
+  "hairs": [
+    "#16110f",
+    "#2c2c3a",
+    "#3b2416",
+    "#4a2218",
+    "#6b3a1f",
+    "#8a5a2e",
+    "#b07a3e",
+    "#d4a55c",
+    "#e8d08a",
+    "#c9c3b8",
+    "#f2efe8",
+    "#8e2a1e",
+    "#b3392a",
+    "#3a5a8c",
+    "#4f7a4a",
+    "#6b3f7a"
+  ],
+  "eye_cols": [
+    "#4a3020",
+    "#6b4424",
+    "#8a6a2a",
+    "#3f6a3a",
+    "#3a6b8a",
+    "#2f4a8c",
+    "#6a7a86",
+    "#9a8a3a",
+    "#b04a2a",
+    "#7a3a8a",
+    "#c8a040",
+    "#3aa0a0"
+  ],
+  "inks": [
+    "#1c2a3a",
+    "#2a1414",
+    "#7a1a14",
+    "#1f4a40",
+    "#d8c890"
+  ],
+  "foods": [
+    "cooked_meat",
+    "prime_meat",
+    "berries",
+    "mushroom",
+    "nectar",
+    "kibble"
+  ],
+  "height": [
+    0.88,
+    1.12
+  ],
+  "favourite": {
+    "food_mult": 1.5,
+    "buff": "stamina_regen",
+    "buff_mult": 1.25,
+    "buff_time": 300
+  }
+}

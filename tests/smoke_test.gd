@@ -2858,6 +2858,7 @@ func run(m: Node) -> void:
 	await _m23(p)
 	await _m24_bandits(p)
 	await _m24_travel(p)
+	await _m26_creator(p)
 	await _finish()
 
 
@@ -3963,3 +3964,128 @@ func _m24_travel(p: Node3D) -> void:
 	GameState.tames.erase(tame)
 	tame.queue_free()
 	await frames(2)
+
+
+# ---------------------------------------------------------------- M26 walker creation
+
+const Wardrobe_ := preload("res://scripts/player/wardrobe.gd")
+const WLook_ := preload("res://scripts/player/walker_look.gd")
+const WPortrait_ := preload("res://scripts/ui/walker_portrait.gd")
+const WCreator_ := preload("res://scripts/ui/walker_creator.gd")
+
+
+func _m26_creator(p: Node3D) -> void:
+	var c := WLook_.cfg()
+	check(c["sexes"].size() == 2 and c["heads"].size() == 8 and c["eyes"].size() == 4 and c["bodies"].size() == 10
+		and c["hair"].size() == 10 and c["tattoos"].size() == 11 and c["skins"].size() >= 8 and c["eye_cols"].size() >= 8 and c["foods"].size() >= 4,
+		"walker creator offers 2 builds, 8 heads, 4 eye shapes, 10 bodies, 10 hair styles, 10 tattoos, skin / eye colours and foods")
+	var bad_food: Array = c["foods"].filter(func(f): return GameData.items.get(f, {}).get("type", "") != "food")
+	var bad_cut: Array = c["hair"].filter(func(h): return not Wardrobe_.HAIR.has(h))
+	check(bad_food.is_empty() and bad_cut.is_empty(), "every favourite food is a food item and every hair style is a real cut %s %s" % [bad_food, bad_cut])
+	var a := WLook_.random(77)
+	check(JSON.stringify(a) == JSON.stringify(WLook_.random(77)) and a.has("head") and a.has("eyes") and a.has("body") and a.has("food"), "random walker looks are deterministic per seed")
+	# Face layer: a painted eye where the sheet's eye was; tattoos add ink.
+	var lk := a.duplicate()
+	lk["tattoo"] = 0
+	var plain := WLook_.face_layer(lk).get_image()
+	var ep := WLook_._lp(WLook_.EYES[0])
+	var eye_px := plain.get_pixel(int(ep.x), int(ep.y))
+	lk["tattoo"] = 9
+	var inked := WLook_.face_layer(lk).get_image()
+	var diff := 0
+	for y in range(0, 256, 4):
+		for x in range(0, 256, 4):
+			if not plain.get_pixel(x, y).is_equal_approx(inked.get_pixel(x, y)):
+				diff += 1
+	check(eye_px.a > 0.9 and diff > 20, "the face layer draws the chosen eyes (alpha %.2f) and the tattoo adds ink (%d px)" % [eye_px.a, diff])
+	var e1 := WLook_.face_layer(WLook_.random(5).merged({"eyes": 1, "tattoo": 0}, true)).get_image()
+	var e3 := WLook_.face_layer(WLook_.random(5).merged({"eyes": 3, "tattoo": 0}, true)).get_image()
+	var ed := 0
+	for y in range(int(ep.y) - 20, int(ep.y) + 20):
+		for x in range(int(ep.x) - 20, int(ep.x) + 20):
+			if not e1.get_pixel(x, y).is_equal_approx(e3.get_pixel(x, y)):
+				ed += 1
+	check(ed > 60, "eye shapes differ on the face (%d px)" % ed)
+	# The body: shapes, head bone, face layer on, height.
+	var host := Node3D.new()
+	add_child(host)
+	var thin := WPortrait_.make_body(a.merged({"body": 1, "h": 0.9}, true))
+	var big := WPortrait_.make_body(a.merged({"body": 8, "head": 8, "h": 1.1}, true))
+	host.add_child(thin)
+	host.add_child(big)
+	thin.build(WPortrait_.CLOTH)
+	big.build(WPortrait_.CLOTH)
+	var wt := _waist(thin.mesh_node.mesh)
+	var wb := _waist(big.mesh_node.mesh)
+	var hs = big.skel.get_node_or_null("HeadShape")
+	var fon: float = big._mats["body"].get_shader_parameter("face_on")
+	check(wb > wt * 1.05 and hs != null and fon > 0.5 and big.scale.y > thin.scale.y * 1.15,
+		"body shapes change the mesh (%.2f vs %.2f wide), the head shape scales the head bone, the face layer is on, height scales the walker" % [wb, wt])
+	host.queue_free()
+	# The player wears the created look.
+	GameState.walker_look = a.merged({"body": 6, "h": 1.05}, true)
+	GameState.walker_name = "Test Walker"
+	var nb: Node3D = p._new_body()
+	check(nb.get("look") is Dictionary and int(nb.look.get("body", 0)) == 6 and absf(nb.scale.y - WLook_.height(GameState.walker_look)) < 0.001, "the player's body is built from the created look")
+	nb.free()
+	check(GameState.display_name() == "Test Walker", "the HUD and dialogue use the created walker's name")
+	# Saved and loaded.
+	check(GameState.save_game("smoke_walker"), "save with a created walker")
+	var info := GameState.save_info("smoke_walker")
+	var keep := GameState.walker_look.duplicate()
+	GameState.walker_look = {}
+	GameState.walker_name = ""
+	GameState.load_game("smoke_walker")
+	check(int(GameState.walker_look.get("body", 0)) == 6 and GameState.walker_name == "Test Walker" and (info.get("look", {}) as Dictionary).has("eyes") and info["name"] == "Test Walker",
+		"the created look and name survive save / load and show on the save slot")
+	GameState.delete_save("smoke_walker")
+	# Favourite food: extra filling and a stamina buff.
+	var fav := str(keep.get("food", "berries"))
+	GameState.walker_look = keep
+	GameState.food = 10.0
+	GameState.buffs.erase("stamina_regen")
+	GameState.add_item(fav, 1, true)
+	GameState.eat(fav)
+	var gain := GameState.food - 10.0
+	var base := float(GameData.items[fav].get("food", 0))
+	check(absf(gain - minf(90.0, base * float(c["favourite"]["food_mult"]))) < 0.01 and GameState.buffs.has("stamina_regen"), "eating your favourite food fills %.0f (not %.0f) and energises you" % [gain, base])
+	GameState.buffs.erase("stamina_regen")
+	# The creator screen: every page builds, choices change the look, Start hands it over.
+	var hud_c := get_tree().get_first_node_in_group("hud")
+	var wc = WCreator_.new()
+	wc.look = WLook_.random(3)
+	hud_c.add_child(wc)
+	var pages_ok := true
+	for pg in WCreator_.PAGES:
+		wc.show_page(pg[0])
+		if wc._right.get_child_count() < 2:
+			pages_ok = false
+	check(pages_ok, "every creator page has its choices")
+	wc._apply({"head": 5, "eyes": 2, "body": 9, "cut": "braids", "tattoo": 7, "eye_col": "#3aa0a0"})
+	var got := {}
+	wc.done.connect(func(l: Dictionary, n: String): got.merge({"look": l, "name": n}, true))
+	wc.walker_name = "Ysolde"
+	wc.finish()
+	var gl: Dictionary = got.get("look", {})
+	check(int(gl.get("head", 0)) == 5 and int(gl.get("eyes", 0)) == 2 and int(gl.get("body", 0)) == 9 and gl.get("cut") == "braids" and int(gl.get("tattoo", -1)) == 7 and got.get("name") == "Ysolde" and gl.has("food"),
+		"the creator's choices and name come back on Start")
+	wc.queue_free()
+	var t0 := Time.get_ticks_msec()
+	var tex: Texture2D = await WPortrait_.render(self, gl, 64, "head")
+	check(tex != null, "a portrait renders for menus (%d ms)" % (Time.get_ticks_msec() - t0))
+	GameState.walker_look = {}
+	GameState.walker_name = ""
+
+
+## Width of a mesh around the belly (bind pose, 45-60 % of its height).
+func _waist(m: Mesh) -> float:
+	var pos: PackedVector3Array = m.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var box := m.get_aabb()
+	var lo := INF
+	var hi := -INF
+	for v in pos:
+		var up := (v.y - box.position.y) / box.size.y
+		if up > 0.45 and up < 0.6:
+			lo = minf(lo, v.x)
+			hi = maxf(hi, v.x)
+	return hi - lo
