@@ -942,10 +942,10 @@ func run(m: Node) -> void:
 	var b0: int = mmap.builds
 	var mp0 := p.global_position
 	p.global_position += Vector3(60, 0, 0)
-	for i in 120:
+	for i in 480:                    # a worker thread: slow containers need longer (breaks as soon as it lands)
 		await frames(1)
-		if mmap.builds > b0:
-			break
+		if mmap.builds > b0 and absf(mmap.center.x - p.global_position.x) < 5.0:
+			break                        # (a rebuild started before the move may land first: wait for ours)
 	check(mmap.builds > b0 and absf(mmap.center.x - p.global_position.x) < 5.0, "minimap rebuilds in the background when you move")
 	p.global_position = mp0
 	main.hud.toggle_panel("inventory")
@@ -2886,6 +2886,7 @@ func run(m: Node) -> void:
 	await _m24_travel(p)
 	await _m26_creator(p)
 	await _m23_orders(p)
+	await _m27_vfx(p)
 	_m15_bridges()
 	await _finish()
 
@@ -4221,3 +4222,52 @@ func hud_quest_goal_ok() -> bool:
 	var Hud := preload("res://scripts/ui/hud.gd")
 	return Hud.quest_goal(GameState.quest_def("bridge_blank_page")).contains("The Whisper") \
 		and Hud.quest_goal(GameState.quest_def("bridge_ten_thousand")).contains("5 different townsfolk")
+
+
+## M27 spell VFX: shared shader materials, effects that build and clean up,
+## the light cap, and animated enchantments on the weapon and the body.
+func _m27_vfx(p: Node3D) -> void:
+	var VF := preload("res://scripts/fx/vfx.gd")
+	var at: Vector3 = p.global_position + Vector3(0, 1, -6)
+	var n0: int = VF.spawned
+	var kids0 := get_tree().current_scene.get_child_count()
+	VF.burst(at, Color(1, 0.5, 0.1), 3.0)
+	VF.ring(at, Color(0.4, 0.7, 1), 5.0)
+	VF.column(at, Color(0.6, 0.8, 1), 20.0)
+	VF.shell(p, Color(0.5, 1, 0.6), 1.1, 0.6)
+	VF.glyph(at, Vector3(0, 0, -1), Color(0.7, 0.5, 1))
+	var mats := {}
+	for c in get_tree().current_scene.get_children():
+		if c is MeshInstance3D and (c as MeshInstance3D).material_override is ShaderMaterial and ((c as MeshInstance3D).material_override as ShaderMaterial).shader == VF.SHADER:
+			mats[(c as MeshInstance3D).material_override] = true
+	check(VF.spawned - n0 >= 15 and mats.size() <= VF.MODE.size(), "spell VFX build from shared materials (%d parts, %d materials)" % [VF.spawned - n0, mats.size()])
+	var lit0: int = VF.lights_live
+	for i in 20:
+		VF.pulse_light(at, Color.WHITE, 2.0, 5.0, 0.3)
+	check(VF.lights_live <= VF.MAX_LIGHTS, "spell lights are capped at %d (%d lit)" % [VF.MAX_LIGHTS, VF.lights_live])
+	var t0 := Time.get_ticks_msec()
+	while Time.get_ticks_msec() - t0 < 2600:
+		await get_tree().process_frame
+	check(get_tree().current_scene.get_child_count() <= kids0 + 2 and VF.lights_live <= lit0, "spell effects clean up after themselves (%d left over)" % (get_tree().current_scene.get_child_count() - kids0))
+	# Enchantments: an animated overlay and motes on the blade; Ironbark on the skin.
+	GameState.add_item("iron_sword", 1, true)
+	var was_eq: String = GameState.equipped
+	GameState.equipped = "iron_sword"
+	GameState.enchants = {"weapon": {"id": "burning_edge", "t": 60.0}, "armor": {"id": "ironbark", "t": 60.0}}
+	p._show_gear()
+	var blade_ok := false
+	for m in p.body.grip.find_children("*", "MeshInstance3D", true, false):
+		var ov = (m as MeshInstance3D).material_overlay
+		if ov is ShaderMaterial and int(ov.get_shader_parameter("style")) == 0:
+			blade_ok = true
+	var motes: Array = p.body.grip.find_children("EnchantMotes*", "", true, false)
+	var mn = p.body.get("mesh_node")
+	var skin_ok: bool = mn == null or ((mn as MeshInstance3D).material_overlay is ShaderMaterial and int(mn.material_overlay.get_shader_parameter("style")) == 4)
+	check(blade_ok and motes.size() == 1 and skin_ok, "enchantments animate: Burning Edge licks flames up the blade (with embers), Ironbark crawls over the skin")
+	GameState.enchants = {}
+	p._show_gear()
+	var cleared: bool = p.body.grip.find_children("EnchantMotes*", "", true, false).is_empty()
+	check(cleared and (mn == null or mn.material_overlay == null), "the shine goes when the enchantment ends")
+	GameState.equipped = was_eq
+	GameState.remove_item("iron_sword", 1)
+	p._show_gear()

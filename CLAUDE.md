@@ -7,6 +7,7 @@ commit before a session ends (or tokens run out).
 - Engine: Godot **4.7.2** (pinned). Physics = built-in Jolt. Navmesh = built-in Recast.
 - Run tests headless: `godot --headless --path . -- --smoke` → must end `0 failed`.
 - Screenshots: `xvfb-run -a godot --path . --rendering-driver opengl3 -- --shots docs/screenshots`
+  - "Illegal instruction" from llvmpipe on cloud containers: prefix `GALLIUM_OVERRIDE_CPU_CAPS=avx` (stops Mesa's JIT from using CPU features the VM refuses).
 - All content is data-driven in `data/*.json`; prefer adding data over code.
 - Names are ORIGINAL (no Magic: The Gathering names, characters or art) — keep it that way.
 - **Creature types are not owned by any IP and may always be used** (owner rule): zombies, ghouls, goblins, trolls, elves, dragons, demons, angels, vampires, merfolk, elementals, plant monsters, any real or mythical animal. Never restrict a creature by its type. What stays off-limits is copying a specific card's design, name, art or text.
