@@ -78,6 +78,70 @@ def dilate(img: np.ndarray, mask: np.ndarray, steps: int = 6) -> np.ndarray:
     return img
 
 
+def smooth(v: np.ndarray, f: np.ndarray, iterations: int = 10):
+    """Taubin smoothing: removes TripoSR's lumpy surface noise without shrinking
+    the shape, for the game's smooth rounded look."""
+    if iterations <= 0:
+        return v
+    import trimesh
+    m = trimesh.Trimesh(vertices=v.copy(), faces=f, process=False)
+    trimesh.smoothing.filter_taubin(m, lamb=0.5, nu=-0.53, iterations=iterations)
+    return np.asarray(m.vertices, dtype=np.float32)
+
+
+class Toon:
+    """Cartoon colour pass built from the concept image of the same item.
+
+    TripoSR's colours come out darker, greyer and noisier than the concept
+    art. This matches per-channel mean/spread to the concept's object pixels,
+    then pulls every colour towards a small palette taken from the concept
+    (soft cel shading: mostly flat colour, a little of the original shading).
+    """
+
+    def __init__(self, cutout: Image.Image, colors: int = 8, flat: float = 0.7):
+        a = np.asarray(cutout.convert("RGBA")).astype(np.float32) / 255.0
+        px = a[a[:, :, 3] > 0.5][:, :3]
+        if len(px) < 50:
+            px = a[:, :, :3].reshape(-1, 3)
+        rng = np.random.default_rng(0)
+        px = px[rng.choice(len(px), min(len(px), 20000), replace=False)]
+        self.ref_mean, self.ref_std = px.mean(0), px.std(0) + 1e-3
+        self.palette = self._kmeans(px, colors, rng)
+        self.flat = flat
+
+    @staticmethod
+    def _kmeans(px: np.ndarray, k: int, rng, iters: int = 12) -> np.ndarray:
+        c = px[rng.choice(len(px), k, replace=False)]
+        for _ in range(iters):
+            lab = ((px[:, None, :] - c[None]) ** 2).sum(2).argmin(1)
+            for j in range(k):
+                sel = px[lab == j]
+                if len(sel):
+                    c[j] = sel.mean(0)
+        return c
+
+    def apply(self, rgb: np.ndarray, sample: np.ndarray | None = None) -> np.ndarray:
+        """rgb (N,3) in [0,1]. sample: the colours whose statistics get matched (default rgb)."""
+        src = rgb if sample is None else sample
+        m, sd = src.mean(0), src.std(0) + 1e-3
+        x = np.clip((rgb - m) / sd * self.ref_std + self.ref_mean, 0, 1)
+        out = np.empty_like(x)
+        for s in range(0, len(x), 65536):   # nearest palette colour, in blocks
+            b = x[s:s + 65536]
+            near = self.palette[((b[:, None, :] - self.palette[None]) ** 2).sum(2).argmin(1)]
+            out[s:s + 65536] = self.flat * near + (1 - self.flat) * b
+        return out
+
+    def texture(self, tex: np.ndarray, denoise: int = 5) -> np.ndarray:
+        """uint8 (H,W,3) baked texture -> cartoon version (median denoise first)."""
+        from PIL import ImageFilter
+        img = Image.fromarray(tex).filter(ImageFilter.MedianFilter(denoise))
+        rgb = np.asarray(img).astype(np.float32).reshape(-1, 3) / 255.0
+        out = self.apply(rgb)
+        img = Image.fromarray((out.reshape(tex.shape) * 255 + 0.5).astype(np.uint8))
+        return np.asarray(img.filter(ImageFilter.SMOOTH))
+
+
 def normalize(v: np.ndarray) -> np.ndarray:
     """Centre on the bounding box and scale the longest side to 1."""
     lo, hi = v.min(0), v.max(0)
@@ -126,7 +190,7 @@ def preview(verts, faces, vert_colors, size: int = 320, yaw: float = 0.6, pitch:
     n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9
     light = np.array([0.4, 0.7, 0.6])
     light /= np.linalg.norm(light)
-    shade = 0.35 + 0.65 * np.abs(n @ light)
+    shade = 0.6 + 0.4 * np.abs(n @ light)     # soft, bright: closer to the game's lighting
     col = vert_colors[faces].mean(1) * shade[:, None]
     order = np.argsort(tri[:, :, 2].mean(1))          # far (low z) first
     ss = 2

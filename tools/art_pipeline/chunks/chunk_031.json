@@ -1,54 +1,54 @@
 {
  "chunk": "chunk_031",
- "sha": "7c669c7edaf4",
+ "sha": "70136022681b",
  "items": [
   {
    "id": "saddle_thorn_raptor",
    "name": "Thorn Raptor Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Thorn Raptor with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 3889638172,
-   "sha": "746fcbf6f43f"
+   "sha": "8e60442a1ba6"
   },
   {
    "id": "saddle_thunder_strider",
    "name": "Thunder Strider Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Thunder Strider with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5600,
    "tex": 768,
    "mesh": false,
    "seed": 493009703,
-   "sha": "ac72f27f4e3d"
+   "sha": "8e60442a1ba6"
   },
   {
    "id": "saddle_thunderhoof_bull",
    "name": "Thunderhoof Bull Saddle",
    "kind": "saddle",
    "tier": "elemental",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Thunderhoof Bull with straps, buckles and a padded seat, floating by itself, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 3298822524,
-   "sha": "4a2e54177c46"
+   "sha": "1d987e1e10fc"
   },
   {
    "id": "saddle_tuskmaul",
    "name": "Tuskmaul Saddle",
    "kind": "saddle",
    "tier": "elemental",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: riding saddle for a Tuskmaul with straps, buckles and a padded seat, floating by itself, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: a large riding saddle on its own, with straps, buckles and a padded seat, saddle only, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of tooled leather with iron buckles, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 9600,
    "tex": 1024,
    "mesh": false,
    "seed": 1209620993,
-   "sha": "ba3a02b41f8f"
+   "sha": "1d987e1e10fc"
   }
  ]
 }

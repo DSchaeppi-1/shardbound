@@ -368,8 +368,9 @@ def build():
             beast = sp.get("name", it.get("species", "beast").replace("_", " "))
             tier = saddle_tier(levels.get(iid, 10))
             add(iid, {"name": it["name"], "type": "saddle", "existing": True, "species": it.get("species"),
-                      "art": art("saddle", "riding saddle for a %s with straps, buckles and a padded seat, "
-                                 "floating by itself" % beast, tier,
+                      # No beast name: FLUX doesn't know invented species and draws an animal instead.
+                      "art": art("saddle", "a large riding saddle on its own, with straps, buckles and a padded seat, "
+                                 "saddle only", tier,
                                  "leather, rope and wood" if tier in ("primitive", "hunter")
                                  else "tooled leather with iron buckles")})
     overrides = json.load(open(OVERRIDES_FILE)) if os.path.exists(OVERRIDES_FILE) else {}
