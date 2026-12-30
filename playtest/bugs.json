@@ -134,7 +134,7 @@
  "5afcbcf4ee": {
   "title": "Cannot target a Ward Stone you just placed",
   "severity": "medium",
-  "detail": "E would act on @CharacterBody3D@51849:<CharacterBody3D#3289710099244>",
+  "detail": "E would act on <null>",
   "goal": "questline",
   "pos": [
    -231.8,
@@ -146,18 +146,21 @@
    "Rook",
    "Fang",
    "Gale",
-   "Mason"
+   "Mason",
+   "Mike"
   ],
   "runs": [
    1,
-   2
+   2,
+   13
   ],
-  "times": 4,
-  "last_run": 2,
-  "status": "fixed",
-  "verdict": "confirmed",
+  "times": 5,
+  "last_run": 13,
+  "status": "open",
   "note": "E takes the nearest thing whatever you face, and a tame gets a head start by size. Reproduced: a tame 2.5 m behind you wins over what you are looking at.",
-  "fixed_in": "round 0 fixes"
+  "fixed_in": "round 0 fixes",
+  "regressed": 13,
+  "seen_at": "Day 1, 23:49"
  },
  "c8fd4a738d": {
   "title": "A tool you own cannot be equipped: only 6 hotkeys, slot 1 is fists",
@@ -1106,5 +1109,147 @@
   "seen_at": "Day 1, 00:16",
   "verdict": "confirmed",
   "note": "Ground mushrooms had no stem mesh; added one"
+ },
+ "841389be94": {
+  "title": "I can't see my own character: something is between it and the camera",
+  "severity": "low",
+  "detail": "picture shots/mike/017.png, near The Thousand Isles during 'army'",
+  "goal": "army",
+  "pos": [
+   -627.8,
+   28.6,
+   -184.8
+  ],
+  "first_run": 13,
+  "bots": [
+   "Mike",
+   "Lauren"
+  ],
+  "runs": [
+   13
+  ],
+  "times": 2,
+  "status": "open",
+  "last_run": 13,
+  "seen_at": "Day 1, 23:00"
+ },
+ "664ff03683": {
+  "title": "Cannot target an unconscious creature to feed it",
+  "severity": "medium",
+  "detail": "marble_newt; E would act on <null>",
+  "goal": "sigil",
+  "pos": [
+   -1005.3,
+   16.0,
+   -250.6
+  ],
+  "first_run": 13,
+  "bots": [
+   "Mike"
+  ],
+  "runs": [
+   13
+  ],
+  "times": 1,
+  "status": "false alarm",
+  "last_run": 13,
+  "seen_at": "Day 1, 23:41",
+  "verdict": "false alarm",
+  "note": "The tester was walking on air (cf303b74b0), 30 m above the creature."
+ },
+ "cf303b74b0": {
+  "title": "Player hangs in mid-air for 10 s",
+  "severity": "medium",
+  "detail": "pos (-1321.14, 15.99306, -405.278), ground -14.1",
+  "goal": "sigil",
+  "pos": [
+   -1321.1,
+   16.0,
+   -405.3
+  ],
+  "first_run": 13,
+  "bots": [
+   "Mike"
+  ],
+  "runs": [
+   13
+  ],
+  "times": 1,
+  "status": "fixed",
+  "last_run": 13,
+  "seen_at": "Day 2, 00:09",
+  "verdict": "confirmed",
+  "note": "Gravity stayed off after being counted as pinned. Fixed in player.gd; smoke test covers it."
+ },
+ "3b0db7944e": {
+  "title": "Killed again and again right after waking up",
+  "severity": "high",
+  "detail": "3 deaths within 90 s of game time",
+  "goal": "sigil",
+  "pos": [
+   -187.4,
+   0.2,
+   -12.0
+  ],
+  "first_run": 13,
+  "bots": [
+   "Mike",
+   "Lauren"
+  ],
+  "runs": [
+   13
+  ],
+  "times": 7,
+  "status": "false alarm",
+  "last_run": 13,
+  "seen_at": "Day 3, 15:04",
+  "verdict": "false alarm",
+  "note": "The testers walked straight back to the animals that killed them."
+ },
+ "d458bd7eed": {
+  "title": "Hitting a harvestable yields nothing of what it lists",
+  "severity": "medium",
+  "detail": "berry_bush lists { \"berries\": 3, \"fiber\": 1 }; stood 2.2 m away, holding 'primitive_crossbow'",
+  "goal": "breed",
+  "pos": [
+   75.0,
+   -2.6,
+   1023.2
+  ],
+  "first_run": 13,
+  "bots": [
+   "Lauren"
+  ],
+  "runs": [
+   13
+  ],
+  "times": 2,
+  "status": "false alarm",
+  "last_run": 13,
+  "seen_at": "Day 3, 12:38",
+  "verdict": "false alarm",
+  "note": "A crossbow only shoots; it does not gather. Works as coded, though the game says nothing."
+ },
+ "7ebf10def2": {
+  "title": "B does not close build mode",
+  "severity": "medium",
+  "detail": "",
+  "goal": "craft",
+  "pos": [
+   109.4,
+   2.2,
+   40.2
+  ],
+  "first_run": 13,
+  "bots": [
+   "Jared"
+  ],
+  "runs": [
+   13
+  ],
+  "times": 1,
+  "status": "open",
+  "last_run": 13,
+  "seen_at": "Day 5, 04:00"
  }
 }

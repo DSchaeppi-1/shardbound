@@ -50,6 +50,19 @@ Found by the two-tester rounds, also fixed (2026-12-30):
     Walls now get their own material there (`terrain_streamer.gd` `dress_wall`).
     Forward+ is unchanged.
 
+17. Walking on air (a regression from fix 11): once counted as pinned, the
+    character kept no gravity while moving sideways and could stroll kilometres
+    30 m above the ground, out of reach of everything below. "Pinned" now
+    means not moving in any direction (`player.gd`).
+
+### Seen in the five-day round (run 13), not fixed
+
+- The camera can end up inside big scenery or terrain: the screen is mostly
+  black (pictures from two testers). Not reproduced.
+- B did not close build mode once. Not reproduced.
+- A bow or crossbow only shoots, so hitting a bush with one gathers nothing and
+  says nothing. Works as coded.
+
 ## Unconfirmed (check before fixing)
 
 - Cannot reach The Cinder Tyrant's loot cache
