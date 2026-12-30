@@ -1,1 +1,265 @@
-{}
+{
+ "_doc": "First-pass picks by Claude from the contact sheets (2026-12-30), owner to review. A number = candidate for both model and icon (armor and saddles: the icon). {\"model\": -1, \"icon\": k} = keep the game's own code-built model, use icon k. See picks_review.md.",
+ "aether_blade": 0,
+ "aethersteel_axe": 1,
+ "aethersteel_bow": 0,
+ "aethersteel_crossbow": {
+  "model": -1,
+  "icon": 1
+ },
+ "aethersteel_dagger": 1,
+ "aethersteel_hammer": {
+  "model": -1,
+  "icon": 1
+ },
+ "aethersteel_mace": 1,
+ "aethersteel_shield": 0,
+ "aethersteel_spear": 1,
+ "aethersteel_staff": 1,
+ "elemental_axe": 0,
+ "elemental_bow": 0,
+ "elemental_crossbow": {
+  "model": -1,
+  "icon": 0
+ },
+ "elemental_dagger": 1,
+ "elemental_hammer": 0,
+ "elemental_mace": 1,
+ "elemental_shield": {
+  "model": -1,
+  "icon": 0
+ },
+ "elemental_spear": 0,
+ "elemental_staff": 0,
+ "elemental_sword": 0,
+ "hunter_axe": 0,
+ "hunter_bow": 0,
+ "hunter_crossbow": 1,
+ "hunter_dagger": 0,
+ "hunter_hammer": 0,
+ "hunter_mace": 1,
+ "hunter_shield": 0,
+ "hunter_staff": 0,
+ "hunter_sword": {
+  "model": -1,
+  "icon": 1
+ },
+ "iron_axe": 1,
+ "iron_bow": {
+  "model": -1,
+  "icon": 1
+ },
+ "iron_crossbow": {
+  "model": -1,
+  "icon": 1
+ },
+ "iron_dagger": 1,
+ "iron_hammer": 1,
+ "iron_mace": 1,
+ "iron_shield": {
+  "model": -1,
+  "icon": 0
+ },
+ "iron_spear": 0,
+ "iron_staff": 0,
+ "iron_sword": 0,
+ "primitive_axe": 1,
+ "primitive_bow": {
+  "model": -1,
+  "icon": 0
+ },
+ "primitive_crossbow": {
+  "model": -1,
+  "icon": 0
+ },
+ "primitive_dagger": 0,
+ "primitive_hammer": 1,
+ "primitive_mace": 0,
+ "primitive_shield": {
+  "model": -1,
+  "icon": 0
+ },
+ "primitive_spear": 1,
+ "primitive_staff": 1,
+ "primitive_sword": 1,
+ "spear": 0,
+ "azure_concord_weapon": 0,
+ "cinderhorde_weapon": 0,
+ "gilded_accord_weapon": 0,
+ "quickgene_lab_weapon": 1,
+ "rotbloom_circle_weapon": 0,
+ "skyforge_weapon": {
+  "model": -1,
+  "icon": 1
+ },
+ "stormroot_weapon": 0,
+ "thornwild_pact_weapon": 1,
+ "veilmind_weapon": 0,
+ "verdant_wardens_weapon": 0,
+ "aethersteel_hatchet": 0,
+ "aethersteel_pick": 1,
+ "elemental_hatchet": 0,
+ "elemental_pick": 0,
+ "hunter_hatchet": 0,
+ "hunter_pick": {
+  "model": 0,
+  "icon": 1
+ },
+ "iron_hatchet": 0,
+ "iron_pick": 0,
+ "stone_hatchet": 1,
+ "stone_pick": 0,
+ "tranq_bolt": {
+  "model": -1,
+  "icon": 0
+ },
+ "wooden_club": 0,
+ "azure_concord_offhand": {
+  "model": -1,
+  "icon": 1
+ },
+ "cinderhorde_offhand": {
+  "model": -1,
+  "icon": 1
+ },
+ "gilded_accord_offhand": 1,
+ "quickgene_lab_offhand": 0,
+ "rotbloom_circle_offhand": {
+  "model": -1,
+  "icon": 1
+ },
+ "skyforge_offhand": {
+  "model": -1,
+  "icon": 1
+ },
+ "stormroot_offhand": 1,
+ "thornwild_pact_offhand": {
+  "model": -1,
+  "icon": 0
+ },
+ "veilmind_offhand": 0,
+ "verdant_wardens_offhand": {
+  "model": -1,
+  "icon": 1
+ },
+ "aethersteel_boots": 0,
+ "aethersteel_chest": 0,
+ "aethersteel_gloves": 0,
+ "aethersteel_helm": 0,
+ "aethersteel_legs": 0,
+ "elemental_boots": 0,
+ "elemental_chest": 1,
+ "elemental_gloves": 0,
+ "elemental_helm": 0,
+ "elemental_legs": 0,
+ "hunter_boots": 0,
+ "hunter_chest": 0,
+ "hunter_gloves": 1,
+ "hunter_helm": 0,
+ "hunter_legs": 1,
+ "iron_boots": 1,
+ "iron_chest": 0,
+ "iron_gloves": 1,
+ "iron_helm": 1,
+ "iron_legs": 0,
+ "primitive_boots": 0,
+ "primitive_chest": 1,
+ "primitive_gloves": 1,
+ "primitive_helm": 1,
+ "primitive_legs": 1,
+ "azure_concord_boots": 1,
+ "azure_concord_chest": 0,
+ "azure_concord_gloves": 0,
+ "azure_concord_helm": 0,
+ "azure_concord_legs": 1,
+ "cinderhorde_boots": 0,
+ "cinderhorde_chest": 1,
+ "cinderhorde_gloves": 0,
+ "cinderhorde_helm": 0,
+ "cinderhorde_legs": 1,
+ "gilded_accord_boots": 0,
+ "gilded_accord_chest": 1,
+ "gilded_accord_gloves": 0,
+ "gilded_accord_helm": 0,
+ "gilded_accord_legs": 1,
+ "quickgene_lab_boots": 0,
+ "quickgene_lab_chest": 1,
+ "quickgene_lab_gloves": 0,
+ "quickgene_lab_helm": 1,
+ "quickgene_lab_legs": 0,
+ "rotbloom_circle_boots": 1,
+ "rotbloom_circle_chest": 0,
+ "rotbloom_circle_gloves": 0,
+ "rotbloom_circle_helm": 0,
+ "rotbloom_circle_legs": 0,
+ "skyforge_boots": 0,
+ "skyforge_chest": 0,
+ "skyforge_gloves": 1,
+ "skyforge_helm": 1,
+ "skyforge_legs": 0,
+ "stormroot_boots": 0,
+ "stormroot_chest": 0,
+ "stormroot_gloves": 0,
+ "stormroot_helm": 0,
+ "stormroot_legs": 1,
+ "thornwild_pact_boots": 1,
+ "thornwild_pact_chest": 1,
+ "thornwild_pact_gloves": 0,
+ "thornwild_pact_helm": 0,
+ "thornwild_pact_legs": 0,
+ "veilmind_boots": 0,
+ "veilmind_chest": 0,
+ "veilmind_gloves": 0,
+ "veilmind_helm": 0,
+ "veilmind_legs": 0,
+ "verdant_wardens_boots": 1,
+ "verdant_wardens_chest": 1,
+ "verdant_wardens_gloves": 0,
+ "verdant_wardens_helm": 0,
+ "verdant_wardens_legs": 0,
+ "aethersteel_arrows": 0,
+ "aethersteel_bolts": 0,
+ "elemental_arrows": 0,
+ "elemental_bolts": {
+  "model": -1,
+  "icon": 1
+ },
+ "hunter_arrows": 1,
+ "hunter_bolts": {
+  "model": -1,
+  "icon": 1
+ },
+ "iron_arrows": {
+  "model": -1,
+  "icon": 0
+ },
+ "iron_bolts": {
+  "model": -1,
+  "icon": 0
+ },
+ "saddle_ash_rhino": 0,
+ "saddle_brood_moa": 0,
+ "saddle_dire_lynx": 1,
+ "saddle_ember_drake": 0,
+ "saddle_forkhorn_elk": 1,
+ "saddle_grove_strider": 0,
+ "saddle_heath_drake": 0,
+ "saddle_highland_elk": 1,
+ "saddle_hill_wyvern": 1,
+ "saddle_hook_goat": 0,
+ "saddle_jawback_croc": 0,
+ "saddle_mosshulk": 0,
+ "saddle_plumb_ox": 0,
+ "saddle_quill_lion": 1,
+ "saddle_ridge_bear": 0,
+ "saddle_ridgeback_saurid": 0,
+ "saddle_shelter_bear": 1,
+ "saddle_sky_eel": 0,
+ "saddle_snare_stag": 0,
+ "saddle_spire_griffon": 1,
+ "saddle_sporeback": 0,
+ "saddle_thorn_raptor": 1,
+ "saddle_thunder_strider": 1,
+ "saddle_thunderhoof_bull": 1,
+ "saddle_tuskmaul": 0
+}
