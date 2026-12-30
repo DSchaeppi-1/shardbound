@@ -226,7 +226,9 @@ func _physics_process(dt: float) -> void:
 		return
 	if _aim_end > 0 and Time.get_ticks_msec() >= _aim_end:
 		_aim_end = 0
+		_swung = false
 		_loose_bolt()
+	_time_swing()
 	if human:
 		var sp := Vector2(velocity.x, velocity.z).length()
 		human.animate(dt, sp, is_on_floor(), velocity.y)
@@ -282,8 +284,6 @@ func _attack_or_chase(spd: float) -> Vector3:
 			_aim_at = target.global_position
 			_aim_end = Time.get_ticks_msec() + int(float(rg.get("windup", 0.9)) * 1000.0)
 			_shot_cd = float(rg.get("cd", 2.6))
-			if human and human.has_method("cast"):
-				human.cast()
 			FX.glint(global_position + Vector3.UP * 1.6, Color(1.0, 0.8, 0.5), 0.8)
 		return Vector3.ZERO
 	return _toward(target.global_position, spd, float(rg.get("range", 24.0)) * 0.8)
@@ -309,9 +309,30 @@ func _loose_bolt() -> void:
 
 
 func perform_move(id: String, victim: Node3D) -> bool:
-	if human and human.has_method("swing"):
+	if human and human.has_method("swing") and not _swung:
 		human.swing()
+	_swung = false
 	return super.perform_move(id, victim)
+
+
+var _swung := false                # the swing for the wind-up under way has begun
+
+
+## Start the swing so that the weapon lands just when the wind-up (or the aiming)
+## is over: what you see is what you dodge.
+func _time_swing() -> void:
+	var end := _aim_end if _aim_end > 0 else _windup_end
+	if human == null or not human.has_method("swing_to_land"):
+		return
+	if end <= 0:
+		if _swung:                     # a heavy hit broke it off
+			_swung = false
+			human.stop_swing()
+		return
+	var left := (end - Time.get_ticks_msec()) / 1000.0
+	if not _swung and left <= maxf(human.moves.next_hit(), 0.16):
+		_swung = true
+		human.swing_to_land(maxf(left, 0.05))
 
 
 func _die(attacker: Node) -> void:

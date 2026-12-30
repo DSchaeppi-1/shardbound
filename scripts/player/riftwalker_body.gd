@@ -540,6 +540,28 @@ func swing(within := 0.0, which := -1) -> void:
 	attack_t = attack_time
 
 
+## Seconds until the blow under way lands: the swing's own moment, or a fist's.
+func until_hit() -> float:
+	if moves.swing_id != "":
+		return moves.until_hit()
+	return maxf(0.0, attack_t - attack_time * 0.55)
+
+
+## A swing timed to land in `t` seconds (a foe's wind-up).
+func swing_to_land(t: float) -> void:
+	swing()
+	if moves.swing_id != "":
+		var hit := float(moves._sw["hit"])
+		moves._dur = clampf(t / hit, 0.12, moves._dur * 1.5)
+		attack_t = moves._dur
+		attack_time = attack_t
+
+
+func stop_swing() -> void:
+	moves.stop()
+	attack_t = 0.0
+
+
 var attack_time := ATTACK_TIME       # length of the blow under way
 
 

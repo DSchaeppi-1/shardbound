@@ -49,10 +49,17 @@ A key says where the fist is (`hand`, from its shoulder, in arm lengths), where 
 faces (`edge`), all as `[right, up, forward]`. It may also turn the body (`twist`, `lean`), set the feet apart (`step`), put
 the other hand on the weapon (`haft: 1`) or somewhere (`other`). It only needs to say what changes from the key before. The
 start and the way back to the hold are filled in. `time` is an easy pace in seconds; a faster weapon squeezes it. `hit` is when
-it lands (`body.moves.until_hit()`).
+it lands: that is when damage falls, wood splits and an arrow leaves the string, so `time` x `hit` is how long a weapon takes
+to answer the button. Lower `hit` (and the `t` of the key before it) for a snappier blow.
 
 Put the swing's name into a family's `swings`. A new kind of weapon needs a line in `kinds`, and a family if it moves unlike
 the others.
+
+## When a blow counts
+
+`player.gd` `attack()` starts the swing; `_land_blow()` runs when it lands and looks then at who is in reach. A roll, a spell,
+changing weapons or falling breaks it off (`drop_blow()`). Bandits start their swing so that it lands exactly at the end of
+their wind-up (`bandit.gd` `_time_swing`). From the saddle nothing changed: a mount's moves have their own wind-up.
 
 ## In the code
 
