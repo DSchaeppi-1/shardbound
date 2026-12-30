@@ -1,6 +1,6 @@
 {
  "chunk": "probe_002",
- "sha": "00307957c6a8",
+ "sha": "0db4c2f4741e",
  "items": [
   {
    "id": "hunter_bow",
@@ -19,12 +19,12 @@
    "name": "Tower Shield",
    "kind": "weapon",
    "tier": "iron",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield, front face visible, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, solid honest blacksmith work, clean functional forging, modest details such as rivets and a plain fuller, no gems, no engraving, utilitarian, made of forged dark iron with rivets and a worn leather grip, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 5400,
    "tex": 1024,
    "mesh": true,
    "seed": 2523758241,
-   "sha": "1b3ce6d5da01"
+   "sha": "6e30bee2727c"
   },
   {
    "id": "rotbloom_circle_offhand",

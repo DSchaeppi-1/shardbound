@@ -16,7 +16,7 @@
   },
   {
    "chunk": "chunk_001",
-   "sha": "ad9a32d59b95",
+   "sha": "89709856ab9c",
    "items": [
     "aethersteel_mace",
     "aethersteel_shield",
@@ -28,7 +28,7 @@
   },
   {
    "chunk": "chunk_002",
-   "sha": "0bdef6263f30",
+   "sha": "e5de6edcf178",
    "items": [
     "elemental_crossbow",
     "elemental_dagger",
@@ -52,7 +52,7 @@
   },
   {
    "chunk": "chunk_004",
-   "sha": "cf31db1a49a5",
+   "sha": "48286764ae84",
    "items": [
     "hunter_hammer",
     "hunter_mace",
@@ -64,7 +64,7 @@
   },
   {
    "chunk": "chunk_005",
-   "sha": "12356ff698c8",
+   "sha": "9c77a7fb119c",
    "items": [
     "iron_bow",
     "iron_crossbow",
@@ -88,7 +88,7 @@
   },
   {
    "chunk": "chunk_007",
-   "sha": "648dc453f6a8",
+   "sha": "7f8f357d22b5",
    "items": [
     "primitive_dagger",
     "primitive_hammer",
@@ -148,7 +148,7 @@
   },
   {
    "chunk": "chunk_012",
-   "sha": "9e7d9f35bfc3",
+   "sha": "349446f63779",
    "items": [
     "azure_concord_offhand",
     "cinderhorde_offhand",
@@ -412,7 +412,7 @@
   },
   {
    "chunk": "probe_002",
-   "sha": "00307957c6a8",
+   "sha": "0db4c2f4741e",
    "items": [
     "hunter_bow",
     "iron_shield",

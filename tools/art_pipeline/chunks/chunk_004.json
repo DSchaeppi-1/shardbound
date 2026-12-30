@@ -1,6 +1,6 @@
 {
  "chunk": "chunk_004",
- "sha": "cf31db1a49a5",
+ "sha": "48286764ae84",
  "items": [
   {
    "id": "hunter_hammer",
@@ -31,12 +31,12 @@
    "name": "Hunter Shield",
    "kind": "weapon",
    "tier": "hunter",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield, front face visible, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of carved bone, cured hide straps, chitin plates and thorn barbs, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 4200,
    "tex": 768,
    "mesh": true,
    "seed": 2310780363,
-   "sha": "da34b0cd2bf6"
+   "sha": "0930da04fc44"
   },
   {
    "id": "hunter_staff",

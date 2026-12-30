@@ -1,6 +1,6 @@
 {
  "chunk": "chunk_002",
- "sha": "0bdef6263f30",
+ "sha": "e5de6edcf178",
  "items": [
   {
    "id": "elemental_crossbow",
@@ -55,12 +55,12 @@
    "name": "Elemental Shield",
    "kind": "weapon",
    "tier": "elemental",
-   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield, front face visible, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
+   "prompt": "cartoon RPG game item art, stylized chunky toy-like 3D render: round shield tilted at an angle so its thick rim and depth show, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, bold simple shapes, thick exaggerated proportions, smooth rounded surfaces, simple hand-painted colours, clean cel-shaded look, low detail, isolated single object floating in empty space, centered, whole object in frame, plain light grey background",
    "faces": 7200,
    "tex": 1024,
    "mesh": true,
    "seed": 2006867987,
-   "sha": "35a5efa1fd20"
+   "sha": "b175cacab201"
   },
   {
    "id": "elemental_spear",
