@@ -102,6 +102,8 @@ func _plan_sites() -> void:
 			var a := rng.randf() * TAU
 			var r := sqrt(rng.randf_range(0.04, 0.82)) * GameData.WORLD_RADIUS
 			var p := Vector3(cos(a) * r, 0, sin(a) * r)
+			if r < float(camps[size].get("min_r", 0.0)):
+				continue        # bigger camps further out (bandits.json min_r)
 			if not site_ok(p, float(camps[size].get("radius", 10.0))):
 				continue
 			var near := false

@@ -3742,6 +3742,9 @@ func _m23(p: Node3D) -> void:
 
 
 
+const Bandit_ := preload("res://scripts/creatures/bandit.gd")
+
+
 ## M24 phase 3: bandit camps (sites, structures, crews, archers, clearing, loot).
 func _m24_bandits(p: Node3D) -> void:
 	var bc: Node = main.bandit_camps
@@ -3754,6 +3757,20 @@ func _m24_bandits(p: Node3D) -> void:
 		for ti in 10:
 			spread_ok = spread_ok and GameData.territory_dist(ti, sp3.x, sp3.z) >= 900.0
 	var want: Dictionary = GameData.bandit_cfg["camps"]
+	var far_ok := true
+	for st: Dictionary in bc.sites:
+		if st["size"] != "keep" and Vector2(st["pos"].x, st["pos"].z).length() < float(want[st["size"]].get("min_r", 0.0)):
+			far_ok = false
+	var bt := Bandit_.new()
+	bt.setup("bandit_thug", 1)
+	var hp1: float = bt.max_hp
+	var dm1: float = bt.stat("damage")
+	bt.free()
+	var bt20 := Bandit_.new()
+	bt20.setup("bandit_thug", 20)
+	var scale_ok: bool = bt20.max_hp > hp1 * 2.5 and bt20.stat("damage") > dm1 * 2.2
+	bt20.free()
+	check(far_ok and scale_ok, "balance: bigger camps lie further out; bandit health and damage grow with level (lv1 %.0f hp -> lv20 x2.7)" % hp1)
 	check(int(by_size.get("small", 0)) >= int(want["small"]["count"]) * 0.8 and int(by_size.get("medium", 0)) >= int(want["medium"]["count"]) * 0.8 \
 		and int(by_size.get("large", 0)) >= int(want["large"]["count"]) * 0.8 and spread_ok,
 		"bandit camps spread over the wilds, clear of towns, roads and water: %s" % by_size)

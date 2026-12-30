@@ -3,8 +3,8 @@
   "roles": {
     "bandit_thug": {
       "name": "Bandit Thug",
-      "hp": 150,
-      "damage": 13,
+      "hp": 120,
+      "damage": 5.2,
       "speed": 6.0,
       "held": "wooden_club",
       "moves": [
@@ -15,8 +15,8 @@
     },
     "bandit_cutthroat": {
       "name": "Bandit Cutthroat",
-      "hp": 120,
-      "damage": 16,
+      "hp": 96,
+      "damage": 6.4,
       "speed": 7.2,
       "held": "aether_blade",
       "moves": [
@@ -27,8 +27,8 @@
     },
     "bandit_archer": {
       "name": "Bandit Archer",
-      "hp": 100,
-      "damage": 14,
+      "hp": 80,
+      "damage": 5.6,
       "speed": 6.4,
       "held": "tranq_bolt",
       "moves": [
@@ -45,8 +45,8 @@
     },
     "bandit_brute": {
       "name": "Bandit Brute",
-      "hp": 340,
-      "damage": 24,
+      "hp": 272,
+      "damage": 9.6,
       "speed": 5.4,
       "held": "spear",
       "moves": [
@@ -58,8 +58,8 @@
     },
     "bandit_captain": {
       "name": "Bandit Captain",
-      "hp": 620,
-      "damage": 26,
+      "hp": 496,
+      "damage": 10.4,
       "speed": 6.6,
       "held": "aether_blade",
       "moves": [
@@ -73,8 +73,8 @@
     },
     "bandit_king": {
       "name": "Orrin Blackmantle, the Bandit King",
-      "hp": 4200,
-      "damage": 42,
+      "hp": 3000,
+      "damage": 16.8,
       "speed": 6.8,
       "held": "aether_blade",
       "moves": [
@@ -86,7 +86,8 @@
       "look": "captain",
       "size": 1.35,
       "ability": "war_cry",
-      "king": true
+      "king": true,
+      "scale_hp": 0.03
     }
   },
   "moves": {
@@ -209,7 +210,8 @@
           6
         ]
       },
-      "xp": 120
+      "xp": 120,
+      "min_r": 500.0
     },
     "medium": {
       "count": 14,
@@ -252,7 +254,8 @@
           1
         ]
       },
-      "xp": 320
+      "xp": 320,
+      "min_r": 2000.0
     },
     "large": {
       "count": 6,
@@ -301,7 +304,8 @@
           2
         ]
       },
-      "xp": 800
+      "xp": 800,
+      "min_r": 2900.0
     }
   },
   "aggro": 22.0,
@@ -316,13 +320,9 @@
       "bandit_thug",
       "bandit_thug",
       "bandit_thug",
-      "bandit_thug",
       "bandit_cutthroat",
       "bandit_cutthroat",
       "bandit_cutthroat",
-      "bandit_cutthroat",
-      "bandit_archer",
-      "bandit_archer",
       "bandit_archer",
       "bandit_archer",
       "bandit_archer",
@@ -369,5 +369,10 @@
     },
     "xp": 3000,
     "_doc": "The Bandit Keep: one fortified castle far out in the wilds on a levelled plateau (GameData._plan_keep). Curtain walls (half = half-width, wall_h), four corner towers, a gatehouse, a central keep; archers on the walls. The King calls the guards at 60% health and goes berserk at 30%."
+  },
+  "scaling": {
+    "hp": 0.09,
+    "damage": 0.07,
+    "_doc": "bandit health and damage grow per level: base x (1 + k x (level - 1)) - set by tools/bandit_balance.py"
   }
 }

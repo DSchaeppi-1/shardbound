@@ -203,8 +203,22 @@ var berserk := false
 var announced := false
 
 
+## M24 balance: bandits are levelled foes - health and damage grow with level
+## (bandits.json "scaling", tuned with tools/bandit_balance.py), not with
+## randomly rolled points.
+func _recalc() -> void:
+	super._recalc()
+	var sc: Dictionary = GameData.bandit_cfg.get("scaling", {})
+	var r: Dictionary = GameData.bandit_cfg.get("roles", {}).get(species_id, {})
+	var k := float(r.get("scale_hp", sc.get("hp", 0.05)))
+	max_hp = float(def.get("hp", 100)) * (1.0 + k * float(level - 1))
+
+
 func stat(s: String) -> float:
 	var v := super.stat(s)
+	if s == "damage":
+		var sc: Dictionary = GameData.bandit_cfg.get("scaling", {})
+		v = float(def.get("damage", 10)) * (1.0 + float(sc.get("damage", 0.05)) * float(level - 1))
 	if berserk:
 		if s == "speed":
 			v *= 1.35
