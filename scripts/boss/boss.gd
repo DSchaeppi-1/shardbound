@@ -112,12 +112,22 @@ func _physics_process(dt: float) -> void:
 # ------------------------------------------------------------------ attacks
 
 ## Starts one attack (public so tests can drive each type).
+const BOSS_ANIM := {"slam": "pound", "charge": "gore", "nova": "roar", "quake": "stomp", "volley": "breath",
+	"hazard": "breath", "pull": "roar", "blink": "roar", "summon": "roar"}
+var _pending_anim := ""
+
+
 func perform(a: Dictionary) -> void:
 	var tp := _target_pos()
 	var me := Vector3(global_position.x, _floor_y(global_position), global_position.z)
 	var w := float(a.get("windup", 1.2))
 	var dmg := float(a.get("dmg", 1.0))
 	var fx: String = a.get("fx", "boss_slam")
+	# M23: the guardian's body plays a move pose through the telegraph and strikes when it lands.
+	var anim: String = BOSS_ANIM.get(str(a.get("type", "slam")), "roar")
+	if body:
+		body.windup(w, anim)
+		_pending_anim = anim
 	match a.get("type", "slam"):
 		"slam":
 			_strike({"shape": "circle", "at": tp, "radius": float(a.get("radius", 6.0)) + (3.0 if phase == 3 else 0.0), "windup": w, "dmg": dmg, "fx": fx})
@@ -267,6 +277,9 @@ func _tick_strikes(dt: float) -> void:
 ## The warning ends: deal damage, play FX, start lingering hazards.
 func _land(s: Dictionary) -> void:
 	var at: Vector3 = s["at"]
+	if body and _pending_anim != "":
+		body.strike(_pending_anim)
+		_pending_anim = ""
 	if s.get("bolt", false):
 		FX.projectile(s["fx"], global_position + Vector3.UP * 4.0, at, 120.0)
 	if s.get("dash", false):
