@@ -104,10 +104,17 @@ Quick test of gear, crafting, shops and magic only: `godot --headless --path . -
 
 ## Playtest bots
 
-Two scripted testers, Rook (an adventurer) and Willow (a homesteader), start a
-new game and live in the world for two in-game days (about 35 minutes of real
-time). They report what breaks on a chat board that carries over between rounds,
-with the in-game time on every post.
+Three scripted testers start a new game and live in the world for five in-game
+days (four hours of game time). Each has a goal:
+
+| Tester | Goal | Script |
+|---|---|---|
+| Mike | beat every guild guardian, with creatures strong enough to help | `tests/playtest/mike.gd` |
+| Lauren | capture, breed and chase mutations; keeps `playtest/mutations_log.md` | `tests/playtest/lauren.gd` |
+| Jared | the best equipment and the most skill | `tests/playtest/jared.gd` |
+
+They report what breaks on a chat board that carries over between rounds, with
+the in-game time on every post, and say once a day how their goal is going.
 
 ```bash
 python3 tools/playtest.py run --godot <path to Godot 4.7.2>   # one round
@@ -119,12 +126,12 @@ python3 tools/playtest.py board                                # live board at h
   stops them and records what each one did, made, gathered and who they met.
 - Testing pauses until every bug is resolved and pushed. A round is clean when
   no bug was found; three clean rounds in a row is the goal (`rounds.json`).
-- A tester whose game crashes is restarted from the last save. More than three
-  crashes in a round flags that tester.
+- A tester whose game crashes is restarted from the last save. The third crash
+  of any tester stops all of them until it is fixed.
 - Output is in `playtest/`: `board.jsonl`, `bugs.json`, `rounds.json`,
-  `REPORT.md` and `board.html` (the board without a server). Each tester saves
+  `REPORT.md`, `mutations_log.md` and `board.html` (the board without a server). Each tester saves
   into its own folder under `playtest/runs/`, never into your save.
-- What each one likes to do: `tests/playtest/testers.json`.
+- Goals and what each one likes to do besides: `tests/playtest/testers.json`.
 - They use the real keys and clicks and are given no items, levels or health.
   A stuck tester may be moved a few metres (counted in the report). Physics
   runs at 30 steps a second to go faster, and the clock waits for the ground to

@@ -5,8 +5,8 @@ extends Node
 ## told without judgement: a blank screen, missing textures, HUD text on top of
 ## other HUD, and not being able to see your own character.
 
-const MAX_SHOTS := 48
-const EVERY := 240.0               # game seconds between looks at nothing in particular
+const MAX_SHOTS := 60
+const EVERY := 1200.0              # game seconds between looks at nothing in particular
 const SIZE := Vector2i(1280, 720)
 const BOXES := ["log_box", "minimap", "compass", "prompt_box", "boss_box"]
 
@@ -19,6 +19,7 @@ var _clock := 0.0
 var _areas := 0
 var _deaths := 0
 var _queued: Array = []            # [when, reason]
+var _visited: Dictionary = {}      # area -> looked at its title already
 
 
 static func can_see() -> bool:
@@ -44,10 +45,13 @@ func _physics_process(dt: float) -> void:
 	var hud: CanvasLayer = bot.hud()
 	if hud.area_title.announced != _areas:
 		_areas = hud.area_title.announced
-		_queued.append([_clock + 0.8, "area"])
+		var here: String = str(hud.area_title.shown_area)
+		if not _visited.has(here):            # a look is slow without a graphics card
+			_visited[here] = true
+			_queued.append([_clock + 0.8, "area"])
 	var deaths := int(bot.clock.rec.get("deaths", 0)) if bot.clock else 0
 	if deaths > _deaths:
-		if deaths <= 4:
+		if deaths <= 2:
 			_queued.append([_clock + 1.0, "respawn"])
 		_deaths = deaths
 	if _clock >= _next:
@@ -95,7 +99,7 @@ func look(reason: String) -> void:
 
 func _draw() -> Image:
 	RenderingServer.render_loop_enabled = true
-	for i in 3:                    # a few, so shadows and particles have caught up
+	for i in 2:                    # so shadows and particles have caught up
 		await RenderingServer.frame_post_draw
 	return get_viewport().get_texture().get_image()
 

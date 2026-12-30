@@ -1,8 +1,13 @@
 {
   "testers": [
-    {"name": "Rook", "role": "Adventurer",
-     "likes": {"quests": 5, "explore": 4, "hunt": 3, "camp": 3, "guardian": 3, "talk": 3, "travel": 2, "magic": 2, "gather": 2, "craft": 2, "side": 2, "tame": 1, "pets": 1, "build": 1, "menus": 1}},
-    {"name": "Willow", "role": "Homesteader",
-     "likes": {"quests": 4, "gather": 4, "craft": 3, "build": 3, "tame": 3, "pets": 3, "talk": 4, "side": 3, "explore": 2, "hunt": 1, "magic": 1, "travel": 1, "camp": 1, "guardian": 2, "menus": 1}}
+    {"name": "Mike", "role": "Guardian hunter", "script": "mike",
+     "goal": "Grow strong enough, with captured creatures strong enough, to beat every guild guardian.",
+     "likes": {"quests": 3, "hunt": 4, "explore": 2, "craft": 2, "gather": 1, "talk": 1, "camp": 2, "magic": 1, "travel": 1, "pets": 1, "menus": 1}},
+    {"name": "Lauren", "role": "Breeder", "script": "lauren",
+     "goal": "Capture creatures and breed them, chase mutations, and write every one down in the mutations log.",
+     "likes": {"gather": 4, "craft": 2, "build": 2, "tame": 2, "pets": 2, "quests": 1, "explore": 2, "talk": 1, "side": 1, "hunt": 1, "menus": 1}},
+    {"name": "Jared", "role": "Gear and skills", "script": "jared",
+     "goal": "Get the best equipment there is and take your skills as far as they go.",
+     "likes": {"quests": 4, "hunt": 3, "gather": 3, "explore": 2, "craft": 2, "camp": 2, "talk": 2, "side": 2, "magic": 1, "travel": 1, "build": 1, "menus": 1}}
   ]
 }

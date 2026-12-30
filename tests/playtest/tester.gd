@@ -26,10 +26,12 @@ const GATHERABLE := ["wood", "thatch", "fiber", "stone", "flint", "metal_ore", "
 	"aether_shard", "thorn", "narcoberry", "spores", "glowdust"]
 const BUDGET := {"quests": 900, "gather": 240, "craft": 300, "build": 420, "tame": 360, "pets": 180,
 	"hunt": 240, "talk": 420, "side": 600, "explore": 420, "travel": 180, "camp": 480, "guardian": 600,
-	"magic": 120, "menus": 90}
+	"magic": 120, "menus": 90, "pairs": 600, "breed": 700, "army": 900, "sigil": 1200, "boss": 1200,
+	"outfit": 900, "practice": 420}
 
 
 var eyes: Node = null               # eyes.gd, when there is a screen to look at
+var _want_male := -1                # only look at wild females (0) or males (1)
 
 
 func _ready() -> void:
@@ -116,6 +118,7 @@ func read_my_books() -> void:
 
 ## Stopped by the referee: say goodbye with the record.
 func end_of_test(summary: Dictionary) -> void:
+	summary.merge(goal_report(), true)
 	for sig in _bug_sigs:
 		emit_line({"type": "bug_count", "data": {"sig": sig, "count": _bug_sigs[sig]}})
 	emit_line({"type": "summary", "text": "Stopped at %s (level %d): %d quests, %d NPCs met, %d distinct bug(s) seen." % [
@@ -182,6 +185,9 @@ func choose() -> String:
 	# Nobody sets out bare-handed twice: get a weapon together first.
 	if not _armed() and _last != "craft" and frame >= int(_rest.get("craft", 0)):
 		return "craft"
+	var mine := goal_choice()
+	if mine != "":
+		return mine
 	var likes: Dictionary = bot["likes"]
 	var total := 0.0
 	var w: Dictionary = {}
@@ -197,6 +203,19 @@ func choose() -> String:
 		if roll <= 0.0:
 			return a
 	return "explore"
+
+
+## What a tester with a goal would rather do now ("" = whatever they like).
+func goal_choice() -> String:
+	return ""
+
+
+func goal_upkeep() -> void:
+	pass
+
+
+func goal_report() -> Dictionary:
+	return {}
 
 
 func do_activity(a: String) -> void:
@@ -272,6 +291,7 @@ func upkeep() -> void:
 	if _due("save", 420.0):
 		await tap("save")
 		await frames(10)
+	await goal_upkeep()
 	await close_everything()
 
 
@@ -456,14 +476,23 @@ func craft(item: String) -> bool:
 		if b == null or (b.disabled and can):
 			bug("medium", "Craft button is %s with everything needed" % ("missing" if b == null else "greyed out"), item, "craftbtn|" + ("gone" if b == null else "grey"))
 		elif can:
-			var before := GameState.count(item)
+			var before := _owned(item)
 			await press_button(b)
 			await frames(8)
-			ok = GameState.count(item) > before
+			ok = _owned(item) > before
 			if not ok:
 				bug("high", "Crafting uses the button but adds nothing", item, "craft-nothing|" + item)
 	await _close_menu()
 	return ok
+
+
+## How many of a thing we carry. A second piece of gear is "thing#2".
+func _owned(item: String) -> int:
+	var n := 0
+	for id: String in GameState.inventory:
+		if GameState.base_of(id) == item:
+			n += GameState.count(id)
+	return n
 
 
 func learn_something_exact(id: String) -> void:
@@ -1003,7 +1032,7 @@ func nearest_wild(species: String, radius: float = 90.0) -> Creature:
 		var c := n as Creature
 		if c == null or c.tamed or c.is_boss() or c.state == Creature.State.DEAD or (species != "any" and c.species_id != species) or c.species_id.begins_with("bandit"):
 			continue
-		if c.level > GameState.level + 8:
+		if c.level > GameState.level + 8 or (_want_male >= 0 and int(c.male) != _want_male):
 			continue
 		var d := c.global_position.distance_to(player().global_position)
 		if d < best_d:

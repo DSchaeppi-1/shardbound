@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Playtest Shardbound: two testers play two in-game days, then report.
+"""Playtest Shardbound: testers with their own goals play for days, then report.
 
     python tools/playtest.py run                  # one round
     python tools/playtest.py run --days 0.1       # a short trial round
@@ -10,8 +10,9 @@ A round ends when each tester has spent --days in-game days in the world (one
 day is 48 minutes of game time; it runs faster than real time). The next round
 is refused while a bug is still open or the fix has not been pushed.
 Godot 4.7.2 is found through --godot, the GODOT environment variable or PATH.
+The third crash of any tester stops everyone until it is fixed.
 Everything persistent lives in playtest/ (board.jsonl, bugs.json, rounds.json,
-REPORT.md). Testers save into playtest/runs/, never into your own save folder.
+REPORT.md, mutations_log.md). Testers save into playtest/runs/, never into your own save folder.
 """
 import argparse
 import hashlib
@@ -34,15 +35,14 @@ BUGS = DATA / "bugs.json"
 REPORT = DATA / "REPORT.md"
 ROUNDS = DATA / "rounds.json"
 CLEAN_NEEDED = 3
-MAX_RESTARTS = 12
-FLAG_AFTER = 3
+CRASH_LIMIT = 3              # the third crash of any tester stops everyone
 RUNS = DATA / "runs"
 PAGE = ROOT / "tools" / "playtest_board.html"
 ON_BOARD = {"chat", "bug", "tip", "warn", "summary"}
-PROGRESS_KEYS = ("level", "quest_done", "side", "side_done", "boss", "bossdown", "bosslost", "camp", "campfled", "guild")
+PROGRESS_KEYS = ("told", "status", "mutation", "level", "quest_done", "side", "side_done", "boss", "bossdown", "bosslost", "camp", "campfled", "guild")
 WORLD_KEYS = ("books", "area", "made", "learned", "built", "resource", "species", "waystone", "noplace", "noenvoy", "sidestuck", "fragile", "stuck")
 SEVERITY = {"crash": 0, "high": 1, "medium": 2, "low": 3}
-SCREEN = "1600x900"          # what the testers' walker sees when they can look
+SCREEN = "1280x720"          # what the testers' walker sees when they can look
 
 
 def read_lines(path):
@@ -142,6 +142,21 @@ def stop(proc):
     proc.wait()
 
 
+def memory_mb(proc):
+    """Memory the tester's game is holding (Linux; 0 elsewhere)."""
+    most = 0
+    for status in Path("/proc").glob("[0-9]*/status"):
+        try:
+            if os.getpgid(int(status.parent.name)) != proc.pid:
+                continue
+            m = re.search(r"VmRSS:\s+(\d+) kB", status.read_text())
+        except (OSError, ProcessLookupError):
+            continue
+        if m:
+            most = max(most, int(m[1]) // 1024)
+    return most
+
+
 def next_run():
     seen = [int(m.get("run", 0)) for m in read_lines(BOARD)]
     seen += [int(p.name.split("_")[1]) for p in RUNS.glob("run_*")]
@@ -162,6 +177,7 @@ class Bot:
         self.ended_by = ""
         self.restarts = 0
         self.crashes = 0
+        self.memory = []             # MB, sampled every two minutes
         self.screen = None           # screen_command() when the tester can look at the game
 
     def start(self, godot, run_dir, days, resume=False):
@@ -206,7 +222,7 @@ class Bot:
 
     def restart(self, godot, run_dir, days):
         """After a crash, carry on from the save until the test is over."""
-        if self.restarts >= MAX_RESTARTS:
+        if self.crashes >= CRASH_LIMIT:
             return False
         self.restarts += 1
         for path in (self.out, self.log):
@@ -231,6 +247,9 @@ class Bot:
                 if not re.match(r"\[\d+\] [0-9a-f]+ \(", line)][-40:]   # drop raw C++ frames
         goal = next((m.get("goal") for m in reversed(self.messages) if m.get("goal")), "boot")
         how = self.ended_by or f"exited with code {self.proc.returncode}"
+        killed = not self.ended_by and self.proc.returncode in (-9, 137)
+        if killed:
+            how += f", killed from outside, most likely out of memory (the game held {max(self.memory, default=0)} MB at last count)"
         kind = "hang" if self.ended_by else "crash"
         cause = last_game_frame(log)
         if cause:   # group by where it died, not by what the bot happened to be doing
@@ -241,6 +260,8 @@ class Bot:
         else:
             title = f"Game {'hung' if self.ended_by else 'crashed'} during '{goal}'"
             sig = f"{kind}-{goal}"
+        if killed:
+            title, sig = "Game was killed, most likely for running out of memory", "crash-killed"
         msg = {"type": "bug", "bot": self.name, "run": self.run, "t": int(time.time()), "goal": goal,
                "text": f"{title} ({how})",
                "data": {"sig": sig, "severity": "crash", "title": title, "goal": goal,
@@ -248,9 +269,9 @@ class Bot:
         self.messages.append(msg)
         self.board.post(msg)
         print(f"  [{self.name}] {msg['text']}")
-        if self.crashes == FLAG_AFTER + 1:
+        if self.crashes == CRASH_LIMIT:
             flag = {"type": "warn", "bot": self.name, "run": self.run, "t": int(time.time()), "data": {},
-                    "text": f"FLAG: {self.name}'s game has crashed more than {FLAG_AFTER} times in round {self.run}."}
+                    "text": f"FLAG: {self.name}'s game has crashed {CRASH_LIMIT} times in round {self.run}. All testing stops until that is fixed."}
             self.board.post(flag)
             print("  " + flag["text"])
 
@@ -295,7 +316,13 @@ def gate():
         sys.exit("Testing is paused: there are game changes that are not pushed yet.")
 
 
+def _quit(signum, _frame):
+    sys.exit(f"Stopped by signal {signum}.")      # unwinds, so the testers are stopped too
+
+
 def run_round(args, godot):
+    signal.signal(signal.SIGTERM, _quit)
+    signal.signal(signal.SIGINT, _quit)
     DATA.mkdir(exist_ok=True)
     (DATA / ".gdignore").touch()
     BOARD.touch()
@@ -313,6 +340,7 @@ def run_round(args, godot):
     print(f"\n=== Playtest round {run}: {', '.join(b.name for b in team)}, {args.days} in-game day(s) each ===")
     began = time.time()
     running = []
+    halted = ""
     try:
         for b in team:
             b.start(godot, run_dir, args.days)
@@ -340,19 +368,43 @@ def run_round(args, godot):
                         continue
                     running.remove(b)
                     print(f"  < {b.name} finished after {time.time() - b.started:.0f} s")
+                    if b.crashes >= CRASH_LIMIT:
+                        halted = b.name
+                        for other in running:
+                            stop(other.proc)
+                            other.pump()
+                        running.clear()
+                        break
             if time.time() - progress > 120:
                 progress = time.time()
-                print("  ... " + ", ".join(f"{b.name} {b.state(run_dir).get('elapsed', 0) / 2880 * 24:.1f} h" for b in team))
+                for b in running:
+                    b.memory.append(memory_mb(b.proc))
+                print("  ... " + ", ".join(f"{b.name} {b.state(run_dir).get('elapsed', 0) / 2880 * 24:.1f} h" for b in team)
+                      + "; memory " + ", ".join(f"{b.memory[-1]} MB" for b in running if b.memory))
     finally:
         for b in running:
             stop(b.proc)
     if args.describe:
         describe(run_dir, run, board, team)
-    finish_round(args, run, run_dir, team, time.time() - began)
+    finish_round(args, run, run_dir, team, time.time() - began, halted)
+    write_mutations_log()
     write_page(DATA / "board.html")
+    if halted:
+        sys.exit(f"Testing STOPPED: {halted}'s game crashed {CRASH_LIMIT} times. Fix it, push, resolve, then run again.")
 
 
-def finish_round(args, run, run_dir, team, seconds):
+def write_mutations_log():
+    """Every mutation on the board, round by round, in one readable file."""
+    posts = [m for m in read_lines(BOARD) if (m.get("data") or {}).get("mutation")]
+    out = ["# Mutations log", "", "Written by Lauren, the breeding tester. One line per mutated baby.", ""]
+    for run in sorted({m["run"] for m in posts}):
+        out += [f"## Round {run}", ""] + [f"- {m['data']['entry']}" for m in posts if m["run"] == run] + [""]
+    if not posts:
+        out += ["No mutations seen yet.", ""]
+    (DATA / "mutations_log.md").write_text("\n".join(out), encoding="utf-8")
+
+
+def finish_round(args, run, run_dir, team, seconds, halted=""):
     """Put the round's bugs in bugs.json, decide whether it was clean, write the report."""
     registry = load_json(BUGS, {})
     found = []
@@ -390,7 +442,7 @@ def finish_round(args, run, run_dir, team, seconds):
         state = b.state(run_dir)
         testers.append({"name": b.name, "finished": summary is not None,
                         "hours": round(float(state.get("elapsed", 0)) / 2880 * 24, 1),
-                        "crashes": b.crashes, "flagged": b.crashes > FLAG_AFTER,
+                        "crashes": b.crashes, "flagged": b.crashes >= CRASH_LIMIT, "memory_mb": b.memory,
                         "summary": summary["summary"] if summary else None,
                         "nudges": summary["assists"].get("unstuck nudge", 0) if summary else None,
                         "harness": sorted({m.get("text", "") for m in b.messages if m.get("type") == "harness_error"})})
@@ -401,7 +453,7 @@ def finish_round(args, run, run_dir, team, seconds):
         streak = rounds[-1]["streak"] if rounds else 0      # a trial neither counts nor resets
     for t in testers:
         t["looks"] = len(read_lines(run_dir / "shots" / t["name"].lower() / "shots.jsonl"))
-    rounds.append({"round": run, "days": args.days, "minutes": round(seconds / 60, 1), "bugs": bugs,
+    rounds.append({"round": run, "halted": halted, "days": args.days, "minutes": round(seconds / 60, 1), "bugs": bugs,
                    "clean": clean, "streak": streak, "testers": testers})
     ROUNDS.write_text(json.dumps(rounds, indent=1, ensure_ascii=False), encoding="utf-8")
     write_report(rounds[-1], registry)
@@ -468,6 +520,7 @@ def write_report(rnd, registry):
     out = [f"# Shardbound playtest: round {rnd['round']}", "",
            f"{len(rnd['testers'])} testers, {rnd['days']} in-game day(s) each, {rnd['minutes']} real minutes. "
            f"Clean rounds in a row: **{rnd['streak']} of {CLEAN_NEEDED}**.", "",
+           *([f"**STOPPED EARLY: {rnd['halted']}'s game crashed {CRASH_LIMIT} times.**", ""] if rnd.get("halted") else []),
            f"## Bugs found this round ({len(rnd['bugs'])})", ""]
     for sig in rnd["bugs"]:
         r = registry[sig]
@@ -483,9 +536,12 @@ def write_report(rnd, registry):
     for t in rnd["testers"]:
         out += [f"## {t['name']}", "",
                 f"{t['hours']} in-game hours, {t['crashes']} crash(es){' - **FLAGGED**' if t['flagged'] else ''}, "
-                f"{'finished' if t['finished'] else '**did not finish**'}. Looked at the screen {t.get('looks', 0)} time(s).", ""]
+                f"{'finished' if t['finished'] else '**did not finish**'}. Looked at the screen {t.get('looks', 0)} time(s).",
+                *([f"Memory held by the game: {t['memory_mb'][0]} MB early on, {t['memory_mb'][-1]} MB at the last count, {max(t['memory_mb'])} MB at most."] if t.get("memory_mb") else []), ""]
         s = t["summary"]
         if s:
+            if s.get("goal"):
+                out += [f"**Goal:** {s['goal']}", ""] + [f"- {line}" for line in s.get("progress", [])] + [""]
             out += [f"- Level {s['level']}, {s['deaths']} death(s), stopped at {s['time']}",
                     f"- **NPCs interacted with: {s['npcs']}** ({s['npc_conversations']} conversations): {', '.join(s['npc_names']) or 'none'}",
                     f"- Quests done: {', '.join(s['quests_done']) or 'none'} ({s['quests_active']} still active)",
@@ -552,8 +608,8 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="play one round")
     r.add_argument("--godot", help="path to the Godot 4.7.2 executable")
-    r.add_argument("--days", type=float, default=2.0, help="in-game days each tester plays (less than 2 is a trial)")
-    r.add_argument("--timeout", type=int, default=7200, help="real seconds before a tester counts as hung")
+    r.add_argument("--days", type=float, default=5.0, help="in-game days each tester plays (less than 2 is a trial)")
+    r.add_argument("--timeout", type=int, default=28800, help="real seconds before a tester counts as hung")
     r.add_argument("--stall", type=int, default=300, help="real seconds of silence before a tester counts as hung")
     r.add_argument("--blind", action="store_true", help="play without a screen: faster to start, but no pictures")
     r.add_argument("--describe", action="store_true", help="after the round, have Claude describe glitches in the pictures (needs `pip install anthropic` and API credentials; billed)")

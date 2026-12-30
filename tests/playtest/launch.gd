@@ -15,15 +15,15 @@ static func attach(tree: SceneTree) -> void:
 		tree.quit(3)
 		return
 	var cfg = JSON.parse_string(FileAccess.get_file_as_string("res://tests/playtest/testers.json"))
-	var index := int(args[i + 1])
 	var run := int(args[i + 2])
-	var script: GDScript = load("res://tests/playtest/tester.gd")
+	var index := int(args[i + 1])
+	var who: Dictionary = cfg["testers"][index]
+	var script: GDScript = load("res://tests/playtest/%s.gd" % who.get("script", "tester"))
 	var clock_script: GDScript = load("res://tests/playtest/clock.gd")
 	if script == null or not script.can_instantiate() or clock_script == null or not clock_script.can_instantiate():
 		print("PLAYTEST HARNESS BROKEN: the tester scripts do not load")
 		tree.quit(3)
 		return
-	var who: Dictionary = cfg["testers"][index]
 	var clock: Node = clock_script.new()
 	clock.setup(args[i + 3].path_join(str(who["name"]).to_lower() + ".state.json"), float(args[i + 5]))
 	var bot: Node = script.new()
