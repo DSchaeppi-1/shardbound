@@ -315,79 +315,137 @@ func _kit(k: String) -> void:
 		"plumb_weight":
 			_kp(spine, _cyl(0.006, 0.006, 0.22), "metal", Vector3(0, 0.5, 0.2))
 			_kp(spine, _cone(0.035, 0.08), "metal", Vector3(0, 0.36, 0.2), Vector3(PI, 0, 0))
-		"bone_spaulders":
-			for sx in [-1.0, 1.0]:
-				for i in 3:
-					_kp(spine, _cone(0.025, 0.14), "metal", Vector3(sx * (sh - 0.03 + i * 0.03), 0.66, -0.04 + i * 0.04), Vector3(0, 0, -sx * (0.5 + i * 0.15)))
-		"quill_crest":
+		"shoulder_horns":
+			# Thornwild: one pair of curved horns rising from the shoulders, tips almost meeting.
+			for sx: float in [-1.0, 1.0]:
+				var at := Vector3(sx * (sh - 0.02), 0.68, -0.02)
+				for i in range(1, 6):
+					var t := float(i) / 5.0
+					var nxt := Vector3(sx * lerpf(sh - 0.02, 0.06, pow(t, 0.8)), 0.68 + sin(t * PI * 0.55) * 0.42, -0.02 + t * 0.1)
+					_kp_seg(spine, at, nxt, lerpf(0.045, 0.012, t), "metal")
+					at = nxt
+		"rope_harness":
+			# Skyforge: two tarred ropes crossed over the chest, a belt.
+			_kp_seg(spine, Vector3(-0.2, 0.64, 0.17), Vector3(0.18, 0.12, 0.2), 0.018, "trim")
+			_kp_seg(spine, Vector3(0.2, 0.64, 0.17), Vector3(-0.18, 0.12, 0.2), 0.018, "trim")
+			_kp(spine, _torus(0.2, 0.225), "trim", Vector3(0, 0.1, 0.01))
+		"counterweight":
+			# ...and the small iron counterweight on a rope at the hip, machine tags beside it.
+			_kp_seg(spine, Vector3(0.2, 0.1, 0.12), Vector3(0.22, -0.12, 0.13), 0.008, "trim")
+			_kp(spine, _box(Vector3(0.06, 0.08, 0.05)), "metal", Vector3(0.22, -0.16, 0.13))
+			for i in 3:
+				_kp(spine, _box(Vector3(0.03, 0.045, 0.005)), "metal", Vector3(-0.16 + i * 0.035, 0.03 - i * 0.012, 0.21), Vector3(0, 0, 0.2 * (i - 1)))
+		"knot_belt":
+			# Gilded Tally: a cord belt knotted once for each open debt.
+			_kp(spine, _torus(0.2, 0.22), "metal", Vector3(0, 0.1, 0.01))
 			for i in 4:
-				_kp(head, _cone(0.02, 0.16 - i * 0.02), "trim", Vector3(0, 0.36, 0.02 - i * 0.06), Vector3(-0.5 - i * 0.2, 0, 0))
-		"goggles":
-			for ex in [-0.05, 0.05]:
-				_kp(head, _cyl(0.03, 0.03, 0.03), "metal", Vector3(ex, 0.27, 0.13), Vector3(PI / 2, 0, 0))
-				_kp(head, _sphere(0.022), "glow", Vector3(ex, 0.27, 0.15))
-		"back_tank":
-			_kp(spine, _capsule(0.07, 0.3), "metal", Vector3(0.0, 0.38, -0.21))
-			_kp(spine, _capsule(0.045, 0.2), "glow", Vector3(0.0, 0.38, -0.27))
+				var x := -0.09 + i * 0.06
+				_kp_seg(spine, Vector3(x, 0.09, 0.21), Vector3(x + 0.01, -0.07 - i * 0.02, 0.22), 0.007, "metal")
+				_kp(spine, _sphere(0.014), "trim", Vector3(x + 0.005, -0.01 - i * 0.01, 0.22))
+		"wax_seal":
+			_kp(spine, _cyl(0.05, 0.05, 0.015), "glow", Vector3(0, 0.44, 0.205), Vector3(PI / 2, 0, 0))
+			_kp(spine, _cyl(0.03, 0.03, 0.02), "trim", Vector3(0, 0.44, 0.215), Vector3(PI / 2, 0, 0))
+		"throat_wrap":
+			# Cinderhorde: felt wound round the throat...
+			for i in 3:
+				_kp(spine, _torus(0.07, 0.105), "trim", Vector3(0, 0.66 + i * 0.035, 0.0))
+		"back_horn":
+			# ...and a flared horn slung across the back, bell over the shoulder.
+			var a := Vector3(-0.14, 0.18, -0.2)
+			var b := Vector3(0.16, 0.66, -0.2)
+			_kp_seg(spine, a, a.lerp(b, 0.6), 0.025, "metal")
+			var bell := _kp(spine, _cyl(0.11, 0.03, 0.18), "metal", a.lerp(b, 0.82))
+			bell.basis = _up_to(b - a)
+			_kp(spine, _cyl(0.1, 0.1, 0.01), "glow", b + (b - a).normalized() * 0.01).basis = bell.basis
+		"hair_rods":
+			# Stormroot: copper rods in the hair that fork, and fork again.
+			for sx: float in [-1.0, 1.0]:
+				var root := Vector3(sx * 0.07, 0.3, -0.06)
+				var mid := root + Vector3(sx * 0.04, 0.12, -0.03)
+				_kp_seg(head, root, mid, 0.008, "metal")
+				for f: float in [-1.0, 1.0]:
+					var tip := mid + Vector3(sx * 0.02 + f * 0.025, 0.06, -0.01)
+					_kp_seg(head, mid, tip, 0.006, "metal")
+					_kp(head, _sphere(0.008), "glow", tip)
+		"split_sash":
+			# White rope over one shoulder that splits in two at the waist.
+			var top := Vector3(-0.2, 0.64, 0.18)
+			var fork := Vector3(0.06, 0.28, 0.21)
+			_kp_seg(spine, top, fork, 0.02, "cloak")
+			_kp_seg(spine, fork, Vector3(0.2, 0.06, 0.19), 0.016, "cloak")
+			_kp_seg(spine, fork, Vector3(0.02, 0.02, 0.21), 0.016, "cloak")
+		"reed_hat":
+			# Rotbloom: a broad reed hat, its underside layered like gills.
+			_kp(head, _cyl(0.05, 0.34, 0.1), "trim", Vector3(0, 0.38, 0))
+			for i in 3:
+				_kp(head, _cyl(0.3 - i * 0.06, 0.3 - i * 0.06, 0.012), "cloak", Vector3(0, 0.325 - i * 0.008, 0))
+		"sewn_sleeve":
+			# Veilmind: the left sleeve sewn shut over a hand they no longer remember losing.
+			var arm: Node3D = elbow_l if elbow_l else arm_l
+			if arm:
+				_kp(arm, _capsule(0.06, 0.34), "cloak", Vector3(0, -0.3, 0.0))
+				_kp(arm, _sphere(0.062), "cloak", Vector3(0, -0.46, 0.0))
+				_kp(arm, _box(Vector3(0.008, 0.012, 0.11)), "metal", Vector3(0, -0.5, 0.0))
+		"blanket_cloak":
+			# Verdant Wardens: an undyed blanket over the shoulders, rolled at the neck.
+			_kp(spine, _capsule(0.05, 0.56), "trim", Vector3(0, 0.66, -0.06), Vector3(0, 0, PI / 2))
+			_kp(spine, _box(Vector3(0.52, 0.62, 0.04)), "trim", Vector3(0, 0.36, -0.19), Vector3(-0.08, 0, 0))
+			for sx: float in [-1.0, 1.0]:
+				_kp(spine, _box(Vector3(0.12, 0.44, 0.035)), "trim", Vector3(sx * 0.22, 0.44, 0.05), Vector3(0, 0, sx * 0.08))
+		"bell_crook":
+			# ...and a shepherd's crook across the back, hung with silver bells.
+			var c0 := Vector3(-0.22, -0.1, -0.24)
+			var c1 := Vector3(0.24, 0.95, -0.24)
+			_kp_seg(spine, c0, c1, 0.014, "cloak")
+			var hook := _kp(spine, _torus(0.05, 0.065), "cloak", c1 + Vector3(-0.05, 0.03, 0))
+			hook.rotation = Vector3(0, PI / 2, 0)
+			for i in 2:
+				var bp := c1.lerp(c0, 0.12 + i * 0.08) + Vector3(0, -0.05, 0.02)
+				_kp(spine, _cyl(0.004, 0.022, 0.035), "metal", bp)
+		"quilted_collar":
+			# Quickgene: a round quilted collar.
+			_kp(spine, _torus(0.1, 0.19), "trim", Vector3(0, 0.66, 0))
+			for i in 8:
+				var aq := TAU * i / 8.0
+				_kp(spine, _sphere(0.035), "trim", Vector3(sin(aq) * 0.145, 0.67, cos(aq) * 0.145))
+		"half_mask":
+			_kp(head, _box(Vector3(0.2, 0.07, 0.04)), "trim", Vector3(0, 0.13, 0.15))
 		"fungal_caps":
 			for sx in [-1.0, 1.0]:
 				var c := _kp(spine, _sphere(0.1), "trim", Vector3(sx * sh, 0.66, 0))
 				c.scale = Vector3(1.0, 0.35, 1.0)
 				_kp(spine, _sphere(0.02), "glow", Vector3(sx * (sh - 0.04), 0.69, 0.06))
-		"rag_tails":
-			if cape:
-				for i in 3:
-					_kp(cape, _box(Vector3(0.07, 0.5 + i * 0.12, 0.01)), "trim", Vector3(-0.14 + i * 0.14, -0.55 - i * 0.06, -0.01))
-		"bead_strands":
-			for i in 9:
-				var t := float(i) / 8.0
-				_kp(spine, _sphere(0.018), "metal", Vector3(lerpf(-0.17, 0.17, t), 0.52 - sin(t * PI) * 0.12, 0.2))
-		"halo_disc":
-			var h := MeshInstance3D.new()
-			var tm := TorusMesh.new()
-			tm.inner_radius = 0.17
-			tm.outer_radius = 0.19
-			h.mesh = tm
-			h.material_override = _mats["metal"]
-			h.position = Vector3(0, 0.24, -0.16)
-			h.rotation.x = PI / 2
-			head.add_child(h)
-			outfit_parts += 1
-		"spiked_pauldrons":
-			for sx in [-1.0, 1.0]:
-				var pd := _kp(spine, _sphere(0.11), "metal", Vector3(sx * sh, 0.64, 0))
-				pd.scale = Vector3(1.0, 0.7, 1.0)
-				for i in 3:
-					_kp(spine, _cone(0.022, 0.12), "metal", Vector3(sx * (sh + 0.02), 0.7, -0.06 + i * 0.06), Vector3(0, 0, -sx * 0.4))
-		"chain_sash":
-			for i in 8:
-				var t2 := float(i) / 7.0
-				var lk := _kp(spine, _cyl(0.022, 0.022, 0.012), "metal", Vector3(lerpf(-0.18, 0.18, t2), lerpf(0.58, 0.08, t2), 0.19), Vector3(PI / 2, 0, 0))
-				lk.scale = Vector3(1.0, 1.0, 1.6)
-		"wing_pauldrons":
-			for sx in [-1.0, 1.0]:
-				for i in 3:
-					_kp(spine, _box(Vector3(0.05, 0.26 - i * 0.05, 0.02)), "metal", Vector3(sx * (sh + 0.02), 0.72, 0.04 - i * 0.07), Vector3(0, 0, -sx * (0.7 + i * 0.12)))
-		"crest_plume":
-			_kp(head, _box(Vector3(0.03, 0.12, 0.26)), "trim", Vector3(0, 0.37, -0.05))
-		"half_mask":
-			_kp(head, _box(Vector3(0.2, 0.07, 0.04)), "trim", Vector3(0, 0.13, 0.15))
-		"leaf_mantle":
-			for i in 7:
-				var a := -1.2 + float(i) * 0.4
-				var lf := _kp(spine, _sphere(0.07), "cloak", Vector3(sin(a) * 0.26, 0.6, cos(a) * 0.16), Vector3(0, a, 0.3))
-				lf.scale = Vector3(0.5, 0.12, 1.0)
-		"antler_circlet":
-			for sx in [-1.0, 1.0]:
-				_kp(head, _cone(0.015, 0.16), "metal", Vector3(sx * 0.08, 0.36, 0.02), Vector3(0, 0, -sx * 0.4))
-				_kp(head, _cone(0.01, 0.08), "metal", Vector3(sx * 0.13, 0.4, 0.02), Vector3(0, 0, -sx * 1.0))
 		"vial_pack":
 			for i in 3:
 				_kp(spine, _capsule(0.022, 0.09), "glow", Vector3(-0.12 + i * 0.06, 0.03, 0.15))
-		"frill_collar":
-			for i in 7:
-				var a2 := -1.1 + float(i) * 0.37
-				_kp(spine, _cone(0.03, 0.12), "trim", Vector3(sin(a2) * 0.15, 0.7, cos(a2) * 0.1 - 0.02), Vector3(0.5, a2, 0))
+
+
+## A round bar from a to b (horns, ropes, rods).
+func _kp_seg(parent: Node3D, a: Vector3, b: Vector3, r: float, mat: String) -> MeshInstance3D:
+	var m := _kp(parent, _cyl(r, r, maxf(a.distance_to(b), 0.001)), mat, (a + b) * 0.5)
+	if a.distance_to(b) > 0.0001:
+		m.basis = _up_to(b - a)
+	return m
+
+
+## A rotation taking +Y onto `dir` (safe for straight down).
+static func _up_to(dir: Vector3) -> Basis:
+	var d := dir.normalized()
+	if d.dot(Vector3.UP) < -0.9999:
+		return Basis(Vector3.RIGHT, PI)
+	if d.dot(Vector3.UP) > 0.9999:
+		return Basis()
+	var axis := Vector3.UP.cross(d).normalized()
+	return Basis(axis, acos(clampf(Vector3.UP.dot(d), -1.0, 1.0)))
+
+
+static func _torus(inner: float, outer: float) -> TorusMesh:
+	var t := TorusMesh.new()
+	t.inner_radius = inner
+	t.outer_radius = outer
+	t.rings = 20
+	t.ring_segments = 8
+	return t
 
 
 func _kp(parent: Node3D, mesh: Mesh, mat: String, at: Vector3, rot: Vector3 = Vector3.ZERO) -> MeshInstance3D:
