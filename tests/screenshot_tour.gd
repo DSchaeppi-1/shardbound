@@ -732,6 +732,33 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for mcr in mcs:
 			mcr.queue_free()
 		p.visible = true
+	# M24 waystones: a roadside shrine at dusk, then its travel list.
+	if only.split(",").has("waystone"):
+		var wsd: Dictionary = GameData.waystone_sites()[3]
+		var wsp: Vector3 = wsd["pos"]
+		main.streamer.ensure_loaded(wsp)
+		for w: Dictionary in GameData.waystone_sites():
+			if not GameState.waystones_known.has(w["id"]):
+				GameState.waystones_known.append(w["id"])
+		for n in main.waystones:
+			n._dim(false)
+		p.global_position = wsp + Vector3(7.0, 0, 5.0)
+		p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 1.0
+		var wl := wsp - p.global_position
+		p._yaw = atan2(-wl.x, -wl.z)
+		p._pitch = -0.05
+		p.spring.spring_length = 5.0
+		main.time_of_day = 0.76
+		for i in 80:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("waystone.png"))
+		print("saved waystone")
+		main.hud.open_travel(wsd["id"])
+		for i in 6:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("waystone_list.png"))
+		print("saved waystone_list")
+		main.hud.close_panel()
 	# M24 the Bandit Keep, from the road side (outside the gate) and from above.
 	for kshot in ["keep", "keep_air"]:
 		if not only.split(",").has(kshot):

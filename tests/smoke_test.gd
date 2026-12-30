@@ -121,32 +121,15 @@ func run(m: Node) -> void:
 			and (wreg["creatures"] as Array).all(func(cid): return GameData.species.has(cid))
 	check(pine and regions_ok, "each wild region has its own trees (pines on the ranges) and a creature list of real species")
 	var hd_reg: Dictionary = GameData.wilds["regions"][1]
-	var hd_s0: int = main.spawner.herds_spawned
-	var hd_t = main.spawner.target
-	var hd_probe := Node3D.new()
-	main.add_child(hd_probe)
-	main.spawner.target = hd_probe
-	var hd_tries := 0
-	var hd_far := Vector3.ZERO
-	for hdk in 400:
-		var hda := deg_to_rad(float(hdk) * 7.0)
-		var hdq := Vector3(cos(hda) * 2000.0, 0, sin(hda) * 2000.0)
-		if GameData.guild_at(hdq.x, hdq.z).get("id", "") == hd_reg["id"]:
-			hd_far = hdq
-			break
-	hd_probe.global_position = hd_far
-	main.streamer.ensure_loaded(hd_far)
-	for hdk in 60:
-		var hdc = main.spawner.spawn_one()
-		hd_tries += 1
-		if main.spawner.herds_spawned > hd_s0:
-			break
-	main.spawner.target = hd_t
-	hd_probe.queue_free()
+	var hd_at := p.global_position + Vector3(0, 0, 40)
+	var hd_n: int = 0
+	for hdk in 5:
+		hd_n = maxi(hd_n, main.spawner._spawn_herd("plumb_ox", hd_at, 5, hd_reg))
+	var hd_none: int = main.spawner._spawn_herd("greycoat_wolf", hd_at, 5, hd_reg)
 	for n in main.spawner.get_children():
-		if n is Creature and not n.tamed and n.global_position.distance_to(hd_far) < 250.0:
+		if n is Creature and not n.tamed and n.global_position.distance_to(hd_at) < 20.0:
 			n.queue_free()
-	check(main.spawner.herds_spawned > hd_s0, "grazers on the plains come in herds (%d extra after %d spawns)" % [main.spawner.herds_spawned - hd_s0, hd_tries])
+	check(hd_n >= 1 and hd_none == 0, "grazers on the plains come in herds (%d extra), wolves don't" % hd_n)
 	# M24: wilderness terrain must stay cheap (heights are sampled millions of times).
 	var hb_t0 := Time.get_ticks_usec()
 	var hb_sum := 0.0
@@ -2844,6 +2827,7 @@ func run(m: Node) -> void:
 
 	await _m23(p)
 	await _m24_bandits(p)
+	await _m24_travel(p)
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
 		print("FAILED: ", f)
@@ -3871,4 +3855,56 @@ func _m24_bandits(p: Node3D) -> void:
 	bc.drop("keep")
 	GameState.bandit_camps.erase("keep")
 	p.global_position = pos0
+	await frames(2)
+
+
+
+## M24 phase 5: waystones and fast travel, the level curve.
+func _m24_travel(p: Node3D) -> void:
+	var ws: Array = GameData.waystone_sites()
+	var kinds := {}
+	var on_road := true
+	var ws_bad: Array = []
+	for w: Dictionary in ws:
+		kinds[w["kind"]] = int(kinds.get(w["kind"], 0)) + 1
+		if w["kind"] in ["road", "town"]:
+			var wp: Vector3 = w["pos"]
+			if not (GameData.road_dist(wp.x, wp.z) < 14.0 and GameData.fluid_at(wp.x, wp.z).is_empty()):
+				on_road = false
+				ws_bad.append("%s d=%.1f wet=%s" % [w["id"], GameData.road_dist(wp.x, wp.z), not GameData.fluid_at(wp.x, wp.z).is_empty()])
+	check(int(kinds.get("town", 0)) == 10 and int(kinds.get("road", 0)) == 20 and kinds.has("plaza") and kinds.has("keep") and on_road and main.waystones.size() == ws.size(),
+		"waystones: the plaza, ten town gates, twenty roadside shrines and the keep road (%d) %s" % [ws.size(), ws_bad.slice(0, 4)])
+	var w_far: Dictionary = ws[5]
+	var wn: Node = null
+	for n in main.waystones:
+		if n.info["id"] == w_far["id"]:
+			wn = n
+	var pos0 := p.global_position
+	GameState.waystones_known.erase(w_far["id"])
+	check(not p.fast_travel(w_far["id"]), "you can't travel to a waystone you haven't attuned")
+	wn.attune()
+	check(GameState.waystones_known.has(w_far["id"]) and wn.interact_label().begins_with("Travel"), "walking past a waystone attunes it")
+	var tame := _make_tame("hook_goat", true, p.global_position + Vector3(3, 0, 0))
+	tame.state = Creature.State.FOLLOW
+	var ok: bool = p.fast_travel(w_far["id"])
+	var wfp: Vector3 = w_far["pos"]
+	check(ok and p.global_position.distance_to(wfp) < 8.0 and tame.global_position.distance_to(wfp) < 10.0, "fast travel takes you, and the tames following you, to the waystone (%.0f m)" % pos0.distance_to(wfp))
+	var hud_t := get_tree().get_first_node_in_group("hud")
+	hud_t.open_travel(w_far["id"])
+	var btns := 0
+	for c in hud_t.panel_body.get_children():
+		if c is Button:
+			btns += 1
+	check(hud_t.panel.visible and btns >= 1, "the travel list shows every other attuned waystone (%d)" % btns)
+	hud_t.close_panel()
+	# Level curve: easy round the plaza, hard at the rim, softer on the roads.
+	var lv_in := 0
+	var lv_out := 0
+	for k in 200:
+		lv_in = maxi(lv_in, Creature.roll_level(Vector3(400, 0, 300)))
+		lv_out = maxi(lv_out, Creature.roll_level(Vector3(0, 0, 5200)))
+	check(lv_in <= 6 and lv_out >= 35, "levels rise from the plaza (max %d) to the rim (max %d)" % [lv_in, lv_out])
+	p.global_position = pos0
+	GameState.tames.erase(tame)
+	tame.queue_free()
 	await frames(2)

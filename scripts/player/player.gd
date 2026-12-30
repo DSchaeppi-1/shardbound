@@ -1156,3 +1156,47 @@ func _tick_m23(dt: float) -> void:
 		if GameState.health <= 0.0:
 			dots.clear()
 			_respawn()
+
+
+
+# ------------------------------------------------------------------ M24 fast travel
+
+var travels := 0          # tests
+
+
+## Step through a waystone to another attuned one. Your mount and the tames
+## following you come along. Not while a fight is on.
+func fast_travel(id: String) -> bool:
+	var w := GameData.waystone(id)
+	if w.is_empty() or not GameState.waystones_known.has(id):
+		return false
+	var main := get_tree().current_scene
+	if main and main.has_method("combat_intensity") and float(main.combat_intensity()) > 0.3:
+		Events.say("You can't travel in the middle of a fight")
+		return false
+	var dest: Vector3 = w["pos"] + Vector3(3.0, 0, 3.0)
+	dest.y = GameData.height(dest.x, dest.z) + 1.0
+	var from := global_position
+	var party: Array = []
+	for t in GameState.tames:
+		if is_instance_valid(t) and t != riding and t.state == Creature.State.FOLLOW and t.global_position.distance_to(from) < 40.0:
+			party.append(t)
+	FX.play("light_nova", from + Vector3.UP, 1.2)
+	if main and main.get("streamer"):
+		main.streamer.ensure_loaded(dest)
+	if riding:
+		riding.global_position = dest
+		riding.velocity = Vector3.ZERO
+	global_position = dest + (Vector3.UP * 1.9 * float(riding.def.get("size", 1.0)) if riding else Vector3.ZERO)
+	velocity = Vector3.ZERO
+	for k in party.size():
+		var a := TAU * k / maxf(party.size(), 1.0)
+		var tp := dest + Vector3(cos(a) * 4.0, 0, sin(a) * 4.0)
+		tp.y = GameData.height(tp.x, tp.z) + 1.0
+		party[k].global_position = tp
+		party[k].velocity = Vector3.ZERO
+	FX.play("light_nova", dest + Vector3.UP, 1.4)
+	Sound.play("nova", dest, 1.2)
+	Events.say("You step through the waystone to %s" % w["name"])
+	travels += 1
+	return true

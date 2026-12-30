@@ -45,6 +45,7 @@ var _companion_t := 0.0
 var senses: Dictionary = {}         # M23 creature senses: kind -> {"t": seconds left, "range": m}
 var buffs: Dictionary = {}          # M23 timed bonuses (Rain Call): key -> {"t": s, "mult": x}
 var veil_t := 0.0                   # M23 Shadow Veil active (refreshed by the veiling tame)
+var waystones_known: Array = ["plaza"]   # M24: attuned waystone ids (fast travel)
 var bandit_camps: Dictionary = {}   # M24: camp id -> {"state": "cleared" | "looted", "day": game day}
 var veil_detect := 1.0              # fraction of the usual range wild creatures notice the walker at
 
@@ -518,7 +519,7 @@ func save_game(slot: String = "") -> bool:
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
 		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "candles": candles, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen, "people_met": people_met,
-		"side": side, "side_done": side_done, "side_track": side_track, "bandit_camps": bandit_camps,
+		"side": side, "side_done": side_done, "side_track": side_track, "bandit_camps": bandit_camps, "waystones": waystones_known,
 		"time_of_day": float(get_tree().current_scene.get("time_of_day")) if get_tree().current_scene and get_tree().current_scene.get("time_of_day") != null else 0.3,
 		"day_count": int(get_tree().current_scene.get("day_count")) if get_tree().current_scene and get_tree().current_scene.get("day_count") != null else 0, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
@@ -580,6 +581,7 @@ func delete_save(slot: String) -> void:
 ## Fresh-run state (quit to title): the world scene is reloaded afterwards.
 func reset_state() -> void:
 	bandit_camps = {}
+	waystones_known = ["plaza"]
 	senses = {}
 	buffs = {}
 	_companion = {}
@@ -658,6 +660,7 @@ func load_game(slot: String = "") -> Dictionary:
 	side_done = (d.get("side_done", {}) as Dictionary).duplicate(true)
 	side_track = str(d.get("side_track", ""))
 	bandit_camps = (d.get("bandit_camps", {}) as Dictionary).duplicate(true)
+	waystones_known = (d.get("waystones", ["plaza"]) as Array).duplicate()
 	explored = {}
 	for ek in d.get("explored", []):
 		explored[str(ek)] = true

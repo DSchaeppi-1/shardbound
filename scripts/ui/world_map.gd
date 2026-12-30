@@ -133,6 +133,19 @@ func _draw() -> void:
 	var main := get_tree().current_scene
 	# Markers, only where explored.
 	if main:
+		# M24: attuned waystones, bandit camps you have seen, the Bandit Keep.
+		for w: Dictionary in GameData.waystone_sites():
+			if GameState.waystones_known.has(w["id"]):
+				_diamond(to_screen(w["pos"]), 5.0, Color(0.45, 0.85, 1.0))
+		var bcm = main.get("bandit_camps")
+		if bcm:
+			var font2 := get_theme_default_font()
+			for st: Dictionary in bcm.sites:
+				if GameState.is_explored(st["pos"]):
+					var sp := to_screen(st["pos"])
+					var col := Color(0.95, 0.3, 0.2) if GameState.bandit_camp_state(st["id"]) == "" else Color(0.6, 0.6, 0.55)
+					draw_string_outline(font2, sp + Vector2(-6, 6), "☠" if st["size"] == "keep" else "⚔", HORIZONTAL_ALIGNMENT_LEFT, -1, 16 if st["size"] == "keep" else 12, 4, Color(0, 0, 0, 0.8))
+					draw_string(font2, sp + Vector2(-6, 6), "☠" if st["size"] == "keep" else "⚔", HORIZONTAL_ALIGNMENT_LEFT, -1, 16 if st["size"] == "keep" else 12, col)
 		for a in main.get("altars") if main.get("altars") != null else []:
 			if is_instance_valid(a) and GameState.is_explored(a.global_position):
 				_diamond(to_screen(a.global_position), 7.0, Color(0.9, 0.25, 0.2))

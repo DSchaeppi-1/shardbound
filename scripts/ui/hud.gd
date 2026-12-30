@@ -882,6 +882,7 @@ func toggle_panel(mode: String) -> void:
 		"settings": _fill_settings()
 		"coop": _fill_coop()
 		"bestiary": _fill_bestiary()
+		"travel": _fill_travel()
 
 
 # ------------------------------------------------------------------ settings
@@ -1793,3 +1794,41 @@ func tame_text(pl: Node) -> String:
 	if not parts.is_empty():
 		lines.append("Companions: " + ", ".join(parts))
 	return "\n".join(lines)
+
+
+
+# ------------------------------------------------------------------ M24 fast travel
+
+var travel_from := ""
+
+
+func open_travel(from_id: String) -> void:
+	travel_from = from_id
+	if panel.visible and _panel_mode == "travel":
+		_fill_travel()
+	else:
+		toggle_panel("travel")
+
+
+## Every attuned waystone, nearest first, with the road distance saved.
+func _fill_travel() -> void:
+	_clear_panel("Waystones - travel")
+	var here: Dictionary = GameData.waystone(travel_from)
+	var from_p: Vector3 = here.get("pos", Vector3.ZERO)
+	var known: Array = GameData.waystone_sites().filter(func(w): return GameState.waystones_known.has(w["id"]) and w["id"] != travel_from)
+	known.sort_custom(func(a, b): return (a["pos"] as Vector3).distance_to(from_p) < (b["pos"] as Vector3).distance_to(from_p))
+	var hint := _label("Walk past a waystone to attune it. %d of %d attuned." % [GameState.waystones_known.size(), GameData.waystone_sites().size()], 13, Color(0.8, 0.8, 0.75))
+	panel_body.add_child(hint)
+	if known.is_empty():
+		panel_body.add_child(_label("No other waystone is attuned yet.", 15))
+		return
+	for w: Dictionary in known:
+		var b := Button.new()
+		var km: float = (w["pos"] as Vector3).distance_to(from_p) / 1000.0
+		b.text = "%s   (%.1f km)" % [w["name"], km]
+		var wid: String = w["id"]
+		b.pressed.connect(func():
+			var pl := get_tree().get_first_node_in_group("player")
+			if pl and pl.has_method("fast_travel") and pl.fast_travel(wid):
+				close_panel())
+		panel_body.add_child(b)
