@@ -30,18 +30,22 @@ ORDER = {"weapon": 0, "tool": 1, "offhand": 2, "armor": 3, "ammo": 4, "saddle": 
 TIER_ORDER = ["primitive", "hunter", "iron", "elemental", "aethersteel"]
 # Style probe: one weapon, one armor piece and the club across the whole ladder.
 PROBES = [["wooden_club", "primitive_sword", "hunter_sword", "iron_sword", "elemental_sword", "aether_blade"],
-          ["primitive_helm", "hunter_helm", "iron_helm", "elemental_helm", "aethersteel_helm", "cinderhorde_weapon"]]
+          ["primitive_helm", "hunter_helm", "iron_helm", "elemental_helm", "aethersteel_helm", "cinderhorde_weapon"],
+          # hard cases: thin, flat, hanging, long, and a worn item (icon only)
+          ["hunter_bow", "iron_shield", "rotbloom_circle_offhand", "stone_pick", "aethersteel_staff",
+           "saddle_mosshulk"]]
 
 
 def fingerprint(art: dict) -> str:
-    key = json.dumps([art["prompt"], art.get("faces"), art.get("tex")])
+    key = json.dumps([art["prompt"], art.get("faces"), art.get("tex"), art.get("mesh", True)])
     return hashlib.sha1(key.encode()).hexdigest()[:12]
 
 
 def chunk_item(iid: str, e: dict) -> dict:
     a = e["art"]
     return {"id": iid, "name": e["name"], "kind": a["kind"], "tier": a.get("tier", ""), "prompt": a["prompt"],
-            "faces": a.get("faces"), "tex": a.get("tex"), "seed": seed_for(iid), "sha": fingerprint(a)}
+            "faces": a.get("faces"), "tex": a.get("tex"), "mesh": a.get("mesh", True), "seed": seed_for(iid),
+            "sha": fingerprint(a)}
 
 
 def write_chunk(cid: str, items: list) -> dict:

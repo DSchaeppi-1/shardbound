@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_014",
- "sha": "f1f3dfdd0183",
+ "sha": "12f8a02bdfb7",
  "items": [
   {
    "id": "aethersteel_gloves",
    "name": "Aethersteel Gauntlets",
    "kind": "armor",
    "tier": "aethersteel",
-   "prompt": "pair of gauntlets, displayed alone, no hands inside, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "a pair of empty gauntlets, floating, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 12800,
    "tex": 1024,
+   "mesh": false,
    "seed": 1862000916,
-   "sha": "c6c2ae858aff"
+   "sha": "7f38b47f375f"
   },
   {
    "id": "aethersteel_helm",
    "name": "Aethersteel Helm",
    "kind": "armor",
    "tier": "aethersteel",
-   "prompt": "helmet, displayed alone, no head inside, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "an empty helmet, floating, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 12800,
    "tex": 1024,
+   "mesh": false,
    "seed": 348269798,
-   "sha": "6b93b2d45d49"
+   "sha": "ffca099964d9"
   },
   {
    "id": "aethersteel_legs",
    "name": "Aethersteel Greaves",
    "kind": "armor",
    "tier": "aethersteel",
-   "prompt": "leg armor, displayed alone, no legs inside, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "a pair of empty armored greaves, floating, transcendent masterpiece, divinely inspired work that only the greatest artisans could achieve, flawless graceful proportions, intricate filigree and luminous rune engravings, radiant soft glow, awe-inspiring, sacred and ceremonial, made of pale luminous blue aethersteel with glowing rune channels and small floating shards, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 12800,
    "tex": 1024,
+   "mesh": false,
    "seed": 477912483,
-   "sha": "e234551b1b70"
+   "sha": "05d686f01924"
   },
   {
    "id": "elemental_boots",
    "name": "Elemental Boots",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "pair of armored boots, displayed alone, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "a pair of empty armored boots, floating, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 1798294438,
-   "sha": "a1ed71a328ef"
+   "sha": "f3edde9a0f57"
   },
   {
    "id": "elemental_chest",
    "name": "Elemental Cuirass",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "chest armor, displayed alone on no body, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "an empty breastplate cuirass, floating, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 3634689192,
-   "sha": "1ae0a30cf267"
+   "sha": "0af583d9f064"
   },
   {
    "id": "elemental_gloves",
    "name": "Elemental Gauntlets",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "pair of gauntlets, displayed alone, no hands inside, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "a pair of empty gauntlets, floating, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 1140232585,
-   "sha": "9e5451ce9f08"
+   "sha": "5bddeb34b63f"
   }
  ]
 }

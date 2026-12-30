@@ -1,72 +1,78 @@
 {
  "chunk": "chunk_019",
- "sha": "1f1e00c39e32",
+ "sha": "d3f9330b61fb",
  "items": [
   {
    "id": "cinderhorde_gloves",
    "name": "Cinder Gauntlets",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "pair of gauntlets, displayed alone, no hands inside, Cinderhorde guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "a pair of empty gauntlets, floating, Cinderhorde guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 4286428815,
-   "sha": "e94e15cf738e"
+   "sha": "a821db921102"
   },
   {
    "id": "cinderhorde_helm",
    "name": "Cinder Helm",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "helmet, displayed alone, no head inside, Cinderhorde guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "an empty helmet, floating, Cinderhorde guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 582790079,
-   "sha": "57a5a281f168"
+   "sha": "b3509216d3e1"
   },
   {
    "id": "cinderhorde_legs",
    "name": "Cinder Greaves",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "leg armor, displayed alone, no legs inside, Cinderhorde guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "a pair of empty armored greaves, floating, Cinderhorde guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of jagged black obsidian plates with molten orange cracks and ember spikes, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 3107667458,
-   "sha": "65a02a41af0f"
+   "sha": "ec64b1574c0c"
   },
   {
    "id": "gilded_accord_boots",
    "name": "Tally Boots",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "pair of armored boots, displayed alone, Gilded Tally guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "a pair of empty armored boots, floating, Gilded Tally guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 75491125,
-   "sha": "ef4fc9062f2f"
+   "sha": "f9457946d0c5"
   },
   {
    "id": "gilded_accord_chest",
    "name": "Tally Cuirass",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "chest armor, displayed alone on no body, Gilded Tally guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "an empty breastplate cuirass, floating, Gilded Tally guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 2802096879,
-   "sha": "b1df2137b019"
+   "sha": "52d5090f7757"
   },
   {
    "id": "gilded_accord_gloves",
    "name": "Tally Gauntlets",
    "kind": "armor",
    "tier": "elemental",
-   "prompt": "pair of gauntlets, displayed alone, no hands inside, Gilded Tally guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "a pair of empty gauntlets, floating, Gilded Tally guild armor, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, bearing the guild's emblems, made of black lacquered steel with gold filigree, coin inlays and ledger-line engravings, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 2585698702,
-   "sha": "2953f663f8c2"
+   "sha": "80b0815cdb19"
   }
  ]
 }

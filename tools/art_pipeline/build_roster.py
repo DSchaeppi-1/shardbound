@@ -22,9 +22,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 # schnell ignores negative prompts, so subject + craftsmanship come first and
 # plainness is described in positive words.
 #   prompt = <subject>, <craftsmanship>, made of <materials>, <STYLE_TAIL>
-STYLE_TAIL = ("painterly fantasy game prop, hand-painted texture, single object, centered, whole object in "
-              "frame with margin, three-quarter view, soft even studio light, plain light grey background, "
-              "no text, no hands, no character")
+STYLE_TAIL = ("stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, "
+              "bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, "
+              "isolated single object floating in empty space, centered, whole object in frame with margin, "
+              "three-quarter view, soft even studio light, plain light grey background")
 
 # Craftsmanship ladder, one rung per tier. detail scales the mesh triangle budget,
 # tex is the baked texture size: plain items get simple meshes, masterworks the most.
@@ -53,6 +54,11 @@ GUILD_CRAFT = {
     "aethersteel": CRAFT["aethersteel"]["text"] + ", bearing the guild's emblems",
 }
 BASE_FACES = {"weapon": 6000, "tool": 5000, "ammo": 4000, "offhand": 7000, "armor": 8000, "saddle": 8000}
+# Which kinds get a TripoSR mesh. Armor and saddles are worn: the game builds them
+# fitted to the character / creature rig (scripts/items/armory.gd), and TripoSR
+# turns hollow shapes into blobs, so they get concept art + icons only.
+# Every kind gets a transparent icon. Flip to True to mesh them anyway.
+MESH_KINDS = {"weapon": True, "tool": True, "ammo": True, "offhand": True, "armor": False, "saddle": False}
 
 # The bare-minimum archetype of each thing, used for Primitive so low tiers read
 # as "a proper shaped object", not fantasy props. FORMS gives other tiers a
@@ -71,11 +77,11 @@ PLAIN = {
     "pick": "a pointed stone tied crosswise to a short wooden handle",
     "hatchet": "a chipped flint blade wedged into a short wooden handle and bound with twine",
     "arrows": "bundle of five straight sticks with sharpened stone tips and a few feathers, tied with cord",
-    "helm": "a simple cap of woven bark and hide, displayed alone, no head inside",
-    "chest": "a plain vest of woven reeds and bark strips, displayed alone on no body",
-    "gloves": "a pair of plain wrappings of hide and twine, displayed alone, no hands inside",
-    "legs": "plain leg wraps of bark and hide tied with twine, displayed alone, no legs inside",
-    "boots": "a pair of simple hide foot wraps tied with twine, displayed alone",
+    "helm": "an empty simple cap of woven bark and hide, floating",
+    "chest": "an empty plain vest of woven reeds and bark strips, floating",
+    "gloves": "a pair of empty plain hand wrappings of hide and twine, floating",
+    "legs": "a pair of empty plain leg wraps of bark and hide tied with twine, floating",
+    "boots": "a pair of empty simple hide foot wraps tied with twine, floating",
 }
 FORMS = {("hunter", "sword"): "a long sword-shaped blade of sharpened bone with a hide-wrapped grip"}
 
@@ -137,11 +143,11 @@ AMMO = [
 
 # ------------------------------------------------------------------ armor
 ARMOR = [
-    {"id": "helm",   "name": "Helm",       "share": 0.15, "weight": 2.0, "cost": 0.6, "desc": "helmet, displayed alone, no head inside"},
-    {"id": "chest",  "name": "Cuirass",    "share": 0.35, "weight": 6.0, "cost": 1.4, "desc": "chest armor, displayed alone on no body"},
-    {"id": "gloves", "name": "Gauntlets",  "share": 0.10, "weight": 1.0, "cost": 0.4, "desc": "pair of gauntlets, displayed alone, no hands inside"},
-    {"id": "legs",   "name": "Greaves",    "share": 0.25, "weight": 4.0, "cost": 1.0, "desc": "leg armor, displayed alone, no legs inside"},
-    {"id": "boots",  "name": "Boots",      "share": 0.15, "weight": 2.0, "cost": 0.6, "desc": "pair of armored boots, displayed alone"},
+    {"id": "helm",   "name": "Helm",       "share": 0.15, "weight": 2.0, "cost": 0.6, "desc": "an empty helmet, floating"},
+    {"id": "chest",  "name": "Cuirass",    "share": 0.35, "weight": 6.0, "cost": 1.4, "desc": "an empty breastplate cuirass, floating"},
+    {"id": "gloves", "name": "Gauntlets",  "share": 0.10, "weight": 1.0, "cost": 0.4, "desc": "a pair of empty gauntlets, floating"},
+    {"id": "legs",   "name": "Greaves",    "share": 0.25, "weight": 4.0, "cost": 1.0, "desc": "a pair of empty armored greaves, floating"},
+    {"id": "boots",  "name": "Boots",      "share": 0.15, "weight": 2.0, "cost": 0.6, "desc": "a pair of empty armored boots, floating"},
 ]
 SLOT_ADJ = {"helm": "Helm", "chest": "Cuirass", "gloves": "Gauntlets", "legs": "Greaves", "boots": "Boots"}
 
@@ -242,7 +248,7 @@ def scale_cost(base, mult):
 def art(kind, subject, tier, materials, craft=None):
     c = CRAFT[tier]
     return {"kind": kind, "tier": tier, "subject": subject, "craft": craft or c["text"], "materials": materials,
-            "faces": int(BASE_FACES[kind] * c["detail"]), "tex": c["tex"]}
+            "faces": int(BASE_FACES[kind] * c["detail"]), "tex": c["tex"], "mesh": MESH_KINDS[kind]}
 
 
 def subject_for(thing_id: str, desc: str, tier: str) -> str:
@@ -252,7 +258,7 @@ def subject_for(thing_id: str, desc: str, tier: str) -> str:
 
 
 def finish_art(a: dict, ov: dict) -> dict:
-    a.update({k: v for k, v in ov.items() if k in ("subject", "craft", "materials", "tex", "faces")})
+    a.update({k: v for k, v in ov.items() if k in ("subject", "craft", "materials", "tex", "faces", "mesh")})
     if "detail" in ov:
         a["faces"] = int(BASE_FACES[a["kind"]] * float(ov["detail"]))
     mats = ", made of %s" % a["materials"] if a.get("materials") else ""
@@ -360,7 +366,7 @@ def build():
             tier = saddle_tier(levels.get(iid, 10))
             add(iid, {"name": it["name"], "type": "saddle", "existing": True, "species": it.get("species"),
                       "art": art("saddle", "riding saddle for a %s with straps, buckles and a padded seat, "
-                                 "displayed alone with no animal" % beast, tier,
+                                 "floating by itself" % beast, tier,
                                  "leather, rope and wood" if tier in ("primitive", "hunter")
                                  else "tooled leather with iron buckles")})
     overrides = json.load(open(OVERRIDES_FILE)) if os.path.exists(OVERRIDES_FILE) else {}

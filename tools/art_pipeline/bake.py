@@ -140,6 +140,16 @@ def preview(verts, faces, vert_colors, size: int = 320, yaw: float = 0.6, pitch:
     return im.resize((size, size), Image.LANCZOS)
 
 
+def make_icon(cut: Image.Image, size: int = 256, margin: float = 0.08) -> Image.Image:
+    """RGBA cutout -> square transparent icon, object centred with a small margin."""
+    box = cut.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox()
+    obj = cut.crop(box) if box else cut
+    side = int(max(obj.size) * (1.0 + 2.0 * margin))
+    canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    canvas.paste(obj, ((side - obj.size[0]) // 2, (side - obj.size[1]) // 2), obj)
+    return canvas.resize((size, size), Image.LANCZOS)
+
+
 def contact_sheet(rows, thumb: int = 192) -> Image.Image:
     """rows: list of (title, [PIL images...]). One row per item, labels on the left."""
     label_w = 230
@@ -152,6 +162,10 @@ def contact_sheet(rows, thumb: int = 192) -> Image.Image:
         for c, im in enumerate(ims):
             if im is None:
                 continue
+            if im.mode == "RGBA":   # icons: show on a mid-grey tile
+                tile = Image.new("RGB", im.size, (60, 62, 70))
+                tile.paste(im, (0, 0), im)
+                im = tile
             t = im.convert("RGB").resize((thumb, thumb), Image.LANCZOS)
             sheet.paste(t, (label_w + 8 + c * (thumb + 8), y))
     return sheet

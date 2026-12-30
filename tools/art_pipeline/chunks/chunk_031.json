@@ -1,50 +1,54 @@
 {
  "chunk": "chunk_031",
- "sha": "5d204667ec32",
+ "sha": "4c5faba81ec6",
  "items": [
   {
    "id": "saddle_thorn_raptor",
    "name": "Thorn Raptor Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "riding saddle for a Thorn Raptor with straps, buckles and a padded seat, displayed alone with no animal, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "riding saddle for a Thorn Raptor with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 5600,
    "tex": 768,
+   "mesh": false,
    "seed": 3889638172,
-   "sha": "5125125649d7"
+   "sha": "50143d808291"
   },
   {
    "id": "saddle_thunder_strider",
    "name": "Thunder Strider Saddle",
    "kind": "saddle",
    "tier": "hunter",
-   "prompt": "riding saddle for a Thunder Strider with straps, buckles and a padded seat, displayed alone with no animal, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "riding saddle for a Thunder Strider with straps, buckles and a padded seat, floating by itself, simple practical hunter's craft, sturdy and functional, almost no decoration, only a few lashings and carved notches, earthy colours, made of leather, rope and wood, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 5600,
    "tex": 768,
+   "mesh": false,
    "seed": 493009703,
-   "sha": "27b10a1d3e84"
+   "sha": "3cf5e36123c8"
   },
   {
    "id": "saddle_thunderhoof_bull",
    "name": "Thunderhoof Bull Saddle",
    "kind": "saddle",
    "tier": "elemental",
-   "prompt": "riding saddle for a Thunderhoof Bull with straps, buckles and a padded seat, displayed alone with no animal, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of tooled leather with iron buckles, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "riding saddle for a Thunderhoof Bull with straps, buckles and a padded seat, floating by itself, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of tooled leather with iron buckles, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 3298822524,
-   "sha": "564b2e72afea"
+   "sha": "303ff2474d75"
   },
   {
    "id": "saddle_tuskmaul",
    "name": "Tuskmaul Saddle",
    "kind": "saddle",
    "tier": "elemental",
-   "prompt": "riding saddle for a Tuskmaul with straps, buckles and a padded seat, displayed alone with no animal, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of tooled leather with iron buckles, painterly fantasy game prop, hand-painted texture, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "prompt": "riding saddle for a Tuskmaul with straps, buckles and a padded seat, floating by itself, fine master-smith craftsmanship, elegant balanced proportions, tasteful engraved patterns, softly glowing elemental inlays, rich colours, made of tooled leather with iron buckles, stylized 3D game asset matching a cozy cartoon fantasy game, chunky exaggerated proportions, bold simple readable shapes, thick sturdy parts, smooth clean surfaces, soft hand-painted colours, isolated single object floating in empty space, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background",
    "faces": 9600,
    "tex": 1024,
+   "mesh": false,
    "seed": 1209620993,
-   "sha": "89e290da5666"
+   "sha": "6e51e27aa599"
   }
  ]
 }
