@@ -1086,5 +1086,25 @@
   "seen_at": "Day 2, 17:55",
   "verdict": "false alarm",
   "note": "Number keys are not read in build mode; the tester had left it on"
+ },
+ "v-4779dff8": {
+  "title": "A flat pink disc hangs in the air near my character: a mushroom cap with no stem",
+  "severity": "low",
+  "detail": "picture playtest/runs/run_011/shots/rook/008.png, near The Greenwood",
+  "goal": "craft",
+  "pos": [],
+  "first_run": 11,
+  "bots": [
+   "Rook"
+  ],
+  "runs": [
+   11
+  ],
+  "times": 1,
+  "status": "fixed",
+  "last_run": 11,
+  "seen_at": "Day 1, 00:16",
+  "verdict": "confirmed",
+  "note": "Ground mushrooms had no stem mesh; added one"
  }
 }
