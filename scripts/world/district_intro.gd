@@ -24,8 +24,8 @@ func _ready() -> void:
 
 
 func _on_district(g: Dictionary) -> void:
-	if g.is_empty() or main == null or main.get("smoke") or main.player == null:
-		return
+	if g.is_empty() or g.get("wild", false) or main == null or main.get("smoke") or main.player == null:
+		return     # M24: the wilds have no guild fly-over
 	if GameState.districts_seen.has(str(g["id"])):
 		return
 	var pl: Node = main.player
@@ -43,7 +43,7 @@ func play(g: Dictionary) -> void:
 	played += 1
 	_t = 0.0
 	var pl: Node3D = main.player
-	var c: Vector3 = GameData.district_center(GameData.guilds.find(g), 650.0)
+	var c: Vector3 = GameData.town_centre(GameData.guilds.find(g))
 	var to := c - pl.global_position
 	to.y = 0.0
 	_focus = pl.global_position + to.normalized() * minf(40.0, to.length())

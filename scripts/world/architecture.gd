@@ -361,7 +361,7 @@ func _horn(body: Node3D, cfg: Dictionary, at: Vector3) -> void:
 static func sky_crack(cfg: Dictionary) -> Vector3:
 	for i in GameData.guilds.size():
 		if is_same(style_of(GameData.guilds[i]["id"]), cfg):
-			var c := GameData.district_center(i, GameData.ARENA_DIST)
+			var c := GameData.altar_site(i)
 			return Vector3(c.x, float(cfg["sky_crack_height"]), c.z)
 	return Vector3(0, 1000, 0)
 

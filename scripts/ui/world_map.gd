@@ -4,8 +4,8 @@ extends Control
 ## the Riftwalker has not explored, district names, markers (guardian altars,
 ## guild envoys, ley springs, your structures, your tames) and the player arrow.
 
-const RES := 256
-const EXTENT := 1450.0             # half-width in metres (world radius + border)
+const RES := 384
+const EXTENT := GameData.WORLD_RADIUS + 50.0   # half-width in metres (world radius + border)
 const MiniMap := preload("res://scripts/ui/minimap.gd")
 
 var map_tex: ImageTexture
@@ -104,7 +104,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.025, 0.035, 0.92))
 	var r := map_rect()
 	var font := get_theme_default_font()
-	draw_string(font, Vector2(r.position.x, r.position.y - 16), "THE SHARD  -  the ten guild districts", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 0.88, 0.55))
+	draw_string(font, Vector2(r.position.x, r.position.y - 16), "THE SHARD  -  the ten guild districts and the wilds between", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 0.88, 0.55))
 	draw_string(font, Vector2(r.end.x - 260, r.position.y - 16), "M / Esc: close", HORIZONTAL_ALIGNMENT_RIGHT, 260, 14, Color(0.7, 0.7, 0.68))
 	if map_tex == null:
 		draw_rect(r, Color(0.08, 0.08, 0.1))
@@ -122,7 +122,7 @@ func _draw() -> void:
 	# District names (the map knows the guilds even where you have not been).
 	for i in GameData.guilds.size():
 		var g: Dictionary = GameData.guilds[i]
-		var c := to_screen(GameData.district_center(i, 700.0))
+		var c := to_screen(GameData.town_centre(i))
 		var t := str(g.get("name", ""))
 		var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 		draw_string_outline(font, c - Vector2(w * 0.5, 0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 5, Color(0, 0, 0, 0.85))

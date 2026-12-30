@@ -732,6 +732,50 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for mcr in mcs:
 			mcr.queue_free()
 		p.visible = true
+	# M24 wild regions: stand in the heart of one of each kind and look out.
+	for wr_id in ["wild_forest", "wild_plains", "wild_lakes", "wild_swamp", "wild_mountains"]:
+		if not only.split(",").has(wr_id):
+			continue
+		var best := Vector3.INF
+		var best_e := -1.0
+		var rng_w := RandomNumberGenerator.new()
+		rng_w.seed = 7
+		for t in 4000:
+			var ra := rng_w.randf() * TAU
+			var rr := rng_w.randf_range(900.0, 4600.0)
+			var q := Vector3(cos(ra) * rr, 0, sin(ra) * rr)
+			var g := GameData.guild_at(q.x, q.z)
+			if str(g.get("id", "")) != wr_id:
+				continue
+			var far_ok := true
+			for ti in 10:
+				far_ok = far_ok and GameData.territory_dist(ti, q.x, q.z) > 900.0
+			if not far_ok:
+				continue
+			if wr_id == "wild_mountains":
+				if GameData.range_at(q.x, q.z) > 0.8:
+					best = q
+					break
+			elif GameData.fluid_at(q.x, q.z).is_empty():
+				var e := GameData._edge01(q.x, q.z)
+				if best == Vector3.INF or e > best_e:
+					best = q
+					best_e = e
+		if best == Vector3.INF:
+			print("no spot for ", wr_id)
+			continue
+		best.y = GameData.height(best.x, best.z) + 1.0
+		main.streamer.ensure_loaded(best)
+		p.global_position = best
+		p._yaw = 0.6
+		p._pitch = -0.22
+		p.spring.spring_length = 11.0
+		best.y += 3.0
+		main.time_of_day = 0.42
+		for i in 90:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(wr_id + ".png"))
+		print("saved ", wr_id, " at ", best, " edge ", best_e)
 	# M23 saddles: the walker riding (seat follows the fitted saddle).
 	for rid in [["ride_bear", "ridge_bear"], ["ride_drake", "heath_drake"], ["ride_raptor", "thorn_raptor"]]:
 		if not only.split(",").has(rid[0]):
@@ -1075,7 +1119,12 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("moon.png"))
 		print("saved moon")
 	# World map with a few explored routes out of the Plaza.
-	if only.split(",").has("world_map"):
+	if only.split(",").has("world_map") or only.split(",").has("world_map_full"):
+		if only.split(",").has("world_map_full"):     # M24: the whole wide world revealed
+			var cells := int(GameData.WORLD_RADIUS / GameState.EXPLORE_CELL) + 1
+			for ex in range(-cells, cells + 1):
+				for ez in range(-cells, cells + 1):
+					GameState.explored["%d,%d" % [ex, ez]] = true
 		for wi in [0, 1, 4, 7]:
 			var wc: Vector3 = GameData.district_center(wi, 700.0)
 			for st in 12:

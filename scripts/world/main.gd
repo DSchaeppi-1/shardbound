@@ -659,14 +659,14 @@ func _place_ley_springs() -> void:
 	var LS := preload("res://scripts/magic/ley_spring.gd")
 	for i in GameData.DISTRICT_COUNT:
 		for k in 3:
-			var r: float = [230.0, 520.0, 860.0][k]
-			var p := GameData.district_center(i, r)
-			var ang: float = atan2(p.x, p.z) + float([0.12, -0.15, 0.1][k])
-			var pos := Vector3(sin(ang) * r, 0, cos(ang) * r)
+			var pos := GameData.site_slot(i, "spring", k)    # M24: slots round the moved town
+			var side := GameData.slot(i, 300.0, 90.0) - GameData.slot(i, 300.0, 0.0)
+			side.y = 0.0
+			side = side.normalized()
 			for tries in 12:
 				if GameData.fluid_at(pos.x, pos.z).is_empty() and GameData.arena_at(pos.x, pos.z, 12.0) < 0:
 					break
-				pos += Vector3(sin(ang + 1.6), 0, cos(ang + 1.6)) * 14.0
+				pos += side * 14.0
 			pos.y = GameData.height(pos.x, pos.z)
 			var s: Node3D = LS.new()
 			add_child(s)
@@ -684,14 +684,15 @@ func _place_ruins() -> void:
 	var idx := 0
 	for i in GameData.DISTRICT_COUNT:
 		for k in 2:
-			var r: float = [380.0, 680.0][k]
-			var c := GameData.district_center(i, r)
-			var ang: float = atan2(c.x, c.z) + float([-0.22, 0.2][k])
-			var pos := Vector3(sin(ang) * r, 0, cos(ang) * r)
+			var pos := GameData.site_slot(i, "ruin", k)
+			var ang: float = atan2(pos.x, pos.z)
+			var side := GameData.slot(i, 300.0, -90.0) - GameData.slot(i, 300.0, 0.0)
+			side.y = 0.0
+			side = side.normalized()
 			for tries in 12:
 				if GameData.fluid_at(pos.x, pos.z).is_empty() and GameData.arena_at(pos.x, pos.z, 14.0) < 0:
 					break
-				pos += Vector3(sin(ang - 1.6), 0, cos(ang - 1.6)) * 16.0
+				pos += side * 16.0
 			pos.y = minf(GameData.height(pos.x - 4, pos.z), GameData.height(pos.x + 4, pos.z)) - 0.1
 			var site: Node3D = RS.new()
 			add_child(site)
@@ -741,7 +742,7 @@ func _place_guild_sites() -> void:
 		post.settle()
 		npc.post = post
 		# Boss altar deep in the district.
-		var ap := GameData.district_center(i, 1050.0)
+		var ap := GameData.altar_site(i)
 		var altar := preload("res://scripts/boss/altar.gd").new()
 		add_child(altar)
 		altar.setup(g)

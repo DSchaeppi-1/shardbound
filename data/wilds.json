@@ -1,0 +1,146 @@
+{
+  "_note": "M24 wilderness between the guild territories. Each region carries the keys a guild does (biome, tint, height_amp, tree_density, building_density) so terrain, scatter and spawns treat it like a district; wild = true. Regions are cells of a large, warped cellular noise (cell ~ 1 km); 'weight' = share of cells. 'sink' lowers the land (lakes: basins below the jungle water level at -6 m, with 'islands' raised back above it). Mountain ranges run along the cell edges where the range noise allows (gaps are passes). creatures = species pool for wild spawns (phase 2). 'lift' raises dry regions so their hollows stay above the water line (water belongs to the lakes and fens).",
+  "cell_size": 1050.0,
+  "warp": 260.0,
+  "range": {
+    "height": 150.0,
+    "width": 0.11,
+    "coverage": 0.62
+  },
+  "regions": [
+    {
+      "id": "wild_forest",
+      "name": "The Greenwood",
+      "biome": "jungle",
+      "weight": 34,
+      "tint": [
+        0.2,
+        0.38,
+        0.14
+      ],
+      "height_amp": 34,
+      "tree_density": 0.95,
+      "building_density": 0.0,
+      "creatures": [
+        "greycoat_wolf",
+        "ridge_bear",
+        "highland_elk",
+        "bristle_boar",
+        "dire_lynx",
+        "snare_stag",
+        "halfmask_fox",
+        "stilt_owl",
+        "thornback_hog",
+        "bloomshroom"
+      ],
+      "theme": "Old-growth forest between the guild lands - wolves, bears and elk",
+      "lift": 9.0
+    },
+    {
+      "id": "wild_plains",
+      "name": "The Long Grass",
+      "biome": "jungle",
+      "weight": 30,
+      "tint": [
+        0.66,
+        0.68,
+        0.32
+      ],
+      "height_amp": 12,
+      "tree_density": 0.08,
+      "building_density": 0.0,
+      "creatures": [
+        "thunder_strider",
+        "brood_moa",
+        "plumb_ox",
+        "bell_hare",
+        "forkhorn_elk",
+        "thunderhoof_bull",
+        "bell_ewe",
+        "vote_crow",
+        "kite_lizard",
+        "scarline_boar"
+      ],
+      "theme": "Open grassland where the great herds graze",
+      "lift": 8.0
+    },
+    {
+      "id": "wild_swamp",
+      "name": "The Sinking Fen",
+      "biome": "swamp",
+      "weight": 16,
+      "tint": [
+        0.33,
+        0.38,
+        0.22
+      ],
+      "height_amp": 7,
+      "tree_density": 0.45,
+      "building_density": 0.0,
+      "sink": 1.5,
+      "creatures": [
+        "jawback_croc",
+        "mourning_toad",
+        "mire_crawler",
+        "knot_python",
+        "puddle_leaper",
+        "gill_otter",
+        "gapshell_snail",
+        "sporeback"
+      ],
+      "theme": "Reed fens and drowned trees; mind the crocodiles",
+      "lift": 0.0
+    },
+    {
+      "id": "wild_lakes",
+      "name": "The Thousand Isles",
+      "biome": "jungle",
+      "weight": 20,
+      "tint": [
+        0.38,
+        0.56,
+        0.3
+      ],
+      "height_amp": 10,
+      "tree_density": 0.55,
+      "building_density": 0.0,
+      "sink": 14.0,
+      "islands": 0.22,
+      "creatures": [
+        "gill_otter",
+        "marble_newt",
+        "writ_heron",
+        "jawback_croc",
+        "sky_eel",
+        "bellthroat_vulture",
+        "puddle_leaper"
+      ],
+      "theme": "A maze of lakes and wooded islands",
+      "lift": 0.0
+    }
+  ],
+  "mountains": {
+    "id": "wild_mountains",
+    "name": "The Spine Ranges",
+    "biome": "jungle",
+    "tint": [
+      0.45,
+      0.44,
+      0.4
+    ],
+    "height_amp": 40,
+    "tree_density": 0.25,
+    "building_density": 0.0,
+    "creatures": [
+      "hook_goat",
+      "canopy_ram",
+      "spire_griffon",
+      "boulder_troll",
+      "ash_rhino",
+      "hill_wyvern",
+      "shelter_bear"
+    ],
+    "theme": "High ridges and passes; goats, griffons and trolls",
+    "lift": 10.0
+  }
+}

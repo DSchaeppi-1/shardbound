@@ -43,7 +43,7 @@ func flush(root: Node3D, _cfg: Dictionary) -> void:
 
 static func kind_of(guild: String, id: String) -> String:
 	if _kinds.is_empty():
-		_kinds = GameData._load("rooms.json").get("towns", {})
+		_kinds = GameData.rooms
 	return str(_kinds.get(guild, {}).get(id, {}).get("kind", "home"))
 
 

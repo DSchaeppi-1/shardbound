@@ -48,8 +48,59 @@ func run(m: Node) -> void:
 	var seen := {}
 	for i in 360:
 		var a := deg_to_rad(i)
-		seen[GameData.district_index(cos(a) * 600, sin(a) * 600)] = true
+		seen[GameData.district_index(cos(a) * GameData.TOWN_RING, sin(a) * GameData.TOWN_RING)] = true
+	seen.erase(-1)      # M24: the wilds between territories
 	check(seen.size() == 10, "all ten districts reachable around the ring")
+	# M24 wide world: towns moved out to the ring with their data; wilds between.
+	var tc_ok := true
+	var tc_min := INF
+	for ti in 10:
+		var tcen: Vector3 = GameData.town_centre(ti)
+		tc_ok = tc_ok and absf(Vector2(tcen.x, tcen.z).length() - GameData.TOWN_RING) < 70.0 and GameData.district_index(tcen.x, tcen.z) == ti
+		var tn: Vector3 = GameData.town_centre((ti + 1) % 10)
+		tc_min = minf(tc_min, Vector2(tcen.x, tcen.z).distance_to(Vector2(tn.x, tn.z)))
+	check(GameData.WORLD_RADIUS == 5600.0 and tc_ok and tc_min > 1500.0, "M24: the world is 5.6 km in radius; every town sits on its guild's ring %d m out, neighbours %.0f m apart" % [int(GameData.TOWN_RING), tc_min])
+	var tw_gid: String = GameData.guilds[1]["id"]
+	var tw_file := GameData.town_file(tw_gid)
+	var tw_c: Vector3 = GameData.town_centre(1)
+	var tw_plot: Dictionary = GameData.villages[tw_gid]["plots"][0]
+	var tw_place: Dictionary = (tw_file["places"] as Dictionary).values()[0]
+	check(Vector2(float(tw_file["centre"][0]), float(tw_file["centre"][1])).distance_to(Vector2(tw_c.x, tw_c.z)) < 1.0 \
+		and Vector2(float(tw_plot["x"]), float(tw_plot["z"])).distance_to(Vector2(tw_c.x, tw_c.z)) < 160.0 \
+		and Vector2(float(tw_place["x"]), float(tw_place["z"])).distance_to(Vector2(tw_c.x, tw_c.z)) < 160.0, "town data (places, plots, doors, paths) moves with its town")
+	var off2: Vector2 = GameData.town_shift[tw_gid]
+	var old_h: float = GameData._old_terrain(tw_c.x - off2.x + 20.0, tw_c.z - off2.y - 15.0)
+	var new_h: float = GameData.height(tw_c.x + 20.0, tw_c.z - 15.0)
+	check(absf(old_h - new_h) < 0.6, "a moved town keeps the ground it was designed on (%.2f vs %.2f m)" % [new_h, old_h])
+	var wild_ids := {}
+	var wild_peak := 0.0
+	var wild_wet := 0
+	for wi in 1440:
+		var wa := deg_to_rad(wi * 0.25)
+		for wr in [1200.0, 1900.0, 4300.0]:
+			var wx: float = cos(wa) * wr
+			var wz: float = sin(wa) * wr
+			var wg := GameData.guild_at(wx, wz)
+			if wg.get("wild", false):
+				wild_ids[str(wg["id"])] = true
+				wild_peak = maxf(wild_peak, GameData.height(wx, wz))
+				if not GameData.fluid_at(wx, wz).is_empty():
+					wild_wet += 1
+	var mid := (GameData.town_centre(0) + GameData.town_centre(1)) * 0.5
+	check(wild_ids.size() >= 5 and wild_peak > 70.0 and wild_wet > 40 and GameData.is_wild(mid.x, mid.z), "the wilds between territories: %s, ridges to %.0f m, %d wet samples (lakes / fens)" % [wild_ids.keys(), wild_peak, wild_wet])
+	# M24: wilderness terrain must stay cheap (heights are sampled millions of times).
+	var hb_t0 := Time.get_ticks_usec()
+	var hb_sum := 0.0
+	for hb in 20000:
+		hb_sum += GameData.height(1400.0 + float(hb % 200) * 3.1, -900.0 + float(hb / 200) * 3.3)
+	var hb_us := float(Time.get_ticks_usec() - hb_t0) / 20000.0
+	var hg_t0 := Time.get_ticks_usec()
+	var gtc: Vector3 = GameData.town_centre(1)
+	for hb in 20000:
+		hb_sum += GameData.height(gtc.x + float(hb % 200) * 0.5, gtc.z + float(hb / 200) * 0.5)
+	var hg_us := float(Time.get_ticks_usec() - hg_t0) / 20000.0
+	print("height(): wilds %.1f us, town %.1f us" % [hb_us, hg_us])
+	check(hb_us < 40.0 and hg_us < 40.0, "terrain height stays cheap in the wilds (%.1f us) and round the towns (%.1f us)" % [hb_us, hg_us])
 
 	# Harvesting
 	var nodes := get_tree().get_nodes_in_group("harvestable")
@@ -670,9 +721,12 @@ func run(m: Node) -> void:
 			break
 		await frames(1)
 	check(gf.patches.size() == (2 * gf.RING + 1) * (2 * gf.RING + 1), "grass ring of %d patches around the player" % gf.patches.size())
-	var jg := GameData.district_center(1, 320.0)
+	# The pre-M24 spots on Thornwild's centre line, moved with the town (same ground as before).
+	var jg_off: Vector2 = GameData.town_shift[GameData.guilds[1]["id"]]
+	var jg_a := 1.5 / 10.0 * TAU - PI
+	var jg := Vector3(cos(jg_a) * 320.0 + jg_off.x, 0, sin(jg_a) * 320.0 + jg_off.y)
 	for rr in [260.0, 300.0, 360.0, 420.0, 480.0, 540.0]:   # a mostly dry jungle spot (lakes have no grass)
-		var cand := GameData.district_center(1, rr)
+		var cand := Vector3(cos(jg_a) * rr + jg_off.x, 0, sin(jg_a) * rr + jg_off.y)
 		var dry := 0
 		for sx in range(-36, 37, 12):
 			for sz in range(-36, 37, 12):
@@ -684,7 +738,8 @@ func run(m: Node) -> void:
 	jg.y = GameData.height(jg.x, jg.z) + 1.0
 	var gp0 := p.global_position
 	p.global_position = jg
-	await frames(2)
+	for i in 2:
+		await get_tree().process_frame   # grass updates in _process (physics frames can burst past it)
 	var near_built: int = gf.patches.size()
 	for i in 200:
 		if gf._queue.is_empty():
@@ -692,7 +747,7 @@ func run(m: Node) -> void:
 		await frames(1)
 	check(near_built >= 9 and near_built < 49, "teleport builds the nearest grass at once and queues the ring (%d now)" % near_built)
 	var jungle_blades: int = gf.blade_count()
-	check(jungle_blades > 2000, "jungle grass streams in as the player moves (%d blades)" % jungle_blades)
+	check(jungle_blades > 2000, "jungle grass streams in as the player moves (%d blades at %s, %s)" % [jungle_blades, jg, GameData.guild_at(jg.x, jg.z).get("id", "plaza")])
 	var leaf_m: Material = main.streamer._mat("leaf")
 	check(leaf_m is ShaderMaterial and float((leaf_m as ShaderMaterial).get_shader_parameter("sway")) > 0.0 and main.streamer._mat("bark") is StandardMaterial3D, "canopies sway in the wind, bark stays solid")
 	var wet := 0
@@ -1789,7 +1844,7 @@ func run(m: Node) -> void:
 	check(main.far_terrain.built and main.far_terrain.mesh.get_faces().size() > 100000, "far terrain backdrop builds off-thread (%d frames)" % ft_wait)
 	check(main.far_terrain.skyline != null and main.far_terrain.skyline.multimesh.instance_count > 200, "distant cities have a skyline (%d towers)" % (main.far_terrain.skyline.multimesh.instance_count if main.far_terrain.skyline else 0))
 	var ft_noise := FastNoiseLite.new()
-	check(main.far_terrain.ring_height(0, 2400, ft_noise) > 120.0 and main.far_terrain.ring_height(0, 600, ft_noise) == 0.0, "mountains rise past the world edge, not inside it")
+	check(main.far_terrain.ring_height(0, GameData.WORLD_RADIUS + 1000.0, ft_noise) > 120.0 and main.far_terrain.ring_height(0, GameData.WORLD_RADIUS * 0.5, ft_noise) == 0.0, "mountains rise past the world edge, not inside it")
 
 	# Elemental mana
 	var art_saved: Array = GameState.artifacts.duplicate()
