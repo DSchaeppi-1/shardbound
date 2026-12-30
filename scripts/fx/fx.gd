@@ -541,14 +541,18 @@ func _footprint_texture() -> ImageTexture:
 	return _print_tex
 
 
-# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #4): same freed-pool mistake for footprint decals.
 ## Press a fading footprint into soft ground. yaw = facing, side = -1 / 1.
 func footprint(at: Vector3, yaw: float, side: float, size: float = 1.0) -> void:
 	var tree := get_tree()
 	if tree == null or tree.current_scene == null:
 		return
 	var d: Decal
-	if _prints.size() < PRINT_POOL:
+	var fresh := _prints.size() < PRINT_POOL
+	if not fresh and not is_instance_valid(_prints[_print_i]):   # freed with the previous world
+		_prints.clear()
+		_print_i = 0
+		fresh = true
+	if fresh:
 		d = Decal.new()
 		d.texture_albedo = _footprint_texture()
 		d.texture_normal = _print_nrm
@@ -855,8 +859,6 @@ func glint(where: Vector3, col: Color = Color(1.0, 0.95, 0.8), scale: float = 1.
 	tw.tween_callback(root.queue_free)
 
 
-# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #4): pooled nodes are freed with the scene; assigning a
-# freed one to a typed var errors, so no dust after quit to title + continue.
 ## Small dust (or splash) burst at a foot. scale ~ creature size.
 func puff(where: Vector3, color: Color, scale: float = 1.0, splash: bool = false) -> void:
 	var tree := get_tree()
@@ -865,10 +867,9 @@ func puff(where: Vector3, color: Color, scale: float = 1.0, splash: bool = false
 	if _puffs.is_empty():
 		for i in PUFF_POOL:
 			_puffs.append(_make_puff())
+	if not is_instance_valid(_puffs[_puff_i]):   # freed with the previous world
+		_puffs[_puff_i] = _make_puff()
 	var p: GPUParticles3D = _puffs[_puff_i]
-	if not is_instance_valid(p):
-		p = _make_puff()
-		_puffs[_puff_i] = p
 	_puff_i = (_puff_i + 1) % PUFF_POOL
 	if p.get_parent() != tree.current_scene:
 		if p.get_parent():

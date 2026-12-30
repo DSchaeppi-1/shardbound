@@ -24,9 +24,10 @@
   ],
   "times": 28,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Menus delete the button you just clicked (hud.gd, c.free()). Same cause as the crash; fix both together."
+  "note": "Menus delete the button you just clicked (hud.gd, c.free()). Same cause as the crash; fix both together.",
+  "fixed_in": "round 0 fixes"
  },
  "6e06b2567f": {
   "title": "Script error: Attempted to free a locked object (calling or emitting). (scripts/ui/hud.gd:1009 in _clear_panel)",
@@ -57,9 +58,10 @@
   ],
   "times": 764,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Menus delete the button you just clicked (hud.gd, c.free()). Same cause as the crash; fix both together."
+  "note": "Menus delete the button you just clicked (hud.gd, c.free()). Same cause as the crash; fix both together.",
+  "fixed_in": "round 0 fixes"
  },
  "02bbe3e7eb": {
   "title": "A used 'Accept' button stays in the envoy dialog after accepting a quest",
@@ -90,9 +92,10 @@
   ],
   "times": 205,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Because of the menu error above. Clicking the leftover button accepts the quest again and resets its progress to 0."
+  "note": "Because of the menu error above. Clicking the leftover button accepts the quest again and resets its progress to 0.",
+  "fixed_in": "round 0 fixes"
  },
  "7663f79a86": {
   "title": "A used 'Turn in' button stays in the envoy dialog",
@@ -123,9 +126,10 @@
   ],
   "times": 184,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Because of the menu error above."
+  "note": "Because of the menu error above.",
+  "fixed_in": "round 0 fixes"
  },
  "5afcbcf4ee": {
   "title": "Cannot target a Ward Stone you just placed",
@@ -150,9 +154,10 @@
   ],
   "times": 4,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "E takes the nearest thing whatever you face, and a tame gets a head start by size. Reproduced: a tame 2.5 m behind you wins over what you are looking at."
+  "note": "E takes the nearest thing whatever you face, and a tame gets a head start by size. Reproduced: a tame 2.5 m behind you wins over what you are looking at.",
+  "fixed_in": "round 0 fixes"
  },
  "c8fd4a738d": {
   "title": "A tool you own cannot be equipped: only 6 hotkeys, slot 1 is fists",
@@ -178,9 +183,10 @@
   ],
   "times": 7,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "There are six tool items but only five tool hotkeys (slot 1 is fists), and no other way to equip. Owning all six locks out the wooden club, the early taming weapon."
+  "note": "There are six tool items but only five tool hotkeys (slot 1 is fists), and no other way to equip. Owning all six locks out the wooden club, the early taming weapon.",
+  "fixed_in": "round 0 fixes"
  },
  "4d9db5b9a6": {
   "title": "Weapon wooden_club never damages a creature in reach",
@@ -236,9 +242,10 @@
   ],
   "times": 37,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Reproduced: after Quit to title and Continue, footstep dust stops appearing and every step logs an error (fx.gd puff)."
+  "note": "Reproduced: after Quit to title and Continue, footstep dust stops appearing and every step logs an error (fx.gd puff).",
+  "fixed_in": "round 0 fixes"
  },
  "e9ea03d9ce": {
   "title": "Engine error: Object '<Object#9710367426582>' was freed or unreferenced while a signal is being emitted from it. Try connecting to the signal using 'CONNECT_DEFERRED' flag, o (scripts/ui/hud.gd:1009 in _clear_panel)",
@@ -263,9 +270,10 @@
   ],
   "times": 10,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Same cause as the Craft crash."
+  "note": "Same cause as the Craft crash.",
+  "fixed_in": "round 0 fixes"
  },
  "crash-scripts/ui/hud.gd-_clear_panel": {
   "title": "Game crashed in scripts/ui/hud.gd:1009 (_clear_panel)",
@@ -285,9 +293,10 @@
   ],
   "times": 8,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "THE GAME CLOSES. Reproduced in a clean copy: open Crafting and click Craft (3 crashes in 3 tries). _clear_panel() in hud.gd destroys the button while its click is still running. Replacing c.free() with panel_body.remove_child(c) then c.queue_free() stopped it (40 clicks, 3 times over). Settings panel clicks also crashed bots."
+  "note": "THE GAME CLOSES. Reproduced in a clean copy: open Crafting and click Craft (3 crashes in 3 tries). _clear_panel() in hud.gd destroys the button while its click is still running. Replacing c.free() with panel_body.remove_child(c) then c.queue_free() stopped it (40 clicks, 3 times over). Settings panel clicks also crashed bots.",
+  "fixed_in": "round 0 fixes"
  },
  "ee6dacdba2": {
   "title": "Cannot reach or target the envoy of Rotbloom Circle",
@@ -335,9 +344,10 @@
   ],
   "times": 61,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Reproduced: once a creature you hit is gone, N (tame ability) does nothing and errors until you hit something else (player.gd combat_target is never cleared)."
+  "note": "Reproduced: once a creature you hit is gone, N (tame ability) does nothing and errors until you hit something else (player.gd combat_target is never cleared).",
+  "fixed_in": "round 0 fixes"
  },
  "8863583d09": {
   "title": "Cannot target an unconscious thunder_strider to feed it",
@@ -475,9 +485,10 @@
   ],
   "times": 7,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Same cause as the Craft crash."
+  "note": "Same cause as the Craft crash.",
+  "fixed_in": "round 0 fixes"
  },
  "64fc892060": {
   "title": "Cannot reach or target the envoy of Skyforge Collective",
@@ -590,9 +601,10 @@
   ],
   "times": 3,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Reproduced with two other species. Eight creatures have metal ore or aether shard as favourite food, which the game refuses to feed: Cogbeetle, Crane Spider, Slag Tortoise, Shard Golem, Cinderling, Rainwalker, Galeling, Sky Eel. If you carry it, E offers only that, so they cannot be tamed."
+  "note": "Reproduced with two other species. Eight creatures have metal ore or aether shard as favourite food, which the game refuses to feed: Cogbeetle, Crane Spider, Slag Tortoise, Shard Golem, Cinderling, Rainwalker, Galeling, Sky Eel. If you carry it, E offers only that, so they cannot be tamed.",
+  "fixed_in": "round 0 fixes"
  },
  "152a483c9a": {
   "title": "Script error: Trying to assign invalid previously freed instance. (scripts/fx/fx.gd:559 in footprint)",
@@ -613,9 +625,10 @@
   ],
   "times": 18,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Same mistake as the dust puffs, for footprint decals (fx.gd footprint). Seen in play; not reproduced separately."
+  "note": "Same mistake as the dust puffs, for footprint decals (fx.gd footprint). Seen in play; not reproduced separately.",
+  "fixed_in": "round 0 fixes"
  },
  "f40677c35a": {
   "title": "Cannot reach or target the envoy of Stormroot Assembly",
@@ -683,9 +696,10 @@
   ],
   "times": 2,
   "last_run": 2,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "Reproduced: same stale combat_target; casting Scent of the Pack after a kill errors and does not rally."
+  "note": "Reproduced: same stale combat_target; casting Scent of the Pack after a kill errors and does not rally.",
+  "fixed_in": "round 0 fixes"
  },
  "980f624b33": {
   "title": "Cannot reach or target the envoy of Veilmind Syndicate",
@@ -851,8 +865,9 @@
    2
   ],
   "times": 1,
-  "status": "open",
+  "status": "fixed",
   "verdict": "confirmed",
-  "note": "THE GAME CAN CLOSE from the pause menu (Esc). Reproduced in a clean copy: clicking Save to slot / Back destroys the button mid-click every time, and the game crashed in 2 of 3 tries. _fill_pause() in hud.gd: old.free(); use remove_child + queue_free."
+  "note": "THE GAME CAN CLOSE from the pause menu (Esc). Reproduced in a clean copy: clicking Save to slot / Back destroys the button mid-click every time, and the game crashed in 2 of 3 tries. _fill_pause() in hud.gd: old.free(); use remove_child + queue_free.",
+  "fixed_in": "round 0 fixes"
  }
 }

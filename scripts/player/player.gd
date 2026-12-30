@@ -33,7 +33,9 @@ func _new_body() -> Node3D:
 		return sb
 	return RIFTWALKER_BODY.new()
 var builder: Node
-var combat_target: Node3D = null
+var combat_target: Node3D = null:
+	get:
+		return combat_target if is_instance_valid(combat_target) else null   # it may have been freed
 var riding: Creature = null
 var in_undercroft := false
 var in_room := false              # behind a town door (interiors.gd); also counts as underground
@@ -816,14 +818,14 @@ func _hit_creature(c: Creature, dmg: float, torp: float) -> void:
 		GameState.health = minf(GameState.max_health, GameState.health + dmg * steal)
 
 
-# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #6): nearest wins whatever you face, so a tame
-# behind you takes E from the Ward Stone or door in front.
 ## What E would act on right now (null = nothing), shared by interact()
 ## and the HUD prompt.
 func interact_target() -> Node3D:
 	# Priority: NPC / altar, unconscious creature, own tame.
 	var best: Node3D = null
-	var best_d := 4.5
+	var best_score := INF
+	var facing := _forward() * Vector3(1, 0, 1)
+	facing = facing.normalized()
 	for group in ["interactable", "creature"]:
 		for n in get_tree().get_nodes_in_group(group):
 			var node := n as Node3D
@@ -834,11 +836,21 @@ func interact_target() -> Node3D:
 					continue
 				if node.tamed and ((node.puppet and not node.owned_by_me) or (not node.puppet and node.owner_peer != 0) or (not node.puppet and node.owner_name != "" and not GameState.tames.has(node))):
 					continue   # someone else's tame
-			if d < best_d:
+			if d >= 4.5:
+				continue
+			# Nearest is not enough: a tame trailing behind must not take E from
+			# the stone, door or person you are looking at.
+			var to := (node.global_position - global_position) * Vector3(1, 0, 1)
+			var score := d
+			if to.length() > 0.8 and to.normalized().dot(facing) < 0.3:
+				score += 3.0
+			if node is Creature and node.tamed:
+				score += 1.0
+			if score < best_score:
 				if not (node is Creature) and node.has_method("interact_label") and node.interact_label() == "":
 					continue   # e.g. a plain wall
 				best = node
-				best_d = d
+				best_score = score
 	return best
 
 
@@ -1158,8 +1170,6 @@ var dots: Array = []               # bleed / poison / burn from creature moves
 var _dot_acc := 0.0
 
 
-# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #3): combat_target stays set after the creature is
-# freed, so this errors and the ability does nothing.
 ## N: the mount's ability while riding, else the nearest tame's (within 15 m).
 func creature_ability() -> bool:
 	var c: Creature = riding if riding else _nearest_tame(15.0)

@@ -1,31 +1,19 @@
 # Playtest bugs
 
-Found by the ten playtest bots (2026-12-30, two rounds) and then checked. None
-are fixed yet. Each spot in the code has a `# BUG` comment pointing here.
+Found by the playtest bots and then checked.
 Full records: `playtest/bugs.json`; bot chat: `playtest/board.jsonl`.
 
-## Confirmed
+## Fixed (2026-12-30)
 
-1. **The game crashes from menus** (`scripts/ui/hud.gd`: `_clear_panel`,
-   `_title_header`, `_fill_pause`). `free()` destroys a button while its click is
-   still running. Reproduced from Craft (3 of 3) and the Esc menu (2 of 3); bots
-   also crashed in Settings. Also leaves used Accept / Turn in buttons on screen,
-   and a second Accept resets quest progress.
-   Fix: `parent.remove_child(c)` then `c.queue_free()`. Tried in a scratch copy
-   for `_clear_panel` / `_title_header`: the Craft crash stopped. Not tried for
-   `_fill_pause`.
-2. **Eight creatures cannot be fed their favourite food** (`creature.gd`
-   `feed` / `best_food`): Cogbeetle, Crane Spider, Slag Tortoise, Shard Golem,
-   Cinderling, Rainwalker, Galeling, Sky Eel. While you carry it, E offers only
-   that, so they cannot be tamed.
-3. **N (tame ability) and Scent of the Pack fail after a kill**
-   (`player.gd` `creature_ability`, `guild_spells.gd` rally): `combat_target`
-   keeps a freed creature.
-4. **Dust puffs and footprints break after Quit to title, then Continue**
-   (`fx.gd` `puff`, `footprint`): pooled nodes were freed with the old scene.
-5. **The wooden club can be locked off the hotbar**: six tools, five tool keys.
-6. **E picks the nearest thing, not the one you face** (`player.gd`
-   `interact_target`): a tame behind you beats the Ward Stone in front.
+1. Menus crashed the game: `hud.gd` now removes old controls and frees them
+   after the click (`_discard`). Rechecked: 3 x 30 pause-menu clicks, no crash.
+2. Eight creatures could not be fed their favourite food (`creature.gd` `feed`).
+3. A freed `combat_target` broke N and Scent of the Pack (`player.gd`).
+4. Dust puffs and footprints broke after Quit to title (`fx.gd`).
+5. Wooden club locked off the hotbar: the new full menu (main) lets you wield
+   any tool from the inventory, so no code change was needed. The hotbar still
+   holds only five tools.
+6. E took a tame behind you over what you faced (`player.gd` `interact_target`).
 
 ## Unconfirmed (check before fixing)
 
@@ -47,6 +35,4 @@ Full records: `playtest/bugs.json`; bot chat: `playtest/board.jsonl`.
 
 ## Picking this up again
 
-This work is on the branch `claude/playtest-bots`, not on `main`. Switch to it,
-then rerun with `python tools/playtest.py run --godot <Godot 4.7.2>`.
-Next step: fix bug 1.
+This work is on the branch `claude/playtest-bots`, not on `main`.

@@ -1123,8 +1123,8 @@ func feed(item_id: String) -> bool:
 	if state != State.UNCONSCIOUS:
 		return false
 	var it: Dictionary = GameData.items.get(item_id, {})
-	if it.get("type", "") != "food":
-		return false
+	if it.get("type", "") != "food" and item_id != str(def.get("favorite_food", "")):
+		return false   # ore and shards are food only to the creatures that favour them
 	if not GameState.remove_item(item_id):
 		return false
 	if puppet:
@@ -1147,8 +1147,6 @@ func feed(item_id: String) -> bool:
 	return true
 
 
-# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #2): offers metal_ore / aether_shard favourites,
-# which feed() rejects (type is not "food"). Those 8 creatures cannot be tamed.
 func best_food() -> String:
 	var fav: String = def.get("favorite_food", "")
 	for c in ["kibble", fav, "prime_meat", "raw_meat", "cooked_meat", "berries", "mushroom", "nectar"]:

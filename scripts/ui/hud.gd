@@ -851,8 +851,6 @@ func _on_district(g: Dictionary) -> void:
 	_district_fade = 4.0
 
 
-# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #5): six tools but five tool hotkeys, so the wooden
-# club can end up with no key (same limit in the player's equip slots).
 func _hotbar_text(p: Node) -> String:
 	var parts: Array = ["[1] Fists" + (" *" if GameState.equipped == "" else "")]
 	var i := 2
@@ -1052,11 +1050,16 @@ func _set_mouse(captured: bool) -> void:
 		p.set_mouse_captured(captured)
 
 
-# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #1): c.free() destroys the button whose click is
-# still running. GAME CRASHES from Craft. Use remove_child + queue_free.
+## Take a control off screen now, delete it after the current click has finished:
+## free() on a button whose "pressed" is still running crashes the game.
+func _discard(c: Node) -> void:
+	c.get_parent().remove_child(c)
+	c.queue_free()
+
+
 func _clear_panel(title: String) -> void:
 	for c in panel_body.get_children():
-		c.free()
+		_discard(c)
 	var h := HBoxContainer.new()
 	var t := _label(title, 22, Color(1, 0.9, 0.5))
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1488,10 +1491,9 @@ func show_title() -> void:
 	_set_mouse(false)
 
 
-# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #1): same c.free() mistake on the title screen.
 func _title_header() -> void:
 	for c in title_box.get_children():
-		c.free()
+		_discard(c)
 	title_box.add_child(_label("SHARDBOUND", 64, Color(1, 0.85, 0.4)))
 	title_box.add_child(_label("The Ten Guilds", 26, Color(0.85, 0.88, 0.95)))
 	var sp := Control.new()
@@ -1670,12 +1672,10 @@ func resume() -> void:
 	_set_mouse(true)
 
 
-# BUG (playtest 2026-12-30, docs/PLAYTEST_BUGS.md #1): old.free() destroys the clicked button.
-# GAME CRASHES from the Esc menu.
 func _fill_pause(page: String = "main") -> void:
 	var old := pause_menu.get_node_or_null("Box")
 	if old:
-		old.free()
+		_discard(old)
 	var box := VBoxContainer.new()
 	box.name = "Box"
 	box.set_anchors_preset(Control.PRESET_CENTER)
