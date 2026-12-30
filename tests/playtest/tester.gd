@@ -553,6 +553,7 @@ func _on_road(i: int, along: float) -> Vector3:
 
 
 func _walk(dest: Vector3, stop: float, max_secs: float) -> bool:
+	await _stop_building()
 	var p := player()
 	if p == null:
 		return false
@@ -723,8 +724,15 @@ func _attacker() -> Creature:
 	return null
 
 
+## Number keys and E do nothing while building: put the hammer away first.
+func _stop_building() -> void:
+	if player() != null and player().builder.active:
+		await tap("build_mode")
+
+
 func fight_back(c) -> void:
 	_busy_fighting = true
+	await _stop_building()
 	await _best_weapon()
 	await fight(c, func(): return not is_instance_valid(c) or c.state == Creature.State.DEAD, 25.0)
 	_busy_fighting = false

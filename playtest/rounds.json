@@ -938,5 +938,302 @@
     ]
    }
   ]
+ },
+ {
+  "round": 7,
+  "days": 2.0,
+  "minutes": 41.6,
+  "bugs": [
+   "9221d04f25"
+  ],
+  "clean": false,
+  "streak": 0,
+  "testers": [
+   {
+    "name": "Rook",
+    "finished": true,
+    "hours": 48.0,
+    "crashes": 0,
+    "flagged": false,
+    "summary": {
+     "born": 0,
+     "built": {
+      "campfire": 8,
+      "foundation": 4,
+      "ward_stone": 1
+     },
+     "deaths": 12,
+     "districts": [
+      "The Tenth Plaza",
+      "The Greenwood",
+      "The Thousand Isles",
+      "The Long Grass",
+      "Quickgene Laboratory"
+     ],
+     "engrams": [
+      "Glowmote",
+      "Gust",
+      "Wooden Club",
+      "Mana Draught",
+      "Hide Boots",
+      "Drowse",
+      "Thorn Spear",
+      "Hide Leggings",
+      "Mend",
+      "Hide Gloves",
+      "Rime Touch",
+      "Hide Hood",
+      "Sip",
+      "Kindled Staff"
+     ],
+     "gained": {
+      "aether_shard": 5,
+      "berries": 71,
+      "fiber": 106,
+      "fiber_chest": 1,
+      "fiber_feet": 1,
+      "fiber_hands": 1,
+      "fiber_head": 1,
+      "fiber_legs": 1,
+      "flint": 36,
+      "hide": 8,
+      "mana_draught": 5,
+      "metal_ore": 82,
+      "mushroom": 25,
+      "narcoberry": 14,
+      "raw_meat": 17,
+      "spores": 26,
+      "stone": 87,
+      "stone_hatchet": 1,
+      "stone_pick": 1,
+      "thatch": 156,
+      "torch": 1,
+      "wood": 1718,
+      "wooden_club": 1
+     },
+     "game_hours": 48.0,
+     "gear": [
+      "Fiber Shirt",
+      "Fiber Sandals",
+      "Fiber Wraps",
+      "Fiber Headband",
+      "Stone Hatchet",
+      "Stone Pick",
+      "Torch",
+      "Wooden Club",
+      "Fiber Trousers"
+     ],
+     "guardians": [],
+     "inventory": {
+      "fiber": 18,
+      "fiber_chest": 1,
+      "fiber_feet": 1,
+      "fiber_hands": 1,
+      "fiber_head": 1,
+      "fiber_legs": 1,
+      "flint": 35,
+      "hide": 8,
+      "mana_draught": 4,
+      "metal_ore": 41,
+      "narcoberry": 14,
+      "spores": 26,
+      "stone": 38,
+      "stone_hatchet": 1,
+      "stone_pick": 1,
+      "thatch": 55,
+      "torch": 1,
+      "wooden_club": 1
+     },
+     "killed": {
+      "bloomshroom": 3,
+      "dire_lynx": 1,
+      "greycoat_wolf": 1,
+      "puddle_leaper": 1,
+      "sporeback": 1
+     },
+     "level": 5,
+     "notes_read": 0,
+     "npc_conversations": 21,
+     "npc_names": [
+      "Fitch Gault",
+      "Tamsin Gault",
+      "Dr. Ilsa Venn",
+      "Beryl Hythe",
+      "Cedric Hythe",
+      "Dexter Quay",
+      "Edda Venn",
+      "Philippa Dace",
+      "Dorothea Gault",
+      "Verity Hythe",
+      "Osbert Pell",
+      "Rowena Pell",
+      "Horace Quay",
+      "Lumen Quay",
+      "Florian Gault",
+      "Hugo Gault",
+      "Winslow Amory"
+     ],
+     "npcs": 17,
+     "quests_active": 4,
+     "quests_done": [
+      "Hands in the Dirt"
+     ],
+     "side_quests_active": [],
+     "side_quests_done": [],
+     "tamed_total": {
+      "halfmask_fox": 2
+     },
+     "tames": [],
+     "time": "Day 3, 00:00",
+     "waystones": 3
+    },
+    "nudges": 57,
+    "harness": []
+   },
+   {
+    "name": "Willow",
+    "finished": true,
+    "hours": 48.0,
+    "crashes": 0,
+    "flagged": false,
+    "summary": {
+     "born": 0,
+     "built": {
+      "campfire": 5,
+      "ceiling": 1,
+      "forge": 3,
+      "foundation": 5,
+      "wall": 1,
+      "ward_stone": 1
+     },
+     "deaths": 86,
+     "districts": [
+      "The Tenth Plaza",
+      "The Greenwood",
+      "The Thousand Isles",
+      "The Sinking Fen",
+      "Veilmind Syndicate",
+      "The Long Grass",
+      "Thornwild Pact",
+      "The Spine Ranges"
+     ],
+     "engrams": [
+      "Hide Gloves",
+      "Wooden Club",
+      "Glowmote",
+      "Mana Draught",
+      "Hide Boots",
+      "Mend",
+      "Gust",
+      "Hide Leggings",
+      "Thorn Spear",
+      "Rime Touch",
+      "Round Shield"
+     ],
+     "gained": {
+      "aether_shard": 2,
+      "berries": 102,
+      "cooked_meat": 2,
+      "feather": 4,
+      "fiber": 118,
+      "fiber_chest": 1,
+      "fiber_feet": 1,
+      "fiber_hands": 1,
+      "fiber_head": 1,
+      "fiber_legs": 1,
+      "flint": 27,
+      "hide": 5,
+      "hide_hands": 1,
+      "metal_ore": 253,
+      "mushroom": 4,
+      "narcoberry": 22,
+      "raw_meat": 9,
+      "spores": 4,
+      "stone": 287,
+      "stone_hatchet": 1,
+      "stone_pick": 2,
+      "thatch": 335,
+      "thorn": 5,
+      "torch": 1,
+      "wood": 1290,
+      "wooden_club": 2
+     },
+     "game_hours": 48.0,
+     "gear": [
+      "Fiber Sandals",
+      "Stone Pick",
+      "Torch",
+      "Fiber Shirt",
+      "Fiber Trousers",
+      "Fiber Wraps",
+      "Wooden Club",
+      "Stone Hatchet",
+      "Hide Gloves",
+      "Fiber Headband"
+     ],
+     "guardians": [],
+     "inventory": {
+      "aether_shard": 2,
+      "feather": 4,
+      "fiber": 12,
+      "fiber_chest": 1,
+      "fiber_feet": 1,
+      "fiber_hands": 1,
+      "fiber_head": 1,
+      "fiber_legs": 1,
+      "flint": 26,
+      "hide": 1,
+      "hide_hands": 1,
+      "metal_ore": 89,
+      "narcoberry": 22,
+      "spores": 4,
+      "stone": 99,
+      "stone_hatchet": 1,
+      "stone_pick": 2,
+      "thatch": 192,
+      "thorn": 5,
+      "torch": 1,
+      "wood": 7,
+      "wooden_club": 2
+     },
+     "killed": {
+      "bloomshroom": 1,
+      "market_cat": 3,
+      "stilt_owl": 1,
+      "thornback_hog": 1
+     },
+     "level": 4,
+     "notes_read": 0,
+     "npc_conversations": 13,
+     "npc_names": [
+      "The Mask-Seller",
+      "Ginevra Marl",
+      "Vesper Sallow",
+      "Silvio Rell",
+      "Cosima Lune",
+      "The Whisper",
+      "Odette Vane",
+      "Nico Sallow",
+      "Imelda Rell"
+     ],
+     "npcs": 9,
+     "quests_active": 5,
+     "quests_done": [
+      "Hands in the Dirt",
+      "Roof Over Your Head"
+     ],
+     "side_quests_active": [],
+     "side_quests_done": [],
+     "tamed_total": {},
+     "tames": [],
+     "time": "Day 3, 00:00",
+     "waystones": 6
+    },
+    "nudges": 55,
+    "harness": [
+     "Invalid access to property or key 'global_position' on a base object of type 'previously freed'. (res://tests/playtest/tester.gd:763)"
+    ]
+   }
+  ]
  }
 ]

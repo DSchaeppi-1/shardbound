@@ -1014,5 +1014,29 @@
   "seen_at": "Day 2, 16:48",
   "verdict": "confirmed",
   "note": "Wedged between a tree and a steep bank: player.gd now counts a pinned, non-falling character as standing, so a jump gets out. Verified at the same spot from the tester's save"
+ },
+ "9221d04f25": {
+  "title": "Pressing E on a townsperson opens nothing",
+  "severity": "high",
+  "detail": "lumen_quay",
+  "goal": "talk",
+  "pos": [
+   -2785.0,
+   2.6,
+   892.6
+  ],
+  "first_run": 7,
+  "bots": [
+   "Rook"
+  ],
+  "runs": [
+   7
+  ],
+  "times": 1,
+  "status": "fixed",
+  "last_run": 7,
+  "seen_at": "Day 2, 05:42",
+  "verdict": "confirmed",
+  "note": "Game: the E prompt showed in build mode though E does nothing there (now hidden). Tester: it had left build mode on"
  }
 }
