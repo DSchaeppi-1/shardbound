@@ -151,14 +151,83 @@ func set_held(item_id: String) -> void:
 	held_id = item_id
 	for c in grip.get_children():
 		c.queue_free()
+	moves.take(item_id)
+	_armed()
 	if item_id == "":
 		return
 	var n: Node3D = Armory.node(item_id)          # scripts/items/armory.gd
 	if n:
+		var how: Dictionary = Moves.mount(item_id, n, not Armory.has_model(item_id))
+		moves.off = float(how["off"])
+		moves.tip = float(how["tip"])
 		grip.add_child(n)
 
 
 const Armory := preload("res://scripts/items/armory.gd")
+const Moves := preload("res://scripts/player/weapon_moves.gd")
+var moves: Moves = _hands()          # how the thing in hand is held and swung
+
+
+## The classic rig has its weapon arm at +X, so it moves in mirror image.
+func _hands() -> Moves:
+	var m := Moves.new()
+	m.mirrored = true
+	return m
+
+
+## Something was taken in hand or put away.
+func _armed() -> void:
+	pass
+
+
+## Where the tip of the weapon is in the world (trails, tests).
+func tip_at() -> Vector3:
+	var out: Vector3 = Moves.lay(str(moves.hold.get("lies", "fist"))) * Vector3(0, 0, moves.tip)
+	return grip.global_transform * out
+
+
+## The classic rig's arms, after its own gait: shoulder and elbow are plain
+## joints with the limb along their -Y.
+func _pose_rig(k: float) -> void:
+	var p: Moves.Pose = moves.now
+	if p == null or k <= 0.0:
+		return
+	spine.rotation.y = lerp_angle(spine.rotation.y, p.twist, k)
+	spine.rotation.x = lerpf(spine.rotation.x, spine.rotation.x + p.lean, k)
+	if pose == "attack" and absf(p.step) > 0.01 and leg_l.rotation.length() < 0.6:
+		leg_l.rotation.x = lerpf(leg_l.rotation.x, p.step * 0.9, k)
+		leg_r.rotation.x = lerpf(leg_r.rotation.x, -p.step * 0.9, k)
+	var here := global_transform.basis.orthonormalized()
+	var left := moves.main_left()
+	var arm: Node3D = arm_l if left else arm_r
+	var elbow: Node3D = elbow_l if left else elbow_r
+	var fist := _reach_rig(arm, elbow, p.hand * 0.62, p.elbow, here, k)
+	var turn := here * Basis(p.turn)
+	grip.global_transform = Transform3D(turn, fist)
+	var hold_on := p.haft * float(absf(moves.off) > 0.01)
+	if hold_on > 0.05 or p.other_on > 0.05:
+		var a2: Node3D = arm_r if left else arm_l
+		var e2: Node3D = elbow_r if left else elbow_l
+		var want: Vector3 = p.other * 0.62
+		if hold_on > 0.05:
+			want = here.inverse() * (fist + turn * (Moves.lay(str(moves.hold.get("lies", "fist"))).basis.z) * moves.off - a2.global_position)
+		_reach_rig(a2, e2, want, Vector3(-p.elbow.x, p.elbow.y, p.elbow.z), here, k * maxf(hold_on, p.other_on))
+
+
+func _reach_rig(arm: Node3D, elbow: Node3D, want: Vector3, bend: Vector3, here: Basis, k: float) -> Vector3:
+	var r := Moves.reach(want / 0.6, bend, 0.5, 0.5)
+	var q := (here * _limb(r[0], bend)).get_rotation_quaternion()
+	arm.global_basis = Basis(arm.global_basis.orthonormalized().get_rotation_quaternion().slerp(q, k))
+	q = (here * _limb(r[1], bend)).get_rotation_quaternion()
+	elbow.global_basis = Basis(elbow.global_basis.orthonormalized().get_rotation_quaternion().slerp(q, k))
+	return elbow.global_position - elbow.global_basis.y.normalized() * 0.3
+
+
+static func _limb(dir: Vector3, bend: Vector3) -> Basis:
+	var y := -dir
+	var z := -(bend - dir * bend.dot(dir))
+	z = z.normalized() if z.length() > 0.01 else y.cross(Vector3.RIGHT).normalized()
+	return Basis(y.cross(z), y, z)
 
 
 var hurt_t := 0.0
@@ -463,12 +532,19 @@ func roll() -> void:
 	roll_t = ROLL_TIME
 
 
-func swing() -> void:
-	attack_t = ATTACK_TIME
+## Strike with what is in the hand. `within` = seconds until the next blow, so
+## fast weapons swing faster; `which` = a particular swing of the row.
+func swing(within := 0.0, which := -1) -> void:
+	attack_t = moves.swing(within, which)
+	attack_time = attack_t if attack_t > 0.0 else ATTACK_TIME
+	attack_t = attack_time
+
+
+var attack_time := ATTACK_TIME       # length of the blow under way
 
 
 func cast() -> void:
-	cast_t = CAST_TIME
+	cast_t = maxf(CAST_TIME, moves.cast())
 
 
 ## Landing squash; `impact` ~ fall speed / 20.
@@ -535,7 +611,7 @@ func animate(dt: float, ground_speed: float, on_floor: bool, vertical_speed: flo
 			hip_y = HIP_Y - 0.25
 			cape_x = 0.5
 		"attack":
-			var k := 1.0 - attack_t / ATTACK_TIME
+			var k := 1.0 - attack_t / attack_time
 			var raise := -2.7
 			var ax := lerpf(0.0, raise, k / 0.3) if k < 0.3 else lerpf(raise, -0.15, _ease((k - 0.3) / 0.7))
 			t["arm_r"] = Vector3(ax, 0, 0.15)
@@ -543,7 +619,7 @@ func animate(dt: float, ground_speed: float, on_floor: bool, vertical_speed: flo
 			spine_y = lerpf(-0.35, 0.4, _ease(k))
 			spine_x = maxf(spine_x, 0.1 + 0.2 * k)
 		"cast":
-			var k2 := 1.0 - cast_t / CAST_TIME
+			var k2 := clampf(1.0 - cast_t / CAST_TIME, 0.0, 1.0)
 			var reach := -1.55 * _ease(minf(1.0, k2 * 3.0))
 			t["arm_l"] = Vector3(reach, 0, -0.12)
 			t["arm_r"] = Vector3(reach, 0, 0.12)
@@ -590,6 +666,9 @@ func animate(dt: float, ground_speed: float, on_floor: bool, vertical_speed: flo
 	var cl: Node3D = cape.get_meta("low", null)
 	if cl:
 		cl.rotation.x = lerpf(cl.rotation.x, cape_x * 0.6 + sin(_breath * 3.1 + 1.0) * 0.06 * (0.3 + moving), clampf(dt * 4.0, 0.0, 1.0))
+	moves.other_busy = str(worn.get("offhand", "")) != ""
+	moves.update(dt, ground_speed, "ride" if riding else ("ground" if on_floor else "air"), global_transform.basis.get_euler().y, roll_t <= 0.0)
+	_pose_rig(moves.weight)
 	head.rotation.x = -spine.rotation.x * 0.6     # keep the gaze level
 	_animate_face(dt)
 

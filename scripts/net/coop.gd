@@ -204,20 +204,22 @@ func _look(l: Dictionary) -> void:
 
 
 ## A blow or a cast, seen by the others.
-func send_act(what: String) -> void:
+func send_act(what: String, within := 0.0, which := -1) -> void:
 	if online():
-		_act.rpc(what)
+		_act.rpc(what, within, which)
 
 
 @rpc("any_peer", "call_remote", "unreliable")
-func _act(what: String) -> void:
+func _act(what: String, within := 0.0, which := -1) -> void:
 	acts_received += 1
 	var a: Node3D = avatars.get(multiplayer.get_remote_sender_id())
 	if a == null or not is_instance_valid(a):
 		return
 	var rig := a.get_node_or_null("Body")
-	if rig and what in ["swing", "cast"]:
-		rig.call(what)
+	if rig and what == "swing":
+		rig.swing(clampf(within, 0.0, 3.0), clampi(which, -1, 9))      # the same swing they see
+	elif rig and what == "cast":
+		rig.cast()
 
 
 ## What came over the wire is checked: only items and heroes this game knows.

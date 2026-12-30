@@ -347,6 +347,9 @@ func _physics_process(dt: float) -> void:
 	if lock_target != null and is_instance_valid(lock_target) and _dodge_t <= 0.0:
 		var tl := lock_target.global_position - global_position
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(tl.x, tl.z), dt * 12.0)   # strafe, facing it
+	elif body and body.attack_t > 0.0 and _dodge_t <= 0.0:      # a blow goes where you look
+		var to := _forward()
+		model.rotation.y = lerp_angle(model.rotation.y, atan2(to.x, to.z), minf(1.0, dt * 20.0))
 	elif dir != Vector3.ZERO and _dodge_t <= 0.0:
 		model.rotation.y = lerp_angle(model.rotation.y, atan2(dir.x, dir.z), dt * 12.0)
 	var fall_speed := -velocity.y
@@ -731,8 +734,8 @@ func attack() -> void:
 	_attack_cd = 1.0 / GameState.attack_speed()
 	magic.cancel()
 	if body:
-		body.swing()
-		_tell("swing")
+		body.swing(_attack_cd)
+		_tell("swing", _attack_cd, body.moves.swing_no)
 	var tool: Dictionary = GameData.items.get(GameState.equipped, {})
 	var dmg := GameState.weapon_damage()
 	var torp := float(tool.get("torpor", 8 if GameState.equipped == "" else 0)) * GameState.worth(GameState.equipped) * GameState.mod(GameState.equipped, "torpor")
@@ -1364,7 +1367,7 @@ func fast_travel(id: String) -> bool:
 
 
 ## Co-op partners see the blow or the cast.
-func _tell(what: String) -> void:
+func _tell(what: String, within := 0.0, which := -1) -> void:
 	var co := get_tree().get_first_node_in_group("coop")
 	if co:
-		co.send_act(what)
+		co.send_act(what, within, which)

@@ -9,6 +9,7 @@ volcanic badlands.
 * **Side quests:** 101 residents ask a favour of their own once they trust you (a pale blue `!`): carry a letter, sit up with somebody, choose. People talk about it afterward.
 * **Gear and engrams:** 20 armor sets (ten of them made for a guild), 11 kinds of weapon and tool in five materials, a weapon and a charm or shield for every guild, arrows and bolts, all shown on your character. Every level gives engram points to spend on recipes and spells.
 * **Crafting skills:** Weaponsmith, Armorer, Toolwright and Enchanter grow with use. Every piece you make is rolled: a quality, and a modifier on each of its numbers from a range your skill sets. Fine pieces carry bonuses of their own. Take apart what you don't want.
+* **Weapons in motion:** 15 families of movements, 34 swings. A sword cuts, a dagger stabs, a hammer is brought down with both hands; all of it in one data file, with a studio to tune it ([docs/WEAPON_MOVES.md](docs/WEAPON_MOVES.md)).
 * **Money and shops:** 71 shops in the ten towns, each with its keeper, a shelf that changes daily and a purse that empties. Inns let you sleep till morning.
 * **Sworn blades:** a beaten bandit may give up and change sides for pay, or for good under *Subdue*.
 * **Magic:** 43 spells in six schools. Cantrips light fires, bring water, break rock and fell trees; sorceries take time and hit hard (Bolt, Fireball, Fly, enchanted weapons); high magic slows time, subdues creatures and drains the life out of them.
@@ -50,6 +51,7 @@ volcanic badlands.
 |---|---|
 | ![inventory](docs/screenshots/inventory.png) | ![spellbook](docs/screenshots/spellbook.png) |
 | ![crafting](docs/screenshots/crafting.png) | ![a weaponsmith's shop](docs/screenshots/shop.png) |
+| ![weapons in hand: standing, running, striking](docs/screenshots/weapons_in_hand.png) | |
 | ![armor of the tiers and guilds](docs/screenshots/armor_sets.png) | ![sworn blades, a partner and the classic model](docs/screenshots/company.png) |
 | ![townsfolk](docs/screenshots/people.png) | ![high magic](docs/screenshots/falling_star.png) |
 | ![skins](docs/screenshots/skins.png) | ![new creatures](docs/screenshots/roster.png) |
@@ -111,6 +113,7 @@ scripts/player player, build system, build pieces
 scripts/creatures  creature AI / taming / breeding, procedural bodies, spawner
 scripts/npc, boss, ui  quest givers, altars + bosses, HUD
 tests/         headless smoke test, screenshot tour
+docs/WEAPON_MOVES.md  how weapons are held and swung; adding models and swings
 docs/research  deep-research report on 3k★+ GitHub repos for the asset pipeline
 PROGRESS.md    the save point / roadmap
 ```

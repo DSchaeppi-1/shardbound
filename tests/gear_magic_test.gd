@@ -21,6 +21,7 @@ func run(smoke: Node) -> void:
 	_gear()
 	_smithing()
 	_trade()
+	await _holding()
 	_engrams()
 	await _magic()
 	await _menu()
@@ -325,6 +326,141 @@ func _keeper() -> void:
 	hud.toggle_panel("settings")
 	t.check(hud.panel_body.find_child("GraphicsSteps", true, false) != null and hud.panel_body.find_child("RateTest", true, false) != null, "graphics settings and the frame rate test are in the settings")
 	hud.close_panel()
+
+
+## How weapons are held and swung: data/weapon_moves.json, weapon_moves.gd.
+func _holding() -> void:
+	var Moves := preload("res://scripts/player/weapon_moves.gd")
+	var Armory := preload("res://scripts/items/armory.gd")
+	var cfg: Dictionary = Moves.cfg()
+	var lost: Array = []
+	for id: String in GameData.items:
+		if GameData.items[id].get("type", "") == "tool":
+			var fam_ := str(Moves.hold_of(id).get("moves", ""))
+			if not cfg["families"].has(fam_) or not cfg["kinds"].has(str(GameData.items[id].get("class", ""))):
+				lost.append(id)
+	for f: String in cfg["families"]:
+		for w: String in cfg["families"][f]["swings"]:
+			if not cfg["swings"].has(w):
+				lost.append(f + " " + w)
+	t.check(lost.is_empty() and cfg["families"].size() >= 14, "every weapon has a family of movements (%d families, %d swings) %s" % [cfg["families"].size(), cfg["swings"].size(), lost])
+	var b: Node3D = SB.new()
+	b.look = {"model": "character-medium", "skin": "#e0a47c", "hair": "#4a2218"}
+	t.main.add_child(b)
+	b.build(Color.WHITE)
+	b.set_process(false)
+	b.anim.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL      # frames by hand
+	var go := func(speed: float, n: int) -> void:
+		for i in n:
+			b.animate(1.0 / 60.0, speed, true)
+			b.anim.advance(1.0 / 60.0)
+	var up := func() -> float:             # how steeply the weapon stands, degrees; negative when it points backwards
+		var d: Vector3 = b.tip_at() - b.grip.global_position
+		return rad_to_deg(asin(clampf(d.normalized().y, -1.0, 1.0))) * (1.0 if d.z > 0.0 else -1.0)
+	var wrong: Array = []
+	var loose_: Array = []
+	var bent: Array = []
+	var small: Array = []
+	var worst := 0.0
+	var jumps: Array = []
+	var seen := {}
+	for id: String in ["iron_sword", "iron_dagger", "gilded_accord_weapon", "cinderhorde_weapon", "war_axe", "iron_mace", "iron_pick", "war_hammer", "iron_spear", "azure_concord_weapon", "rotbloom_circle_weapon", "storm_staff", "iron_bow", "iron_crossbow", "quickgene_lab_weapon"]:
+		b.set_held(id)
+		go.call(0.0, 40)
+		var stand: float = up.call()
+		var hand: String = "LeftHand" if b.moves.main_left() else "RightHand"
+		var far: float = b.grip.global_position.distance_to((b.skel.global_transform * b._at(hand)).origin)
+		go.call(10.0, 60)
+		var run_: float = up.call()
+		var far2: float = b.grip.global_position.distance_to((b.skel.global_transform * b._at(hand)).origin)
+		if far > 0.09 or far2 > 0.09 or b.clip != "run":
+			loose_.append("%s %.2f %.2f" % [id, far, far2])
+		if b.moves.fam not in ["bow", "crossbow", "claw"] and not (stand > 30.0 and stand < 82.0 and run_ > 8.0 and run_ < stand - 12.0):
+			wrong.append("%s %.0f -> %.0f" % [id, stand, run_])
+		go.call(0.0, 40)
+		seen[b.moves.fam] = true
+		var row: Array = Moves.set_of(b.moves.fam, false)["swings"]
+		for s_ in row.size():
+			b.moves.freeze(s_, 0.0)
+			var last: Vector3 = b.tip_at()
+			var way := 0.0
+			var was: Quaternion = b.grip.global_basis.orthonormalized().get_rotation_quaternion()
+			for i in 21:
+				b.moves.freeze(s_, i / 20.0)
+				b.anim.advance(0.0)
+				way += last.distance_to(b.tip_at()) if i > 0 else 0.0
+				last = b.tip_at()
+				worst = maxf(worst, rad_to_deg(b.wrist_bend()))
+				if rad_to_deg(b.wrist_bend()) > 110.0:
+					bent.append("%s %s %.2f: %.0f" % [id, row[s_]["id"], i / 20.0, rad_to_deg(b.wrist_bend())])
+			for i in 61:                       # a sixtieth of a second apart at the most
+				b.moves.freeze(s_, i / 60.0)
+				b.anim.advance(0.0)
+				var q: Quaternion = b.grip.global_basis.orthonormalized().get_rotation_quaternion()
+				if i > 0 and rad_to_deg(was.angle_to(q)) > 42.0:
+					jumps.append("%s %s %.2f: %.0f" % [id, row[s_]["id"], i / 60.0, rad_to_deg(was.angle_to(q))])
+				was = q
+			if way < 0.6 and b.moves.fam not in ["bow", "crossbow"] and str(row[s_]["id"]) != "staff_raise":
+				small.append("%s %.2f" % [row[s_]["id"], way])
+	t.check(wrong.is_empty(), "standing, weapons stand up and lean forward; running, they lie down further that way %s" % [wrong])
+	t.check(loose_.is_empty(), "the weapon stays in the fist, standing and running %s" % [loose_])
+	t.check(bent.is_empty(), "no wrist bends further than a wrist can (%.0f degrees at most) %s" % [worst, bent.slice(0, 14)])
+	t.check(jumps.is_empty(), "no swing jumps from one frame to the next %s" % [jumps.slice(0, 12)])
+	t.check(small.is_empty() and seen.size() >= 14, "every swing travels (%d families) %s" % [seen.size(), small])
+	# blows follow each other
+	b.set_held("iron_sword")
+	go.call(0.0, 20)
+	var order: Array = []
+	for i in 4:
+		b.swing(0.5)
+		order.append(b.moves.swing_id)
+		go.call(0.0, 34)
+	b.swing(0.2)
+	var quick: float = b.attack_t
+	b.set_held("war_hammer")
+	b.swing(0.8)
+	t.check(order == ["cut_left", "cut_right", "chop", "cut_left"] and b.attack_t > quick * 2.0 and b.moves.until_hit() > 0.1, "blows follow each other in a row, a hammer's slower than a sword's %s" % [order])
+	b.set_held("iron_sword")
+	go.call(8.0, 10)
+	b.swing(0.5)
+	go.call(8.0, 5)
+	t.check(b.pose == "attack" and b.clip == "run", "the legs run on through a blow")
+	b.set_held("gilded_accord_weapon")
+	go.call(3.0, 200)
+	var chest: Vector3 = b._at("UpperChest").basis.z
+	t.check(chest.z > 0.7, "the body doesn't wind itself up over time (%.2f)" % chest.z)
+	b.set_held("")
+	go.call(0.0, 5)
+	t.check(not b.anim.mixer_applied.is_connected(b._pose_arms) and b.moves.now == null, "empty hands cost nothing")
+	# models that are still to come
+	var model := Node3D.new()
+	var part := MeshInstance3D.new()
+	var bx := BoxMesh.new()
+	bx.size = Vector3(0.2, 0.05, 1.0)          # the art pipeline's unit-sized, centered model
+	part.mesh = bx
+	model.add_child(part)
+	var how: Dictionary = Moves.mount("iron_sword", model, false)
+	var box: AABB = Moves.bounds(model, model.transform)
+	var kind_: Dictionary = cfg["kinds"]["sword"]
+	t.check(is_equal_approx(box.size.z, float(kind_["length"])) and absf(box.position.z + float(kind_["length"]) * float(kind_["hold"])) < 0.001 and absf(box.end.z - float(how["tip"])) < 0.001, "a new model is brought to its kind's length and laid in the fist at the grip")
+	var mark := Node3D.new()
+	mark.name = "Grip"
+	mark.position = Vector3(0, 0, -0.25)
+	model.add_child(mark)
+	Moves.mount("iron_sword", model, false)
+	t.check((model.transform * mark.position).length() < 0.001, "or at its own Grip node")
+	model.free()
+	b.queue_free()
+	var rig: Node3D = preload("res://scripts/player/riftwalker_body.gd").new()
+	t.main.add_child(rig)
+	rig.build(Color.WHITE)
+	rig.set_held("iron_sword")
+	for i in 40:
+		rig.animate(1.0 / 60.0, 0.0, true)
+	var out: Vector3 = (rig.tip_at() - rig.grip.global_position).normalized()
+	t.check(out.y > 0.5 and out.z > 0.2 and rig.grip.global_position.distance_to(rig.elbow_r.global_position) < 0.4, "the classic model holds it the same way")
+	rig.queue_free()
+	await t.frames(1)
 
 
 func _engrams() -> void:
@@ -664,7 +800,8 @@ func _menu() -> void:
 	await t.frames(2)
 	t.check(menu.visible and hud.busy() and menu.cells.size() == 4 and menu.doll_body != null and menu.tab_row.get_child_count() >= 8, "the inventory page: what you carry, and you")
 	menu.cells["hide_chest"].pressed.emit()
-	await t.frames(3)
+	for i in 3:                         # the page is drawn anew on drawn frames
+		await t.get_tree().process_frame
 	t.check(GameState.worn("chest") == "hide_chest" and menu.doll_body.get("worn") == null or menu.doll_body.worn.has("chest"), "a click puts it on, and the figure wears it")
 	menu.show_tip(menu.cells["fiber_chest"], "fiber_chest")
 	t.check(menu.tip != null and menu.tip.get_child_count() == 2, "hovering shows it beside what you wear")
