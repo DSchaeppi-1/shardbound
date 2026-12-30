@@ -1503,13 +1503,15 @@
 			"id": "oriel_thwaite",
 			"name": "Oriel Thwaite",
 			"job": "Magistrate, guild leader",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#4a2218",
 				"tunic": "#c9ced6",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "bun",
+				"w": 0.84
 			},
 			"home": "magist",
 			"lines": [
@@ -1598,13 +1600,15 @@
 			"id": "ansel_thwaite",
 			"name": "Ansel Thwaite",
 			"job": "Court clerk, evidence room",
-			"size": 0.94,
+			"size": 0.846,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#d9d6cc",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "short",
+				"w": 1.1
 			},
 			"home": "rooms",
 			"lines": [
@@ -1709,13 +1713,16 @@
 			"id": "corwin_thwaite",
 			"name": "Corwin Thwaite",
 			"job": "Headmaster of the Plumb School",
-			"size": 1.0,
+			"size": 1.06,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#4a2218",
 				"tunic": "#c9ced6",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "quiff",
+				"beard": "chops",
+				"w": 1.22
 			},
 			"home": "head",
 			"lines": [
@@ -1814,13 +1821,15 @@
 			"id": "tilda_thwaite",
 			"name": "Tilda Thwaite",
 			"job": "Cook and grocer",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#c9ced6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "curls",
+				"w": 1.13
 			},
 			"home": "head",
 			"lines": [
@@ -1882,13 +1891,16 @@
 			"id": "osric_hale",
 			"name": "Osric Hale",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#9a9a9a",
 				"tunic": "#5f7690",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "short",
+				"beard": "beard",
+				"w": 1.22
 			},
 			"home": "inn",
 			"lines": [
@@ -1945,13 +1957,15 @@
 			"id": "constance_hale",
 			"name": "Constance Hale",
 			"job": "Clothier",
-			"size": 0.94,
+			"size": 0.846,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#5f7690",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "crop",
+				"w": 1.26
 			},
 			"home": "seam",
 			"lines": [
@@ -2025,13 +2039,15 @@
 			"id": "ivo_hale",
 			"name": "Ivo Hale",
 			"job": "Weaponsmith",
-			"size": 1.0,
+			"size": 0.9,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#b9c2cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "short",
+				"w": 0.9
 			},
 			"home": "forge",
 			"lines": [
@@ -2116,13 +2132,15 @@
 			"id": "selwyn_thwaite",
 			"name": "Selwyn Thwaite",
 			"job": "Magic shop, instruments and spells",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#6b4a2a",
 				"tunic": "#c9ced6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bun",
+				"w": 1.26
 			},
 			"home": "clock",
 			"lines": [
@@ -2185,13 +2203,15 @@
 			"id": "lettice_quarrie",
 			"name": "Lettice Quarrie",
 			"job": "Card shop and registry",
-			"size": 1.0,
+			"size": 0.9,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#8fa0b4",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "long",
+				"w": 1.22
 			},
 			"home": "index",
 			"lines": [
@@ -2287,13 +2307,16 @@
 			"id": "barnaby_stroud",
 			"name": "Barnaby Stroud",
 			"job": "Armorer of court plate",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#5f7690",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "curls",
+				"beard": "beard",
+				"w": 1.22
 			},
 			"home": "index",
 			"lines": [
@@ -2373,13 +2396,15 @@
 			"id": "juno_stroud",
 			"name": "Juno Stroud",
 			"job": "Ornithopter ferry pilot",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#2c2c3a",
 				"tunic": "#8fa0b4",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "crop",
+				"w": 1.26
 			},
 			"home": "rooms",
 			"lines": [
@@ -2445,13 +2470,16 @@
 			"id": "everard_hale",
 			"name": "Everard Hale",
 			"job": "Retired bell-ringer",
-			"size": 0.94,
+			"size": 0.893,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#c9ced6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "short",
+				"beard": "stubble",
+				"w": 1.18
 			},
 			"home": "bellcot",
 			"lines": [
@@ -2566,13 +2594,15 @@
 			"id": "nettie_hale",
 			"name": "Nettie Hale",
 			"job": "Head laundress",
-			"size": 0.94,
+			"size": 0.921,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#cbbfa6",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "curls",
+				"w": 0.86
 			},
 			"home": "bellcot",
 			"lines": [
@@ -2640,13 +2670,16 @@
 			"id": "gideon_hale",
 			"name": "Gideon Hale",
 			"job": "Ferry mechanic",
-			"size": 1.0,
+			"size": 1.06,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#d9d6cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "curls",
+				"beard": "goatee",
+				"w": 0.92
 			},
 			"home": "hinge",
 			"lines": [
@@ -2713,13 +2746,15 @@
 			"id": "phoebe_hale",
 			"name": "Phoebe Hale",
 			"job": "Teacher of measures",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#5f7690",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bob",
+				"w": 1.04
 			},
 			"home": "hinge",
 			"lines": [
@@ -2787,7 +2822,8 @@
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#cbbfa6",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "short"
 			},
 			"home": "hinge",
 			"lines": [
@@ -2852,7 +2888,8 @@
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#c9ced6",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bun"
 			},
 			"home": "hinge",
 			"lines": [
@@ -2935,7 +2972,8 @@
 				"skin": "#e3a982",
 				"hair": "#4a2218",
 				"tunic": "#c9ced6",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "braid"
 			},
 			"home": "head",
 			"lines": [
@@ -3027,7 +3065,8 @@
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#b9c2cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "short"
 			},
 			"home": "bellcot",
 			"lines": [
@@ -3111,7 +3150,8 @@
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#8fa0b4",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "quiff"
 			},
 			"home": "bellcot",
 			"lines": [
@@ -3222,7 +3262,8 @@
 				"skin": "#c98a62",
 				"hair": "#3b2416",
 				"tunic": "#c9ced6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "curls"
 			},
 			"home": "inn",
 			"lines": [
@@ -3315,7 +3356,8 @@
 				"skin": "#d9b8a0",
 				"hair": "#6b4a2a",
 				"tunic": "#8fa0b4",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "curls"
 			},
 			"home": "index",
 			"lines": [
@@ -3403,7 +3445,8 @@
 				"skin": "#f2c4a4",
 				"hair": "#b5452a",
 				"tunic": "#d9d6cc",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "full"
 			},
 			"home": "hinge",
 			"lines": [
@@ -3481,13 +3524,15 @@
 			"id": "wren_hale",
 			"name": "Wren Hale",
 			"job": "Law student",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#c9ced6",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "curls",
+				"w": 1.26
 			},
 			"home": "inn",
 			"lines": [
@@ -3569,13 +3614,15 @@
 			"id": "basil_thwaite",
 			"name": "Basil Thwaite",
 			"job": "Pupil, secret cook",
-			"size": 0.96,
+			"size": 0.998,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9a27c",
 				"hair": "#3b2416",
 				"tunic": "#b9c2cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "short",
+				"w": 1.04
 			},
 			"home": "head",
 			"lines": [
@@ -3643,13 +3690,15 @@
 			"id": "linnet_hale",
 			"name": "Linnet Hale",
 			"job": "Glassblower",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#cbbfa6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "long",
+				"w": 0.92
 			},
 			"home": "forge",
 			"lines": [
@@ -3739,7 +3788,8 @@
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#c9ced6",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "full"
 			},
 			"home": "forge",
 			"lines": [
@@ -3818,13 +3868,16 @@
 			"id": "josiah_penn",
 			"name": "Josiah Penn",
 			"job": "Gate warden",
-			"size": 1.0,
+			"size": 1.05,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#9a9a9a",
 				"tunic": "#cbbfa6",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "ring",
+				"beard": "moustache",
+				"w": 1.13
 			},
 			"home": "gate",
 			"lines": [
@@ -3912,13 +3965,15 @@
 			"id": "agatha_penn",
 			"name": "Agatha Penn",
 			"job": "Court usher",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#9a9a9a",
 				"tunic": "#b9c2cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "short",
+				"w": 1.18
 			},
 			"home": "gate",
 			"lines": [
@@ -3996,13 +4051,15 @@
 			"id": "crispin_penn",
 			"name": "Crispin Penn",
 			"job": "Ferry conductor",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#3b2416",
 				"tunic": "#5f7690",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "short",
+				"w": 0.86
 			},
 			"home": "landing",
 			"lines": [
@@ -4081,13 +4138,15 @@
 			"id": "lavinia_penn",
 			"name": "Lavinia Penn",
 			"job": "Pupil, heron-watcher",
-			"size": 0.98,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#3b2416",
 				"tunic": "#d9d6cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "crop",
+				"w": 0.86
 			},
 			"home": "gate",
 			"lines": [

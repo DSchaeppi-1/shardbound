@@ -1736,13 +1736,15 @@
 			"id": "mother_lisk",
 			"name": "Mother Lisk",
 			"job": "Ring-mother, guild leader",
-			"size": 0.94,
+			"size": 0.846,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#4a4a38",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "bob",
+				"w": 1.22
 			},
 			"home": "lisk",
 			"lines": [
@@ -1833,13 +1835,15 @@
 			"id": "ismay_tull",
 			"name": "Ismay Tull",
 			"job": "Ring-gardener",
-			"size": 0.94,
+			"size": 0.968,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#6b4430",
 				"hair": "#e6e2dc",
 				"tunic": "#b9a98c",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "bob",
+				"w": 1.1
 			},
 			"home": "pebble",
 			"lines": [
@@ -1930,13 +1934,15 @@
 			"id": "odo_lisk",
 			"name": "Odo Lisk",
 			"job": "Cook",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#986f56",
 				"hair": "#3b2416",
 				"tunic": "#b9a98c",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "short",
+				"w": 0.92
 			},
 			"home": "lamp",
 			"lines": [
@@ -2011,13 +2017,15 @@
 			"id": "daisy_lisk",
 			"name": "Marguerite 'Daisy' Lisk",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2d8c8",
 				"hair": "#d9b25a",
 				"tunic": "#b9a98c",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bob",
+				"w": 0.96
 			},
 			"home": "lamp",
 			"lines": [
@@ -2080,13 +2088,16 @@
 			"id": "moss_pike",
 			"name": "Moss Pike",
 			"job": "Weaponsmith in bog iron",
-			"size": 1.0,
+			"size": 1.05,
 			"look": {
 				"model": "character-medium",
 				"skin": "#6b4430",
 				"hair": "#8a3a1c",
 				"tunic": "#7a7358",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "topknot",
+				"beard": "chops",
+				"w": 1.0
 			},
 			"home": "forge",
 			"lines": [
@@ -2143,13 +2154,15 @@
 			"id": "fenella_tull",
 			"name": "Fenella Tull",
 			"job": "Magic shop, spores and remembrances",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2d8c8",
 				"hair": "#2c2c3a",
 				"tunic": "#54604e",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "curls",
+				"w": 0.92
 			},
 			"home": "forge",
 			"lines": [
@@ -2237,13 +2250,15 @@
 			"id": "linus_lisk",
 			"name": "Linus Lisk",
 			"job": "Card shop, the names trade",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d5b7a4",
 				"hair": "#d9b25a",
 				"tunic": "#54604e",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "quiff",
+				"w": 0.84
 			},
 			"home": "cards",
 			"lines": [
@@ -2340,7 +2355,9 @@
 				"skin": "#e3a982",
 				"hair": "#9a9a9a",
 				"tunic": "#6b5a70",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "crop",
+				"w": 1.0
 			},
 			"home": "shell",
 			"lines": [
@@ -2431,13 +2448,15 @@
 			"id": "clementine_lisk",
 			"name": "Clementine Lisk",
 			"job": "Hatter and clothier",
-			"size": 1.0,
+			"size": 0.93,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#be9b86",
 				"hair": "#d9b25a",
 				"tunic": "#5d5648",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "bob",
+				"w": 1.26
 			},
 			"home": "brim",
 			"lines": [
@@ -2539,13 +2558,15 @@
 			"id": "tobiah_rell",
 			"name": "Tobiah Rell",
 			"job": "Burial ferryman",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c1855f",
 				"hair": "#d9b25a",
 				"tunic": "#5d5648",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "crop",
+				"w": 1.04
 			},
 			"home": "brim",
 			"lines": [
@@ -2625,7 +2646,8 @@
 				"skin": "#d6b8a5",
 				"hair": "#d9b25a",
 				"tunic": "#4a4a38",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "braids"
 			},
 			"home": "lamp",
 			"lines": [
@@ -2717,7 +2739,8 @@
 				"skin": "#e3a982",
 				"hair": "#2c2c3a",
 				"tunic": "#b9a98c",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "long"
 			},
 			"home": "forge",
 			"lines": [
@@ -2799,13 +2822,15 @@
 			"id": "rushton_tull",
 			"name": "Rushton Tull",
 			"job": "Peat-cutter",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#4a4a38",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bald",
+				"w": 1.0
 			},
 			"home": "turf",
 			"lines": [
@@ -2885,13 +2910,15 @@
 			"id": "dilys_tull",
 			"name": "Dilys Tull",
 			"job": "Shroud-washer and laundress",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#9a9a9a",
 				"tunic": "#4a4a38",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "braid",
+				"w": 1.13
 			},
 			"home": "turf",
 			"lines": [
@@ -2979,13 +3006,16 @@
 			"id": "cuthbert_tull",
 			"name": "Cuthbert Tull",
 			"job": "Bargewright",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d59971",
 				"hair": "#d9b25a",
 				"tunic": "#6b5a70",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "quiff",
+				"beard": "goatee",
+				"w": 1.0
 			},
 			"home": "keel",
 			"lines": [
@@ -3064,13 +3094,15 @@
 			"id": "iris_tull",
 			"name": "Iris Tull",
 			"job": "Herbalist",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#6b4430",
 				"hair": "#2c2c3a",
 				"tunic": "#6b5a70",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "long",
+				"w": 1.18
 			},
 			"home": "keel",
 			"lines": [
@@ -3136,7 +3168,8 @@
 				"skin": "#ab7857",
 				"hair": "#d9b25a",
 				"tunic": "#54604e",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "long"
 			},
 			"home": "keel",
 			"lines": [
@@ -3246,7 +3279,8 @@
 				"skin": "#9a6a4d",
 				"hair": "#d9b25a",
 				"tunic": "#7a7358",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "short"
 			},
 			"home": "keel",
 			"lines": [
@@ -3321,7 +3355,8 @@
 				"skin": "#9d6c4f",
 				"hair": "#d9b25a",
 				"tunic": "#7a7358",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "crop"
 			},
 			"home": "keel",
 			"lines": [
@@ -3403,13 +3438,15 @@
 			"id": "lorna_tull",
 			"name": "Lorna Tull",
 			"job": "Reader of names",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#da9e77",
 				"hair": "#d9b25a",
 				"tunic": "#b9a98c",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "long",
+				"w": 0.92
 			},
 			"home": "turf",
 			"lines": [
@@ -3514,13 +3551,16 @@
 			"id": "gwil_tull",
 			"name": "Gwil Tull",
 			"job": "Eel-catcher",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#d9b25a",
 				"tunic": "#7a7358",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "short",
+				"beard": "beard",
+				"w": 1.04
 			},
 			"home": "turf",
 			"lines": [
@@ -3608,7 +3648,9 @@
 				"skin": "#e5b28f",
 				"hair": "#9a9a9a",
 				"tunic": "#7a7358",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "crop",
+				"w": 1.26
 			},
 			"home": "wet",
 			"lines": [
@@ -3690,13 +3732,16 @@
 			"id": "gethin_lisk",
 			"name": "Gethin Lisk",
 			"job": "Ring-digger",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#4a2218",
 				"tunic": "#4a4a38",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "ponytail",
+				"beard": "long",
+				"w": 1.0
 			},
 			"home": "wet",
 			"lines": [
@@ -3782,7 +3827,10 @@
 				"skin": "#bd8a69",
 				"hair": "#d9b25a",
 				"tunic": "#5d5648",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "bald",
+				"beard": "beard",
+				"w": 1.04
 			},
 			"home": "stilt",
 			"lines": [
@@ -3884,13 +3932,15 @@
 			"id": "olwen_lisk",
 			"name": "Olwen Lisk",
 			"job": "Teacher",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#b68362",
 				"hair": "#d9b25a",
 				"tunic": "#4a4a38",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "curls",
+				"w": 0.92
 			},
 			"home": "school",
 			"lines": [
@@ -3990,13 +4040,15 @@
 			"id": "mabli_lisk",
 			"name": "Mabli Lisk",
 			"job": "Reed-weaver",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#4a2218",
 				"tunic": "#6b5a70",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "long",
+				"w": 1.18
 			},
 			"home": "stilt",
 			"lines": [
@@ -4092,7 +4144,8 @@
 				"skin": "#d09f7e",
 				"hair": "#4a2218",
 				"tunic": "#4a4a38",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "full"
 			},
 			"home": "stilt",
 			"lines": [
@@ -4163,7 +4216,8 @@
 				"skin": "#f2d8c8",
 				"hair": "#2c2c3a",
 				"tunic": "#6b5a70",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "bun"
 			},
 			"home": "turf",
 			"lines": [
@@ -4271,7 +4325,8 @@
 				"skin": "#ebb895",
 				"hair": "#3b2416",
 				"tunic": "#6b5a70",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "short"
 			},
 			"home": "shell",
 			"lines": [
@@ -4353,13 +4408,16 @@
 			"id": "bartle",
 			"name": "Bartle Moyle",
 			"job": "Eldest of the fen",
-			"size": 0.94,
+			"size": 0.949,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#b9a98c",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "crop",
+				"beard": "long",
+				"w": 0.86
 			},
 			"home": "wet",
 			"lines": [

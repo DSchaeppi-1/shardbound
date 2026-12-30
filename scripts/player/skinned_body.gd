@@ -44,6 +44,12 @@ static func random_look(seed_v: int, tunic := "") -> Dictionary:
 		"hair": pick.call("hairs", "#3b2416"), "pants": pick.call("pants", "#2e2622")}
 	if tunic != "":
 		lk["tunic"] = tunic
+	var she := str(lk["model"]).ends_with("feminine")
+	lk["cut"] = Wardrobe.HAIR[rng.randi() % Wardrobe.HAIR.size()] if not she else ["long", "bun", "ponytail", "braid", "braids", "bob", "curls", "full", "short"][rng.randi() % 9]
+	if not she:
+		lk["beard"] = Wardrobe.BEARDS[rng.randi() % Wardrobe.BEARDS.size()]
+	lk["w"] = [0.86, 0.92, 1.0, 1.0, 1.06, 1.14, 1.26][rng.randi() % 7]
+	lk["h"] = rng.randf_range(0.9, 1.1)
 	return lk
 
 
@@ -102,6 +108,281 @@ func _skin(mi: MeshInstance3D, cloak_color: Color) -> void:
 	for s in mi.mesh.get_surface_count():
 		mi.set_surface_override_material(s, m)
 	_mats["body"] = m
+	mesh_node = mi
+	if skel:
+		mi.mesh = Wardrobe.shaped(mi.mesh, mi.skin, float(look.get("w", 1.0)))
+		_groom(m)
+
+
+## Hair cut and beard from the look ("cut", "beard"), as real shapes on the head.
+func _groom(m: ShaderMaterial) -> void:
+	var cut := str(look.get("cut", ""))
+	if cut != "":
+		m.set_shader_parameter("bald", 1.0 if cut in ["bald", "mohawk"] else (0.5 if cut == "ring" else 0.0))
+	var chin := str(look.get("beard", ""))
+	m.set_shader_parameter("stubble", 0.32 if chin != "" and chin != "moustache" else 0.0)
+	var h := StandardMaterial3D.new()
+	h.albedo_color = Color.html(str(look.get("hair", "#4a2218")))
+	h.roughness = 0.7
+	h.rim_enabled = true
+	h.rim = 0.2
+	h.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if cut != "" and cut != "bald":
+		hair_node = _on_bone("Head", Wardrobe.hair(mesh_node, cut, _head(), _scale), h, Vector3.ZERO)
+	if chin != "" and chin != "stubble":
+		beard_node = _on_bone("Head", Wardrobe.beard(mesh_node, chin, _head(), _scale), h, Vector3.ZERO)
+
+
+var hair_node: Node3D = null
+var beard_node: Node3D = null
+
+
+# ------------------------------------------------------------------ gear (wardrobe.gd)
+
+const Wardrobe := preload("res://scripts/player/wardrobe.gd")
+var mesh_node: MeshInstance3D
+var worn: Dictionary = {}            # slot -> item id shown on the body
+var bare := false                    # painted clothes off: linen underwear and whatever is worn
+var _worn_nodes: Dictionary = {}     # slot -> [Node]
+
+
+## Show this character in exactly what they wear ({slot: item id}). Under it is
+## always plain linen underwear, painted on by the body shader itself: a
+## sleeveless undershirt and shorts to the knee.
+func wear(gear: Dictionary) -> void:
+	if mesh_node == null or skel == null:
+		return
+	if not bare:
+		bare = true
+		(_mats["body"] as ShaderMaterial).set_shader_parameter("bare", 1.0)
+	for slot: String in ["legs", "chest", "feet", "hands", "head", "offhand", "neck"]:
+		var id := str(gear.get(slot, ""))
+		if worn.get(slot, "") == id:
+			continue
+		worn[slot] = id
+		for n: Node in _worn_nodes.get(slot, []):
+			n.queue_free()
+		_worn_nodes[slot] = _put_on(slot, id) if id != "" else []
+	if hair_node:                                # a helmet flattens the lot; a headband doesn't
+		hair_node.visible = worn.get("head", "") in ["", "fiber_head"]
+
+
+func _put_on(slot: String, id: String) -> Array:
+	var it: Dictionary = GameData.items.get(id, {})
+	if slot == "offhand":
+		return _offhand(it)
+	if slot == "neck":
+		return _pendant(it)
+	var look := Wardrobe.look_of(str(it.get("set", "")))
+	var out: Array = []
+	if slot != "head":
+		var shell := MeshInstance3D.new()
+		shell.name = "Worn_" + slot
+		shell.mesh = Wardrobe.cut(mesh_node, slot, look, (float(Wardrobe.GROW[slot]) + float(look.get("metal", 0.0)) * 0.008) / _scale)
+		shell.skin = mesh_node.skin
+		mesh_node.get_parent().add_child(shell)
+		shell.skeleton = shell.get_path_to(skel)
+		shell.material_override = Wardrobe.cloth(look)
+		out.append(shell)
+	for part: String in (look.get("parts", {}) as Dictionary).get(slot, []):
+		out.append_array(_hard(part, look))
+	return out
+
+
+## A node on a bone, placed in the T-pose the mesh was made in: `off` is in
+## metres from the joint (x = the character's left, y up, z forward).
+func _on_bone(bone: String, mesh: Mesh, mat: Material, off: Vector3, rot := Vector3.ZERO, scl := Vector3.ONE) -> Node3D:
+	var at := BoneAttachment3D.new()
+	at.bone_name = bone
+	skel.add_child(at)
+	var bind := Transform3D.IDENTITY
+	for i in mesh_node.skin.get_bind_count():
+		if str(mesh_node.skin.get_bind_name(i)) == bone:
+			bind = mesh_node.skin.get_bind_pose(i)
+	var joint := bind.affine_inverse().origin
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.transform = bind * Transform3D(Basis.from_euler(rot).scaled_local(scl / _scale), joint + off / _scale)
+	at.add_child(mi)
+	return at
+
+
+## Head size in metres: helmets fit every model.
+func _head() -> AABB:
+	if _head_box.size == Vector3.ZERO:
+		var a: Array = mesh_node.mesh.surface_get_arrays(0)
+		var pos: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		var bones: PackedInt32Array = a[Mesh.ARRAY_BONES]
+		var wts: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
+		var per := bones.size() / pos.size()
+		var first := true
+		for i in pos.size():
+			for j in per:
+				if wts[i * per + j] > 0.6 and str(mesh_node.skin.get_bind_name(bones[i * per + j])) == "Head":
+					_head_box = AABB(pos[i], Vector3.ZERO) if first else _head_box.expand(pos[i])
+					first = false
+		var joint := Vector3.ZERO
+		for i in mesh_node.skin.get_bind_count():
+			if str(mesh_node.skin.get_bind_name(i)) == "Head":
+				joint = mesh_node.skin.get_bind_pose(i).affine_inverse().origin
+		_head_box = AABB((_head_box.position - joint) * _scale, _head_box.size * _scale)
+	return _head_box
+
+var _head_box := AABB()
+
+
+func _hard(part: String, look: Dictionary) -> Array:
+	var base: Material = Wardrobe.hard(look, "base")
+	var trim: Material = Wardrobe.hard(look, "trim")
+	var glow: Material = Wardrobe.hard(look, "glow") if look.has("glow") else trim
+	var h := _head()
+	var c := h.get_center()
+	var r := h.size * 0.5
+	var fit := Vector3(r.x, r.y, r.z)
+	var out: Array = []
+	match part:
+		"band":
+			out.append(_on_bone("Head", Wardrobe.torus(0.96, 1.08), base, c + Vector3(0, r.y * 0.28, 0), Vector3(-0.08, 0, 0), Vector3(fit.x, 0.12, fit.z)))
+		"cap", "helm", "hood":
+			var y := c.y + r.y * (0.12 if part != "hood" else -0.05)
+			out.append(_on_bone("Head", Wardrobe.dome(1.0), base, Vector3(c.x, y, c.z - r.z * 0.06), Vector3(-0.16, 0, 0), Vector3(fit.x * 1.04, r.y * (1.0 if part != "hood" else 1.24), fit.z * 1.06)))
+			out.append(_on_bone("Head", Wardrobe.torus(0.98, 1.1), trim, Vector3(c.x, y, c.z - r.z * 0.06), Vector3(-0.16, 0, 0), Vector3(fit.x * 1.06, 0.14, fit.z * 1.08)))
+			if part == "helm":            # cheek plates and a nose guard leave the face open
+				for sx in [-1.0, 1.0]:
+					out.append(_on_bone("Head", _box(Vector3(0.02, r.y * 0.85, r.z * 0.85)), base, Vector3(c.x + sx * r.x * 1.03, c.y - r.y * 0.3, c.z + r.z * 0.1), Vector3(0, 0, sx * 0.08)))
+				out.append(_on_bone("Head", _box(Vector3(0.028, r.y * 0.62, 0.02)), trim, Vector3(c.x, c.y + r.y * 0.02, c.z + r.z * 1.08)))
+				out.append(_on_bone("Head", _box(Vector3(r.x * 1.7, r.y * 0.85, 0.02)), base, Vector3(c.x, c.y - r.y * 0.3, c.z - r.z * 1.02)))
+			elif part == "hood":          # cloth down the back and sides
+				for k in 7:
+					var a := PI * 0.5 + (float(k) - 3.0) * 0.44
+					out.append(_on_bone("Head", _box(Vector3(r.x * 0.62, r.y * 1.1, 0.02)), base, Vector3(c.x + cos(a) * r.x * 1.06, c.y - r.y * 0.5, c.z - 0.01 - sin(a) * r.z * 1.08), Vector3(0, atan2(-cos(a), sin(a)), 0)))
+		"ears":
+			for sx in [-1.0, 1.0]:
+				out.append(_on_bone("Head", _cone(0.045, 0.1), trim, Vector3(c.x + sx * r.x * 0.6, c.y + r.y * 1.05, c.z), Vector3(0, 0, -sx * 0.45)))
+		"crest":
+			for k in 4:
+				out.append(_on_bone("Head", _cone(0.03, 0.15 - k * 0.02), trim, Vector3(c.x, c.y + r.y * (1.16 - k * 0.12), c.z + r.z * (0.35 - k * 0.42)), Vector3(-0.35 - k * 0.3, 0, 0)))
+		"horns":
+			for sx in [-1.0, 1.0]:
+				out.append(_on_bone("Head", _cyl(0.03, 0.042, 0.1), trim, Vector3(c.x + sx * r.x * 1.25, c.y + r.y * 0.52, c.z), Vector3(0, 0, -sx * 1.25)))
+				out.append(_on_bone("Head", _cone(0.03, 0.17), trim, Vector3(c.x + sx * r.x * 1.52, c.y + r.y * 0.84, c.z), Vector3(0, 0, -sx * 0.3)))
+		"crown":
+			for k in 5:
+				var a2 := (float(k) - 2.0) * 0.42
+				out.append(_on_bone("Head", _cone(0.022, 0.13 - absf(k - 2.0) * 0.025), glow, Vector3(c.x + sin(a2) * r.x * 0.95, c.y + r.y * 0.98, c.z + cos(a2) * r.z * 0.6), Vector3(0.15, 0, -a2 * 0.5)))
+		"rope", "belt", "sash":
+			var w := _girth("Spine")
+			out.append(_on_bone("Hips", Wardrobe.torus(0.94, 1.08), trim, Vector3(0, _above_hips(), 0), Vector3.ZERO, Vector3(w.x * 1.06, 0.1 if part == "rope" else 0.26, w.y * 1.08)))
+			if part != "rope":
+				out.append(_on_bone("Hips", _box(Vector3(0.07, 0.055, 0.02)), glow if part == "sash" or look.has("glow") else Wardrobe.hard({"base": "#c9a24a", "metal": 0.8, "rough": 0.35}, "base"), Vector3(0, _above_hips(), w.y * 1.12)))
+			if part == "sash":
+				out.append(_on_bone("Hips", _box(Vector3(0.09, 0.42, 0.012)), trim, Vector3(0, _above_hips() - 0.24, w.y * 1.2), Vector3(-0.08, 0, 0)))
+		"skirt":
+			var ws := _girth("Spine")
+			out.append(_on_bone("Hips", _cyl(1.0, 1.42, 0.5), base, Vector3(0, _above_hips() - 0.25, 0), Vector3.ZERO, Vector3(ws.x * 1.03, 1.0, ws.y * 1.1)))
+			out.append(_on_bone("Hips", Wardrobe.torus(0.98, 1.04), trim, Vector3(0, _above_hips() - 0.5, 0), Vector3.ZERO, Vector3(ws.x * 1.45, 0.3, ws.y * 1.55)))
+		"fur":
+			var wf := Vector2(0.2, _girth("UpperChest").y)
+			for k in 9:
+				var a3 := TAU * k / 9.0
+				out.append(_on_bone("UpperChest", _cone(0.05, 0.09), trim, Vector3(cos(a3) * wf.x * 0.72, 0.13, sin(a3) * wf.y * 0.8), Vector3(sin(a3) * 1.9, 0, -cos(a3) * 1.9)))
+		"pauldrons", "scales":
+			for side in ["Left", "Right"]:
+				var sx := 1.0 if side == "Left" else -1.0
+				for k in (3 if part == "scales" else 2):
+					out.append(_on_bone(side + "Arm", Wardrobe.dome(1.0), base if k == 0 or part == "scales" else trim, Vector3(sx * (0.03 + k * 0.055), 0.015 - k * 0.012, 0), Vector3(0, 0, -sx * 0.25), Vector3(0.105 - k * 0.012, 0.075, 0.1 - k * 0.006)))
+				if look.has("glow"):
+					out.append(_on_bone(side + "Arm", _cone(0.02, 0.11), glow, Vector3(sx * 0.05, 0.12, 0), Vector3(0, 0, -sx * 0.2)))
+		"ridge", "core":
+			var wc := _girth("Chest")
+			if part == "ridge":
+				out.append(_on_bone("Chest", _box(Vector3(0.022, 0.24, 0.02)), trim, Vector3(0, 0.07, wc.y * 1.12)))
+			else:
+				out.append(_on_bone("Chest", _sphere(0.04), glow, Vector3(0, 0.1, wc.y * 1.1)))
+		"knees":
+			for side in ["LeftLeg", "RightLeg"]:
+				out.append(_on_bone(side, Wardrobe.dome(1.0), base, Vector3(0, 0.0, 0.055), Vector3(PI * 0.5, 0, 0), Vector3(0.062, 0.05, 0.07)))
+		"cuffs":
+			for side in ["Left", "Right"]:
+				var sx2 := 1.0 if side == "Left" else -1.0
+				out.append(_on_bone(side + "ForeArm", _cyl(1.0, 0.8, 0.09), trim, Vector3(sx2 * 0.07, 0, 0), Vector3(0, 0, sx2 * PI * 0.5), Vector3(0.075, 1.0, 0.075)))
+	return out
+
+
+## Half width and half depth (metres) of the body where a bone starts.
+func _girth(bone: String) -> Vector2:
+	if not _girths.has(bone):
+		var a: Array = mesh_node.mesh.surface_get_arrays(0)
+		var y := 0.0
+		for i in mesh_node.skin.get_bind_count():
+			if str(mesh_node.skin.get_bind_name(i)) == bone:
+				y = mesh_node.skin.get_bind_pose(i).affine_inverse().origin.y
+		var g := Vector2.ZERO
+		for v: Vector3 in a[Mesh.ARRAY_VERTEX]:
+			if absf(v.y - y) < 0.16 and absf(v.x) < 0.75:
+				g = Vector2(maxf(g.x, absf(v.x)), maxf(g.y, absf(v.z)))
+		_girths[bone] = g * _scale
+	return _girths[bone]
+
+var _girths := {}
+
+
+func _above_hips() -> float:
+	return 0.075
+
+
+func _offhand(it: Dictionary) -> Array:
+	var out: Array = []
+	var wood: Material = _mats["wood"]
+	var metal: Material = _mats["metal"]
+	match str(it.get("held", "")):
+		"shield_round", "shield_tall":
+			var tall := str(it["held"]) == "shield_tall"
+			var face: Mesh = _cyl(0.27, 0.27, 0.03) if not tall else _box(Vector3(0.4, 0.035, 0.62))
+
+			# T-pose: the top of the forearm turns outward when the arm hangs.
+			var at := Vector3(0.12, 0.085, 0.0)
+			out.append(_on_bone("LeftForeArm", face, wood if not tall else metal, at, Vector3(0, PI * 0.5 if tall else 0.0, 0)))
+			if not tall:
+				out.append(_on_bone("LeftForeArm", Wardrobe.torus(0.25, 0.29), metal, at))
+			out.append(_on_bone("LeftForeArm", Wardrobe.dome(0.07), metal, at + Vector3(0, 0.015, 0)))
+		"torch":
+			out.append(_on_bone("LeftHand", _cyl(0.018, 0.014, 0.42), wood, Vector3(0.05, 0.0, 0.16), Vector3(PI * 0.5, 0, 0)))
+			var flame := _on_bone("LeftHand", _sphere(0.055), _ember(), Vector3(0.05, 0.0, 0.4), Vector3.ZERO, Vector3(1, 1, 1.5))
+			var l := OmniLight3D.new()
+			l.light_color = Color(1.0, 0.68, 0.32)
+			l.light_energy = 1.7
+			l.omni_range = 13.0
+			flame.get_child(0).add_child(l)
+			out.append(flame)
+		"orb":
+			var g := StandardMaterial3D.new()
+			g.albedo_color = Color(0.45, 0.75, 1.0)
+			g.emission_enabled = true
+			g.emission = Color(0.4, 0.7, 1.0)
+			g.emission_energy_multiplier = 2.2
+			out.append(_on_bone("LeftHand", _sphere(0.075), g, Vector3(0.09, -0.07, 0.03)))
+			out.append(_on_bone("LeftHand", Wardrobe.torus(0.085, 0.1), metal, Vector3(0.09, -0.07, 0.03), Vector3(0.5, 0, 0.3)))
+	return out
+
+
+func _ember() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(1.0, 0.75, 0.3)
+	m.emission_enabled = true
+	m.emission = Color(1.0, 0.5, 0.12)
+	m.emission_energy_multiplier = 4.0
+	return m
+
+
+func _pendant(it: Dictionary) -> Array:
+	var c: Array = it.get("icon_color", [1.0, 0.85, 0.4])
+	var look := {"base": "#c9a24a", "metal": 0.8, "rough": 0.3, "glow": Color(c[0], c[1], c[2]).to_html(false)}
+	var w := _girth("UpperChest")
+	return [_on_bone("UpperChest", Wardrobe.torus(0.94, 1.0), Wardrobe.hard(look, "base"), Vector3(0, 0.12, 0.02), Vector3(0.5, 0, 0), Vector3(0.115, 0.12, w.y * 0.95)),
+		_on_bone("UpperChest", _sphere(0.03), Wardrobe.hard(look, "glow"), Vector3(0, 0.07, w.y * 1.12), Vector3.ZERO, Vector3(1, 1.3, 0.7))]
 
 
 ## Guild outfits on the skinned body: the kit parts as on the rig, and the

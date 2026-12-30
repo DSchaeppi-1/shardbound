@@ -1260,13 +1260,16 @@
 			"id": "thalen_orrin",
 			"name": "Thalen Orrin",
 			"job": "Elder, guild leader",
-			"size": 0.94,
+			"size": 0.987,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9a27c",
 				"hair": "#e6e2dc",
 				"tunic": "#7f9b62",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "quiff",
+				"beard": "moustache",
+				"w": 0.84
 			},
 			"home": "bell",
 			"lines": [
@@ -1356,13 +1359,15 @@
 			"id": "liesl_orrin",
 			"name": "Liesl Orrin",
 			"job": "Night-shepherd",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c18e6d",
 				"hair": "#4a2218",
 				"tunic": "#b8b092",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "bob",
+				"w": 0.96
 			},
 			"home": "easthut",
 			"lines": [
@@ -1423,13 +1428,15 @@
 			"id": "wynn_orrin",
 			"name": "Wynn Orrin",
 			"job": "Cook and cheesemaker",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#6b4a2a",
 				"tunic": "#c9b48a",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "braid",
+				"w": 1.13
 			},
 			"home": "pail",
 			"lines": [
@@ -1480,13 +1487,16 @@
 			"id": "alder_orrin",
 			"name": "Alder Orrin",
 			"job": "Innkeeper and infirmarer",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e6b492",
 				"hair": "#4a2218",
 				"tunic": "#7f9b62",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "bald",
+				"beard": "beard",
+				"w": 0.86
 			},
 			"home": "pail",
 			"lines": [
@@ -1544,13 +1554,15 @@
 			"id": "sorrel_coll",
 			"name": "Sorrel Coll",
 			"job": "Weaponsmith, bowyer",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#5a5450",
 				"tunic": "#ede8d5",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "braid",
+				"w": 0.92
 			},
 			"home": "cottage",
 			"lines": [
@@ -1655,13 +1667,15 @@
 			"id": "aldis_orrin",
 			"name": "Aldis Orrin",
 			"job": "Armorer, wool and bark",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#3b2416",
 				"tunic": "#7f9b62",
-				"pants": "#5a5a44"
+				"pants": "#5a5a44",
+				"cut": "bun",
+				"w": 1.1
 			},
 			"home": "cottage",
 			"lines": [
@@ -1749,13 +1763,15 @@
 			"id": "robin_coll",
 			"name": "Robin Coll",
 			"job": "Magic shop, bells and hush-charms",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-medium",
 				"skin": "#9f6542",
 				"hair": "#3b2416",
 				"tunic": "#b8b092",
-				"pants": "#5a5a44"
+				"pants": "#5a5a44",
+				"cut": "mohawk",
+				"w": 0.92
 			},
 			"home": "tree",
 			"lines": [
@@ -1846,13 +1862,15 @@
 			"id": "clover_bramley",
 			"name": "Clover Bramley",
 			"job": "Keeper of the walking caravan",
-			"size": 1.0,
+			"size": 0.9,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#9a9a9a",
 				"tunic": "#ede8d5",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "bob",
+				"w": 1.0
 			},
 			"home": "stable",
 			"lines": [
@@ -1909,13 +1927,16 @@
 			"id": "jonty_bramley",
 			"name": "Jonty Bramley",
 			"job": "Clothier and spinner",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e4b08e",
 				"hair": "#6b4a2a",
 				"tunic": "#7f9b62",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "mohawk",
+				"beard": "beard",
+				"w": 1.1
 			},
 			"home": "undyed",
 			"lines": [
@@ -1988,13 +2009,15 @@
 			"id": "marigold_bramley",
 			"name": "Marigold Bramley",
 			"job": "Card shop and lost flocks",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#ede8d5",
-				"pants": "#5a5a44"
+				"pants": "#5a5a44",
+				"cut": "bun",
+				"w": 0.96
 			},
 			"home": "notice",
 			"lines": [
@@ -2091,7 +2114,8 @@
 				"skin": "#9b6340",
 				"hair": "#3b2416",
 				"tunic": "#d8ccaa",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "curls"
 			},
 			"home": "cottage",
 			"lines": [
@@ -2182,7 +2206,8 @@
 				"skin": "#be8c6b",
 				"hair": "#4a2218",
 				"tunic": "#c9b48a",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "full"
 			},
 			"home": "pail",
 			"lines": [
@@ -2252,13 +2277,16 @@
 			"id": "reuben_bramley",
 			"name": "Reuben Bramley",
 			"job": "Caravan driver",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#9aa87a",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "full",
+				"beard": "goatee",
+				"w": 0.9
 			},
 			"home": "warden",
 			"lines": [
@@ -2337,13 +2365,15 @@
 			"id": "hanna_bramley",
 			"name": "Hanna Bramley",
 			"job": "Traveling midwife",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#6b4a2a",
 				"tunic": "#b8b092",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "bob",
+				"w": 1.0
 			},
 			"home": "warden",
 			"lines": [
@@ -2437,7 +2467,8 @@
 				"skin": "#d39973",
 				"hair": "#6b4a2a",
 				"tunic": "#ede8d5",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "bun"
 			},
 			"home": "warden",
 			"lines": [
@@ -2515,7 +2546,8 @@
 				"skin": "#d29871",
 				"hair": "#6b4a2a",
 				"tunic": "#7f9b62",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "short"
 			},
 			"home": "warden",
 			"lines": [
@@ -2589,7 +2621,8 @@
 				"skin": "#d39972",
 				"hair": "#6b4a2a",
 				"tunic": "#9aa87a",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "long"
 			},
 			"home": "warden",
 			"lines": [
@@ -2674,13 +2707,15 @@
 			"id": "selah_bramley",
 			"name": "Selah Bramley",
 			"job": "Fleece-washer",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#8a3a1c",
 				"tunic": "#ede8d5",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "crop",
+				"w": 1.1
 			},
 			"home": "undyed",
 			"lines": [
@@ -2748,13 +2783,16 @@
 			"id": "micah_orrin",
 			"name": "Micah Orrin",
 			"job": "Bell-line walker",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#7f9b62",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "quiff",
+				"beard": "stubble",
+				"w": 1.22
 			},
 			"home": "easthut",
 			"lines": [
@@ -2816,13 +2854,15 @@
 			"id": "ezra_dunn",
 			"name": "Ezra Dunn",
 			"job": "Shepherd",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#b8b092",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "ponytail",
+				"w": 1.1
 			},
 			"home": "fold",
 			"lines": [
@@ -2922,7 +2962,9 @@
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#b8b092",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "long",
+				"w": 0.86
 			},
 			"home": "fold",
 			"lines": [
@@ -3006,13 +3048,15 @@
 			"id": "naomi_dunn",
 			"name": "Naomi Dunn",
 			"job": "Teacher",
-			"size": 1.0,
+			"size": 0.93,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#7f9b62",
-				"pants": "#5a5a44"
+				"pants": "#5a5a44",
+				"cut": "short",
+				"w": 1.0
 			},
 			"home": "school",
 			"lines": [
@@ -3092,13 +3136,16 @@
 			"id": "silvan_dunn",
 			"name": "Silvan Dunn",
 			"job": "Hunter and warden",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#4a2218",
 				"tunic": "#7f9b62",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "ponytail",
+				"beard": "stubble",
+				"w": 0.96
 			},
 			"home": "school",
 			"lines": [
@@ -3181,7 +3228,8 @@
 				"skin": "#a26b48",
 				"hair": "#4a2218",
 				"tunic": "#ede8d5",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "ponytail"
 			},
 			"home": "school",
 			"lines": [
@@ -3266,7 +3314,8 @@
 				"skin": "#a66e4b",
 				"hair": "#4a2218",
 				"tunic": "#d8ccaa",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "bun"
 			},
 			"home": "school",
 			"lines": [
@@ -3328,13 +3377,15 @@
 			"id": "jesse_dunn",
 			"name": "Jesse Dunn",
 			"job": "Bell-caster",
-			"size": 1.0,
+			"size": 1.07,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#ede8d5",
-				"pants": "#5a5a44"
+				"pants": "#5a5a44",
+				"cut": "ponytail",
+				"w": 1.0
 			},
 			"home": "tree",
 			"lines": [
@@ -3427,13 +3478,15 @@
 			"id": "edith_vale",
 			"name": "Edith Vale",
 			"job": "Retired night-singer",
-			"size": 0.94,
+			"size": 0.968,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#d8ccaa",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "bob",
+				"w": 1.0
 			},
 			"home": "arch",
 			"lines": [
@@ -3538,13 +3591,16 @@
 			"id": "amos_vale",
 			"name": "Amos Vale",
 			"job": "Tent-raiser",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#bb8461",
 				"hair": "#4a2218",
 				"tunic": "#b8b092",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "curls",
+				"beard": "braided",
+				"w": 1.13
 			},
 			"home": "arch",
 			"lines": [
@@ -3621,13 +3677,15 @@
 			"id": "judith_vale",
 			"name": "Judith Vale",
 			"job": "Beekeeper and candle-maker",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#d9b25a",
 				"tunic": "#d8ccaa",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "long",
+				"w": 1.0
 			},
 			"home": "arch",
 			"lines": [
@@ -3717,7 +3775,8 @@
 				"skin": "#c9926d",
 				"hair": "#4a2218",
 				"tunic": "#ede8d5",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "braids"
 			},
 			"home": "arch",
 			"lines": [

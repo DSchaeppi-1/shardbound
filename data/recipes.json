@@ -1,373 +1,84 @@
-{
-  "recipes": [
-    {
-      "out": "stone_pick",
-      "count": 1,
-      "needs": {
-        "wood": 1,
-        "stone": 1,
-        "thatch": 10
-      },
-      "level": 1
-    },
-    {
-      "out": "stone_hatchet",
-      "count": 1,
-      "needs": {
-        "wood": 1,
-        "flint": 1,
-        "thatch": 10
-      },
-      "level": 1
-    },
-    {
-      "out": "wooden_club",
-      "count": 1,
-      "needs": {
-        "wood": 4,
-        "fiber": 15
-      },
-      "level": 2
-    },
-    {
-      "out": "spear",
-      "count": 1,
-      "needs": {
-        "wood": 3,
-        "thorn": 4,
-        "fiber": 10
-      },
-      "level": 4
-    },
-    {
-      "out": "tranq_bolt",
-      "count": 1,
-      "needs": {
-        "wood": 8,
-        "metal_ingot": 4,
-        "narcoberry": 20,
-        "fiber": 20
-      },
-      "level": 10
-    },
-    {
-      "out": "metal_ingot",
-      "count": 1,
-      "needs": {
-        "metal_ore": 2,
-        "wood": 1
-      },
-      "level": 6,
-      "station": "forge"
-    },
-    {
-      "out": "cooked_meat",
-      "count": 1,
-      "needs": {
-        "raw_meat": 1,
-        "wood": 1
-      },
-      "level": 1,
-      "station": "campfire"
-    },
-    {
-      "out": "mana_draught",
-      "count": 1,
-      "needs": {
-        "aether_shard": 1,
-        "berries": 3
-      },
-      "level": 3,
-      "station": "campfire"
-    },
-    {
-      "out": "kibble",
-      "count": 1,
-      "needs": {
-        "cooked_meat": 1,
-        "berries": 5,
-        "fiber": 5
-      },
-      "level": 12,
-      "station": "kibble_mill"
-    },
-    {
-      "out": "aethersteel",
-      "count": 1,
-      "needs": {
-        "metal_ingot": 2,
-        "aether_shard": 3
-      },
-      "level": 25,
-      "station": "forge",
-      "bosses": 1
-    },
-    {
-      "out": "aether_blade",
-      "count": 1,
-      "needs": {
-        "aethersteel": 10,
-        "storm_crystal": 2,
-        "hide": 10
-      },
-      "level": 28,
-      "station": "forge"
-    },
-    {
-      "out": "saddle_sporeback",
-      "count": 1,
-      "needs": {
-        "hide": 16,
-        "fiber": 17,
-        "wood": 6
-      },
-      "level": 6
-    },
-    {
-      "out": "saddle_ridgeback_saurid",
-      "count": 1,
-      "needs": {
-        "hide": 17,
-        "fiber": 18,
-        "wood": 7
-      },
-      "level": 8
-    },
-    {
-      "out": "saddle_thunder_strider",
-      "count": 1,
-      "needs": {
-        "hide": 19,
-        "fiber": 19,
-        "wood": 7
-      },
-      "level": 12
-    },
-    {
-      "out": "saddle_mosshulk",
-      "count": 1,
-      "needs": {
-        "hide": 23,
-        "fiber": 23,
-        "wood": 9
-      },
-      "level": 14
-    },
-    {
-      "out": "saddle_snare_stag",
-      "count": 1,
-      "needs": {
-        "hide": 20,
-        "fiber": 20,
-        "wood": 8
-      },
-      "level": 12
-    },
-    {
-      "out": "saddle_quill_lion",
-      "count": 1,
-      "needs": {
-        "hide": 24,
-        "fiber": 18,
-        "metal_ingot": 4
-      },
-      "level": 18
-    },
-    {
-      "out": "saddle_tuskmaul",
-      "count": 1,
-      "needs": {
-        "hide": 40,
-        "fiber": 30,
-        "metal_ingot": 12
-      },
-      "level": 30
-    },
-    {
-      "out": "saddle_thunderhoof_bull",
-      "count": 1,
-      "needs": {
-        "hide": 28,
-        "fiber": 22,
-        "metal_ingot": 6
-      },
-      "level": 22
-    },
-    {
-      "out": "saddle_grove_strider",
-      "count": 1,
-      "needs": {
-        "hide": 22,
-        "fiber": 26,
-        "wood": 12
-      },
-      "level": 16
-    },
-    {
-      "out": "saddle_ash_rhino",
-      "count": 1,
-      "needs": {
-        "hide": 21,
-        "fiber": 21,
-        "wood": 8,
-        "metal_ingot": 6
-      },
-      "level": 18
-    },
-    {
-      "out": "saddle_spire_griffon",
-      "count": 1,
-      "needs": {
-        "hide": 18,
-        "fiber": 19,
-        "wood": 7,
-        "metal_ingot": 5
-      },
-      "level": 20
-    },
-    {
-      "out": "saddle_ember_drake",
-      "count": 1,
-      "needs": {
-        "hide": 21,
-        "fiber": 21,
-        "wood": 8,
-        "metal_ingot": 6
-      },
-      "level": 26
-    },
-    {
-      "out": "saddle_ridge_bear",
-      "count": 1,
-      "needs": {
-        "hide": 26,
-        "fiber": 22,
-        "wood": 10
-      },
-      "level": 16
-    },
-    {
-      "out": "saddle_highland_elk",
-      "count": 1,
-      "needs": {
-        "hide": 22,
-        "fiber": 20,
-        "wood": 8
-      },
-      "level": 13
-    },
-    {
-      "out": "saddle_heath_drake",
-      "count": 1,
-      "needs": {
-        "hide": 34,
-        "fiber": 24,
-        "metal_ingot": 6,
-        "ember_scale": 4
-      },
-      "level": 24
-    },
-    {
-      "out": "saddle_thorn_raptor",
-      "count": 1,
-      "needs": {
-        "hide": 18,
-        "fiber": 16,
-        "wood": 6
-      },
-      "level": 11
-    },
-    {
-      "out": "saddle_plumb_ox",
-      "count": 1,
-      "needs": {
-        "hide": 24,
-        "fiber": 20,
-        "wood": 10
-      },
-      "level": 12
-    },
-    {
-      "out": "saddle_hook_goat",
-      "count": 1,
-      "needs": {
-        "hide": 14,
-        "fiber": 12,
-        "wood": 4
-      },
-      "level": 8
-    },
-    {
-      "out": "saddle_forkhorn_elk",
-      "count": 1,
-      "needs": {
-        "hide": 22,
-        "fiber": 20,
-        "wood": 8
-      },
-      "level": 14
-    },
-    {
-      "out": "saddle_shelter_bear",
-      "count": 1,
-      "needs": {
-        "hide": 28,
-        "fiber": 22,
-        "wood": 10
-      },
-      "level": 17
-    },
-    {
-      "out": "saddle_brood_moa",
-      "count": 1,
-      "needs": {
-        "hide": 18,
-        "fiber": 18,
-        "feather": 8
-      },
-      "level": 10
-    },
-    {
-      "out": "saddle_dire_lynx",
-      "count": 1,
-      "needs": {
-        "hide": 18,
-        "fiber": 14,
-        "wood": 6
-      },
-      "level": 14
-    },
-    {
-      "out": "saddle_jawback_croc",
-      "count": 1,
-      "needs": {
-        "hide": 24,
-        "fiber": 16,
-        "chitin": 6
-      },
-      "level": 18
-    },
-    {
-      "out": "saddle_hill_wyvern",
-      "count": 1,
-      "needs": {
-        "hide": 28,
-        "fiber": 20,
-        "ember_scale": 4,
-        "metal_ingot": 4
-      },
-      "level": 24
-    },
-    {
-      "out": "saddle_sky_eel",
-      "count": 1,
-      "needs": {
-        "hide": 24,
-        "fiber": 24,
-        "aether_shard": 3,
-        "metal_ingot": 4
-      },
-      "level": 26
-    }
-  ]
-}
+{"_note": "points = engram points to learn it (0 = known from the start); branch = its column in the Engrams menu. level, bosses and station still apply.",
+"recipes": [
+{"out": "stone_pick", "count": 1, "needs": {"wood": 1, "stone": 1, "thatch": 10}, "level": 1, "points": 0, "branch": "arms"},
+{"out": "stone_hatchet", "count": 1, "needs": {"wood": 1, "flint": 1, "thatch": 10}, "level": 1, "points": 0, "branch": "arms"},
+{"out": "wooden_club", "count": 1, "needs": {"wood": 4, "fiber": 15}, "level": 2, "points": 4, "branch": "arms"},
+{"out": "spear", "count": 1, "needs": {"wood": 3, "thorn": 4, "fiber": 10}, "level": 4, "points": 5, "branch": "arms"},
+{"out": "tranq_bolt", "count": 1, "needs": {"wood": 8, "metal_ingot": 4, "narcoberry": 20, "fiber": 20}, "level": 10, "points": 9, "branch": "arms"},
+{"out": "metal_ingot", "count": 1, "needs": {"metal_ore": 2, "wood": 1}, "level": 6, "station": "forge", "points": 7, "branch": "craft"},
+{"out": "cooked_meat", "count": 1, "needs": {"raw_meat": 1, "wood": 1}, "level": 1, "station": "campfire", "points": 0, "branch": "craft"},
+{"out": "mana_draught", "count": 1, "needs": {"aether_shard": 1, "berries": 3}, "level": 3, "station": "campfire", "points": 5, "branch": "craft"},
+{"out": "kibble", "count": 1, "needs": {"cooked_meat": 1, "berries": 5, "fiber": 5}, "level": 12, "station": "kibble_mill", "points": 10, "branch": "craft"},
+{"out": "aethersteel", "count": 1, "needs": {"metal_ingot": 2, "aether_shard": 3}, "level": 25, "station": "forge", "bosses": 1, "points": 13, "branch": "craft"},
+{"out": "aether_blade", "count": 1, "needs": {"aethersteel": 10, "storm_crystal": 2, "hide": 10}, "level": 28, "station": "forge", "points": 20, "branch": "arms"},
+{"out": "saddle_sporeback", "count": 1, "needs": {"hide": 16, "fiber": 17, "wood": 6}, "level": 6, "points": 6, "branch": "saddles"},
+{"out": "saddle_ridgeback_saurid", "count": 1, "needs": {"hide": 17, "fiber": 18, "wood": 7}, "level": 8, "points": 7, "branch": "saddles"},
+{"out": "saddle_thunder_strider", "count": 1, "needs": {"hide": 19, "fiber": 19, "wood": 7}, "level": 12, "points": 8, "branch": "saddles"},
+{"out": "saddle_mosshulk", "count": 1, "needs": {"hide": 23, "fiber": 23, "wood": 9}, "level": 14, "points": 9, "branch": "saddles"},
+{"out": "saddle_snare_stag", "count": 1, "needs": {"hide": 20, "fiber": 20, "wood": 8}, "level": 12, "points": 8, "branch": "saddles"},
+{"out": "saddle_quill_lion", "count": 1, "needs": {"hide": 24, "fiber": 18, "metal_ingot": 4}, "level": 18, "points": 11, "branch": "saddles"},
+{"out": "saddle_tuskmaul", "count": 1, "needs": {"hide": 40, "fiber": 30, "metal_ingot": 12}, "level": 30, "points": 17, "branch": "saddles"},
+{"out": "saddle_thunderhoof_bull", "count": 1, "needs": {"hide": 28, "fiber": 22, "metal_ingot": 6}, "level": 22, "points": 13, "branch": "saddles"},
+{"out": "saddle_grove_strider", "count": 1, "needs": {"hide": 22, "fiber": 26, "wood": 12}, "level": 16, "points": 10, "branch": "saddles"},
+{"out": "saddle_ash_rhino", "count": 1, "needs": {"hide": 21, "fiber": 21, "wood": 8, "metal_ingot": 6}, "level": 18, "points": 11, "branch": "saddles"},
+{"out": "saddle_spire_griffon", "count": 1, "needs": {"hide": 18, "fiber": 19, "wood": 7, "metal_ingot": 5}, "level": 20, "points": 12, "branch": "saddles"},
+{"out": "saddle_ember_drake", "count": 1, "needs": {"hide": 21, "fiber": 21, "wood": 8, "metal_ingot": 6}, "level": 26, "points": 15, "branch": "saddles"},
+{"out": "saddle_ridge_bear", "count": 1, "needs": {"hide": 26, "fiber": 22, "wood": 10}, "level": 16, "points": 10, "branch": "saddles"},
+{"out": "saddle_highland_elk", "count": 1, "needs": {"hide": 22, "fiber": 20, "wood": 8}, "level": 13, "points": 9, "branch": "saddles"},
+{"out": "saddle_heath_drake", "count": 1, "needs": {"hide": 34, "fiber": 24, "metal_ingot": 6, "ember_scale": 4}, "level": 24, "points": 14, "branch": "saddles"},
+{"out": "saddle_thorn_raptor", "count": 1, "needs": {"hide": 18, "fiber": 16, "wood": 6}, "level": 11, "points": 8, "branch": "saddles"},
+{"out": "saddle_plumb_ox", "count": 1, "needs": {"hide": 24, "fiber": 20, "wood": 10}, "level": 12, "points": 8, "branch": "saddles"},
+{"out": "saddle_hook_goat", "count": 1, "needs": {"hide": 14, "fiber": 12, "wood": 4}, "level": 8, "points": 7, "branch": "saddles"},
+{"out": "saddle_forkhorn_elk", "count": 1, "needs": {"hide": 22, "fiber": 20, "wood": 8}, "level": 14, "points": 9, "branch": "saddles"},
+{"out": "saddle_shelter_bear", "count": 1, "needs": {"hide": 28, "fiber": 22, "wood": 10}, "level": 17, "points": 11, "branch": "saddles"},
+{"out": "saddle_brood_moa", "count": 1, "needs": {"hide": 18, "fiber": 18, "feather": 8}, "level": 10, "points": 7, "branch": "saddles"},
+{"out": "saddle_dire_lynx", "count": 1, "needs": {"hide": 18, "fiber": 14, "wood": 6}, "level": 14, "points": 9, "branch": "saddles"},
+{"out": "saddle_jawback_croc", "count": 1, "needs": {"hide": 24, "fiber": 16, "chitin": 6}, "level": 18, "points": 11, "branch": "saddles"},
+{"out": "saddle_hill_wyvern", "count": 1, "needs": {"hide": 28, "fiber": 20, "ember_scale": 4, "metal_ingot": 4}, "level": 24, "points": 14, "branch": "saddles"},
+{"out": "saddle_sky_eel", "count": 1, "needs": {"hide": 24, "fiber": 24, "aether_shard": 3, "metal_ingot": 4}, "level": 26, "points": 15, "branch": "saddles"},
+{"out": "fiber_head", "count": 1, "needs": {"fiber": 7, "thatch": 1}, "level": 1, "points": 0, "branch": "armor"},
+{"out": "fiber_chest", "count": 1, "needs": {"fiber": 14, "thatch": 2}, "level": 1, "points": 0, "branch": "armor"},
+{"out": "fiber_legs", "count": 1, "needs": {"fiber": 10, "thatch": 2}, "level": 1, "points": 0, "branch": "armor"},
+{"out": "fiber_hands", "count": 1, "needs": {"fiber": 4, "thatch": 1}, "level": 1, "points": 0, "branch": "armor"},
+{"out": "fiber_feet", "count": 1, "needs": {"fiber": 4, "thatch": 1}, "level": 1, "points": 0, "branch": "armor"},
+{"out": "hide_head", "count": 1, "needs": {"hide": 6, "fiber": 3}, "level": 5, "points": 5, "branch": "armor"},
+{"out": "hide_chest", "count": 1, "needs": {"hide": 12, "fiber": 6}, "level": 4, "points": 5, "branch": "armor"},
+{"out": "hide_legs", "count": 1, "needs": {"hide": 8, "fiber": 4}, "level": 3, "points": 4, "branch": "armor"},
+{"out": "hide_hands", "count": 1, "needs": {"hide": 4, "fiber": 2}, "level": 3, "points": 4, "branch": "armor"},
+{"out": "hide_feet", "count": 1, "needs": {"hide": 4, "fiber": 2}, "level": 3, "points": 4, "branch": "armor"},
+{"out": "chitin_head", "count": 1, "needs": {"chitin": 8, "hide": 3, "fiber": 2}, "level": 14, "points": 9, "branch": "armor"},
+{"out": "chitin_chest", "count": 1, "needs": {"chitin": 15, "hide": 5, "fiber": 4}, "level": 13, "points": 8, "branch": "armor"},
+{"out": "chitin_legs", "count": 1, "needs": {"chitin": 10, "hide": 4, "fiber": 3}, "level": 12, "points": 8, "branch": "armor"},
+{"out": "chitin_hands", "count": 1, "needs": {"chitin": 5, "hide": 2, "fiber": 1}, "level": 12, "points": 8, "branch": "armor"},
+{"out": "chitin_feet", "count": 1, "needs": {"chitin": 5, "hide": 2, "fiber": 1}, "level": 12, "points": 8, "branch": "armor"},
+{"out": "plate_head", "count": 1, "needs": {"metal_ingot": 7, "hide": 3}, "level": 22, "station": "forge", "points": 12, "branch": "armor"},
+{"out": "plate_chest", "count": 1, "needs": {"metal_ingot": 14, "hide": 6}, "level": 21, "station": "forge", "points": 11, "branch": "armor"},
+{"out": "plate_legs", "count": 1, "needs": {"metal_ingot": 10, "hide": 4}, "level": 20, "station": "forge", "points": 11, "branch": "armor"},
+{"out": "plate_hands", "count": 1, "needs": {"metal_ingot": 4, "hide": 2}, "level": 20, "station": "forge", "points": 11, "branch": "armor"},
+{"out": "plate_feet", "count": 1, "needs": {"metal_ingot": 4, "hide": 2}, "level": 20, "station": "forge", "points": 11, "branch": "armor"},
+{"out": "aethersteel_head", "count": 1, "needs": {"aethersteel": 4, "metal_ingot": 2, "hide": 2}, "level": 32, "station": "forge", "bosses": 1, "points": 16, "branch": "armor"},
+{"out": "aethersteel_chest", "count": 1, "needs": {"aethersteel": 8, "metal_ingot": 4, "hide": 4}, "level": 31, "station": "forge", "bosses": 1, "points": 15, "branch": "armor"},
+{"out": "aethersteel_legs", "count": 1, "needs": {"aethersteel": 6, "metal_ingot": 3, "hide": 2}, "level": 30, "station": "forge", "bosses": 1, "points": 15, "branch": "armor"},
+{"out": "aethersteel_hands", "count": 1, "needs": {"aethersteel": 3, "metal_ingot": 1, "hide": 1}, "level": 30, "station": "forge", "bosses": 1, "points": 15, "branch": "armor"},
+{"out": "aethersteel_feet", "count": 1, "needs": {"aethersteel": 3, "metal_ingot": 1, "hide": 1}, "level": 30, "station": "forge", "bosses": 1, "points": 15, "branch": "armor"},
+{"out": "spellweave_head", "count": 1, "needs": {"fiber": 13, "glowdust": 3, "aether_shard": 1}, "level": 17, "points": 10, "branch": "armor"},
+{"out": "spellweave_chest", "count": 1, "needs": {"fiber": 24, "glowdust": 5, "aether_shard": 3}, "level": 16, "points": 9, "branch": "armor"},
+{"out": "spellweave_legs", "count": 1, "needs": {"fiber": 18, "glowdust": 4, "aether_shard": 2}, "level": 15, "points": 9, "branch": "armor"},
+{"out": "spellweave_hands", "count": 1, "needs": {"fiber": 8, "glowdust": 2, "aether_shard": 1}, "level": 15, "points": 9, "branch": "armor"},
+{"out": "spellweave_feet", "count": 1, "needs": {"fiber": 8, "glowdust": 2, "aether_shard": 1}, "level": 15, "points": 9, "branch": "armor"},
+{"out": "hunting_bow", "count": 1, "needs": {"wood": 10, "fiber": 30, "hide": 4}, "level": 6, "points": 7, "branch": "arms"},
+{"out": "iron_pick", "count": 1, "needs": {"metal_ingot": 3, "wood": 4, "hide": 4}, "level": 9, "station": "forge", "points": 8, "branch": "arms"},
+{"out": "iron_hatchet", "count": 1, "needs": {"metal_ingot": 3, "wood": 4, "hide": 4}, "level": 9, "station": "forge", "points": 8, "branch": "arms"},
+{"out": "iron_sword", "count": 1, "needs": {"metal_ingot": 8, "wood": 2, "hide": 5}, "level": 13, "station": "forge", "points": 11, "branch": "arms"},
+{"out": "war_axe", "count": 1, "needs": {"metal_ingot": 11, "wood": 6, "hide": 4}, "level": 16, "station": "forge", "points": 13, "branch": "arms"},
+{"out": "war_hammer", "count": 1, "needs": {"metal_ingot": 16, "wood": 6, "hide": 4}, "level": 18, "station": "forge", "points": 14, "branch": "arms"},
+{"out": "walking_staff", "count": 1, "needs": {"wood": 12, "fiber": 10, "aether_shard": 1}, "level": 5, "points": 6, "branch": "arms"},
+{"out": "storm_staff", "count": 1, "needs": {"wood": 20, "storm_crystal": 3, "aether_shard": 8, "metal_ingot": 4}, "level": 22, "station": "forge", "points": 16, "branch": "arms"},
+{"out": "torch", "count": 1, "needs": {"wood": 3, "thatch": 4, "fiber": 4}, "level": 1, "points": 0, "branch": "arms"},
+{"out": "wooden_shield", "count": 1, "needs": {"wood": 14, "hide": 4, "fiber": 8}, "level": 4, "points": 5, "branch": "arms"},
+{"out": "iron_shield", "count": 1, "needs": {"metal_ingot": 14, "wood": 6, "hide": 4}, "level": 17, "station": "forge", "points": 13, "branch": "arms"},
+{"out": "focus_orb", "count": 1, "needs": {"aether_shard": 5, "glowdust": 8, "metal_ingot": 1}, "level": 14, "points": 11, "branch": "arms"},
+{"out": "thorn_charm", "count": 1, "needs": {"thorn": 8, "fiber": 12, "feather": 2}, "level": 7, "points": 7, "branch": "arms"},
+{"out": "ember_charm", "count": 1, "needs": {"ember_scale": 3, "metal_ingot": 2, "hide": 2}, "level": 15, "points": 12, "branch": "arms"},
+{"out": "shard_pendant", "count": 1, "needs": {"aether_shard": 4, "metal_ingot": 1, "feather": 2}, "level": 11, "points": 10, "branch": "arms"}
+]}

@@ -1,354 +1,107 @@
 {
-  "_note": "type: resource | food | tool | structure | key. Tools: damage + torpor per hit, harvest multipliers. Structures reference data/building.json.",
-  "items": {
-    "wood": {
-      "name": "Wood",
-      "type": "resource",
-      "weight": 0.5
-    },
-    "thatch": {
-      "name": "Thatch",
-      "type": "resource",
-      "weight": 0.1
-    },
-    "fiber": {
-      "name": "Fiber",
-      "type": "resource",
-      "weight": 0.05
-    },
-    "stone": {
-      "name": "Stone",
-      "type": "resource",
-      "weight": 1.0
-    },
-    "flint": {
-      "name": "Flint",
-      "type": "resource",
-      "weight": 0.1
-    },
-    "metal_ore": {
-      "name": "Metal Ore",
-      "type": "resource",
-      "weight": 1.0
-    },
-    "metal_ingot": {
-      "name": "Metal Ingot",
-      "type": "resource",
-      "weight": 1.0
-    },
-    "aether_shard": {
-      "name": "Aether Shard",
-      "type": "resource",
-      "weight": 0.2
-    },
-    "aethersteel": {
-      "name": "Aethersteel",
-      "type": "resource",
-      "weight": 1.0
-    },
-    "hide": {
-      "name": "Hide",
-      "type": "resource",
-      "weight": 0.2
-    },
-    "chitin": {
-      "name": "Chitin",
-      "type": "resource",
-      "weight": 0.2
-    },
-    "feather": {
-      "name": "Feather",
-      "type": "resource",
-      "weight": 0.05
-    },
-    "thorn": {
-      "name": "Thorn",
-      "type": "resource",
-      "weight": 0.05
-    },
-    "spores": {
-      "name": "Spores",
-      "type": "resource",
-      "weight": 0.05
-    },
-    "glowdust": {
-      "name": "Glowdust",
-      "type": "resource",
-      "weight": 0.05
-    },
-    "ember_scale": {
-      "name": "Ember Scale",
-      "type": "resource",
-      "weight": 0.3
-    },
-    "storm_crystal": {
-      "name": "Storm Crystal",
-      "type": "resource",
-      "weight": 0.3
-    },
-    "berries": {
-      "name": "Berries",
-      "type": "food",
-      "food": 8,
-      "weight": 0.1
-    },
-    "mana_draught": {
-      "name": "Mana Draught",
-      "type": "food",
-      "food": 2,
-      "mana": 60,
-      "weight": 0.3
-    },
-    "mushroom": {
-      "name": "Mushroom",
-      "type": "food",
-      "food": 10,
-      "weight": 0.1
-    },
-    "nectar": {
-      "name": "Nectar",
-      "type": "food",
-      "food": 6,
-      "weight": 0.1
-    },
-    "raw_meat": {
-      "name": "Raw Meat",
-      "type": "food",
-      "food": 12,
-      "weight": 0.2
-    },
-    "prime_meat": {
-      "name": "Prime Meat",
-      "type": "food",
-      "food": 25,
-      "weight": 0.2
-    },
-    "cooked_meat": {
-      "name": "Cooked Meat",
-      "type": "food",
-      "food": 30,
-      "weight": 0.2
-    },
-    "narcoberry": {
-      "name": "Narcoberry",
-      "type": "food",
-      "food": 2,
-      "torpor": 40,
-      "weight": 0.1
-    },
-    "stone_pick": {
-      "name": "Stone Pick",
-      "type": "tool",
-      "held": "pick",
-      "damage": 12,
-      "torpor": 0,
-      "harvest": {
-        "stone": 2.0,
-        "flint": 2.0,
-        "metal_ore": 1.5
-      }
-    },
-    "stone_hatchet": {
-      "name": "Stone Hatchet",
-      "type": "tool",
-      "held": "hatchet",
-      "damage": 12,
-      "torpor": 0,
-      "harvest": {
-        "wood": 2.0,
-        "thatch": 0.5
-      }
-    },
-    "wooden_club": {
-      "name": "Wooden Club",
-      "type": "tool",
-      "held": "club",
-      "damage": 6,
-      "torpor": 28
-    },
-    "spear": {
-      "name": "Thorn Spear",
-      "type": "tool",
-      "held": "spear",
-      "damage": 26,
-      "torpor": 0
-    },
-    "tranq_bolt": {
-      "name": "Tranq Crossbow",
-      "type": "tool",
-      "held": "crossbow",
-      "damage": 14,
-      "torpor": 95,
-      "ranged": true
-    },
-    "aether_blade": {
-      "name": "Aether Blade",
-      "type": "tool",
-      "held": "blade",
-      "damage": 70,
-      "torpor": 0
-    },
-    "kibble": {
-      "name": "Guild Kibble",
-      "type": "food",
-      "food": 40,
-      "taming_mult": 3.0,
-      "weight": 0.2
-    },
-    "saddle_sporeback": {
-      "name": "Gillback Saddle",
-      "type": "saddle",
-      "species": "sporeback",
-      "weight": 4.8
-    },
-    "saddle_ridgeback_saurid": {
-      "name": "Ridgeback Saurid Saddle",
-      "type": "saddle",
-      "species": "ridgeback_saurid",
-      "weight": 5.2
-    },
-    "saddle_thunder_strider": {
-      "name": "Thunder Strider Saddle",
-      "type": "saddle",
-      "species": "thunder_strider",
-      "weight": 5.8
-    },
-    "saddle_mosshulk": {
-      "name": "Mosshulk Saddle",
-      "type": "saddle",
-      "species": "mosshulk",
-      "weight": 7.2
-    },
-    "saddle_snare_stag": {
-      "name": "Snare Stag Saddle",
-      "type": "saddle",
-      "species": "snare_stag",
-      "weight": 7.6
-    },
-    "saddle_quill_lion": {
-      "name": "Quill Lion Saddle",
-      "type": "saddle",
-      "species": "quill_lion",
-      "weight": 9.4
-    },
-    "saddle_tuskmaul": {
-      "name": "Tuskmaul Saddle",
-      "type": "saddle",
-      "species": "tuskmaul",
-      "weight": 13.0
-    },
-    "saddle_thunderhoof_bull": {
-      "name": "Thunderhoof Bull Saddle",
-      "type": "saddle",
-      "species": "thunderhoof_bull",
-      "weight": 10.6
-    },
-    "saddle_grove_strider": {
-      "name": "Grove Strider Saddle",
-      "type": "saddle",
-      "species": "grove_strider",
-      "weight": 8.8
-    },
-    "saddle_ash_rhino": {
-      "name": "Ash Rhino Saddle",
-      "type": "saddle",
-      "species": "ash_rhino",
-      "weight": 6.4
-    },
-    "saddle_spire_griffon": {
-      "name": "Spire Griffon Saddle",
-      "type": "saddle",
-      "species": "spire_griffon",
-      "weight": 5.6
-    },
-    "saddle_ember_drake": {
-      "name": "Ember Drake Saddle",
-      "type": "saddle",
-      "species": "ember_drake",
-      "weight": 6.4
-    },
-    "saddle_ridge_bear": {
-      "name": "Ridge Bear Saddle",
-      "type": "saddle",
-      "species": "ridge_bear",
-      "weight": 9.0
-    },
-    "saddle_highland_elk": {
-      "name": "Highland Elk Saddle",
-      "type": "saddle",
-      "species": "highland_elk",
-      "weight": 7.8
-    },
-    "saddle_heath_drake": {
-      "name": "Heath Drake Saddle",
-      "type": "saddle",
-      "species": "heath_drake",
-      "weight": 12.0
-    },
-    "saddle_thorn_raptor": {
-      "name": "Thorn Raptor Saddle",
-      "type": "saddle",
-      "species": "thorn_raptor",
-      "weight": 6.0
-    },
-    "saddle_plumb_ox": {
-      "name": "Plumbline Ox Saddle",
-      "type": "saddle",
-      "species": "plumb_ox",
-      "weight": 9.0
-    },
-    "saddle_hook_goat": {
-      "name": "Hookhorn Goat Saddle",
-      "type": "saddle",
-      "species": "hook_goat",
-      "weight": 5.0
-    },
-    "saddle_forkhorn_elk": {
-      "name": "Forkhorn Elk Saddle",
-      "type": "saddle",
-      "species": "forkhorn_elk",
-      "weight": 8.0
-    },
-    "saddle_shelter_bear": {
-      "name": "Shelter Bear Saddle",
-      "type": "saddle",
-      "species": "shelter_bear",
-      "weight": 9.5
-    },
-    "saddle_brood_moa": {
-      "name": "Brood Moa Saddle",
-      "type": "saddle",
-      "species": "brood_moa",
-      "weight": 6.5
-    },
-    "saddle_dire_lynx": {
-      "name": "Dire Lynx Saddle",
-      "type": "saddle",
-      "species": "dire_lynx",
-      "weight": 5.5
-    },
-    "saddle_jawback_croc": {
-      "name": "Jawback Croc Saddle",
-      "type": "saddle",
-      "species": "jawback_croc",
-      "weight": 8.0
-    },
-    "saddle_hill_wyvern": {
-      "name": "Hill Wyvern Saddle",
-      "type": "saddle",
-      "species": "hill_wyvern",
-      "weight": 7.0
-    },
-    "saddle_sky_eel": {
-      "name": "Sky Eel Saddle",
-      "type": "saddle",
-      "species": "sky_eel",
-      "weight": 6.0
-    },
-    "bandit_crown": {
-      "name": "Crown of the Bandit King",
-      "type": "trophy",
-      "weight": 1.0
-    }
-  }
-}
+"_note": "type: resource | food | tool | structure | key. Tools: damage + torpor per hit, harvest multipliers. Structures reference data/building.json. type \"armor\" = wearable: slot (head chest legs hands feet neck offhand), set (looks: armor_looks.json), armor points, bonus (multipliers, as on relics). Tools may carry bonus and speed (swings) too.",
+"items": {
+"wood": {"name": "Wood", "type": "resource", "weight": 0.5},
+"thatch": {"name": "Thatch", "type": "resource", "weight": 0.1},
+"fiber": {"name": "Fiber", "type": "resource", "weight": 0.05},
+"stone": {"name": "Stone", "type": "resource", "weight": 1.0},
+"flint": {"name": "Flint", "type": "resource", "weight": 0.1},
+"metal_ore": {"name": "Metal Ore", "type": "resource", "weight": 1.0},
+"metal_ingot": {"name": "Metal Ingot", "type": "resource", "weight": 1.0},
+"aether_shard": {"name": "Aether Shard", "type": "resource", "weight": 0.2},
+"aethersteel": {"name": "Aethersteel", "type": "resource", "weight": 1.0},
+"hide": {"name": "Hide", "type": "resource", "weight": 0.2},
+"chitin": {"name": "Chitin", "type": "resource", "weight": 0.2},
+"feather": {"name": "Feather", "type": "resource", "weight": 0.05},
+"thorn": {"name": "Thorn", "type": "resource", "weight": 0.05},
+"spores": {"name": "Spores", "type": "resource", "weight": 0.05},
+"glowdust": {"name": "Glowdust", "type": "resource", "weight": 0.05},
+"ember_scale": {"name": "Ember Scale", "type": "resource", "weight": 0.3},
+"storm_crystal": {"name": "Storm Crystal", "type": "resource", "weight": 0.3},
+"berries": {"name": "Berries", "type": "food", "food": 8, "weight": 0.1},
+"mana_draught": {"name": "Mana Draught", "type": "food", "food": 2, "mana": 60, "weight": 0.3},
+"mushroom": {"name": "Mushroom", "type": "food", "food": 10, "weight": 0.1},
+"nectar": {"name": "Nectar", "type": "food", "food": 6, "weight": 0.1},
+"raw_meat": {"name": "Raw Meat", "type": "food", "food": 12, "weight": 0.2},
+"prime_meat": {"name": "Prime Meat", "type": "food", "food": 25, "weight": 0.2},
+"cooked_meat": {"name": "Cooked Meat", "type": "food", "food": 30, "weight": 0.2},
+"narcoberry": {"name": "Narcoberry", "type": "food", "food": 2, "torpor": 40, "weight": 0.1},
+"stone_pick": {"name": "Stone Pick", "type": "tool", "held": "pick", "damage": 12, "torpor": 0, "harvest": {"stone": 2.0, "flint": 2.0, "metal_ore": 1.5}, "weight": 1.5, "icon_color": [0.62, 0.6, 0.56]},
+"stone_hatchet": {"name": "Stone Hatchet", "type": "tool", "held": "hatchet", "damage": 12, "torpor": 0, "harvest": {"wood": 2.0, "thatch": 0.5}, "weight": 1.4, "icon_color": [0.62, 0.6, 0.56]},
+"wooden_club": {"name": "Wooden Club", "type": "tool", "held": "club", "damage": 6, "torpor": 28, "weight": 3, "speed": 0.95, "icon_color": [0.62, 0.44, 0.27]},
+"spear": {"name": "Thorn Spear", "type": "tool", "held": "spear", "damage": 26, "torpor": 0, "weight": 1.6, "speed": 1.05, "icon_color": [0.7, 0.6, 0.45]},
+"tranq_bolt": {"name": "Tranq Crossbow", "type": "tool", "held": "crossbow", "damage": 14, "torpor": 95, "ranged": true, "weight": 3, "icon_color": [0.6, 0.45, 0.85]},
+"aether_blade": {"name": "Aether Blade", "type": "tool", "held": "blade", "damage": 70, "torpor": 0, "weight": 2.4, "speed": 1.1, "icon_color": [0.45, 0.9, 1]},
+"kibble": {"name": "Guild Kibble", "type": "food", "food": 40, "taming_mult": 3.0, "weight": 0.2},
+"saddle_sporeback": {"name": "Gillback Saddle", "type": "saddle", "species": "sporeback", "weight": 4.8},
+"saddle_ridgeback_saurid": {"name": "Ridgeback Saurid Saddle", "type": "saddle", "species": "ridgeback_saurid", "weight": 5.2},
+"saddle_thunder_strider": {"name": "Thunder Strider Saddle", "type": "saddle", "species": "thunder_strider", "weight": 5.8},
+"saddle_mosshulk": {"name": "Mosshulk Saddle", "type": "saddle", "species": "mosshulk", "weight": 7.2},
+"saddle_snare_stag": {"name": "Snare Stag Saddle", "type": "saddle", "species": "snare_stag", "weight": 7.6},
+"saddle_quill_lion": {"name": "Quill Lion Saddle", "type": "saddle", "species": "quill_lion", "weight": 9.4},
+"saddle_tuskmaul": {"name": "Tuskmaul Saddle", "type": "saddle", "species": "tuskmaul", "weight": 13.0},
+"saddle_thunderhoof_bull": {"name": "Thunderhoof Bull Saddle", "type": "saddle", "species": "thunderhoof_bull", "weight": 10.6},
+"saddle_grove_strider": {"name": "Grove Strider Saddle", "type": "saddle", "species": "grove_strider", "weight": 8.8},
+"saddle_ash_rhino": {"name": "Ash Rhino Saddle", "type": "saddle", "species": "ash_rhino", "weight": 6.4},
+"saddle_spire_griffon": {"name": "Spire Griffon Saddle", "type": "saddle", "species": "spire_griffon", "weight": 5.6},
+"saddle_ember_drake": {"name": "Ember Drake Saddle", "type": "saddle", "species": "ember_drake", "weight": 6.4},
+"saddle_ridge_bear": {"name": "Ridge Bear Saddle", "type": "saddle", "species": "ridge_bear", "weight": 9.0},
+"saddle_highland_elk": {"name": "Highland Elk Saddle", "type": "saddle", "species": "highland_elk", "weight": 7.8},
+"saddle_heath_drake": {"name": "Heath Drake Saddle", "type": "saddle", "species": "heath_drake", "weight": 12.0},
+"saddle_thorn_raptor": {"name": "Thorn Raptor Saddle", "type": "saddle", "species": "thorn_raptor", "weight": 6.0},
+"saddle_plumb_ox": {"name": "Plumbline Ox Saddle", "type": "saddle", "species": "plumb_ox", "weight": 9.0},
+"saddle_hook_goat": {"name": "Hookhorn Goat Saddle", "type": "saddle", "species": "hook_goat", "weight": 5.0},
+"saddle_forkhorn_elk": {"name": "Forkhorn Elk Saddle", "type": "saddle", "species": "forkhorn_elk", "weight": 8.0},
+"saddle_shelter_bear": {"name": "Shelter Bear Saddle", "type": "saddle", "species": "shelter_bear", "weight": 9.5},
+"saddle_brood_moa": {"name": "Brood Moa Saddle", "type": "saddle", "species": "brood_moa", "weight": 6.5},
+"saddle_dire_lynx": {"name": "Dire Lynx Saddle", "type": "saddle", "species": "dire_lynx", "weight": 5.5},
+"saddle_jawback_croc": {"name": "Jawback Croc Saddle", "type": "saddle", "species": "jawback_croc", "weight": 8.0},
+"saddle_hill_wyvern": {"name": "Hill Wyvern Saddle", "type": "saddle", "species": "hill_wyvern", "weight": 7.0},
+"saddle_sky_eel": {"name": "Sky Eel Saddle", "type": "saddle", "species": "sky_eel", "weight": 6.0},
+"fiber_head": {"name": "Fiber Headband", "type": "armor", "slot": "head", "set": "fiber", "armor": 1.8, "weight": 0.5, "icon_color": [0.68, 0.58, 0.38]},
+"fiber_chest": {"name": "Fiber Shirt", "type": "armor", "slot": "chest", "set": "fiber", "armor": 3.5, "weight": 1.0, "icon_color": [0.68, 0.58, 0.38]},
+"fiber_legs": {"name": "Fiber Trousers", "type": "armor", "slot": "legs", "set": "fiber", "armor": 2.5, "weight": 0.8, "icon_color": [0.68, 0.58, 0.38]},
+"fiber_hands": {"name": "Fiber Wraps", "type": "armor", "slot": "hands", "set": "fiber", "armor": 1.1, "weight": 0.3, "icon_color": [0.68, 0.58, 0.38]},
+"fiber_feet": {"name": "Fiber Sandals", "type": "armor", "slot": "feet", "set": "fiber", "armor": 1.1, "weight": 0.4, "icon_color": [0.68, 0.58, 0.38]},
+"hide_head": {"name": "Hide Hood", "type": "armor", "slot": "head", "set": "hide", "armor": 4.0, "weight": 1, "icon_color": [0.5, 0.32, 0.18]},
+"hide_chest": {"name": "Hide Jerkin", "type": "armor", "slot": "chest", "set": "hide", "armor": 7.7, "weight": 2, "icon_color": [0.5, 0.32, 0.18]},
+"hide_legs": {"name": "Hide Leggings", "type": "armor", "slot": "legs", "set": "hide", "armor": 5.5, "weight": 1.5, "icon_color": [0.5, 0.32, 0.18]},
+"hide_hands": {"name": "Hide Gloves", "type": "armor", "slot": "hands", "set": "hide", "armor": 2.4, "weight": 0.6, "icon_color": [0.5, 0.32, 0.18]},
+"hide_feet": {"name": "Hide Boots", "type": "armor", "slot": "feet", "set": "hide", "armor": 2.4, "weight": 0.8, "icon_color": [0.5, 0.32, 0.18]},
+"chitin_head": {"name": "Chitin Helm", "type": "armor", "slot": "head", "set": "chitin", "armor": 7.2, "weight": 1.6, "icon_color": [0.36, 0.44, 0.24]},
+"chitin_chest": {"name": "Chitin Carapace", "type": "armor", "slot": "chest", "set": "chitin", "armor": 14.0, "weight": 3.2, "icon_color": [0.36, 0.44, 0.24]},
+"chitin_legs": {"name": "Chitin Greaves", "type": "armor", "slot": "legs", "set": "chitin", "armor": 10.0, "weight": 2.4, "icon_color": [0.36, 0.44, 0.24]},
+"chitin_hands": {"name": "Chitin Gauntlets", "type": "armor", "slot": "hands", "set": "chitin", "armor": 4.4, "weight": 1.0, "icon_color": [0.36, 0.44, 0.24]},
+"chitin_feet": {"name": "Chitin Boots", "type": "armor", "slot": "feet", "set": "chitin", "armor": 4.4, "weight": 1.3, "icon_color": [0.36, 0.44, 0.24]},
+"plate_head": {"name": "Plate Helmet", "type": "armor", "slot": "head", "set": "plate", "armor": 11.7, "weight": 2.6, "icon_color": [0.68, 0.72, 0.78]},
+"plate_chest": {"name": "Plate Breastplate", "type": "armor", "slot": "chest", "set": "plate", "armor": 22.8, "weight": 5.2, "icon_color": [0.68, 0.72, 0.78]},
+"plate_legs": {"name": "Plate Greaves", "type": "armor", "slot": "legs", "set": "plate", "armor": 16.2, "weight": 3.9, "icon_color": [0.68, 0.72, 0.78]},
+"plate_hands": {"name": "Plate Gauntlets", "type": "armor", "slot": "hands", "set": "plate", "armor": 7.2, "weight": 1.6, "icon_color": [0.68, 0.72, 0.78]},
+"plate_feet": {"name": "Plate Sabatons", "type": "armor", "slot": "feet", "set": "plate", "armor": 7.2, "weight": 2.1, "icon_color": [0.68, 0.72, 0.78]},
+"aethersteel_head": {"name": "Aethersteel Helmet", "type": "armor", "slot": "head", "set": "aethersteel", "armor": 17.1, "weight": 2.0, "icon_color": [0.3, 0.6, 0.8], "bonus": {"health": 1.03}},
+"aethersteel_chest": {"name": "Aethersteel Breastplate", "type": "armor", "slot": "chest", "set": "aethersteel", "armor": 33.2, "weight": 4.0, "icon_color": [0.3, 0.6, 0.8], "bonus": {"health": 1.03}},
+"aethersteel_legs": {"name": "Aethersteel Greaves", "type": "armor", "slot": "legs", "set": "aethersteel", "armor": 23.8, "weight": 3.0, "icon_color": [0.3, 0.6, 0.8], "bonus": {"health": 1.03}},
+"aethersteel_hands": {"name": "Aethersteel Gauntlets", "type": "armor", "slot": "hands", "set": "aethersteel", "armor": 10.4, "weight": 1.2, "icon_color": [0.3, 0.6, 0.8], "bonus": {"health": 1.03}},
+"aethersteel_feet": {"name": "Aethersteel Sabatons", "type": "armor", "slot": "feet", "set": "aethersteel", "armor": 10.4, "weight": 1.6, "icon_color": [0.3, 0.6, 0.8], "bonus": {"health": 1.03}},
+"spellweave_head": {"name": "Spellweave Cowl", "type": "armor", "slot": "head", "set": "spellweave", "armor": 3.6, "weight": 0.6, "icon_color": [0.42, 0.33, 0.72], "bonus": {"spell_power": 1.06, "mana_regen": 1.08}},
+"spellweave_chest": {"name": "Spellweave Robe", "type": "armor", "slot": "chest", "set": "spellweave", "armor": 7.0, "weight": 1.2, "icon_color": [0.42, 0.33, 0.72], "bonus": {"spell_power": 1.06, "mana_regen": 1.08}},
+"spellweave_legs": {"name": "Spellweave Trousers", "type": "armor", "slot": "legs", "set": "spellweave", "armor": 5.0, "weight": 0.9, "icon_color": [0.42, 0.33, 0.72], "bonus": {"spell_power": 1.06, "mana_regen": 1.08}},
+"spellweave_hands": {"name": "Spellweave Gloves", "type": "armor", "slot": "hands", "set": "spellweave", "armor": 2.2, "weight": 0.4, "icon_color": [0.42, 0.33, 0.72], "bonus": {"spell_power": 1.06, "mana_regen": 1.08}},
+"spellweave_feet": {"name": "Spellweave Slippers", "type": "armor", "slot": "feet", "set": "spellweave", "armor": 2.2, "weight": 0.5, "icon_color": [0.42, 0.33, 0.72], "bonus": {"spell_power": 1.06, "mana_regen": 1.08}},
+"hunting_bow": {"name": "Hunting Bow", "type": "tool", "held": "bow", "damage": 24, "torpor": 0, "ranged": true, "weight": 1.2, "icon_color": [0.7, 0.5, 0.3]},
+"iron_pick": {"name": "Iron Pick", "type": "tool", "held": "pick", "damage": 22, "torpor": 0, "harvest": {"stone": 3.0, "flint": 3.0, "metal_ore": 2.6}, "weight": 2.5, "icon_color": [0.74, 0.77, 0.82]},
+"iron_hatchet": {"name": "Iron Hatchet", "type": "tool", "held": "hatchet", "damage": 22, "torpor": 0, "harvest": {"wood": 3.2, "thatch": 1.0, "hide": 1.5}, "weight": 2.2, "icon_color": [0.74, 0.77, 0.82]},
+"iron_sword": {"name": "Iron Sword", "type": "tool", "held": "sword", "damage": 42, "torpor": 0, "speed": 1.16, "weight": 1.8, "icon_color": [0.8, 0.83, 0.88]},
+"war_axe": {"name": "War Axe", "type": "tool", "held": "axe", "damage": 54, "torpor": 0, "speed": 0.85, "harvest": {"wood": 2.4}, "weight": 3.2, "icon_color": [0.78, 0.76, 0.74]},
+"war_hammer": {"name": "War Hammer", "type": "tool", "held": "hammer", "damage": 34, "torpor": 70, "speed": 0.7, "harvest": {"stone": 1.8}, "weight": 4.5, "icon_color": [0.72, 0.73, 0.78]},
+"walking_staff": {"name": "Kindled Staff", "type": "tool", "held": "staff", "damage": 12, "torpor": 0, "bonus": {"spell_power": 1.12, "spell_cost": 0.95}, "weight": 1.4, "icon_color": [1, 0.7, 0.35]},
+"storm_staff": {"name": "Stormcaller Staff", "type": "tool", "held": "staff", "damage": 22, "torpor": 0, "bonus": {"spell_power": 1.28, "spell_cost": 0.88}, "weight": 1.8, "icon_color": [0.72, 0.66, 1]},
+"torch": {"name": "Torch", "type": "armor", "slot": "offhand", "held": "torch", "armor": 0, "weight": 0.5, "icon_color": [1, 0.65, 0.25]},
+"wooden_shield": {"name": "Round Shield", "type": "armor", "slot": "offhand", "held": "shield_round", "armor": 9, "weight": 2.2, "icon_color": [0.55, 0.38, 0.22]},
+"iron_shield": {"name": "Tower Shield", "type": "armor", "slot": "offhand", "held": "shield_tall", "armor": 20, "weight": 5.0, "icon_color": [0.65, 0.68, 0.74]},
+"focus_orb": {"name": "Focus Orb", "type": "armor", "slot": "offhand", "held": "orb", "armor": 0, "weight": 0.6, "bonus": {"spell_power": 1.15, "mana": 1.1}, "icon_color": [0.45, 0.75, 1]},
+"thorn_charm": {"name": "Gatherer's Charm", "type": "armor", "slot": "neck", "armor": 0, "weight": 0.2, "bonus": {"harvest": 1.12}, "icon_color": [0.45, 0.75, 0.35]},
+"ember_charm": {"name": "Ember Charm", "type": "armor", "slot": "neck", "armor": 0, "weight": 0.2, "bonus": {"damage": 1.1}, "icon_color": [1, 0.5, 0.2]},
+"shard_pendant": {"name": "Shard Pendant", "type": "armor", "slot": "neck", "armor": 0, "weight": 0.2, "bonus": {"mana": 1.15, "mana_regen": 1.12}, "icon_color": [0.4, 0.85, 1]},
+"bandit_crown": {"name": "Crown of the Bandit King", "type": "trophy", "weight": 1.0, "icon_color": [1, 0.8, 0.35]}
+}}

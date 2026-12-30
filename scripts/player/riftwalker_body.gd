@@ -162,6 +162,29 @@ func set_held(item_id: String) -> void:
 		"spear":
 			_part(grip, _cyl(0.02, 0.02, 1.6), "wood", Vector3(0, 0, 0.35), Vector3(PI / 2, 0, 0))
 			_part(grip, _cone(0.045, 0.2), "metal", Vector3(0, 0, 1.25), Vector3(PI / 2, 0, 0))
+		"sword":
+			_part(grip, _cyl(0.016, 0.016, 0.16), "leather", Vector3(0, 0, 0.0), Vector3(PI / 2, 0, 0))
+			_part(grip, _box(Vector3(0.2, 0.03, 0.035)), "metal", Vector3(0, 0, 0.1))
+			_part(grip, _box(Vector3(0.055, 0.012, 0.66)), "metal", Vector3(0, 0, 0.44))
+			_part(grip, _cone(0.0275, 0.09), "metal", Vector3(0, 0, 0.81), Vector3(PI / 2, 0, 0)).scale = Vector3(1, 1, 0.25)
+			_part(grip, _sphere(0.026), "metal", Vector3(0, 0, -0.09))
+		"axe", "hammer":
+			_part(grip, _cyl(0.02, 0.022, 0.95), "wood", Vector3(0, 0, 0.3), Vector3(PI / 2, 0, 0))
+			if shape == "hammer":
+				_part(grip, _box(Vector3(0.14, 0.3, 0.16)), "metal", Vector3(0, 0, 0.74))
+			else:
+				for sy in [-1.0, 1.0]:
+					var bl := _part(grip, _cyl(0.17, 0.17, 0.016), "metal", Vector3(0, sy * 0.07, 0.68), Vector3(0, 0, PI / 2))
+					bl.scale = Vector3(0.75, 1, 1)
+		"staff":
+			_part(grip, _cyl(0.018, 0.022, 1.7), "wood", Vector3(0, 0, 0.12), Vector3(PI / 2, 0, 0))
+			for a in 3:
+				_part(grip, _cone(0.018, 0.16), "wood", Vector3(cos(a * TAU / 3) * 0.05, sin(a * TAU / 3) * 0.05, 1.02), Vector3(PI / 2, 0, 0))
+			_part(grip, _sphere(0.055), "glow", Vector3(0, 0, 1.06))
+		"bow":
+			for sy in [-1.0, 1.0]:
+				_part(grip, _cyl(0.012, 0.018, 0.5), "wood", Vector3(0, sy * 0.24, 0.03), Vector3(-sy * 0.25 + (0.0 if sy > 0 else PI), 0, 0))
+			_part(grip, _cyl(0.003, 0.003, 0.96), "leather", Vector3(0, 0, -0.03))
 		"crossbow":
 			_part(grip, _box(Vector3(0.06, 0.06, 0.5)), "wood", Vector3(0, 0, 0.2))
 			_part(grip, _box(Vector3(0.5, 0.04, 0.04)), "metal", Vector3(0, 0, 0.4))
@@ -207,6 +230,11 @@ func dress(outfit: Dictionary) -> void:
 	g.emission = g.albedo_color
 	for k in outfit.get("kit", []):
 		_kit(str(k))
+
+
+## Gear is only drawn on the skinned character (skinned_body.gd).
+func wear(_gear: Dictionary) -> void:
+	pass
 
 
 func _kit(k: String) -> void:

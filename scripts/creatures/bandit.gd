@@ -41,7 +41,7 @@ func _build() -> void:
 	human = SB.create(lk)
 	add_child(human)
 	human.build(Color.html(lk["tunic"]))
-	human.scale = Vector3.ONE * float(def.get("size", 1.0))
+	human.scale = Vector3.ONE * float(def.get("size", 1.0)) * float(lk.get("h", 1.0))
 	var held := str(GameData.bandit_cfg.get("roles", {}).get(species_id, {}).get("held", ""))
 	if held != "" and human.has_method("set_held"):
 		human.set_held(held)

@@ -1520,13 +1520,15 @@
 			"id": "the_whisper",
 			"name": "The Whisper",
 			"job": "Keeper of what was taken, guild leader",
-			"size": 0.94,
+			"size": 0.902,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#2b2d4a",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "long",
+				"w": 0.92
 			},
 			"home": "handle",
 			"lines": [
@@ -1583,13 +1585,15 @@
 			"id": "mask_seller",
 			"name": "The Mask-Seller",
 			"job": "Mask-seller",
-			"size": 0.94,
+			"size": 0.949,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#7c86a8",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "braid",
+				"w": 0.96
 			},
 			"home": "maskh",
 			"lines": [
@@ -1660,13 +1664,16 @@
 			"id": "silvio_rell",
 			"name": "Silvio Rell",
 			"job": "Cook",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#4a4a5e",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "crop",
+				"beard": "beard",
+				"w": 0.96
 			},
 			"home": "jars",
 			"lines": [
@@ -1732,13 +1739,15 @@
 			"id": "imelda_rell",
 			"name": "Imelda Rell",
 			"job": "Magic shop, moth-dust and memories",
-			"size": 1.0,
+			"size": 0.9,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#6b4a2a",
 				"tunic": "#5a6288",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "ponytail",
+				"w": 0.86
 			},
 			"home": "jars",
 			"lines": [
@@ -1806,13 +1815,15 @@
 			"id": "odette_vane",
 			"name": "Odette Vane",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#4a2218",
 				"tunic": "#7c86a8",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "crop",
+				"w": 1.0
 			},
 			"home": "stair",
 			"lines": [
@@ -1881,7 +1892,10 @@
 				"skin": "#d9b8a0",
 				"hair": "#2c2c3a",
 				"tunic": "#7c86a8",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "full",
+				"beard": "braided",
+				"w": 1.18
 			},
 			"home": "stair",
 			"lines": [
@@ -1969,13 +1983,15 @@
 			"id": "vesper_sallow",
 			"name": "Vesper Sallow",
 			"job": "Card shop and gossip exchange",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9b8a0",
 				"hair": "#2c2c3a",
 				"tunic": "#3a3d63",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "mohawk",
+				"w": 0.9
 			},
 			"home": "stair",
 			"lines": [
@@ -2056,13 +2072,15 @@
 			"id": "bryony_rell",
 			"name": "Bryony Rell",
 			"job": "Canal boat captain, water-post",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#3a3d63",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bun",
+				"w": 1.13
 			},
 			"home": "wick",
 			"lines": [
@@ -2137,13 +2155,16 @@
 			"id": "wade_rell",
 			"name": "Wade Rell",
 			"job": "Weaponsmith and reformed thief",
-			"size": 1.0,
+			"size": 1.05,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9a27c",
 				"hair": "#6b4a2a",
 				"tunic": "#7c86a8",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "short",
+				"beard": "long",
+				"w": 0.9
 			},
 			"home": "edge",
 			"lines": [
@@ -2257,7 +2278,9 @@
 				"skin": "#d9a27c",
 				"hair": "#6b4a2a",
 				"tunic": "#4a4a5e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "braid",
+				"w": 1.0
 			},
 			"home": "lost",
 			"lines": [
@@ -2359,13 +2382,15 @@
 			"id": "lucia_rell",
 			"name": "Lucia Rell",
 			"job": "Second cook",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#3b2416",
 				"tunic": "#7c86a8",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "short",
+				"w": 1.18
 			},
 			"home": "ladle",
 			"lines": [
@@ -2430,13 +2455,16 @@
 			"id": "matteo_rell",
 			"name": "Matteo Rell",
 			"job": "Boatbuilder",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#4a4a5e",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "curls",
+				"beard": "long",
+				"w": 0.96
 			},
 			"home": "ladle",
 			"lines": [
@@ -2519,7 +2547,8 @@
 				"skin": "#c98a62",
 				"hair": "#3b2416",
 				"tunic": "#8f8fa0",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bun"
 			},
 			"home": "ladle",
 			"lines": [
@@ -2610,7 +2639,8 @@
 				"skin": "#d9b8a0",
 				"hair": "#2c2c3a",
 				"tunic": "#3a3d63",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "long"
 			},
 			"home": "stair",
 			"lines": [
@@ -2698,7 +2728,9 @@
 				"skin": "#8d5a3b",
 				"hair": "#2c2c3a",
 				"tunic": "#2b2d4a",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "mohawk",
+				"w": 0.86
 			},
 			"home": "wick",
 			"lines": [
@@ -2797,7 +2829,8 @@
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#5a6288",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "bun"
 			},
 			"home": "wick",
 			"lines": [
@@ -2866,13 +2899,15 @@
 			"id": "cosima",
 			"name": "Cosima Lune",
 			"job": "Orphan, the Whisper's housekeeper",
-			"size": 0.96,
+			"size": 0.931,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#6b4430",
 				"hair": "#2c2c3a",
 				"tunic": "#5a6288",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "long",
+				"w": 1.0
 			},
 			"home": "handle",
 			"lines": [
@@ -2960,13 +2995,15 @@
 			"id": "ottavia_marl",
 			"name": "Ottavia Marl",
 			"job": "Market gossip and listener",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#9a9a9a",
 				"tunic": "#7c86a8",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "bun",
+				"w": 1.04
 			},
 			"home": "three",
 			"lines": [
@@ -3081,13 +3118,15 @@
 			"id": "renzo_marl",
 			"name": "Renzo Marl",
 			"job": "Retired gondolier",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#5a6288",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "ponytail",
+				"w": 1.0
 			},
 			"home": "three",
 			"lines": [
@@ -3189,13 +3228,16 @@
 			"id": "dario_marl",
 			"name": "Dario Marl",
 			"job": "Mirror-maker",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#5a6288",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "mohawk",
+				"beard": "moustache",
+				"w": 0.86
 			},
 			"home": "unsil",
 			"lines": [
@@ -3274,13 +3316,15 @@
 			"id": "petronella_marl",
 			"name": "Petronella Marl",
 			"job": "Laundress",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#2c2c3a",
 				"tunic": "#4a4a5e",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "bun",
+				"w": 0.86
 			},
 			"home": "unsil",
 			"lines": [
@@ -3354,7 +3398,8 @@
 				"skin": "#a86b46",
 				"hair": "#4a2218",
 				"tunic": "#4a4a5e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "long"
 			},
 			"home": "unsil",
 			"lines": [
@@ -3442,7 +3487,8 @@
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#7c86a8",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "crop"
 			},
 			"home": "unsil",
 			"lines": [
@@ -3524,13 +3570,15 @@
 			"id": "ginevra_marl",
 			"name": "Ginevra Marl",
 			"job": "Teacher of noticing",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#2b2d4a",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "bob",
+				"w": 1.0
 			},
 			"home": "school",
 			"lines": [
@@ -3627,13 +3675,16 @@
 			"id": "aurelio_marl",
 			"name": "Aurelio Marl",
 			"job": "Eel-hunter",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-medium",
 				"skin": "#6b4430",
 				"hair": "#2c2c3a",
 				"tunic": "#5a6288",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "short",
+				"beard": "stubble",
+				"w": 1.0
 			},
 			"home": "school",
 			"lines": [
@@ -3715,7 +3766,8 @@
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#7c86a8",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "ponytail"
 			},
 			"home": "school",
 			"lines": [
@@ -3800,7 +3852,8 @@
 				"skin": "#f2c4a4",
 				"hair": "#b5452a",
 				"tunic": "#8f8fa0",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "crop"
 			},
 			"home": "three",
 			"lines": [
@@ -3882,13 +3935,15 @@
 			"id": "donata",
 			"name": "Donata Sorn",
 			"job": "Net-mender and listener",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#9a9a9a",
 				"tunic": "#2b2d4a",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "short",
+				"w": 1.18
 			},
 			"home": "ladle",
 			"lines": [
@@ -3990,13 +4045,15 @@
 			"id": "luca",
 			"name": "Luca Sorn",
 			"job": "Night poleman",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#3a3d63",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "short",
+				"w": 1.26
 			},
 			"home": "ladle",
 			"lines": [
@@ -4082,7 +4139,8 @@
 				"skin": "#f2d8c8",
 				"hair": "#d9c8a0",
 				"tunic": "#5a6288",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "bun"
 			},
 			"home": "school",
 			"lines": [

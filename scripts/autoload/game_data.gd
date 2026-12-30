@@ -26,6 +26,8 @@ var creature_pools: Dictionary = {}    # M21: creatures.json "pools" (wilds, gla
 var bosses: Dictionary = {}
 var items: Dictionary = {}
 var recipes: Array = []
+var magic_schools: Dictionary = {}
+var spells: Dictionary = {}          # data/magic.json: the walker's own magic (guild spells: spells.json)
 var building: Dictionary = {}
 var riftwalkers: Dictionary = {}
 var quests: Array = []
@@ -83,6 +85,10 @@ func _ready() -> void:
 	creature_pools = c.get("pools", {})
 	items = _load("items.json").get("items", {})
 	recipes = _load("recipes.json").get("recipes", [])
+	spells = _load("magic.json").get("spells", {})
+	magic_schools = _load("magic.json").get("schools", {})
+	for sid: String in spells:
+		spells[sid]["id"] = sid
 	building = _load("building.json")
 	architecture = _load("architecture.json")
 	_compute_town_shifts()

@@ -520,8 +520,11 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	await _menus(p, only.split(","), out_dir)
+	await _spells(p, only.split(","), out_dir)
+	await _people(p, only.split(","), out_dir)
 	# M20 panels: bestiary page and crafting cards.
-	if only.split(",").has("bestiary") or only.split(",").has("craft"):
+	if only.split(",").has("bestiary"):
 		for sid in GameData.species:
 			if not GameState.species_seen.has(sid):
 				GameState.species_seen.append(sid)
@@ -534,13 +537,6 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 				await get_tree().process_frame
 			get_viewport().get_texture().get_image().save_png(out_dir.path_join("bestiary.png"))
 			print("saved bestiary")
-			main.hud.close_panel()
-		if only.split(",").has("craft"):
-			main.hud.toggle_panel("craft")
-			for i in 10:
-				await get_tree().process_frame
-			get_viewport().get_texture().get_image().save_png(out_dir.path_join("craft.png"))
-			print("saved craft")
 			main.hud.close_panel()
 	# First-visit fly-over, a third of the way down (Thornwild).
 	if only.split(",").has("flyover"):
@@ -1969,3 +1965,175 @@ func _arch_shots(name: String, district: int, out_dir: String, only: String) -> 
 	main.hud.visible = true
 	cam.queue_free()
 	main.player.camera.current = true
+
+
+func _snap(out_dir: String, name_: String) -> void:
+	for i in 3:
+		await get_tree().process_frame
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join(name_ + ".png"))
+	print("saved ", name_)
+
+
+## The full-screen menu, with somebody well equipped in it.
+func _menus(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not (only.has("menus") or only.has("craft")):
+		return
+	GameState.level = 24
+	GameState.xp = 900
+	GameState.engram_points = 31
+	for it: String in ["wood", "stone", "fiber", "thatch", "hide", "flint", "metal_ore", "metal_ingot", "berries", "cooked_meat", "mushroom", "aether_shard", "mana_draught", "feather", "saddle_quill_lion", "skyforge_sigil"]:
+		GameState.add_item(it, 14 if not it.contains("saddle") and not it.contains("sigil") else 1, true)
+	for g: Array in [["plate_head", 1], ["plate_chest", 3], ["plate_legs", 0], ["hide_hands", 2], ["plate_feet", 1], ["iron_sword", 4], ["iron_shield", 2], ["shard_pendant", 1], ["fiber_chest", 0], ["war_hammer", 1], ["hide_chest", 1], ["spellweave_chest", 2], ["storm_staff", 0], ["stone_pick", 0]]:
+		GameState.gain_gear(g[0], g[1])
+	for r: Dictionary in GameData.recipes:
+		if int(r.get("level", 1)) < 17:
+			GameState.known[r["out"]] = true
+	for g: String in ["plate_head", "plate_chest", "plate_legs", "hide_hands", "plate_feet", "iron_sword", "iron_shield", "shard_pendant"]:
+		if GameState.worn(GameState.slot_of(g)) != g:
+			GameState.equip(g)
+	GameState.made["plate_chest"]["dur"] = 0.62
+	for s: String in ["bolt", "fireball", "ice_lance", "fly", "rime", "scorch_ray", "featherfall", "gust", "mend", "drowse", "sip", "gather", "rootcage", "stone_wall"]:
+		GameState.known[s] = true
+	GameState.belt = ["bolt", "fireball", "ice_lance", "mend", "fly", "stone_wall", "kindle", "conjure_water"]
+	GameState.mastery = {"bolt": 57, "fireball": 14}
+	GameState.set_quick(0, "cooked_meat")
+	GameState.set_quick(1, "mana_draught")
+	GameState.health = GameState.max_health * 0.8
+	GameState.mana = GameState.max_mana()
+	var menu: Control = main.hud.menu
+	menu.open("inventory")
+	for i in 20:
+		await get_tree().process_frame
+	menu.show_tip(menu.cells["hide_chest"], "hide_chest")
+	await _snap(out_dir, "menu_inventory")
+	menu.picked["craft"] = "iron_sword"
+	menu.open("craft")
+	await _snap(out_dir, "menu_craft")
+	menu.picked["engrams"] = "storm_staff"
+	menu.open("engrams")
+	await _snap(out_dir, "menu_engrams")
+	menu.picked["spells"] = "falling_star"
+	menu.open("spells")
+	await _snap(out_dir, "menu_spells")
+	menu.open("quests")
+	await _snap(out_dir, "menu_quests")
+	menu.open("map")
+	await _snap(out_dir, "menu_map")
+	menu.close()
+	Input.action_press("spell_wheel")
+	for i in 2:
+		await get_tree().process_frame
+	main.hud.spells._aim = Vector2(0, -60)
+	await _snap(out_dir, "hud_wheel")
+	Input.action_release("spell_wheel")
+
+
+## Spells in the open, on something that can take it.
+func _spells(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not ",".join(only).contains("cast_"):
+		return
+	GameState.level = 36
+	GameState.gain_gear("spellweave_chest", 2)
+	for g: String in ["spellweave_chest", "spellweave_legs", "spellweave_head", "spellweave_hands", "spellweave_feet", "storm_staff"]:
+		GameState.gain_gear(g, 2)
+		if GameState.worn(GameState.slot_of(g)) != g:
+			GameState.equip(g)
+	var spot := Vector3(70, 0, -40)
+	spot.y = GameData.height(spot.x, spot.z) + 1.0
+	main.streamer.ensure_loaded(spot)
+	p.global_position = spot
+	p._pitch = -0.2
+	p.spring.spring_length = 6.5
+	for i in 25:
+		await get_tree().physics_frame
+	var herd: Array = []
+	for i in 4:
+		var c := Creature.new()
+		c.setup("sporeback", 20)
+		main.add_child(c)
+		c.max_hp = 90000.0
+		c.hp = 90000.0
+		c.calm_t = 999.0
+		herd.append(c)
+	var m: Node = p.magic
+	# render_loop_enabled is off while waiting: without a GPU, frames nobody saves cost most of the run.
+	# Needs --fixed-fps 60 (waits are counted in frames); effects need the drawn ones before each shot.
+	var all_: Array = [["kindle", 25, 0], ["fireball", 24, 4], ["bolt", 1, 4], ["chain_storm", 1, 4], ["ice_lance", 6, 4], ["winters_ring", 16, 4], ["rootcage", 20, 4], ["stone_wall", 34, 0],
+		["great_wave", 32, 4], ["tempest", 60, 4], ["falling_star", 80, 4], ["worldshake", 6, 4], ["drain_life", 14, 4], ["slow_time", 30, 4], ["fly", 40, 4]]
+	var list: Array = all_.filter(func(x: Array) -> bool: return only.has("cast_" + str(x[0])))      # without a GPU, a few at a time
+	for spec: Array in list:
+		RenderingServer.render_loop_enabled = false
+		var id := str(spec[0])
+		var f: Vector3 = p._forward()
+		f.y = 0.0
+		f = f.normalized()
+		for i in 4:
+			var at: Vector3 = p.global_position + f * (8.0 + 1.5 * (i % 2) if int(spec[2]) > 0 else 70.0) + f.rotated(Vector3.UP, PI / 2) * (i - 1.5) * 3.2
+			herd[i].global_position = Vector3(at.x, GameData.height(at.x, at.z) + 0.1, at.z)
+			herd[i].root_t = 99.0
+		GameState.known[id] = true
+		GameState.mana = 9999.0
+		GameState.health = GameState.max_health * 0.5
+		for r: String in ["aether_shard", "ember_scale", "storm_crystal", "glowdust"]:
+			GameState.inventory[r] = 50
+		m.cds.clear()
+		m.channel = {}
+		for i in 4:
+			await get_tree().physics_frame
+		m.start(id)
+		if id == "falling_star":
+			m.casting["t"] = float(m.casting["total"]) * 0.72
+			RenderingServer.render_loop_enabled = true
+			for i in 4:
+				await get_tree().physics_frame
+			await _snap(out_dir, "spell_casting")
+		m.casting["t"] = m.casting["total"]
+		for i in int(spec[1]):
+			RenderingServer.render_loop_enabled = i > int(spec[1]) - 6
+			await get_tree().physics_frame
+		RenderingServer.render_loop_enabled = true
+		await _snap(out_dir, "spell_" + id)
+		RenderingServer.render_loop_enabled = false
+		for i in 90:
+			await get_tree().physics_frame
+	RenderingServer.render_loop_enabled = true
+	m.land()
+	for c in herd:
+		c.queue_free()
+
+
+## Thirty residents side by side: builds, haircuts, beards.
+func _people(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("people"):
+		return
+	var folk: Array = []
+	for f in DirAccess.get_files_at("res://data/towns"):
+		if f.ends_with(".json"):
+			var l: Array = GameData._load("towns/" + f)["people"]
+			for i in 3:
+				folk.append(l[3 + i * 7])
+	var spot := Vector3(70, 0, -40)
+	main.streamer.ensure_loaded(spot)
+	p.global_position = Vector3(70, GameData.height(70, 20) + 1.0, 20)
+	for i in folk.size():
+		var q: Dictionary = folk[i]
+		var b: Node3D = preload("res://scripts/player/skinned_body.gd").create((q["look"] as Dictionary).duplicate())
+		main.add_child(b)
+		b.build(Color.html(str(q["look"]["tunic"])))
+		b.scale = Vector3.ONE * float(q["size"])
+		var x := spot.x + (i % 10 - 4.5) * 1.15 + 0.3 * (i / 10)
+		var z := spot.z - (i / 10) * 1.9
+		b.global_position = Vector3(x, GameData.height(x, z) + 0.45 * (i / 10), z)
+		b.animate(0.0, 0.0, true)
+	var cam := Camera3D.new()
+	cam.fov = 42
+	main.add_child(cam)
+	cam.global_position = Vector3(spot.x, GameData.height(spot.x, spot.z) + 2.6, spot.z + 8.6)
+	cam.look_at(Vector3(spot.x, GameData.height(spot.x, spot.z) + 1.35, spot.z))
+	cam.make_current()
+	main.hud.visible = false
+	for i in 10:
+		await get_tree().process_frame
+	await _snap(out_dir, "people")
+	main.hud.visible = true
+	p.camera.make_current()

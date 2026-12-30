@@ -39,6 +39,9 @@ func run(m: Node) -> void:
 	check(main.streamer.get_child_count() > 5, "terrain chunks streamed (%d)" % main.streamer.get_child_count())
 	var gy := GameData.height(p.global_position.x, p.global_position.z)
 	check(absf(p.global_position.y - gy) < 2.5, "player stands on terrain (y=%.1f ground=%.1f)" % [p.global_position.y, gy])
+	if "--gear" in OS.get_cmdline_user_args():
+		await _finish()
+		return
 	var gm: Material = main.streamer._ground_mat
 	check(gm is ShaderMaterial and (gm as ShaderMaterial).get_shader_parameter("rock_albedo") is Texture2D,
 		"terrain uses textured splat material (Poly Haven CC0)")
@@ -414,6 +417,8 @@ func run(m: Node) -> void:
 	BS.spawn_piece(main, "forge", "stone", forge_xf, Vector2i(9980, 9980), 0, "9980,9980,0,forge")
 	var lvl0 := GameState.level
 	GameState.level = maxi(lvl0, 6)   # ingots are level 6
+	check(not GameState.craft("metal_ingot"), "an engram nobody learned can't be crafted")
+	GameState.known["metal_ingot"] = true
 	for i in 10:
 		GameState.craft("metal_ingot")
 	GameState.level = lvl0
@@ -909,8 +914,8 @@ func run(m: Node) -> void:
 		var tex: Texture2D = II.icon(iid)
 		var img := tex.get_image()
 		var opaque := 0
-		for yy in range(0, 32, 2):
-			for xx in range(0, 32, 2):
+		for yy in range(0, img.get_height(), 2):
+			for xx in range(0, img.get_width(), 2):
 				if img.get_pixel(xx, yy).a > 0.5:
 					opaque += 1
 		icons_ok = icons_ok and opaque > 20
@@ -928,14 +933,16 @@ func run(m: Node) -> void:
 			break
 	check(mmap.builds > b0 and absf(mmap.center.x - p.global_position.x) < 5.0, "minimap rebuilds in the background when you move")
 	p.global_position = mp0
-	main.hud.toggle_panel("craft")
+	main.hud.toggle_panel("inventory")
 	var grids := get_tree().get_nodes_in_group("inventory_grid")
 	check(grids.size() == 1 and grids[0].get_child_count() == GameState.inventory.keys().filter(func(k): return GameState.count(k) > 0).size(), "inventory shows an icon grid")
+	main.hud.toggle_panel("craft")
+	await frames(2)
 	var rcards := get_tree().get_nodes_in_group("recipe_cards")
 	var rc_ready := GameData.recipes.filter(func(r): return main.hud._can_craft(r)).size()
-	var rc_first_ok: bool = rc_ready == 0 or not (rcards[0].get_child(0).get_child(0).get_child(2).get_child(-1) as Button).disabled
-	check(rcards.size() == 1 and rcards[0].get_child_count() == GameData.recipes.size() and rc_first_ok, "crafting shows recipe cards (%d), craftable ones (%d) first" % [GameData.recipes.size(), rc_ready])
-	main.hud.close_panel()
+	check(main.hud.menu.cells.size() == GameData.recipes.size() and (rc_ready == 0 or rcards[0].get_child_count() == rc_ready), "crafting shows every recipe (%d), craftable ones (%d) first" % [GameData.recipes.size(), rc_ready])
+	main.hud.toggle_panel("craft")
+	check(not main.hud.menu.visible, "the same key closes the menu again")
 
 	# Performance pass: visibility ranges + shadow policy
 	var lod_ok := 0
@@ -2297,7 +2304,7 @@ func run(m: Node) -> void:
 	hl_ok = hl_ok and hl.vitals.is_ancestor_of(main.hud.bars["health"]) and hl.vitals.is_ancestor_of(main.hud.bars["mana"]) and hl.vitals.is_ancestor_of(main.hud.bars["stamina"]) and hl.slots.size() == 11
 	main.hud.close_panel()
 	hl.portrait.emit_signal("pressed")
-	var hl_inv: bool = main.hud.panel.visible and main.hud._panel_mode == "craft"
+	var hl_inv: bool = main.hud.menu.visible and main.hud.menu.tab == "inventory"
 	main.hud.close_panel()
 	check(hl_ok and hl_inv and (hl.slots["q"]["button"] as Button).tooltip_text.begins_with("[Q]"), "HUD layout: minimap + quest cards in a top corner, vitals + hotbar bottom middle, keys on slots, clickable portrait bottom-right opens the inventory")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -2828,6 +2835,14 @@ func run(m: Node) -> void:
 	await _m23(p)
 	await _m24_bandits(p)
 	await _m24_travel(p)
+	await _finish()
+
+
+## The last part (also run alone with --gear), then the verdict.
+func _finish() -> void:
+	var gt := preload("res://tests/gear_magic_test.gd").new()
+	add_child(gt)
+	await gt.run(self)
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
 		print("FAILED: ", f)
