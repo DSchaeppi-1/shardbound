@@ -1322,23 +1322,25 @@
 			"id": "ilsa_venn",
 			"name": "Dr. Ilsa Venn",
 			"job": "Director, guild leader",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9b8a0",
 				"hair": "#2c2c3a",
 				"tunic": "#e08a78",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "short",
+				"w": 0.92
 			},
 			"home": "director",
 			"lines": [
 				"She bites because she likes you. That one bites because of a filing error.",
 				"Breed for one thing at a time. The young more often take the better parent's trait, and about one in fourteen brings something new.",
 				"Bertil's my son. He's a very tall... he's a very good man. I'm told that he has an almanac.",
+				"Specimen for a vacancy. My father wrote that. We never asked it if it wanted to be a person. It was asked to be ten thousand of them. If you're going up there... take a blanket. Ottoline will know which.",
 				"Beryl dries the photograph in pocket thirty-one. She's never mentioned it. I've never mentioned it. I've started leaving her a boiled sweet in thirty-two.",
 				"Mother goes to sit with it at night. She thinks I don't know. I had the lock taken off years ago.",
-				"My granddaughter Sprig was under the bed when I apologized to bed six. I saw her shoe. I went on, though. I thought that somebody ought to hear me do it.",
-				"Specimen for a vacancy. My father wrote that. We never asked it if it wanted to be a person. It was asked to be ten thousand of them. If you're going up there... take a blanket. Ottoline will know which."
+				"My granddaughter Sprig was under the bed when I apologized to bed six. I saw her shoe. I went on, though. I thought that somebody ought to hear me do it."
 			],
 			"day": [
 				{
@@ -1416,23 +1418,25 @@
 			"id": "philippa_dace",
 			"name": "Philippa Dace",
 			"job": "Ward nurse",
-			"size": 0.94,
+			"size": 0.846,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#e08a78",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "ponytail",
+				"w": 1.13
 			},
 			"home": "sister",
 			"lines": [
 				"Mind the goose. It's Tuesday. That wasn't for you, that was for him. But it's Tuesday for you as well.",
 				"Patchlings like berries. Everything likes being told what day it is.",
 				"Two girls. One wanted to fix it, one wanted to hold it. I should've had them in the same room more.",
+				"'Room for one more?' That's what it said, clear as a cup. And I'd put down what I was holding and said, 'Yes, Mam', before I'd thought. I never had a mam. It's on my form.",
 				"Maisie Hythe intends to be me. I told her it's mostly laundry. She said, 'I know. It's Tuesday.' I've given her the second-best thermometer.",
 				"Edwin burned the plans when he saw it cry. I said, 'Edwin, love, it's already here.'",
-				"Verity brings me the new ones to read the wall. And Winslow's been in bed one for fifty years with a cough. He's never coughed. He knew my Edwin. I expect he's waiting to be asked.",
-				"'Room for one more?' That's what it said, clear as a cup. And I'd put down what I was holding and said, 'Yes, Mam', before I'd thought. I never had a mam. It's on my form."
+				"Verity brings me the new ones to read the wall. And Winslow's been in bed one for fifty years with a cough. He's never coughed. He knew my Edwin. I expect he's waiting to be asked."
 			],
 			"day": [
 				{
@@ -1502,17 +1506,19 @@
 				"skin": "#f2c4a4",
 				"hair": "#6b4a2a",
 				"tunic": "#e8e4d8",
-				"pants": "#4b5230"
+				"pants": "#4b5230",
+				"cut": "short",
+				"w": 1.22
 			},
 			"home": "boil",
 			"lines": [
 				"Don't sit there. Or there. There's fine. No, wait.",
 				"Kibble's worth the mill. Cooked meat, five berries, five fiber. It'll do for nearly anything that eats, so make it before a big taming, not after.",
 				"Marta sends my jumpers back scorched. Alder sends his back folded. You can tell a lot from a jumper.",
+				"Put your hand here. Feel it? It's not a heartbeat. I thought so too. It's more like someone kneading.",
 				"Florian tells the egg about people. It hums for him. It never hummed for me. I'm not hurt. I went and sat with the hens for a bit.",
 				"The big one in the vault likes them boiled. Four minutes. Philippa takes them up. I put a face on them.",
-				"Young Wilf has a brick. I've listened to it. I'm nearly certain. But you don't say 'nearly' to a lad with a bonnet on his brick.",
-				"Put your hand here. Feel it? It's not a heartbeat. I thought so too. It's more like someone kneading."
+				"Young Wilf has a brick. I've listened to it. I'm nearly certain. But you don't say 'nearly' to a lad with a bonnet on his brick."
 			],
 			"day": [
 				{
@@ -1554,23 +1560,25 @@
 			"id": "dorothea_gault",
 			"name": "Dorothea Gault",
 			"job": "Clothier, quilts and knitting",
-			"size": 0.94,
+			"size": 0.978,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#e8e4d8",
-				"pants": "#4b5230"
+				"pants": "#4b5230",
+				"cut": "bun",
+				"w": 1.22
 			},
 			"home": "pocket",
 			"lines": [
 				"Where do you get bitten, dear? Everybody's got a spot. I'll double it.",
 				"Check the sky before you pack, dear. Weather fronts show on the horizon first, and nobody ever regretted an extra layer.",
 				"Clover went round the world on a beast, and I went to the shop. I've no regrets. The shop's very good.",
+				"Forty-nine, fifty, fifty... I always lose it there. The jumpers come out right for three, and I've always wool left for one. A small one. I'd have said about four years old.",
 				"They found Button in my coat-check, in among the small sizes. I sewed him a good big button. And I had just enough wool put by to do a jumper, a very little one, and it fitted.",
 				"Marta's wed to a warlord. Alder's wed to a cheese. Hugo's got an egg.",
-				"Rafferty came to deliver a patient, and he's been here nine years. I made him a coat to match the rhinos. They won't get in line for anybody else.",
-				"Forty-nine, fifty, fifty... I always lose it there. The jumpers come out right for three, and I've always wool left for one. A small one. I'd have said about four years old."
+				"Rafferty came to deliver a patient, and he's been here nine years. I made him a coat to match the rhinos. They won't get in line for anybody else."
 			],
 			"day": [
 				{
@@ -1617,23 +1625,25 @@
 			"id": "tamsin_gault",
 			"name": "Tamsin Gault",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#5fa89c",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "full",
+				"w": 0.96
 			},
 			"home": "nursery",
 			"lines": [
 				"You're in with a rhino. He's very clean. He'll want the window open.",
 				"Press E when a newborn fusses. Each cuddle counts, up to five. It'll grow up better for it, and so will you.",
 				"Dad found me in an egg box. He says he knew straight away I wasn't an egg, but he did give it a few minutes.",
+				"It started on a still night. Back and forth, ever so gentle. I didn't feel afraid. I felt as though I were being told, 'It's all right, love, I've got this one. You go and lie down.'",
 				"Rafferty says thank you to the empty cot. And Tobin came in here with a thing to be stuffed. I gave him a bottle. He was sick with nerves. You never saw a man so careful with a head.",
 				"Aunt Marta's hounds came through. They wouldn't sleep till I'd left the kitchen light on. They kept looking at the oven.",
-				"Dexter's shins are a disgrace. He says that they only kick when they're frightened, and wheels them round by the window first, so that they can see it's just a room.",
-				"It started on a still night. Back and forth, ever so gentle. I didn't feel afraid. I felt as though I were being told, 'It's all right, love, I've got this one. You go and lie down.'"
+				"Dexter's shins are a disgrace. He says that they only kick when they're frightened, and wheels them round by the window first, so that they can see it's just a room."
 			],
 			"day": [
 				{
@@ -1670,23 +1680,25 @@
 			"id": "quill_pell",
 			"name": "Quill Pell",
 			"job": "Weaponsmith, grown edges",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#2e7f78",
-				"pants": "#2e3b44"
+				"pants": "#2e3b44",
+				"cut": "full",
+				"w": 1.18
 			},
 			"home": "rack",
 			"lines": [
 				"Don't grip it. Introduce yourself. Hilt first. ...It likes you. That's lucky.",
 				"Clean Split makes one shot into two. Ten standing. Aim between them, not at them. It's surprisingly good advice generally.",
 				"Up the tree, Tansy strings everybody on one rope and Bertil puts it all to a vote. I came home for some peace, and Philippa's got a goose.",
+				"There was one that turned round. He'd raised it at somebody small. I read the wood after, and there's a ring in it that I didn't plant. It's shaped like a hand, held up.",
 				"Poppy grafts the hilts. She talks to them. She goes pink if you ask her what about. And Cedric wants twelve swords, to police his roses.",
 				"I send Nell thorn-pins for her wagons. They grow tighter the harder you pull. She sends me sandwiches with mustard.",
-				"My niece Coral lives in a helmet. I grew her a visor with a daisy on. She's asked if it can say no as well.",
-				"There was one that turned round. He'd raised it at somebody small. I read the wood after, and there's a ring in it that I didn't plant. It's shaped like a hand, held up."
+				"My niece Coral lives in a helmet. I grew her a visor with a daisy on. She's asked if it can say no as well."
 			],
 			"day": [
 				{
@@ -1745,23 +1757,25 @@
 			"id": "edda_venn",
 			"name": "Edda Venn",
 			"job": "Magic shop, vials and borrowed traits",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9b8a0",
 				"hair": "#2c2c3a",
 				"tunic": "#5fa89c",
-				"pants": "#3a4a46"
+				"pants": "#3a4a46",
+				"cut": "bob",
+				"w": 1.1
 			},
 			"home": "label",
 			"lines": [
 				"It'll last until supper. Then you'll be yourself again. I'd read the label twice, if I were you.",
 				"Borrowed Trait takes the best your tame has and lends it to you. Thirty standing. Give it back. Say thank you. It matters more than the glassware.",
 				"Bertil's my younger... no, older. He was away so much, and he was so small in the photographs.",
+				"A quarter-turn each night. I thought that the highlands would have a little more, and we'd not notice the less. Bed six noticed. She's a patchling, about so big. I don't know which way to turn it now.",
 				"Lucian left a notebook on my side of the bed. I know what's in it, I can see the ribbon's at bed six. He made me eggs first. He made me eggs, and he didn't say a word.",
 				"Mother's never wrong in the laboratory. Out here in the corridor, she's hardly ever right.",
-				"Sprig gives bed six half of every nap. She lies down next to her and hands it over. I can bottle a stag's hearing, and I've no idea how she does that.",
-				"A quarter-turn each night. I thought that the highlands would have a little more, and we'd not notice the less. Bed six noticed. She's a patchling, about so big. I don't know which way to turn it now."
+				"Sprig gives bed six half of every nap. She lies down next to her and hands it over. I can bottle a stag's hearing, and I've no idea how she does that."
 			],
 			"day": [
 				{
@@ -1842,22 +1856,24 @@
 			"id": "fitch_gault",
 			"name": "Fitch Gault",
 			"job": "Card shop, specimen portraits",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#6b4a2a",
 				"tunic": "#e08a78",
-				"pants": "#2e3b44"
+				"pants": "#2e3b44",
+				"cut": "curls",
+				"w": 1.13
 			},
 			"home": "pictures",
 			"lines": [
 				"Smile! You don't have to. I got you just before, that's always better.",
 				"Look at a creature's level, then its coat, then its mood. Territorial means 'not in here'. Aggressive means 'not anywhere'. Learn the difference early.",
 				"Dad put an egg on each of the forms. Under 'guardian'. They took it.",
+				"I haven't shown this to anybody. That's him, laughing. All of him. And there. No, it isn't a smudge, I cleaned the lens. She's holding a plate out. He's looking at her.",
 				"Imogen's tested that lens forty times. She wants it to be the lens. And Button showed the Chimera his portrait, and it said, 'Is that all of me?' We're doing a bigger one.",
-				"Marigold swaps me sheep. Linus swaps me moths. We've a round robin going. It's the slowest argument in the world.",
-				"I haven't shown this to anybody. That's him, laughing. All of him. And there. No, it isn't a smudge, I cleaned the lens. She's holding a plate out. He's looking at her."
+				"Marigold swaps me sheep. Linus swaps me moths. We've a round robin going. It's the slowest argument in the world."
 			],
 			"day": [
 				{
@@ -1932,23 +1948,25 @@
 			"id": "rowena_pell",
 			"name": "Rowena Pell",
 			"job": "Armorer, enamel and shell",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#2e7f78",
 				"tunic": "#2e7f78",
-				"pants": "#2e3b44"
+				"pants": "#2e3b44",
+				"cut": "bald",
+				"w": 1.18
 			},
 			"home": "shield",
 			"lines": [
 				"No edges in here, please. Leave them at the door, with your spurs.",
 				"Shell slides a blow off. So does not being under it. Watch for the glint, then roll with Alt, and never be proud about it.",
 				"Edwin was twenty years older. He drew me a rabbit each birthday. They got stranger.",
+				"He didn't write 'weapon'. I should tell somebody. At the bottom, very small, it says 'her favorite is the plain chair, build it a cushion'. He'd met someone, hadn't he? He was drawing it for someone.",
 				"Winslow Amory was there when Edwin burned them. He tips his pipe at me in the corridor. He knows. Forty years, and he's never so much as winked first.",
 				"Philippa has his ring on a string, and Ilsa has his handwriting. I've got the last page. I've never known who to give it to.",
-				"That helmet had a flaw in it. I threw it out, and Coral put it on. I can't find the flaw now.",
-				"He didn't write 'weapon'. I should tell somebody. At the bottom, very small, it says 'her favorite is the plain chair, build it a cushion'. He'd met someone, hadn't he? He was drawing it for someone."
+				"That helmet had a flaw in it. I threw it out, and Coral put it on. I can't find the flaw now."
 			],
 			"day": [
 				{
@@ -2006,23 +2024,26 @@
 			"id": "osbert_pell",
 			"name": "Osbert Pell",
 			"job": "Keeper of the living glass, public works",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#e8e4d8",
-				"pants": "#4b5230"
+				"pants": "#4b5230",
+				"cut": "short",
+				"beard": "goatee",
+				"w": 1.18
 			},
 			"home": "cottage",
 			"lines": [
 				"Water's clean. Drink. I'd stake my hat on it, and that's a lamp.",
 				"Drink at the ley springs, not the canals. A spring gives you your mana back. The canals give you eels.",
 				"Mum makes shields. I make drains. More people have been saved by drains. I'd not say that at dinner.",
+				"It peels them so neatly. All in one piece. It leaves the shell in a little row. I've promised that I'd not tell the Director. You're not the Director. ...There. Did you see? It waved.",
 				"I asked Dabney to say that it's an otter. He's drawn it with a hat on. And Horace thinks I don't know about the newspaper. It does the crossword! In pen!",
 				"Moss Pike sends me iron for the gratings. He enclosed a letter. It said 'Iron.' I've kept it.",
-				"Maren tastes thunder in the pipes at two in the morning. And Lumen waters sixty-two lamps, and I've only got papers for sixty-one. I'm a drains man. I'd like one quiet week.",
-				"It peels them so neatly. All in one piece. It leaves the shell in a little row. I've promised that I'd not tell the Director. You're not the Director. ...There. Did you see? It waved."
+				"Maren tastes thunder in the pipes at two in the morning. And Lumen waters sixty-two lamps, and I've only got papers for sixty-one. I'm a drains man. I'd like one quiet week."
 			],
 			"day": [
 				{
@@ -2087,13 +2108,16 @@
 			"id": "lucian_venn",
 			"name": "Lucian Venn",
 			"job": "Night nurse",
-			"size": 1.0,
+			"size": 1.05,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#7f9a5a",
-				"pants": "#3a4a46"
+				"pants": "#3a4a46",
+				"cut": "bun",
+				"beard": "goatee",
+				"w": 0.96
 			},
 			"home": "label",
 			"lines": [
@@ -2159,7 +2183,8 @@
 				"skin": "#c98a62",
 				"hair": "#2c2c3a",
 				"tunic": "#7f9a5a",
-				"pants": "#3a4a46"
+				"pants": "#3a4a46",
+				"cut": "short"
 			},
 			"home": "label",
 			"lines": [
@@ -2224,13 +2249,15 @@
 			"id": "maren_pell",
 			"name": "Maren Pell",
 			"job": "Water-taster",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#d5ede6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "full",
+				"w": 1.04
 			},
 			"home": "cottage",
 			"lines": [
@@ -2314,7 +2341,8 @@
 				"skin": "#b57a54",
 				"hair": "#3b2416",
 				"tunic": "#e8e4d8",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "short"
 			},
 			"home": "cottage",
 			"lines": [
@@ -2386,7 +2414,8 @@
 				"skin": "#b57a54",
 				"hair": "#4a2218",
 				"tunic": "#e08a78",
-				"pants": "#3a4a46"
+				"pants": "#3a4a46",
+				"cut": "bun"
 			},
 			"home": "cottage",
 			"lines": [
@@ -2451,13 +2480,16 @@
 			"id": "rafferty_gault",
 			"name": "Rafferty Gault",
 			"job": "Ambulance driver",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#6b4430",
 				"hair": "#2c2c3a",
 				"tunic": "#e8e4d8",
-				"pants": "#3a4a46"
+				"pants": "#3a4a46",
+				"cut": "short",
+				"beard": "stubble",
+				"w": 1.04
 			},
 			"home": "nursery",
 			"lines": [
@@ -2522,13 +2554,15 @@
 			"id": "imogen_gault",
 			"name": "Imogen Gault",
 			"job": "Glassblower of windows and lenses",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#b5452a",
 				"tunic": "#5fa89c",
-				"pants": "#2e3b44"
+				"pants": "#2e3b44",
+				"cut": "long",
+				"w": 1.22
 			},
 			"home": "pictures",
 			"lines": [
@@ -2612,7 +2646,8 @@
 				"skin": "#c98a62",
 				"hair": "#2c2c3a",
 				"tunic": "#5fa89c",
-				"pants": "#4b5230"
+				"pants": "#4b5230",
+				"cut": "short"
 			},
 			"home": "pictures",
 			"lines": [
@@ -2680,7 +2715,8 @@
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#e8e4d8",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "curls"
 			},
 			"home": "boil",
 			"lines": [
@@ -2748,7 +2784,10 @@
 				"skin": "#8d5a3b",
 				"hair": "#9a9a9a",
 				"tunic": "#7f9a5a",
-				"pants": "#2e3b44"
+				"pants": "#2e3b44",
+				"cut": "full",
+				"beard": "moustache",
+				"w": 1.04
 			},
 			"home": "mulch",
 			"lines": [
@@ -2818,13 +2857,15 @@
 			"id": "beryl_hythe",
 			"name": "Beryl Hythe",
 			"job": "Laundress",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#9a9a9a",
 				"tunic": "#2e7f78",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bun",
+				"w": 0.92
 			},
 			"home": "mulch",
 			"lines": [
@@ -2890,13 +2931,15 @@
 			"id": "verity_hythe",
 			"name": "Verity Hythe",
 			"job": "Teacher",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#3b2416",
 				"tunic": "#e08a78",
-				"pants": "#2e3b44"
+				"pants": "#2e3b44",
+				"cut": "curls",
+				"w": 0.86
 			},
 			"home": "school",
 			"lines": [
@@ -2959,13 +3002,16 @@
 			"id": "tobin_hythe",
 			"name": "Tobin Hythe",
 			"job": "Live-catch hunter",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#2e7f78",
-				"pants": "#3a4a46"
+				"pants": "#3a4a46",
+				"cut": "ponytail",
+				"beard": "braided",
+				"w": 1.26
 			},
 			"home": "school",
 			"lines": [
@@ -3039,7 +3085,8 @@
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#5fa89c",
-				"pants": "#2e3b44"
+				"pants": "#2e3b44",
+				"cut": "long"
 			},
 			"home": "school",
 			"lines": [
@@ -3107,7 +3154,8 @@
 				"skin": "#a86b46",
 				"hair": "#6b4a2a",
 				"tunic": "#d5ede6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "ponytail"
 			},
 			"home": "school",
 			"lines": [
@@ -3163,13 +3211,16 @@
 			"id": "horace_quay",
 			"name": "Horace Quay",
 			"job": "Retired fisherman",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a86b46",
 				"hair": "#9a9a9a",
 				"tunic": "#e8e4d8",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bald",
+				"beard": "stubble",
+				"w": 0.86
 			},
 			"home": "net",
 			"lines": [
@@ -3284,13 +3335,15 @@
 			"id": "dexter_quay",
 			"name": "Dexter Quay",
 			"job": "Ward porter",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#2e7f78",
-				"pants": "#4b5230"
+				"pants": "#4b5230",
+				"cut": "short",
+				"w": 1.1
 			},
 			"home": "net",
 			"lines": [
@@ -3390,7 +3443,8 @@
 				"skin": "#cfdcb8",
 				"hair": "#8fae7a",
 				"tunic": "#5fa89c",
-				"pants": "#4b5230"
+				"pants": "#4b5230",
+				"cut": "long"
 			},
 			"home": "net",
 			"lines": [
@@ -3475,13 +3529,15 @@
 			"id": "poppy_pell",
 			"name": "Poppy Pell",
 			"job": "Grafter",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#b5452a",
 				"tunic": "#e8e4d8",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bun",
+				"w": 0.92
 			},
 			"home": "rack",
 			"lines": [
@@ -3555,13 +3611,16 @@
 			"id": "winslow",
 			"name": "Winslow Amory",
 			"job": "Longest-staying patient",
-			"size": 0.94,
+			"size": 0.912,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#e08a78",
-				"pants": "#2e3b44"
+				"pants": "#2e3b44",
+				"cut": "topknot",
+				"beard": "moustache",
+				"w": 1.1
 			},
 			"home": "ward",
 			"lines": [

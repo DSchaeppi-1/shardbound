@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_028",
+ "items": [
+  {
+   "id": "saddle_ember_drake",
+   "name": "Ember Drake Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Ember Drake, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1285025874
+  },
+  {
+   "id": "saddle_forkhorn_elk",
+   "name": "Forkhorn Elk Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Forkhorn Elk, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 206528674
+  },
+  {
+   "id": "saddle_grove_strider",
+   "name": "Grove Strider Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Grove Strider, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3371744254
+  },
+  {
+   "id": "saddle_heath_drake",
+   "name": "Heath Drake Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Heath Drake, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2321419983
+  },
+  {
+   "id": "saddle_highland_elk",
+   "name": "Highland Elk Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Highland Elk, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1224950697
+  },
+  {
+   "id": "saddle_hill_wyvern",
+   "name": "Hill Wyvern Saddle",
+   "kind": "saddle",
+   "prompt": "painterly fantasy game prop, hand-painted texture, riding saddle for a Hill Wyvern, leather, straps, buckles and a padded seat, displayed alone with no animal, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3582557573
+  }
+ ]
+}

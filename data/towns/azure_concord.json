@@ -1503,24 +1503,26 @@
 			"id": "oriel_thwaite",
 			"name": "Oriel Thwaite",
 			"job": "Magistrate, guild leader",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#4a2218",
 				"tunic": "#c9ced6",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "bun",
+				"w": 0.84
 			},
 			"home": "magist",
 			"lines": [
 				"State your name, your weight and your purpose. In that order. No, I am not joking, but I am told I look as if I might be.",
 				"A ward stone is only a promise while it holds charge. Feed it your mana before dusk, not after the raid.",
 				"My mother kept accounts in knots. I was nine before I learned other families wrote theirs down.",
+				"I was taught that an empty chair needs no lawyer. Lately I wonder who told the teacher. Would you carry something for me, quietly?",
 				"Jem carries my breakfast. I sentenced that boy to one hot meal, and I have never yet found the clause that ends it.",
 				"You have been to the Tally. Did my cousin Dremm ask after me? We correspond. It is mostly footnotes.",
 				"My daughter Wren believes that I don't know she rewrites the notes. Osric has never in his life thought of me while looking at a roof. I kept that one.",
-				"Agatha puts out ten cushions. In thirty years she's never miscounted anything else.",
-				"I was taught that an empty chair needs no lawyer. Lately I wonder who told the teacher. Would you carry something for me, quietly?"
+				"Agatha puts out ten cushions. In thirty years she's never miscounted anything else."
 			],
 			"day": [
 				{
@@ -1598,23 +1600,25 @@
 			"id": "ansel_thwaite",
 			"name": "Ansel Thwaite",
 			"job": "Court clerk, evidence room",
-			"size": 0.94,
+			"size": 0.846,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#d9d6cc",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "short",
+				"w": 1.1
 			},
 			"home": "rooms",
 			"lines": [
 				"Lost, found or disputed? Those are the three queues. You look like all of them.",
 				"Read the ruins and the camps both. The stones tell you what happened. The pages tell you who minded.",
 				"My wife Maud tied this. I am told it says 'milk'. I have never been certain enough to undo it.",
+				"That rigger at Skyforge, Nan Tolliver. We met once, over a boundary form. She scolded me for not eating. I went home and wept, and I couldn't tell you why.",
 				"Little Merrily held my blue cup by the bowl, not the handle, round the chip. Nobody had shown her. I had to step outside.",
 				"My papers say 'mother: not recorded'. Not 'unknown', you notice. Somebody chose that word.",
-				"The quiet twin, Abel, asked me how a record may be lawfully lost. I told him that nobody ever checks the bottom drawer.",
-				"That rigger at Skyforge, Nan Tolliver. We met once, over a boundary form. She scolded me for not eating. I went home and wept, and I couldn't tell you why."
+				"The quiet twin, Abel, asked me how a record may be lawfully lost. I told him that nobody ever checks the bottom drawer."
 			],
 			"day": [
 				{
@@ -1709,23 +1713,26 @@
 			"id": "corwin_thwaite",
 			"name": "Corwin Thwaite",
 			"job": "Headmaster of the Plumb School",
-			"size": 1.0,
+			"size": 1.06,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#4a2218",
 				"tunic": "#c9ced6",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "quiff",
+				"beard": "chops",
+				"w": 1.22
 			},
 			"home": "head",
 			"lines": [
 				"Ah, a visitor. Quick, pretend to be an inspector, they sit up beautifully.",
 				"G tells a tame to stay, and a staying tame guards its spot. Children understand this at once. Magistrates need it explained.",
 				"I failed my bar examination by one mark. It takes real study to miss by exactly one.",
+				"Come by the kitchen after lamps-out. Bring slates. There are six of them, and one asks every night when her street is coming back.",
 				"Phoebe Hale teaches for me twice a day and is paid for once. I've tried to raise it. She says that I should be careful what I raise.",
 				"Oriel thinks I don't know she pays for the school's coal. Please go on not telling her that I know.",
-				"Basil thinks I don't know what he's really studying. The boy's essay on the Accord had a recipe on the back. It got the better mark.",
-				"Come by the kitchen after lamps-out. Bring slates. There are six of them, and one asks every night when her street is coming back."
+				"Basil thinks I don't know what he's really studying. The boy's essay on the Accord had a recipe on the back. It got the better mark."
 			],
 			"day": [
 				{
@@ -1814,22 +1821,24 @@
 			"id": "tilda_thwaite",
 			"name": "Tilda Thwaite",
 			"job": "Cook and grocer",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#c9ced6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "curls",
+				"w": 1.13
 			},
 			"home": "head",
 			"lines": [
 				"Sit. Everyone here stands as if chairs cost extra. You've come a long way on not much breakfast.",
 				"One raw meat and one piece of wood at a campfire gives you a proper supper. Never eat it raw. My brother does, and look at him.",
 				"My mother talks to the dead. Mine was the only house where you had to ask who the extra places were for.",
+				"There is a ring under my stairs. It ought to lean in. It leans toward the street, and on cold nights I leave the door on the latch.",
 				"My Basil's got the nose. And Merrily stirs left to right and taps twice. Somebody's mother taught her that, and I'd like to shake her hand.",
-				"Odo writes that our eels are being stolen by a Rell. Again. My niece is marrying a Rell. Somebody will be stabbed with a cake fork.",
-				"There is a ring under my stairs. It ought to lean in. It leans toward the street, and on cold nights I leave the door on the latch."
+				"Odo writes that our eels are being stolen by a Rell. Again. My niece is marrying a Rell. Somebody will be stabbed with a cake fork."
 			],
 			"day": [
 				{
@@ -1882,23 +1891,26 @@
 			"id": "osric_hale",
 			"name": "Osric Hale",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#9a9a9a",
 				"tunic": "#5f7690",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "short",
+				"beard": "beard",
+				"w": 1.22
 			},
 			"home": "inn",
 			"lines": [
 				"Rooms are clean, beds are straight, breakfast is at the ninth bell. The bell is slightly wrong. We've all agreed to it.",
 				"Night hunters keep out of the cities. If you must be outside after dark, be near a light and a wall, with a tame at the door.",
 				"My sister Greta builds armor at Skyforge. She once mailed me a door. Just the door. It's the best door I've got.",
+				"A guest signed a name that wasn't hers, and Oriel saw. One of us chose the law and one chose the guest. We each think we were the kind one.",
 				"Jem came with nothing but an appetite. If he tells you I'm not tired, he's a liar and a good lad.",
 				"You've met the magistrate. She lives four hundred steps up. I've counted, with a tray.",
-				"My aunt Nettie does the sheets. She's never asked about the canal-smelling one. That's not politeness, that's love.",
-				"A guest signed a name that wasn't hers, and Oriel saw. One of us chose the law and one chose the guest. We each think we were the kind one."
+				"My aunt Nettie does the sheets. She's never asked about the canal-smelling one. That's not politeness, that's love."
 			],
 			"day": [
 				{
@@ -1945,23 +1957,25 @@
 			"id": "constance_hale",
 			"name": "Constance Hale",
 			"job": "Clothier",
-			"size": 0.94,
+			"size": 0.846,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#5f7690",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "crop",
+				"w": 1.26
 			},
 			"home": "seam",
 			"lines": [
 				"Arms out. You've been dressed by someone in a hurry. I expect it was you.",
 				"Once a guild trusts you, its envoy will let you wear its colours. Do. People talk to a coat before they talk to you.",
 				"I taught Greta to sew. She went and did it in steel. I'm told it is the same stitch. It is not.",
+				"This one has been on the form for fifty years. Nobody ordered it. I let the waist out last spring, because it seemed likely.",
 				"Dot threads my needles. She believes it's a secret. I believe that she's eight, and I'll have one person in this family who can keep one.",
 				"The Stroud boys learned at a table like mine. One pattern book, two sons. I'd have cut it in half and made them both ashamed.",
-				"Everard rang that bell late for forty years. My brother. I set my own clock by him, so I've been wrong all my life, and never once missed supper.",
-				"This one has been on the form for fifty years. Nobody ordered it. I let the waist out last spring, because it seemed likely."
+				"Everard rang that bell late for forty years. My brother. I set my own clock by him, so I've been wrong all my life, and never once missed supper."
 			],
 			"day": [
 				{
@@ -2025,23 +2039,25 @@
 			"id": "ivo_hale",
 			"name": "Ivo Hale",
 			"job": "Weaponsmith",
-			"size": 1.0,
+			"size": 0.9,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#b9c2cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "short",
+				"w": 0.9
 			},
 			"home": "forge",
 			"lines": [
 				"Everything on the wall has been tested. Twice nine times. Please don't swing it to see.",
 				"A spear takes three wood, four thorns and ten fiber. It keeps things farther away than a club does, which is the whole of my philosophy.",
 				"I used to run notes between my parents, up and down four hundred steps. That is why I'm fit, and why I'm like this.",
+				"They read the maker's mark aloud in court. Mine. I'd like you to find him, the man who bought it. I don't want him punished. I want to know if he was frightened.",
 				"Linnet makes things that break, and sleeps like a stone. And Benno keeps his hands in his pockets, and that's my doing. I'd like him to break something.",
 				"My cousin Rook at Skyforge says a weapon should have personality. I say it should have a guard.",
-				"My father-in-law was on the gate that night. Josiah. He looks at me sometimes as if he's got a parcel for me. I haven't been brave enough to sign for it.",
-				"They read the maker's mark aloud in court. Mine. I'd like you to find him, the man who bought it. I don't want him punished. I want to know if he was frightened."
+				"My father-in-law was on the gate that night. Josiah. He looks at me sometimes as if he's got a parcel for me. I haven't been brave enough to sign for it."
 			],
 			"day": [
 				{
@@ -2116,23 +2132,25 @@
 			"id": "selwyn_thwaite",
 			"name": "Selwyn Thwaite",
 			"job": "Magic shop, instruments and spells",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#6b4a2a",
 				"tunic": "#c9ced6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bun",
+				"w": 1.26
 			},
 			"home": "clock",
 			"lines": [
 				"Mind the drip. That drip is Tuesday.",
 				"At ten standing with us the Concord teaches Plumbfall, and at thirty Stay of Harm. Press R to cast and K to change between them.",
 				"Grandmother Lisk taught me to smell rain. Grandfather Ansel taught me to write down that I had. Between them I'm nearly a scientist.",
+				"Eleven minutes are missing. Everyone's clocks jumped the same night, and nobody noticed because everyone's clocks jumped. I think someone is still in there.",
 				"Lavinia counts herons for me. Nine and a gap, eleven months running. That isn't an error. An error would wander about.",
 				"Dad expelled me himself. He cried. I was right about the sundial, though, and he's never had it recut.",
-				"Percy Hale wants me to teach him how to get expelled. I told him to be right in public.",
-				"Eleven minutes are missing. Everyone's clocks jumped the same night, and nobody noticed because everyone's clocks jumped. I think someone is still in there."
+				"Percy Hale wants me to teach him how to get expelled. I told him to be right in public."
 			],
 			"day": [
 				{
@@ -2185,23 +2203,25 @@
 			"id": "lettice_quarrie",
 			"name": "Lettice Quarrie",
 			"job": "Card shop and registry",
-			"size": 1.0,
+			"size": 0.9,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#8fa0b4",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "long",
+				"w": 1.22
 			},
 			"home": "index",
 			"lines": [
 				"Name? Don't tell me. Yes, I have you. No, you may not see.",
 				"Your journal keeps a page for every species you've met: what it eats, where it lives, how it behaves. Read it before you swing anything.",
 				"My sister Honor keeps bees at the Tally. We share everything except opinions on her husband.",
+				"Ten printers. Ten sets. The tenth card blank each time, and every one of them billed me for the ink.",
 				"Ida's drawer has a scarf, a sandwich and a drawing of a street. It's the emptiest I own, and I open it the most.",
 				"You've met my Pip? Was he eating? Was he taller? Don't answer in front of Barnaby, he'll pretend not to listen.",
-				"The laundry twins. Fen's looked at forty-one judges. Abel's looked at one. I do hope that nobody asks me directly, because I'd have to say.",
-				"Ten printers. Ten sets. The tenth card blank each time, and every one of them billed me for the ink."
+				"The laundry twins. Fen's looked at forty-one judges. Abel's looked at one. I do hope that nobody asks me directly, because I'd have to say."
 			],
 			"day": [
 				{
@@ -2287,23 +2307,26 @@
 			"id": "barnaby_stroud",
 			"name": "Barnaby Stroud",
 			"job": "Armorer of court plate",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#5f7690",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "curls",
+				"beard": "beard",
+				"w": 1.22
 			},
 			"home": "index",
 			"lines": [
 				"Chest, thirty-eight. Shoulders, uneven. Conscience, I don't measure.",
 				"Roll with Alt when a heavy blow winds up. For a moment nothing can touch you. No plate I sell is as good as not being there.",
 				"I came from the Tally with one shirt and one book. The shirt wore out.",
+				"She wrote a name on page one, our mother. It isn't mine. I've had nineteen years to read past it, and I haven't yet.",
 				"I'd not cut a coat that small since Pip's. Ida stood so still for it. I left four inches in the hem.",
 				"My brother makes a very fine breastplate. You may tell him I said it was adequate. He'll know.",
-				"Rufus Hale has a row of pinholes in his shirt from someone else's debt. I offered to mend it. He said no, he's keeping them, for the receipt.",
-				"She wrote a name on page one, our mother. It isn't mine. I've had nineteen years to read past it, and I haven't yet."
+				"Rufus Hale has a row of pinholes in his shirt from someone else's debt. I offered to mend it. He said no, he's keeping them, for the receipt."
 			],
 			"day": [
 				{
@@ -2373,23 +2396,25 @@
 			"id": "juno_stroud",
 			"name": "Juno Stroud",
 			"job": "Ornithopter ferry pilot",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#2c2c3a",
 				"tunic": "#8fa0b4",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "crop",
+				"w": 1.26
 			},
 			"home": "rooms",
 			"lines": [
 				"Two minutes to the bell. Sit in the middle, please. No, the other middle.",
 				"Storm fronts show on the horizon as rain curtains before they arrive. Land first and admire them second.",
 				"My first wings were made of recipe cards. I got as far as 'fold in the eggs'.",
+				"Ballast, forty pounds, that's what I write. She was seven. She'd come from a street that isn't on my chart, and I have very good charts.",
 				"Gideon keeps us in the air. He's guessed about my ballast. The sandwiches have started having the crusts cut off.",
 				"If you see Pip, this is his glove. Tell him I'm keeping it until he comes to get it.",
-				"Crispin's going to ask me to supper. The whole landing knows. I've delayed the noon ferry nine times to give him a run at it.",
-				"Ballast, forty pounds, that's what I write. She was seven. She'd come from a street that isn't on my chart, and I have very good charts."
+				"Crispin's going to ask me to supper. The whole landing knows. I've delayed the noon ferry nine times to give him a run at it."
 			],
 			"day": [
 				{
@@ -2445,13 +2470,16 @@
 			"id": "everard_hale",
 			"name": "Everard Hale",
 			"job": "Retired bell-ringer",
-			"size": 0.94,
+			"size": 0.893,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#c9ced6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "short",
+				"beard": "stubble",
+				"w": 1.18
 			},
 			"home": "bellcot",
 			"lines": [
@@ -2566,13 +2594,15 @@
 			"id": "nettie_hale",
 			"name": "Nettie Hale",
 			"job": "Head laundress",
-			"size": 0.94,
+			"size": 0.921,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#cbbfa6",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "curls",
+				"w": 0.86
 			},
 			"home": "bellcot",
 			"lines": [
@@ -2640,13 +2670,16 @@
 			"id": "gideon_hale",
 			"name": "Gideon Hale",
 			"job": "Ferry mechanic",
-			"size": 1.0,
+			"size": 1.06,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#d9d6cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "curls",
+				"beard": "goatee",
+				"w": 0.92
 			},
 			"home": "hinge",
 			"lines": [
@@ -2713,13 +2746,15 @@
 			"id": "phoebe_hale",
 			"name": "Phoebe Hale",
 			"job": "Teacher of measures",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#5f7690",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bob",
+				"w": 1.04
 			},
 			"home": "hinge",
 			"lines": [
@@ -2787,7 +2822,8 @@
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#cbbfa6",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "short"
 			},
 			"home": "hinge",
 			"lines": [
@@ -2852,7 +2888,8 @@
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#c9ced6",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bun"
 			},
 			"home": "hinge",
 			"lines": [
@@ -2935,7 +2972,8 @@
 				"skin": "#e3a982",
 				"hair": "#4a2218",
 				"tunic": "#c9ced6",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "braid"
 			},
 			"home": "head",
 			"lines": [
@@ -3027,7 +3065,8 @@
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#b9c2cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "short"
 			},
 			"home": "bellcot",
 			"lines": [
@@ -3111,7 +3150,8 @@
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#8fa0b4",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "quiff"
 			},
 			"home": "bellcot",
 			"lines": [
@@ -3222,7 +3262,8 @@
 				"skin": "#c98a62",
 				"hair": "#3b2416",
 				"tunic": "#c9ced6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "curls"
 			},
 			"home": "inn",
 			"lines": [
@@ -3315,7 +3356,8 @@
 				"skin": "#d9b8a0",
 				"hair": "#6b4a2a",
 				"tunic": "#8fa0b4",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "curls"
 			},
 			"home": "index",
 			"lines": [
@@ -3403,7 +3445,8 @@
 				"skin": "#f2c4a4",
 				"hair": "#b5452a",
 				"tunic": "#d9d6cc",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "full"
 			},
 			"home": "hinge",
 			"lines": [
@@ -3481,13 +3524,15 @@
 			"id": "wren_hale",
 			"name": "Wren Hale",
 			"job": "Law student",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#c9ced6",
-				"pants": "#3a3f4a"
+				"pants": "#3a3f4a",
+				"cut": "curls",
+				"w": 1.26
 			},
 			"home": "inn",
 			"lines": [
@@ -3569,13 +3614,15 @@
 			"id": "basil_thwaite",
 			"name": "Basil Thwaite",
 			"job": "Pupil, secret cook",
-			"size": 0.96,
+			"size": 0.998,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9a27c",
 				"hair": "#3b2416",
 				"tunic": "#b9c2cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "short",
+				"w": 1.04
 			},
 			"home": "head",
 			"lines": [
@@ -3643,13 +3690,15 @@
 			"id": "linnet_hale",
 			"name": "Linnet Hale",
 			"job": "Glassblower",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#cbbfa6",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "long",
+				"w": 0.92
 			},
 			"home": "forge",
 			"lines": [
@@ -3739,7 +3788,8 @@
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#c9ced6",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "full"
 			},
 			"home": "forge",
 			"lines": [
@@ -3818,13 +3868,16 @@
 			"id": "josiah_penn",
 			"name": "Josiah Penn",
 			"job": "Gate warden",
-			"size": 1.0,
+			"size": 1.05,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#9a9a9a",
 				"tunic": "#cbbfa6",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "ring",
+				"beard": "moustache",
+				"w": 1.13
 			},
 			"home": "gate",
 			"lines": [
@@ -3912,13 +3965,15 @@
 			"id": "agatha_penn",
 			"name": "Agatha Penn",
 			"job": "Court usher",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#9a9a9a",
 				"tunic": "#b9c2cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "short",
+				"w": 1.18
 			},
 			"home": "gate",
 			"lines": [
@@ -3996,13 +4051,15 @@
 			"id": "crispin_penn",
 			"name": "Crispin Penn",
 			"job": "Ferry conductor",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#3b2416",
 				"tunic": "#5f7690",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "short",
+				"w": 0.86
 			},
 			"home": "landing",
 			"lines": [
@@ -4081,13 +4138,15 @@
 			"id": "lavinia_penn",
 			"name": "Lavinia Penn",
 			"job": "Pupil, heron-watcher",
-			"size": 0.98,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#3b2416",
 				"tunic": "#d9d6cc",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "crop",
+				"w": 0.86
 			},
 			"home": "gate",
 			"lines": [

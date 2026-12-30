@@ -16,6 +16,7 @@ var lighting: Dictionary = {}
 var sun: DirectionalLight3D
 var streamer: Node3D
 var spawner: Node3D
+var bandit_camps: Node3D = null
 var keeper: Node
 var weather: Node3D
 var ambient: Node3D
@@ -38,7 +39,7 @@ var smoke := false
 
 func _ready() -> void:
 	InputSetup.register()
-	smoke = "--smoke" in OS.get_cmdline_user_args()
+	smoke = "--smoke" in OS.get_cmdline_user_args() or "--gear" in OS.get_cmdline_user_args()   # --gear: only tests/gear_magic_test.gd
 	_build_environment()
 	streamer = preload("res://scripts/world/terrain_streamer.gd").new()
 	streamer.name = "Terrain"
@@ -57,6 +58,9 @@ func _ready() -> void:
 	spawner.name = "Creatures"
 	spawner.streamer = streamer
 	add_child(spawner)
+	bandit_camps = preload("res://scripts/world/bandit_camps.gd").new()   # M24
+	bandit_camps.main = self
+	add_child(bandit_camps)
 	keeper = preload("res://scripts/world/base_keeper.gd").new()
 	keeper.name = "BaseKeeper"
 	keeper.spawner = spawner
@@ -76,6 +80,9 @@ func _ready() -> void:
 	add_child(grass)
 	citizens = preload("res://scripts/world/citizens.gd").new()
 	add_child(citizens)
+	side_quests = preload("res://scripts/npc/side_quests.gd").new()
+	side_quests.main = self
+	add_child(side_quests)
 	town_life = preload("res://scripts/world/town_life.gd").new()
 	town_life.main = self
 	add_child(town_life)
@@ -235,6 +242,7 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	keeper.player = player
 	citizens.player = player
 	town_life.player = player
+	side_quests.player = player
 	interiors.player = player
 	citizens.spawner = spawner
 	grass.player = player
@@ -300,7 +308,7 @@ func moon_phase() -> float:
 
 func _process(dt: float) -> void:
 	var tod_prev := time_of_day
-	time_of_day = fposmod(time_of_day + dt / DAY_LENGTH, 1.0)
+	time_of_day = fposmod(time_of_day + dt * Creature.time_rate / DAY_LENGTH, 1.0)
 	if time_of_day < tod_prev:
 		day_count += 1
 	if title_cam:
@@ -638,6 +646,7 @@ var sun_tint := Color.WHITE           # per-district sun colour (lighting.json g
 var world_env: WorldEnvironment = null
 var citizens: Node3D = null
 var interiors: Node3D = null        # the rooms behind town doors, and the signs outside
+var side_quests: Node = null          # what the residents ask of you
 var town_life: Node3D = null        # named residents and their daily routines
 var night_hunt: Node = null
 var far_terrain: MeshInstance3D = null
@@ -657,14 +666,14 @@ func _place_ley_springs() -> void:
 	var LS := preload("res://scripts/magic/ley_spring.gd")
 	for i in GameData.DISTRICT_COUNT:
 		for k in 3:
-			var r: float = [230.0, 520.0, 860.0][k]
-			var p := GameData.district_center(i, r)
-			var ang: float = atan2(p.x, p.z) + float([0.12, -0.15, 0.1][k])
-			var pos := Vector3(sin(ang) * r, 0, cos(ang) * r)
+			var pos := GameData.site_slot(i, "spring", k)    # M24: slots round the moved town
+			var side := GameData.slot(i, 300.0, 90.0) - GameData.slot(i, 300.0, 0.0)
+			side.y = 0.0
+			side = side.normalized()
 			for tries in 12:
 				if GameData.fluid_at(pos.x, pos.z).is_empty() and GameData.arena_at(pos.x, pos.z, 12.0) < 0:
 					break
-				pos += Vector3(sin(ang + 1.6), 0, cos(ang + 1.6)) * 14.0
+				pos += side * 14.0
 			pos.y = GameData.height(pos.x, pos.z)
 			var s: Node3D = LS.new()
 			add_child(s)
@@ -682,14 +691,15 @@ func _place_ruins() -> void:
 	var idx := 0
 	for i in GameData.DISTRICT_COUNT:
 		for k in 2:
-			var r: float = [380.0, 680.0][k]
-			var c := GameData.district_center(i, r)
-			var ang: float = atan2(c.x, c.z) + float([-0.22, 0.2][k])
-			var pos := Vector3(sin(ang) * r, 0, cos(ang) * r)
+			var pos := GameData.site_slot(i, "ruin", k)
+			var ang: float = atan2(pos.x, pos.z)
+			var side := GameData.slot(i, 300.0, -90.0) - GameData.slot(i, 300.0, 0.0)
+			side.y = 0.0
+			side = side.normalized()
 			for tries in 12:
 				if GameData.fluid_at(pos.x, pos.z).is_empty() and GameData.arena_at(pos.x, pos.z, 14.0) < 0:
 					break
-				pos += Vector3(sin(ang - 1.6), 0, cos(ang - 1.6)) * 16.0
+				pos += side * 16.0
 			pos.y = minf(GameData.height(pos.x - 4, pos.z), GameData.height(pos.x + 4, pos.z)) - 0.1
 			var site: Node3D = RS.new()
 			add_child(site)
@@ -717,7 +727,21 @@ func _place_notes() -> void:
 		notes.append(n)
 
 
+var waystones: Array = []
+
+
+## M24: the waystones of the wide world (GameData.waystone_sites).
+func _place_waystones() -> void:
+	for w: Dictionary in GameData.waystone_sites():
+		var n: StaticBody3D = preload("res://scripts/world/waystone.gd").new()
+		add_child(n)
+		n.global_position = w["pos"]
+		n.setup(w)
+		waystones.append(n)
+
+
 func _place_guild_sites() -> void:
+	_place_waystones()
 	_place_ley_springs()
 	_place_ruins()
 	_place_notes()
@@ -739,7 +763,7 @@ func _place_guild_sites() -> void:
 		post.settle()
 		npc.post = post
 		# Boss altar deep in the district.
-		var ap := GameData.district_center(i, 1050.0)
+		var ap := GameData.altar_site(i)
 		var altar := preload("res://scripts/boss/altar.gd").new()
 		add_child(altar)
 		altar.setup(g)

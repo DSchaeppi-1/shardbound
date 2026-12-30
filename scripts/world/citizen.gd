@@ -16,6 +16,7 @@ func setup(robe: Color, max_hp: float, mgr: Node) -> void:
 	body = preload("res://scripts/player/skinned_body.gd").create(preload("res://scripts/player/skinned_body.gd").random_look(get_instance_id()))
 	add_child(body)
 	body.build(robe)
+	body.scale = Vector3.ONE * float(body.look.get("h", 1.0))
 
 
 func take_damage(amount: float, _torpor: float, _attacker: Node) -> void:

@@ -4,8 +4,8 @@ extends Control
 ## the Riftwalker has not explored, district names, markers (guardian altars,
 ## guild envoys, ley springs, your structures, your tames) and the player arrow.
 
-const RES := 256
-const EXTENT := 1450.0             # half-width in metres (world radius + border)
+const RES := 384
+const EXTENT := GameData.WORLD_RADIUS + 50.0   # half-width in metres (world radius + border)
 const MiniMap := preload("res://scripts/ui/minimap.gd")
 
 var map_tex: ImageTexture
@@ -104,7 +104,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.025, 0.035, 0.92))
 	var r := map_rect()
 	var font := get_theme_default_font()
-	draw_string(font, Vector2(r.position.x, r.position.y - 16), "THE SHARD  -  the ten guild districts", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 0.88, 0.55))
+	draw_string(font, Vector2(r.position.x, r.position.y - 16), "THE SHARD  -  the ten guild districts and the wilds between", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 0.88, 0.55))
 	draw_string(font, Vector2(r.end.x - 260, r.position.y - 16), "M / Esc: close", HORIZONTAL_ALIGNMENT_RIGHT, 260, 14, Color(0.7, 0.7, 0.68))
 	if map_tex == null:
 		draw_rect(r, Color(0.08, 0.08, 0.1))
@@ -122,7 +122,7 @@ func _draw() -> void:
 	# District names (the map knows the guilds even where you have not been).
 	for i in GameData.guilds.size():
 		var g: Dictionary = GameData.guilds[i]
-		var c := to_screen(GameData.district_center(i, 700.0))
+		var c := to_screen(GameData.town_centre(i))
 		var t := str(g.get("name", ""))
 		var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 		draw_string_outline(font, c - Vector2(w * 0.5, 0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 5, Color(0, 0, 0, 0.85))
@@ -133,6 +133,19 @@ func _draw() -> void:
 	var main := get_tree().current_scene
 	# Markers, only where explored.
 	if main:
+		# M24: attuned waystones, bandit camps you have seen, the Bandit Keep.
+		for w: Dictionary in GameData.waystone_sites():
+			if GameState.waystones_known.has(w["id"]):
+				_diamond(to_screen(w["pos"]), 5.0, Color(0.45, 0.85, 1.0))
+		var bcm = main.get("bandit_camps")
+		if bcm:
+			var font2 := get_theme_default_font()
+			for st: Dictionary in bcm.sites:
+				if GameState.is_explored(st["pos"]):
+					var sp := to_screen(st["pos"])
+					var col := Color(0.95, 0.3, 0.2) if GameState.bandit_camp_state(st["id"]) == "" else Color(0.6, 0.6, 0.55)
+					draw_string_outline(font2, sp + Vector2(-6, 6), "☠" if st["size"] == "keep" else "⚔", HORIZONTAL_ALIGNMENT_LEFT, -1, 16 if st["size"] == "keep" else 12, 4, Color(0, 0, 0, 0.8))
+					draw_string(font2, sp + Vector2(-6, 6), "☠" if st["size"] == "keep" else "⚔", HORIZONTAL_ALIGNMENT_LEFT, -1, 16 if st["size"] == "keep" else 12, col)
 		for a in main.get("altars") if main.get("altars") != null else []:
 			if is_instance_valid(a) and GameState.is_explored(a.global_position):
 				_diamond(to_screen(a.global_position), 7.0, Color(0.9, 0.25, 0.2))
@@ -141,6 +154,11 @@ func _draw() -> void:
 				var q := to_screen(n.global_position)
 				draw_circle(q, 5.0, Color(0, 0, 0, 0.8))
 				draw_string(font, q + Vector2(-3, 6), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color(1, 0.85, 0.2))
+		if main.get("side_quests"):      # the side quest being followed, explored or not
+			for sp: Vector3 in main.side_quests.points():
+				var sc := to_screen(sp)
+				draw_circle(sc, 8.0, Color(0, 0, 0, 0.8))
+				draw_string(font, sc + Vector2(-4, 6), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 17, main.side_quests.BLUE)
 		for s in main.get("ley_springs") if main.get("ley_springs") != null else []:
 			if is_instance_valid(s) and GameState.is_explored(s.global_position):
 				var ec: Dictionary = GameData.mana_cfg.get("elements", {}).get(str(s.get("element")), {})
@@ -168,7 +186,7 @@ func _draw() -> void:
 	# Legend.
 	var ly := r.end.y + 6.0
 	var lx := r.position.x
-	for item in [["altar", Color(0.9, 0.25, 0.2)], ["envoy !", Color(1, 0.85, 0.2)], ["ley spring", Color(0.5, 0.8, 1.0)], ["your build", Color(0.95, 0.75, 0.35)], ["tame", Color(0.35, 0.95, 0.4)]]:
+	for item in [["altar", Color(0.9, 0.25, 0.2)], ["envoy !", Color(1, 0.85, 0.2)], ["side quest ?", Color(0.55, 0.85, 1.0)], ["ley spring", Color(0.5, 0.8, 1.0)], ["your build", Color(0.95, 0.75, 0.35)], ["tame", Color(0.35, 0.95, 0.4)]]:
 		draw_circle(Vector2(lx + 5, ly + 9), 4.0, item[1])
 		draw_string(font, Vector2(lx + 14, ly + 14), item[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.8, 0.8, 0.78))
 		lx += 110.0

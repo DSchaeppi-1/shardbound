@@ -1736,23 +1736,25 @@
 			"id": "mother_lisk",
 			"name": "Mother Lisk",
 			"job": "Ring-mother, guild leader",
-			"size": 0.94,
+			"size": 0.846,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#4a4a38",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "bob",
+				"w": 1.22
 			},
 			"home": "lisk",
 			"lines": [
 				"Sit. You are standing on someone's grandmother. She doesn't mind.",
 				"Gillbacks come to mushrooms. Kneel down when you offer them. They like you to be shorter.",
 				"I had a sibling who could lift a sorrow out of you like a splinter. I used to hold the lamp.",
+				"Ten thousand names, and I knew the handwriting on the cart. I've said it aloud to nobody but the mud. Will you carry a letter?",
 				"Morwen remembers a knee she used to sit on. She was four. I've never found the way to tell her whose.",
 				"Tilda married a man with chalk in his hair. I like him. He asked what each ring was called, and then he wrote it down.",
-				"Bartle comes and sits with me. He brought that cart. We've been silent together for fifty years. It is the longest conversation of my life.",
-				"Ten thousand names, and I knew the handwriting on the cart. I've said it aloud to nobody but the mud. Will you carry a letter?"
+				"Bartle comes and sits with me. He brought that cart. We've been silent together for fifty years. It is the longest conversation of my life."
 			],
 			"day": [
 				{
@@ -1833,24 +1835,26 @@
 			"id": "ismay_tull",
 			"name": "Ismay Tull",
 			"job": "Ring-gardener",
-			"size": 0.94,
+			"size": 0.968,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#6b4430",
 				"hair": "#e6e2dc",
 				"tunic": "#b9a98c",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "bob",
+				"w": 1.1
 			},
 			"home": "pebble",
 			"lines": [
 				"Mind your feet, dear. That's a cooper. That's a cooper's son.",
 				"Spores come from gillbacks and from quiet corners. Take a few. Leave the rest to finish what they're saying.",
 				"Fenella came by boat. That's what I tell people. It's a nice story, and there was a boat, at the time, nearby.",
+				"I drew the lines on a map. All of them. They don't lean at the roads. They lean at one place, and there's nothing there but a fountain.",
 				"Lorna reads them now. She has the better voice. And Pippa's named her dolls out of the book. I thought I'd mind, and then I heard one of them being put to bed.",
 				"You've read my pages, then. Did you think me foolish? You may say. I've ten thousand people who don't answer, so I'm not easily hurt.",
 				"Another one opened in the spring. Sedge. We didn't tell her about any boats. I'm too old to invent another boat.",
-				"My brother Rushton swore to a boat for me. He gave it a red sail. I've never thanked him. He knows that I know that he knows.",
-				"I drew the lines on a map. All of them. They don't lean at the roads. They lean at one place, and there's nothing there but a fountain."
+				"My brother Rushton swore to a boat for me. He gave it a red sail. I've never thanked him. He knows that I know that he knows."
 			],
 			"day": [
 				{
@@ -1930,23 +1934,25 @@
 			"id": "odo_lisk",
 			"name": "Odo Lisk",
 			"job": "Cook",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#986f56",
 				"hair": "#3b2416",
 				"tunic": "#b9a98c",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "short",
+				"w": 0.92
 			},
 			"home": "lamp",
 			"lines": [
 				"Open your mouth. No? Smell it, then. No? Then what did you come to a swamp for?",
 				"Any creature will eat, but its favorite food counts double, and kibble counts triple. Mushrooms for a gillback, nectar for a moth.",
 				"Tilda put pepper in a magistrate once. In the soup, I mean. I tell it better at night.",
+				"I moved it four feet. Silvio moves it four feet. But last winter it went twelve, and that wasn't me, and he swears that it wasn't him, and I'm insulted to say I believe him.",
 				"My Hazel's gone quiet about the eels. She's never quiet. She's got blisters, too, and she says that it's from 'reading'.",
 				"My girl's marrying Agnes Rell's boy. So now I'm related to the eel thief. I've told her I'll behave. I had my hand behind my back.",
-				"Gwil brings me the best half of every eel. I've never asked about the other half. I assume that he eats it.",
-				"I moved it four feet. Silvio moves it four feet. But last winter it went twelve, and that wasn't me, and he swears that it wasn't him, and I'm insulted to say I believe him."
+				"Gwil brings me the best half of every eel. I've never asked about the other half. I assume that he eats it."
 			],
 			"day": [
 				{
@@ -2011,23 +2017,25 @@
 			"id": "daisy_lisk",
 			"name": "Marguerite 'Daisy' Lisk",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2d8c8",
 				"hair": "#d9b25a",
 				"tunic": "#b9a98c",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bob",
+				"w": 0.96
 			},
 			"home": "lamp",
 			"lines": [
 				"Shoes off, love. The floor's asleep, and we try not to wake it.",
 				"Dodge first, drink after. X eats the best food you carry, and it'll pick a mana draught if it's your mana that's low.",
 				"At home we'd have charged you for that chair. And for asking about the chair.",
+				"'One cup of nothing, sealed on every side.' That's how the recipe begins. My father couldn't cook. I was thirty before it struck me.",
 				"Iris makes my bitters. She coughs, and says that it's the pollen. I've put her nearest the stove, and I tell her it's for the company.",
 				"Dremm's my sister. She's not cold. She's afraid that if she puts anything down, it'll turn out that she owed it to someone.",
-				"I lost count of my children once, on purpose, just for the feeling. Hazel came in with muddy hands and said, 'Three, Mum.' She'd make a fine teller. I'd weep.",
-				"'One cup of nothing, sealed on every side.' That's how the recipe begins. My father couldn't cook. I was thirty before it struck me."
+				"I lost count of my children once, on purpose, just for the feeling. Hazel came in with muddy hands and said, 'Three, Mum.' She'd make a fine teller. I'd weep."
 			],
 			"day": [
 				{
@@ -2080,23 +2088,26 @@
 			"id": "moss_pike",
 			"name": "Moss Pike",
 			"job": "Weaponsmith in bog iron",
-			"size": 1.0,
+			"size": 1.05,
 			"look": {
 				"model": "character-medium",
 				"skin": "#6b4430",
 				"hair": "#8a3a1c",
 				"tunic": "#7a7358",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "topknot",
+				"beard": "chops",
+				"w": 1.0
 			},
 			"home": "forge",
 			"lines": [
 				"...Morning.",
 				"Clubs put a beast to sleep, and a spear puts it in the pot. Know which one you want before you start.",
 				"Dunstan sent bread. He writes on the bag. It's a long bag.",
+				"In the pool. She leans over and the water waits, and then she's there. I haven't told her. I don't know if she knows. How would you begin?",
 				"Reed. His waves first. ...I'm the only one in the house with an ordinary puddle.",
 				"She asked if I'd like to walk. I said yes. That was eight sentences in. It was a good day.",
-				"Cuthbert puts a step on the barges. I made him a rail for it. Neither of us said what for.",
-				"In the pool. She leans over and the water waits, and then she's there. I haven't told her. I don't know if she knows. How would you begin?"
+				"Cuthbert puts a step on the barges. I made him a rail for it. Neither of us said what for."
 			],
 			"day": [
 				{
@@ -2143,23 +2154,25 @@
 			"id": "fenella_tull",
 			"name": "Fenella Tull",
 			"job": "Magic shop, spores and remembrances",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2d8c8",
 				"hair": "#2c2c3a",
 				"tunic": "#54604e",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "curls",
+				"w": 0.92
 			},
 			"home": "forge",
 			"lines": [
 				"Have we met? I always ask. Someday someone will say yes.",
 				"At ten standing we teach Remembrance Bloom. It heals whoever's near. You don't have to know them.",
 				"There was no boat. Mother tells it so beautifully that I've never had the heart to mention it.",
+				"You came through a crack, they say. Did it hurt? I don't remember mine. I only remember a hand, and it was warm, and there was flour on it.",
 				"Sedge knows how it feels to come up. She's the only one I've ever met. She asked me who was next, as if it were a queue at the kitchen.",
 				"Moss thinks I haven't seen him looking at the pool. I look too. It's like being followed by someone shy.",
-				"My son Reed's reflection gets there before he does. I'm late, and he's early. I like to think that there's a place in the middle where we're all on time.",
-				"You came through a crack, they say. Did it hurt? I don't remember mine. I only remember a hand, and it was warm, and there was flour on it."
+				"My son Reed's reflection gets there before he does. I'm late, and he's early. I like to think that there's a place in the middle where we're all on time."
 			],
 			"day": [
 				{
@@ -2237,23 +2250,25 @@
 			"id": "linus_lisk",
 			"name": "Linus Lisk",
 			"job": "Card shop, the names trade",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d5b7a4",
 				"hair": "#d9b25a",
 				"tunic": "#54604e",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "quiff",
+				"w": 0.84
 			},
 			"home": "cards",
 			"lines": [
 				"Careful, those are drying. That's a moth, that's a fern, and that's my aunt's opinion of my father.",
 				"Lore pages pile up in your journal. When two of them disagree, keep both. That's usually the interesting place.",
 				"Aunt Dremm sent me a ledger when I was born. I've got a balance. Nobody will tell me of what.",
+				"This one, the lamp-lighter. I made up the face. Fenella walked in and said, 'Oh, he's got his hat wrong.' And then she went white.",
 				"My cousin Olwen has a school register where the ink's run on twelve names. Only on twelve. It's been in a dry box since before she was born.",
 				"Clem's getting married. I've pressed one of everything that'll be in the bouquet, in case she changes her mind and wants to remember not doing it.",
-				"Fern made me a hat. It itches terribly. I've worn it every day. I don't know why I'm telling you. Is it warm in here?",
-				"This one, the lamp-lighter. I made up the face. Fenella walked in and said, 'Oh, he's got his hat wrong.' And then she went white."
+				"Fern made me a hat. It itches terribly. I've worn it every day. I don't know why I'm telling you. Is it warm in here?"
 			],
 			"day": [
 				{
@@ -2340,17 +2355,19 @@
 				"skin": "#e3a982",
 				"hair": "#9a9a9a",
 				"tunic": "#6b5a70",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "crop",
+				"w": 1.0
 			},
 			"home": "shell",
 			"lines": [
 				"WHAT? Oh, you're close by. Well then. What?",
 				"Narcoberries keep a beast asleep while you feed it. Run out halfway and you'll be explaining yourself to something with teeth.",
 				"Silvio and I shared one coat until I was twelve. He got it Tuesdays. He was always the pretty one on Tuesdays.",
+				"My own name, my own mark, and a price. I'd bought something, or sold it. I've got a sleeve at home that's sewn shut and I can't think why I kept it.",
 				"KIT'S A THIEF. HE'S MINE. And tell Mabli that her weaving's crooked, and she's to come for supper.",
 				"My Bryony stayed over there. She poles a boat, same as I did. I wave. She pretends that she's never seen me before. It's a joke. I think it's a joke.",
-				"Rhys brings me shells and cries on them. Forty little rings he's planted. Soft as butter. I water them. IF YOU TELL HIM, I'LL SINK YOU.",
-				"My own name, my own mark, and a price. I'd bought something, or sold it. I've got a sleeve at home that's sewn shut and I can't think why I kept it."
+				"Rhys brings me shells and cries on them. Forty little rings he's planted. Soft as butter. I water them. IF YOU TELL HIM, I'LL SINK YOU."
 			],
 			"day": [
 				{
@@ -2431,23 +2448,25 @@
 			"id": "clementine_lisk",
 			"name": "Clementine Lisk",
 			"job": "Hatter and clothier",
-			"size": 1.0,
+			"size": 0.93,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#be9b86",
 				"hair": "#d9b25a",
 				"tunic": "#5d5648",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "bob",
+				"w": 1.26
 			},
 			"home": "brim",
 			"lines": [
 				"Oh, you've got a hat face! Most people don't. Don't tell them.",
 				"Fur, feather, hide: keep one of everything you find until you know what it's for. That's not hoarding, it's a wardrobe.",
 				"Dad says I can marry a Rell when the eels come home. So Tobiah brought him one. On a lead.",
+				"I sent one to 'the baker'. I don't know any baker. I'd addressed it before I'd thought. It's come back twice, and somebody's been opening it and folding it up again, ever so neatly.",
 				"Fern's stitched something inside my brother's hat, and he thinks it's a loose thread. I'm surrounded by love, and none of it can read.",
 				"Aunt Tilda's bringing the magistrate. Aunt Dremm's bringing a gift with terms. Grandmother's bringing the Whisper, she says, and nobody laughed.",
-				"Twm's toad isn't invited. I love Twm. But my father's giving a speech.",
-				"I sent one to 'the baker'. I don't know any baker. I'd addressed it before I'd thought. It's come back twice, and somebody's been opening it and folding it up again, ever so neatly."
+				"Twm's toad isn't invited. I love Twm. But my father's giving a speech."
 			],
 			"day": [
 				{
@@ -2539,23 +2558,25 @@
 			"id": "tobiah_rell",
 			"name": "Tobiah Rell",
 			"job": "Burial ferryman",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c1855f",
 				"hair": "#d9b25a",
 				"tunic": "#5d5648",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "crop",
+				"w": 1.04
 			},
 			"home": "brim",
 			"lines": [
 				"Room for one more. Don't mind him, he's on his way to his mother's.",
 				"Deep water slows you, and things live in it. If you have to cross, cross where you can see the bottom.",
 				"I was carried over here in a basket. I've been carrying people back and forth ever since. Mam says that I owe about four thousand trips.",
+				"Sixteen aboard at the fen. Fifteen at the far ring. I count, it's my job. Twice this month I've felt the boat lift, the way it does when somebody steps ashore.",
 				"Dilys gets the empty shrouds back, folded. And Newt saw one of them go. He says she asked for directions. I've been doing this for fourteen years, and nobody's ever asked me for directions.",
 				"Bryony won last week. She had the current. You can tell her that I said it was the current.",
-				"Gethin lies down in every ring before he'll let me bring anybody to it. If it were up to me he'd do the inns as well.",
-				"Sixteen aboard at the fen. Fifteen at the far ring. I count, it's my job. Twice this month I've felt the boat lift, the way it does when somebody steps ashore."
+				"Gethin lies down in every ring before he'll let me bring anybody to it. If it were up to me he'd do the inns as well."
 			],
 			"day": [
 				{
@@ -2625,7 +2646,8 @@
 				"skin": "#d6b8a5",
 				"hair": "#d9b25a",
 				"tunic": "#4a4a38",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "braids"
 			},
 			"home": "lamp",
 			"lines": [
@@ -2717,7 +2739,8 @@
 				"skin": "#e3a982",
 				"hair": "#2c2c3a",
 				"tunic": "#b9a98c",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "long"
 			},
 			"home": "forge",
 			"lines": [
@@ -2799,13 +2822,15 @@
 			"id": "rushton_tull",
 			"name": "Rushton Tull",
 			"job": "Peat-cutter",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#4a4a38",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "bald",
+				"w": 1.0
 			},
 			"home": "turf",
 			"lines": [
@@ -2885,13 +2910,15 @@
 			"id": "dilys_tull",
 			"name": "Dilys Tull",
 			"job": "Shroud-washer and laundress",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#9a9a9a",
 				"tunic": "#4a4a38",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "braid",
+				"w": 1.13
 			},
 			"home": "turf",
 			"lines": [
@@ -2979,13 +3006,16 @@
 			"id": "cuthbert_tull",
 			"name": "Cuthbert Tull",
 			"job": "Bargewright",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d59971",
 				"hair": "#d9b25a",
 				"tunic": "#6b5a70",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "quiff",
+				"beard": "goatee",
+				"w": 1.0
 			},
 			"home": "keel",
 			"lines": [
@@ -3064,13 +3094,15 @@
 			"id": "iris_tull",
 			"name": "Iris Tull",
 			"job": "Herbalist",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#6b4430",
 				"hair": "#2c2c3a",
 				"tunic": "#6b5a70",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "long",
+				"w": 1.18
 			},
 			"home": "keel",
 			"lines": [
@@ -3136,7 +3168,8 @@
 				"skin": "#ab7857",
 				"hair": "#d9b25a",
 				"tunic": "#54604e",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "long"
 			},
 			"home": "keel",
 			"lines": [
@@ -3246,7 +3279,8 @@
 				"skin": "#9a6a4d",
 				"hair": "#d9b25a",
 				"tunic": "#7a7358",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "short"
 			},
 			"home": "keel",
 			"lines": [
@@ -3321,7 +3355,8 @@
 				"skin": "#9d6c4f",
 				"hair": "#d9b25a",
 				"tunic": "#7a7358",
-				"pants": "#4a4640"
+				"pants": "#4a4640",
+				"cut": "crop"
 			},
 			"home": "keel",
 			"lines": [
@@ -3403,13 +3438,15 @@
 			"id": "lorna_tull",
 			"name": "Lorna Tull",
 			"job": "Reader of names",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#da9e77",
 				"hair": "#d9b25a",
 				"tunic": "#b9a98c",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "long",
+				"w": 0.92
 			},
 			"home": "turf",
 			"lines": [
@@ -3514,13 +3551,16 @@
 			"id": "gwil_tull",
 			"name": "Gwil Tull",
 			"job": "Eel-catcher",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#d9b25a",
 				"tunic": "#7a7358",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "short",
+				"beard": "beard",
+				"w": 1.04
 			},
 			"home": "turf",
 			"lines": [
@@ -3608,7 +3648,9 @@
 				"skin": "#e5b28f",
 				"hair": "#9a9a9a",
 				"tunic": "#7a7358",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "crop",
+				"w": 1.26
 			},
 			"home": "wet",
 			"lines": [
@@ -3690,13 +3732,16 @@
 			"id": "gethin_lisk",
 			"name": "Gethin Lisk",
 			"job": "Ring-digger",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#4a2218",
 				"tunic": "#4a4a38",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "ponytail",
+				"beard": "long",
+				"w": 1.0
 			},
 			"home": "wet",
 			"lines": [
@@ -3782,7 +3827,10 @@
 				"skin": "#bd8a69",
 				"hair": "#d9b25a",
 				"tunic": "#5d5648",
-				"pants": "#3f3a34"
+				"pants": "#3f3a34",
+				"cut": "bald",
+				"beard": "beard",
+				"w": 1.04
 			},
 			"home": "stilt",
 			"lines": [
@@ -3884,13 +3932,15 @@
 			"id": "olwen_lisk",
 			"name": "Olwen Lisk",
 			"job": "Teacher",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#b68362",
 				"hair": "#d9b25a",
 				"tunic": "#4a4a38",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "curls",
+				"w": 0.92
 			},
 			"home": "school",
 			"lines": [
@@ -3990,13 +4040,15 @@
 			"id": "mabli_lisk",
 			"name": "Mabli Lisk",
 			"job": "Reed-weaver",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#4a2218",
 				"tunic": "#6b5a70",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "long",
+				"w": 1.18
 			},
 			"home": "stilt",
 			"lines": [
@@ -4092,7 +4144,8 @@
 				"skin": "#d09f7e",
 				"hair": "#4a2218",
 				"tunic": "#4a4a38",
-				"pants": "#2b2d33"
+				"pants": "#2b2d33",
+				"cut": "full"
 			},
 			"home": "stilt",
 			"lines": [
@@ -4163,7 +4216,8 @@
 				"skin": "#f2d8c8",
 				"hair": "#2c2c3a",
 				"tunic": "#6b5a70",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "bun"
 			},
 			"home": "turf",
 			"lines": [
@@ -4271,7 +4325,8 @@
 				"skin": "#ebb895",
 				"hair": "#3b2416",
 				"tunic": "#6b5a70",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "short"
 			},
 			"home": "shell",
 			"lines": [
@@ -4353,13 +4408,16 @@
 			"id": "bartle",
 			"name": "Bartle Moyle",
 			"job": "Eldest of the fen",
-			"size": 0.94,
+			"size": 0.949,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#b9a98c",
-				"pants": "#33342a"
+				"pants": "#33342a",
+				"cut": "crop",
+				"beard": "long",
+				"w": 0.86
 			},
 			"home": "wet",
 			"lines": [

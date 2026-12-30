@@ -2,6 +2,7 @@ extends Node
 ## Global signal bus. Systems emit here instead of holding references to each other.
 
 signal message(text: String)
+signal gear_changed
 signal inventory_changed
 signal stats_changed
 signal level_up(level: int)

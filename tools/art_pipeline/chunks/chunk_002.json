@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_002",
+ "items": [
+  {
+   "id": "elemental_crossbow",
+   "name": "Elemental Crossbow",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, heavy crossbow made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2618219556
+  },
+  {
+   "id": "elemental_dagger",
+   "name": "Elemental Dagger",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, short dagger made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 766538048
+  },
+  {
+   "id": "elemental_hammer",
+   "name": "Elemental Warhammer",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, heavy two-handed warhammer made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 505949092
+  },
+  {
+   "id": "elemental_mace",
+   "name": "Elemental Mace",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, flanged mace made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1438948268
+  },
+  {
+   "id": "elemental_shield",
+   "name": "Elemental Shield",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, round shield, front face visible made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2006867987
+  },
+  {
+   "id": "elemental_spear",
+   "name": "Elemental Spear",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, long hunting spear made of dark iron inlaid with glowing orange ember scales and cracked blue storm crystals, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2507624378
+  }
+ ]
+}

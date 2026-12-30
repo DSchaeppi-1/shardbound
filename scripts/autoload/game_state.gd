@@ -33,7 +33,7 @@ func walker() -> Dictionary:
 
 
 func walker_bonus(key: String, default_value: float = 1.0) -> float:
-	return float(walker().get("bonus", {}).get(key, default_value)) * artifact_bonus(key) * companion_bonus(key)
+	return float(walker().get("bonus", {}).get(key, default_value)) * artifact_bonus(key) * companion_bonus(key) * gear_bonus(key)
 
 
 # ---------------------------------------------------------------- M23 companions
@@ -45,6 +45,8 @@ var _companion_t := 0.0
 var senses: Dictionary = {}         # M23 creature senses: kind -> {"t": seconds left, "range": m}
 var buffs: Dictionary = {}          # M23 timed bonuses (Rain Call): key -> {"t": s, "mult": x}
 var veil_t := 0.0                   # M23 Shadow Veil active (refreshed by the veiling tame)
+var waystones_known: Array = ["plaza"]   # M24: attuned waystone ids (fast travel)
+var bandit_camps: Dictionary = {}   # M24: camp id -> {"state": "cleared" | "looted", "day": game day}
 var veil_detect := 1.0              # fraction of the usual range wild creatures notice the walker at
 
 
@@ -95,6 +97,11 @@ func _process(dt: float) -> void:
 		_companion_t = 0.5
 		refresh_companions()
 	veil_t = maxf(0.0, veil_t - dt)
+	for k: String in enchants.keys():
+		enchants[k]["t"] = float(enchants[k]["t"]) - dt
+		if float(enchants[k]["t"]) <= 0.0:
+			enchants.erase(k)
+			Events.gear_changed.emit()
 	for k in buffs.keys():
 		buffs[k]["t"] = float(buffs[k]["t"]) - dt
 		if float(buffs[k]["t"]) <= 0.0:
@@ -105,6 +112,270 @@ func _process(dt: float) -> void:
 			senses.erase(k)
 
 
+# ---------------------------------------------------------------- gear
+
+const GEAR_SLOTS := ["head", "chest", "neck", "legs", "hands", "feet", "offhand"]
+const QUALITY := ["Common", "Superior", "Rare", "Epic", "Legendary"]
+const QUALITY_COLORS := [Color(0.82, 0.82, 0.8), Color(0.35, 0.85, 0.5), Color(0.35, 0.65, 1.0), Color(0.75, 0.42, 1.0), Color(1.0, 0.72, 0.2)]
+const QUALITY_MULT := [1.0, 1.15, 1.3, 1.5, 1.8]
+const QUALITY_ODDS := [62.0, 24.0, 10.0, 3.2, 0.8]      # %, for a craftsman at the recipe's own level
+var gear: Dictionary = {}          # slot -> item id worn (weapon = `equipped`; relics = `equipped_artifact`)
+var made: Dictionary = {}          # item id -> {"q": quality 0..4, "dur": 0..1}: you keep your best piece of each kind
+var known: Dictionary = {}         # engrams learned: recipe or spell id -> true
+var engram_points := FIRST_POINTS
+var belt: Array = []               # spells on the keys 7 8 9 0, then the rest of the spell wheel (8)
+var mastery: Dictionary = {}       # spell id -> times cast
+var enchants: Dictionary = {}      # "weapon" / "armor" -> {"id", "t": seconds left}
+
+
+func _ready() -> void:
+	_fresh_gear()
+
+
+var quick: Array = ["", "", "", ""]      # food on X , . /
+
+
+func set_quick(i: int, id: String) -> void:
+	for k in 4:
+		if id != "" and str(quick[k]) == id:
+			quick[k] = ""
+	quick[i] = id
+	Events.inventory_changed.emit()
+
+
+func eat_quick(i: int) -> bool:
+	var id := str(quick[i])
+	if id == "" or not eat(id):
+		return false
+	Events.say("%s %s" % ["Drank" if id.ends_with("draught") or id == "nectar" else "Ate", GameData.item_name(id)])
+	return true
+
+
+func is_gear(id: String) -> bool:
+	return str(GameData.items.get(id, {}).get("type", "")) in ["armor", "tool"]
+
+
+func quality(id: String) -> int:
+	return int(made.get(id, {}).get("q", 0))
+
+
+func durability(id: String) -> float:
+	return float(made.get(id, {}).get("dur", 1.0))
+
+
+## What a piece is worth right now: its quality, and half of that once it is broken.
+func worth(id: String) -> float:
+	return QUALITY_MULT[quality(id)] * (1.0 if durability(id) > 0.0 else 0.5)
+
+
+func slot_of(id: String) -> String:
+	var it: Dictionary = GameData.items.get(id, {})
+	return "weapon" if it.get("type", "") == "tool" else str(it.get("slot", ""))
+
+
+func worn(slot: String) -> String:
+	return equipped if slot == "weapon" else str(gear.get(slot, ""))
+
+
+## Wear or wield something you carry; the same again takes it off.
+func equip(id: String) -> bool:
+	var slot := slot_of(id)
+	if slot == "" or count(id) < 1:
+		return false
+	if worn(slot) == id:
+		unequip(slot)
+		return true
+	if slot == "weapon":
+		equipped = id
+	else:
+		gear[slot] = id
+		if slot == "neck":
+			equipped_artifact = ""       # one thing round your neck at a time
+	_gear_moved()
+	return true
+
+
+func unequip(slot: String) -> void:
+	if slot == "weapon":
+		equipped = ""
+	else:
+		gear.erase(slot)
+	_gear_moved()
+
+
+func wear_relic(id: String) -> void:
+	equipped_artifact = "" if equipped_artifact == id else id
+	if equipped_artifact != "":
+		gear.erase("neck")
+	_gear_moved()
+
+
+func _gear_moved() -> void:
+	max_health = (100.0 + level * 10.0) * walker_bonus("health")
+	health = minf(health, max_health)
+	mana = minf(mana, max_mana())
+	Events.gear_changed.emit()
+	Events.inventory_changed.emit()
+
+
+## Bonuses of everything worn and wielded; a finer piece gives more of them.
+func gear_bonus(key: String) -> float:
+	var b := 1.0
+	for id: String in gear.values() + [equipped]:
+		var v := float(GameData.items.get(id, {}).get("bonus", {}).get(key, 1.0)) if id != "" else 1.0
+		if v != 1.0:
+			b *= 1.0 + (v - 1.0) * worth(id)
+	return b
+
+
+func armor() -> float:
+	var a := 0.0
+	for id: String in gear.values():
+		a += float(GameData.items.get(id, {}).get("armor", 0.0)) * worth(id)
+	if enchants.has("armor"):
+		a += float(GameData.spells.get(enchants["armor"]["id"], {}).get("armor", 0.0))
+	return a
+
+
+## The share of a blow that gets through: 100 armor halves it.
+func armor_mult() -> float:
+	return 100.0 / (100.0 + armor())
+
+
+func weapon_damage() -> float:
+	return float(GameData.items.get(equipped, {}).get("damage", 5)) * worth(equipped) * walker_bonus("damage") * (1.0 + level * 0.02)
+
+
+func attack_speed() -> float:
+	return float(GameData.items.get(equipped, {}).get("speed", 1.0)) * companion_bonus("haste") / 0.55
+
+
+func spell_power() -> float:
+	return (1.0 + level * 0.04) * walker_bonus("spell_power")
+
+
+func wear_down(id: String, amount: float) -> void:
+	if id == "" or not is_gear(id):
+		return
+	var m: Dictionary = made.get_or_add(id, {"q": 0, "dur": 1.0})
+	var was := float(m["dur"])
+	m["dur"] = maxf(0.0, was - amount / (1.0 + 0.35 * int(m["q"])))
+	if was > 0.0 and float(m["dur"]) <= 0.0:
+		Events.say("Your %s is worn out - repair it in your inventory (I)" % GameData.item_name(id))
+		Events.gear_changed.emit()
+
+
+## Repairs take a share of what the piece was made of.
+func repair_cost(id: String) -> Dictionary:
+	var out := {}
+	var needs: Dictionary = GameData.recipe_for(id).get("needs", {})
+	for k: String in needs:
+		out[k] = ceili(float(needs[k]) * 0.5 * (1.0 - durability(id)))
+	return out
+
+
+func repair(id: String) -> bool:
+	if durability(id) >= 1.0 or not pay(repair_cost(id)):
+		return false
+	made[id]["dur"] = 1.0
+	Sound.play("harvest_stone", null, 1.5, -6.0)
+	_gear_moved()
+	return true
+
+
+## A new piece of gear: you keep the finer of the two, good as new.
+func gain_gear(id: String, q: int) -> void:
+	var had := count(id) > 0
+	made[id] = {"q": maxi(q, quality(id)) if had else q, "dur": 1.0}
+	if not had:
+		add_item(id, 1, true)
+	else:
+		Events.inventory_changed.emit()
+	Events.say("+1 %s (%s)" % [GameData.item_name(id), QUALITY[q]])
+	Events.gear_changed.emit()
+
+
+## Better odds the further you are past the recipe's level, and the better the hearth burns.
+func roll_quality(over: int) -> int:
+	var luck := 1.0 + clampf(over, 0, 40) * 0.05
+	var r := randf() * 100.0
+	for q in range(4, 0, -1):
+		var p: float = QUALITY_ODDS[q] * luck
+		if r < p:
+			return q
+		r -= p
+	return 0
+
+
+# ---------------------------------------------------------------- engrams
+
+const FIRST_POINTS := 10
+
+
+static func points_for(lv: int) -> int:
+	return 10 + lv / 2
+
+
+func engram(id: String) -> Dictionary:
+	return GameData.spells[id] if GameData.spells.has(id) else GameData.recipe_for(id)
+
+
+func knows(id: String) -> bool:
+	return known.has(id) or int(engram(id).get("points", 0)) == 0
+
+
+## Why you can't learn this yet ("" = you can).
+func engram_block(id: String) -> String:
+	var e := engram(id)
+	if e.is_empty() or knows(id):
+		return "Known"
+	if level < int(e.get("level", 1)):
+		return "Level %d" % int(e["level"])
+	if bosses_beaten() < int(e.get("bosses", 0)):
+		return "Defeat a guardian"
+	for k: String in e.get("after", []):
+		if not knows(k):
+			return "Learn %s first" % engram(k).get("name", GameData.item_name(k))
+	return "" if engram_points >= int(e["points"]) else "%d points" % int(e["points"])
+
+
+func learn(id: String) -> bool:
+	if engram_block(id) != "":
+		return false
+	engram_points -= int(engram(id)["points"])
+	known[id] = true
+	if GameData.spells.has(id) and belt.size() < 8:
+		belt.append(id)
+	Events.say("Learned: %s" % engram(id).get("name", GameData.item_name(id)))
+	Sound.play("chime")
+	Events.gear_changed.emit()
+	Events.inventory_changed.emit()
+	return true
+
+
+## A save from before engrams: what that level could make then stays known, and
+## the points of every level are there for the new things.
+func _old_save_engrams() -> void:
+	known = {}
+	for r: Dictionary in GameData.recipes:
+		if int(r.get("level", 1)) <= level and not str(GameData.items.get(r["out"], {}).get("type", "")) == "armor":
+			known[r["out"]] = true
+	engram_points = FIRST_POINTS
+	for lv in range(2, level + 1):
+		engram_points += points_for(lv)
+
+
+func _fresh_gear() -> void:
+	gear = {}
+	made = {}
+	known = {}
+	engram_points = FIRST_POINTS
+	mastery = {}
+	enchants = {}
+	quick = ["", "", "", ""]
+	belt = GameData.spells.keys().filter(func(k: String) -> bool: return int(GameData.spells[k].get("points", 0)) == 0)
+
+
 # ---------------------------------------------------------------- artifacts
 
 var artifacts: Array = []          # guardian relics owned (boss species ids)
@@ -113,6 +384,9 @@ var notes_read: Array = []         # explorer note ids read (data/explorer_notes
 var lore_read: Array = []          # memory shard indices read (data/lore.json)
 const EXPLORE_CELL := 80.0
 var people_met: Dictionary = {}    # townsfolk: id -> [conversations had, game minute of the last new one]
+var side: Dictionary = {}          # side quests under way: id -> {step, got, n, picks} (scripts/npc/side_quests.gd)
+var side_done: Dictionary = {}     # finished ones: id -> {picks, told}
+var side_track := ""               # the one the compass points at
 var species_seen: Array = []      # M20 bestiary: species ids met
 var hints_shown: Array = []       # M20 first-hour hints already shown
 var districts_seen: Array = []    # guild ids whose first-visit fly-over has played
@@ -156,6 +430,8 @@ func cycle_artifact() -> String:
 		return ""
 	var i := artifacts.find(equipped_artifact)
 	equipped_artifact = artifacts[(i + 1) % artifacts.size()]
+	gear.erase("neck")
+	Events.gear_changed.emit()
 	mana = minf(mana, max_mana())
 	max_health = (100.0 + level * 10.0) * walker_bonus("health")
 	health = minf(health, max_health)
@@ -230,6 +506,10 @@ func remove_item(id: String, n: int = 1) -> bool:
 		inventory.erase(id)
 		if equipped == id:
 			equipped = ""
+		if gear.values().has(id):
+			gear.erase(slot_of(id))
+		if is_gear(id):
+			Events.gear_changed.emit()
 	Events.inventory_changed.emit()
 	return true
 
@@ -256,6 +536,9 @@ func craft(item_id: String) -> bool:
 	if level < int(r.get("level", 1)):
 		Events.say("Requires level %d" % int(r["level"]))
 		return false
+	if not knows(item_id):
+		Events.say("Learn how to make %s first (engrams, O)" % GameData.item_name(item_id))
+		return false
 	if bosses_beaten() < int(r.get("bosses", 0)):
 		Events.say("Defeat a guild guardian to learn how to make " + GameData.item_name(item_id))
 		return false
@@ -276,7 +559,10 @@ func craft(item_id: String) -> bool:
 		var y := companion_bonus("cook_yield" if st == "campfire" else "smelt_yield") * station_blaze(st)
 		var extra := float(n) * (y - 1.0)
 		n += int(extra) + (1 if randf() < extra - int(extra) else 0)
-	add_item(item_id, n)
+	if is_gear(item_id):
+		gain_gear(item_id, roll_quality(level - int(r.get("level", 1))))
+	else:
+		add_item(item_id, n)
 	_progress_quests("craft", item_id, n)
 	Sound.play("ui_click")
 	gain_xp(10)
@@ -342,9 +628,10 @@ func gain_xp(amount: int) -> void:
 		level += 1
 		max_health = (100.0 + level * 10.0) * walker_bonus("health")
 		health = max_health
+		engram_points += points_for(level)
 		Events.level_up.emit(level)
 		Sound.play("level_up")
-		Events.say("Level up! You are now level %d" % level)
+		Events.say("Level up! You are now level %d. +%d engram points (O)" % [level, points_for(level)])
 	Events.stats_changed.emit()
 
 
@@ -481,6 +768,7 @@ func all_notes_read() -> bool:
 
 func notify(kind: String, target: String) -> void:
 	_progress_quests(kind, target, 1)
+	get_tree().call_group("side_quests", "on_deed", kind, target)
 
 
 # ---------------------------------------------------------------- save / load
@@ -513,6 +801,8 @@ func save_game(slot: String = "") -> bool:
 		"riftwalker": riftwalker_id,
 		"inventory": inventory, "equipped": equipped,
 		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "candles": candles, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen, "people_met": people_met,
+		"side": side, "side_done": side_done, "side_track": side_track, "bandit_camps": bandit_camps, "waystones": waystones_known,
+		"gear": gear, "made": made, "known": known, "engram_points": engram_points, "belt": belt, "mastery": mastery, "enchants": enchants, "quick": quick,
 		"time_of_day": float(get_tree().current_scene.get("time_of_day")) if get_tree().current_scene and get_tree().current_scene.get("time_of_day") != null else 0.3,
 		"day_count": int(get_tree().current_scene.get("day_count")) if get_tree().current_scene and get_tree().current_scene.get("day_count") != null else 0, "incursions_cleared": incursions_cleared, "accord_rebound": accord_rebound,
 		"reputation": reputation, "sigils": sigils,
@@ -573,6 +863,8 @@ func delete_save(slot: String) -> void:
 
 ## Fresh-run state (quit to title): the world scene is reloaded afterwards.
 func reset_state() -> void:
+	bandit_camps = {}
+	waystones_known = ["plaza"]
 	senses = {}
 	buffs = {}
 	_companion = {}
@@ -592,6 +884,10 @@ func reset_state() -> void:
 	notes_read = []
 	candles = {}
 	people_met = {}
+	side = {}
+	side_done = {}
+	side_track = ""
+	_fresh_gear()
 	get_tree().call_group("explorer_note", "refresh")
 	explored = {}
 	incursions_cleared = 0
@@ -622,6 +918,20 @@ func load_game(slot: String = "") -> Dictionary:
 		inventory[k] = int(d["inventory"][k])
 	equipped = d.get("equipped", "")
 	level = int(d.get("level", 1))
+	_fresh_gear()
+	if d.has("engram_points"):
+		gear = (d["gear"] as Dictionary).duplicate()
+		for k: String in d["made"]:
+			made[k] = {"q": int(d["made"][k]["q"]), "dur": float(d["made"][k]["dur"])}
+		known = (d["known"] as Dictionary).duplicate()
+		engram_points = int(d["engram_points"])
+		belt = (d["belt"] as Array).filter(func(k: Variant) -> bool: return GameData.spells.has(k))
+		mastery = (d["mastery"] as Dictionary).duplicate()
+		quick = (d.get("quick", quick) as Array).duplicate()
+		enchants = (d["enchants"] as Dictionary).duplicate(true)
+	else:
+		_old_save_engrams()
+	Events.gear_changed.emit.call_deferred()
 	xp = int(d.get("xp", 0))
 	max_health = (100.0 + level * 10.0) * walker_bonus("health")
 	health = float(d.get("health", max_health))
@@ -644,6 +954,11 @@ func load_game(slot: String = "") -> Dictionary:
 	hints_shown = (d.get("hints_shown", []) as Array).duplicate()
 	species_seen = (d.get("species_seen", []) as Array).duplicate()
 	people_met = (d.get("people_met", {}) as Dictionary).duplicate(true)
+	side = (d.get("side", {}) as Dictionary).duplicate(true)
+	side_done = (d.get("side_done", {}) as Dictionary).duplicate(true)
+	side_track = str(d.get("side_track", ""))
+	bandit_camps = (d.get("bandit_camps", {}) as Dictionary).duplicate(true)
+	waystones_known = (d.get("waystones", ["plaza"]) as Array).duplicate()
 	explored = {}
 	for ek in d.get("explored", []):
 		explored[str(ek)] = true
@@ -664,3 +979,28 @@ func load_game(slot: String = "") -> Dictionary:
 
 func _v3(v: Vector3) -> Array:
 	return [snappedf(v.x, 0.01), snappedf(v.y, 0.01), snappedf(v.z, 0.01)]
+
+
+
+## M24: "" (occupied), "cleared" (crew beaten, chest shut) or "looted". A camp
+## is re-taken bandits.json respawn_days game days after it was cleared.
+func bandit_camp_state(id: String) -> String:
+	var e: Dictionary = bandit_camps.get(id, {})
+	if e.is_empty():
+		return ""
+	var main := get_tree().current_scene if is_inside_tree() else null
+	var today := int(main.get("day_count")) if main and main.get("day_count") != null else 0
+	if today - int(e.get("day", 0)) >= int(GameData.bandit_cfg.get("respawn_days", 2)):
+		bandit_camps.erase(id)
+		return ""
+	return str(e.get("state", ""))
+
+
+func set_bandit_camp(id: String, st: String) -> void:
+	var main := get_tree().current_scene if is_inside_tree() else null
+	var today := int(main.get("day_count")) if main and main.get("day_count") != null else 0
+	var e: Dictionary = bandit_camps.get(id, {"day": today})
+	e["state"] = st
+	if st == "cleared":
+		e["day"] = today
+	bandit_camps[id] = e

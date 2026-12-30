@@ -97,14 +97,20 @@ var _gravity := 20.0
 var _air_speed := 0.0               # last vertical speed while airborne (landing squash)
 
 
+## M24 level curve for the wide world: gentle round the plaza, harder further
+## out (1-4 at the plaza edge, up to ~20 at the town ring, ~46 at the edge),
+## a quarter lower near the roads.
 static func roll_level(at: Vector3) -> int:
 	var r := Vector2(at.x, at.z).length() / GameData.WORLD_RADIUS
-	return randi_range(1, int(5 + r * 40.0))
+	var top := 4.0 + 42.0 * pow(r, 1.25)
+	if GameData.road_dist(at.x, at.z) < 60.0:
+		top *= 0.75
+	return randi_range(maxi(1, int(top * 0.3)), maxi(1, int(top)))
 
 
 func setup(id: String, lvl: int, data: Dictionary = {}) -> void:
 	species_id = id
-	def = GameData.species.get(id, GameData.bosses.get(id, {}))
+	def = GameData.species.get(id, GameData.bosses.get(id, GameData.bandits.get(id, {})))
 	level = lvl
 	male = randf() < 0.5
 	if data.is_empty():
@@ -298,9 +304,20 @@ func _update_label() -> void:
 
 # ------------------------------------------------------------------ physics
 
+static var time_rate := 1.0         # Slow Time (spellcraft.gd)
+
+
+func time_mult() -> float:
+	return time_rate if not is_boss() else lerpf(1.0, time_rate, 0.5)
+
+
 func _physics_process(dt: float) -> void:
 	if state == State.DEAD:
 		return
+	if time_rate < 1.0:
+		if _windup_end > 0:
+			_windup_end += int(dt * 1000.0 * (1.0 - time_mult()))
+		dt *= time_mult()
 	if puppet:
 		if rider == null:
 			_puppet_tick(dt)
@@ -406,7 +423,10 @@ func _move(desired: Vector3, dt: float) -> void:
 	if flat.length() > 0.3:
 		var yaw := atan2(flat.x, flat.z)
 		rotation.y = lerp_angle(rotation.y, yaw, dt * 6.0)
+	var tm := time_mult()
+	velocity *= tm
 	move_and_slide()
+	velocity /= tm
 	# Safety net: never fall through unloaded terrain.
 	var gy := GameData.height(global_position.x, global_position.z)
 	if global_position.y < gy - 2.0:
@@ -713,7 +733,7 @@ func _attack_or_chase(spd: float) -> Vector3:
 		_face(target.global_position)
 		if Time.get_ticks_msec() >= _windup_end:
 			_windup_end = 0
-			_attack_cd = 0.9
+			_attack_cd = ATTACK_GAP
 			if not perform_move(_move_id, target):
 				whiffs += 1
 		return Vector3.ZERO
@@ -1522,6 +1542,13 @@ func _apply_save(d: Dictionary) -> void:
 
 # ------------------------------------------------------------------ M23 moves
 
+# M23 balance (S41): gap after each strike, damage-over-time per second as a
+# fraction of the hit, and caps on what one hit may take off the walker.
+const ATTACK_GAP := 1.25
+const DOT_FRAC := {"bleed": 0.1, "poison": 0.1, "burn": 0.1}
+const WALKER_HIT_CAP := 0.55        # a telegraphed move: at most 55 % of max health
+const WALKER_ABILITY_MULT := 0.5    # wild abilities hit the walker for half
+const WALKER_ABILITY_CAP := 0.4
 var _move_id := ""
 var _move_cd: Dictionary = {}        # move id -> seconds until usable again
 var moves_used: Dictionary = {}      # move id -> count (tests)
@@ -1644,6 +1671,11 @@ func _land_move(v: Node3D, m: Dictionary) -> void:
 	if not is_instance_valid(v) or not v.has_method("take_damage"):
 		return
 	var dmg := move_damage(m)
+	if v.is_in_group("player") and not tamed:
+		if m.get("ability", false):
+			dmg = minf(dmg * WALKER_ABILITY_MULT, GameState.max_health * WALKER_ABILITY_CAP)
+		else:
+			dmg = minf(dmg, GameState.max_health * WALKER_HIT_CAP)
 	v.take_damage(dmg, float(m.get("torpor", 0.0)), self)
 	var away := v.global_position - global_position
 	away.y = 0.0
@@ -1663,7 +1695,7 @@ func _land_move(v: Node3D, m: Dictionary) -> void:
 			v.slowed = maxf(float(v.slowed), float(m.get("slow", m.get("stagger", 0.0))))
 	for k in ["bleed", "poison", "burn"]:
 		if m.has(k):
-			add_dot(v, dmg * (0.18 if k == "bleed" else 0.22), float(m[k]), k)
+			add_dot(v, dmg * float(DOT_FRAC[k]), float(m[k]), k)
 	if m.has("bleed") and v is Node3D:
 		FX.sparks(v.global_position + Vector3.UP * 1.0, -away, 0.6)
 
@@ -1685,7 +1717,10 @@ func _tick_combat(dt: float) -> void:
 	root_t = maxf(0.0, root_t - dt)
 	slow_t = maxf(0.0, slow_t - dt)
 	calm_t = maxf(0.0, calm_t - dt)
-	stone_hide_t = maxf(0.0, stone_hide_t - dt)
+	if stone_hide_t > 0.0:
+		stone_hide_t = maxf(0.0, stone_hide_t - dt)
+		if stone_hide_t <= 0.0:
+			body.set_stone(false)
 	if veiled:
 		_tick_veil(dt)
 	if dots.is_empty() or state == State.DEAD:
@@ -1698,7 +1733,9 @@ func _tick_combat(dt: float) -> void:
 		if float(dd["t"]) <= 0.0:
 			dots.remove_at(i)
 	_dot_acc += total
-	if _dot_acc >= 1.0:
+	_dot_t -= dt
+	if _dot_acc >= 1.0 and (_dot_t <= 0.0 or dots.is_empty()):      # twice a second, not a number every frame
+		_dot_t = 0.5
 		var src = dots[0]["src"] if not dots.is_empty() else null
 		var n := floorf(_dot_acc)
 		_dot_acc -= n
@@ -1706,6 +1743,7 @@ func _tick_combat(dt: float) -> void:
 
 
 var _dot_acc := 0.0
+var _dot_t := 0.0
 
 
 ## Ridden: the walker's attack button plays the mount's moves in turn (heavy
@@ -1736,6 +1774,7 @@ func rider_attack(aim: Node3D) -> Dictionary:
 var _ability_cd := 4.0
 var abilities_used := 0              # tests
 var veiled := false
+var _veil_rider: Node3D = null      # the rider's model wearing the veil shimmer
 
 
 func ability() -> Dictionary:
@@ -1803,13 +1842,17 @@ func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
 			_ability_breath(a, fwd, col)
 		"kindle":
 			var lit := _ignite_hearths(global_position, float(a.get("range", 7.0)), Vector3.ZERO, -1.0)
-			FX.play("fire_bolt", global_position + Vector3.UP, 1.0)
+			var kh: Vector3 = body.head.global_position if body.head else global_position + Vector3.UP
+			AFX.breath(kh, (fwd - Vector3.UP * 0.4).normalized(), 3.0, 0.35, "ember", 0.35)
+			Sound.play("breath_fire", kh, 1.4, -6.0)
 			Events.say("%s kindles %d fire%s" % [display_name(), lit, "" if lit == 1 else "s"] if lit > 0 else "%s breathes embers - no fire nearby to light" % display_name())
 		"veil":
 			set_veil(true)
 		"sense":
 			GameState.senses[str(a["sense"])] = {"t": float(a.get("duration", 40)), "range": float(a.get("range", 150))}
-			FX.spell_ring(global_position, col, 6.0, 0.8)
+			var pc: Color = {"heartbeat": Color(1.0, 0.3, 0.3), "ore": Color(1.0, 0.55, 0.2), "forage": Color(0.45, 1.0, 0.4), "treasure": Color(1.0, 0.85, 0.3)}.get(str(a["sense"]), col)
+			AFX.ping(global_position, pc, 40.0)
+			Sound.play("heartbeat" if str(a["sense"]) == "heartbeat" else "ping", global_position)
 			Events.say("%s: %s (%ds)" % [display_name(), a.get("name", ""), int(a.get("duration", 40))])
 		"mend":
 			var gain := float(a.get("restore", 30)) * (1.5 if GameState.walker_element() == str(def.get("element", "")) else 1.0)
@@ -1820,6 +1863,9 @@ func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
 					t.hp = minf(t.max_hp, t.hp + t.max_hp * float(a.get("heal", 0.3)))
 					healed += 1
 			FX.play("light_nova", global_position + Vector3.UP, 1.2)
+			AFX.burst(global_position, "heal", 2.0, Color(0.55, 0.8, 1.0))
+			if p:
+				AFX.burst(p.global_position, "ward", 1.0, Color(0.55, 0.8, 1.0))
 			Events.stats_changed.emit()
 			Events.say("%s mends: +%d mana, %d kin healed" % [display_name(), int(gain), healed])
 		"heal":
@@ -1832,6 +1878,8 @@ func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
 				Events.stats_changed.emit()
 			FX.play("nature_nova", global_position + Vector3.UP, 1.5)
 			FX.spell_ring(global_position, col, r, 0.6)
+			AFX.burst(global_position, "heal", r * 0.5, Color(0.5, 1.0, 0.45))
+			Sound.play("chime", global_position, 0.8)
 		"spores":
 			var r2 := float(a.get("radius", 7.0)) * _fx_scale()
 			for f in foes_near(global_position, r2):
@@ -1839,29 +1887,41 @@ func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
 					f.take_damage(0.0, float(a.get("torpor", 80)) * (1.0 + level * 0.02), self)
 				elif f.get("slowed") != null:
 					f.slowed = maxf(float(f.slowed), 3.0)
-			FX.puff(global_position + Vector3.UP, Color(0.75, 0.85, 0.45), r2 * 0.6)
+			AFX.burst(global_position, "spores", r2, Color(0.78, 0.86, 0.42))
 			FX.spell_ring(global_position, Color(0.75, 0.85, 0.45), r2, 0.7)
+			Sound.play("breath_hiss", global_position, 0.6)
 		"war_cry", "howl":
 			_ability_rally(a, kind == "howl")
 		"quake":
 			_ability_quake(a, col)
 		"stone_hide":
 			stone_hide_t = float(a.get("duration", 12))
-			FX.spell_aura(self, Color(0.7, 0.65, 0.55), stone_hide_t, 1.2 * float(def.get("size", 1.0)))
+			FX.spell_aura(self, Color(0.7, 0.65, 0.55), 1.0, 1.2 * float(def.get("size", 1.0)))
+			body.set_stone(true)
+			FX.debris(global_position + Vector3.UP, "dirt", 1.0, 0.6)
+			Sound.play("harvest_stone", global_position, 0.6)
 			Events.say("%s: Stone Hide (%ds)" % [display_name(), int(stone_hide_t)])
 		"ward":
 			if p and p.get("ward_hp") != null:
 				p.ward_hp = maxf(float(p.ward_hp), float(a.get("absorb", 80)))
-				FX.spell_aura(p, col, 2.0, 1.2)
+				AFX.ward_bubble(p, col.lerp(Color(0.6, 0.85, 1.0), 0.5))
+				AFX.burst(p.global_position, "ward", 1.0, Color(0.6, 0.85, 1.0))
+				Sound.play("shimmer", p.global_position, 0.8)
 			Events.say("%s wards you (%d)" % [display_name(), int(a.get("absorb", 80))])
 		"storm":
 			var foes := foes_near(global_position, float(a.get("radius", 16.0)))
 			foes.sort_custom(func(x, y): return x.global_position.distance_to(global_position) < y.global_position.distance_to(global_position))
 			for k in mini(int(a.get("count", 3)), foes.size()):
 				var f: Node3D = foes[k]
-				FX.spell_beam(f.global_position, col, 22.0, 0.5)
-				_land_move(f, {"dmg": float(a.get("dmg", 2.0)), "stagger": float(a.get("stagger", 1.0))})
-			FX.add_shake(0.25)
+				var wz = get_tree().current_scene.get("weather") if get_tree().current_scene else null
+				if wz and wz.has_method("strike"):
+					wz.strike(f.global_position)
+				else:
+					FX.spell_beam(f.global_position, col, 22.0, 0.5)
+				FX.sparks(f.global_position + Vector3.UP * 0.5, Vector3.UP, 1.2)
+				_land_move(f, {"dmg": float(a.get("dmg", 2.0)), "stagger": float(a.get("stagger", 1.0)), "ability": true})
+			FX.add_shake(0.35)
+			Sound.play("boom", global_position, 1.3)
 		"drain":
 			var v: Node3D = aim if aim and is_instance_valid(aim) and is_foe(aim) else null
 			if v == null:
@@ -1869,16 +1929,20 @@ func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
 				v = fs[0] if not fs.is_empty() else null
 			if v:
 				var dmg := stat("damage") * float(a.get("dmg", 1.8))
+				if v.is_in_group("player"):
+					dmg = minf(dmg * WALKER_ABILITY_MULT, GameState.max_health * WALKER_ABILITY_CAP)
 				v.take_damage(dmg, 0.0, self)
 				hp = minf(max_hp, hp + dmg)
 				if tamed and p:
 					GameState.health = minf(GameState.max_health, GameState.health + dmg * 0.5)
-				FX.projectile("shadow_bolt", v.global_position + Vector3.UP, global_position + Vector3.UP, 30.0)
+				AFX.tether(v, self, Color(0.6, 0.15, 0.55))
+				Sound.play("breath_hiss", global_position, 0.5)
 		"snare":
 			var r3 := float(a.get("radius", 8.0))
 			for f in foes_near(global_position, r3):
 				if f is Creature:
 					f.root_t = maxf(f.root_t, float(a.get("root", 4.0)))
+					AFX.roots(f, float(a.get("root", 4.0)), Color(0.88, 0.88, 0.82) if str(def.get("body", "")) == "insect" else Color(0.3, 0.42, 0.18))
 				elif f.get("slowed") != null:
 					f.slowed = maxf(float(f.slowed), float(a.get("root", 4.0)) * 0.6)
 			FX.spell_ring(global_position, Color(0.85, 0.85, 0.75), r3, 0.8)
@@ -1886,7 +1950,8 @@ func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
 			var who: Node3D = self if rider != null else p
 			if who and who.has_method("leap"):
 				who.leap(fwd if rider == null else global_transform.basis.z, float(a.get("up", 14.0)), float(a.get("forward", 16.0)))
-			FX.puff(global_position, Color(0.8, 0.9, 1.0), 1.0)
+			AFX.burst(global_position, "leap", 2.0, Color(0.8, 0.75, 0.62))
+			Sound.play("land", global_position, 0.7)
 		"lantern":
 			if p and p.has_method("lantern"):
 				p.lantern(float(a.get("duration", 180)), col)
@@ -1897,9 +1962,9 @@ func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
 				if is_instance_valid(t):
 					t.hp = minf(t.max_hp, t.hp + t.max_hp * float(a.get("heal", 0.15)))
 			FX.play("mind_nova", global_position + Vector3.UP * 3.0, 2.0)
-			var w := get_tree().get_first_node_in_group("weather")
-			if w and w.has_method("force_rain"):
-				w.force_rain(float(a.get("duration", 180)))
+			var w = get_tree().current_scene.get("weather") if get_tree().current_scene else null
+			if w and w.has_method("begin_front"):
+				w.begin_front("rain", 6.0)
 			Events.say("%s calls the rain: harvests +50%% for %d s" % [display_name(), int(a.get("duration", 180))])
 		"dig":
 			var got: Array = []
@@ -1926,6 +1991,8 @@ func use_ability(by_walker: bool, aim: Node3D = null) -> bool:
 						c.target = null
 					calmed += 1
 			FX.spell_ring(global_position, Color(1.0, 0.85, 0.95), float(a.get("radius", 14.0)), 1.0)
+			AFX.burst(global_position, "lull", 3.0, Color(1.0, 0.7, 0.9))
+			Sound.play("chime", global_position, 0.7)
 			Events.say("%s's lullaby calms %d creature%s" % [display_name(), calmed, "" if calmed == 1 else "s"])
 	body.strike("roar" if kind in ["war_cry", "howl", "lullaby", "storm", "sense"] else ("breath" if kind in ["breath", "kindle"] else "bite"))
 	return true
@@ -1942,18 +2009,16 @@ func _ability_breath(a: Dictionary, fwd: Vector3, col: Color) -> void:
 		var to: Vector3 = (f as Node3D).global_position - global_position
 		to.y = 0.0
 		if to.length() <= rng and (to.length() < 1.5 or fwd.dot(to.normalized()) >= cos(half)):
-			var m := {"dmg": float(a.get("dmg", 2.0))}
+			var m := {"dmg": float(a.get("dmg", 2.0)), "ability": true}
 			for k in ["burn", "poison", "stagger"]:
 				if a.has(k):
 					m[k] = a[k]
 			_land_move(f, m)
 			hits += 1
-	var fxn: String = {"ember": "fire_bolt", "gloom": "shadow_bolt", "aether": "light_bolt", "verdance": "thorn_burst"}.get(str(a.get("element", "ember")), "fire_bolt")
-	for k in 5:
-		var t := float(k + 1) / 5.0
-		var side := global_transform.basis.x * randf_range(-1.0, 1.0) * tan(half) * rng * t * 0.6
-		FX.play(fxn, from + fwd * rng * t + side - Vector3.UP * t * 0.8, 0.6 + t * 0.9)
-	FX.projectile(fxn, from, from + fwd * rng, 40.0)
+	var el := str(a.get("element", "ember"))
+	var aim_dir := (fwd * rng - Vector3.UP * minf(from.y - global_position.y, rng * 0.3)).normalized()
+	AFX.breath(from + fwd * 0.3, aim_dir, rng, half, el, 0.75 if half > 0.3 else 0.45)
+	Sound.play({"ember": "breath_fire", "aether": "breath_spark"}.get(el, "breath_hiss"), from, randf_range(0.9, 1.1) / clampf(_fx_scale(), 0.8, 1.4))
 	if str(a.get("element", "")) == "ember":
 		var lit := _ignite_hearths(global_position, rng, fwd, cos(maxf(half, 0.5)))
 		if lit > 0:
@@ -1965,6 +2030,7 @@ func _ability_breath(a: Dictionary, fwd: Vector3, col: Color) -> void:
 
 var breaths := 0
 var breath_hits := 0
+const AFX := preload("res://scripts/fx/ability_fx.gd")
 
 
 ## Light (and stoke) every campfire / forge within range; dir = cone (ZERO = all round).
@@ -2001,6 +2067,10 @@ func _ability_rally(a: Dictionary, howl: bool) -> void:
 				f.stagger = maxf(f.stagger, 0.8)
 		FX.add_shake(0.35)
 	FX.spell_ring(global_position, Color(1.0, 0.6, 0.3), float(a.get("radius", 12.0)), 0.6)
+	if howl:
+		AFX.ping(global_position, Color(1.0, 0.7, 0.35), 30.0, 1.0)
+	else:
+		AFX.burst(global_position, "war", float(a.get("radius", 12.0)) * 0.6, Color(0.7, 0.55, 0.4))
 	Sound.call_for(self, "aggro")
 	Events.say("%s: %s - the pack hits harder (%ds)" % [display_name(), a.get("name", ""), int(a.get("duration", 15))])
 
@@ -2008,11 +2078,13 @@ func _ability_rally(a: Dictionary, howl: bool) -> void:
 func _ability_quake(a: Dictionary, col: Color) -> void:
 	var r := float(a.get("radius", 7.0)) * _fx_scale()
 	for f in foes_near(global_position, r):
-		_land_move(f, {"dmg": float(a.get("dmg", 1.2)), "stagger": float(a.get("stagger", 1.5)), "knock": 4.0})
+		_land_move(f, {"dmg": float(a.get("dmg", 1.2)), "stagger": float(a.get("stagger", 1.5)), "knock": 4.0, "ability": true})
 	var got := _harvest_around(r, a.get("shatter", []), 3.0)
 	FX.spell_ring(global_position, Color(0.85, 0.7, 0.5), r, 0.5)
 	FX.debris(global_position, "dirt", clampf(r * 0.4, 0.8, 3.0), r * 0.7)
+	AFX.burst(global_position, "war", r * 0.7, Color(0.62, 0.52, 0.4))
 	FX.add_shake(0.5)
+	Sound.play("boom", global_position, 0.8)
 	if not got.is_empty():
 		Events.say("%s: %s  %s" % [display_name(), a.get("name", ""), _loot_text(got)])
 
@@ -2046,7 +2118,14 @@ func _loot_text(got: Dictionary) -> String:
 ## is noticed only at a fraction of the usual range; drains mana each second.
 func set_veil(on: bool) -> void:
 	veiled = on
+	if not on:
+		GameState.veil_t = 0.0       # off means off, this instant
 	body.set_veil(on)
+	AFX.veil(body, on)
+	if not on and _veil_rider and is_instance_valid(_veil_rider):
+		AFX.veil(_veil_rider, false)
+		_veil_rider = null
+	Sound.play("shimmer", global_position, 1.0 if on else 0.7, -4.0)
 	Events.say("%s: %s %s" % [display_name(), ability_name(), "on - wild creatures will barely notice you" if on else "off"])
 
 
@@ -2056,6 +2135,13 @@ func _tick_veil(dt: float) -> void:
 		set_veil(false)
 		return
 	var p := _player()
+	var want: Node3D = rider.get("model") if rider and rider.get("model") else null
+	if want != _veil_rider:
+		if _veil_rider and is_instance_valid(_veil_rider):
+			AFX.veil(_veil_rider, false)
+		if want:
+			AFX.veil(want, true)
+		_veil_rider = want
 	if p and (rider == p or (state == State.FOLLOW and global_position.distance_to(p.global_position) < 12.0)):
 		GameState.veil_t = 0.25
 		GameState.veil_detect = float(a.get("detect", 0.3))

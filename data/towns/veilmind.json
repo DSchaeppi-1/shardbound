@@ -1520,23 +1520,25 @@
 			"id": "the_whisper",
 			"name": "The Whisper",
 			"job": "Keeper of what was taken, guild leader",
-			"size": 0.94,
+			"size": 0.902,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#2b2d4a",
-				"pants": "#2e3550"
+				"pants": "#2e3550",
+				"cut": "long",
+				"w": 0.92
 			},
 			"home": "handle",
 			"lines": [
 				"We've met. You were very polite about it.",
 				"Small Forgetting makes an enemy lose you. It lasts only a few breaths. All forgetting does, if you wait at the edge of it.",
 				"I had a sister who sat with people in their pain. I thought it was cruel. She thought I was. We were young, and only one of us was wrong.",
+				"You keep coming back. Good. There's a question that you haven't asked me, and I am not allowed to hint. I have left the door open. It has no handle, you see. It never could be shut.",
 				"Cosima dusts round my clues. Yesterday one had been moved nearer to the door. I taught her nothing, and she's learned it. I find that I'm frightened of being caught by somebody who makes my soup.",
 				"Fifty letters. I've read them all. She has never once asked. That's how I know that she knows.",
-				"That little boy, Taddeo, shouts every secret in the city and nobody listens. I've envied few people so much.",
-				"You keep coming back. Good. There's a question that you haven't asked me, and I am not allowed to hint. I have left the door open. It has no handle, you see. It never could be shut."
+				"That little boy, Taddeo, shouts every secret in the city and nobody listens. I've envied few people so much."
 			],
 			"day": [
 				{
@@ -1583,23 +1585,25 @@
 			"id": "mask_seller",
 			"name": "The Mask-Seller",
 			"job": "Mask-seller",
-			"size": 0.94,
+			"size": 0.949,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#7c86a8",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "braid",
+				"w": 0.96
 			},
 			"home": "maskh",
 			"lines": [
 				"Try it on! Everyone's braver from the nose down.",
 				"What you hear in the ruins won't match what you hear in the guild halls. That's not a mistake in the ruins, sweetheart.",
 				"My son says I do marvelous voices. A whole debate, both sides. I can't think where I'd have learned it.",
+				"An old man, at midsummer. He never buys. He counts my masks, twice, and he goes. And I'm cross all afternoon. I am so cross with him, and I don't know him. Why would I be cross?",
 				"Nerissa minds my stall. She does a funny old counting man, and I laugh until it hurts. It does actually hurt. Just here.",
 				"There's a woman who comes each spring, with copper in her hair. I always want to do up her collar. Isn't that odd? I've known her five minutes.",
-				"My sister Ottavia's been cross with me for forty years, and she won't say what I did. I must have done it beautifully.",
-				"An old man, at midsummer. He never buys. He counts my masks, twice, and he goes. And I'm cross all afternoon. I am so cross with him, and I don't know him. Why would I be cross?"
+				"My sister Ottavia's been cross with me for forty years, and she won't say what I did. I must have done it beautifully."
 			],
 			"day": [
 				{
@@ -1660,23 +1664,26 @@
 			"id": "silvio_rell",
 			"name": "Silvio Rell",
 			"job": "Cook",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#4a4a5e",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "crop",
+				"beard": "beard",
+				"w": 0.96
 			},
 			"home": "jars",
 			"lines": [
 				"You're hungry, you're lost, and somebody's told you not to trust me. Two out of three. Sit.",
 				"Echo eels don't come to noise. Raw meat, slack water, and look somewhere else. They'll wear your face if you stare.",
 				"Agnes had the coat Mondays, Wednesdays and Fridays. She has never told anybody that. She tells them I got Tuesdays.",
+				"He drowned. Her man, Tobiah's father. She asked us to take it, and we took it, and she's shouted ever since, and she doesn't know what at. Don't you tell her. Or do. I've been trying to decide for twenty-eight years.",
 				"Lucia worked it out. Bread. I've a palate that could find a grain of salt in a harbor, and my own daughter had to tell me that I'd never in my life served bread.",
 				"That Lisk fellow is a thief, a lout and a genius with a mushroom. If you repeat the last part, I'll deny it.",
-				"Aurelio throws back the good ones because they've got somebody's face on. I said, 'Whose?' and he said, 'Yours, once.' I've stopped asking for the big ones.",
-				"He drowned. Her man, Tobiah's father. She asked us to take it, and we took it, and she's shouted ever since, and she doesn't know what at. Don't you tell her. Or do. I've been trying to decide for twenty-eight years."
+				"Aurelio throws back the good ones because they've got somebody's face on. I said, 'Whose?' and he said, 'Yours, once.' I've stopped asking for the big ones."
 			],
 			"day": [
 				{
@@ -1732,23 +1739,25 @@
 			"id": "imelda_rell",
 			"name": "Imelda Rell",
 			"job": "Magic shop, moth-dust and memories",
-			"size": 1.0,
+			"size": 0.9,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#6b4a2a",
 				"tunic": "#5a6288",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "ponytail",
+				"w": 0.86
 			},
 			"home": "jars",
 			"lines": [
 				"Collecting or leaving? If you don't know, you're collecting.",
 				"Lantern moths want nectar, and it counts double with them. Sit under them a while when they've eaten. What falls off them isn't dust.",
 				"Three Vanes. Lucan took things, Odette took people in, and I took notes.",
+				"I put one back last week, and she came round and slapped me, and then hugged me, and then slapped me. That's about average. Would you do the next one? They know my knock.",
 				"I opened a jar, and it was a child. Sylvie. Eleven thousand jars, and I'd been stacking them. I walk past the shelves at night now, and I say, 'Not long.'",
 				"This jar's got Bram Oakes on it. The Tally man. It's only a small one. It smells like a pen.",
-				"Bianca waves at a lady in the canal. I told her for years that there's nobody there. I was very sure of it. I'm in the trade, I know what sure is worth.",
-				"I put one back last week, and she came round and slapped me, and then hugged me, and then slapped me. That's about average. Would you do the next one? They know my knock."
+				"Bianca waves at a lady in the canal. I told her for years that there's nobody there. I was very sure of it. I'm in the trade, I know what sure is worth."
 			],
 			"day": [
 				{
@@ -1806,23 +1815,25 @@
 			"id": "odette_vane",
 			"name": "Odette Vane",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#4a2218",
 				"tunic": "#7c86a8",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "crop",
+				"w": 1.0
 			},
 			"home": "stair",
 			"lines": [
 				"No names. I'll call you Tuesday. You look like one.",
 				"Hounds follow what you're carrying, not who you are. If something tracks you, put it down and see what it stops for.",
 				"Lucan's people send me the honest ones. I keep them near the kitchen. They get upset by the rest.",
+				"Nine rooms. I count nine and I make up ten. Same dent in the pillow. And flour, a little bit, on the bannister, going up to where there isn't any more bannister.",
 				"Renzo once knocked at a door that wasn't there, and paid for a loaf. He told me and nobody else. That night the bed in room ten had been slept in by two.",
 				"Nico's mother and I get along perfectly. We're introduced about once a season.",
-				"Ondine puts things in people's pockets. A whole family of thieves, on my side, and I've raised one that runs backward.",
-				"Nine rooms. I count nine and I make up ten. Same dent in the pillow. And flour, a little bit, on the bannister, going up to where there isn't any more bannister."
+				"Ondine puts things in people's pockets. A whole family of thieves, on my side, and I've raised one that runs backward."
 			],
 			"day": [
 				{
@@ -1881,17 +1892,20 @@
 				"skin": "#d9b8a0",
 				"hair": "#2c2c3a",
 				"tunic": "#7c86a8",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "full",
+				"beard": "braided",
+				"w": 1.18
 			},
 			"home": "stair",
 			"lines": [
 				"Don't tell me what you want to look like. Tell me who you'd like not to be recognized by.",
 				"Once you've earned a guild's look you can put it over anything you own. The best armor is being taken for somebody's cousin.",
 				"Aru got the rules and I got the voices. We compare notes. It's like having half a map each.",
+				"She wasn't unhappy. That's what everyone supposes. It's all in here. She'd worked out what we had done to the city, she'd put it together again on her own, and he would've made her vote on it.",
 				"Ondine got the white stone into Mother's apron. And Elio made two mistakes copying a certificate. He's fourteen, and he's kinder than I've been. I still have that letter.",
 				"Dad comes at midsummer. He stands on the bridge and rehearses. I've heard it. It's 'good afternoon'.",
-				"Petronella sews my button on, and I take it off. One of these days I'll leave it. I want to see her face.",
-				"She wasn't unhappy. That's what everyone supposes. It's all in here. She'd worked out what we had done to the city, she'd put it together again on her own, and he would've made her vote on it."
+				"Petronella sews my button on, and I take it off. One of these days I'll leave it. I want to see her face."
 			],
 			"day": [
 				{
@@ -1969,24 +1983,26 @@
 			"id": "vesper_sallow",
 			"name": "Vesper Sallow",
 			"job": "Card shop and gossip exchange",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9b8a0",
 				"hair": "#2c2c3a",
 				"tunic": "#3a3d63",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "mohawk",
+				"w": 0.9
 			},
 			"home": "stair",
 			"lines": [
 				"Half a card for half a price. The other half's out there somewhere. That's what gets you walking.",
 				"People will tell you a thing three times. First to be polite, next to be funny, and then because it's true. Come back three times.",
 				"Corin wrote that I'd enjoy his letter. I did, eventually.",
+				"I've had this one since I was ten. It's just a chin and a bit of collar. I didn't want to say on your first visit. Hold still a second. ...Yes. It's you. It's fifty years old, and it's you.",
 				"Luca told me whose voice it was. I mean, he told me what it was like. I'd been hoping that I was wrong. I sell gossip, and I couldn't speak.",
 				"Grandmother tells me that I've got someone's ears. She says it every time, as if she'd just seen it. I say, 'whose?' And she looks at the hook.",
 				"Gil just asks people how they are. I've got a coat with sixty secrets in it, and that boy's got more. And he gives them all back.",
-				"Ginevra taught me to notice. Every morning, 'What's missing?' I put my hand up last week and said, 'A desk.' She hadn't moved a desk. We both looked at the floor, and there were four little dents.",
-				"I've had this one since I was ten. It's just a chin and a bit of collar. I didn't want to say on your first visit. Hold still a second. ...Yes. It's you. It's fifty years old, and it's you."
+				"Ginevra taught me to notice. Every morning, 'What's missing?' I put my hand up last week and said, 'A desk.' She hadn't moved a desk. We both looked at the floor, and there were four little dents."
 			],
 			"day": [
 				{
@@ -2056,23 +2072,25 @@
 			"id": "bryony_rell",
 			"name": "Bryony Rell",
 			"job": "Canal boat captain, water-post",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#3a3d63",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bun",
+				"w": 1.13
 			},
 			"home": "wick",
 			"lines": [
 				"Where to? Don't say it aloud. Point. Good.",
 				"Canal Pull drags them to the waterline. We teach it at thirty standing. Stand on the far side of the water before you use it. You'd be amazed who doesn't.",
 				"Tobiah won last week? He told you that it was the current? It was me. I let him. He'd had a sad one aboard.",
+				"There's a street in the water by pole ten. Lamps, doors, everything. I put my hand in once, and it was warm. Somebody took hold of it. Not pulling. Just... the way that you'd take a child's hand to cross.",
 				"Eddy came with a bun in his hand and the blanket tucked in twice. At pole ten. I don't ask. I've started leaving a clean blanket out, folded, on the mooring post. It goes.",
 				"Mam waves, and I act as if I don't know her. It's a joke. We've got the same laugh. I can hear her doing it all the way across.",
-				"Jarek lights nine and says nine, and he lies awake. And Matteo built me the boat with the spare seat. He never charged for the seat.",
-				"There's a street in the water by pole ten. Lamps, doors, everything. I put my hand in once, and it was warm. Somebody took hold of it. Not pulling. Just... the way that you'd take a child's hand to cross."
+				"Jarek lights nine and says nine, and he lies awake. And Matteo built me the boat with the spare seat. He never charged for the seat."
 			],
 			"day": [
 				{
@@ -2137,23 +2155,26 @@
 			"id": "wade_rell",
 			"name": "Wade Rell",
 			"job": "Weaponsmith and reformed thief",
-			"size": 1.0,
+			"size": 1.05,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9a27c",
 				"hair": "#6b4a2a",
 				"tunic": "#7c86a8",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "short",
+				"beard": "long",
+				"w": 0.9
 			},
 			"home": "edge",
 			"lines": [
 				"That one's a paperknife. That one's a paperknife. That one's a paperknife if you've got a lot of paper.",
 				"Come at a sleeping beast from behind and downwind, and have the food in your hand already. Most of theft is preparation. So's kindness.",
 				"Dad leaves one thing out of every recipe. Mum puts one thing back through every letterbox. I turned out quite balanced.",
+				"The note said 'you know how it works now'. I do. It works with twelve people who trust each other. I couldn't steal it again if I wanted to. How do you say that to someone like the Whisper?",
 				"My sister Lucia found out what Dad leaves out. I went home and ate a sandwich with Nell, and thought about it. I'd had to marry out of the city to get bread.",
 				"She brought me a sandwich. I was stealing her wagon, and she asked if I wanted mustard.",
-				"Dario makes my blades' faces dull. He says that he's gone off mirrors. He asked me to stand behind him, just so there'd be somebody.",
-				"The note said 'you know how it works now'. I do. It works with twelve people who trust each other. I couldn't steal it again if I wanted to. How do you say that to someone like the Whisper?"
+				"Dario makes my blades' faces dull. He says that he's gone off mirrors. He asked me to stand behind him, just so there'd be somebody."
 			],
 			"day": [
 				{
@@ -2257,17 +2278,19 @@
 				"skin": "#d9a27c",
 				"hair": "#6b4a2a",
 				"tunic": "#4a4a5e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "braid",
+				"w": 1.0
 			},
 			"home": "lost",
 			"lines": [
 				"Lost or found? ...Neither? Then you're a spy, or you're bored. We've leaflets for both.",
 				"Lock on with the middle mouse button and you can circle a thing without losing it. They always guard the front. Walk round.",
 				"I don't run assassins. People ask. I run eleven grandmothers and a boy who sells whelks.",
+				"Rafe left this here on a Thursday. He never forgot things. So he didn't forget it, did he? He left it. And I've sat beside it for fifteen years like a fool, waiting to be clever enough.",
 				"I've eleven grandmothers. Ottavia knows something about an old man, and Donata knows something about an umbrella, and they've each told me that the other one's hiding something. They play cards together.",
 				"Mother puts memories back. I spend my mornings covering for her. She doesn't know that I know. We're a very ordinary family.",
-				"Gil thinks he's a master spy. He asked a grieving man how he was, and got me the whole harbor ledger. I put him down in the books as 'weather'.",
-				"Rafe left this here on a Thursday. He never forgot things. So he didn't forget it, did he? He left it. And I've sat beside it for fifteen years like a fool, waiting to be clever enough."
+				"Gil thinks he's a master spy. He asked a grieving man how he was, and got me the whole harbor ledger. I put him down in the books as 'weather'."
 			],
 			"day": [
 				{
@@ -2359,13 +2382,15 @@
 			"id": "lucia_rell",
 			"name": "Lucia Rell",
 			"job": "Second cook",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#3b2416",
 				"tunic": "#7c86a8",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "short",
+				"w": 1.18
 			},
 			"home": "ladle",
 			"lines": [
@@ -2430,13 +2455,16 @@
 			"id": "matteo_rell",
 			"name": "Matteo Rell",
 			"job": "Boatbuilder",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#4a4a5e",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "curls",
+				"beard": "long",
+				"w": 0.96
 			},
 			"home": "ladle",
 			"lines": [
@@ -2519,7 +2547,8 @@
 				"skin": "#c98a62",
 				"hair": "#3b2416",
 				"tunic": "#8f8fa0",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bun"
 			},
 			"home": "ladle",
 			"lines": [
@@ -2610,7 +2639,8 @@
 				"skin": "#d9b8a0",
 				"hair": "#2c2c3a",
 				"tunic": "#3a3d63",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "long"
 			},
 			"home": "stair",
 			"lines": [
@@ -2698,7 +2728,9 @@
 				"skin": "#8d5a3b",
 				"hair": "#2c2c3a",
 				"tunic": "#2b2d4a",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "mohawk",
+				"w": 0.86
 			},
 			"home": "wick",
 			"lines": [
@@ -2797,7 +2829,8 @@
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#5a6288",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "bun"
 			},
 			"home": "wick",
 			"lines": [
@@ -2866,13 +2899,15 @@
 			"id": "cosima",
 			"name": "Cosima Lune",
 			"job": "Orphan, the Whisper's housekeeper",
-			"size": 0.96,
+			"size": 0.931,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#6b4430",
 				"hair": "#2c2c3a",
 				"tunic": "#5a6288",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "long",
+				"w": 1.0
 			},
 			"home": "handle",
 			"lines": [
@@ -2960,13 +2995,15 @@
 			"id": "ottavia_marl",
 			"name": "Ottavia Marl",
 			"job": "Market gossip and listener",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#9a9a9a",
 				"tunic": "#7c86a8",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "bun",
+				"w": 1.04
 			},
 			"home": "three",
 			"lines": [
@@ -3081,13 +3118,15 @@
 			"id": "renzo_marl",
 			"name": "Renzo Marl",
 			"job": "Retired gondolier",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#5a6288",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "ponytail",
+				"w": 1.0
 			},
 			"home": "three",
 			"lines": [
@@ -3189,13 +3228,16 @@
 			"id": "dario_marl",
 			"name": "Dario Marl",
 			"job": "Mirror-maker",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#5a6288",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "mohawk",
+				"beard": "moustache",
+				"w": 0.86
 			},
 			"home": "unsil",
 			"lines": [
@@ -3274,13 +3316,15 @@
 			"id": "petronella_marl",
 			"name": "Petronella Marl",
 			"job": "Laundress",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#2c2c3a",
 				"tunic": "#4a4a5e",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "bun",
+				"w": 0.86
 			},
 			"home": "unsil",
 			"lines": [
@@ -3354,7 +3398,8 @@
 				"skin": "#a86b46",
 				"hair": "#4a2218",
 				"tunic": "#4a4a5e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "long"
 			},
 			"home": "unsil",
 			"lines": [
@@ -3442,7 +3487,8 @@
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#7c86a8",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "crop"
 			},
 			"home": "unsil",
 			"lines": [
@@ -3524,13 +3570,15 @@
 			"id": "ginevra_marl",
 			"name": "Ginevra Marl",
 			"job": "Teacher of noticing",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#2b2d4a",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "bob",
+				"w": 1.0
 			},
 			"home": "school",
 			"lines": [
@@ -3627,13 +3675,16 @@
 			"id": "aurelio_marl",
 			"name": "Aurelio Marl",
 			"job": "Eel-hunter",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-medium",
 				"skin": "#6b4430",
 				"hair": "#2c2c3a",
 				"tunic": "#5a6288",
-				"pants": "#3a3a48"
+				"pants": "#3a3a48",
+				"cut": "short",
+				"beard": "stubble",
+				"w": 1.0
 			},
 			"home": "school",
 			"lines": [
@@ -3715,7 +3766,8 @@
 				"skin": "#a86b46",
 				"hair": "#3b2416",
 				"tunic": "#7c86a8",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "ponytail"
 			},
 			"home": "school",
 			"lines": [
@@ -3800,7 +3852,8 @@
 				"skin": "#f2c4a4",
 				"hair": "#b5452a",
 				"tunic": "#8f8fa0",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "crop"
 			},
 			"home": "three",
 			"lines": [
@@ -3882,13 +3935,15 @@
 			"id": "donata",
 			"name": "Donata Sorn",
 			"job": "Net-mender and listener",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#9a9a9a",
 				"tunic": "#2b2d4a",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "short",
+				"w": 1.18
 			},
 			"home": "ladle",
 			"lines": [
@@ -3990,13 +4045,15 @@
 			"id": "luca",
 			"name": "Luca Sorn",
 			"job": "Night poleman",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#3a3d63",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "short",
+				"w": 1.26
 			},
 			"home": "ladle",
 			"lines": [
@@ -4082,7 +4139,8 @@
 				"skin": "#f2d8c8",
 				"hair": "#d9c8a0",
 				"tunic": "#5a6288",
-				"pants": "#23243a"
+				"pants": "#23243a",
+				"cut": "bun"
 			},
 			"home": "school",
 			"lines": [

@@ -37,14 +37,12 @@ static func _site(n: Dictionary) -> Vector3:
 		if GameData.guilds[i]["id"] == n["guild"]:
 			gi = i
 	var part := clampi(int(n["part"]) - 1, 0, RADII.size() - 1)
-	var c := GameData.district_center(gi, RADII[part])
-	var ang: float = atan2(c.x, c.z) + float(ANGLES[part])
 	var city: bool = GameData.guilds[gi]["biome"] == "city"
 	var pos := Vector3.ZERO
 	for tries in 24:
 		# Walk inward / outward along the road until the ground is usable.
-		var r: float = RADII[part] + (1.0 if tries % 2 == 0 else -1.0) * ceilf(tries * 0.5) * 14.0
-		pos = Vector3(sin(ang) * r, 0, cos(ang) * r)
+		var sl: Array = GameData.SLOTS["note"][part]
+		pos = GameData.slot(gi, float(sl[0]) + (1.0 if tries % 2 == 0 else -1.0) * ceilf(tries * 0.5) * 14.0, float(sl[1]))   # M24: round the moved town
 		if city:          # a street crossing: lots fill 6-20, 26-40 and 46-60 m of each chunk
 			pos.x = floorf(pos.x / 64.0) * 64.0 + 23.0
 			pos.z = floorf(pos.z / 64.0) * 64.0 + 23.0

@@ -3,6 +3,8 @@ extends Node3D
 ## they are at this minute; this node is the body, the name over the head and
 ## the conversation. Nobody can hurt them and they block nobody.
 
+const SideQuests := preload("res://scripts/npc/side_quests.gd")
+
 var info: Dictionary = {}
 var town: Node = null
 var body: Node3D = null
@@ -31,6 +33,9 @@ func setup(p: Dictionary, t: Node) -> void:
 		add_child(body)
 		body.build(Color.html(str(p["look"]["tunic"])))
 		body.scale = Vector3.ONE * float(p["size"])
+		for grown: Node3D in [body.get("hair_node"), body.get("beard_node")]:      # painted scalp is enough from far off
+			if grown:
+				(grown.get_child(0) as GeometryInstance3D).visibility_range_end = 50.0
 	if envoy == null and body.get("_bones") is Dictionary:      # no outfit or tool to carry: skip the anchors (perf)
 		body._bones.clear()
 		body.set_process(false)
@@ -43,7 +48,13 @@ func setup(p: Dictionary, t: Node) -> void:
 	l.position.y = 1.9 * float(p["size"]) + 0.35
 	l.visibility_range_end = 11.0
 	add_child(l)
+	add_to_group("has_side_mark")
+	show_side_mark()
 	show_out(false)
+
+
+func show_side_mark() -> void:
+	SideQuests.mark(self, town.main.side_quests.marks.get(info["id"], ""), 2.15 * float(info["size"]) + 0.45)
 
 
 ## Behind a door: no drawing, no animation, no prompt.

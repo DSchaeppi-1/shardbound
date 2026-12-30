@@ -2,6 +2,7 @@ extends RefCounted
 ## Procedural 32x32 item icons: silhouette by item type (gem for resources,
 ## fruit/meat for food, pick/blade for tools, saddle arc, star for sigils and
 ## trophies), colour from items.json "icon_color" or a stable hash of the id.
+## Things with a picture in the icon sheet (data/icon_atlas.json) use that instead.
 
 const SIZE := 32
 static var _cache: Dictionary = {}
@@ -31,8 +32,71 @@ static func kind_for(id: String) -> String:
 	return str(GameData.items.get(id, {}).get("type", "resource"))
 
 
+static var _sheet: Image = null
+static var _places: Dictionary = {}
+
+
+static func _place(id: String) -> int:
+	if _places.is_empty():
+		_places = GameData._load("icon_atlas.json")
+	return int(_places["icons"].get(id, -1))
+
+
+## A white picture from the sheet, to be tinted by whoever shows it; null if there is none.
+static func glyph(id: String) -> Texture2D:
+	var key := "glyph|" + id
+	if not _cache.has(key):
+		var i := _place(id)
+		if i < 0:
+			return null
+		var t := AtlasTexture.new()
+		t.atlas = load("res://assets/ui/icons.png")
+		var n := int(_places["size"])
+		t.region = Rect2(i % int(_places["columns"]) * n, i / int(_places["columns"]) * n, n, n)
+		_cache[key] = t
+	return _cache[key]
+
+
+static func _kindly(id: String) -> String:
+	if _place(id) >= 0:
+		return id
+	for k: String in ["sigil", "trophy", "saddle"]:
+		if id.ends_with(k) or id.begins_with(k):
+			return k
+	return ""
+
+
+## The picture in the item's colour: lit from above, dark outline.
+static func _drawn(place: String, c: Color) -> ImageTexture:
+	if _sheet == null:
+		_sheet = (load("res://assets/ui/icons.png") as Texture2D).get_image()
+		if _sheet.is_compressed():
+			_sheet.decompress()
+		_sheet.convert(Image.FORMAT_RGBA8)
+	var i := _place(place)
+	var n := int(_places["size"])
+	var cut := _sheet.get_region(Rect2i(i % int(_places["columns"]) * n, i / int(_places["columns"]) * n, n, n))
+	cut.resize(64, 64, Image.INTERPOLATE_LANCZOS)
+	var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	for y in 64:
+		for x in 64:
+			var a := cut.get_pixel(x, y).a
+			var edge := a
+			for o: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 2)]:
+				var q := Vector2i(x, y) - o
+				if q.x >= 0 and q.y >= 0 and q.x < 64 and q.y < 64:
+					edge = maxf(edge, cut.get_pixelv(q).a)
+			var lit := c.lightened(0.28 * (1.0 - y / 40.0)) if y < 40 else c.darkened(0.3 * (y - 40) / 24.0)
+			img.set_pixel(x, y, Color(lit * a + Color(0.04, 0.04, 0.06) * (1.0 - a), maxf(a, edge * 0.85)))
+	return ImageTexture.create_from_image(img)
+
+
 static func icon(id: String) -> ImageTexture:
 	if _cache.has(id):
+		return _cache[id]
+	var place := _kindly(id)
+	if place != "":
+		_cache[id] = _drawn(place, color_for(id))
 		return _cache[id]
 	var img := Image.create(SIZE, SIZE, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))

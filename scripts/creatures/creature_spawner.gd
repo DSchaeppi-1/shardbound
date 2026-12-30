@@ -8,6 +8,7 @@ extends Node3D
 @export var spawn_max := 150.0
 @export var despawn_dist := 230.0
 
+var herds_spawned := 0     # tests
 var target: Node3D
 var streamer: Node
 var _tick := 0.0
@@ -60,6 +61,7 @@ func spawn_one() -> Creature:
 	c.setup(id, Creature.roll_level(p))
 	add_child(c)
 	c.global_position = Vector3(p.x, GameData.height(p.x, p.z) + 1.0, p.z)
+	_spawn_herd(id, p, c.level, g)
 	return c
 
 
@@ -79,3 +81,26 @@ func pick_species(g: Dictionary) -> String:
 	if not awake.is_empty():
 		pool = awake      # only what is awake at this hour (fall back to all if none)
 	return pool[randi() % pool.size()]
+
+
+
+## M24: grazers in the wilds come in herds (region "herd": [min, max]).
+## Returns how many extra herd members were added.
+func _spawn_herd(id: String, p: Vector3, lvl: int, g: Dictionary) -> int:
+	var herd: Array = g.get("herd", [])
+	var sd: Dictionary = GameData.species.get(id, {})
+	if herd.size() != 2 or str(sd.get("diet", "")) != "herbivore" or not (str(sd.get("temperament", "")) in ["passive", "skittish", "territorial"]):
+		return 0
+	var made := 0
+	var extra := randi_range(int(herd[0]), int(herd[1])) - 1
+	for k in mini(extra, max_wild + 6 - get_child_count()):
+		var q := p + Vector3(randf_range(-9.0, 9.0), 0, randf_range(-9.0, 9.0))
+		if not GameData.fluid_at(q.x, q.z).is_empty():
+			continue
+		var m := Creature.new()
+		m.setup(id, clampi(lvl + randi_range(-1, 1), 1, 99))
+		add_child(m)
+		m.global_position = Vector3(q.x, GameData.height(q.x, q.z) + 1.0, q.z)
+		herds_spawned += 1
+		made += 1
+	return made

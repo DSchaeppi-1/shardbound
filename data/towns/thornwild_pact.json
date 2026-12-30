@@ -1309,23 +1309,26 @@
 			"id": "grask",
 			"name": "Grask",
 			"job": "Chieftain, guild leader",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#6e4a30",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "braid",
+				"beard": "stubble",
+				"w": 1.26
 			},
 			"home": "hall",
 			"lines": [
 				"Words blow away. Show me where it hurt.",
 				"Take a ridgeback with a club and raw meat. Knock it down, feed it while it sleeps, and be there when it wakes. That last part is the promise.",
 				"This one is for my wife, this one for my son. This one is for a goat. I was young, and I had promised the goat.",
+				"My father said that the roots were starving. I was seven. I had been playing in the roots. Help me carry a sack.",
 				"Little Ketta has no scars, and people tease her. I showed her mine that's missing. A chief ought to be able to stand next to a child and be the same.",
 				"Vell at Skyforge is my cousin. My father cursed that marriage. I send them a ham at midwinter, and we don't discuss it.",
-				"Bo smelled the seed sack and asked me what I was sorry for. He was six. I've had to be careful around that boy.",
-				"My father said that the roots were starving. I was seven. I had been playing in the roots. Help me carry a sack."
+				"Bo smelled the seed sack and asked me what I was sorry for. He was six. I've had to be careful around that boy."
 			],
 			"day": [
 				{
@@ -1415,17 +1418,20 @@
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#a07a4e",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "ring",
+				"beard": "braided",
+				"w": 0.84
 			},
 			"home": "ringhut",
 			"lines": [
 				"You walk like something that wants to be eaten. Come here. Put your heels down.",
 				"The compass points to a camp or a ruin you haven't read. Young folk think it's magic. It's just paying attention.",
 				"Runa delivered a mosshulk in a thunderstorm. I held the lamp. She said I held it badly.",
+				"I said that we kept it because the chief told us to. That was a lie. My hand went up first. There, now it's somewhere outside of me.",
 				"My sister Torunn stopped telling the story halfway. Good. I never liked the second half. I was in it.",
 				"Pip writes it all down. I told the child that writing is for people who plan to change their minds. Pip wrote that down.",
-				"There's a girl who hunts well, every day a new one, all with the same bad grip. And another who sings like Runa. I hold the lamp for her.",
-				"I said that we kept it because the chief told us to. That was a lie. My hand went up first. There, now it's somewhere outside of me."
+				"There's a girl who hunts well, every day a new one, all with the same bad grip. And another who sings like Runa. I hold the lamp for her."
 			],
 			"day": [
 				{
@@ -1522,24 +1528,26 @@
 			"id": "brynja",
 			"name": "Brynja",
 			"job": "Cook, smokehouse keeper",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#6b4a2a",
 				"tunic": "#8c3b24",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "braids",
+				"w": 1.22
 			},
 			"home": "hall",
 			"lines": [
 				"You're thin. Sit. Then tell me who you are, and if you're an enemy we'll take it up over the bones.",
 				"Prime meat brings down the proud ones: griffons, drakes, quill lions. Raw meat will do for a saurid. Never waste prime on a saurid. They can't tell.",
 				"My mother could turn a breech calf by singing at it. I can only do gravy. The world needs both.",
+				"My father won't see another rains. I want Vell here, and Brannoc, and that rigger they call Nan. She was my husband's aunt before anyone decided she wasn't.",
 				"Marra hangs his shirt out on washdays. Oskar's. I send soup in a pot too big for four, and she sends it back empty, so somebody's eating for him.",
 				"Saffi at the tannery and I aren't speaking. It's about a pot. It isn't about the pot.",
 				"Hob sleeps with a thornmaw, and Runi's asked for the chief's chair. One of those worries me.",
-				"My brother Arni answers to our grandfather's name now, because it's the one Dad calls him. He came in and told me so, and ate two bowls, standing up.",
-				"My father won't see another rains. I want Vell here, and Brannoc, and that rigger they call Nan. She was my husband's aunt before anyone decided she wasn't."
+				"My brother Arni answers to our grandfather's name now, because it's the one Dad calls him. He came in and told me so, and ate two bowls, standing up."
 			],
 			"day": [
 				{
@@ -1609,23 +1617,26 @@
 			"id": "tovi",
 			"name": "Tovi",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d99e76",
 				"hair": "#6b4a2a",
 				"tunic": "#4e6b35",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "short",
+				"beard": "braided",
+				"w": 1.13
 			},
 			"home": "den",
 			"lines": [
 				"No door. If you can find the bed, it's yours. Mind the pup. Mind the other pup.",
 				"Set a tame to stay by your bed with G. Mine have saved more guests than any lock would.",
 				"Yes, there was a goat. Yes, I was named for him. He was by all accounts an excellent goat.",
+				"Look at Ulla's palm, then mine. Same cut. She'll be chief. I'll make the beds. All we need is somebody brave to be standing there when we say so.",
 				"Eska came in out of the rain, and it was three days before I thought to ask her name. She says that that's when she decided.",
 				"Grandfather wakes up at night and asks who brought the bread. We don't have an oven.",
-				"Signe sings here most nights. If you see Pip, for pity's sake, tell them to listen to the words.",
-				"Look at Ulla's palm, then mine. Same cut. She'll be chief. I'll make the beds. All we need is somebody brave to be standing there when we say so."
+				"Signe sings here most nights. If you see Pip, for pity's sake, tell them to listen to the words."
 			],
 			"day": [
 				{
@@ -1672,23 +1683,26 @@
 			"id": "brannoc",
 			"name": "Brannoc",
 			"job": "Weaponsmith",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d69a73",
 				"hair": "#9a9a9a",
 				"tunic": "#a07a4e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "mohawk",
+				"beard": "stubble",
+				"w": 1.04
 			},
 			"home": "anvil",
 			"lines": [
 				"Tools on the left. Weapons on the right. If you can't tell which is which, start on the left.",
 				"Flint and wood and thatch will make you a hatchet. Make it before anything else. Hands are a poor tool and a worse friend.",
 				"My father was from here. My mother is from up there. At fourteen, you think that's a choice you only make once.",
+				"Come round after dark. See that? One stone lifts forty. Don't tell Grask. Tell Vell that the bearing sticks, and ask what they'd do about it.",
 				"Kettil knows. About the lifts. He hasn't said a thing. He just points at the ceiling and wheezes.",
 				"Mother is seventy-eight and still climbing cranes. I've asked Vell to stop her. Vell says 'you come and stop her'.",
-				"Ivar brings the charcoal, and tells me which way the wind sits. Toward my mother's yard, or away. He's never asked why I want to know.",
-				"Come round after dark. See that? One stone lifts forty. Don't tell Grask. Tell Vell that the bearing sticks, and ask what they'd do about it."
+				"Ivar brings the charcoal, and tells me which way the wind sits. Toward my mother's yard, or away. He's never asked why I want to know."
 			],
 			"day": [
 				{
@@ -1752,23 +1766,25 @@
 			"id": "ysra",
 			"name": "Ysra",
 			"job": "Magic shop, thorn-speaker",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#9a9a9a",
 				"tunic": "#b8925e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "bun",
+				"w": 0.96
 			},
 			"home": "briar",
 			"lines": [
 				"Hush. Not you. The one behind you.",
 				"Every ley spring you channel with E fills your mana and ties you closer to its element. Come back when it has recharged. The land likes a regular.",
 				"My sister spoke to anything with a heartbeat. I got the rest of them.",
+				"It isn't angry that it went hungry. It never went hungry. It's angry that it was blamed. Would you stand there a night, and just agree with it?",
 				"Marra is my daughter. When Oskar died she came and shouted at the briar until it flowered. I hadn't the heart to tell her that it's only supposed to do that in spring.",
 				"Hesk brings me his bad dreams. I plant them. That thicket there is nearly all Hesk.",
-				"The child with bare arms, Ketta. The briar lets her walk straight in. It likes someone who hasn't promised anything yet.",
-				"It isn't angry that it went hungry. It never went hungry. It's angry that it was blamed. Would you stand there a night, and just agree with it?"
+				"The child with bare arms, Ketta. The briar lets her walk straight in. It likes someone who hasn't promised anything yet."
 			],
 			"day": [
 				{
@@ -1855,17 +1871,19 @@
 				"skin": "#dca581",
 				"hair": "#d9b25a",
 				"tunic": "#4e6b35",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "crop",
+				"w": 1.0
 			},
 			"home": "stump",
 			"lines": [
 				"Cards! Facts! One is about you. It's mostly a guess, but it's a good likeness.",
 				"Snare stags eat berries and hate being surprised. Come at them from the front, slowly, and apologize.",
 				"Mum files everything. I got her down to a single drawer once. She'd labelled it 'Pip, misc.'",
+				"Flour. That's what does it. A tracker, a clerk, a drummer. They all go quiet at the same spot, and it's always someone with flour on her. Look, I'll show you.",
 				"Torv's written the best book in the forest. It's called 'Oskar', it's sixty-one facts long, and one of them is only 'he was warm'.",
 				"Grandmother Perpetua sent me a knotted cord. I think it says 'come home', or possibly 'eggs'.",
-				"Old Torunn tells it differently from Hesk. Same night, same meeting. In hers there are more hands up.",
-				"Flour. That's what does it. A tracker, a clerk, a drummer. They all go quiet at the same spot, and it's always someone with flour on her. Look, I'll show you."
+				"Old Torunn tells it differently from Hesk. Same night, same meeting. In hers there are more hands up."
 			],
 			"day": [
 				{
@@ -1941,23 +1959,25 @@
 			"id": "dagny",
 			"name": "Dagny",
 			"job": "Armorer in hide and horn",
-			"size": 1.0,
+			"size": 0.9,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d79e77",
 				"hair": "#4a2218",
 				"tunic": "#5a6b3a",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "mohawk",
+				"w": 0.96
 			},
 			"home": "skin",
 			"lines": [
 				"That won't stop a tooth. That won't stop a harsh word. Come here.",
 				"Twenty hide will nearly make a saddle. For a ridgeback it's seventeen, with eighteen fiber and seven wood. Don't skimp on the girth strap.",
 				"My mother dyed the coat blue. It was a beautiful blue. You could see it through the holes.",
+				"Oskar wanted it light. He was laughing. I gave him light. If Ulla asks who made hers, say it was a saurid. I can't have her thank me.",
 				"Rasmus can't lower his arms in that coat. I know. I know! He came home with a tooth stuck in it last month, though, didn't he?",
 				"Grandmother Nan sent rivets, for hide armor. They're better than anything I've got. Don't tell my father.",
-				"Stig brings me tuskmaul hide and never takes the money. He puts his hand flat on the thick ones and says, 'Like that.' I can't look at him.",
-				"Oskar wanted it light. He was laughing. I gave him light. If Ulla asks who made hers, say it was a saurid. I can't have her thank me."
+				"Stig brings me tuskmaul hide and never takes the money. He puts his hand flat on the thick ones and says, 'Like that.' I can't look at him."
 			],
 			"day": [
 				{
@@ -2027,23 +2047,25 @@
 			"id": "saffi",
 			"name": "Saffi",
 			"job": "Tanner, dyer and clothier",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#4a2218",
 				"tunic": "#5a6b3a",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "braids",
+				"w": 1.0
 			},
 			"home": "anvil",
 			"lines": [
 				"Up home we'd have voted on whether to let you in. Here I just look at your boots. They're terrible. Come in.",
 				"Hide comes off nearly everything with four legs, but you'll spoil less of it with a proper hatchet than with your fists.",
 				"Lightning took the green out of this eye. My brother Ignace put it in a jar for me. He says it's the green. It's a firefly.",
+				"I tanned that coat thin, because I'd sold the thick one. Dagny thinks I made a mistake. A mistake would be easier.",
 				"I dye cloth, thread, rope, and Nils. His mother's stopped asking. She just looks at his feet and says, 'Tuesday, then.'",
 				"My sister Theodora works for the Tally. She lent me money once. I've been paying it back in blue ever since.",
-				"Gerda's not slept. She thinks that her rope killed that boy. I know what it is to think that you made the thing that failed. Difference is, she didn't.",
-				"I tanned that coat thin, because I'd sold the thick one. Dagny thinks I made a mistake. A mistake would be easier."
+				"Gerda's not slept. She thinks that her rope killed that boy. I know what it is to think that you made the thing that failed. Difference is, she didn't."
 			],
 			"day": [
 				{
@@ -2113,23 +2135,25 @@
 			"id": "ulla",
 			"name": "Ulla",
 			"job": "Warden of the beast road",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d79a73",
 				"hair": "#6b4a2a",
 				"tunic": "#4e6b35",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "full",
+				"w": 0.9
 			},
 			"home": "gate",
 			"lines": [
 				"Can you ride? Good. Can you fall off? That's the one that matters.",
 				"An overloaded walker crawls. Put the weight on your beast with V, and keep your own hands empty.",
 				"This was Oskar's. He was nineteen. He'd have been late to his own funeral, and he was.",
+				"The rope in the pass was cut, not worn. Father wants a war over it. I want a name first. Will you ride up with me?",
 				"Linna rides him at dawn. Oskar's old saurid. She thinks the gate's unlatched by accident. I've been up since four, listening for hoofs both ways.",
 				"The pilot, Juno. She waves her wings at me when she passes over. I haven't decided whether that's rude.",
-				"I give Sten the river. He went into that pass looking for his friend and came out with nothing in his hands. I'll not send him back in until I can tell him why.",
-				"The rope in the pass was cut, not worn. Father wants a war over it. I want a name first. Will you ride up with me?"
+				"I give Sten the river. He went into that pass looking for his friend and came out with nothing in his hands. I'll not send him back in until I can tell him why."
 			],
 			"day": [
 				{
@@ -2182,13 +2206,15 @@
 			"id": "marra",
 			"name": "Marra",
 			"job": "Hide-washer",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#9a6c50",
 				"hair": "#4a2218",
 				"tunic": "#b8925e",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "full",
+				"w": 0.96
 			},
 			"home": "fordhut",
 			"lines": [
@@ -2273,13 +2299,16 @@
 			"id": "stig",
 			"name": "Stig",
 			"job": "Hunter",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#6b4430",
 				"hair": "#6b4a2a",
 				"tunic": "#8c3b24",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "short",
+				"beard": "beard",
+				"w": 0.9
 			},
 			"home": "fordhut",
 			"lines": [
@@ -2345,7 +2374,8 @@
 				"skin": "#80563e",
 				"hair": "#6b4a2a",
 				"tunic": "#a07a4e",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "crop"
 			},
 			"home": "fordhut",
 			"lines": [
@@ -2420,7 +2450,8 @@
 				"skin": "#825840",
 				"hair": "#6b4a2a",
 				"tunic": "#4e6b35",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "crop"
 			},
 			"home": "fordhut",
 			"lines": [
@@ -2485,13 +2516,15 @@
 			"id": "eska",
 			"name": "Eska",
 			"job": "Gatherer and den-keeper",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#b8925e",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "bun",
+				"w": 1.13
 			},
 			"home": "den",
 			"lines": [
@@ -2582,7 +2615,8 @@
 				"skin": "#e6b38f",
 				"hair": "#d9b25a",
 				"tunic": "#8c3b24",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "short"
 			},
 			"home": "den",
 			"lines": [
@@ -2670,7 +2704,8 @@
 				"skin": "#e2ac87",
 				"hair": "#d9b25a",
 				"tunic": "#2f5d73",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "quiff"
 			},
 			"home": "den",
 			"lines": [
@@ -2743,13 +2778,16 @@
 			"id": "arni",
 			"name": "Arni",
 			"job": "Saddle-maker",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#b8925e",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "ponytail",
+				"beard": "braided",
+				"w": 1.04
 			},
 			"home": "girth",
 			"lines": [
@@ -2843,13 +2881,15 @@
 			"id": "gerda",
 			"name": "Gerda",
 			"job": "Rope-braider and scold of the ford",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#8a3a1c",
 				"tunic": "#b8925e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "ponytail",
+				"w": 0.96
 			},
 			"home": "girth",
 			"lines": [
@@ -2934,13 +2974,16 @@
 			"id": "sten",
 			"name": "Sten",
 			"job": "Beast-road rider",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d7a482",
 				"hair": "#d9b25a",
 				"tunic": "#a07a4e",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "bald",
+				"beard": "braided",
+				"w": 0.92
 			},
 			"home": "gate",
 			"lines": [
@@ -3025,13 +3068,15 @@
 			"id": "frida",
 			"name": "Frida",
 			"job": "Hunter and trapper",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#ce9977",
 				"hair": "#8a3a1c",
 				"tunic": "#6e4a30",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "bun",
+				"w": 1.18
 			},
 			"home": "girth",
 			"lines": [
@@ -3117,7 +3162,8 @@
 				"skin": "#d6a280",
 				"hair": "#8a3a1c",
 				"tunic": "#6e4a30",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "topknot"
 			},
 			"home": "anvil",
 			"lines": [
@@ -3185,7 +3231,10 @@
 				"skin": "#d79e77",
 				"hair": "#4a2218",
 				"tunic": "#6e4a30",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "ponytail",
+				"beard": "stubble",
+				"w": 1.1
 			},
 			"home": "halfway",
 			"lines": [
@@ -3262,13 +3311,15 @@
 			"id": "halla",
 			"name": "Halla",
 			"job": "Beast-midwife",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#5a6b3a",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "crop",
+				"w": 1.26
 			},
 			"home": "halfway",
 			"lines": [
@@ -3376,7 +3427,8 @@
 				"skin": "#d2976f",
 				"hair": "#4a2218",
 				"tunic": "#b8925e",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "short"
 			},
 			"home": "halfway",
 			"lines": [
@@ -3447,7 +3499,8 @@
 				"skin": "#cc9674",
 				"hair": "#d9b25a",
 				"tunic": "#8c3b24",
-				"pants": "#3a3020"
+				"pants": "#3a3020",
+				"cut": "curls"
 			},
 			"home": "girth",
 			"lines": [
@@ -3538,7 +3591,8 @@
 				"skin": "#d1936c",
 				"hair": "#6b4a2a",
 				"tunic": "#4e6b35",
-				"pants": "#2e2622"
+				"pants": "#2e2622",
+				"cut": "full"
 			},
 			"home": "hall",
 			"lines": [
@@ -3606,13 +3660,15 @@
 			"id": "torunn",
 			"name": "Torunn",
 			"job": "Elder and teacher",
-			"size": 0.94,
+			"size": 0.912,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#8c3b24",
-				"pants": "#5a4a34"
+				"pants": "#5a4a34",
+				"cut": "long",
+				"w": 1.04
 			},
 			"home": "stonehut",
 			"lines": [
@@ -3717,13 +3773,16 @@
 			"id": "ivar",
 			"name": "Ivar",
 			"job": "Charcoal-burner",
-			"size": 1.0,
+			"size": 1.07,
 			"look": {
 				"model": "character-medium",
 				"skin": "#da9f78",
 				"hair": "#9a9a9a",
 				"tunic": "#2f5d73",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "full",
+				"beard": "chops",
+				"w": 0.86
 			},
 			"home": "clearing",
 			"lines": [
@@ -3809,7 +3868,9 @@
 				"skin": "#c68a64",
 				"hair": "#8a3a1c",
 				"tunic": "#b8925e",
-				"pants": "#4a3426"
+				"pants": "#4a3426",
+				"cut": "full",
+				"w": 1.0
 			},
 			"home": "clearing",
 			"lines": [

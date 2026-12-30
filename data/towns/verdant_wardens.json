@@ -1260,23 +1260,26 @@
 			"id": "thalen_orrin",
 			"name": "Thalen Orrin",
 			"job": "Elder, guild leader",
-			"size": 0.94,
+			"size": 0.987,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d9a27c",
 				"hair": "#e6e2dc",
 				"tunic": "#7f9b62",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "quiff",
+				"beard": "moustache",
+				"w": 0.84
 			},
 			"home": "bell",
 			"lines": [
 				"Speak softly. Not for me. For him.",
 				"A bell ewe stops ringing when something's near. Berries will win one. After that, listen for the quiet.",
 				"My sister Petra makes felt on a volcano. She sends me slippers. I can't wear them. They're too comfortable.",
+				"Did you hear that? ...No. There's nothing. That's what I'm hearing. I can't recall when I last heard nothing. Would you sit there? Just there. And say that it's your watch.",
 				"Little Lotte tied a bell to my sleeve. I've carried thirty for other people. I didn't know what to do with my arm. I've been holding it very still.",
 				"Three of us on one hill, taking turns. I haven't had anyone to say 'your watch' to in thirty years.",
-				"Edith sings for the Titan every night, right outside. Good of her. And Ezra made a joke, and I laughed, and I was frightened by how much it felt like sleep.",
-				"Did you hear that? ...No. There's nothing. That's what I'm hearing. I can't recall when I last heard nothing. Would you sit there? Just there. And say that it's your watch."
+				"Edith sings for the Titan every night, right outside. Good of her. And Ezra made a joke, and I laughed, and I was frightened by how much it felt like sleep."
 			],
 			"day": [
 				{
@@ -1356,23 +1359,25 @@
 			"id": "liesl_orrin",
 			"name": "Liesl Orrin",
 			"job": "Night-shepherd",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c18e6d",
 				"hair": "#4a2218",
 				"tunic": "#b8b092",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "bob",
+				"w": 0.96
 			},
 			"home": "easthut",
 			"lines": [
 				"Shh. ...All right. He's settled. Hello.",
 				"Vigil Light heals you if you stand still. That's the hard part. People would sooner fight than stand still.",
 				"Dad says that Grandmother sang to furniture. He says it as though it were an illness.",
+				"I sat in it. Don't tell Thalen. The arms are worn just where your hands go. I thought that I'd feel like a thief, and I felt like I was late for supper.",
 				"Micah's found footprints. Bare ones, coming out from the middle. He told me, and I said, 'How odd,' and I put my boots on the high shelf. They're not mine, though. Mine go in.",
 				"There's a woman across the line with a drum. She's flat on the second bar, and I'd know her anywhere.",
-				"My little brother Barley gives the plain chair the good spoon. I never told him about it. Nobody did.",
-				"I sat in it. Don't tell Thalen. The arms are worn just where your hands go. I thought that I'd feel like a thief, and I felt like I was late for supper."
+				"My little brother Barley gives the plain chair the good spoon. I never told him about it. Nobody did."
 			],
 			"day": [
 				{
@@ -1423,23 +1428,25 @@
 			"id": "wynn_orrin",
 			"name": "Wynn Orrin",
 			"job": "Cook and cheesemaker",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#6b4a2a",
 				"tunic": "#c9b48a",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "braid",
+				"w": 1.13
 			},
 			"home": "pail",
 			"lines": [
 				"It's four in the morning. Nobody's at their best. Have some cheese.",
 				"Mosshulks like berries, and they like you to sit down first. Sit under one in the rain. It'll shift over so you're covered.",
 				"Thea's hounds eat better than I do. She writes to me about them. I write to her about goats. That's a love letter, in our family.",
+				"I built it from what she told me. I'm no joiner. I just kept going till it looked right. And I'd put in ten chairs, and nine of them I'd carved. I can't tell you why I left that one plain.",
 				"Ruth's bread listens, and then it falls. I've got shutters made of it. And Barley sets ten. I built that table for a reason that I don't know, and he sets it as though he does.",
 				"Mother would never let us sit in the middle of the room. 'You'll be in her way,' she'd say. In whose way, Mam? She'd just look at me.",
-				"Hanna's got a towel that somebody handed her on a street corner. She let me hold it. It smelled of warm crust, and I had to give it back.",
-				"I built it from what she told me. I'm no joiner. I just kept going till it looked right. And I'd put in ten chairs, and nine of them I'd carved. I can't tell you why I left that one plain."
+				"Hanna's got a towel that somebody handed her on a street corner. She let me hold it. It smelled of warm crust, and I had to give it back."
 			],
 			"day": [
 				{
@@ -1480,23 +1487,26 @@
 			"id": "alder_orrin",
 			"name": "Alder Orrin",
 			"job": "Innkeeper and infirmarer",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e6b492",
 				"hair": "#4a2218",
 				"tunic": "#7f9b62",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "bald",
+				"beard": "beard",
+				"w": 0.86
 			},
 			"home": "pail",
 			"lines": [
 				"Tent four. Boots by the pole. If you wake, there's soup. If you don't, that's rather the idea.",
 				"If you're hurt, stop. Eat, sit by a light, let it mend. I've never yet seen a wound get better from being ignored.",
 				"Mother knits when she worries. When Liesl came, we were sent forty-one hats.",
+				"He drinks it all, looks me in the eye and says, 'Lovely tea, Alder.' He's seventy-two. It'll kill him, you know, being good. I've seen it do it.",
 				"Barley drank the tea, and we lost him till Thursday. It works. It just doesn't work on saints. And Judith thinks nobody's measured the candles. I've measured the candles. I cheered.",
 				"Marta says she's never been happier, and that her hair's caught fire twice. I expect that both are true.",
-				"Amos has built a tent that would put down an ox. I've booked it, under a false name, for every night until he gives in.",
-				"He drinks it all, looks me in the eye and says, 'Lovely tea, Alder.' He's seventy-two. It'll kill him, you know, being good. I've seen it do it."
+				"Amos has built a tent that would put down an ox. I've booked it, under a false name, for every night until he gives in."
 			],
 			"day": [
 				{
@@ -1544,23 +1554,25 @@
 			"id": "sorrel_coll",
 			"name": "Sorrel Coll",
 			"job": "Weaponsmith, bowyer",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#5a5450",
 				"tunic": "#ede8d5",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "braid",
+				"w": 0.92
 			},
 			"home": "cottage",
 			"lines": [
 				"If it's for hunting, I'll sell you one. If it's for a grudge, go home and sleep, and come back.",
 				"Thorns come from the jungle's edge, fiber from everywhere. Four thorns to a spear. Bind them while they're green.",
 				"Kesh and I used to do the two parts of everything. Even arguments. You should have heard us ask for more soup.",
+				"You're holding a letter. Tarn's knots. Would you open it? No, I... I can't manage the knots. There. Now you know, and nobody else does.",
 				"Thistle holds the bows for me. 'For a long time, with the string.' There's a pen on the table each night. I sit and look at it. She's twelve. I ought to be braver than a twelve-year-old.",
 				"Mam's got a drum over the border. I can hear her on a still night, late on the third beat. She's always been late on the third beat.",
-				"Silvan's ordered three bows. He's got two arms. I know what he's doing. I put a good nock on them, and let him.",
-				"You're holding a letter. Tarn's knots. Would you open it? No, I... I can't manage the knots. There. Now you know, and nobody else does."
+				"Silvan's ordered three bows. He's got two arms. I know what he's doing. I put a good nock on them, and let him."
 			],
 			"day": [
 				{
@@ -1655,23 +1667,25 @@
 			"id": "aldis_orrin",
 			"name": "Aldis Orrin",
 			"job": "Armorer, wool and bark",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#3b2416",
 				"tunic": "#7f9b62",
-				"pants": "#5a5a44"
+				"pants": "#5a5a44",
+				"cut": "bun",
+				"w": 1.1
 			},
 			"home": "cottage",
 			"lines": [
 				"You're cold. You're going to say you're not. Here.",
 				"Hide takes sixteen to forty pieces a saddle, so start a chest for it early. Ask any mosshulk. They shed on everybody.",
 				"She came out of the dark, all over ash, and sang the next line at me. I'd thought there wasn't one.",
+				"He taught me every bell on that crook. That one's Petra. That one's Tam. That one's me. He's never sat down long enough to notice that they've all got homes to go to.",
 				"I told Silvan that he needn't buy any more bows, and he lied to me so nicely that I made him a pie. And I tried Cousin Amos's tent. Five minutes. I had moss on me when they found me.",
 				"Robin's the image of Yeva when she's thinking of something she shouldn't. I've told neither of them.",
-				"Aunt Edith promised my mother. She's been singing at a canvas wall for thirty-one years. He thinks that it's for the tree.",
-				"He taught me every bell on that crook. That one's Petra. That one's Tam. That one's me. He's never sat down long enough to notice that they've all got homes to go to."
+				"Aunt Edith promised my mother. She's been singing at a canvas wall for thirty-one years. He thinks that it's for the tree."
 			],
 			"day": [
 				{
@@ -1749,23 +1763,25 @@
 			"id": "robin_coll",
 			"name": "Robin Coll",
 			"job": "Magic shop, bells and hush-charms",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-medium",
 				"skin": "#9f6542",
 				"hair": "#3b2416",
 				"tunic": "#b8b092",
-				"pants": "#5a5a44"
+				"pants": "#5a5a44",
+				"cut": "mohawk",
+				"w": 0.92
 			},
 			"home": "tree",
 			"lines": [
 				"Pick a bell. That's for babies. That's for wolves. That's for uncles.",
 				"Hushfall puts beasts to sleep. Ten standing. It works better if you mean it, and it doesn't work on Uncle Wynn's goats.",
 				"I've got a cousin across the border who thinks I'm always sharp. I've got a cousin across the border who's always wrong.",
+				"We did it. The whole thing, four lines, him on that side, me on this. No. Them, not him, Ash'd kill me. And it all went still. It wasn't asleep, though. It was listening. The way that you listen for a door.",
 				"I carried Asa home. He was in the chair. He was smiling, and he had a crumb on his chin, and there hasn't been a crumb in that place for fifty years.",
 				"Mum wrote to Uncle Tarn for years. She's stopped. She says that her hand's tired. She said it as if it were a joke.",
-				"Jesse's made me eleven bells, and they're all perfect, and he keeps on melting them. I think he's nervous about the concert. Is it hot in here? It's the forge.",
-				"We did it. The whole thing, four lines, him on that side, me on this. No. Them, not him, Ash'd kill me. And it all went still. It wasn't asleep, though. It was listening. The way that you listen for a door."
+				"Jesse's made me eleven bells, and they're all perfect, and he keeps on melting them. I think he's nervous about the concert. Is it hot in here? It's the forge."
 			],
 			"day": [
 				{
@@ -1846,23 +1862,25 @@
 			"id": "clover_bramley",
 			"name": "Clover Bramley",
 			"job": "Keeper of the walking caravan",
-			"size": 1.0,
+			"size": 0.9,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#9a9a9a",
 				"tunic": "#ede8d5",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "bob",
+				"w": 1.0
 			},
 			"home": "stable",
 			"lines": [
 				"Up you come. We go when she goes. She'll go when she's finished that bush.",
 				"Saddle for a grove strider is twenty-two hide, twenty-six fiber, a dozen wood. It'll carry you, your house, and your mistakes.",
 				"My sister Dorothea knits, and I walk. Between us we've covered a great deal of ground.",
+				"Nineteen times round, and every time she stops on that corner and looks at the wall. She's waiting for something to be put in the basket. She was a calf then. She'd have been fed by hand.",
 				"Reuben thinks that I don't know about the old girl's knees. I was there when she got them. And Junie's always gone ahead. I was like that. Then I sat down on something slow, and saw it all.",
 				"I've carried magistrates and murderers. Same conversation. They all want to know whether we're nearly there.",
-				"Hanna delivered a child on that corner, and somebody had boiled the water. I've stopped there nineteen times, and nobody ever boiled ME any water.",
-				"Nineteen times round, and every time she stops on that corner and looks at the wall. She's waiting for something to be put in the basket. She was a calf then. She'd have been fed by hand."
+				"Hanna delivered a child on that corner, and somebody had boiled the water. I've stopped there nineteen times, and nobody ever boiled ME any water."
 			],
 			"day": [
 				{
@@ -1909,22 +1927,25 @@
 			"id": "jonty_bramley",
 			"name": "Jonty Bramley",
 			"job": "Clothier and spinner",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-medium",
 				"skin": "#e4b08e",
 				"hair": "#6b4a2a",
 				"tunic": "#7f9b62",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "mohawk",
+				"beard": "beard",
+				"w": 1.1
 			},
 			"home": "undyed",
 			"lines": [
 				"It's grey. That one's also grey. That one's cream, if you're feeling bold.",
 				"Tames remember being fed. So do people. I don't know much else.",
 				"Mam put me on a mosshulk before I could sit up. I fell off, and it caught me. I thought that was what the ground was like.",
+				"It isn't angry, that Titan, is it? It's just got its roots out in the cold. I know that I shouldn't have used the lot. But you'd not walk past a child.",
 				"Selah hasn't noticed the blanket. I've been ever so careful. And Mabel's in it somewhere. She'll come out for tea.",
-				"Aunt Dorothea did me a jumper with three arms. She said she'd lost count. I've kept it, in case.",
-				"It isn't angry, that Titan, is it? It's just got its roots out in the cold. I know that I shouldn't have used the lot. But you'd not walk past a child."
+				"Aunt Dorothea did me a jumper with three arms. She said she'd lost count. I've kept it, in case."
 			],
 			"day": [
 				{
@@ -1988,23 +2009,25 @@
 			"id": "marigold_bramley",
 			"name": "Marigold Bramley",
 			"job": "Card shop and lost flocks",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#ede8d5",
-				"pants": "#5a5a44"
+				"pants": "#5a5a44",
+				"cut": "bun",
+				"w": 0.96
 			},
 			"home": "notice",
 			"lines": [
 				"Lost, found or just looking? 'Just looking' is mostly lost.",
 				"Rare tames show their colors and a bit of a shimmer. If you see one, stop, breathe, get your food ready, and don't shout like my brother.",
 				"Mam drops me letters when the caravan passes. Literally. From a height.",
+				"It says 'Has anyone seen our street? We've only stepped out.' I wrote 'which street?' underneath. And the next morning, there it was in flour, or chalk, on the back: 'Yours, dear.'",
 				"Caleb brought me a street sign with nothing on it. I rubbed at it for an hour. I didn't get any letters. I got my own face, and somebody's behind it, laughing.",
 				"Linus, down in the fen, he sends me faces. I send him sheep. I think that we're courting. It's hard to tell by post.",
-				"It's the same 'y', on Pilgrim's pack and on my notice. I've been writing to whoever packed for that child. And Naomi's started asking why there's no path. She teaches there. If she asks, they'll all ask.",
-				"It says 'Has anyone seen our street? We've only stepped out.' I wrote 'which street?' underneath. And the next morning, there it was in flour, or chalk, on the back: 'Yours, dear.'"
+				"It's the same 'y', on Pilgrim's pack and on my notice. I've been writing to whoever packed for that child. And Naomi's started asking why there's no path. She teaches there. If she asks, they'll all ask."
 			],
 			"day": [
 				{
@@ -2091,7 +2114,8 @@
 				"skin": "#9b6340",
 				"hair": "#3b2416",
 				"tunic": "#d8ccaa",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "curls"
 			},
 			"home": "cottage",
 			"lines": [
@@ -2182,7 +2206,8 @@
 				"skin": "#be8c6b",
 				"hair": "#4a2218",
 				"tunic": "#c9b48a",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "full"
 			},
 			"home": "pail",
 			"lines": [
@@ -2252,13 +2277,16 @@
 			"id": "reuben_bramley",
 			"name": "Reuben Bramley",
 			"job": "Caravan driver",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#9aa87a",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "full",
+				"beard": "goatee",
+				"w": 0.9
 			},
 			"home": "warden",
 			"lines": [
@@ -2337,13 +2365,15 @@
 			"id": "hanna_bramley",
 			"name": "Hanna Bramley",
 			"job": "Traveling midwife",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#6b4a2a",
 				"tunic": "#b8b092",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "bob",
+				"w": 1.0
 			},
 			"home": "warden",
 			"lines": [
@@ -2437,7 +2467,8 @@
 				"skin": "#d39973",
 				"hair": "#6b4a2a",
 				"tunic": "#ede8d5",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "bun"
 			},
 			"home": "warden",
 			"lines": [
@@ -2515,7 +2546,8 @@
 				"skin": "#d29871",
 				"hair": "#6b4a2a",
 				"tunic": "#7f9b62",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "short"
 			},
 			"home": "warden",
 			"lines": [
@@ -2589,7 +2621,8 @@
 				"skin": "#d39972",
 				"hair": "#6b4a2a",
 				"tunic": "#9aa87a",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "long"
 			},
 			"home": "warden",
 			"lines": [
@@ -2674,13 +2707,15 @@
 			"id": "selah_bramley",
 			"name": "Selah Bramley",
 			"job": "Fleece-washer",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#8a3a1c",
 				"tunic": "#ede8d5",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "crop",
+				"w": 1.1
 			},
 			"home": "undyed",
 			"lines": [
@@ -2748,13 +2783,16 @@
 			"id": "micah_orrin",
 			"name": "Micah Orrin",
 			"job": "Bell-line walker",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#7f9b62",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "quiff",
+				"beard": "stubble",
+				"w": 1.22
 			},
 			"home": "easthut",
 			"lines": [
@@ -2816,13 +2854,15 @@
 			"id": "ezra_dunn",
 			"name": "Ezra Dunn",
 			"job": "Shepherd",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#b8b092",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "ponytail",
+				"w": 1.1
 			},
 			"home": "fold",
 			"lines": [
@@ -2922,7 +2962,9 @@
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#b8b092",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "long",
+				"w": 0.86
 			},
 			"home": "fold",
 			"lines": [
@@ -3006,13 +3048,15 @@
 			"id": "naomi_dunn",
 			"name": "Naomi Dunn",
 			"job": "Teacher",
-			"size": 1.0,
+			"size": 0.93,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#4a2218",
 				"tunic": "#7f9b62",
-				"pants": "#5a5a44"
+				"pants": "#5a5a44",
+				"cut": "short",
+				"w": 1.0
 			},
 			"home": "school",
 			"lines": [
@@ -3092,13 +3136,16 @@
 			"id": "silvan_dunn",
 			"name": "Silvan Dunn",
 			"job": "Hunter and warden",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8d5a3b",
 				"hair": "#4a2218",
 				"tunic": "#7f9b62",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "ponytail",
+				"beard": "stubble",
+				"w": 0.96
 			},
 			"home": "school",
 			"lines": [
@@ -3181,7 +3228,8 @@
 				"skin": "#a26b48",
 				"hair": "#4a2218",
 				"tunic": "#ede8d5",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "ponytail"
 			},
 			"home": "school",
 			"lines": [
@@ -3266,7 +3314,8 @@
 				"skin": "#a66e4b",
 				"hair": "#4a2218",
 				"tunic": "#d8ccaa",
-				"pants": "#6e6248"
+				"pants": "#6e6248",
+				"cut": "bun"
 			},
 			"home": "school",
 			"lines": [
@@ -3328,13 +3377,15 @@
 			"id": "jesse_dunn",
 			"name": "Jesse Dunn",
 			"job": "Bell-caster",
-			"size": 1.0,
+			"size": 1.07,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#6b4a2a",
 				"tunic": "#ede8d5",
-				"pants": "#5a5a44"
+				"pants": "#5a5a44",
+				"cut": "ponytail",
+				"w": 1.0
 			},
 			"home": "tree",
 			"lines": [
@@ -3427,13 +3478,15 @@
 			"id": "edith_vale",
 			"name": "Edith Vale",
 			"job": "Retired night-singer",
-			"size": 0.94,
+			"size": 0.968,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#e3a982",
 				"hair": "#e6e2dc",
 				"tunic": "#d8ccaa",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "bob",
+				"w": 1.0
 			},
 			"home": "arch",
 			"lines": [
@@ -3538,13 +3591,16 @@
 			"id": "amos_vale",
 			"name": "Amos Vale",
 			"job": "Tent-raiser",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#bb8461",
 				"hair": "#4a2218",
 				"tunic": "#b8b092",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "curls",
+				"beard": "braided",
+				"w": 1.13
 			},
 			"home": "arch",
 			"lines": [
@@ -3621,13 +3677,15 @@
 			"id": "judith_vale",
 			"name": "Judith Vale",
 			"job": "Beekeeper and candle-maker",
-			"size": 1.0,
+			"size": 0.92,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#d9a27c",
 				"hair": "#d9b25a",
 				"tunic": "#d8ccaa",
-				"pants": "#8a7a5a"
+				"pants": "#8a7a5a",
+				"cut": "long",
+				"w": 1.0
 			},
 			"home": "arch",
 			"lines": [
@@ -3717,7 +3775,8 @@
 				"skin": "#c9926d",
 				"hair": "#4a2218",
 				"tunic": "#ede8d5",
-				"pants": "#4a4a38"
+				"pants": "#4a4a38",
+				"cut": "braids"
 			},
 			"home": "arch",
 			"lines": [

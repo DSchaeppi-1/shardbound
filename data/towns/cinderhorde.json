@@ -1467,23 +1467,26 @@
 			"id": "kesh_coll",
 			"name": "Kesh Coll",
 			"job": "Warlord, guild leader",
-			"size": 1.0,
+			"size": 1.12,
 			"look": {
 				"model": "character-medium",
 				"skin": "#8a5b40",
 				"hair": "#2c2c3a",
 				"tunic": "#8a5a3a",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "ponytail",
+				"beard": "long",
+				"w": 1.3
 			},
 			"home": "drum",
 			"lines": [
 				"Quietly! ...No. Quieter than that. Look at the mountain.",
 				"Lava doesn't care how brave you are. Go round. When a big beast winds up, there's a glint first. That's when you roll.",
 				"My father died of smoke when I was small. I remember his hands on the drum better than I remember his face.",
+				"Listen. There, on the last note, it cracks. A year, perhaps. I haven't told Marta. The mountain noticed before I did.",
 				"Gale sits on that tortoise all afternoon. I've told them one thing that I shouldn't have. I believe they've been told by others as well. We're a loud family. We ought to be better at speaking.",
 				"Is Sorrel well? I ask for my mother. She doesn't know that I'm asking. Is she singing?",
-				"Liv mends my wrap and never asks. Last time she'd sewn a second layer in, under the jaw. It fits a hand exactly.",
-				"Listen. There, on the last note, it cracks. A year, perhaps. I haven't told Marta. The mountain noticed before I did."
+				"Liv mends my wrap and never asks. Last time she'd sewn a second layer in, under the jaw. It fits a hand exactly."
 			],
 			"day": [
 				{
@@ -1578,23 +1581,25 @@
 			"id": "yeva_coll",
 			"name": "Yeva Coll",
 			"job": "Third drum, retired",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#c98a62",
 				"hair": "#e6e2dc",
 				"tunic": "#5a4038",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "long",
+				"w": 1.22
 			},
 			"home": "yevat",
 			"lines": [
 				"Come here, let me look at you. Too thin. Too quiet. Have you eaten? Have you shouted?",
 				"Slag tortoises eat ore. Feed one and sit by it. They're warm, and the lava's cooler wherever they've slept.",
 				"Dov kept time like a heartbeat. I still come in late on the third beat, because he always waited for me.",
+				"Somebody taught me all of it once. I had my hands in warm water, and she was drying the plates. Only I never had a mother to do that, did I? It says so on the paper.",
 				"Dove waits for me on the third beat. Nobody told her to. Dov did it for seven years, and he was the only one who ever had.",
 				"You've met Nan, from the yard? I like her. We argued for an hour about how to cut a loaf. We both do it the wrong way. The same wrong way.",
-				"Halvard's been trying to tell me something since the spring. He gets as far as 'Korrun looked round', and then he has to blow his nose.",
-				"Somebody taught me all of it once. I had my hands in warm water, and she was drying the plates. Only I never had a mother to do that, did I? It says so on the paper."
+				"Halvard's been trying to tell me something since the spring. He gets as far as 'Korrun looked round', and then he has to blow his nose."
 			],
 			"day": [
 				{
@@ -1674,23 +1679,26 @@
 			"id": "bero_crook",
 			"name": "Bero Crook",
 			"job": "Ember-cook",
-			"size": 1.0,
+			"size": 0.98,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#9a9a9a",
 				"tunic": "#6d6460",
-				"pants": "#23201f"
+				"pants": "#23201f",
+				"cut": "short",
+				"beard": "braided",
+				"w": 1.0
 			},
 			"home": "crook",
 			"lines": [
 				"SIT! ...Sorry. Sit. The soup's listening.",
 				"A campfire's all you need. Meat, wood, patience. A kibble mill wants cooked meat, five berries and five fiber, and then your beasts will love you more than their mothers.",
 				"I stole her sheep and I brought them back. Forty times. She says that she knew by the third. She let me do forty.",
+				"She's building it all the way out here. For me. And I look at a stepladder and my knees go. What sort of father... don't tell her. Come up with me? Just to the first landing.",
 				"My brother Magnus says that he'll CARRY me. ...He'll carry me. Like a sack. In front of my own daughter's trams!",
 				"Mina's man makes rope. I asked him what he could do for her. 'Hold on,' he said. Best answer I ever heard, and I didn't tell him so.",
-				"Nessa wore that mask for a year. I put one on a pancake, and she laughed. Now she's making me a brave one. With a moustache. I'll have to go up, won't I?",
-				"She's building it all the way out here. For me. And I look at a stepladder and my knees go. What sort of father... don't tell her. Come up with me? Just to the first landing."
+				"Nessa wore that mask for a year. I put one on a pancake, and she laughed. Now she's making me a brave one. With a moustache. I'll have to go up, won't I?"
 			],
 			"day": [
 				{
@@ -1738,23 +1746,25 @@
 			"id": "juna_crook",
 			"name": "Juna Crook",
 			"job": "Innkeeper",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#2c2c3a",
 				"tunic": "#a33a22",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "braids",
+				"w": 0.86
 			},
 			"home": "tents",
 			"lines": [
 				"Voices down past the rope. It isn't a rule. You'll just feel silly if you don't.",
 				"The ground hums before it moves. If the birds go, you go. Your walls will keep out a beast, but not the mountain.",
 				"Mam's people are Wardens. She used to stand us in a ring at bedtime and count us. She still does. We're both over thirty-five.",
+				"He isn't flat. He was four, and he sang in the bath, and the kettle stopped. The whole camp went still. I told him he was flat, and I've told him so every year since.",
 				"Katla taught my Zeb, and she knows what I asked her. She wrote 'sings with feeling'. I've read that card more than he has.",
 				"Tarn proposed by handing me a knife, handle first. I knew what he meant. He's never handed anyone else the handle.",
-				"Embla sleeps here after nights. She talks in her sleep. She says, 'Your turn, Grandad.' I keep the next tent empty.",
-				"He isn't flat. He was four, and he sang in the bath, and the kettle stopped. The whole camp went still. I told him he was flat, and I've told him so every year since."
+				"Embla sleeps here after nights. She talks in her sleep. She says, 'Your turn, Grandad.' I keep the next tent empty."
 			],
 			"day": [
 				{
@@ -1807,23 +1817,25 @@
 			"id": "tarn_coll",
 			"name": "Tarn Coll",
 			"job": "Weaponsmith",
-			"size": 1.0,
+			"size": 1.02,
 			"look": {
 				"model": "character-medium",
 				"skin": "#b77a53",
 				"hair": "#6b4a2a",
 				"tunic": "#5a4038",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "bald",
+				"w": 0.96
 			},
 			"home": "tents",
 			"lines": [
 				"*He looks at your weapon, winces, and holds out his hand for it.*",
 				"Aethersteel is two ingots and three aether shards at a forge. You'll need to have beaten a guardian first. It knows if you haven't.",
 				"Kesh got the voice. Sorrel got the ear. I got the hammer. It's a fair split.",
+				"She always answers inside the month. It's been three. Take this. If she won't have it, look at her hands. She stops when they hurt.",
 				"Torben. *He thinks for some time.* Talks too much. *He's nearly smiling.*",
 				"If you're going by the grove, there's a parcel. It's for no one. She knows it's for no one.",
-				"Dove. Named her for Dad. She keeps time with a spoon. Same as his. I had to put the hammer down.",
-				"She always answers inside the month. It's been three. Take this. If she won't have it, look at her hands. She stops when they hurt."
+				"Dove. Named her for Dad. She keeps time with a spoon. Same as his. I had to put the hammer down."
 			],
 			"day": [
 				{
@@ -1876,23 +1888,25 @@
 			"id": "ash_coll",
 			"name": "Ash Coll",
 			"job": "Magic shop, the low songs",
-			"size": 1.0,
+			"size": 0.94,
 			"look": {
 				"model": "character-medium",
 				"skin": "#d1a384",
 				"hair": "#2c2c3a",
 				"tunic": "#a33a22",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "crop",
+				"w": 0.84
 			},
 			"home": "bells",
 			"lines": [
 				"Don't hum. Everybody hums. That's a third too high, and now I'll have it in my head all day.",
 				"Low Note staggers a crowd and buys you a breath. We'll teach it at ten standing. Use the breath.",
 				"Dad's teaching me to be quiet. I'm teaching him to read music. We're both terrible.",
+				"It doesn't end, have you noticed? It says that someone's coming, and then it stops. Fifty years we've been singing 'someone's coming'. What if we sang that they'd got here?",
 				"Anders is making me a drum that sounds like someone arriving. He says the trouble's in the hinge. He's right. It's a door. Of course it's a door.",
 				"There's a tree with a hole in it, on the border. I'm not saying anything about it. I'm just saying there's a tree.",
-				"Smidge has got one shout in her that'd take the top off the mountain. I've written her a rest that's nine bars long. She counts it like a miser.",
-				"It doesn't end, have you noticed? It says that someone's coming, and then it stops. Fifty years we've been singing 'someone's coming'. What if we sang that they'd got here?"
+				"Smidge has got one shout in her that'd take the top off the mountain. I've written her a rest that's nine bars long. She counts it like a miser."
 			],
 			"day": [
 				{
@@ -1973,23 +1987,25 @@
 			"id": "zeb_crook",
 			"name": "Zeb Crook",
 			"job": "Card stall",
-			"size": 0.98,
+			"size": 1.049,
 			"look": {
 				"model": "character-medium",
 				"skin": "#af724c",
 				"hair": "#6b4a2a",
 				"tunic": "#5a4038",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "long",
+				"w": 1.0
 			},
 			"home": "tents",
 			"lines": [
 				"Hel-LO. Hello. I sell cards. They're very fierce ones.",
 				"A guardian's armor breaks if you keep hitting it. Then it's stunned, for a second or so. That's when you do everything you've got.",
 				"Granny Yeva says I've Grandad Dov's hands. I've been drumming on things. Mum's hidden the pans.",
+				"I sing down the tube, and something sings back a bit lower, and it waits for me. It holds the note till I've got it. Teachers do that. Is it a teacher?",
 				"Korri says that it's her grandad singing back to me. She says that he's always early. He is! He is always early. How did she know?",
 				"I'm flat. Mum told me. It's all right. I just like the way it feels in my chest.",
-				"Grit can ride a rhino. I sold her a card, and she said, 'That's not how their ears go.' I've redrawn it eleven times. For accuracy.",
-				"I sing down the tube, and something sings back a bit lower, and it waits for me. It holds the note till I've got it. Teachers do that. Is it a teacher?"
+				"Grit can ride a rhino. I sold her a card, and she said, 'That's not how their ears go.' I've redrawn it eleven times. For accuracy."
 			],
 			"day": [
 				{
@@ -2067,23 +2083,25 @@
 			"id": "marta_gault",
 			"name": "Marta Gault",
 			"job": "Armorer in slag and drumhide",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#f2c4a4",
 				"hair": "#b5452a",
 				"tunic": "#6d6460",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "braids",
+				"w": 1.0
 			},
 			"home": "drum",
 			"lines": [
 				"Mind the dog. And the other dog. That one's not a dog, that's a cushion. No, it's a dog.",
 				"When a baby wants attention, press E and give it some. Do it every time. A well-loved one grows up nearly a third stronger.",
 				"I came to cure a cough. There was this enormous man, whispering to a dragon that it was being very brave.",
+				"He clears his throat before he comes through the door, so I won't hear him do it inside. Twenty-four years married, and he thinks that I don't know what quiet sounds like.",
 				"Grit followed three hounds for eleven days, and slept with her boots on for a month. And Solveig's rhinos lie down round the crater when he's bad. They're better at it than we are. They just lie down next to it.",
 				"Hugo sends me eggs packed in my own old jumpers. Mother knits them, I outgrow them, he posts them back full of breakfast.",
-				"Wilda showed me her sheet. Six marks. I've got the same six in my own book. I'd hoped that it was my hearing.",
-				"He clears his throat before he comes through the door, so I won't hear him do it inside. Twenty-four years married, and he thinks that I don't know what quiet sounds like."
+				"Wilda showed me her sheet. Six marks. I've got the same six in my own book. I'd hoped that it was my hearing."
 			],
 			"day": [
 				{
@@ -2153,23 +2171,25 @@
 			"id": "petra_crook",
 			"name": "Petra Crook",
 			"job": "Feltmaker and clothier",
-			"size": 1.0,
+			"size": 0.97,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a86b46",
 				"hair": "#e6e2dc",
 				"tunic": "#8a5a3a",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "short",
+				"w": 0.96
 			},
 			"home": "crook",
 			"lines": [
 				"One, two. Oh, sorry, love, I count people. You make three.",
 				"Berries for anything woolly. Bell ewes, rams, mosshulks. Hold your hand flat, and let it be their idea.",
 				"Bero thinks I didn't know about the sheep. I named one of them after him by the end.",
+				"I nodded off on my last watch, just a moment. I left in the morning and never told Thalen. If I'd told him, he might have slept a bit himself, all these years.",
 				"Espen dyed me a grey called Hopeful. And Rolf sleeps in the offcuts. I count one, two, Rolf. It's nice to have somebody small at the end again.",
 				"Mina wrote that her Halloran wants children. I've got the felt cut. I had it cut in the spring.",
-				"Magnus came to the kitchen window and practiced lifting a barrel. It's about Bero's size. He's a kind man. He dropped it.",
-				"I nodded off on my last watch, just a moment. I left in the morning and never told Thalen. If I'd told him, he might have slept a bit himself, all these years."
+				"Magnus came to the kitchen window and practiced lifting a barrel. It's about Bero's size. He's a kind man. He dropped it."
 			],
 			"day": [
 				{
@@ -2247,23 +2267,25 @@
 			"id": "osk_korrunson",
 			"name": "Osk Korrunson",
 			"job": "Keeper of the horn towers",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#c7a07a",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "mohawk",
+				"w": 1.0
 			},
 			"home": "tower",
 			"lines": [
 				"Hear that? No, under that. That's Dad.",
 				"The guardian altars want a sigil. Earn your guild's trust, bring twenty-five aether shards, and the envoy will make you one.",
 				"I was two. They tell me that he put me down first. He was carrying me, and he put me down, and then he went.",
+				"You're going up there. I know what for. I'm not asking you not to. But say 'Osk says the sky's all right now'. He'd want to know. He was so worried about it.",
 				"Hilda's tuned tower four high. She thinks that I think it's the wind. And Olli holds the door for him. It's four generations now, holding that door.",
 				"Yeva sits with me some nights. She sang beside him. She says he always came in a little early, because he was excited.",
-				"Brand won't sing, and he's right, and he's got the voice. Korri wants to send a toffee up. I said I'd ask the next person who was going.",
-				"You're going up there. I know what for. I'm not asking you not to. But say 'Osk says the sky's all right now'. He'd want to know. He was so worried about it."
+				"Brand won't sing, and he's right, and he's got the voice. Korri wants to send a toffee up. I said I'd ask the next person who was going."
 			],
 			"day": [
 				{
@@ -2322,13 +2344,15 @@
 			"id": "hilda_korrunson",
 			"name": "Hilda Korrunson",
 			"job": "Horn-tuner",
-			"size": 1.0,
+			"size": 1.03,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#b78c71",
 				"hair": "#4a2218",
 				"tunic": "#c7a07a",
-				"pants": "#23201f"
+				"pants": "#23201f",
+				"cut": "bun",
+				"w": 1.13
 			},
 			"home": "tower",
 			"lines": [
@@ -2421,13 +2445,16 @@
 			"id": "brand_korrunson",
 			"name": "Brand Korrunson",
 			"job": "Horn-runner and hunter",
-			"size": 1.0,
+			"size": 0.95,
 			"look": {
 				"model": "character-medium",
 				"skin": "#c38a66",
 				"hair": "#4a2218",
 				"tunic": "#a33a22",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "bald",
+				"beard": "beard",
+				"w": 1.13
 			},
 			"home": "ridgehut",
 			"lines": [
@@ -2506,13 +2533,15 @@
 			"id": "embla_korrunson",
 			"name": "Embla Korrunson",
 			"job": "Choir alto",
-			"size": 1.0,
+			"size": 1.08,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#bf8b69",
 				"hair": "#4a2218",
 				"tunic": "#c7a07a",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "curls",
+				"w": 0.92
 			},
 			"home": "tents",
 			"lines": [
@@ -2620,7 +2649,8 @@
 				"skin": "#bc8b6c",
 				"hair": "#4a2218",
 				"tunic": "#c7a07a",
-				"pants": "#23201f"
+				"pants": "#23201f",
+				"cut": "bun"
 			},
 			"home": "tower",
 			"lines": [
@@ -2708,7 +2738,8 @@
 				"skin": "#ae714b",
 				"hair": "#2c2c3a",
 				"tunic": "#a33a22",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "braid"
 			},
 			"home": "tents",
 			"lines": [
@@ -2796,7 +2827,8 @@
 				"skin": "#cea082",
 				"hair": "#2c2c3a",
 				"tunic": "#5a4038",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "crop"
 			},
 			"home": "drum",
 			"lines": [
@@ -2884,7 +2916,10 @@
 				"skin": "#c98a62",
 				"hair": "#9a9a9a",
 				"tunic": "#8a5a3a",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "crop",
+				"beard": "moustache",
+				"w": 1.22
 			},
 			"home": "low",
 			"lines": [
@@ -2961,13 +2996,15 @@
 			"id": "wilda_crook",
 			"name": "Wilda Crook",
 			"job": "Laundress of the warm pools",
-			"size": 1.0,
+			"size": 1.04,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#9a9a9a",
 				"tunic": "#5a4038",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "curls",
+				"w": 0.96
 			},
 			"home": "low",
 			"lines": [
@@ -3035,13 +3072,16 @@
 			"id": "anders_crook",
 			"name": "Anders Crook",
 			"job": "Drum-maker",
-			"size": 1.0,
+			"size": 0.96,
 			"look": {
 				"model": "character-medium",
 				"skin": "#b67b56",
 				"hair": "#4a2218",
 				"tunic": "#c7a07a",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "crop",
+				"beard": "goatee",
+				"w": 1.1
 			},
 			"home": "hoop",
 			"lines": [
@@ -3120,13 +3160,15 @@
 			"id": "katla_crook",
 			"name": "Katla Crook",
 			"job": "Whisper-teacher",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#8d5a3b",
 				"hair": "#6b4a2a",
 				"tunic": "#5a4038",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "braid",
+				"w": 0.92
 			},
 			"home": "hoop",
 			"lines": [
@@ -3215,7 +3257,8 @@
 				"skin": "#9b6544",
 				"hair": "#6b4a2a",
 				"tunic": "#c7a07a",
-				"pants": "#2e2624"
+				"pants": "#2e2624",
+				"cut": "long"
 			},
 			"home": "hoop",
 			"lines": [
@@ -3308,7 +3351,8 @@
 				"skin": "#9d6645",
 				"hair": "#6b4a2a",
 				"tunic": "#6d6460",
-				"pants": "#23201f"
+				"pants": "#23201f",
+				"cut": "crop"
 			},
 			"home": "hoop",
 			"lines": [
@@ -3390,13 +3434,15 @@
 			"id": "solveig_crook",
 			"name": "Solveig Crook",
 			"job": "Ash-rhino herder",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-feminine",
 				"skin": "#a26b49",
 				"hair": "#3b2416",
 				"tunic": "#5a4038",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "long",
+				"w": 1.0
 			},
 			"home": "herders",
 			"lines": [
@@ -3490,13 +3536,16 @@
 			"id": "torben_crook",
 			"name": "Torben Crook",
 			"job": "Hunter",
-			"size": 1.0,
+			"size": 0.99,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#d9b25a",
 				"tunic": "#a33a22",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "quiff",
+				"beard": "long",
+				"w": 1.26
 			},
 			"home": "herders",
 			"lines": [
@@ -3587,7 +3636,9 @@
 				"skin": "#c98a62",
 				"hair": "#8a3a1c",
 				"tunic": "#6d6460",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "long",
+				"w": 1.1
 			},
 			"home": "ridgehut",
 			"lines": [
@@ -3691,7 +3742,8 @@
 				"skin": "#c68a63",
 				"hair": "#8a3a1c",
 				"tunic": "#8a5a3a",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "full"
 			},
 			"home": "ridgehut",
 			"lines": [
@@ -3773,7 +3825,8 @@
 				"skin": "#c69372",
 				"hair": "#3b2416",
 				"tunic": "#8a5a3a",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "bun"
 			},
 			"home": "herders",
 			"lines": [
@@ -3865,7 +3918,8 @@
 				"skin": "#b27853",
 				"hair": "#3b2416",
 				"tunic": "#b5622a",
-				"pants": "#5a4038"
+				"pants": "#5a4038",
+				"cut": "full"
 			},
 			"home": "low",
 			"lines": [
@@ -3947,13 +4001,16 @@
 			"id": "halvard",
 			"name": "Halvard Stoor",
 			"job": "First drum, long retired",
-			"size": 0.94,
+			"size": 1.053,
 			"look": {
 				"model": "character-medium",
 				"skin": "#f2c4a4",
 				"hair": "#e6e2dc",
 				"tunic": "#b5622a",
-				"pants": "#3f3230"
+				"pants": "#3f3230",
+				"cut": "full",
+				"beard": "stubble",
+				"w": 1.3
 			},
 			"home": "tower",
 			"lines": [
@@ -4043,13 +4100,16 @@
 			"id": "espen_stoor",
 			"name": "Espen Stoor",
 			"job": "Felt-dyer",
-			"size": 1.0,
+			"size": 1.01,
 			"look": {
 				"model": "character-medium",
 				"skin": "#a77d63",
 				"hair": "#4a2218",
 				"tunic": "#6d6460",
-				"pants": "#23201f"
+				"pants": "#23201f",
+				"cut": "full",
+				"beard": "beard",
+				"w": 1.0
 			},
 			"home": "bolt",
 			"lines": [

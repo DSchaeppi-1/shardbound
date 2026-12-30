@@ -6,6 +6,9 @@ districts**. Some are dense cityscapes, others are vast jungles, swamps and
 volcanic badlands.
 
 * **Early game:** gather, craft, build a base (thatch → wood → stone → metal → aethersteel), knock out and tame creatures, breed them for better stats and mutations.
+* **Side quests:** 101 residents ask a favour of their own once they trust you (a pale blue `!`): carry a letter, sit up with somebody, choose. People talk about it afterward.
+* **Gear and engrams:** six armor sets, shields, charms and weapons that show on your character, in five qualities, with wear and repair. Every level gives engram points to spend on recipes and spells.
+* **Magic:** 43 spells in six schools. Cantrips light fires, bring water, break rock and fell trees; sorceries take time and hit hard (Bolt, Fireball, Fly, enchanted weapons); high magic slows time, subdues creatures and drains the life out of them.
 * **Mid game:** WoW-style quest givers in every guild, reputation, riding and flying mounts.
 * **Late game:** earn each guild's sigil and summon its guardian at the altar for a three-phase boss fight.
 * **Elemental mana:** the land itself radiates power - Verdance in the jungles, Gloom in the mire, Ember under the mountains, Aether in the guild cities. Mana fuels your spells, summons spirit allies of the local element, charges **ward stones** that shield your base, and is deepened at glowing **ley springs**. Guardians guard **relics** that bend your magic.
@@ -42,13 +45,15 @@ volcanic badlands.
 
 | | |
 |---|---|
+| ![inventory](docs/screenshots/inventory.png) | ![spellbook](docs/screenshots/spellbook.png) |
+| ![townsfolk](docs/screenshots/people.png) | ![high magic](docs/screenshots/falling_star.png) |
 | ![skins](docs/screenshots/skins.png) | ![new creatures](docs/screenshots/roster.png) |
 | ![guild outfits](docs/screenshots/outfits.png) | ![guild spells](docs/screenshots/spells.png) |
 | ![photo mode](docs/screenshots/photo.png) | ![fur](docs/screenshots/fur.png) |
 | ![world map](docs/screenshots/world_map.png) | ![moon](docs/screenshots/moon.png) |
 | ![grazing and sleeping](docs/screenshots/idle_life.png) | ![build mode](docs/screenshots/build_ghost.png) |
 
-*Everything is procedural geometry + CC0 textures (Poly Haven); screenshots are the Forward+ renderer.* Before / after the S29 graphics pass: [docs/screenshots/s29_before_after.jpg](docs/screenshots/s29_before_after.jpg)
+*Everything is procedural geometry + CC0 textures (Poly Haven), with item and spell icons from game-icons.net (CC BY 3.0, see [assets/CREDITS.md](assets/CREDITS.md)); screenshots are the Forward+ renderer.* Before / after the S29 graphics pass: [docs/screenshots/s29_before_after.jpg](docs/screenshots/s29_before_after.jpg)
 
 ## Run it
 1. Install **Godot 4.7.2** (standard build): https://godotengine.org/download/archive/4.7.2-stable/
@@ -69,7 +74,11 @@ Headless test: `godot --headless --path . -- --smoke`
 | 1–6, X | equip tool, eat (drinks a Mana Draught when mana is low) |
 | G / H | nearest tame: follow↔stay / breeding on↔off |
 | B | build mode — `[` `]` piece, T tier, R rotate, LMB place, X demolish |
-| C / J / F1 | crafting & inventory / quest log + journal + bestiary / controls |
+| I / C / O / L | inventory and character / crafting / engrams / spellbook (tabs of one menu, with map and quests) |
+| 7 8 9 0 | cast the four spells at hand; same key again or a dodge breaks off a casting |
+| T, right mouse | hold T and point: spell wheel; right mouse button casts the spell it points at |
+| X `,` `.` `/` | the four quick food slots |
+| J / F1 | quest log + journal + bestiary / controls |
 | F5 / F9 / Tab / Esc | save / load / free the mouse / pause menu |
 | R / K | cast your equipped guild spell / cycle the ones you know (learned from guild reputation: 10 and 30) |
 | Middle mouse | lock on to the creature ahead (camera frames it, you strafe around it); again to release |

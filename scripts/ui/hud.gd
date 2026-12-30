@@ -42,6 +42,9 @@ var title_screen: Control
 var help_label: Label
 var _district_fade := 0.0
 var _panel_mode := ""
+var menu: Control = null           # scripts/ui/character_menu.gd (full screen: crafting, inventory, spells, engrams)
+var spells: Control = null         # scripts/ui/spell_hud.gd
+const MENU_TABS := {"craft": "craft", "inventory": "inventory", "spells": "spells", "engrams": "engrams", "quests": "quests"}
 
 
 func _ready() -> void:
@@ -265,6 +268,13 @@ func _build() -> void:
 	add_child(layout)
 	layout.apply(self)
 	_refresh_hotbar()
+	menu = preload("res://scripts/ui/character_menu.gd").new()
+	root.add_child(menu)
+	menu.setup(self)
+	spells = preload("res://scripts/ui/spell_hud.gd").new()
+	root.add_child(spells)
+	root.move_child(spells, menu.get_index())
+	spells.setup(self)
 	_refresh_quests()
 	_set_help(false)
 
@@ -276,8 +286,9 @@ func _set_help(full: bool) -> void:
 	help_label.text = """WASD move   Shift sprint   Space jump / fly up   Ctrl fly down
 LMB attack / harvest   E talk, feed, ride   Q spell   F ultimate
 1 fists, 2-6 tools   X eat   G tame follow/stay   H tame breeding   V load tame   U unload tame   N tame / mount ability
+7 8 9 0 spells   right button: readied spell   T (held) spell wheel   , . / quick food
 B build mode: [ ] piece, T tier, R rotate, LMB place, X demolish
-C crafting & inventory   J quest log   F2 settings   F3 co-op   F5 save   F9 load   R guild spell (K cycle)   MMB lock-on   M map   P photo mode   Tab mouse
+I inventory   C crafting   L spells   O engrams   J quests   F2 settings   F3 co-op   F5 save   F9 load   R guild spell (K cycle)   MMB lock-on   M map   P photo mode   Tab mouse
 Taming: club or tranq it until unconscious, then E to feed.
 Breeding: tame a male + female, press H on both, keep them close.
 Riding: LMB uses the mount's own attacks. Tames ridden or following give their companion bonus (bestiary, J)."""
@@ -663,7 +674,8 @@ func toggle_world_map() -> void:
 		if pl:
 			GameState.mark_explored(pl.global_position)
 		world_map.open()
-		move_child(world_map, get_child_count() - 1)
+		if world_map.get_parent() == self:
+			move_child(world_map, get_child_count() - 1)
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		Sound.play("ui_open")
 
@@ -673,6 +685,10 @@ func world_map_open() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if menu and menu.visible and (event.is_action_pressed("pause") or (menu.tab == "map" and event.is_action_pressed("world_map"))):
+		menu.close()
+		get_viewport().set_input_as_handled()
+		return
 	if world_map_open() and (event.is_action_pressed("pause") or event.is_action_pressed("world_map")):
 		toggle_world_map()
 		get_viewport().set_input_as_handled()
@@ -695,6 +711,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("craft_menu"):
 		toggle_panel("craft")
+	elif event.is_action_pressed("inventory"):
+		toggle_panel("inventory")
+	elif event.is_action_pressed("spellbook"):
+		toggle_panel("spells")
+	elif event.is_action_pressed("engrams"):
+		toggle_panel("engrams")
 	elif event.is_action_pressed("quest_log"):
 		toggle_panel("quests")
 	elif event.is_action_pressed("settings_menu"):
@@ -703,8 +725,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		toggle_panel("coop")
 	elif event.is_action_pressed("help"):
 		_set_help(help_label.text.length() < 20)
-	elif event.is_action_pressed("world_map") and not panel.visible:
-		toggle_world_map()
+	elif event.is_action_pressed("world_map") and (menu.visible or not panel.visible):
+		menu.toggle("map")
 
 
 var title_card: VBoxContainer = null
@@ -843,8 +865,7 @@ func _hotbar_text(p: Node) -> String:
 
 
 func _refresh_hotbar() -> void:
-	if _panel_mode == "craft":
-		_fill_craft()
+	pass                          # the layout's slots refresh themselves (hud_layout.gd)
 
 
 func _refresh_quests() -> void:
@@ -854,6 +875,10 @@ func _refresh_quests() -> void:
 		var q := GameState.quest_def(a["id"])
 		var mark := "  [ready]" if GameState.quest_ready(key) else ""
 		lines.append("- %s  %d/%d%s" % [q["title"], GameState.quest_progress(key), int(q["count"]), mark])
+	for id: String in GameState.side:
+		var sq: Node = get_tree().get_first_node_in_group("side_quests")
+		if sq:
+			lines.append("- %s: %s" % [sq.quests[id]["title"], sq.step(id)["goal"]])
 	if lines.size() == 1:
 		lines.append("Find a guild quest giver (yellow !)")
 	quest_tracker.text = "\n".join(lines)
@@ -865,7 +890,26 @@ func _refresh_quests() -> void:
 
 # ------------------------------------------------------------------ panel
 
+## Something on the screen is taking the keys: a menu, a panel, the map, a pause.
+func busy() -> bool:
+	return panel.visible or (menu != null and menu.visible) or world_map_open() or paused() or (title_screen != null and title_screen.visible)
+
+
+## The quest log inside the full-screen menu (its Quests tab).
+func show_quests() -> void:
+	_panel_mode = "quests"
+	panel.visible = true
+	panel.move_to_front()
+	_fill_quests()
+
+
 func toggle_panel(mode: String) -> void:
+	if MENU_TABS.has(mode):
+		if panel.visible and _panel_mode != "quests":
+			close_panel()
+		menu.toggle(mode)
+		return
+	menu.close()
 	if panel.visible and _panel_mode == mode:
 		close_panel()
 		return
@@ -875,18 +919,17 @@ func toggle_panel(mode: String) -> void:
 	Sound.play("ui_open", null, 1.0, -6.0)
 	_set_mouse(false)
 	match mode:
-		"craft": _fill_craft()
-		"quests": _fill_quests()
 		"settings": _fill_settings()
 		"coop": _fill_coop()
 		"bestiary": _fill_bestiary()
+		"travel": _fill_travel()
 
 
 # ------------------------------------------------------------------ settings
 
 const REBINDABLE := ["move_forward", "move_back", "move_left", "move_right", "jump", "sprint", "descend",
 	"interact", "ability_q", "ability_f", "summon", "artifact_cycle", "dodge", "eat", "tame_follow", "tame_breed", "tame_load", "tame_unload",
-	"build_mode", "build_rotate", "build_tier", "craft_menu", "quest_log", "settings_menu", "coop_menu", "save", "load"]
+	"build_mode", "build_rotate", "build_tier", "craft_menu", "inventory", "spellbook", "engrams", "spell_wheel", "spell_1", "spell_2", "spell_3", "spell_4", "quick_2", "quick_3", "quick_4", "quest_log", "settings_menu", "coop_menu", "save", "load"]
 var rebinding := ""          # action waiting for a key press ("" = none)
 
 
@@ -995,6 +1038,9 @@ func _on_coop_status(t: String) -> void:
 
 
 func close_panel() -> void:
+	if menu and menu.visible:
+		menu.close()
+		return
 	panel.visible = false
 	_panel_mode = ""
 	_set_mouse(title_screen == null and not paused())
@@ -1024,117 +1070,7 @@ func _clear_panel(title: String) -> void:
 
 func _can_craft(r: Dictionary) -> bool:
 	var st: String = r.get("station", "")
-	return GameState.has_all(r["needs"]) and GameState.level >= int(r.get("level", 1)) and (st == "" or GameState.near_station(st))
-
-
-## M20: recipe cards - output icon, name, level badge, ingredient chips with
-## have / need counts (green when you have enough), station, Craft button.
-## Craftable recipes come first.
-func _fill_craft() -> void:
-	_clear_panel("Crafting")
-	var recs: Array = GameData.recipes.duplicate()
-	var ready: Array = recs.filter(func(r): return _can_craft(r))
-	var rest: Array = recs.filter(func(r): return not _can_craft(r))
-	panel_body.add_child(_label("Can craft now: %d" % ready.size(), 16, Color(0.6, 1.0, 0.6) if ready.size() > 0 else Color(0.7, 0.7, 0.7)))
-	var cards := GridContainer.new()
-	cards.columns = 2
-	cards.add_theme_constant_override("h_separation", 8)
-	cards.add_theme_constant_override("v_separation", 8)
-	cards.add_to_group("recipe_cards")
-	for r in ready + rest:
-		cards.add_child(_recipe_card(r))
-	panel_body.add_child(cards)
-	_fill_craft_inventory()
-
-
-func _recipe_card(r: Dictionary) -> Control:
-	var ok := _can_craft(r)
-	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(292, 0)
-	var edge := Color(0.55, 0.95, 0.55, 0.8) if ok else Color(UITheme.ACCENT, 0.25)
-	card.add_theme_stylebox_override("panel", UITheme.box(Color(0.08, 0.09, 0.12, 0.9) if ok else Color(0.06, 0.06, 0.08, 0.75), edge, 1, 6, 6))
-	var col := VBoxContainer.new()
-	card.add_child(col)
-	var head := HBoxContainer.new()
-	var ic := TextureRect.new()
-	ic.texture = ItemIcons.icon(r["out"])
-	ic.custom_minimum_size = Vector2(30, 30)
-	ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	head.add_child(ic)
-	var nm := _label(GameData.item_name(r["out"]) + ("  x%d" % int(r.get("count", 1)) if int(r.get("count", 1)) > 1 else ""), 15, Color(1, 1, 1) if ok else Color(0.75, 0.75, 0.72))
-	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(nm)
-	var lv := int(r.get("level", 1))
-	head.add_child(_label("Lv%d" % lv, 12, Color(1, 0.85, 0.4) if GameState.level >= lv else Color(1, 0.45, 0.4)))
-	col.add_child(head)
-	var chips := HFlowContainer.new()
-	for k in r["needs"]:
-		var have := GameState.count(k)
-		var need := int(r["needs"][k])
-		var chip := HBoxContainer.new()
-		chip.tooltip_text = GameData.item_name(k)
-		var ci := TextureRect.new()
-		ci.texture = ItemIcons.icon(k)
-		ci.custom_minimum_size = Vector2(18, 18)
-		ci.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		ci.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		chip.add_child(ci)
-		chip.add_child(_label("%d/%d" % [have, need], 12, Color(0.6, 1.0, 0.6) if have >= need else Color(1.0, 0.5, 0.45)))
-		chips.add_child(chip)
-	col.add_child(chips)
-	var st: String = r.get("station", "")
-	var foot := HBoxContainer.new()
-	if st != "":
-		var near := GameState.near_station(st)
-		var sl := _label("at a %s%s" % [GameData.building["pieces"].get(st, {}).get("name", st), "" if near else " (not near)"], 11, Color(0.7, 0.85, 1.0) if near else Color(1.0, 0.5, 0.45))
-		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		foot.add_child(sl)
-	else:
-		var sp := Control.new()
-		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		foot.add_child(sp)
-	var b := Button.new()
-	b.text = "Craft"
-	b.disabled = not ok
-	var out: String = r["out"]
-	b.pressed.connect(func(): GameState.craft(out); _fill_craft())
-	foot.add_child(b)
-	col.add_child(foot)
-	return card
-
-
-func _fill_craft_inventory() -> void:
-	panel_body.add_child(_label("\nInventory", 20, Color(1, 0.9, 0.5)))
-	var ids: Array = GameState.inventory.keys().filter(func(k): return GameState.count(k) > 0)
-	ids.sort_custom(func(a, b): return GameData.item_name(a) < GameData.item_name(b))
-	if ids.is_empty():
-		panel_body.add_child(_label("(empty)", 14))
-	var grid := GridContainer.new()
-	grid.columns = 6
-	grid.add_to_group("inventory_grid")
-	for k: String in ids:
-		var cell := VBoxContainer.new()
-		cell.custom_minimum_size = Vector2(96, 0)
-		cell.tooltip_text = "%s x%d" % [GameData.item_name(k), GameState.count(k)]
-		var ic := TextureRect.new()
-		ic.texture = ItemIcons.icon(k)
-		ic.custom_minimum_size = Vector2(36, 36)
-		ic.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-		ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		cell.add_child(ic)
-		var nl := _label("%s x%d" % [GameData.item_name(k), GameState.count(k)], 11)
-		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		nl.autowrap_mode = TextServer.AUTOWRAP_WORD
-		nl.custom_minimum_size = Vector2(96, 0)
-		cell.add_child(nl)
-		grid.add_child(cell)
-	panel_body.add_child(grid)
-	var tames: Array = []
-	for t in GameState.tames:
-		if is_instance_valid(t):
-			tames.append(t.display_name())
-	panel_body.add_child(_label("\nTames: " + (", ".join(tames) if tames.size() > 0 else "none"), 14))
+	return GameState.knows(r["out"]) and GameState.has_all(r["needs"]) and GameState.level >= int(r.get("level", 1)) and (st == "" or GameState.near_station(st))
 
 
 var bestiary_sel := ""
@@ -1162,6 +1098,7 @@ func _fill_quests() -> void:
 		panel_body.add_child(l)
 	if GameState.active_quests.is_empty():
 		panel_body.add_child(_label("No active quests.", 14))
+	_fill_side_list()
 	var RB := preload("res://scripts/magic/rebinding.gd")
 	panel_body.add_child(_label("\nThe Rebinding%s" % ("  - complete: the Accord is whole" if GameState.accord_rebound else "  - then channel the shard above the Plaza fountain"), 18, Color(1.0, 0.85, 0.5)))
 	for rl in RB.lines(get_tree()):
@@ -1308,6 +1245,7 @@ func open_npc(npc: Node, away := false) -> void:
 	panel.visible = true
 	_set_mouse(false)
 	_npc_away = away
+	_side_open = []
 	_npc_said = {} if away or npc.town == null or npc.info.is_empty() else npc.town.next_line(npc)
 	_fill_npc(npc)
 
@@ -1345,6 +1283,11 @@ func open_person(c: Node, said: Dictionary) -> void:
 	_panel_mode = "npc"
 	panel.visible = true
 	_set_mouse(false)
+	_side_open = []
+	_fill_person(c, said)
+
+
+func _fill_person(c: Node, said: Dictionary) -> void:
 	_clear_panel(str(c.info["name"]))
 	panel_body.add_child(_label("%s\n%s" % [c.info["job"], c.town.describe(c)], 14, Color(0.75, 0.8, 0.88)))
 	var l := _label("\n\"%s\"\n" % said["text"], 17, Color(0.95, 0.9, 0.75))
@@ -1353,6 +1296,97 @@ func open_person(c: Node, said: Dictionary) -> void:
 	panel_body.add_child(l)
 	if int(said["left"]) > 0:
 		panel_body.add_child(_label("Has more to tell you. Come back in a while.", 13, Color(0.7, 0.7, 0.7)))
+	_side_part(str(c.info["id"]), func(text: String) -> void: _fill_person(c, {"text": text, "left": 0}))
+
+
+var _side_open: Array = []       # [quest id, target index] of the question just asked
+
+
+## Side quests in a conversation: what they ask of you, and what you came for.
+## again.call(text) draws the panel anew with their answer.
+func _side_part(who: String, again: Callable) -> void:
+	var sq: Node = get_tree().get_first_node_in_group("side_quests")
+	if sq == null:
+		return
+	var press := func(text: String, on: bool, what: Callable) -> void:
+		var b := Button.new()
+		b.text = text
+		b.disabled = not on
+		b.pressed.connect(what, CONNECT_DEFERRED)      # it clears the panel, this button with it
+		panel_body.add_child(b)
+	if not _side_open.is_empty():
+		var id: String = _side_open[0]
+		var i: int = _side_open[1]
+		for k: Dictionary in sq.target(id, i)["picks"]:
+			press.call(k["ask"], sq.can_give(sq.target(id, i)), func() -> void:
+				_side_open = []
+				sq.meet(id, i, k["key"])
+				again.call(k["say"]))
+		return
+	for a: Array in sq.asks(who):
+		var t: Dictionary = sq.target(a[0], a[1])
+		var text := str(t["ask"])
+		for it: String in t.get("items", {}):
+			text += "  (%d / %d %s)" % [mini(GameState.count(it), int(t["items"][it])), int(t["items"][it]), GameData.item_name(it)]
+		panel_body.add_child(_label("\n" + str(sq.quests[a[0]]["title"]), 15, sq.BLUE))
+		press.call(text, sq.can_give(t), func() -> void:
+			var said: String = sq.line(a[0], a[1])
+			if t.has("picks"):
+				_side_open = a
+			else:
+				sq.meet(a[0], a[1])
+			again.call(said))
+	var q: Dictionary = sq.offer_of(who)
+	if not q.is_empty():
+		panel_body.add_child(_label("\n" + str(q["title"]), 17, sq.BLUE))
+		var l := _label("\"%s\"" % q["offer"], 15, Color(0.95, 0.9, 0.75))
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(l)
+		press.call("I'll do it", true, func() -> void:
+			sq.accept(who)
+			again.call(str(q["offer"])))
+
+
+## What you saw when you waited somewhere for a side quest.
+func open_tale(title: String, text: String) -> void:
+	_panel_mode = "tale"
+	panel.visible = true
+	_set_mouse(false)
+	_clear_panel(title)
+	var l := _label("\n%s\n" % text, 17, Color(0.88, 0.92, 1.0))
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2(600, 0)
+	panel_body.add_child(l)
+
+
+## Journal: side quests under way, with everybody still waited for.
+func _fill_side_list() -> void:
+	var sq: Node = get_tree().get_first_node_in_group("side_quests")
+	if sq == null or (GameState.side.is_empty() and GameState.side_done.is_empty()):
+		return
+	var put := func(text: String, size: int, col: Color) -> void:
+		var l := _label(text, size, col)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(600, 0)
+		panel_body.add_child(l)
+	panel_body.add_child(_label("\nSide quests (%d / %d done)" % [GameState.side_done.size(), sq.quests.size()], 18, sq.BLUE))
+	for id: String in GameState.side:
+		var many := "  (%d / %d)" % [sq.have(id), sq.need(id)] if sq.need(id) > 1 else ""
+		put.call("%s, for %s\n   %s%s" % [sq.quests[id]["title"], sq.main.town_life.whereabouts(id)["name"], sq.step(id)["goal"], many], 14, Color(0.95, 0.95, 0.9))
+		for i in (sq.step(id)["targets"] as Array).size():
+			put.call("      " + sq.describe(id, i), 13, Color(0.6, 0.65, 0.6) if sq.got(id, i) else Color(0.78, 0.85, 0.92))
+		var row := HBoxContainer.new()
+		var b := Button.new()
+		b.text = "On the compass" if GameState.side_track == id else "Show on the compass"
+		b.disabled = GameState.side_track == id
+		b.pressed.connect(func() -> void:
+			GameState.side_track = id
+			Events.quest_updated.emit(), CONNECT_DEFERRED)
+		row.add_child(b)
+		panel_body.add_child(row)
+	if not GameState.side_done.is_empty():
+		put.call("Done: " + ", ".join(GameState.side_done.keys().filter(func(k: String) -> bool: return sq.quests.has(k)).map(func(k: String) -> String: return sq.quests[k]["title"])), 13, Color(0.7, 0.75, 0.7))
 
 
 func _greet_async(label: Label, g: Dictionary) -> void:
@@ -1375,6 +1409,12 @@ func _fill_npc(npc: Node) -> void:
 		if DialogueBridge.available():
 			_greet_async(greet, g)
 		_npc_line()
+	if not _npc_away and not npc.info.is_empty():
+		_side_part(str(npc.info["id"]), func(text: String) -> void:
+			_npc_said = {"text": text, "left": 0}
+			_fill_npc(npc))
+		if not _side_open.is_empty():
+			return                       # one thing at a time
 	for key in npc.ready_quests():
 		var q := GameState.quest_def(GameState.active_quests[key]["id"])
 		var b := Button.new()
@@ -1692,3 +1732,41 @@ func tame_text(pl: Node) -> String:
 	if not parts.is_empty():
 		lines.append("Companions: " + ", ".join(parts))
 	return "\n".join(lines)
+
+
+
+# ------------------------------------------------------------------ M24 fast travel
+
+var travel_from := ""
+
+
+func open_travel(from_id: String) -> void:
+	travel_from = from_id
+	if panel.visible and _panel_mode == "travel":
+		_fill_travel()
+	else:
+		toggle_panel("travel")
+
+
+## Every attuned waystone, nearest first, with the road distance saved.
+func _fill_travel() -> void:
+	_clear_panel("Waystones - travel")
+	var here: Dictionary = GameData.waystone(travel_from)
+	var from_p: Vector3 = here.get("pos", Vector3.ZERO)
+	var known: Array = GameData.waystone_sites().filter(func(w): return GameState.waystones_known.has(w["id"]) and w["id"] != travel_from)
+	known.sort_custom(func(a, b): return (a["pos"] as Vector3).distance_to(from_p) < (b["pos"] as Vector3).distance_to(from_p))
+	var hint := _label("Walk past a waystone to attune it. %d of %d attuned." % [GameState.waystones_known.size(), GameData.waystone_sites().size()], 13, Color(0.8, 0.8, 0.75))
+	panel_body.add_child(hint)
+	if known.is_empty():
+		panel_body.add_child(_label("No other waystone is attuned yet.", 15))
+		return
+	for w: Dictionary in known:
+		var b := Button.new()
+		var km: float = (w["pos"] as Vector3).distance_to(from_p) / 1000.0
+		b.text = "%s   (%.1f km)" % [w["name"], km]
+		var wid: String = w["id"]
+		b.pressed.connect(func():
+			var pl := get_tree().get_first_node_in_group("player")
+			if pl and pl.has_method("fast_travel") and pl.fast_travel(wid):
+				close_panel())
+		panel_body.add_child(b)

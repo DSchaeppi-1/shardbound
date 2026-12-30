@@ -9,6 +9,7 @@ extends Node3D
 ## Their banner and board stay by the Plaza road (envoy_post.gd).
 
 const Body := preload("res://scripts/player/skinned_body.gd")
+const SideQuests := preload("res://scripts/npc/side_quests.gd")
 const Person := preload("res://scripts/npc/townsperson.gd")
 
 var guild: Dictionary = {}
@@ -60,12 +61,22 @@ func embody(p: Dictionary, t: Node) -> void:
 	body = dress(guild, p)
 	add_child(body)
 	_clothe(body, guild)
+	add_to_group("has_side_mark")
+	show_side_mark()
+
+
+## Their own favour, beside the guild's quests.
+func show_side_mark() -> void:
+	SideQuests.mark(self, town.main.side_quests.marks.get(info["id"], ""), 4.45 if marker.text != "" else 3.6)
 
 
 ## A body with the envoy's own face; put it in the tree, then _clothe it.
 static func dress(g: Dictionary, p: Dictionary) -> Node3D:
 	var look: Dictionary = p["look"] if p.has("look") else Body.random_look(hash(str(g.get("id", ""))))
-	var b: Node3D = Body.create(look.duplicate())
+	look = look.duplicate()
+	look["w"] = clampf(float(look.get("w", 1.0)), 0.92, 1.08)      # the guild outfit is cut for nobody in particular
+	look["h"] = float(p.get("size", 1.0))
+	var b: Node3D = Body.create(look)
 	b.name = "Body"
 	return b
 
@@ -74,7 +85,7 @@ static func _clothe(b: Node3D, g: Dictionary) -> void:
 	var t: Array = g["tint"]
 	b.build(Color(t[0], t[1], t[2]).darkened(0.1))
 	b.dress(GameData._load("outfits.json").get(str(g.get("id", "")), {}))   # M19 guild outfit
-	b.scale = Vector3.ONE * 1.08
+	b.scale = Vector3.ONE * 1.08 * float(b.look.get("h", 1.0))
 
 
 func show_out(v: bool) -> void:

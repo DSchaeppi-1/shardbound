@@ -39,6 +39,9 @@ func run(m: Node) -> void:
 	check(main.streamer.get_child_count() > 5, "terrain chunks streamed (%d)" % main.streamer.get_child_count())
 	var gy := GameData.height(p.global_position.x, p.global_position.z)
 	check(absf(p.global_position.y - gy) < 2.5, "player stands on terrain (y=%.1f ground=%.1f)" % [p.global_position.y, gy])
+	if "--gear" in OS.get_cmdline_user_args():
+		await _finish()
+		return
 	var gm: Material = main.streamer._ground_mat
 	check(gm is ShaderMaterial and (gm as ShaderMaterial).get_shader_parameter("rock_albedo") is Texture2D,
 		"terrain uses textured splat material (Poly Haven CC0)")
@@ -48,8 +51,101 @@ func run(m: Node) -> void:
 	var seen := {}
 	for i in 360:
 		var a := deg_to_rad(i)
-		seen[GameData.district_index(cos(a) * 600, sin(a) * 600)] = true
+		seen[GameData.district_index(cos(a) * GameData.TOWN_RING, sin(a) * GameData.TOWN_RING)] = true
+	seen.erase(-1)      # M24: the wilds between territories
 	check(seen.size() == 10, "all ten districts reachable around the ring")
+	# M24 wide world: towns moved out to the ring with their data; wilds between.
+	var tc_ok := true
+	var tc_min := INF
+	for ti in 10:
+		var tcen: Vector3 = GameData.town_centre(ti)
+		tc_ok = tc_ok and absf(Vector2(tcen.x, tcen.z).length() - GameData.TOWN_RING) < 70.0 and GameData.district_index(tcen.x, tcen.z) == ti
+		var tn: Vector3 = GameData.town_centre((ti + 1) % 10)
+		tc_min = minf(tc_min, Vector2(tcen.x, tcen.z).distance_to(Vector2(tn.x, tn.z)))
+	check(GameData.WORLD_RADIUS == 5600.0 and tc_ok and tc_min > 1500.0, "M24: the world is 5.6 km in radius; every town sits on its guild's ring %d m out, neighbours %.0f m apart" % [int(GameData.TOWN_RING), tc_min])
+	var tw_gid: String = GameData.guilds[1]["id"]
+	var tw_file := GameData.town_file(tw_gid)
+	var tw_c: Vector3 = GameData.town_centre(1)
+	var tw_plot: Dictionary = GameData.villages[tw_gid]["plots"][0]
+	var tw_place: Dictionary = (tw_file["places"] as Dictionary).values()[0]
+	check(Vector2(float(tw_file["centre"][0]), float(tw_file["centre"][1])).distance_to(Vector2(tw_c.x, tw_c.z)) < 1.0 \
+		and Vector2(float(tw_plot["x"]), float(tw_plot["z"])).distance_to(Vector2(tw_c.x, tw_c.z)) < 160.0 \
+		and Vector2(float(tw_place["x"]), float(tw_place["z"])).distance_to(Vector2(tw_c.x, tw_c.z)) < 160.0, "town data (places, plots, doors, paths) moves with its town")
+	var off2: Vector2 = GameData.town_shift[tw_gid]
+	var old_h: float = GameData._old_terrain(tw_c.x - off2.x + 20.0, tw_c.z - off2.y - 15.0)
+	var new_h: float = GameData.height(tw_c.x + 20.0, tw_c.z - 15.0)
+	check(absf(old_h - new_h) < 0.6, "a moved town keeps the ground it was designed on (%.2f vs %.2f m)" % [new_h, old_h])
+	var wild_ids := {}
+	var wild_peak := 0.0
+	var wild_wet := 0
+	for wi in 1440:
+		var wa := deg_to_rad(wi * 0.25)
+		for wr in [1200.0, 1900.0, 4300.0]:
+			var wx: float = cos(wa) * wr
+			var wz: float = sin(wa) * wr
+			var wg := GameData.guild_at(wx, wz)
+			if wg.get("wild", false):
+				wild_ids[str(wg["id"])] = true
+				wild_peak = maxf(wild_peak, GameData.height(wx, wz))
+				if not GameData.fluid_at(wx, wz).is_empty():
+					wild_wet += 1
+	var mid := (GameData.town_centre(0) + GameData.town_centre(1)) * 0.5
+	check(wild_ids.size() >= 5 and wild_peak > 70.0 and wild_wet > 40 and GameData.is_wild(mid.x, mid.z), "the wilds between territories: %s, ridges to %.0f m, %d wet samples (lakes / fens)" % [wild_ids.keys(), wild_peak, wild_wet])
+	# M24 phase 2: roads from the plaza to every town; scatter and herds per region.
+	var road_ok := true
+	var road_wild := 0
+	var road_bad: Array = []
+	for ri in 10:
+		var tcen2: Vector3 = GameData.town_centre(ri)
+		for k in 20:
+			var t := 0.08 + float(k) / 20.0 * 0.8
+			var base_p := Vector2(tcen2.x, tcen2.z) * t
+			# the road meanders: search sideways for it
+			var best_d := INF
+			for sx in range(-60, 61, 2):
+				var dirr := Vector2(tcen2.x, tcen2.z).normalized()
+				var q := base_p + Vector2(-dirr.y, dirr.x) * float(sx)
+				best_d = minf(best_d, GameData.road_dist(q.x, q.y))
+				if GameData.on_road(q.x, q.y) and GameData.is_wild(q.x, q.y):
+					road_wild += 1
+					if GameData.ground_layer(q.x, q.y) < 0.6 or GameData.range_at(q.x, q.y) > 0.3:
+						road_ok = false
+						road_bad.append("layer/range at %s" % q)
+			if best_d >= 2.0:
+				road_ok = false
+				road_bad.append("no road near %s (%.1f)" % [base_p, best_d])
+	check(road_ok and road_wild > 100, "a cobbled road runs from the plaza to each of the ten towns, through passes in the ranges (%d road samples in the wilds) %s" % [road_wild, road_bad.slice(0, 3)])
+	var pine := false
+	var ranges: Dictionary = GameData.wilds.get("mountains", {})
+	pine = str(ranges.get("tree", "")) == "tree_pine" and main.streamer.RESOURCE_DEFS.has("tree_pine") and main.streamer._meshes.has("pine")
+	var regions_ok := true
+	for wreg: Dictionary in GameData.wilds.get("regions", []):
+		regions_ok = regions_ok and main.streamer.RESOURCE_DEFS.has(str(wreg.get("tree", ""))) and not (wreg.get("creatures", []) as Array).is_empty() \
+			and (wreg["creatures"] as Array).all(func(cid): return GameData.species.has(cid))
+	check(pine and regions_ok, "each wild region has its own trees (pines on the ranges) and a creature list of real species")
+	var hd_reg: Dictionary = GameData.wilds["regions"][1]
+	var hd_at := p.global_position + Vector3(0, 0, 40)
+	var hd_n: int = 0
+	for hdk in 5:
+		hd_n = maxi(hd_n, main.spawner._spawn_herd("plumb_ox", hd_at, 5, hd_reg))
+	var hd_none: int = main.spawner._spawn_herd("greycoat_wolf", hd_at, 5, hd_reg)
+	for n in main.spawner.get_children():
+		if n is Creature and not n.tamed and n.global_position.distance_to(hd_at) < 20.0:
+			n.queue_free()
+	check(hd_n >= 1 and hd_none == 0, "grazers on the plains come in herds (%d extra), wolves don't" % hd_n)
+	# M24: wilderness terrain must stay cheap (heights are sampled millions of times).
+	var hb_t0 := Time.get_ticks_usec()
+	var hb_sum := 0.0
+	for hb in 20000:
+		hb_sum += GameData.height(1400.0 + float(hb % 200) * 3.1, -900.0 + float(hb / 200) * 3.3)
+	var hb_us := float(Time.get_ticks_usec() - hb_t0) / 20000.0
+	var hg_t0 := Time.get_ticks_usec()
+	var gtc: Vector3 = GameData.town_centre(1)
+	for hb in 20000:
+		hb_sum += GameData.height(gtc.x + float(hb % 200) * 0.5, gtc.z + float(hb / 200) * 0.5)
+	var hg_us := float(Time.get_ticks_usec() - hg_t0) / 20000.0
+	print("height(): wilds %.1f us, town %.1f us" % [hb_us, hg_us])
+	check(hb_us < 40.0 and hg_us < 40.0, "terrain height stays cheap in the wilds (%.1f us) and round the towns (%.1f us)" % [hb_us, hg_us])
 
 	# Harvesting
 	var nodes := get_tree().get_nodes_in_group("harvestable")
@@ -321,6 +417,8 @@ func run(m: Node) -> void:
 	BS.spawn_piece(main, "forge", "stone", forge_xf, Vector2i(9980, 9980), 0, "9980,9980,0,forge")
 	var lvl0 := GameState.level
 	GameState.level = maxi(lvl0, 6)   # ingots are level 6
+	check(not GameState.craft("metal_ingot"), "an engram nobody learned can't be crafted")
+	GameState.known["metal_ingot"] = true
 	for i in 10:
 		GameState.craft("metal_ingot")
 	GameState.level = lvl0
@@ -670,9 +768,12 @@ func run(m: Node) -> void:
 			break
 		await frames(1)
 	check(gf.patches.size() == (2 * gf.RING + 1) * (2 * gf.RING + 1), "grass ring of %d patches around the player" % gf.patches.size())
-	var jg := GameData.district_center(1, 320.0)
+	# The pre-M24 spots on Thornwild's centre line, moved with the town (same ground as before).
+	var jg_off: Vector2 = GameData.town_shift[GameData.guilds[1]["id"]]
+	var jg_a := 1.5 / 10.0 * TAU - PI
+	var jg := Vector3(cos(jg_a) * 320.0 + jg_off.x, 0, sin(jg_a) * 320.0 + jg_off.y)
 	for rr in [260.0, 300.0, 360.0, 420.0, 480.0, 540.0]:   # a mostly dry jungle spot (lakes have no grass)
-		var cand := GameData.district_center(1, rr)
+		var cand := Vector3(cos(jg_a) * rr + jg_off.x, 0, sin(jg_a) * rr + jg_off.y)
 		var dry := 0
 		for sx in range(-36, 37, 12):
 			for sz in range(-36, 37, 12):
@@ -684,7 +785,8 @@ func run(m: Node) -> void:
 	jg.y = GameData.height(jg.x, jg.z) + 1.0
 	var gp0 := p.global_position
 	p.global_position = jg
-	await frames(2)
+	for i in 2:
+		await get_tree().process_frame   # grass updates in _process (physics frames can burst past it)
 	var near_built: int = gf.patches.size()
 	for i in 200:
 		if gf._queue.is_empty():
@@ -692,7 +794,7 @@ func run(m: Node) -> void:
 		await frames(1)
 	check(near_built >= 9 and near_built < 49, "teleport builds the nearest grass at once and queues the ring (%d now)" % near_built)
 	var jungle_blades: int = gf.blade_count()
-	check(jungle_blades > 2000, "jungle grass streams in as the player moves (%d blades)" % jungle_blades)
+	check(jungle_blades > 2000, "jungle grass streams in as the player moves (%d blades at %s, %s)" % [jungle_blades, jg, GameData.guild_at(jg.x, jg.z).get("id", "plaza")])
 	var leaf_m: Material = main.streamer._mat("leaf")
 	check(leaf_m is ShaderMaterial and float((leaf_m as ShaderMaterial).get_shader_parameter("sway")) > 0.0 and main.streamer._mat("bark") is StandardMaterial3D, "canopies sway in the wind, bark stays solid")
 	var wet := 0
@@ -812,8 +914,8 @@ func run(m: Node) -> void:
 		var tex: Texture2D = II.icon(iid)
 		var img := tex.get_image()
 		var opaque := 0
-		for yy in range(0, 32, 2):
-			for xx in range(0, 32, 2):
+		for yy in range(0, img.get_height(), 2):
+			for xx in range(0, img.get_width(), 2):
 				if img.get_pixel(xx, yy).a > 0.5:
 					opaque += 1
 		icons_ok = icons_ok and opaque > 20
@@ -831,14 +933,16 @@ func run(m: Node) -> void:
 			break
 	check(mmap.builds > b0 and absf(mmap.center.x - p.global_position.x) < 5.0, "minimap rebuilds in the background when you move")
 	p.global_position = mp0
-	main.hud.toggle_panel("craft")
+	main.hud.toggle_panel("inventory")
 	var grids := get_tree().get_nodes_in_group("inventory_grid")
 	check(grids.size() == 1 and grids[0].get_child_count() == GameState.inventory.keys().filter(func(k): return GameState.count(k) > 0).size(), "inventory shows an icon grid")
+	main.hud.toggle_panel("craft")
+	await frames(2)
 	var rcards := get_tree().get_nodes_in_group("recipe_cards")
 	var rc_ready := GameData.recipes.filter(func(r): return main.hud._can_craft(r)).size()
-	var rc_first_ok: bool = rc_ready == 0 or not (rcards[0].get_child(0).get_child(0).get_child(2).get_child(-1) as Button).disabled
-	check(rcards.size() == 1 and rcards[0].get_child_count() == GameData.recipes.size() and rc_first_ok, "crafting shows recipe cards (%d), craftable ones (%d) first" % [GameData.recipes.size(), rc_ready])
-	main.hud.close_panel()
+	check(main.hud.menu.cells.size() == GameData.recipes.size() and (rc_ready == 0 or rcards[0].get_child_count() == rc_ready), "crafting shows every recipe (%d), craftable ones (%d) first" % [GameData.recipes.size(), rc_ready])
+	main.hud.toggle_panel("craft")
+	check(not main.hud.menu.visible, "the same key closes the menu again")
 
 	# Performance pass: visibility ranges + shadow policy
 	var lod_ok := 0
@@ -1524,6 +1628,7 @@ func run(m: Node) -> void:
 	await frames(2)
 	var h_a: float = GameState.health
 	boss.perform({"type": "slam", "radius": 5.0, "windup": 0.5})
+	check(boss.body.move_anim == "pound" and boss.body.windup_t > 0.0, "guardians gather into a move pose during the telegraph (slam -> pound)")
 	check(boss.strikes.size() == 1, "slam is telegraphed before it lands")
 	boss._tick_strikes(1.0)
 	check(GameState.health < h_a and boss.strikes.is_empty(), "standing in a slam hurts")
@@ -1788,7 +1893,7 @@ func run(m: Node) -> void:
 	check(main.far_terrain.built and main.far_terrain.mesh.get_faces().size() > 100000, "far terrain backdrop builds off-thread (%d frames)" % ft_wait)
 	check(main.far_terrain.skyline != null and main.far_terrain.skyline.multimesh.instance_count > 200, "distant cities have a skyline (%d towers)" % (main.far_terrain.skyline.multimesh.instance_count if main.far_terrain.skyline else 0))
 	var ft_noise := FastNoiseLite.new()
-	check(main.far_terrain.ring_height(0, 2400, ft_noise) > 120.0 and main.far_terrain.ring_height(0, 600, ft_noise) == 0.0, "mountains rise past the world edge, not inside it")
+	check(main.far_terrain.ring_height(0, GameData.WORLD_RADIUS + 1000.0, ft_noise) > 120.0 and main.far_terrain.ring_height(0, GameData.WORLD_RADIUS * 0.5, ft_noise) == 0.0, "mountains rise past the world edge, not inside it")
 
 	# Elemental mana
 	var art_saved: Array = GameState.artifacts.duplicate()
@@ -2199,7 +2304,7 @@ func run(m: Node) -> void:
 	hl_ok = hl_ok and hl.vitals.is_ancestor_of(main.hud.bars["health"]) and hl.vitals.is_ancestor_of(main.hud.bars["mana"]) and hl.vitals.is_ancestor_of(main.hud.bars["stamina"]) and hl.slots.size() == 11
 	main.hud.close_panel()
 	hl.portrait.emit_signal("pressed")
-	var hl_inv: bool = main.hud.panel.visible and main.hud._panel_mode == "craft"
+	var hl_inv: bool = main.hud.menu.visible and main.hud.menu.tab == "inventory"
 	main.hud.close_panel()
 	check(hl_ok and hl_inv and (hl.slots["q"]["button"] as Button).tooltip_text.begins_with("[Q]"), "HUD layout: minimap + quest cards in a top corner, vitals + hotbar bottom middle, keys on slots, clickable portrait bottom-right opens the inventory")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -2728,6 +2833,16 @@ func run(m: Node) -> void:
 	check(GameState.inventory.is_empty() and GameState.level == 1 and GameState.tames.is_empty(), "quit to title resets the run state (was level %d)" % menu_lvl)
 
 	await _m23(p)
+	await _m24_bandits(p)
+	await _m24_travel(p)
+	await _finish()
+
+
+## The last part (also run alone with --gear), then the verdict.
+func _finish() -> void:
+	var gt := preload("res://tests/gear_magic_test.gd").new()
+	add_child(gt)
+	await gt.run(self)
 	print("=== %d passed, %d failed ===" % [passes, failures.size()])
 	for f in failures:
 		print("FAILED: ", f)
@@ -2825,6 +2940,7 @@ func _town_life(p: Node3D) -> void:
 	check(through.is_empty(), "nobody walks through a planned house, a temple or a hall %s" % [through])
 	check(hops.is_empty() and jump < 3.2 and dash < 6.5, "residents walk their routes without jumping (fastest second %.1f m, running %.1f m) %s" % [jump, dash, hops])
 	await _envoys(p)
+	await _side_quests(p)
 	# In the street: bodies near the player, a talk, and the walk waits for it.
 	var keep: Array = [p.global_position, main.time_of_day, GameState.people_met.duplicate(true)]
 	GameState.people_met = {}
@@ -2920,6 +3036,164 @@ func _envoys(p: Node3D) -> void:
 	main.time_of_day = keep[1]
 	p.global_position = keep[0]
 	main.streamer.ensure_loaded(keep[0])
+
+
+## Every side quest, played from the offer to the echo, once with the first and once with the last choice.
+func _side_quests(p: Node3D) -> void:
+	var sq: Node = main.side_quests
+	var tl: Node3D = main.town_life
+	var keep := {"pos": p.global_position, "time": main.time_of_day, "inv": GameState.inventory.duplicate(true), "met": GameState.people_met.duplicate(true),
+		"rep": GameState.reputation.duplicate(true), "level": GameState.level, "xp": GameState.xp, "boss": GameState.bosses_defeated.duplicate(true), "stats": [GameState.health, GameState.mana]}
+	var stuck: Array = []
+	var picks := 0
+	var echoes := 0
+	var deep: Array = []
+	for turn in 2:
+		GameState.side = {}
+		GameState.side_done = {}
+		for id: String in sq.quests:
+			GameState.people_met[id] = [3, -1e9]
+			var early: bool = not sq.offer_of(id).is_empty()
+			GameState.people_met[id] = [4, -1e9]
+			if early or sq.offer_of(id).is_empty():
+				stuck.append(id + " offer")
+			sq.accept(id)
+			for guard in 12:
+				if not GameState.side.has(id):
+					break
+				var at := int(GameState.side[id]["step"])
+				var ts: Array = sq.step(id)["targets"]
+				for i in ts.size():
+					if not GameState.side.has(id) or int(GameState.side[id]["step"]) != at:
+						break
+					var t: Dictionary = ts[i]
+					if t.has("who"):
+						if sq.asks(t["who"]).is_empty() or sq.marks.get(t["who"], "") != "?" or str(sq.line(id, i)) == "" or sq.where(t).length() < 20.0 or sq.describe(id, i).contains(": -"):
+							stuck.append("%s step %d %s" % [id, at, t["who"]])
+						for it: String in t.get("items", {}):
+							GameState.inventory.erase(it)
+							if sq.can_give(t) or sq.meet(id, i):
+								stuck.append(id + " takes nothing for something")
+							GameState.inventory[it] = int(t["items"][it])
+						var ks: Array = t.get("picks", [])
+						picks += int(not ks.is_empty())
+						sq.meet(id, i, "" if ks.is_empty() else str(ks[0 if turn == 0 else -1]["key"]))
+					elif t.has("place"):
+						p.global_position = sq.where(t)
+						if turn == 0:
+							var fl := GameData.fluid_at(p.global_position.x, p.global_position.z)
+							if float(fl.get("level", -INF)) - p.global_position.y > 1.2:
+								deep.append("%s %s" % [id, t["place"]])
+						if t.has("from"):
+							main.time_of_day = fposmod(float(t["to"]) + 0.5, 24.0) / 24.0
+							sq.wait(float(t["min"]) + 1.0)
+							if sq.is_open(t) or sq.got(id, i):
+								stuck.append(id + " at any hour")
+							main.time_of_day = (float(t["from"]) + 0.2) / 24.0
+						sq.wait(float(t["min"]) * 0.5)
+						if sq.got(id, i):
+							stuck.append(id + " too soon")
+						if turn == 1:                   # saved and loaded halfway
+							GameState.side = JSON.parse_string(JSON.stringify(GameState.side))
+						sq.wait(float(t["min"]) * 0.6)
+						if main.hud._panel_mode != "tale" or not main.hud.panel.visible:
+							stuck.append(id + " tells nothing")
+						main.hud.close_panel()
+					else:
+						for k in int(t["count"]):
+							GameState.notify(t["kind"], t["target"])
+			if not GameState.side_done.has(id):
+				stuck.append(id + " never ends")
+				GameState.side.erase(id)
+				continue
+			for a: Dictionary in sq.quests[id]["after"]:
+				if not a.has("pick") or GameState.side_done[id]["picks"].has(a["pick"]):
+					echoes += int(sq.news(a["who"]) != "")
+			if sq.news(id) != "":
+				stuck.append(id + " repeats itself")
+	check(sq.quests.size() == 101 and stuck.is_empty() and picks == 120 and echoes >= 202, "all %d side quests can be played to the end, twice (%d choices, %d echoes) %s" % [sq.quests.size(), picks, echoes, str(stuck.slice(0, 6))])
+	# Whoever is asked for can be met: in the open, or in a room with a seat left for them.
+	var hidden: Array = []
+	var asked_for := {}
+	for q: Dictionary in sq.quests.values():
+		asked_for[q["id"]] = true
+		for st: Dictionary in q["steps"]:
+			for t: Dictionary in st["targets"]:
+				if t.has("who"):
+					asked_for[t["who"]] = true
+	var least := 48
+	for who: String in asked_for:
+		var found: Array = tl._found[who]
+		var open_h := 0
+		for h in 48:
+			var w: Dictionary = tl.at(found[0], found[1], h * 30.0 + 5.0)
+			open_h += int(w["out"] or (main.interiors.towns[found[0]["guild"]] as Dictionary).has(w["place"]))
+		least = mini(least, open_h)
+		if open_h < 24:
+			hidden.append("%s %d" % [who, open_h])
+	check(hidden.is_empty(), "all %d people the side quests send you to can be met at least half the day (least %.1f h) %s" % [asked_for.size(), least * 0.5, str(hidden)])
+	check(deep.is_empty(), "nobody is sent to wait under water %s" % str(deep))
+	# In conversation: the favour is offered, taken, and followed on the compass, the card and the journal.
+	GameState.side = {}
+	GameState.side_done = {}
+	GameState.people_met = {"oriel_thwaite": [3, -1e9]}
+	GameState.inventory = {}
+	var o: Node3D = main.npcs[0]
+	var labels := func() -> String:
+		var out := ""
+		for l in main.hud.panel_body.find_children("*", "Label", true, false):
+			out += l.text + "\n"
+		return out
+	var press := func(what: String) -> bool:
+		for b: Button in main.hud.panel_body.find_children("*", "Button", true, false):
+			if b.text.begins_with(what) and not b.disabled:
+				b.pressed.emit()
+				return true
+		return false
+	main.hud.open_npc(o)
+	var offered: bool = labels.call().contains("The Dented Page") and o.get_node("SideMark").text == "!"
+	press.call("I'll do it")
+	await frames(2)
+	main.hud.close_panel()
+	var taken: bool = GameState.side_track == "oriel_thwaite" and sq.points().size() == 4 and main.hud.compass.markers().filter(func(m: Dictionary) -> bool: return m["color"] == sq.BLUE).size() == 4
+	main.hud.toggle_panel("quests")
+	var book: String = labels.call()
+	main.hud.close_panel()
+	for i in 3:
+		sq.meet("oriel_thwaite", i)
+	main.hud.open_npc(o)
+	press.call("Tell her what the hands found")
+	await frames(2)
+	var asked: bool = labels.call().contains("a ten, begun and not finished") and GameState.side.has("oriel_thwaite")
+	press.call("Put it in the record")
+	await frames(2)
+	var ended: bool = labels.call().contains("a member of the public") and GameState.side_done.has("oriel_thwaite") and GameState.count("aether_shard") == 4
+	main.hud.close_panel()
+	check(offered and taken and book.contains("Henrietta Marsh, Gilded Tally: ") and asked and ended, "a side quest runs through talk, compass and journal (%s %s %s %s)" % [offered, taken, asked, ended])
+	var said: Array = []
+	for i in 2:
+		GameState.people_met["ansel_thwaite"] = [2, -1e9]
+		var who := Node3D.new()
+		who.set_script(preload("res://scripts/npc/townsperson.gd"))
+		who.info = tl._found["ansel_thwaite"][1]
+		said.append(tl.next_line(who)["text"])
+		who.free()
+	check(str(said[0]).begins_with("Oriel has entered my page") and said[1] != said[0], "people speak of what you did, once")
+	GameState.side = {}
+	GameState.side_done = {}
+	GameState.side_track = ""
+	GameState.people_met = keep["met"]
+	GameState.inventory = keep["inv"]
+	GameState.reputation = keep["rep"]
+	GameState.level = keep["level"]
+	GameState.xp = keep["xp"]
+	GameState.bosses_defeated = keep["boss"]
+	GameState.health = keep["stats"][0]
+	GameState.mana = keep["stats"][1]
+	main.time_of_day = keep["time"]
+	p.global_position = keep["pos"]
+	main.streamer.ensure_loaded(keep["pos"])
+	Events.quest_updated.emit()
 
 
 func _explorer_notes(p: Node3D) -> void:
@@ -3251,6 +3525,22 @@ func _m23(p: Node3D) -> void:
 	p.shove = Vector3.ZERO
 	p.slowed = 0.0
 	br.queue_free()
+	# Balance caps: no single wild hit or ability takes most of the walker's health.
+	var big := Creature.new()
+	big.setup("heath_drake", 30)
+	main.spawner.add_child(big)
+	big.global_position = p.global_position + Vector3(0, 0, 2.0)
+	big.set_physics_process(false)
+	var hp_b: float = GameState.health
+	big._land_move(p, {"dmg": 1.6})
+	var hit_frac: float = (hp_b - GameState.health) / GameState.max_health
+	GameState.health = GameState.max_health
+	big._land_move(p, {"dmg": 2.2, "ability": true})
+	var ab_frac: float = (GameState.max_health - GameState.health) / GameState.max_health
+	GameState.health = GameState.max_health
+	p.dots.clear()
+	big.queue_free()
+	check(hit_frac <= 0.56 and ab_frac <= 0.41 and hit_frac > 0.2, "balance: a level-30 drake's heaviest hit takes at most 55%% of your health (%.0f%%), its breath at most 40%% (%.0f%%)" % [hit_frac * 100.0, ab_frac * 100.0])
 	# Claw rake bleeds a creature; a tame's tail slam hits everything around it.
 	var tm := _make_tame("ridgeback_saurid", true, base)
 	var v1 := Creature.new()
@@ -3302,6 +3592,9 @@ func _m23(p: Node3D) -> void:
 	var used: bool = drake.use_ability(true, null)
 	check(used and fp.lit and fp.blaze_t > 0.0 and foe.hp < fh and GameState.mana < m0 and not foe.dots.is_empty(), "Fire Breath burns the foe in its cone and lights the campfire (blazing) for %d mana" % int(m0 - GameState.mana))
 	check(not drake.use_ability(true, null), "abilities have a cooldown")
+	var AFXt = preload("res://scripts/fx/ability_fx.gd")
+	fp._process(0.1)
+	check(int(AFXt.fired.get("breath", 0)) >= 1 and fp._flames != null and fp._flames.emitting and Sound.has_sound("breath_fire"), "fire breath pours a particle flame cone (with a roar of fire); the stoked hearth blazes with flames")
 	foe.queue_free()
 	fp.lit = false
 	p.global_position = base + Vector3(0, 0, 5.5)
@@ -3311,6 +3604,9 @@ func _m23(p: Node3D) -> void:
 	GameState.add_item("raw_meat", 10, true)
 	GameState.add_item("wood", 10, true)
 	fp.blaze_t = 100.0
+	drake.state = Creature.State.FOLLOW
+	drake.global_position = p.global_position + Vector3(3, 0, 0)
+	GameState.refresh_companions()      # drake cook_yield 1.5 x blaze 1.5 = 2.25: every craft gives 2+
 	var ck0 := GameState.count("cooked_meat")
 	for i in 6:
 		GameState.craft("cooked_meat")
@@ -3321,8 +3617,8 @@ func _m23(p: Node3D) -> void:
 	# Companion bonuses: a following mosshulk boosts fibre and carry weight.
 	var mh := _make_tame("mosshulk", true, p.global_position + Vector3(3, 0, 0))
 	mh.state = Creature.State.FOLLOW
-	var carry0 := GameState.max_carry()
 	GameState.refresh_companions()
+	var carry0 := GameState.max_carry() / GameState.companion_bonus("carry")   # base carry, without companions
 	check(is_equal_approx(GameState.companion_bonus("harvest_fiber"), 1.6) and GameState.max_carry() > carry0 * 1.4, "companion bonus: a following Mosshulk gives +60%% fibre and +50%% carry (%.0f -> %.0f)" % [carry0, GameState.max_carry()])
 	var HS = preload("res://scripts/world/harvestable.gd")
 	var bush := StaticBody3D.new()
@@ -3354,7 +3650,8 @@ func _m23(p: Node3D) -> void:
 	var d_veil: float = wild._player_dist()
 	check(lynx.veiled and GameState.veil_t > 0.0 and d_veil > d_plain * 2.5, "Shadow Veil: wild creatures sense you at a third of the range (%.0f m reads as %.0f m)" % [d_plain, d_veil])
 	lynx.use_ability(true, null)
-	check(not lynx.veiled, "the veil toggles off")
+	var veil_on: bool = lynx.body.find_children("*", "MeshInstance3D", true, false).any(func(m): return m.material_overlay != null)
+	check(not lynx.veiled and int(AFXt.fired.get("veil", 0)) >= 1 and not veil_on and Sound.has_sound("shimmer"), "the veil shimmers while on and toggles off cleanly")
 	var hud_t := get_tree().get_first_node_in_group("hud")
 	var tt: String = hud_t.tame_text(p) if hud_t else ""
 	check(tt.contains("[N]") and tt.contains("Shadow Veil"), "HUD shows the nearest tame's ability and key (%s)" % tt.replace("\n", " | "))
@@ -3363,6 +3660,7 @@ func _m23(p: Node3D) -> void:
 	# Senses, mend, leap, lullaby, dig.
 	var owl := _make_tame("stilt_owl", true, p.global_position + Vector3(2, 0, 1))
 	owl.use_ability(true, null)
+	check(int(AFXt.fired.get("ping", 0)) >= 1 and Sound.has_sound("heartbeat"), "senses send a radar ping across the ground; Heartbeat Sense thumps while active")
 	check(GameState.senses.has("heartbeat") and float(GameState.senses["heartbeat"]["range"]) >= 150.0, "Heartbeat Sense shows every creature within %d m on the minimap" % int(GameState.senses.get("heartbeat", {}).get("range", 0)))
 	var mm := get_tree().get_first_node_in_group("minimap")
 	if mm:
@@ -3382,6 +3680,16 @@ func _m23(p: Node3D) -> void:
 	GameState.mana = GameState.max_mana()
 	badger.use_ability(true, null)
 	check(GameState.count("stone") > st0, "Dig turns up buried stone (+%d)" % (GameState.count("stone") - st0))
+	var snail := _make_tame("gapshell_snail", true, p.global_position + Vector3(2, 0, -2))
+	GameState.mana = GameState.max_mana()
+	snail.use_ability(true, null)
+	var bubble: Node = p.get_node_or_null("WardBubble")
+	p.take_damage(p.ward_hp + 1.0, 0.0, null)
+	await frames(2)
+	check(bubble != null and p.ward_hp <= 0.0 and p.get_node_or_null("WardBubble") == null, "Shell Ward shows a bubble that pops when the ward is spent")
+	GameState.health = GameState.max_health
+	snail.queue_free()
+	GameState.tames.erase(snail)
 	var goat := _make_tame("hook_goat", true, p.global_position + Vector3(-1, 0, 2))
 	goat.use_ability(true, null)
 	check(p.leap_v.length() > 3.0 and p._leap_up > 5.0, "Updraft Leap launches you forward and up")
@@ -3430,4 +3738,205 @@ func _m23(p: Node3D) -> void:
 			c.queue_free()
 	GameState.senses.clear()
 	GameState.refresh_companions()
+	await frames(2)
+
+
+
+const Bandit_ := preload("res://scripts/creatures/bandit.gd")
+
+
+## M24 phase 3: bandit camps (sites, structures, crews, archers, clearing, loot).
+func _m24_bandits(p: Node3D) -> void:
+	var bc: Node = main.bandit_camps
+	var by_size := {}
+	var spread_ok := true
+	for st: Dictionary in bc.sites:
+		by_size[st["size"]] = int(by_size.get(st["size"], 0)) + 1
+		var sp3: Vector3 = st["pos"]
+		spread_ok = spread_ok and GameData.is_wild(sp3.x, sp3.z) and GameData.fluid_at(sp3.x, sp3.z).is_empty()
+		for ti in 10:
+			spread_ok = spread_ok and GameData.territory_dist(ti, sp3.x, sp3.z) >= 900.0
+	var want: Dictionary = GameData.bandit_cfg["camps"]
+	var far_ok := true
+	for st: Dictionary in bc.sites:
+		if st["size"] != "keep" and Vector2(st["pos"].x, st["pos"].z).length() < float(want[st["size"]].get("min_r", 0.0)):
+			far_ok = false
+	var bt := Bandit_.new()
+	bt.setup("bandit_thug", 1)
+	var hp1: float = bt.max_hp
+	var dm1: float = bt.stat("damage")
+	bt.free()
+	var bt20 := Bandit_.new()
+	bt20.setup("bandit_thug", 20)
+	var scale_ok: bool = bt20.max_hp > hp1 * 2.5 and bt20.stat("damage") > dm1 * 2.2
+	bt20.free()
+	check(far_ok and scale_ok, "balance: bigger camps lie further out; bandit health and damage grow with level (lv1 %.0f hp -> lv20 x2.7)" % hp1)
+	check(int(by_size.get("small", 0)) >= int(want["small"]["count"]) * 0.8 and int(by_size.get("medium", 0)) >= int(want["medium"]["count"]) * 0.8 \
+		and int(by_size.get("large", 0)) >= int(want["large"]["count"]) * 0.8 and spread_ok,
+		"bandit camps spread over the wilds, clear of towns, roads and water: %s" % by_size)
+	# Build a large camp and put its crew out.
+	var site: Dictionary = {}
+	for st: Dictionary in bc.sites:
+		if st["size"] == "large":
+			site = st
+			break
+	var pos0 := p.global_position
+	var site_p: Vector3 = site["pos"]
+	main.streamer.ensure_loaded(site_p)
+	var cn = bc.build_camp(site)
+	bc._live[site["id"]] = cn
+	var towers: Array = cn.get_meta("tower_tops", [])
+	check(cn.chest != null and towers.size() == 2 and cn.find_children("*", "MultiMeshInstance3D", true, false).size() >= 1,
+		"a large camp has tents, a stake palisade, two gate towers, a longhouse and a chest")
+	p.global_position = site_p + Vector3(60, 0, 0)
+	p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 1.0
+	bc.spawn_crew(cn)
+	var crew: Array = cn.crew
+	var b0: Creature = crew[0]
+	var human_ok: bool = b0.human != null and not b0.body.visible and b0.is_in_group("bandit") and b0.is_in_group("creature")
+	check(crew.size() == (want["large"]["crew"] as Array).size() and human_ok, "the crew turns out: %d bandits, skinned humans with weapons (%s)" % [crew.size(), b0.display_name()])
+	b0.take_damage(0.0, 500.0, p)
+	check(b0.torpor == 0.0 and not b0.feed("cooked_meat") and b0.state != Creature.State.UNCONSCIOUS, "bandits can't be knocked out or tamed")
+	# Aggro and the leash.
+	var thug: Creature = null
+	var archer: Creature = null
+	for b in crew:
+		if b.species_id == "bandit_thug" and thug == null:
+			thug = b
+		if b.species_id == "bandit_archer" and archer == null and b.home.y < site_p.y + 3.0:
+			archer = b
+	if archer == null:
+		for b in crew:
+			if b.species_id == "bandit_archer":
+				archer = b
+	for b in crew:
+		b.set_physics_process(false)
+	cn.alerted = true          # isolate one at a time
+	thug.state = Creature.State.WANDER
+	thug.target = null
+	p.global_position = thug.global_position + Vector3(8, 0, 0)
+	var pdist: float = thug._player_dist()
+	thug._decide()
+	var chased: bool = thug.state == Creature.State.CHASE and thug.target == p
+	thug.global_position = thug.home + Vector3(80, 0, 0)
+	p.global_position = thug.global_position + Vector3(30, 0, 0)
+	thug._decide()
+	check(chased and thug.state == Creature.State.WANDER and thug._wander_goal == thug.home, "bandits charge you when you come close and give up past the leash (noticed at %.1f m)" % pdist)
+	# The archer takes aim, then the bolt flies at where you stood.
+	archer.state = Creature.State.CHASE
+	archer.target = p
+	archer._shot_cd = 0.0
+	p.global_position = archer.global_position + Vector3(14, 0, 0)
+	p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 1.0
+	archer._attack_or_chase(5.0)
+	var aimed: bool = archer._aim_end > 0
+	while Time.get_ticks_msec() < archer._aim_end + 20:
+		await get_tree().process_frame
+	archer._physics_process(1.0 / 60.0)
+	check(aimed and archer.bolts_shot == 1, "archers take aim (a tell) and loose a bolt")
+	# Beat the crew: the camp is cleared and the chest opens once.
+	var xp0 := GameState.xp + GameState.level * 100000
+	for b in crew:
+		if is_instance_valid(b) and b.state != Creature.State.DEAD:
+			b.take_damage(b.max_hp + 10.0, 0.0, p)
+	await frames(2)
+	check(GameState.bandit_camp_state(site["id"]) == "cleared" and bc.camps_cleared >= 1 and GameState.xp + GameState.level * 100000 > xp0, "beating the whole crew clears the camp (xp)")
+	var inv0 := GameState.inventory.duplicate()
+	cn.chest.interact(p)
+	var gained := 0
+	for k in GameState.inventory:
+		gained += maxi(0, int(GameState.inventory[k]) - int(inv0.get(k, 0)))
+	check(gained > 10 and GameState.bandit_camp_state(site["id"]) == "looted" and cn.chest.interact_label() == "", "the bandits' chest pays out (+%d items) and only once" % gained)
+	var sv: Dictionary = {}
+	sv["bandit_camps"] = GameState.bandit_camps.duplicate(true)
+	check(sv["bandit_camps"].has(site["id"]), "camp state is part of the save")
+	bc.drop(site["id"])
+	GameState.bandit_camps.erase(site["id"])
+	# The Bandit Keep and the Bandit King.
+	var kp: Vector3 = GameData.keep_pos()
+	var k_flat: bool = absf(GameData.height(kp.x, kp.z) - GameData.keep_floor) < 0.05 and absf(GameData.height(kp.x + 28.0, kp.z - 28.0) - GameData.keep_floor) < 0.05
+	check(GameData.keep_r > 0.0 and GameData.is_wild(kp.x, kp.z) and k_flat and bc.sites[0]["id"] == "keep" and Vector2(kp.x, kp.z).length() > 3800.0,
+		"the Bandit Keep stands far out in the wilds on a levelled plateau (%.0f m out)" % Vector2(kp.x, kp.z).length())
+	main.streamer.ensure_loaded(kp)
+	var ks: Dictionary = bc.sites[0]
+	var kn = bc.build_keep(ks)
+	bc._live["keep"] = kn
+	var k_tops: Array = kn.get_meta("tower_tops", [])
+	var k_cols: int = kn.find_children("*", "StaticBody3D", true, false).size()
+	check(k_tops.size() >= 8 and k_cols >= 30 and kn.has_meta("throne") and kn.big_chest, "the keep: curtain walls with a wall-walk, four towers, a gatehouse, stairs, the keep and a throne (%d solid pieces)" % k_cols)
+	p.global_position = kp + Vector3(70, 0, 0)
+	p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 1.0
+	bc.spawn_crew(kn)
+	var king = kn.get_meta("king")
+	for b in kn.crew:
+		b.set_physics_process(false)
+	check(kn.crew.size() == (GameData.bandit_cfg["keep"]["crew"] as Array).size() + 1 and king.role.get("king", false) and king.max_hp > 3000.0,
+		"the garrison turns out (%d), with %s (%.0f hp)" % [kn.crew.size(), king.def["name"], king.max_hp])
+	var hud_k := get_tree().get_first_node_in_group("hud")
+	king.take_damage(king.max_hp * 0.45, 0.0, p)
+	var phase1: bool = king.king_phase == 1 and bc.guards_called == 1 and hud_k.boss == king
+	king.take_damage(king.max_hp * 0.3, 0.0, p)
+	check(phase1 and king.king_phase == 2 and king.berserk and king.stat("speed") > float(king.def["speed"]), "the King shows a boss bar, calls his guards at 60%% and goes berserk at 30%%")
+	for b in kn.crew:
+		if is_instance_valid(b) and b.state != Creature.State.DEAD:
+			b.take_damage(b.max_hp * 3.0 + 10.0, 0.0, p)
+	await frames(2)
+	var crown0 := GameState.count("bandit_crown")
+	kn.chest.interact(p)
+	check(GameState.bandit_camp_state("keep") == "looted" and GameState.count("bandit_crown") == crown0 + 1 and hud_k.boss == null, "the keep falls with its King; his hoard holds the Crown of the Bandit King")
+	bc.drop("keep")
+	GameState.bandit_camps.erase("keep")
+	p.global_position = pos0
+	await frames(2)
+
+
+
+## M24 phase 5: waystones and fast travel, the level curve.
+func _m24_travel(p: Node3D) -> void:
+	var ws: Array = GameData.waystone_sites()
+	var kinds := {}
+	var on_road := true
+	var ws_bad: Array = []
+	for w: Dictionary in ws:
+		kinds[w["kind"]] = int(kinds.get(w["kind"], 0)) + 1
+		if w["kind"] in ["road", "town"]:
+			var wp: Vector3 = w["pos"]
+			if not (GameData.road_dist(wp.x, wp.z) < 14.0 and GameData.fluid_at(wp.x, wp.z).is_empty()):
+				on_road = false
+				ws_bad.append("%s d=%.1f wet=%s" % [w["id"], GameData.road_dist(wp.x, wp.z), not GameData.fluid_at(wp.x, wp.z).is_empty()])
+	check(int(kinds.get("town", 0)) == 10 and int(kinds.get("road", 0)) == 20 and kinds.has("plaza") and kinds.has("keep") and on_road and main.waystones.size() == ws.size(),
+		"waystones: the plaza, ten town gates, twenty roadside shrines and the keep road (%d) %s" % [ws.size(), ws_bad.slice(0, 4)])
+	var w_far: Dictionary = ws[5]
+	var wn: Node = null
+	for n in main.waystones:
+		if n.info["id"] == w_far["id"]:
+			wn = n
+	var pos0 := p.global_position
+	GameState.waystones_known.erase(w_far["id"])
+	check(not p.fast_travel(w_far["id"]), "you can't travel to a waystone you haven't attuned")
+	wn.attune()
+	check(GameState.waystones_known.has(w_far["id"]) and wn.interact_label().begins_with("Travel"), "walking past a waystone attunes it")
+	var tame := _make_tame("hook_goat", true, p.global_position + Vector3(3, 0, 0))
+	tame.state = Creature.State.FOLLOW
+	var ok: bool = p.fast_travel(w_far["id"])
+	var wfp: Vector3 = w_far["pos"]
+	check(ok and p.global_position.distance_to(wfp) < 8.0 and tame.global_position.distance_to(wfp) < 10.0, "fast travel takes you, and the tames following you, to the waystone (%.0f m)" % pos0.distance_to(wfp))
+	var hud_t := get_tree().get_first_node_in_group("hud")
+	hud_t.open_travel(w_far["id"])
+	var btns := 0
+	for c in hud_t.panel_body.get_children():
+		if c is Button:
+			btns += 1
+	check(hud_t.panel.visible and btns >= 1, "the travel list shows every other attuned waystone (%d)" % btns)
+	hud_t.close_panel()
+	# Level curve: easy round the plaza, hard at the rim, softer on the roads.
+	var lv_in := 0
+	var lv_out := 0
+	for k in 200:
+		lv_in = maxi(lv_in, Creature.roll_level(Vector3(400, 0, 300)))
+		lv_out = maxi(lv_out, Creature.roll_level(Vector3(0, 0, 5200)))
+	check(lv_in <= 6 and lv_out >= 35, "levels rise from the plaza (max %d) to the rim (max %d)" % [lv_in, lv_out])
+	p.global_position = pos0
+	GameState.tames.erase(tame)
+	tame.queue_free()
 	await frames(2)

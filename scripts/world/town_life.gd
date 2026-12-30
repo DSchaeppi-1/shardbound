@@ -18,6 +18,7 @@ var main: Node
 var towns: Array = []
 var people := {}                # id -> townsperson (only near the player)
 var talking: Node3D = null
+var _found: Dictionary = {}      # id -> [town, person]
 var last_usec := 0
 var _build_cd := 0.0
 var _n := 0                      # ticks: people behind doors are looked up every sixth
@@ -27,10 +28,12 @@ func _ready() -> void:
 	name = "TownLife"
 	for f in ["azure_concord", "skyforge", "gilded_accord", "veilmind", "quickgene_lab",
 			"thornwild_pact", "rotbloom_circle", "cinderhorde", "stormroot", "verdant_wardens"]:
-		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/towns/%s.json" % f))
-		if d is Dictionary:
+		var d = GameData.town_file(f)     # M24: translated to the town's new place
+		if not d.is_empty():
 			towns.append(d)
 			_prepare(d)
+			for p: Dictionary in d["people"]:
+				_found[p["id"]] = [d, p]
 			if d.has("doors"):
 				_hang_doors(d)
 	for n: Node3D in main.npcs:
@@ -391,15 +394,29 @@ func describe(c: Node3D) -> String:
 	for u in towns:
 		if (u["people"] as Array).has(c.info):
 			t = u
-	var w := at(t, c.info, clock() - c.lag)
+	return doing(t, c.info, clock() - c.lag)
+
+
+## Somebody who need not be near: {pos, name, doing}.
+func whereabouts(id: String) -> Dictionary:
+	if _found.has(id):
+		var t: Dictionary = _found[id][0]
+		var p: Dictionary = _found[id][1]
+		var e := envoy_of(p) if p.has("envoy") else null
+		return {"pos": at(t, p, clock())["pos"], "name": e.guild["npc"] if e else p["name"], "doing": doing(t, p, clock())}
+	return {"pos": Vector2.ZERO, "name": id, "doing": ""}
+
+
+func doing(t: Dictionary, p: Dictionary, minute: float) -> String:
+	var w := at(t, p, minute)
 	var pn := str(t["places"][w["place"]]["name"])
-	if w["walk"] and w["place"] == "post" and c.info.has("envoy"):
+	if w["walk"] and w["place"] == "post" and p.has("envoy"):
 		return "On the way to the Plaza road"
 	if w["walk"]:
 		return ("Running late for %s" if w["run"] else "On the way to %s") % pn
-	if w["place"] == "post" and c.info.has("envoy"):
+	if w["place"] == "post" and p.has("envoy"):
 		return "Receiving visitors by the Plaza road"
-	if w["act"] == "sleep" and c.info["home"] == w["place"]:
+	if w["act"] == "sleep" and p["home"] == w["place"]:
 		return "Asleep at home, %s" % pn
 	return "%s %s" % [DOING.get(w["act"], "At"), pn]
 
@@ -416,6 +433,12 @@ func next_line(c: Node3D) -> Dictionary:
 	var v: Array = GameState.people_met.get(id, [0, -1e9])
 	var n := int(v[0])
 	if absf(now - float(v[1])) < NEW_LINE_AFTER:
-		return {"text": lines[(n - 1) % lines.size()], "again": true, "left": maxi(0, lines.size() - n)}
-	GameState.people_met[id] = [n + 1, now]
-	return {"text": lines[n % lines.size()], "again": false, "left": maxi(0, lines.size() - n - 1)}
+		return {"text": v[2] if v.size() > 2 else lines[(n - 1) % lines.size()], "again": true, "left": maxi(0, lines.size() - n)}
+	var fresh: String = main.side_quests.news(id)          # what came of a side quest goes first
+	var all: Array = lines + main.side_quests.told(id)
+	var said: String = fresh if fresh != "" else all[n % all.size()]
+	if fresh == "":
+		n += 1
+	GameState.people_met[id] = [n, now, said]
+	main.side_quests.refresh_marks()                       # they may have a favour to ask now
+	return {"text": said, "again": false, "left": maxi(0, lines.size() - n)}

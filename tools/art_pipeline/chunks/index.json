@@ -1,0 +1,356 @@
+{
+ "size": 6,
+ "total_items": 190,
+ "chunks": [
+  {
+   "chunk": "chunk_000",
+   "items": [
+    "aether_blade",
+    "aethersteel_axe",
+    "aethersteel_bow",
+    "aethersteel_crossbow",
+    "aethersteel_dagger",
+    "aethersteel_hammer"
+   ]
+  },
+  {
+   "chunk": "chunk_001",
+   "items": [
+    "aethersteel_mace",
+    "aethersteel_shield",
+    "aethersteel_spear",
+    "aethersteel_staff",
+    "elemental_axe",
+    "elemental_bow"
+   ]
+  },
+  {
+   "chunk": "chunk_002",
+   "items": [
+    "elemental_crossbow",
+    "elemental_dagger",
+    "elemental_hammer",
+    "elemental_mace",
+    "elemental_shield",
+    "elemental_spear"
+   ]
+  },
+  {
+   "chunk": "chunk_003",
+   "items": [
+    "elemental_staff",
+    "elemental_sword",
+    "hunter_axe",
+    "hunter_bow",
+    "hunter_crossbow",
+    "hunter_dagger"
+   ]
+  },
+  {
+   "chunk": "chunk_004",
+   "items": [
+    "hunter_hammer",
+    "hunter_mace",
+    "hunter_shield",
+    "hunter_staff",
+    "hunter_sword",
+    "iron_axe"
+   ]
+  },
+  {
+   "chunk": "chunk_005",
+   "items": [
+    "iron_bow",
+    "iron_crossbow",
+    "iron_dagger",
+    "iron_hammer",
+    "iron_mace",
+    "iron_shield"
+   ]
+  },
+  {
+   "chunk": "chunk_006",
+   "items": [
+    "iron_spear",
+    "iron_staff",
+    "iron_sword",
+    "primitive_axe",
+    "primitive_bow",
+    "primitive_crossbow"
+   ]
+  },
+  {
+   "chunk": "chunk_007",
+   "items": [
+    "primitive_dagger",
+    "primitive_hammer",
+    "primitive_mace",
+    "primitive_shield",
+    "primitive_spear",
+    "primitive_staff"
+   ]
+  },
+  {
+   "chunk": "chunk_008",
+   "items": [
+    "primitive_sword",
+    "spear",
+    "azure_concord_weapon",
+    "cinderhorde_weapon",
+    "gilded_accord_weapon",
+    "quickgene_lab_weapon"
+   ]
+  },
+  {
+   "chunk": "chunk_009",
+   "items": [
+    "rotbloom_circle_weapon",
+    "skyforge_weapon",
+    "stormroot_weapon",
+    "thornwild_pact_weapon",
+    "veilmind_weapon",
+    "verdant_wardens_weapon"
+   ]
+  },
+  {
+   "chunk": "chunk_010",
+   "items": [
+    "aethersteel_hatchet",
+    "aethersteel_pick",
+    "elemental_hatchet",
+    "elemental_pick",
+    "hunter_hatchet",
+    "hunter_pick"
+   ]
+  },
+  {
+   "chunk": "chunk_011",
+   "items": [
+    "iron_hatchet",
+    "iron_pick",
+    "stone_hatchet",
+    "stone_pick",
+    "tranq_bolt",
+    "wooden_club"
+   ]
+  },
+  {
+   "chunk": "chunk_012",
+   "items": [
+    "azure_concord_offhand",
+    "cinderhorde_offhand",
+    "gilded_accord_offhand",
+    "quickgene_lab_offhand",
+    "rotbloom_circle_offhand",
+    "skyforge_offhand"
+   ]
+  },
+  {
+   "chunk": "chunk_013",
+   "items": [
+    "stormroot_offhand",
+    "thornwild_pact_offhand",
+    "veilmind_offhand",
+    "verdant_wardens_offhand",
+    "aethersteel_boots",
+    "aethersteel_chest"
+   ]
+  },
+  {
+   "chunk": "chunk_014",
+   "items": [
+    "aethersteel_gloves",
+    "aethersteel_helm",
+    "aethersteel_legs",
+    "elemental_boots",
+    "elemental_chest",
+    "elemental_gloves"
+   ]
+  },
+  {
+   "chunk": "chunk_015",
+   "items": [
+    "elemental_helm",
+    "elemental_legs",
+    "hunter_boots",
+    "hunter_chest",
+    "hunter_gloves",
+    "hunter_helm"
+   ]
+  },
+  {
+   "chunk": "chunk_016",
+   "items": [
+    "hunter_legs",
+    "iron_boots",
+    "iron_chest",
+    "iron_gloves",
+    "iron_helm",
+    "iron_legs"
+   ]
+  },
+  {
+   "chunk": "chunk_017",
+   "items": [
+    "primitive_boots",
+    "primitive_chest",
+    "primitive_gloves",
+    "primitive_helm",
+    "primitive_legs",
+    "azure_concord_boots"
+   ]
+  },
+  {
+   "chunk": "chunk_018",
+   "items": [
+    "azure_concord_chest",
+    "azure_concord_gloves",
+    "azure_concord_helm",
+    "azure_concord_legs",
+    "cinderhorde_boots",
+    "cinderhorde_chest"
+   ]
+  },
+  {
+   "chunk": "chunk_019",
+   "items": [
+    "cinderhorde_gloves",
+    "cinderhorde_helm",
+    "cinderhorde_legs",
+    "gilded_accord_boots",
+    "gilded_accord_chest",
+    "gilded_accord_gloves"
+   ]
+  },
+  {
+   "chunk": "chunk_020",
+   "items": [
+    "gilded_accord_helm",
+    "gilded_accord_legs",
+    "quickgene_lab_boots",
+    "quickgene_lab_chest",
+    "quickgene_lab_gloves",
+    "quickgene_lab_helm"
+   ]
+  },
+  {
+   "chunk": "chunk_021",
+   "items": [
+    "quickgene_lab_legs",
+    "rotbloom_circle_boots",
+    "rotbloom_circle_chest",
+    "rotbloom_circle_gloves",
+    "rotbloom_circle_helm",
+    "rotbloom_circle_legs"
+   ]
+  },
+  {
+   "chunk": "chunk_022",
+   "items": [
+    "skyforge_boots",
+    "skyforge_chest",
+    "skyforge_gloves",
+    "skyforge_helm",
+    "skyforge_legs",
+    "stormroot_boots"
+   ]
+  },
+  {
+   "chunk": "chunk_023",
+   "items": [
+    "stormroot_chest",
+    "stormroot_gloves",
+    "stormroot_helm",
+    "stormroot_legs",
+    "thornwild_pact_boots",
+    "thornwild_pact_chest"
+   ]
+  },
+  {
+   "chunk": "chunk_024",
+   "items": [
+    "thornwild_pact_gloves",
+    "thornwild_pact_helm",
+    "thornwild_pact_legs",
+    "veilmind_boots",
+    "veilmind_chest",
+    "veilmind_gloves"
+   ]
+  },
+  {
+   "chunk": "chunk_025",
+   "items": [
+    "veilmind_helm",
+    "veilmind_legs",
+    "verdant_wardens_boots",
+    "verdant_wardens_chest",
+    "verdant_wardens_gloves",
+    "verdant_wardens_helm"
+   ]
+  },
+  {
+   "chunk": "chunk_026",
+   "items": [
+    "verdant_wardens_legs",
+    "aethersteel_arrows",
+    "aethersteel_bolts",
+    "elemental_arrows",
+    "elemental_bolts",
+    "hunter_arrows"
+   ]
+  },
+  {
+   "chunk": "chunk_027",
+   "items": [
+    "hunter_bolts",
+    "iron_arrows",
+    "iron_bolts",
+    "saddle_ash_rhino",
+    "saddle_brood_moa",
+    "saddle_dire_lynx"
+   ]
+  },
+  {
+   "chunk": "chunk_028",
+   "items": [
+    "saddle_ember_drake",
+    "saddle_forkhorn_elk",
+    "saddle_grove_strider",
+    "saddle_heath_drake",
+    "saddle_highland_elk",
+    "saddle_hill_wyvern"
+   ]
+  },
+  {
+   "chunk": "chunk_029",
+   "items": [
+    "saddle_hook_goat",
+    "saddle_jawback_croc",
+    "saddle_mosshulk",
+    "saddle_plumb_ox",
+    "saddle_quill_lion",
+    "saddle_ridge_bear"
+   ]
+  },
+  {
+   "chunk": "chunk_030",
+   "items": [
+    "saddle_ridgeback_saurid",
+    "saddle_shelter_bear",
+    "saddle_sky_eel",
+    "saddle_snare_stag",
+    "saddle_spire_griffon",
+    "saddle_sporeback"
+   ]
+  },
+  {
+   "chunk": "chunk_031",
+   "items": [
+    "saddle_thorn_raptor",
+    "saddle_thunder_strider",
+    "saddle_thunderhoof_bull",
+    "saddle_tuskmaul"
+   ]
+  }
+ ]
+}

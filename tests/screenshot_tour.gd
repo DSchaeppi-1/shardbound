@@ -456,6 +456,50 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		p.visible = true
 		p.camera.current = true
 		ecam.queue_free()
+	# Side quests: "side" = offer, followed on the road, journal, and a wait that ends in a tale.
+	if only.split(",").has("side"):
+		main.weather.force("clear")
+		var sq: Node = main.side_quests
+		var shot := func(what: String) -> void:
+			for i in 12:
+				await get_tree().process_frame
+			get_viewport().get_texture().get_image().save_png(out_dir.path_join("village_side_%s.png" % what))
+			print("saved side_", what)
+		var stand := func(on: Vector3, look: Vector3) -> void:
+			p.global_position = on + Vector3.UP * 0.3
+			main.streamer.ensure_loaded(on)
+			p._yaw = atan2(on.x - look.x, on.z - look.z)
+			p._pitch = -0.12
+			for i in 60:
+				main.town_life.tick(0.13)
+		main.time_of_day = 11.0 / 24.0
+		var gr: Node3D = main.npcs.filter(func(q: Node3D) -> bool: return q.guild["id"] == "thornwild_pact")[0]
+		stand.call(gr.post.global_position, Vector3.ZERO)
+		GameState.people_met["grask"] = [4, -1e9]
+		var gf := Vector3(sin(gr.rotation.y), 0, cos(gr.rotation.y))
+		stand.call(gr.global_position + gf * 3.2, gr.global_position)
+		sq.refresh_marks()
+		await shot.call("mark")
+		GameState.people_met["grask"] = [3, -1e9]
+		main.hud.open_npc(gr)
+		await shot.call("offer")
+		main.hud.close_panel()
+		for id in ["dagny", "hesk", "grask"]:
+			sq.accept(id)
+		sq.meet("hesk", 1)
+		await shot.call("card")
+		main.hud.toggle_panel("quests")
+		await shot.call("journal")
+		main.hud.close_panel()
+		GameState.side = {}
+		sq.accept("ysra")
+		main.time_of_day = 23.0 / 24.0
+		stand.call(sq.where(sq.target("ysra", 0)), Vector3.ZERO)
+		sq.wait(12.0)
+		await shot.call("wait")
+		sq.wait(12.0)
+		await shot.call("tale")
+		main.hud.close_panel()
 	# Guild quest-giver with its banner.
 	if only.split(",").has("npc"):
 		var npc: Node3D = main.npcs[1]
@@ -476,8 +520,11 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("npc.png"))
 		print("saved npc")
 		p.spring.spring_length = 6.0
+	await _menus(p, only.split(","), out_dir)
+	await _spells(p, only.split(","), out_dir)
+	await _people(p, only.split(","), out_dir)
 	# M20 panels: bestiary page and crafting cards.
-	if only.split(",").has("bestiary") or only.split(",").has("craft"):
+	if only.split(",").has("bestiary"):
 		for sid in GameData.species:
 			if not GameState.species_seen.has(sid):
 				GameState.species_seen.append(sid)
@@ -490,13 +537,6 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 				await get_tree().process_frame
 			get_viewport().get_texture().get_image().save_png(out_dir.path_join("bestiary.png"))
 			print("saved bestiary")
-			main.hud.close_panel()
-		if only.split(",").has("craft"):
-			main.hud.toggle_panel("craft")
-			for i in 10:
-				await get_tree().process_frame
-			get_viewport().get_texture().get_image().save_png(out_dir.path_join("craft.png"))
-			print("saved craft")
 			main.hud.close_panel()
 	# First-visit fly-over, a third of the way down (Thornwild).
 	if only.split(",").has("flyover"):
@@ -688,6 +728,166 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		for mcr in mcs:
 			mcr.queue_free()
 		p.visible = true
+	# M24 waystones: a roadside shrine at dusk, then its travel list.
+	if only.split(",").has("waystone"):
+		var wsd: Dictionary = GameData.waystone_sites()[3]
+		var wsp: Vector3 = wsd["pos"]
+		main.streamer.ensure_loaded(wsp)
+		for w: Dictionary in GameData.waystone_sites():
+			if not GameState.waystones_known.has(w["id"]):
+				GameState.waystones_known.append(w["id"])
+		for n in main.waystones:
+			n._dim(false)
+		p.global_position = wsp + Vector3(7.0, 0, 5.0)
+		p.global_position.y = GameData.height(p.global_position.x, p.global_position.z) + 1.0
+		var wl := wsp - p.global_position
+		p._yaw = atan2(-wl.x, -wl.z)
+		p._pitch = -0.05
+		p.spring.spring_length = 5.0
+		main.time_of_day = 0.76
+		for i in 80:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("waystone.png"))
+		print("saved waystone")
+		main.hud.open_travel(wsd["id"])
+		for i in 6:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("waystone_list.png"))
+		print("saved waystone_list")
+		main.hud.close_panel()
+	# M24 the Bandit Keep, from the road side (outside the gate) and from above.
+	for kshot in ["keep", "keep_air"]:
+		if not only.split(",").has(kshot):
+			continue
+		var bkm: Node = main.bandit_camps
+		var ksite: Dictionary = bkm.sites[0]
+		var kpos: Vector3 = ksite["pos"]
+		main.streamer.ensure_loaded(kpos)
+		var kcn = bkm.build_keep(ksite)
+		bkm._live["keep"] = kcn
+		bkm.spawn_crew(kcn)
+		for b in kcn.crew:
+			b.set_physics_process(false)
+		var out: Vector3 = kcn.global_transform * (Vector3(70.0, 0, 18.0) if kshot == "keep" else Vector3(55.0, 0, 40.0))
+		out.y = GameData.height(out.x, out.z) + (1.0 if kshot == "keep" else 30.0)
+		p.global_position = out
+		var lk2 := kpos - out
+		p._yaw = atan2(-lk2.x, -lk2.z)
+		p._pitch = -0.08 if kshot == "keep" else -0.45
+		p.spring.spring_length = 8.0
+		main.time_of_day = 0.36
+		for i in 70:
+			for b in kcn.crew:
+				if is_instance_valid(b) and b.human:
+					b.human.animate(1.0 / 30.0, 0.0, true, 0.0)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(kshot + ".png"))
+		print("saved ", kshot, " at ", kpos)
+		bkm.drop("keep")
+	# M24 bandit camps: one of each size, crew out, seen from outside the wall.
+	for csz in ["camp_small", "camp_medium", "camp_large"]:
+		if not only.split(",").has(csz):
+			continue
+		var bcm: Node = main.bandit_camps
+		var cs_site: Dictionary = {}
+		for st: Dictionary in bcm.sites:
+			if "camp_" + str(st["size"]) == csz:
+				cs_site = st
+				break
+		var cpos: Vector3 = cs_site["pos"]
+		main.streamer.ensure_loaded(cpos)
+		var ccn = bcm.build_camp(cs_site)
+		bcm._live[cs_site["id"]] = ccn
+		bcm.spawn_crew(ccn)
+		for b in ccn.crew:
+			b.set_physics_process(false)
+		var R: float = float(GameData.bandit_cfg["camps"][cs_site["size"]]["radius"])
+		var gate: Vector3 = ccn.global_transform * Vector3(R + 14.0, 0, 0)
+		gate.y = GameData.height(gate.x, gate.z) + 1.0
+		p.global_position = gate
+		var look := cpos - gate
+		p._yaw = atan2(-look.x, -look.z)
+		p._pitch = -0.2
+		p.spring.spring_length = 6.0 + R * 0.3
+		main.time_of_day = 0.45 if csz != "camp_large" else 0.8
+		for i in 60:
+			for b in ccn.crew:
+				if is_instance_valid(b) and b.human:
+					b.human.animate(1.0 / 30.0, 0.0, true, 0.0)
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(csz + ".png"))
+		print("saved ", csz, " at ", cpos)
+		bcm.drop(cs_site["id"])
+	# M24 roads: stand on the road to a town, looking along it toward the town.
+	if only.split(",").has("road"):
+		var rt: Vector3 = GameData.town_centre(5)
+		var rdir := Vector2(rt.x, rt.z).normalized()
+		var rpos := Vector2.ZERO
+		for k in 200:
+			var t := 1300.0 + float(k) * 4.0
+			var bp := rdir * t
+			for sx in range(-70, 71, 1):
+				var q := bp + Vector2(-rdir.y, rdir.x) * float(sx)
+				if GameData.road_dist(q.x, q.y) < 0.6:
+					rpos = q
+					break
+			if rpos != Vector2.ZERO:
+				break
+		var rp3 := Vector3(rpos.x, GameData.height(rpos.x, rpos.y) + 1.0, rpos.y)
+		main.streamer.ensure_loaded(rp3)
+		p.global_position = rp3
+		p._yaw = atan2(-rdir.x, -rdir.y)
+		p._pitch = -0.12
+		p.spring.spring_length = 7.0
+		main.time_of_day = 0.4
+		for i in 90:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join("road.png"))
+		print("saved road at ", rp3)
+	# M24 wild regions: stand in the heart of one of each kind and look out.
+	for wr_id in ["wild_forest", "wild_plains", "wild_lakes", "wild_swamp", "wild_mountains"]:
+		if not only.split(",").has(wr_id):
+			continue
+		var best := Vector3.INF
+		var best_e := -1.0
+		var rng_w := RandomNumberGenerator.new()
+		rng_w.seed = 7
+		for t in 4000:
+			var ra := rng_w.randf() * TAU
+			var rr := rng_w.randf_range(900.0, 4600.0)
+			var q := Vector3(cos(ra) * rr, 0, sin(ra) * rr)
+			var g := GameData.guild_at(q.x, q.z)
+			if str(g.get("id", "")) != wr_id:
+				continue
+			var far_ok := true
+			for ti in 10:
+				far_ok = far_ok and GameData.territory_dist(ti, q.x, q.z) > 900.0
+			if not far_ok:
+				continue
+			if wr_id == "wild_mountains":
+				if GameData.range_at(q.x, q.z) > 0.8:
+					best = q
+					break
+			elif GameData.fluid_at(q.x, q.z).is_empty():
+				var e := GameData._edge01(q.x, q.z)
+				if best == Vector3.INF or e > best_e:
+					best = q
+					best_e = e
+		if best == Vector3.INF:
+			print("no spot for ", wr_id)
+			continue
+		best.y = GameData.height(best.x, best.z) + 1.0
+		main.streamer.ensure_loaded(best)
+		p.global_position = best
+		p._yaw = 0.6
+		p._pitch = -0.22
+		p.spring.spring_length = 11.0
+		best.y += 3.0
+		main.time_of_day = 0.42
+		for i in 90:
+			await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(wr_id + ".png"))
+		print("saved ", wr_id, " at ", best, " edge ", best_e)
 	# M23 saddles: the walker riding (seat follows the fitted saddle).
 	for rid in [["ride_bear", "ridge_bear"], ["ride_drake", "heath_drake"], ["ride_raptor", "thorn_raptor"]]:
 		if not only.split(",").has(rid[0]):
@@ -716,6 +916,68 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		print("saved ", rid[0])
 		p.dismount()
 		rcr.queue_free()
+	# M23 ability effects: breath cones, storm, spores, veil, ward, ping.
+	for ab in [["fx_breath", ["heath_drake", "sparkwyrm", "mire_crawler"]], ["fx_magic", ["thunder_strider", "sporeback", "dire_lynx", "gapshell_snail", "stilt_owl", "mosshulk"]]]:
+		if not only.split(",").has(ab[0]):
+			continue
+		var fc: Vector3 = Vector3(-14, 0, 112)
+		fc.y = GameData.height(fc.x, fc.z) + 1.0
+		main.streamer.ensure_loaded(fc)
+		p.global_position = fc
+		p._yaw = 0.0
+		p._pitch = -0.12
+		p.spring.spring_length = 4.0
+		GameState.mana = 9999.0
+		var fcs: Array = []
+		var fx_x := -10.0
+		for fid: String in ab[1]:
+			var fcr := Creature.new()
+			fcr.setup(fid, 5)
+			main.spawner.add_child(fcr)
+			var fsz := float(GameData.species[fid].get("size", 1.0))
+			fx_x += 2.0 + fsz * 1.4
+			var fz: float = fc.z - 14.0
+			fcr.global_position = Vector3(fc.x + fx_x, GameData.height(fc.x + fx_x, fz) + 0.2, fz)
+			fx_x += fsz * 1.4
+			fcr._become_tamed()
+			fcr._ability_cd = 0.0
+			fcr.rotation.y = -PI * 0.35 if ab[0] == "fx_breath" else 0.0
+			fcr.set_physics_process(false)
+			fcs.append(fcr)
+			var foe := Creature.new()
+			foe.setup("greycoat_wolf", 1)
+			main.spawner.add_child(foe)
+			var fp := fcr.global_position + fcr.global_transform.basis.z * 5.0
+			foe.global_position = Vector3(fp.x, GameData.height(fp.x, fp.z) + 0.2, fp.z)
+			foe.set_physics_process(false)
+			fcs.append(foe)
+		p.visible = false
+		for i in 15:
+			await get_tree().process_frame
+		# Software renders draw ~1 frame a second: slow game time down so the
+		# particles get real simulation steps before the capture.
+		Engine.time_scale = 0.04
+		for fcr in fcs:
+			if fcr.tamed:
+				fcr.use_ability(false, null)
+		var sim_t := 0.0
+		var sim_want := 0.4 if ab[0] == "fx_breath" else 0.9       # seconds of game time
+		var guard := 0
+		while sim_t < sim_want and guard < 600:
+			for fcr in fcs:
+				fcr.body.animate(1.0 / 30.0, 0.0, false, false)
+			await get_tree().process_frame
+			sim_t += get_process_delta_time()
+			guard += 1
+		get_viewport().get_texture().get_image().save_png(out_dir.path_join(ab[0] + ".png"))
+		Engine.time_scale = 1.0
+		print("saved ", ab[0])
+		for fcr in fcs:
+			if fcr.veiled:
+				fcr.set_veil(false)
+			GameState.tames.erase(fcr)
+			fcr.queue_free()
+		p.visible = true
 	# M23 attack poses: each creature frozen in its wind-up, then mid-strike.
 	if only.split(",").has("attacks"):
 		var ac: Vector3 = Vector3(-14, 0, 112)
@@ -969,7 +1231,12 @@ func run(m: Node, out_dir: String, only: String = "") -> void:
 		get_viewport().get_texture().get_image().save_png(out_dir.path_join("moon.png"))
 		print("saved moon")
 	# World map with a few explored routes out of the Plaza.
-	if only.split(",").has("world_map"):
+	if only.split(",").has("world_map") or only.split(",").has("world_map_full"):
+		if only.split(",").has("world_map_full"):     # M24: the whole wide world revealed
+			var cells := int(GameData.WORLD_RADIUS / GameState.EXPLORE_CELL) + 1
+			for ex in range(-cells, cells + 1):
+				for ez in range(-cells, cells + 1):
+					GameState.explored["%d,%d" % [ex, ez]] = true
 		for wi in [0, 1, 4, 7]:
 			var wc: Vector3 = GameData.district_center(wi, 700.0)
 			for st in 12:
@@ -1698,3 +1965,175 @@ func _arch_shots(name: String, district: int, out_dir: String, only: String) -> 
 	main.hud.visible = true
 	cam.queue_free()
 	main.player.camera.current = true
+
+
+func _snap(out_dir: String, name_: String) -> void:
+	for i in 3:
+		await get_tree().process_frame
+	get_viewport().get_texture().get_image().save_png(out_dir.path_join(name_ + ".png"))
+	print("saved ", name_)
+
+
+## The full-screen menu, with somebody well equipped in it.
+func _menus(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not (only.has("menus") or only.has("craft")):
+		return
+	GameState.level = 24
+	GameState.xp = 900
+	GameState.engram_points = 31
+	for it: String in ["wood", "stone", "fiber", "thatch", "hide", "flint", "metal_ore", "metal_ingot", "berries", "cooked_meat", "mushroom", "aether_shard", "mana_draught", "feather", "saddle_quill_lion", "skyforge_sigil"]:
+		GameState.add_item(it, 14 if not it.contains("saddle") and not it.contains("sigil") else 1, true)
+	for g: Array in [["plate_head", 1], ["plate_chest", 3], ["plate_legs", 0], ["hide_hands", 2], ["plate_feet", 1], ["iron_sword", 4], ["iron_shield", 2], ["shard_pendant", 1], ["fiber_chest", 0], ["war_hammer", 1], ["hide_chest", 1], ["spellweave_chest", 2], ["storm_staff", 0], ["stone_pick", 0]]:
+		GameState.gain_gear(g[0], g[1])
+	for r: Dictionary in GameData.recipes:
+		if int(r.get("level", 1)) < 17:
+			GameState.known[r["out"]] = true
+	for g: String in ["plate_head", "plate_chest", "plate_legs", "hide_hands", "plate_feet", "iron_sword", "iron_shield", "shard_pendant"]:
+		if GameState.worn(GameState.slot_of(g)) != g:
+			GameState.equip(g)
+	GameState.made["plate_chest"]["dur"] = 0.62
+	for s: String in ["bolt", "fireball", "ice_lance", "fly", "rime", "scorch_ray", "featherfall", "gust", "mend", "drowse", "sip", "gather", "rootcage", "stone_wall"]:
+		GameState.known[s] = true
+	GameState.belt = ["bolt", "fireball", "ice_lance", "mend", "fly", "stone_wall", "kindle", "conjure_water"]
+	GameState.mastery = {"bolt": 57, "fireball": 14}
+	GameState.set_quick(0, "cooked_meat")
+	GameState.set_quick(1, "mana_draught")
+	GameState.health = GameState.max_health * 0.8
+	GameState.mana = GameState.max_mana()
+	var menu: Control = main.hud.menu
+	menu.open("inventory")
+	for i in 20:
+		await get_tree().process_frame
+	menu.show_tip(menu.cells["hide_chest"], "hide_chest")
+	await _snap(out_dir, "menu_inventory")
+	menu.picked["craft"] = "iron_sword"
+	menu.open("craft")
+	await _snap(out_dir, "menu_craft")
+	menu.picked["engrams"] = "storm_staff"
+	menu.open("engrams")
+	await _snap(out_dir, "menu_engrams")
+	menu.picked["spells"] = "falling_star"
+	menu.open("spells")
+	await _snap(out_dir, "menu_spells")
+	menu.open("quests")
+	await _snap(out_dir, "menu_quests")
+	menu.open("map")
+	await _snap(out_dir, "menu_map")
+	menu.close()
+	Input.action_press("spell_wheel")
+	for i in 2:
+		await get_tree().process_frame
+	main.hud.spells._aim = Vector2(0, -60)
+	await _snap(out_dir, "hud_wheel")
+	Input.action_release("spell_wheel")
+
+
+## Spells in the open, on something that can take it.
+func _spells(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not ",".join(only).contains("cast_"):
+		return
+	GameState.level = 36
+	GameState.gain_gear("spellweave_chest", 2)
+	for g: String in ["spellweave_chest", "spellweave_legs", "spellweave_head", "spellweave_hands", "spellweave_feet", "storm_staff"]:
+		GameState.gain_gear(g, 2)
+		if GameState.worn(GameState.slot_of(g)) != g:
+			GameState.equip(g)
+	var spot := Vector3(70, 0, -40)
+	spot.y = GameData.height(spot.x, spot.z) + 1.0
+	main.streamer.ensure_loaded(spot)
+	p.global_position = spot
+	p._pitch = -0.2
+	p.spring.spring_length = 6.5
+	for i in 25:
+		await get_tree().physics_frame
+	var herd: Array = []
+	for i in 4:
+		var c := Creature.new()
+		c.setup("sporeback", 20)
+		main.add_child(c)
+		c.max_hp = 90000.0
+		c.hp = 90000.0
+		c.calm_t = 999.0
+		herd.append(c)
+	var m: Node = p.magic
+	# render_loop_enabled is off while waiting: without a GPU, frames nobody saves cost most of the run.
+	# Needs --fixed-fps 60 (waits are counted in frames); effects need the drawn ones before each shot.
+	var all_: Array = [["kindle", 25, 0], ["fireball", 24, 4], ["bolt", 1, 4], ["chain_storm", 1, 4], ["ice_lance", 6, 4], ["winters_ring", 16, 4], ["rootcage", 20, 4], ["stone_wall", 34, 0],
+		["great_wave", 32, 4], ["tempest", 60, 4], ["falling_star", 80, 4], ["worldshake", 6, 4], ["drain_life", 14, 4], ["slow_time", 30, 4], ["fly", 40, 4]]
+	var list: Array = all_.filter(func(x: Array) -> bool: return only.has("cast_" + str(x[0])))      # without a GPU, a few at a time
+	for spec: Array in list:
+		RenderingServer.render_loop_enabled = false
+		var id := str(spec[0])
+		var f: Vector3 = p._forward()
+		f.y = 0.0
+		f = f.normalized()
+		for i in 4:
+			var at: Vector3 = p.global_position + f * (8.0 + 1.5 * (i % 2) if int(spec[2]) > 0 else 70.0) + f.rotated(Vector3.UP, PI / 2) * (i - 1.5) * 3.2
+			herd[i].global_position = Vector3(at.x, GameData.height(at.x, at.z) + 0.1, at.z)
+			herd[i].root_t = 99.0
+		GameState.known[id] = true
+		GameState.mana = 9999.0
+		GameState.health = GameState.max_health * 0.5
+		for r: String in ["aether_shard", "ember_scale", "storm_crystal", "glowdust"]:
+			GameState.inventory[r] = 50
+		m.cds.clear()
+		m.channel = {}
+		for i in 4:
+			await get_tree().physics_frame
+		m.start(id)
+		if id == "falling_star":
+			m.casting["t"] = float(m.casting["total"]) * 0.72
+			RenderingServer.render_loop_enabled = true
+			for i in 4:
+				await get_tree().physics_frame
+			await _snap(out_dir, "spell_casting")
+		m.casting["t"] = m.casting["total"]
+		for i in int(spec[1]):
+			RenderingServer.render_loop_enabled = i > int(spec[1]) - 6
+			await get_tree().physics_frame
+		RenderingServer.render_loop_enabled = true
+		await _snap(out_dir, "spell_" + id)
+		RenderingServer.render_loop_enabled = false
+		for i in 90:
+			await get_tree().physics_frame
+	RenderingServer.render_loop_enabled = true
+	m.land()
+	for c in herd:
+		c.queue_free()
+
+
+## Thirty residents side by side: builds, haircuts, beards.
+func _people(p: Player, only: PackedStringArray, out_dir: String) -> void:
+	if not only.has("people"):
+		return
+	var folk: Array = []
+	for f in DirAccess.get_files_at("res://data/towns"):
+		if f.ends_with(".json"):
+			var l: Array = GameData._load("towns/" + f)["people"]
+			for i in 3:
+				folk.append(l[3 + i * 7])
+	var spot := Vector3(70, 0, -40)
+	main.streamer.ensure_loaded(spot)
+	p.global_position = Vector3(70, GameData.height(70, 20) + 1.0, 20)
+	for i in folk.size():
+		var q: Dictionary = folk[i]
+		var b: Node3D = preload("res://scripts/player/skinned_body.gd").create((q["look"] as Dictionary).duplicate())
+		main.add_child(b)
+		b.build(Color.html(str(q["look"]["tunic"])))
+		b.scale = Vector3.ONE * float(q["size"])
+		var x := spot.x + (i % 10 - 4.5) * 1.15 + 0.3 * (i / 10)
+		var z := spot.z - (i / 10) * 1.9
+		b.global_position = Vector3(x, GameData.height(x, z) + 0.45 * (i / 10), z)
+		b.animate(0.0, 0.0, true)
+	var cam := Camera3D.new()
+	cam.fov = 42
+	main.add_child(cam)
+	cam.global_position = Vector3(spot.x, GameData.height(spot.x, spot.z) + 2.6, spot.z + 8.6)
+	cam.look_at(Vector3(spot.x, GameData.height(spot.x, spot.z) + 1.35, spot.z))
+	cam.make_current()
+	main.hud.visible = false
+	for i in 10:
+		await get_tree().process_frame
+	await _snap(out_dir, "people")
+	main.hud.visible = true
+	p.camera.make_current()

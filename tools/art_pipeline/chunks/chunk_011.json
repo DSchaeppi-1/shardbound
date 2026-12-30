@@ -1,0 +1,47 @@
+{
+ "chunk": "chunk_011",
+ "items": [
+  {
+   "id": "iron_hatchet",
+   "name": "Iron Hatchet",
+   "kind": "tool",
+   "prompt": "painterly fantasy game prop, hand-painted texture, wood-cutting hatchet made of forged dark iron with rivets and a worn leather grip, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 4136487710
+  },
+  {
+   "id": "iron_pick",
+   "name": "Iron Pick",
+   "kind": "tool",
+   "prompt": "painterly fantasy game prop, hand-painted texture, mining pickaxe made of forged dark iron with rivets and a worn leather grip, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 3757897707
+  },
+  {
+   "id": "stone_hatchet",
+   "name": "Stone Hatchet",
+   "kind": "tool",
+   "prompt": "painterly fantasy game prop, hand-painted texture, wood-cutting hatchet made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1684056267
+  },
+  {
+   "id": "stone_pick",
+   "name": "Stone Pick",
+   "kind": "tool",
+   "prompt": "painterly fantasy game prop, hand-painted texture, mining pickaxe made of rough-hewn wood, knapped flint and twine wraps, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1177851218
+  },
+  {
+   "id": "tranq_bolt",
+   "name": "Tranq Crossbow",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, compact crossbow with a padded drugged bolt loaded, purple narcotic wrap, painterly primitive style, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 2617134196
+  },
+  {
+   "id": "wooden_club",
+   "name": "Wooden Club",
+   "kind": "weapon",
+   "prompt": "painterly fantasy game prop, hand-painted texture, heavy wooden club studded with flint shards, painterly primitive style, single object, centered, whole object in frame with margin, three-quarter view, soft even studio light, plain light grey background, no text, no hands, no character",
+   "seed": 1438138884
+  }
+ ]
+}
