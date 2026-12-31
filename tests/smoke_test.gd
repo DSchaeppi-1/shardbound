@@ -3814,8 +3814,11 @@ func _m23(p: Node3D) -> void:
 	var veil_on: bool = lynx.body.find_children("*", "MeshInstance3D", true, false).any(func(m): return m.material_overlay != null)
 	check(not lynx.veiled and int(AFXt.fired.get("veil", 0)) >= 1 and not veil_on and Sound.has_sound("shimmer"), "the veil shimmers while on and toggles off cleanly")
 	var hud_t := get_tree().get_first_node_in_group("hud")
+	var to_lynx: Vector3 = lynx.global_position - p.global_position
+	p._yaw = atan2(-to_lynx.x, -to_lynx.z)       # commands go to the tame you look at
+	await frames(3)                              # the camera follows
 	var tt: String = hud_t.tame_text(p) if hud_t else ""
-	check(tt.contains("[N]") and tt.contains("Shadow Veil"), "HUD shows the nearest tame's ability and key (%s)" % tt.replace("\n", " | "))
+	check(tt.contains("[N]") and tt.contains("Shadow Veil"), "HUD shows the ability of the tame you look at, and its key (%s)" % tt.replace("\n", " | "))
 	var bst = preload("res://scripts/ui/bestiary.gd")
 	check(bst.attacks_text(GameData.species["ember_drake"]).contains("Tail Slam") and bst.ability_text(GameData.species["ember_drake"]).contains("Fire Breath") and bst.synergy_text(GameData.species["mosshulk"]).contains("+60%"), "bestiary pages list attacks, the mana ability and the companion bonus")
 	# Senses, mend, leap, lullaby, dig.

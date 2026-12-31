@@ -900,7 +900,7 @@ func _hit_creature(c: Creature, dmg: float, torp: float) -> void:
 func interact_target() -> Node3D:
 	# Priority: NPC / altar, unconscious creature, own tame.
 	var best: Node3D = null
-	var best_d := 4.5
+	var best_score := INF
 	for group in ["interactable", "creature"]:
 		for n in get_tree().get_nodes_in_group(group):
 			var node := n as Node3D
@@ -911,12 +911,26 @@ func interact_target() -> Node3D:
 					continue
 				if node.tamed and ((node.puppet and not node.owned_by_me) or (not node.puppet and node.owner_peer != 0) or (not node.puppet and node.owner_name != "" and not GameState.tames.has(node))):
 					continue   # someone else's tame
-			if d < best_d:
+			if d >= 4.5:
+				continue
+			# Nearest is not enough: a tame trailing behind must not take E from
+			# the stone, door or person you are looking at, and in a crowd by the
+			# trough the trough is meant - or the baby that calls for you.
+			var score := d + (0.0 if _faces(node, 0.3) else 3.0)
+			if node is Creature and node.tamed:
+				score += -1.5 if node.wants_care else 2.0
+			if score < best_score:
 				if not (node is Creature) and node.has_method("interact_label") and node.interact_label() == "":
 					continue   # e.g. a plain wall
 				best = node
-				best_d = d
+				best_score = score
 	return best
+
+
+## Are we looking at it (or standing on it)?
+func _faces(node: Node3D, how := 0.5) -> bool:
+	var to := (node.global_position - global_position) * Vector3(1, 0, 1)
+	return to.length() < 0.8 or to.normalized().dot((_forward() * Vector3(1, 0, 1)).normalized()) >= how
 
 
 ## The ripe plant within reach, unless something better is: people, a sleeping
@@ -928,7 +942,7 @@ func plant_target(best: Node3D) -> RefCounted:
 	if main == null or main.get("streamer") == null or in_undercroft:
 		return null
 	var here: Array = main.streamer.forage.near(global_position, main.streamer.forage.REACH)
-	if here.is_empty() or (best != null and best.global_position.distance_to(global_position) < here[0].pos.distance_to(global_position) + 1.0):
+	if here.is_empty() or (best != null and _faces(best, 0.7) and best.global_position.distance_to(global_position) < here[0].pos.distance_to(global_position)):
 		return null
 	return here[0]
 
@@ -991,16 +1005,27 @@ func interact() -> void:
 		best.interact(self)
 
 
+## The tame a command key is meant for: the near one you look at, else the
+## nearest.
 func _nearest_tame(r: float) -> Creature:
 	var best: Creature = null
+	var least := INF
+	var look := (_forward() * Vector3(1, 0, 1)).normalized()
 	var mine: Array = GameState.tames.duplicate()
 	var coop := get_tree().get_first_node_in_group("coop")
 	if coop:
 		mine.append_array(coop.my_tames)
 	for t in mine:
-		if is_instance_valid(t) and t.global_position.distance_to(global_position) < r:
-			if best == null or t.global_position.distance_to(global_position) < best.global_position.distance_to(global_position):
-				best = t
+		if not is_instance_valid(t):
+			continue
+		var to: Vector3 = (t.global_position - global_position) * Vector3(1, 0, 1)
+		var d: float = t.global_position.distance_to(global_position)
+		if d >= r:
+			continue
+		var score := d + (0.0 if to.length() < 0.8 else (1.0 - to.normalized().dot(look)) * 5.0)     # right on top of us: no direction to look in
+		if score < least:
+			least = score
+			best = t
 	return best
 
 
