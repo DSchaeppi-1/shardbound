@@ -188,6 +188,11 @@ func run(m: Node) -> void:
 	add_child(hc3)
 	hcs.append(hc3)
 	check(hm_a == hm_b and hm_a != hm_c and CB.horns_built == hb1, "horns and claws are built once and shared: a second creature of a kind builds none (%d for the first two)" % hb_new)
+	var prim_of := func(n: Node) -> Array:
+		return n.find_children("*", "MeshInstance3D", true, false).filter(func(m: MeshInstance3D) -> bool: return m.mesh is CapsuleMesh or m.mesh is SphereMesh).map(func(m: MeshInstance3D) -> Mesh: return m.mesh)
+	var prim_a: Array = prim_of.call(hcs[0])
+	var prim_b: Array = prim_of.call(hcs[1])
+	check(not prim_a.is_empty() and prim_a == prim_b, "two creatures of a kind share their capsules and spheres (%d each)" % prim_a.size())
 	for hc: Node in hcs:
 		hc.free()
 	var SKB := preload("res://scripts/player/skinned_body.gd")

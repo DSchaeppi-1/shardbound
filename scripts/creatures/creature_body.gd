@@ -173,21 +173,38 @@ func _part(mesh: Mesh, mat: Material, pos: Vector3, parent: Node3D = self) -> Me
 	return mi
 
 
+## Capsules and spheres are shared by size (nothing edits them once made; to change
+## one, make a new mesh): ~60 parts a creature no longer each build their own.
+static var _prims := {}
+
+
 func _capsule(r: float, h: float) -> CapsuleMesh:
-	var c := CapsuleMesh.new()
-	c.radius = r
-	c.height = h
-	c.radial_segments = 12
-	c.rings = 4
+	var key := "c%.4f|%.4f" % [r, h]
+	var c: CapsuleMesh = _prims.get(key)
+	if c == null:
+		if _prims.size() >= 4000:
+			_prims.clear()
+		c = CapsuleMesh.new()
+		c.radius = r
+		c.height = h
+		c.radial_segments = 12
+		c.rings = 4
+		_prims[key] = c
 	return c
 
 
 func _sphere(r: float) -> SphereMesh:
-	var s := SphereMesh.new()
-	s.radius = r
-	s.height = r * 2.0
-	s.radial_segments = 12
-	s.rings = 6
+	var key := "s%.4f" % r
+	var s: SphereMesh = _prims.get(key)
+	if s == null:
+		if _prims.size() >= 4000:
+			_prims.clear()
+		s = SphereMesh.new()
+		s.radius = r
+		s.height = r * 2.0
+		s.radial_segments = 12
+		s.rings = 6
+		_prims[key] = s
 	return s
 
 
