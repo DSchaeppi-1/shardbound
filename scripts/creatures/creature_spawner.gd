@@ -26,6 +26,7 @@ func _process(dt: float) -> void:
 func _process_inner(dt: float) -> void:
 	if target == null:
 		return
+	_join_herd()
 	_tick -= dt
 	if _tick > 0.0:
 		return
@@ -103,14 +104,29 @@ func _spawn_herd(id: String, p: Vector3, lvl: int, g: Dictionary) -> int:
 		return 0
 	var made := 0
 	var extra := randi_range(int(herd[0]), int(herd[1])) - 1
-	for k in mini(extra, room() + 6 - get_child_count()):
+	for k in mini(extra, room() + 6 - get_child_count() - herd_queue.size()):
 		var q := p + Vector3(randf_range(-9.0, 9.0), 0, randf_range(-9.0, 9.0))
 		if not GameData.fluid_at(q.x, q.z).is_empty():
 			continue
+		herd_queue.append([id, q, clampi(lvl + randi_range(-1, 1), 1, 99)])
+		made += 1
+	return made
+
+
+## Herd members queued by _spawn_herd, joining one a frame: a creature takes
+## 3-15 ms to put together, so a whole herd at once was a 30 ms frame.
+var herd_queue: Array = []
+
+
+func _join_herd() -> void:
+	while not herd_queue.is_empty():
+		var e: Array = herd_queue.pop_front()
+		var q: Vector3 = e[1]
+		if q.distance_to(target.global_position) > despawn_dist or (streamer and not streamer.is_loaded_at(q)):
+			continue                     # walked away before it arrived
 		var m := Creature.new()
-		m.setup(id, clampi(lvl + randi_range(-1, 1), 1, 99))
+		m.setup(e[0], e[2])
 		add_child(m)
 		m.global_position = Vector3(q.x, GameData.height(q.x, q.z) + 1.0, q.z)
 		herds_spawned += 1
-		made += 1
-	return made
+		return

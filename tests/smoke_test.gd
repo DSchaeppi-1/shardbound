@@ -165,10 +165,12 @@ func run(m: Node) -> void:
 	for hdk in 5:
 		hd_n = maxi(hd_n, main.spawner._spawn_herd("plumb_ox", hd_at, 5, hd_reg))
 	var hd_none: int = main.spawner._spawn_herd("greycoat_wolf", hd_at, 5, hd_reg)
+	var hd_queued: int = main.spawner.herd_queue.size()
+	main.spawner.herd_queue.clear()      # they join one a frame; none are wanted here
 	for n in main.spawner.get_children():
 		if n is Creature and not n.tamed and n.global_position.distance_to(hd_at) < 20.0:
 			n.queue_free()
-	check(hd_n >= 1 and hd_none == 0, "grazers on the plains come in herds (%d extra), wolves don't" % hd_n)
+	check(hd_n >= 1 and hd_none == 0 and hd_queued >= hd_n, "grazers on the plains come in herds (%d extra, joining one a frame), wolves don't" % hd_n)
 	# M24: wilderness terrain must stay cheap (heights are sampled millions of times).
 	var hb_sum := [0.0]
 	var hb_us := best_ms(func() -> void:
