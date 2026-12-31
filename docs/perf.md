@@ -201,3 +201,11 @@ A warm creature spawn cost ~8.7 ms: body parts 5.4 ms (of which 2.7 ms were ~13 
 in GDScript), extras 1.1 ms, smooth skin 1.2 ms. `horn_mesh` is a pure function of its inputs, so it is cached
 (capped at 2,000 meshes): spawn 5.8 ms. City walk: avg 7.0 ms, worst 20.4 ms, **2 frames over 16.7 ms** (was 16).
 Both left were citizens (a skinned rig, 7-13 ms).
+
+## S53 (2026-12-31): townspeople
+A citizen cost ~20 ms to build (headless, warm): the skinned body first built the whole primitive rig of
+its parent class and freed it (~4 ms), and read its shader and two textures again whenever the last
+townsperson had gone (~8 ms). The model scene was unloaded the same way, so `Wardrobe.shaped` (cached by
+mesh RID) missed every time and its cache grew. Now `build_mats` only, and the shader, textures and model
+scenes are held: **4.9 ms**. City walk (2 runs): avg 7.3 ms, worst 23 ms, 2 and 4 frames over 16.7 ms,
+every one a single creature spawn (5-9 ms).
