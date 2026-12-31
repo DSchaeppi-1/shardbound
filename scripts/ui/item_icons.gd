@@ -3,6 +3,7 @@ extends RefCounted
 ## fruit/meat for food, pick/blade for tools, saddle arc, star for sigils and
 ## trophies), colour from items.json "icon_color" or a stable hash of the id.
 ## Things with a picture in the icon sheet (data/icon_atlas.json) use that instead.
+## Equipment with a painted icon (assets/icons/equipment/<id>.png) uses that first.
 
 const SIZE := 32
 static var _cache: Dictionary = {}
@@ -114,10 +115,26 @@ static func _photo(id: String) -> ImageTexture:
 	return ImageTexture.create_from_image(cut)
 
 
+## Painted icon from the art pipeline (tools/art_pipeline/import_art.py), if there is one.
+static func _painted(id: String) -> ImageTexture:
+	var path := "res://assets/icons/equipment/%s.png" % id
+	if not ResourceLoader.exists(path):
+		return null
+	var img := (load(path) as Texture2D).get_image()
+	if img.is_compressed():
+		img.decompress()
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+
 static func icon(id: String) -> ImageTexture:
 	id = id.get_slice("#", 0)
 	if _cache.has(id):
 		return _cache[id]
+	var painted := _painted(id)
+	if painted:
+		_cache[id] = painted
+		return painted
 	var photo := _photo(id)
 	if photo:
 		_cache[id] = photo

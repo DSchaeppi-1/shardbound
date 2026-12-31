@@ -606,7 +606,7 @@ func run(m: Node) -> void:
 			break
 		await frames(1)
 	var ab: Node = ally.get_node_or_null("Body")
-	check(ab != null and ab.worn.get("chest", "") == "azure_concord_chest" and ab.worn.get("legs", "") == "" and ab.held_id == "iron_dagger" and (ab.grip.get_child(0) as MeshInstance3D).material_overlay != null, "a partner is seen in the armor they wear, weapon and its spell included; nonsense is ignored")
+	check(ab != null and ab.worn.get("chest", "") == "azure_concord_chest" and ab.worn.get("legs", "") == "" and ab.held_id == "iron_dagger" and ab.grip.find_children("*", "MeshInstance3D", true, false).any(func(m: Node) -> bool: return (m as MeshInstance3D).material_overlay != null), "a partner is seen in the armor they wear, weapon and its spell included; nonsense is ignored")
 	var acts: int = hc.acts_received
 	for i in 60:
 		if hc.acts_received > acts:
@@ -1422,10 +1422,30 @@ func run(m: Node) -> void:
 		arm_min = minf(arm_min, rig.arm_r.rotation.x)
 	check(arm_min < -1.5, "attack raises the sword arm overhead (%.2f rad)" % arm_min)
 	rig.set_held("spear")
-	var held_n: int = (rig.grip.get_child(0) as MeshInstance3D).mesh.get_surface_count() if rig.grip.get_child_count() == 1 else 0
+	var held_n := 0      # surfaces of everything in the hand: a code-built piece (several materials) or an art-pipeline model (one textured one)
+	for hm in rig.grip.find_children("*", "MeshInstance3D", true, false):
+		held_n += (hm as MeshInstance3D).mesh.get_surface_count()
+	var held_min := 1 if preload("res://scripts/items/armory.gd").has_model("spear") else 3
 	rig.set_held("")
 	await get_tree().process_frame
-	check(held_n >= 3 and rig.grip.get_child_count() == 0, "equipped tool shows in the hand (spear: %d materials) and clears for fists" % held_n)
+	check(held_n >= held_min and rig.grip.get_child_count() == 0, "equipped tool shows in the hand (spear: %d materials) and clears for fists" % held_n)
+	# Art-pipeline art (tools/art_pipeline/import_art.py): painted icons and art_fitted models
+	var ArtArm := preload("res://scripts/items/armory.gd")
+	var art_ico: Texture2D = preload("res://scripts/ui/item_icons.gd").icon("iron_sword")
+	check(art_ico != null and art_ico.get_width() == 128 and ResourceLoader.exists("res://assets/icons/equipment/saddle_mosshulk.png"), "equipment uses the painted art-pipeline icons")
+	var art_fitted: Node3D = ArtArm.node("iron_sword")
+	var art_fit_ok := false
+	if ArtArm.has_model("iron_sword") and art_fitted:
+		var art_fb := AABB()
+		var art_first := true
+		for art_fm in art_fitted.find_children("*", "MeshInstance3D", true, false):
+			var art_b: AABB = (art_fm as MeshInstance3D).get_aabb()
+			art_fb = art_b if art_first else art_fb.merge(art_b)
+			art_first = false
+		art_fit_ok = not art_first and art_fb.size.z > art_fb.size.x and art_fb.size.z > art_fb.size.y and art_fb.size.z > 0.6 and art_fb.size.z < 1.6 and art_fb.position.z < 0.0 and art_fb.end.z > 0.5
+	if art_fitted:
+		art_fitted.free()
+	check(art_fit_ok and not ArtArm.has_model("iron_shield"), "art-pipeline sword fits the hand (long along +Z, grip at the fist); weak models stay code-built")
 	var blinks0: int = rig.blink_count
 	for i in 400:
 		rig.animate(1.0 / 60.0, 0.0, true)
