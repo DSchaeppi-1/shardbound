@@ -170,6 +170,26 @@ func run(m: Node) -> void:
 	for n in main.spawner.get_children():
 		if n is Creature and not n.tamed and n.global_position.distance_to(hd_at) < 20.0:
 			n.queue_free()
+	var CB := preload("res://scripts/creatures/creature_body.gd")
+	var hm_a: ArrayMesh = CB.horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0.1), Vector3(0, 0.5, 0.3)], 0.04, Color(0.3, 0.2, 0.1), Color.WHITE)
+	var hm_b: ArrayMesh = CB.horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0.1), Vector3(0, 0.5, 0.3)], 0.04, Color(0.3, 0.2, 0.1), Color.WHITE)
+	var hm_c: ArrayMesh = CB.horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0.1), Vector3(0, 0.5, 0.3)], 0.05, Color(0.3, 0.2, 0.1), Color.WHITE)
+	var hb0: int = CB.horns_built
+	var hcs: Array = []
+	for hk in 2:
+		var hc := Creature.new()
+		hc.setup("boulder_troll", 5)
+		add_child(hc)
+		hcs.append(hc)
+	var hb_new: int = CB.horns_built - hb0
+	var hb1: int = CB.horns_built
+	var hc3 := Creature.new()
+	hc3.setup("boulder_troll", 5)
+	add_child(hc3)
+	hcs.append(hc3)
+	check(hm_a == hm_b and hm_a != hm_c and CB.horns_built == hb1, "horns and claws are built once and shared: a second creature of a kind builds none (%d for the first two)" % hb_new)
+	for hc: Node in hcs:
+		hc.free()
 	check(hd_n >= 1 and hd_none == 0 and hd_queued >= hd_n, "grazers on the plains come in herds (%d extra, joining one a frame), wolves don't" % hd_n)
 	# M24: wilderness terrain must stay cheap (heights are sampled millions of times).
 	var hb_sum := [0.0]

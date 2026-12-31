@@ -1511,7 +1511,26 @@ static func _bez(p: Array, t: float) -> Vector3:
 
 ## Tapered tube along a cubic bezier, closed to a point; vertex colour fades
 ## root -> tip (ridged a little for a horn's growth rings).
+## Horns, claws, spines and fins come out the same for the same inputs, and a
+## creature has a dozen of them (0.2 ms each in GDScript): build each once and
+## share it. Spawning a creature went from ~8.7 to ~5.8 ms (perf.md S52).
+static var _horns := {}
+static var horns_built := 0               # tests
+
+
 static func horn_mesh(p: Array, r0: float, root: Color, tip: Color, segs: int = 14, sides: int = 9) -> ArrayMesh:
+	var key := var_to_str([p, r0, root, tip, segs, sides])
+	var m: ArrayMesh = _horns.get(key)
+	if m == null:
+		if _horns.size() >= 2000:
+			_horns.clear()                   # bred colours could otherwise grow it without end
+		m = _horn_mesh(p, r0, root, tip, segs, sides)
+		_horns[key] = m
+		horns_built += 1
+	return m
+
+
+static func _horn_mesh(p: Array, r0: float, root: Color, tip: Color, segs: int = 14, sides: int = 9) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rings: Array = []
