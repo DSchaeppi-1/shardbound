@@ -230,6 +230,20 @@ static func _lathe(line: Array) -> ArrayMesh:
 	return st.commit()
 
 
+## Normal maps behind the textured kinds (albedo: TEX + "neutral/<kind>.jpg").
+const SKIN_TEX := {"wood": "props/weathered_brown_planks", "stone": "building/castle_brick_07", "plaster": "props/plastered_wall_04",
+	"plate": "building/metal_plate", "bark": "props/bark_brown_02", "straw": "building/thatch_roof_angled"}
+
+
+## Every texture mat() can load, so a loader thread can read them early (Civic.prefetch).
+static func texture_paths() -> PackedStringArray:
+	var out := PackedStringArray([TEX + "neutral/slab.jpg", "res://assets/textures/foliage/leaf_card.png"])
+	for kind: String in SKIN_TEX:
+		out.append(TEX + "neutral/%s.jpg" % kind)
+		out.append(TEX + str(SKIN_TEX[kind]) + "_nor_gl_1k.jpg")
+	return out
+
+
 ## Materials take their colour from each piece; "glow" goes past white on purpose.
 const LEAVES := {"leaf_wool": Color(0.38, 0.56, 0.22), "leaf_copper": Color(0.8, 0.34, 0.12)}
 
@@ -250,14 +264,8 @@ static func mat(kind: String) -> Material:
 	m.vertex_color_use_as_albedo = true
 	m.vertex_color_is_srgb = kind != "glow"
 	m.roughness = 0.8
-	var tex := ""
+	var tex: String = SKIN_TEX.get(kind, "")
 	match kind:
-		"wood": tex = "props/weathered_brown_planks"
-		"stone": tex = "building/castle_brick_07"
-		"plaster": tex = "props/plastered_wall_04"
-		"plate": tex = "building/metal_plate"
-		"bark": tex = "props/bark_brown_02"
-		"straw": tex = "building/thatch_roof_angled"
 		"slab":
 			m.albedo_texture = load(TEX + "neutral/slab.jpg")
 			m.uv1_triplanar = true

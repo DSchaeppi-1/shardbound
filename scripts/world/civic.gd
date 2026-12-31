@@ -236,6 +236,22 @@ func _skin_mat(kind: String, col: Color) -> StandardMaterial3D:
 	return _skins[k]
 
 
+## Temple glass and wall textures cost ~0.5 s to read the first time (40-110 ms a
+## temple, all in one frame as its chunk streams in): start reading them on the
+## loader's threads when the world opens, so the builds find them cached.
+static func prefetch() -> int:
+	var n := 0
+	var paths := Kit.texture_paths()
+	for gid: String in GameData.civic:
+		for i in range(1, 4):
+			paths.append("res://assets/textures/glass/%s_%d.jpg" % [gid, i])
+	for path in paths:
+		if ResourceLoader.exists(path) and not ResourceLoader.has_cached(path):
+			if ResourceLoader.load_threaded_request(path, "", true) == OK:
+				n += 1
+	return n
+
+
 static func glass_mats(guild: String, n: int) -> Array:
 	var k := "%s_%d" % [guild, n]
 	if not _glass.has(k):

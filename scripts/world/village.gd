@@ -114,6 +114,14 @@ func build_chunk(root: Node3D, chunk: float) -> void:
 		busy[gid].flush(root, style_of(gid))
 
 
+## Make every builder the planned towns use now (each style script costs ~100 ms
+## to load), so the first camp or gill town met on a walk does not stall a frame.
+func warm() -> int:
+	for p in plots():
+		_builder(str(style_of(p["guild"])["style"]))
+	return _styles.size()
+
+
 func _builder(style: String) -> RefCounted:
 	if style == "jaw":
 		return self

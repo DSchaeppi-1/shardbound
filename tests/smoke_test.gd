@@ -1240,6 +1240,18 @@ func run(m: Node) -> void:
 	check(rms["saved"] < 4.0, "saving indoors puts you on the doorstep (%.1f m from the door)" % rms["saved"])
 	check(rms["in"] > 0 and rms["asleep"] > 0, "at night the people who live there are in, asleep (%d of %d)" % [rms["asleep"], rms["in"]])
 	check(rms["out"], "the way out leads back to the street")
+	var read_paths: Array = Array(preload("res://scripts/world/furniture.gd").texture_paths())
+	for gid: String in GameData.civic:
+		read_paths.append("res://assets/textures/glass/%s_1.jpg" % gid)
+	var read_ahead := await until(func() -> bool: return read_paths.all(func(t: String) -> bool: return ResourceLoader.has_cached(t)), 20.0)
+	check(read_ahead, "temple glass and wall textures are read ahead on loader threads (no 40-110 ms hitch when a temple streams in)")
+	var vbuilt: Dictionary = main.streamer.village()._styles
+	var vwant := {}
+	for vpl: Dictionary in main.Village.plots():
+		var vst := str(main.Village.style_of(vpl["guild"])["style"])
+		if vst != "jaw":
+			vwant[vst] = true
+	check(vwant.size() >= 2 and vwant.keys().all(func(k: String) -> bool: return vbuilt.has(k)), "the town builders %s are loaded with the world, not on the first walk past a town" % [vwant.keys()])
 	var civ := await _civic_survey(p)
 	check(civ["built"] == 30, "a temple, a hall of government and a square stand in all ten towns (%d)" % civ["built"])
 	check(civ["temples"] == "", "every temple has benches for thirty, stained glass, three windows to read and a candle (wrong: %s)" % civ["temples"])
