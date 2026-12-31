@@ -209,3 +209,10 @@ townsperson had gone (~8 ms). The model scene was unloaded the same way, so `War
 mesh RID) missed every time and its cache grew. Now `build_mats` only, and the shader, textures and model
 scenes are held: **4.9 ms**. City walk (2 runs): avg 7.3 ms, worst 23 ms, 2 and 4 frames over 16.7 ms,
 every one a single creature spawn (5-9 ms).
+
+## S54 (2026-12-31): shared primitives, and a slower container
+Creature capsules and spheres are shared by size (`creature_body.gd` `_prims`): a warm spawn of each of the 83
+kinds 7.6 -> 6.2 ms. This run's container was slower: the same code with the change stashed read avg 10.8 ms,
+worst 55.7 ms, 69 frames over (the last run's container: 7.3 ms, 2-4 over). Here frames hold at ~19 ms once
+30 creatures are about (TIME_PHYSICS ~9 ms + TIME_PROCESS ~11 ms), so on slower CPUs the steady cost of the
+wild creatures is the budget. Compare benches only A/B on one container.
