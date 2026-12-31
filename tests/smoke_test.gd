@@ -190,6 +190,24 @@ func run(m: Node) -> void:
 	check(hm_a == hm_b and hm_a != hm_c and CB.horns_built == hb1, "horns and claws are built once and shared: a second creature of a kind builds none (%d for the first two)" % hb_new)
 	for hc: Node in hcs:
 		hc.free()
+	var SKB := preload("res://scripts/player/skinned_body.gd")
+	var cz_look: Dictionary = SKB.random_look(424242)
+	cz_look["w"] = 1.14
+	var cz_n: Array = []
+	var cz_b: Array = []
+	for czk in 2:
+		var czb: Node3D = SKB.create(cz_look.duplicate())
+		add_child(czb)
+		czb.build(Color(0.5, 0.3, 0.2))
+		cz_n.append(preload("res://scripts/player/wardrobe.gd")._cuts.size())
+		cz_b.append(czb)
+	var cz_same: bool = cz_b[0].get("mesh_node") == null or cz_b[0].mesh_node.mesh == cz_b[1].mesh_node.mesh
+	var cz_hips: Node = cz_b[1].get_node_or_null("Hips")
+	var cz_rig := 0 if cz_hips == null else cz_hips.find_children("*", "MeshInstance3D", true, false).size()
+	check(cz_n[0] == cz_n[1] and cz_same and cz_rig == 0,
+		"a second townsperson of the same build reuses the shaped body and hair, and no primitive rig is built under a skinned one")
+	for czb: Node in cz_b:
+		czb.free()
 	check(hd_n >= 1 and hd_none == 0 and hd_queued >= hd_n, "grazers on the plains come in herds (%d extra, joining one a frame), wolves don't" % hd_n)
 	# M24: wilderness terrain must stay cheap (heights are sampled millions of times).
 	var hb_sum := [0.0]
@@ -2325,7 +2343,10 @@ func run(m: Node) -> void:
 	gtame.bt_guard_post(18)
 	check(gtame.target == null, "guards don't chase far from their post")
 	gtame.global_position = gpost + Vector3(10, 0, 0)
-	check(gtame._desired_velocity().dot(gpost - gtame.global_position) > 0.0, "then walk back to the post")
+	var gstep: Vector3 = gtame._nav_step(gpost)      # the way home can bend round a rock or a wall
+	var gaim: Vector3 = (gstep if gstep != Vector3.INF else gpost) - gtame.global_position
+	gaim.y = 0.0
+	check(gtame._desired_velocity().dot(gaim) > 0.0, "then walk back to the post")
 	gintr.queue_free()
 	gtame.queue_free()
 

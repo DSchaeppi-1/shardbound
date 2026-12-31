@@ -39,6 +39,12 @@ var _mats: Dictionary = {}
 
 ## Build the rig in the given cloak colour.
 func build(cloak_color: Color) -> void:
+	build_mats(cloak_color)
+	_build_rig()
+
+
+## The materials outfits and tools are painted with (the skinned body needs only these).
+func build_mats(cloak_color: Color) -> void:
 	_mats["cloak"] = _mat(cloak_color.darkened(0.18))
 	_mats["trim"] = _mat(cloak_color.darkened(0.55).lerp(Color(0.2, 0.18, 0.16), 0.35))
 	_mats["tunic"] = _mat(Color(0.68, 0.62, 0.52).lerp(cloak_color, 0.15))
@@ -63,6 +69,8 @@ func build(cloak_color: Color) -> void:
 	_mats["brow"] = _mat(Color(0.16, 0.1, 0.07))
 	_mats["lip"] = _mat(Color(0.42, 0.2, 0.18), 0.0, 0.6)
 
+
+func _build_rig() -> void:
 	hips = _joint(self, Vector3(0, HIP_Y, 0), "Hips")
 	_part(hips, _box(Vector3(0.34, 0.16, 0.21)), "leather", Vector3(0, 0.02, 0))
 	# Tunic skirt around the hips (flared) with a darker hem.

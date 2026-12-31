@@ -65,14 +65,14 @@ static func create(lk: Dictionary) -> Node3D:
 
 
 func build(cloak_color: Color) -> void:
-	super.build(cloak_color)   # materials for outfits / tools (no geometry kept below)
+	build_mats(cloak_color)    # materials for outfits / tools (the primitive rig is not built: ~4 ms a citizen)
 	for c in get_children():
 		c.free()
 	if look.is_empty():
 		look = GameData._load("walker_looks.json").get(walker_id, {})
-	var ps = load(KDIR + str(look.get("model", "character-medium")) + ".glb")
+	var ps = _model(str(look.get("model", "character-medium")))
 	if not ps is PackedScene:
-		ps = load(KDIR + "character-medium.glb")
+		ps = _model("character-medium")
 	model = ps.instantiate()
 	add_child(model)
 	skel = model.find_child("Skeleton3D", true, false)
@@ -89,15 +89,29 @@ func build(cloak_color: Color) -> void:
 	play("idle")
 
 
+static var _skin_res: Array = []
+static var _models: Dictionary = {}
+
+
+## Model scenes stay loaded: unloaded with the last citizen wearing one, they came
+## back with new meshes, so Wardrobe's shaped-body cache (keyed by mesh) missed.
+static func _model(id: String) -> Variant:
+	if not _models.has(id):
+		_models[id] = load(KDIR + id + ".glb")
+	return _models[id]
+
+
 ## The base skin recoloured for this character (skin / hair / tunic /
 ## trousers); the tunic defaults to the build colour as a dyed fabric.
 func _skin(mi: MeshInstance3D, cloak_color: Color) -> void:
 	if mi == null:
 		return
+	if _skin_res.is_empty():               # held here: when the last citizen went, they were read again (~8 ms)
+		_skin_res = [load("res://assets/shaders/char_recolor.gdshader"), load(KDIR + "adventurer.png"), load(KDIR + "adventurer_mask.png")]
 	var m := ShaderMaterial.new()
-	m.shader = load("res://assets/shaders/char_recolor.gdshader")
-	m.set_shader_parameter("base_tex", load(KDIR + "adventurer.png"))
-	m.set_shader_parameter("mask_tex", load(KDIR + "adventurer_mask.png"))
+	m.shader = _skin_res[0]
+	m.set_shader_parameter("base_tex", _skin_res[1])
+	m.set_shader_parameter("mask_tex", _skin_res[2])
 	var g := (cloak_color.r + cloak_color.g + cloak_color.b) / 3.0
 	var mix := float(look.get("tunic_mix", 0.7))
 	var dyed := Color(cloak_color.r * 0.8 + g * 0.2, cloak_color.g * 0.8 + g * 0.2, cloak_color.b * 0.8 + g * 0.2) * mix + Color(0.1, 0.1, 0.1) * (1.0 - mix)
