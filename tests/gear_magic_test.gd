@@ -29,6 +29,7 @@ func run(smoke: Node) -> void:
 	await _audit()
 	await _world_rules()
 	await _easy_start()
+	await _crowd()
 	_engrams()
 	await _magic()
 	await _menu()
@@ -1184,6 +1185,46 @@ func _easy_start() -> void:
 	t.check(mins > 24.0 and mins < 60.0 and heard.any(func(m: String) -> bool: return m.contains("is starving. It eats plants")), "a creature left without food lasts %.0f minutes, and says so in time" % mins)
 	pet.queue_free()
 	p.global_position = Vector3(60, GameData.height(60, 60) + 1.0, 60)
+	GameState.reset_state()
+	await t.frames(3)
+
+
+## In a crowd of tames E and the command keys do what you look at.
+func _crowd() -> void:
+	GameState.reset_state()
+	p.global_position = Vector3(60, GameData.height(60, 60) + 0.2, 60)
+	p._yaw = 0.0
+	await t.frames(3)
+	var here: Vector3 = p.global_position
+	var fwd: Vector3 = (p._forward() * Vector3(1, 0, 1)).normalized()
+	var side := Vector3(-fwd.z, 0, fwd.x)
+	var kin: Array = []
+	for off: Vector3 in [-fwd * 1.0, side * 1.1, -side * 1.2, fwd * 1.6 + side * 0.9, fwd * 6.0]:
+		var c := Creature.of("bell_ewe")
+		c.setup("bell_ewe", 3, {"species": "bell_ewe", "level": 3, "tamed": true, "maturity": 1.0, "points": {"hp": 1, "damage": 1, "speed": 0, "carry": 0}})
+		t.main.add_child(c)
+		c.set_physics_process(false)
+		c.global_position = here + off
+		GameState.tames.append(c)
+		kin.append(c)
+	var trough: Node3D = preload("res://scripts/player/building_system.gd").spawn_piece(t.main, "feeding_trough", "thatch", Transform3D(Basis(), here + fwd * 2.4), Vector2i(9971, 9971), 0, "9971,9971,0,crowd")
+	var at_trough: bool = p.interact_target() == trough
+	GameState.add_item("oats", 12, true)
+	p.interact()
+	t.check(at_trough and GameState.count("oats") == 0, "E fills the trough you look at, however many creatures crowd round you")
+	t.check(p._nearest_tame(15.0) == kin[3], "a command goes to the creature in front of you, not to the one at your back")
+	preload("res://scripts/player/building_system.gd").remove_piece(trough)
+	await t.frames(2)
+	kin[1].maturity = 0.4
+	kin[1].wants_care = true
+	p._yaw = atan2(-side.x, -side.z)
+	await t.frames(3)
+	var calls: bool = p.interact_target() == kin[1]
+	p.interact()
+	t.check(calls and not kin[1].wants_care and kin[1].imprint > 0.0, "a baby that calls for you comes first")
+	for c: Creature in kin:
+		GameState.tames.erase(c)
+		c.queue_free()
 	GameState.reset_state()
 	await t.frames(3)
 
