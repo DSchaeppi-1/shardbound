@@ -179,3 +179,19 @@ after. (`TIME_PROCESS`, which `--bench` averages, jumps between 9 and 30 ms from
 Draw calls in four views of Thornwild: 683 / 236 / 525 / 525 -> 685 / 242 / 508 / 528. Hard armor parts are joined to one mesh a
 bone (`skinned_body.gd` `_joined`), weapons are one shared mesh each (`armory.gd`). Not measured on a real graphics card:
 `frame_keeper.gd` eases the graphics below 42 frames a second, and Settings > Graphics has a test.
+
+## S51 (2026-12-31): first-use loads and herds
+The city walk bench had grown to **192 ms** worst, 55 frames over 16.7 ms (chunk slots: "all" 179 ms, "city" 82 ms).
+Each temple's first build read its stained glass and the wall textures in one frame (40-114 ms; the same temple
+built again: 2-13 ms), and the first camp town compiled its builder script (~100 ms). Now `Civic.prefetch()` asks
+the loader threads for those ~45 textures when the world opens, and `Village.warm()` loads every town builder
+at start. Herds arrived all at once (a creature costs 3-15 ms to put together, a herd of three 30 ms); they now
+join one a frame (`creature_spawner.gd` `herd_queue`).
+
+| | chunk slot worst (all / city) | city walk worst | avg | frames over 16.7 ms |
+|---|---|---|---|---|
+| before | 179 / 82 ms | 192 ms | 9.3 ms | 55 |
+| textures + builders | 27-30 / 17-21 ms | 25-35 ms | 8.9 ms | 48-61 |
+| + herds one a frame | 36 / 17 ms | 22 ms | 7.6 ms | 16 |
+
+Left: the single creature spawn (3-15 ms, `creature.gd` `_build`) is most of the remaining spikes.
