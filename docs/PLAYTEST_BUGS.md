@@ -76,6 +76,15 @@ Found by the two-tester rounds, also fixed (2026-12-30):
   minutes after its last full meal.
 - Wished for by Beth: planting.
 
+### Round 15: Chad and Beth again, with the easier start
+
+- 32 deaths instead of 134 (9 within 850 m of the Plaza instead of 96). Other
+  walker and guild than in round 14, so not an exact comparison.
+- Chad 1350 tallies (931), Beth an army of 20 at its height (4), 20 births (3),
+  5 of them mutants, 4 starved (5).
+- Fixed: in a crowd of tames E and the command keys acted on the nearest one,
+  not on what you look at (four reports by Beth).
+
 ## Unconfirmed (check before fixing)
 
 - Cannot reach The Cinder Tyrant's loot cache

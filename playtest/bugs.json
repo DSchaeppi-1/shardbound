@@ -1307,5 +1307,101 @@
   "seen_at": "Day 1, 08:15",
   "verdict": "false alarm",
   "note": "Chad held a hatchet after a fight; a hatchet breaks no vein, and the game says so. Tester fixed: takes the pick back in hand."
+ },
+ "96637674f0": {
+  "title": "The breeding key does not switch breeding on for a tame",
+  "severity": "medium",
+  "detail": "bloomshroom [true, false]",
+  "goal": "breed",
+  "pos": [
+   124.5,
+   19.3,
+   265.5
+  ],
+  "first_run": 15,
+  "bots": [
+   "Beth"
+  ],
+  "runs": [
+   15
+  ],
+  "times": 2,
+  "status": "fixed",
+  "last_run": 15,
+  "seen_at": "Day 2, 05:45",
+  "verdict": "confirmed",
+  "note": "In a crowded base another creature stepped up and took the key. E and the command keys now follow the look (player.gd interact_target, _nearest_tame); tested in a crowd, not replayed from this very moment."
+ },
+ "45e57d56c2": {
+  "title": "A baby that wants attention ignores E",
+  "severity": "medium",
+  "detail": "bloomshroom",
+  "goal": "upkeep",
+  "pos": [
+   127.1,
+   20.3,
+   269.5
+  ],
+  "first_run": 15,
+  "bots": [
+   "Beth"
+  ],
+  "runs": [
+   15
+  ],
+  "times": 178,
+  "status": "fixed",
+  "last_run": 15,
+  "seen_at": "Day 2, 09:33",
+  "verdict": "confirmed",
+  "note": "In a crowded base another creature stepped up and took the key. E and the command keys now follow the look (player.gd interact_target, _nearest_tame); tested in a crowd, not replayed from this very moment."
+ },
+ "e945de592c": {
+  "title": "E on a feeding trough takes no food",
+  "severity": "medium",
+  "detail": "carrying 40 berries, trough holds 0",
+  "goal": "breed",
+  "pos": [
+   120.9,
+   19.5,
+   273.8
+  ],
+  "first_run": 15,
+  "bots": [
+   "Beth"
+  ],
+  "runs": [
+   15
+  ],
+  "times": 1,
+  "status": "fixed",
+  "last_run": 15,
+  "seen_at": "Day 2, 21:53",
+  "verdict": "confirmed",
+  "note": "In a crowded base another creature stepped up and took the key. E and the command keys now follow the look (player.gd interact_target, _nearest_tame); tested in a crowd, not replayed from this very moment."
+ },
+ "bf0f57a0d8": {
+  "title": "E on a ripe plant picks nothing",
+  "severity": "medium",
+  "detail": "potato, prompt 'Pick Hill Potato'",
+  "goal": "farm",
+  "pos": [
+   -0.1,
+   2.1,
+   3.9
+  ],
+  "first_run": 15,
+  "bots": [
+   "Beth"
+  ],
+  "runs": [
+   15
+  ],
+  "times": 1,
+  "status": "fixed",
+  "last_run": 15,
+  "seen_at": "Day 4, 11:56",
+  "verdict": "confirmed",
+  "note": "In a crowded base another creature stepped up and took the key. E and the command keys now follow the look (player.gd interact_target, _nearest_tame); tested in a crowd, not replayed from this very moment."
  }
 }
