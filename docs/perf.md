@@ -195,3 +195,9 @@ join one a frame (`creature_spawner.gd` `herd_queue`).
 | + herds one a frame | 36 / 17 ms | 22 ms | 7.6 ms | 16 |
 
 Left: the single creature spawn (3-15 ms, `creature.gd` `_build`) is most of the remaining spikes.
+
+## S52 (2026-12-31): shared horn meshes
+A warm creature spawn cost ~8.7 ms: body parts 5.4 ms (of which 2.7 ms were ~13 `horn_mesh` calls, SurfaceTool
+in GDScript), extras 1.1 ms, smooth skin 1.2 ms. `horn_mesh` is a pure function of its inputs, so it is cached
+(capped at 2,000 meshes): spawn 5.8 ms. City walk: avg 7.0 ms, worst 20.4 ms, **2 frames over 16.7 ms** (was 16).
+Both left were citizens (a skinned rig, 7-13 ms).
