@@ -666,8 +666,8 @@ func _make_anchors() -> void:
 
 
 func _follow() -> void:
-	if skel == null:
-		return
+	if skel == null or not is_inside_tree():
+		return                       # built before it was added (co-op avatars): _process places the anchors
 	var mb := global_transform.basis.orthonormalized()
 	for k in _bones:
 		var bi: int = _bones[k]

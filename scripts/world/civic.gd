@@ -245,11 +245,20 @@ static func prefetch() -> int:
 	for gid: String in GameData.civic:
 		for i in range(1, 4):
 			paths.append("res://assets/textures/glass/%s_%d.jpg" % [gid, i])
+	var headless := DisplayServer.get_name() == "headless"
 	for path in paths:
 		if ResourceLoader.exists(path) and not ResourceLoader.has_cached(path):
-			if ResourceLoader.load_threaded_request(path, "", true) == OK:
+			if headless:
+				# The dummy renderer's stores are not made for threads (S57: meshes
+				# made on a loader thread raced): read them here, once, ~0.5 s.
+				_held.append(load(path))
+				n += 1
+			elif ResourceLoader.load_threaded_request(path, "", true) == OK:
 				n += 1
 	return n
+
+
+static var _held: Array = []
 
 
 static func glass_mats(guild: String, n: int) -> Array:

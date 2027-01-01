@@ -76,7 +76,8 @@ static func _to_cpu(g: GPUParticles3D) -> CPUParticles3D:
 	c.local_coords = g.local_coords
 	c.one_shot = g.one_shot
 	c.explosiveness = g.explosiveness
-	c.name = g.name
+	if not String(g.name).is_empty():
+		c.name = g.name              # a fresh node has no name yet, and set_name("") is an error
 	c.fixed_fps = 0
 	c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	g.free()

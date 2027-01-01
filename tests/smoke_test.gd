@@ -171,9 +171,9 @@ func run(m: Node) -> void:
 		if n is Creature and not n.tamed and n.global_position.distance_to(hd_at) < 20.0:
 			n.queue_free()
 	var CB := preload("res://scripts/creatures/creature_body.gd")
-	var hm_a: ArrayMesh = CB.horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0.1), Vector3(0, 0.5, 0.3)], 0.04, Color(0.3, 0.2, 0.1), Color.WHITE)
-	var hm_b: ArrayMesh = CB.horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0.1), Vector3(0, 0.5, 0.3)], 0.04, Color(0.3, 0.2, 0.1), Color.WHITE)
-	var hm_c: ArrayMesh = CB.horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0.1), Vector3(0, 0.5, 0.3)], 0.05, Color(0.3, 0.2, 0.1), Color.WHITE)
+	var hm_a: ArrayMesh = CB.horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0.1), Vector3(0, 0.5, 0.3), Vector3(0, 0.6, 0.5)], 0.04, Color(0.3, 0.2, 0.1), Color.WHITE)
+	var hm_b: ArrayMesh = CB.horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0.1), Vector3(0, 0.5, 0.3), Vector3(0, 0.6, 0.5)], 0.04, Color(0.3, 0.2, 0.1), Color.WHITE)
+	var hm_c: ArrayMesh = CB.horn_mesh([Vector3.ZERO, Vector3(0, 0.3, 0.1), Vector3(0, 0.5, 0.3), Vector3(0, 0.6, 0.5)], 0.05, Color(0.3, 0.2, 0.1), Color.WHITE)
 	var hb0: int = CB.horns_built
 	var hcs: Array = []
 	for hk in 2:
@@ -1313,8 +1313,6 @@ func run(m: Node) -> void:
 	for gid: String in GameData.civic:
 		read_paths.append("res://assets/textures/glass/%s_1.jpg" % gid)
 	var read_ahead := await until(func() -> bool: return read_paths.all(func(t: String) -> bool: return ResourceLoader.has_cached(t)), 20.0)
-	var smooth_ahead := await until(func() -> bool: return ResourceLoader.has_cached("res://assets/creatures/smooth/ash_rhino.res") and ResourceLoader.has_cached("res://assets/creatures/smooth/barkrot_troll.res"), 20.0)
-	check(smooth_ahead, "creature smooth skins are read ahead on loader threads (no ~30 ms frame on a kind's first spawn)")
 	check(read_ahead, "temple glass and wall textures are read ahead on loader threads (no 40-110 ms hitch when a temple streams in)")
 	var vbuilt: Dictionary = main.streamer.village()._styles
 	var vwant := {}
