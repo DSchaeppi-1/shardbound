@@ -223,3 +223,20 @@ cycle every 3rd physics tick with the time summed, staggered per creature (`crea
 and decisions stay every tick. A/B on one container: avg 7.12 -> 6.93 ms, worst 19.3 -> 15.9 ms, 4 -> 0 frames
 over. Three more runs with it: 1 / 4 / 3 over (worst 19.9 / 28.7 / 19.8 ms). Left: city chunk stages in the
 streamer (6-10 ms a slot) and the odd spawn.
+
+## S56 (2027-01-01): city stage split, smooth skins read ahead; where this leaves the budget
+The city chunk stage (street blocks + planned town buildings + civic in one slot, worst 14.7 ms) is now two:
+street blocks (worst 5.0-6.5 ms), then the town houses, temple, hall and square (worst 11.7 ms), then the rest.
+Each kind's baked smooth skin (93 meshes, 19 MB) was read in the frame of its first spawn (~30 ms); the loader
+threads now read them when the world opens (`smooth_body.gd` `prefetch`).
+
+Headless, the same code reads avg 7.0-9.8 ms and 0-25 frames over 16.7 ms from one container to the next, so
+only A/B runs on one container mean anything. One-off hitches are gone from the walk (S51: 192 ms); what is left
+over budget is steady load: ~30 wild creatures and their physics, near 17-20 ms a frame on the slower containers.
+
+For the real-GPU test (owner's machine, Forward+, Windows build):
+- sprint through a city with ~30 wild creatures about (the bench walk: `--bench`), note the frame graph;
+- the first visit to a temple of each guild (glass and wall textures are read ahead; check no hitch);
+- the first spawn of a new kind (smooth skins are read ahead; check no hitch);
+- fast travel into a city and the first seconds after it;
+- that `frame_keeper.gd` eases the graphics below 42 fps and recovers.
