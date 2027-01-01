@@ -193,6 +193,30 @@ func run(m: Node) -> void:
 	var prim_a: Array = prim_of.call(hcs[0])
 	var prim_b: Array = prim_of.call(hcs[1])
 	check(not prim_a.is_empty() and prim_a == prim_b, "two creatures of a kind share their capsules and spheres (%d each)" % prim_a.size())
+	var lod_far := Creature.new()
+	lod_far.setup("plumb_ox", 3)
+	main.spawner.add_child(lod_far)
+	lod_far.global_position = p.global_position + Vector3(70, 0, 0)
+	lod_far.global_position.y = GameData.height(lod_far.global_position.x, lod_far.global_position.z) + 0.5
+	var lod_near := Creature.new()
+	lod_near.setup("plumb_ox", 3)
+	main.spawner.add_child(lod_near)
+	lod_near.global_position = p.global_position + Vector3(8, 0, 0)
+	lod_near.global_position.y = GameData.height(lod_near.global_position.x, lod_near.global_position.z) + 0.5
+	lod_far.state = Creature.State.WANDER
+	lod_near.state = Creature.State.WANDER
+	var lod_a: bool = lod_far._far_lod()
+	var lod_b: bool = lod_near._far_lod()
+	lod_far.target = p
+	var lod_c: bool = lod_far._far_lod()
+	lod_far.target = null
+	for lk in 6:
+		await get_tree().physics_frame
+	check(lod_a and not lod_b and not lod_c and is_instance_valid(lod_far) and lod_far.state != Creature.State.DEAD,
+		"wild creatures far off and minding their business pose every 3rd tick; near ones and ones with a target every tick")
+	for lc: Node in [lod_far, lod_near]:
+		if is_instance_valid(lc):
+			lc.free()
 	for hc: Node in hcs:
 		hc.free()
 	var SKB := preload("res://scripts/player/skinned_body.gd")

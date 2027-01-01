@@ -417,10 +417,37 @@ func _physics_process(dt: float) -> void:
 		desired *= 0.4
 	_move(desired, dt)
 	var flying: bool = can_fly() and desired.length() > stat("speed") * 0.6
+	# Far away and minding its own business: the pose and the walk cycle every
+	# LOD_EVERY-th tick with the time summed (movement above still every tick).
+	if _far_lod():
+		_lod_dt += dt
+		_lod_tick = (_lod_tick + 1) % LOD_EVERY
+		if _lod_tick != 0:
+			return
+		dt = _lod_dt
+	_lod_dt = 0.0
 	_update_body_pose()
 	_tick_hp_bar(dt)
 	_creature_steps(dt)
 	body.animate(dt, clampf(Vector2(velocity.x, velocity.z).length() / maxf(stat("speed"), 0.1), 0.0, 1.0), false, flying)
+
+
+const LOD_FAR := 40.0          # m from the walker
+const LOD_EVERY := 3
+var _lod_dt := 0.0
+var _lod_tick := randi() % LOD_EVERY   # staggered, so the far ones do not all pose on one tick
+static var lod_skipped := 0    # tests / bench
+
+
+## Wild, unridden, not fighting or fleeing, and far from the walker.
+func _far_lod() -> bool:
+	if tamed or puppet or state != State.WANDER or target != null:
+		return false
+	var p := _player()
+	if p == null or p.global_position.distance_squared_to(global_position) < LOD_FAR * LOD_FAR:
+		return false
+	lod_skipped += 1
+	return true
 
 
 ## Feed the body its look target and the terrain slope under it.
