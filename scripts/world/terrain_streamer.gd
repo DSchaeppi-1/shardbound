@@ -265,6 +265,10 @@ func _finish_inner(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: St
 	if phase == "city":
 		_scatter(root, key, h, "city")
 		city_stages += 1
+		_stage_queue.append([key, h, root, "civic"])
+		return
+	if phase == "civic":
+		_scatter(root, key, h, "civic")
 		_stage_queue.append([key, h, root, "rest"])
 		return
 	_scatter(root, key, h, phase)
@@ -294,7 +298,7 @@ func _drain_stages(t0: int) -> int:
 			_plant(e[2], e[0], e[1])
 		else:
 			_finish_chunk(e[2], e[0], e[1], phase)
-			if phase != "city" and e[2].has_meta("forage"):
+			if not phase in ["city", "civic"] and e[2].has_meta("forage"):
 				_stage_queue.append([e[0], e[1], e[2], "forage"])
 		n += 1
 	return n
@@ -689,8 +693,9 @@ func _mat(name: String) -> Material:
 	return _mats[name]
 
 
-## phase: "all" (everything), "city" (buildings only, blocked lots kept on the
-## root), "rest" (everything after the buildings).
+## phase: "all" (everything), "city" (street blocks only, blocked lots kept on
+## the root), "civic" (planned town buildings, temple, hall, square), "rest"
+## (everything after the buildings).
 func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String = "all") -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(Vector3i(key.x, key.y, GameData.world_seed))
@@ -719,14 +724,22 @@ func _scatter(root: Node3D, key: Vector2i, h: PackedFloat32Array, phase: String 
 	if phase == "rest":
 		blocked = root.get_meta("blocked", [])
 		rng.state = int(root.get_meta("rng_state", rng.state))
-	elif biome == "city":
-		_city_block(root, key, rng, g, blocked)
+	elif phase == "civic":
+		# Second city slot: the planned town houses, temple, hall and square
+		# (a temple alone is 4-18 ms), kept apart from the street blocks.
+		blocked = root.get_meta("blocked", [])
 		village().build_chunk(root, CHUNK)
 		civic().build_chunk(root, CHUNK, blocked)
+		root.set_meta("blocked", blocked)
+		return
+	elif biome == "city":
+		_city_block(root, key, rng, g, blocked)
 		if phase == "city":
 			root.set_meta("blocked", blocked)
-			root.set_meta("rng_state", rng.state)
+			root.set_meta("rng_state", rng.state)   # village and civic draw nothing from rng
 			return
+		village().build_chunk(root, CHUNK)
+		civic().build_chunk(root, CHUNK, blocked)
 	if biome != "city":
 		village().build_chunk(root, CHUNK)
 		civic().build_chunk(root, CHUNK, blocked)
