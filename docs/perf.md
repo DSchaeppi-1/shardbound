@@ -216,3 +216,10 @@ kinds 7.6 -> 6.2 ms. This run's container was slower: the same code with the cha
 worst 55.7 ms, 69 frames over (the last run's container: 7.3 ms, 2-4 over). Here frames hold at ~19 ms once
 30 creatures are about (TIME_PHYSICS ~9 ms + TIME_PROCESS ~11 ms), so on slower CPUs the steady cost of the
 wild creatures is the budget. Compare benches only A/B on one container.
+
+## S55 (2027-01-01): far creatures at a lower rate
+Wild creatures that wander with no target 40 m or more from the walker run their pose, hp bar, steps and walk
+cycle every 3rd physics tick with the time summed, staggered per creature (`creature.gd` `_far_lod`); movement
+and decisions stay every tick. A/B on one container: avg 7.12 -> 6.93 ms, worst 19.3 -> 15.9 ms, 4 -> 0 frames
+over. Three more runs with it: 1 / 4 / 3 over (worst 19.9 / 28.7 / 19.8 ms). Left: city chunk stages in the
+streamer (6-10 ms a slot) and the odd spawn.
