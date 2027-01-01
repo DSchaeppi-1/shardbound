@@ -240,3 +240,8 @@ For the real-GPU test (owner's machine, Forward+, Windows build):
 - the first spawn of a new kind (smooth skins are read ahead; check no hitch);
 - fast travel into a city and the first seconds after it;
 - that `frame_keeper.gd` eases the graphics below 42 fps and recovers.
+
+S57 correction: the smooth-skin read-ahead is taken back. Meshes made on a loader thread while the main thread
+made others raced in the renderer's mesh store ("Initializing already initialized RID"; the voxel smoke run
+failed to start). A kind's first spawn reads its smooth skin again (~30 ms). Temple textures are still read
+ahead on loader threads in the game; headless runs read them on the main thread (~0.5 s at start).
