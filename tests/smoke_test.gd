@@ -1313,6 +1313,8 @@ func run(m: Node) -> void:
 	for gid: String in GameData.civic:
 		read_paths.append("res://assets/textures/glass/%s_1.jpg" % gid)
 	var read_ahead := await until(func() -> bool: return read_paths.all(func(t: String) -> bool: return ResourceLoader.has_cached(t)), 20.0)
+	var smooth_ahead := await until(func() -> bool: return ResourceLoader.has_cached("res://assets/creatures/smooth/ash_rhino.res") and ResourceLoader.has_cached("res://assets/creatures/smooth/barkrot_troll.res"), 20.0)
+	check(smooth_ahead, "creature smooth skins are read ahead on loader threads (no ~30 ms frame on a kind's first spawn)")
 	check(read_ahead, "temple glass and wall textures are read ahead on loader threads (no 40-110 ms hitch when a temple streams in)")
 	var vbuilt: Dictionary = main.streamer.village()._styles
 	var vwant := {}

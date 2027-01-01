@@ -24,6 +24,18 @@ var smooth: MeshInstance3D
 
 # ------------------------------------------------------------------ shared
 
+## Each species' smooth mesh took ~30 ms to read on its first spawn (in one
+## frame): ask the loader threads for all of them when the world opens.
+static func prefetch() -> int:
+	var n := 0
+	for f in DirAccess.get_files_at(DIR):
+		var path := DIR + f.trim_suffix(".remap")
+		if path.ends_with(".res") and not ResourceLoader.has_cached(path):
+			if ResourceLoader.load_threaded_request(path, "", true) == OK:
+				n += 1
+	return n
+
+
 ## Body-material capsule / sphere primitives in a deterministic order.
 static func collect(b: Node3D) -> Array:
 	var out: Array = []

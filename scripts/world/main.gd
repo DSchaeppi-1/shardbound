@@ -41,7 +41,8 @@ func _ready() -> void:
 	smoke = "--smoke" in OS.get_cmdline_user_args() or "--gear" in OS.get_cmdline_user_args() or "--audit" in OS.get_cmdline_user_args()   # --gear: only tests/gear_magic_test.gd
 	_build_environment()
 	preload("res://scripts/fx/vfx.gd").warm(self)      # compile spell shaders now, not on the first cast
-	preload("res://scripts/world/civic.gd").prefetch()   # temple glass + wall textures on loader threads, not mid-walk
+	preload("res://scripts/world/civic.gd").prefetch()
+	preload("res://scripts/creatures/smooth_body.gd").prefetch()   # each species' smooth skin, not on its first spawn   # temple glass + wall textures on loader threads, not mid-walk
 	streamer = preload("res://scripts/world/terrain_streamer.gd").new()
 	streamer.name = "Terrain"
 	add_child(streamer)
