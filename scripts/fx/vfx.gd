@@ -693,8 +693,12 @@ static func tether(from: Node3D, to: Node3D, col: Color, time: float, alive: Cal
 	motes.spread = 6.0
 	motes.gravity = Vector3.ZERO
 	spawned += 1
+	var wf: WeakRef = weakref(from)       # held weakly: the drained one may be freed mid-beam
+	var wt: WeakRef = weakref(to)
 	var step := func(_v: float) -> void:
-		if not (is_instance_valid(from) and is_instance_valid(to)) or not alive.call():
+		var from_n: Node3D = wf.get_ref()
+		var to_n: Node3D = wt.get_ref()
+		if not (is_instance_valid(from_n) and is_instance_valid(to_n)) or not alive.call():
 			if is_instance_valid(root) and not root.has_meta("fading"):
 				root.set_meta("fading", true)
 				motes.emitting = false
@@ -704,8 +708,8 @@ static func tether(from: Node3D, to: Node3D, col: Color, time: float, alive: Cal
 					core.set_instance_shader_parameter("life", l), 0.2, 1.05, 0.3)
 				fo.tween_callback(root.queue_free)
 			return
-		var a := from.global_position + Vector3.UP * 1.0
-		var b := to.global_position + Vector3.UP * 1.2
+		var a := from_n.global_position + Vector3.UP * 1.0
+		var b := to_n.global_position + Vector3.UP * 1.2
 		var mid := (a + b) * 0.5
 		var d := b - a
 		var len := maxf(d.length(), 0.1)

@@ -742,10 +742,11 @@ func _worldshake(id: String) -> void:
 # ------------------------------------------------------------------ aether
 
 func _mana_dart(id: String) -> void:
-	var c := victim(40.0)
+	var wc: WeakRef = weakref(victim(40.0))     # held weakly: a target freed before the dart flies is no error
 	for i in 3:
 		get_tree().create_timer(0.07 * i + 0.01).timeout.connect(func() -> void:
-			var to := _heart(c) if is_instance_valid(c) else aim(35.0)
+			var c: Node = wc.get_ref()
+			var to: Vector3 = _heart(c) if is_instance_valid(c) else aim(35.0)
 			FX.projectile("light_bolt", _hand() + Vector3(randf_range(-0.3, 0.3), randf_range(-0.1, 0.3), 0), to, 75.0)
 			if is_instance_valid(c):
 				hurt(c, float(def(id)["damage"]) * power(id)))
