@@ -13,12 +13,13 @@ const WL := preload("res://scripts/player/walker_look.gd")
 const WP := preload("res://scripts/ui/walker_portrait.gd")
 const UITheme := preload("res://scripts/ui/ui_theme.gd")
 const ItemIcons := preload("res://scripts/ui/item_icons.gd")
-const PAGES := [["presets", "Presets"], ["body", "Body"], ["face", "Face"], ["eyes", "Eyes"], ["hair", "Hair"], ["markings", "Markings"], ["food", "Favourite food"]]
+const PAGES := [["presets", "Presets"], ["body", "Body"], ["face", "Face"], ["eyes", "Eyes"], ["hair", "Hair"], ["markings", "Markings"], ["food", "Favourite food"], ["guild", "Guild"]]
 const TEAL := Color(0.16, 0.47, 0.5)
 const INK := Color(0.05, 0.09, 0.11, 0.82)
 
 var look: Dictionary = {}
 var walker_name := "Riftwalker"
+var home := ""                     # the guild whose town they start in
 var page := "presets"
 var stage: SubViewport
 var body: Node3D
@@ -138,10 +139,10 @@ func _build_left() -> void:
 	p.offset_top = 28
 	p.offset_bottom = -76
 	_left = VBoxContainer.new()
-	_left.add_theme_constant_override("separation", 8)
+	_left.add_theme_constant_override("separation", 5)
 	p.add_child(_left)
 	_left.add_child(_lab("CREATE YOUR", 15, UITheme.MUTED))
-	_left.add_child(_lab("WALKER", 34, UITheme.ACCENT))
+	_left.add_child(_lab("WALKER", 26, UITheme.ACCENT))
 	_left.add_child(HSeparator.new())
 	var grp := ButtonGroup.new()
 	for pg in PAGES:
@@ -150,8 +151,8 @@ func _build_left() -> void:
 		b.toggle_mode = true
 		b.button_group = grp
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size = Vector2(0, 44)
-		b.add_theme_font_size_override("font_size", 19)
+		b.custom_minimum_size = Vector2(0, 34)
+		b.add_theme_font_size_override("font_size", 18)
 		var id: String = pg[0]
 		b.pressed.connect(func(): show_page(id))
 		_left.add_child(b)
@@ -170,7 +171,7 @@ func _build_left() -> void:
 	var start := Button.new()
 	start.name = "Start"
 	start.text = "Start Game"
-	start.custom_minimum_size = Vector2(0, 54)
+	start.custom_minimum_size = Vector2(0, 46)
 	start.add_theme_font_size_override("font_size", 22)
 	start.add_theme_stylebox_override("normal", UITheme.box(Color(UITheme.ACCENT, 0.85), UITheme.ACCENT, 1, 8, 10))
 	start.add_theme_stylebox_override("hover", UITheme.box(UITheme.ACCENT.lightened(0.15), Color.WHITE, 1, 8, 10))
@@ -255,8 +256,7 @@ func show_page(id: String) -> void:
 	_thumb_jobs.clear()
 	if _page_btns.has(id):
 		_page_btns[id].button_pressed = true
-	for c in _right.get_children():
-		c.free()
+	UITheme.clear(_right)
 	for pg in PAGES:
 		if pg[0] == id:
 			_right_title.text = pg[1]
@@ -283,6 +283,10 @@ func show_page(id: String) -> void:
 				b.add_theme_font_size_override("font_size", 18)
 				b.pressed.connect(func(): _apply({"sex": s["id"], "model": s["model"]} if s["id"] == "masc" else {"sex": s["id"], "model": s["model"], "beard": ""}))
 				row.add_child(b)
+			if str(look.get("sex", "masc")) == "fem":
+				_section("Figure")
+				for part: Array in [["bust", "Bust"], ["waist", "Waist (slimmer)"], ["hips", "Hips"], ["thighs", "Thighs"]]:
+					_scale_row(part[0], part[1])
 			_section("Body shape")
 			var g := _grid(5)
 			for i in c["bodies"].size():
@@ -351,7 +355,49 @@ func show_page(id: String) -> void:
 				var fid: String = f
 				var b := _choice(g, func(): _apply({"food": fid}, false), str(look.get("food", "")) == fid, Vector2(120, 64), str(GameData.items.get(fid, {}).get("name", fid.capitalize())))
 				b.get_meta("img").texture = ItemIcons.icon(fid)
+		"guild":
+			_section("Your guild")
+			_right.add_child(_wrap_lab("You begin in your guild's town, and wake there if you fall. Every guild still has work for you, whichever you choose."))
+			for gd: Dictionary in GameData.guilds:
+				var gid: String = gd["id"]
+				var b := Button.new()
+				b.text = "%s\n%s" % [gd["name"], gd["theme"]]
+				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+				b.toggle_mode = true
+				b.button_pressed = home == gid
+				b.custom_minimum_size = Vector2(400, 54)
+				b.add_theme_font_size_override("font_size", 15)
+				b.pressed.connect(func() -> void:
+					home = gid
+					show_page(page))
+				_right.add_child(b)
 	_kick_thumbs()
+
+
+## One scale of the figure: x0 (flat) to x2, x1 = as the body shape has it.
+func _scale_row(key: String, text: String) -> void:
+	var row := HBoxContainer.new()
+	row.name = "Scale_" + key
+	row.add_theme_constant_override("separation", 10)
+	var l := _lab(text, 15)
+	l.custom_minimum_size = Vector2(130, 0)
+	row.add_child(l)
+	var s := HSlider.new()
+	s.name = "Slider"
+	s.min_value = 0.0
+	s.max_value = 2.0
+	s.step = 0.1
+	s.value = float(look.get(key, 1.0))
+	s.custom_minimum_size = Vector2(190, 28)
+	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var v := _lab("x%.1f" % s.value, 15, UITheme.MUTED)
+	s.value_changed.connect(func(val: float) -> void:
+		v.text = "x%.1f" % val
+		_apply({key: val}, false))
+	s.drag_ended.connect(func(_moved: bool) -> void: show_page.call_deferred(page))      # the thumbnails follow when you let go
+	row.add_child(s)
+	row.add_child(v)
+	_right.add_child(row)
 
 
 func _section(t: String) -> void:
@@ -488,7 +534,7 @@ func randomize_look() -> void:
 
 func _rebuild_body() -> void:
 	if body:
-		body.free()
+		UITheme.discard(body)
 	body = WP.make_body(look)
 	stage.add_child(body)
 	body.build(WP.CLOTH)

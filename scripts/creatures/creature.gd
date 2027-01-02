@@ -119,6 +119,7 @@ static func roll_level(at: Vector3) -> int:
 	var top := 4.0 + 42.0 * pow(r, 1.25)
 	if GameData.road_dist(at.x, at.z) < 60.0:
 		top *= 0.75
+	top = lerpf(top, minf(top, 4.0), GameData.home_ease(at.x, at.z))
 	return randi_range(maxi(1, int(top * 0.3)), maxi(1, int(top)))
 
 
@@ -2336,7 +2337,7 @@ func _harvest_around(r: float, kinds: Array, mult: float) -> Dictionary:
 				ok = true
 		if not ok:
 			continue
-		var g: Dictionary = h.harvest(float(h.hp) + 1.0, "", mult * (h.Mining.BEAST if h.mined else 1.0), h.Mining.beast_power(level))
+		var g: Dictionary = h.harvest(float(h.hp) + 1.0, "", mult * (h.Mining.BEAST if h.mined else 1.0), h.Mining.beast_power(level), true)
 		for item in g:
 			got[item] = int(got.get(item, 0)) + int(g[item])
 	return got

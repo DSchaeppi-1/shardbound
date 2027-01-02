@@ -147,6 +147,12 @@ func _ready() -> void:
 	else:
 		start_title_camera()
 		hud.show_title()
+		if "--play" in args:       # tests/play_test.gd: plays the first minutes through the real screens
+			if not "--slow" in args:
+				get_tree().create_timer(240.0).timeout.connect(func(): print("PLAY TIMEOUT"); get_tree().quit(2))
+			var pt := preload("res://tests/play_test.gd").new()
+			get_tree().root.add_child.call_deferred(pt)
+			pt.run.call_deferred(self)
 
 
 # ------------------------------------------------------------------ music intensity
@@ -227,10 +233,16 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 	var save := {}
 	if cont:
 		save = GameState.load_game(slot)
+	elif smoke:
+		GameState.home_guild = ""      # tests begin in the Plaza
+	elif GameState.home_guild == "":
+		GameState.home_guild = str(GameState.walker().get("home", ""))
 	player = Player.new()
 	player.name = "Player"
 	add_child(player)
 	var start := Vector3(0, GameData.height(0, 8) + 2.0, 8)
+	if GameState.home_guild != "" and not cont:
+		start = GameData.home_spot(GameState.home_guild)
 	if save.has("player_pos"):
 		var pp: Array = save["player_pos"]
 		start = Vector3(pp[0], pp[1] + 1.0, pp[2])
@@ -272,7 +284,11 @@ func _start(walker_id: String, cont: bool, slot: String = "slot1") -> void:
 		GameState.max_health = (100.0 + GameState.level * 10.0) * GameState.walker_bonus("health")
 		GameState.health = GameState.max_health
 		GameState.add_item("berries", 10, true)
+		for book: String in ["walker_handbook", "guild_handbook"]:
+			GameState.add_item(book, 1, true)
 		Events.say("Welcome, %s. Speak to a guild quest giver (yellow !) to begin." % GameState.display_name())
+		if GameState.home_guild != "":
+			Events.say("Two handbooks are in your pack: click one to read it (%s), or find them in your journal (%s)." % [Settings.key_name("inventory"), Settings.key_name("quest_log")])
 
 
 func _restore_world(save: Dictionary) -> void:

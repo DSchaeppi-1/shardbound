@@ -25,6 +25,7 @@ Finished milestones live in `docs/MILESTONES_DONE.md`.
 
 - Engine: Godot **4.7.2** (pinned). Physics = built-in Jolt. Navmesh = built-in Recast.
 - Run tests headless: `godot --headless --path . -- --smoke` → must end `0 failed`.
+- **Also run `--play` on a RELEASE build** (see PROGRESS.md "How to verify"): the owner plays release builds, where freeing a node in the middle of its own signal crashes; editor builds hide that. Never `free()` a page's buttons when redrawing it: use `UITheme.clear(box)`.
 - Screenshots (local only, git-ignored; see docs/SCREENSHOTS.md): `xvfb-run -a godot --path . --rendering-driver opengl3 -- --shots docs/screenshots`
   - "Illegal instruction" from llvmpipe on cloud containers: prefix `GALLIUM_OVERRIDE_CPU_CAPS=avx` (stops Mesa's JIT from using CPU features the VM refuses).
 - All content is data-driven in `data/*.json`; prefer adding data over code.

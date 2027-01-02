@@ -669,7 +669,7 @@ func _kitchen() -> void:
 	if bush:
 		bush.node.harvest(9999.0, "", 1.0)
 	await t.frames(3)
-	t.check(stood and not is_instance_valid(bush.node) and not bush.ripe() and S.forage.near(bush.pos, 1.0).all(func(q: RefCounted) -> bool: return q != bush), "a used-up bush offers nothing more")
+	t.check(stood and bush.node.spent and not bush.node.is_in_group("harvestable") and not bush.ripe() and S.forage.near(bush.pos, 1.0).all(func(q: RefCounted) -> bool: return q != bush), "a used-up bush offers nothing more")
 	# plant-eaters get there first
 	var cow := Creature.of("bell_ewe")
 	cow.setup("bell_ewe", 2)

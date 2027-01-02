@@ -75,3 +75,18 @@ static func bar_styles(color: Color) -> Array:
 	fill.border_width_top = 2
 	var bg := box(Color(0, 0, 0, 0.6), Color(0, 0, 0, 0.85), 1, 4, 0)
 	return [fill, bg]
+
+
+## Empty a page before it is filled again. Never free() here: the page is often
+## redrawn by a click on one of its own buttons, and freeing a button in the
+## middle of its own click crashes a release build (an editor build only prints
+## an error). Taken out of the tree at once, gone at the end of the frame.
+static func clear(box: Node) -> void:
+	for c in box.get_children():
+		discard(c)
+
+
+static func discard(n: Node) -> void:
+	if n.get_parent():
+		n.get_parent().remove_child(n)
+	n.queue_free()

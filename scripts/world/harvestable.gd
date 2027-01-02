@@ -13,6 +13,13 @@ var mined := false                 # a vein: `yields` is all there is in it, dea
 var _owed := {}
 var visual_refs: Array = []   # [[MultiMesh, instance index], ...]
 var visuals_hidden := false
+var spent := false                 # used up: still in the tree until its chunk goes, but nothing can find or hit it
+## Experience for using one up, by hand, tool or spell (a beast that does it for you learns it, not you).
+const XP := {"bush": 1, "berry_bush": 2, "narco_bush": 2, "mushroom": 2, "rock": 3, "ore": 6, "crystal": 8}
+
+
+func xp_worth() -> int:
+	return int(XP.get(kind, 5 if mined else 3))
 
 
 func setup(id: String, k: String, y: Dictionary, h: float, s: Node) -> void:
@@ -28,7 +35,9 @@ func setup(id: String, k: String, y: Dictionary, h: float, s: Node) -> void:
 
 ## Returns the items granted for one hit. `can`: how hard a rock it breaks, for
 ## magic and beasts (-1: as hard as the tool does).
-func harvest(damage: float, tool_id: String, extra_mult: float = 1.0, can := -1) -> Dictionary:
+func harvest(damage: float, tool_id: String, extra_mult: float = 1.0, can := -1, by_beast := false) -> Dictionary:
+	if spent:
+		return {}
 	if mined:
 		can = Mining.power(tool_id) if can < 0 else can
 		if can < Mining.hard(kind):
@@ -51,24 +60,52 @@ func harvest(damage: float, tool_id: String, extra_mult: float = 1.0, can := -1)
 			got[item] = n
 			GameState.add_item(item, n, true)
 	hp -= damage
+	if hp <= 0.0 and not by_beast:
+		GameState.gain_xp(xp_worth())
 	Sound.play("harvest_wood" if kind.begins_with("tree") or kind.ends_with("bush") or kind == "mushroom" else "harvest_stone", global_position + Vector3.UP, randf_range(0.9, 1.1))
 	FX.play("hit", global_position + Vector3.UP, 0.6)
-	_feedback()
+	_feedback(hp > 0.0)
 	if hp <= 0.0:
 		wither()
 	return got
 
 
-## Used up (or eaten): gone until it grows back.
+## Picked by hand: everything on it at once, the same soft way as the small
+## plants (forage.gd): no blow, no sparks, no swaying of a bush that is gone.
+func pick() -> Dictionary:
+	if spent:
+		return {}
+	var bonus := GameState.walker_bonus("harvest")
+	var got := {}
+	for item: String in yields:
+		got[item] = maxi(1, roundi(float(yields[item]) * bonus * GameState.companion_bonus("harvest_" + item) * randf_range(0.7, 1.3)))
+	hp = 0.0
+	wither()
+	for item: String in got:
+		GameState.add_item(item, got[item], true)
+	GameState.gain_xp(xp_worth())
+	return got
+
+
+## Used up (or eaten): gone until it grows back. The body is not freed: whoever
+## still holds it this frame (the E prompt, a grazing beast, a spell) would be
+## left with a dead object. It leaves every list and every collision layer
+## instead, and goes with its chunk.
 func wither() -> void:
+	if spent:
+		return
+	spent = true
+	remove_from_group("harvestable")
+	collision_layer = 0
+	collision_mask = 0
 	if streamer:
 		streamer.harvested[scatter_id] = Time.get_unix_time_from_system()
 	visuals_hidden = true
 	for ref in visual_refs:
 		var mm: MultiMesh = ref[0]
 		if is_instance_valid(mm):
-			mm.set_instance_transform(ref[1], Transform3D(Basis().scaled(Vector3.ZERO), Vector3.ZERO))
-	queue_free()
+			var was := mm.get_instance_transform(ref[1])       # a speck where it stood, not a flat zero matrix
+			mm.set_instance_transform(ref[1], Transform3D(Basis().scaled(Vector3.ONE * 0.001), was.origin + Vector3.DOWN * 2.0))
 
 
 var shakes := 0                     # tests
@@ -80,7 +117,7 @@ func is_woody() -> bool:
 
 ## Hit reaction: the visual sways away from the hitter and settles; trees and
 ## bushes shed leaves from the crown, rocks / ore spit chips.
-func _feedback() -> void:
+func _feedback(sway := true) -> void:
 	var pl := get_tree().get_first_node_in_group("player") as Node3D
 	var away := Vector3.FORWARD
 	if pl:
@@ -100,6 +137,8 @@ func _feedback() -> void:
 		var bb: AABB = mm.mesh.get_aabb()
 		top = maxf(top, bb.end.y * base.basis.get_scale().y)
 		crown_r = maxf(crown_r, maxf(bb.size.x, bb.size.z) * 0.5 * base.basis.get_scale().x)
+		if not sway:
+			continue                   # the last blow: it is gone, only the leaves fall
 		var amp := 0.09 if is_woody() else 0.025
 		var tw := create_tween()
 		tw.tween_method(func(t: float) -> void:

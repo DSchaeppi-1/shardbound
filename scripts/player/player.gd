@@ -1285,10 +1285,15 @@ func _respawn() -> void:
 	if magic.refuse_death():
 		return
 	drop_blow()
-	Events.say("You fell... the Plaza waystone pulls you back.")
+	var home := GameState.home_guild
+	Events.say("You fell... %s pulls you back." % ("the Plaza waystone" if home == "" else str(GameData.civic[home]["square"]["name"])))
 	GameState.health = GameState.max_health * 0.8
 	GameState.food = maxf(GameState.food, 40.0)
-	global_position = Vector3(0, GameData.height(0, 0) + 2.0, 8)
+	var back := Vector3(0, GameData.height(0, 0) + 2.0, 8) if home == "" else GameData.home_spot(home)
+	var main := get_tree().current_scene
+	if home != "" and main and main.get("streamer"):
+		main.streamer.ensure_loaded(back)
+	global_position = back
 	velocity = Vector3.ZERO
 	_clear_plaza()
 
@@ -1304,7 +1309,7 @@ func _clear_plaza() -> void:
 		if c.target == self:
 			c.target = null
 			c.state = Creature.State.WANDER
-		if GameData.species.has(c.species_id) and Vector2(c.global_position.x, c.global_position.z).length() < GameData.PLAZA_RADIUS:
+		if GameData.species.has(c.species_id) and (Vector2(c.global_position.x, c.global_position.z).length() < GameData.PLAZA_RADIUS or GameData.home_dist(c.global_position.x, c.global_position.z) < GameData.HOME_SAFE):
 			c.queue_free()
 
 

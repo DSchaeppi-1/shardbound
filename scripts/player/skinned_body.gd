@@ -119,6 +119,8 @@ func _skin(mi: MeshInstance3D, cloak_color: Color) -> void:
 	m.set_shader_parameter("hair_col", Color.html(str(look.get("hair", "#4a2218"))))
 	m.set_shader_parameter("tunic_col", Color.html(str(look["tunic"])) if look.has("tunic") else dyed)
 	m.set_shader_parameter("pants_col", Color.html(str(look.get("pants", "#2e2622"))))
+	if str(look.get("model", "")).ends_with("feminine"):
+		m.set_shader_parameter("soft_face", 1.0 if look.has("eyes") else 0.5)
 	for s in mi.mesh.get_surface_count():
 		mi.set_surface_override_material(s, m)
 	_mats["body"] = m
@@ -129,7 +131,7 @@ func _skin(mi: MeshInstance3D, cloak_color: Color) -> void:
 		m.set_shader_parameter("face_on", 1.0)
 	if skel:
 		if look.has("body"):
-			mi.mesh = WalkerLook.shaped_body(mi.mesh, mi.skin, WalkerLook.pick("bodies", int(look["body"]) - 1))
+			mi.mesh = WalkerLook.shaped_body(mi.mesh, mi.skin, WalkerLook.body_of(look))
 		else:
 			mi.mesh = Wardrobe.shaped(mi.mesh, mi.skin, float(look.get("w", 1.0)))
 		if look.has("head"):

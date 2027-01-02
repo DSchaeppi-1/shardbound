@@ -663,7 +663,7 @@ func _timberfall(id: String) -> void:
 	p.show_haul(h.harvest(26.0 * power(id), "iron_hatchet" if GameState.level >= 9 else "stone_hatchet", 1.0 + 0.08 * rank(id)), at)
 	for i in 2:                                       # the axe with nobody holding it swings on
 		get_tree().create_timer(0.22 * (i + 1)).timeout.connect(func() -> void:
-			if is_instance_valid(h) and not h.is_queued_for_deletion():
+			if is_instance_valid(h) and not h.spent:
 				FX.debris(at, "chips", 0.9, 0.4, Color(0.6, 0.42, 0.25))
 				p.show_haul(h.harvest(26.0 * power(id), "stone_hatchet", 0.5), at))
 

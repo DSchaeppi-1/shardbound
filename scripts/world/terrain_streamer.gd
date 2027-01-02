@@ -126,7 +126,7 @@ func _process(_dt: float) -> void:
 	if _forage_t > 1.0:
 		_forage_t = 0.0
 		forage.tick()
-		veins = veins.filter(func(v: Variant) -> bool: return is_instance_valid(v) and not v.is_queued_for_deletion())
+		veins = veins.filter(func(v: Variant) -> bool: return is_instance_valid(v) and not v.spent and not v.is_queued_for_deletion())
 	_name_vein(_dt)
 	last_usec = Time.get_ticks_usec() - t0
 

@@ -1,5 +1,5 @@
 {
-  "_doc": "Walker creation (scripts/ui/walker_creator.gd, applied by scripts/player/walker_look.gd). A look = {model, head 1-8, eyes 1-4, eye_col, h (height scale), body 1-10, cut (hair style), beard, hair, skin, tattoo 0-10, ink, food}. heads: bone scale of the head [x, y, z]. eyes: drawn into the face layer (w, h = size in px of the 256 px face layer, tilt = outer-corner lift, lid = upper-lid weight). bodies: mesh pushes (w = overall girth, shoulders, hips, arms, legs, belly) and a height nudge. tattoos: patterns drawn on the face layer in the ink colour.",
+  "_doc": "Walker creation (scripts/ui/walker_creator.gd, applied by scripts/player/walker_look.gd). A look = {model, head 1-8, eyes 1-4, eye_col, h (height scale), body 1-10, cut (hair style), beard, hair, skin, tattoo 0-10, ink, food}. heads: bone scale of the head [x, y, z]. eyes: drawn into the face layer (w, h = size in px of the 256 px face layer, tilt = outer-corner lift, lid = upper-lid weight). bodies: mesh pushes (w = overall girth, shoulders, hips, arms, legs, belly) and a height nudge. tattoos: patterns drawn on the face layer in the ink colour. bodies.fem: the feminine figure of a shape (bust, waist, hips, thighs; 1 = the average); figure: the same for every shape; the creator's sliders multiply both (0 to 2).",
   "sexes": [
     {
       "id": "masc",
@@ -117,7 +117,13 @@
       "arms": -0.03,
       "legs": -0.02,
       "belly": 0.0,
-      "h": 1.02
+      "h": 1.02,
+      "fem": {
+        "bust": 0.7,
+        "waist": 0.9,
+        "hips": 0.7,
+        "thighs": 0.7
+      }
     },
     {
       "name": "Lean",
@@ -127,7 +133,13 @@
       "arms": -0.01,
       "legs": 0.0,
       "belly": 0.0,
-      "h": 1.0
+      "h": 1.0,
+      "fem": {
+        "bust": 0.85,
+        "waist": 1,
+        "hips": 0.85,
+        "thighs": 0.85
+      }
     },
     {
       "name": "Average",
@@ -137,7 +149,13 @@
       "arms": 0.0,
       "legs": 0.0,
       "belly": 0.0,
-      "h": 1.0
+      "h": 1.0,
+      "fem": {
+        "bust": 1,
+        "waist": 1,
+        "hips": 1,
+        "thighs": 1
+      }
     },
     {
       "name": "Athletic",
@@ -147,7 +165,13 @@
       "arms": 0.02,
       "legs": 0.02,
       "belly": 0.0,
-      "h": 1.0
+      "h": 1.0,
+      "fem": {
+        "bust": 0.9,
+        "waist": 1,
+        "hips": 0.9,
+        "thighs": 1.1
+      }
     },
     {
       "name": "Muscular",
@@ -157,7 +181,13 @@
       "arms": 0.05,
       "legs": 0.03,
       "belly": 0.0,
-      "h": 1.01
+      "h": 1.01,
+      "fem": {
+        "bust": 0.95,
+        "waist": 0.8,
+        "hips": 0.9,
+        "thighs": 1.3
+      }
     },
     {
       "name": "Broad",
@@ -167,7 +197,13 @@
       "arms": 0.04,
       "legs": 0.03,
       "belly": 0.0,
-      "h": 1.0
+      "h": 1.0,
+      "fem": {
+        "bust": 1.1,
+        "waist": 0.7,
+        "hips": 1.15,
+        "thighs": 1.15
+      }
     },
     {
       "name": "Stocky",
@@ -177,7 +213,13 @@
       "arms": 0.03,
       "legs": 0.04,
       "belly": 0.02,
-      "h": 0.94
+      "h": 0.94,
+      "fem": {
+        "bust": 1.15,
+        "waist": 0.6,
+        "hips": 1.2,
+        "thighs": 1.25
+      }
     },
     {
       "name": "Heavy",
@@ -187,7 +229,13 @@
       "arms": 0.03,
       "legs": 0.04,
       "belly": 0.06,
-      "h": 0.98
+      "h": 0.98,
+      "fem": {
+        "bust": 1.35,
+        "waist": 0.5,
+        "hips": 1.35,
+        "thighs": 1.4
+      }
     },
     {
       "name": "Curvy",
@@ -197,7 +245,13 @@
       "arms": 0.0,
       "legs": 0.04,
       "belly": 0.0,
-      "h": 0.99
+      "h": 0.99,
+      "fem": {
+        "bust": 1.4,
+        "waist": 1.25,
+        "hips": 1.5,
+        "thighs": 1.3
+      }
     },
     {
       "name": "Towering",
@@ -207,9 +261,21 @@
       "arms": 0.0,
       "legs": 0.0,
       "belly": 0.0,
-      "h": 1.1
+      "h": 1.1,
+      "fem": {
+        "bust": 1,
+        "waist": 1,
+        "hips": 1,
+        "thighs": 1
+      }
     }
   ],
+  "figure": {
+    "bust": 1.0,
+    "waist": 1.0,
+    "hips": 1.0,
+    "thighs": 1.0
+  },
   "hair": [
     "crop",
     "short",

@@ -6,6 +6,7 @@ signal gear_changed
 signal inventory_changed
 signal stats_changed
 signal level_up(level: int)
+signal xp_gained(amount: int)
 signal creature_tamed(creature: Node)
 signal creature_killed(species_id: String, by_player: bool)
 signal creature_born(creature: Node)

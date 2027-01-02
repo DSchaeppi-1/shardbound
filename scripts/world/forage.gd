@@ -21,12 +21,12 @@ class Plant:
 	var i := 0
 	var xf: Transform3D
 	var back_at := 0.0             # unix time it is ripe again; 0 = ripe
-	var bush := false              # drawn and kept by `node`, which is gone once it is used up (a freed node reads as null)
+	var bush := false              # drawn and kept by `node`
 	var node: Node3D               # an old-style bush (harvestable.gd) that can be picked as well
 
 	func ripe() -> bool:
 		if bush:
-			return is_instance_valid(node) and not node.is_queued_for_deletion()
+			return is_instance_valid(node) and not node.spent and not node.is_queued_for_deletion()
 		return back_at <= 0.0
 
 	func show_() -> void:
@@ -56,7 +56,7 @@ func _init(s: Node) -> void:
 ## level curve (creature.gd roll_level: up to 8, 16, 26, 36). High ground and
 ## ash count a step more.
 static func tier_at(x: float, z: float, y := INF, biome := "") -> int:
-	var r := Vector2(x, z).length()
+	var r := lerpf(Vector2(x, z).length(), 0.0, GameData.home_ease(x, z))
 	var t := 1
 	for edge: float in [850.0, 2050.0, 3340.0, 4500.0]:
 		t += int(r > edge)
@@ -249,7 +249,10 @@ func pick(p: Plant, bonus := 1.0) -> Dictionary:
 	if not p.ripe():
 		return {}
 	if p.bush:
-		return p.node.harvest(9999.0, "", 1.0)
+		var all_: Dictionary = p.node.pick()
+		Sound.play("harvest_wood", p.pos, 1.5, -8.0)
+		FX.debris(p.pos + Vector3.UP * 0.5, "leaves", 0.4, 0.5)
+		return all_
 	var d: Dictionary = Kitchen.plants()[p.id]
 	var span: Array = d.get("pick", [1, 3])
 	var n := int(roundf(randi_range(int(span[0]), int(span[1])) * bonus * GameState.walker_bonus("harvest") + randf_range(-0.2, 0.3)))
@@ -262,6 +265,7 @@ func pick(p: Plant, bonus := 1.0) -> Dictionary:
 	for k: String in got:
 		GameState.add_item(k, got[k], true)
 	take(p)
+	GameState.gain_xp(int(d.get("tier", 1)) * 2)
 	Sound.play("harvest_wood", p.pos, 1.5, -8.0)
 	FX.debris(p.pos + Vector3.UP * 0.4, "leaves", 0.35, 0.4)
 	return got

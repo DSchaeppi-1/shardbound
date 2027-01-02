@@ -1018,7 +1018,7 @@ func run(m: Node) -> void:
 
 	# UI polish: theme + compass
 	var cmp: Control = main.hud.compass
-	check(main.hud.panel.get_parent().theme != null and main.hud.panel.get_parent().theme.has_stylebox("panel", "PanelContainer"), "HUD uses the shared UI theme")
+	check(main.hud.panel.theme != null and main.hud.panel.theme.has_stylebox("panel", "PanelContainer"), "HUD uses the shared UI theme")
 	var ahead: Vector3 = p.global_position - p.camera.global_transform.basis.z * 50.0
 	var xa: float = cmp.x_for(cmp.bearing(p.global_position, ahead))
 	var behind_x: float = cmp.x_for(cmp.bearing(p.global_position, p.global_position + p.camera.global_transform.basis.z * 50.0))

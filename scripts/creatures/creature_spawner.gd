@@ -62,6 +62,8 @@ func spawn_one() -> Creature:
 	var g := GameData.guild_at(p.x, p.z)
 	if g.is_empty():
 		return null   # the plaza is a safe zone
+	if GameData.home_dist(p.x, p.z) < GameData.HOME_SAFE:
+		return null   # so is the walker's own town
 	var id := pick_species(g, p)
 	if id == "":
 		return null

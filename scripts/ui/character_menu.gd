@@ -704,6 +704,10 @@ func use(id: String) -> void:
 	elif _eats(id):
 		GameState.eat(id)
 		Events.say("Ate " + GameData.item_name(id))
+	elif GameData.items.get(id, {}).has("book"):
+		var b := str(GameData.items[id]["book"])
+		close()
+		hud.open_manual(b)
 	else:
 		Events.say(Facts.about(id) if Facts.about(id) != "" else "%s: a material" % GameData.item_name(id))
 
@@ -713,7 +717,7 @@ func _drop(id: String, all: bool) -> void:
 	var n := GameState.count(id)
 	if id == "" or n < 1 or p == null:
 		return
-	if id.ends_with("sigil") or id.ends_with("trophy"):
+	if id.ends_with("sigil") or id.ends_with("trophy") or GameData.items.get(id, {}).has("book"):
 		Events.say("You would never get another one")
 		return
 	n = n if all else 1

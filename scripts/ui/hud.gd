@@ -60,6 +60,7 @@ func _ready() -> void:
 	Events.district_entered.connect(_on_district)
 	Events.boss_spawned.connect(func(b): boss = b; boss_box.visible = true)
 	Events.boss_defeated.connect(_on_boss_defeated)
+	Events.xp_gained.connect(_on_xp)
 
 
 func _label(text: String, size: int = 16, color: Color = Color.WHITE) -> Label:
@@ -204,6 +205,7 @@ func _build() -> void:
 	district_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	district_label.position = Vector2(-300, 70)
 	district_label.size = Vector2(600, 90)
+	district_label.autowrap_mode = TextServer.AUTOWRAP_WORD      # some regions have a long line under their name
 	district_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(district_label)
 	# Boss bar.
@@ -255,14 +257,14 @@ func _build() -> void:
 	panel.position = Vector2(-330, -280)
 	panel.custom_minimum_size = Vector2(660, 560)
 	panel.visible = false
-	# Panel look comes from the shared UITheme on the root.
+	panel.theme = root.theme
 	var scroll := ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(630, 530)
 	panel.add_child(scroll)
 	panel_body = VBoxContainer.new()
 	panel_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(panel_body)
-	root.add_child(panel)
+	add_child(panel)          # beside the root, not in it: the title screen hides the root, and Settings and Credits open there too
 	# Owner's reference layout (docs/reference/hud_layout_reference.webp).
 	layout = preload("res://scripts/ui/hud_layout.gd").new()
 	layout.name = "Layout"
@@ -353,6 +355,39 @@ func fly_pickup(item_id: String, n: int, world_pos: Vector3, delay: float = 0.0)
 		pt.tween_property(target, "scale", Vector2(1.35, 1.35), 0.07)
 		pt.tween_property(target, "scale", Vector2.ONE, 0.15)
 		box.queue_free())
+
+
+## "+12 XP" in purple beside the crosshair whenever experience comes in. What
+## comes in quick succession adds up in one line instead of piling up.
+const XP_PURPLE := Color(0.86, 0.6, 1.0)
+var xp_pop: Label = null
+var _xp_sum := 0
+var _xp_tw: Tween = null
+
+
+func _on_xp(amount: int) -> void:
+	if title_screen != null:
+		return
+	if xp_pop == null:
+		xp_pop = _label("", 30, XP_PURPLE)
+		xp_pop.name = "XpPop"
+		xp_pop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		xp_pop.set_anchors_preset(Control.PRESET_CENTER)
+		xp_pop.modulate.a = 0.0
+		status_panel.get_parent().add_child(xp_pop)
+	_xp_sum = (_xp_sum if _xp_tw and _xp_tw.is_valid() else 0) + amount
+	xp_pop.text = "+%d XP" % _xp_sum
+	xp_pop.position = xp_pop.get_parent_area_size() * 0.5 + Vector2(70, -50)
+	xp_pop.pivot_offset = Vector2(0, 16)
+	xp_pop.modulate.a = 1.0
+	xp_pop.scale = Vector2.ONE * 1.35
+	if _xp_tw:
+		_xp_tw.kill()
+	_xp_tw = xp_pop.create_tween()
+	_xp_tw.tween_property(xp_pop, "scale", Vector2.ONE, 0.18)
+	_xp_tw.tween_interval(0.9)
+	_xp_tw.tween_property(xp_pop, "position:y", xp_pop.position.y - 46.0, 0.6)
+	_xp_tw.parallel().tween_property(xp_pop, "modulate:a", 0.0, 0.6)
 
 
 # ------------------------------------------------------------------ loading screen
@@ -849,7 +884,7 @@ func _on_message(text: String) -> void:
 	l.custom_minimum_size.x = log_box.custom_minimum_size.x
 	log_box.add_child(l)
 	while log_box.get_child_count() > 8:
-		log_box.get_child(0).free()
+		UITheme.discard(log_box.get_child(0))
 	var tw := create_tween()
 	tw.tween_interval(6.0)
 	tw.tween_property(l, "modulate:a", 0.0, 1.5)
@@ -1228,8 +1263,7 @@ func _set_mouse(captured: bool) -> void:
 
 
 func _clear_panel(title: String) -> void:
-	for c in panel_body.get_children():
-		c.free()
+	UITheme.clear(panel_body)
 	var h := HBoxContainer.new()
 	var t := _label(title, 22, Color(1, 0.9, 0.5))
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1275,6 +1309,14 @@ func _fill_quests() -> void:
 	bb.text = "Open the Bestiary (%d species met)" % GameState.species_seen.size()
 	bb.pressed.connect(func(): toggle_panel("bestiary"))
 	bbox.add_child(bb)
+	for m: Array in [["walker", "Walker's Handbook"], ["guild", "Guild Handbook"]]:
+		if m[0] == "walker" or GameState.home_guild != "":
+			var mb := Button.new()
+			mb.text = m[1]
+			mb.pressed.connect(func() -> void:
+				menu.close()
+				open_manual(m[0]), CONNECT_DEFERRED)
+			bbox.add_child(mb)
 	panel_body.add_child(bbox)
 	for key in GameState.active_quests:
 		var a: Dictionary = GameState.active_quests[key]
@@ -1369,6 +1411,12 @@ func open_reading(title: String, text: String, pic := "") -> void:
 	l.custom_minimum_size = Vector2(340 if pic != "" else 580, 0)
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(l)
+
+
+## One of the two handbooks (scripts/ui/manuals.gd).
+func open_manual(id: String) -> void:
+	var m: Dictionary = preload("res://scripts/ui/manuals.gd").pages(id)
+	open_reading(m["title"], m["text"])
 
 
 func show_note(id: String) -> void:
@@ -1711,8 +1759,7 @@ func show_title() -> void:
 
 
 func _title_header() -> void:
-	for c in title_box.get_children():
-		c.free()
+	UITheme.clear(title_box)
 	title_box.add_child(_label("SHARDBOUND", 64, Color(1, 0.85, 0.4)))
 	title_box.add_child(_label("The Ten Guilds", 26, Color(0.85, 0.88, 0.95)))
 	var sp := Control.new()
@@ -1807,6 +1854,7 @@ func open_creator(wid: String) -> void:
 		creator.queue_free()
 	creator = preload("res://scripts/ui/walker_creator.gd").new()
 	creator.name = "WalkerCreator"
+	creator.home = str(GameData.riftwalkers.get(wid, {}).get("home", ""))
 	creator.walker_name = str(GameData.riftwalkers.get(wid, {}).get("name", "Riftwalker")).split(" ")[0]
 	if title_screen:
 		title_screen.visible = false
@@ -1814,6 +1862,7 @@ func open_creator(wid: String) -> void:
 	creator.done.connect(func(lk: Dictionary, nm: String):
 		GameState.walker_look = lk
 		GameState.walker_name = nm
+		GameState.home_guild = creator.home
 		creator.queue_free()
 		creator = null
 		_begin(wid, false, new_slot))
@@ -1872,7 +1921,9 @@ var menu_buttons_wired := 0
 func _focus_first(box: Control) -> void:
 	for c in box.get_children():
 		if c is Button and not (c as Button).disabled:
-			(c as Button).call_deferred("grab_focus")
+			(func() -> void:                 # the page may have been drawn again by then
+				if is_instance_valid(c) and c.is_inside_tree():
+					c.grab_focus()).call_deferred()
 			return
 
 
@@ -1934,7 +1985,7 @@ func resume() -> void:
 func _fill_pause(page: String = "main") -> void:
 	var old := pause_menu.get_node_or_null("Box")
 	if old:
-		old.free()
+		UITheme.discard(old)          # one of its buttons is what was clicked
 	var box := VBoxContainer.new()
 	box.name = "Box"
 	box.set_anchors_preset(Control.PRESET_CENTER)

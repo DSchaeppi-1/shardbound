@@ -7,6 +7,10 @@ const SAVE_DIR := "user://saves/"
 var riftwalker_id := "thessa"
 var walker_look: Dictionary = {}     # the created look (walker_creator.json); empty = the Riftwalker's stock look
 var walker_name := ""
+var home_guild := "":              # the guild whose town is home (creator); "" in older saves = the Plaza
+	set(v):
+		home_guild = v
+		GameData.home_guild = v
 var inventory: Dictionary = {}          # item_id -> count
 var equipped := ""                      # tool item id ("" = fists)
 var level := 1
@@ -1040,6 +1044,8 @@ func eat(item_id: String) -> bool:
 func gain_xp(amount: int) -> void:
 	amount = int(round(amount * companion_bonus("xp") * Settings.rule("xp")))
 	xp += amount
+	if amount > 0:
+		Events.xp_gained.emit(amount)
 	while xp >= GameData.xp_for_level(level):
 		xp -= GameData.xp_for_level(level)
 		level += 1
@@ -1259,7 +1265,7 @@ func save_game(slot: String = "") -> bool:
 		"version": 1,
 		"saved_at": int(Time.get_unix_time_from_system()),
 		"seed": GameData.world_seed,
-		"riftwalker": riftwalker_id, "walker_look": walker_look, "walker_name": walker_name,
+		"riftwalker": riftwalker_id, "walker_look": walker_look, "walker_name": walker_name, "home_guild": home_guild,
 		"inventory": inventory, "equipped": equipped,
 		"level": level, "xp": xp, "health": health, "food": food, "mana": mana, "attunement": attunement, "artifacts": artifacts, "equipped_artifact": equipped_artifact, "lore_read": lore_read, "notes_read": notes_read, "candles": candles, "explored": explored.keys(), "worn_outfit": worn_outfit, "districts_seen": districts_seen, "hints_shown": hints_shown, "species_seen": species_seen, "people_met": people_met,
 		"side": side, "side_done": side_done, "side_track": side_track, "bandit_camps": bandit_camps, "waystones": waystones_known,
@@ -1327,6 +1333,7 @@ func delete_save(slot: String) -> void:
 func reset_state() -> void:
 	walker_look = {}
 	walker_name = ""
+	home_guild = ""
 	bandit_camps = {}
 	waystones_known = ["plaza"]
 	senses = {}
@@ -1379,6 +1386,7 @@ func load_game(slot: String = "") -> Dictionary:
 	riftwalker_id = d.get("riftwalker", riftwalker_id)
 	walker_look = d.get("walker_look", {}) if d.get("walker_look", {}) is Dictionary else {}
 	walker_name = str(d.get("walker_name", ""))
+	home_guild = str(d.get("home_guild", ""))
 	inventory = {}
 	for k in d.get("inventory", {}):
 		inventory[k] = int(d["inventory"][k])

@@ -319,9 +319,11 @@ static func _tube(top: float, bottom: float, h: float) -> Mesh:
 
 static func _hair(st: SurfaceTool, src: MeshInstance3D, style: String, c: Vector3, r: Vector3, scale: float) -> void:
 	var thick: float = {"crop": 0.008, "short": 0.018, "quiff": 0.016, "full": 0.04, "curls": 0.03, "bob": 0.028, "long": 0.024, "mohawk": 0.0, "ring": 0.02}.get(style, 0.014)
-	_lift(st, src, scale, func(p: Vector3, uv: Vector2, _n: Vector3) -> float:
+	_lift(st, src, scale, func(p: Vector3, uv: Vector2, n: Vector3) -> float:
 		if not _is_hair(uv):
 			return -1.0
+		if n.z > 0.4 and p.y < c.y + r.y * 0.6:
+			return -1.0                                 # the fringe stays painted: lifted, its big triangles hung over the eyes
 		if style == "ring" and p.y > c.y + r.y * 0.42:
 			return -1.0                                 # bare on top
 		var top := smoothstep(c.y - r.y * 0.2, c.y + r.y, p.y)
@@ -345,16 +347,11 @@ static func _hair(st: SurfaceTool, src: MeshInstance3D, style: String, c: Vector
 					continue                            # not over the face
 				_add(st, _ball(0.052 + 0.008 * sin(k * 1.7)), Vector3(c.x + cos(a) * flat * r.x * 1.06, c.y + up * r.y * 1.04, c.z + sin(a) * flat * r.z * 1.02))
 		"bob", "long":
-			var drop := r.y * (1.5 if style == "bob" else 2.7)
-			for k in 11:
-				var a := PI + (float(k) - 5.0) * 0.3 + PI * 0.5        # round the back, ear to ear
-				var x := cos(a)
-				var z := sin(a)
-				_add(st, _tube(0.05, 0.032 if style == "long" else 0.045, drop), Vector3(c.x + x * r.x * 1.02, c.y + r.y * 0.35 - drop * 0.5, c.z + z * r.z * 0.95 - 0.01), Vector3(-z * -0.05, 0, x * 0.05), Vector3(1.0, 1.0, 0.75))
+			_curtain(st, src, c, r, scale, style == "long")
 		"ponytail", "braid":
-			_add(st, _ball(0.05), Vector3(c.x, c.y + r.y * 0.45, c.z - r.z * 1.12))
+			_add(st, _ball(0.05), Vector3(c.x, c.y + r.y * 0.45, c.z - r.z * 1.02))
 			for k in 6:
-				_add(st, _ball(0.052 - k * 0.0045), Vector3(c.x + (0.012 * (1 if k % 2 else -1) if style == "braid" else 0.0), c.y + r.y * 0.3 - k * 0.062, c.z - r.z * (1.26 - 0.012 * k * k)), Vector3.ZERO, Vector3(1, 1.25 if style == "ponytail" else 0.95, 0.9))
+				_add(st, _ball(0.052 - k * 0.0045), Vector3(c.x + (0.012 * (1 if k % 2 else -1) if style == "braid" else 0.0), c.y + r.y * 0.3 - k * 0.062, c.z - r.z * (1.13 - 0.008 * k * k)), Vector3.ZERO, Vector3(1, 1.25 if style == "ponytail" else 0.95, 0.9))
 		"braids":
 			for sx in [-1.0, 1.0]:
 				for k in 6:
@@ -368,6 +365,83 @@ static func _hair(st: SurfaceTool, src: MeshInstance3D, style: String, c: Vector
 			for k in 8:
 				var a := -0.75 + k * 0.36
 				_add(st, _ball(0.05), Vector3(c.x, c.y + cos(a) * r.y * 1.06, c.z - sin(a) * r.z * 1.03), Vector3(-a, 0, 0), Vector3(0.55, 1.5, 1.05))
+
+
+## Hair that hangs: one sheet of locks from ear to ear round the back, lying on
+## the head itself as far down as there is head, then drawn in to the neck and
+## down over the back. (It was a fence of straight tubes that stood off the head.)
+static func _curtain(st: SurfaceTool, src: MeshInstance3D, c: Vector3, r: Vector3, scale: float, long: bool) -> void:
+	var head: Array = _head_points(src, scale)
+	const COLS := 33
+	const ROWS := 12
+	var top := c.y + r.y * 0.5
+	var chin := c.y - r.y * 0.72
+	var end := c.y - r.y * (3.5 if long else 1.02)
+	var grid: Array = []
+	for i in ROWS:
+		var row: Array = []
+		for j in COLS:
+			var u := float(j) / (COLS - 1) * 2.0 - 1.0            # -1 .. 1, ear to ear
+			var a := -PI * 0.5 + u * PI * 0.53                     # 0 = right, PI / 2 = front
+			var lock := absf(sin(u * 17.0)) * 0.012 + sin(u * 41.0) * 0.003
+			var low := end + (r.y * (0.55 if long else 0.1)) * u * u + absf(sin(u * 23.0)) * r.y * 0.1     # longest in the middle, ragged
+			var y := lerpf(top, low, pow(float(i) / (ROWS - 1), 0.9))
+			var rad := _reach(head, c, a, maxf(y, chin))
+			var p := Vector3(c.x + cos(a) * rad, y, c.z + sin(a) * rad)
+			var out := Vector3(cos(a), 0, sin(a))
+			var k := smoothstep(top, top - r.y * 0.35, y)
+			p += out * (0.012 + 0.014 * k + lock * k)
+			if y < chin:                                         # below the head: in to the nape, then over the shoulders
+				var d := clampf((chin - y) / (r.y * 0.9), 0.0, 1.0)
+				p.x = lerpf(p.x, c.x + (p.x - c.x) * (0.84 if long else 0.94), d)
+				if long:
+					p.z = lerpf(p.z, minf(p.z, c.z - r.z * (0.98 - 0.25 * absf(u))), d)
+					p.z -= 0.05 * smoothstep(chin - r.y * 0.6, chin - r.y * 2.4, y)      # the back leans out under it
+			row.append(p)
+		grid.append(row)
+	for i in ROWS - 1:
+		for j in COLS - 1:
+			for v: Vector3 in [grid[i][j], grid[i + 1][j], grid[i][j + 1], grid[i][j + 1], grid[i + 1][j], grid[i + 1][j + 1]]:
+				st.add_vertex(v)
+
+
+## The corners of the head, in metres from its joint.
+static func _head_points(src: MeshInstance3D, scale: float) -> Array:
+	var a: Array = src.mesh.surface_get_arrays(0)
+	var pos: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var bones: PackedInt32Array = a[Mesh.ARRAY_BONES]
+	var wts: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
+	var per := bones.size() / pos.size()
+	var hb := -1
+	for i in src.skin.get_bind_count():
+		if str(src.skin.get_bind_name(i)) == "Head":
+			hb = i
+	var joint := src.skin.get_bind_pose(hb).affine_inverse().origin
+	var tris: Array = []
+	var idx: PackedInt32Array = a[Mesh.ARRAY_INDEX]
+	for t in range(0, idx.size(), 3):
+		var on := 0
+		for j in 3:
+			for w in per:
+				if bones[idx[t + j] * per + w] == hb and wts[idx[t + j] * per + w] > 0.5:
+					on += 1
+		if on == 3:
+			tris.append([(pos[idx[t]] - joint) * scale, (pos[idx[t + 1]] - joint) * scale, (pos[idx[t + 2]] - joint) * scale])
+	return tris
+
+
+## How far the head reaches from its upright axis at height y, looking along a.
+static func _reach(tris: Array, c: Vector3, a: float, y: float) -> float:
+	var from := Vector3(c.x, y, c.z)
+	var dir := Vector3(cos(a), 0, sin(a))
+	var best := 0.0
+	for t: Array in tris:
+		if (t[0].y < y and t[1].y < y and t[2].y < y) or (t[0].y > y and t[1].y > y and t[2].y > y):
+			continue
+		var hit = Geometry3D.ray_intersects_triangle(from, dir, t[0], t[1], t[2])
+		if hit != null:
+			best = maxf(best, (hit as Vector3).distance_to(from))
+	return best if best > 0.0 else 0.09
 
 
 static func _beard(st: SurfaceTool, src: MeshInstance3D, style: String, c: Vector3, r: Vector3, scale: float) -> void:

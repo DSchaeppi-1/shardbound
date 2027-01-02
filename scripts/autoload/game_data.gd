@@ -864,10 +864,45 @@ var _road_pass := 60.0
 ## ones (data/wilds.json "easy"), so that a new walker can learn the ropes.
 func fit_for(ids: Array, x: float, z: float) -> Array:
 	var r := Vector2(x, z).length()
+	if r < 1200.0 or home_dist(x, z) < HOME_EDGE:       # no dragons where people begin
+		ids = ids.filter(func(id: String) -> bool: return not id in DRAGONS)
+	if home_dist(x, z) < HOME_QUIET:                    # and nothing that comes for you unasked
+		var mild := ids.filter(func(id: String) -> bool: return str(species.get(id, {}).get("temperament", "")) in ["passive", "skittish"])
+		var fair := ids.filter(func(id: String) -> bool: return str(species.get(id, {}).get("temperament", "")) != "aggressive" and float(species.get(id, {}).get("damage", 0.0)) <= 20.0)
+		return fair if fair.size() > mild.size() else mild
 	for step: Array in wilds.get("easy", []):
 		if r < float(step[0]):
 			return ids.filter(func(id: String) -> bool: return float(species.get(id, {}).get("damage", 0.0)) <= float(step[1]))
 	return ids
+
+
+# ------------------------------------------------------------------ the home guild's land
+
+var home_guild := ""               # the walker's own guild (GameState.home_guild keeps it in step)
+const HOME_SAFE := 130.0           # nothing wild comes to be inside this of the town's middle
+const HOME_QUIET := 450.0          # as gentle as round the Plaza
+const HOME_EDGE := 1000.0          # from here on the country is as hard as it always was
+const DRAGONS := ["heath_drake", "hill_wyvern", "ember_drake", "sparkwyrm"]
+
+
+## Where a walker of this guild arrives, and wakes: the edge of its town square.
+func home_spot(gid: String) -> Vector3:
+	var p: Dictionary = civic.get(gid, {}).get("square", {})
+	if p.is_empty():
+		return Vector3(0, height(0, 8) + 2.0, 8)
+	var out := Vector3(0, 0, 1).rotated(Vector3.UP, deg_to_rad(float(p["yaw"]))) * 9.6
+	return Vector3(float(p["x"]) + out.x, height(float(p["x"]) + out.x, float(p["z"]) + out.z) + 1.5, float(p["z"]) + out.z)
+
+
+func home_dist(x: float, z: float) -> float:
+	var p: Dictionary = civic.get(home_guild, {}).get("square", {})
+	return INF if p.is_empty() else Vector2(x - float(p["x"]), z - float(p["z"])).length()
+
+
+## 1 round the walker's own town .. 0 out in the country: towns lie 3 km out,
+## where beasts are level 7 to 24, and a new walker starts at one.
+func home_ease(x: float, z: float) -> float:
+	return 1.0 - smoothstep(HOME_QUIET, HOME_EDGE, home_dist(x, z))
 
 
 func road_dist(x: float, z: float) -> float:

@@ -14,6 +14,7 @@ uniform vec3 tunic_col : source_color = vec3(0.5, 0.3, 0.15);
 uniform vec3 pants_col : source_color = vec3(0.18, 0.15, 0.13);
 uniform float bald = 0.0;      // 1: no painted scalp (brows stay); 0.5: only the crown is bare
 uniform float stubble = 0.0;
+uniform float soft_face = 0.0;  // the sheet paints a beard shadow on everybody: 0.5 takes it off, 1 also the brows, nose and mouth (walker_look.gd draws others)
 uniform float flash = 0.0;     // hit flash
 uniform float bare = 0.0;      // 1: the painted outfit gives way to linen underwear (undershirt and shorts)
 uniform vec3 linen : source_color = vec3(0.80, 0.76, 0.66);
@@ -42,6 +43,12 @@ void fragment() {
 	c = mix(c, skin_col, crown);
 	float jaw = m.r * smoothstep(0.235, 0.26, UV.y) * (1.0 - smoothstep(0.30, 0.34, UV.y)) * step(0.2, UV.x) * step(UV.x, 0.43);
 	c = mix(c, hair_col, jaw * stubble);
+	if (soft_face > 0.25) {
+		float below = step(0.2, UV.x) * step(UV.x, 0.43) * step(0.195, UV.y) * (1.0 - smoothstep(0.36, 0.42, UV.y));
+		float brow = step(0.258, UV.x) * step(UV.x, 0.37) * step(0.1785, UV.y) * step(UV.y, 0.232);
+		float mouth = step(0.24, UV.x) * step(UV.x, 0.385) * step(0.226, UV.y) * step(UV.y, 0.3) * (1.0 - m.g);
+		c = mix(c, skin_col * 1.03, max(below * m.r, step(0.75, soft_face) * max(brow, mouth)));
+	}
 	c = mix(c, tunic_col * l / lum(REF_TUNIC), m.b);
 	c = mix(c, pants_col * l / lum(REF_PANTS), m.a);
 	float body = bare * step(0.468, UV.y);     // the lower half of the sheet is the painted outfit

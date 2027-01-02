@@ -1,0 +1,37 @@
+{
+  "_doc": "The two handbooks every new walker starts with (scripts/ui/manuals.gd). {key:action} = the key bound to that action; {guild} {npc} {hall} {square} {temple} {beasts} {work} {theme} = the walker's own guild.",
+  "walker": {
+    "title": "The Walker's Handbook",
+    "text": [
+      "MOVING\n{key:move_forward} {key:move_left} {key:move_back} {key:move_right} walk, {key:sprint} runs, {key:jump} jumps, {key:dodge} rolls out of a blow. M opens the map, and F1 lists every key.",
+      "FOOD AND GATHERING\nPress {key:interact} beside a bush, a mushroom or a wild plant to pick it. Hit trees, rocks and ore with the left mouse button; the right tool gets more. Everything you gather teaches you a little (the purple number). {key:eat} eats the best food you carry.",
+      "YOUR FIRST HOUR\n1. Pick berries and fibre, and knock some wood and stone loose.\n2. {key:craft_menu} opens crafting: make a club, a pick and a hatchet, then something to wear.\n3. {key:build_mode} opens building: four thatch walls, a roof and a door will see you through a night.\n4. Levels give points. {key:engrams} spends them on recipes, {key:spellbook} shows your spells.",
+      "TAMING\nKnock a beast out with a club (it falls asleep, it is not hurt as badly), then press {key:interact} beside it to feed it what it likes until it trusts you. {key:tame_follow} makes it follow or stay. {key:summon} calls your own power.",
+      "STAYING ALIVE\nHunters roam at night. Keep near light, walls or your beasts. Far from a town everything is stronger. If you fall, you wake in your own guild's town with everything you carried.",
+      "SAVING\n{key:save} saves, {key:load} loads, and the game saves by itself every five minutes. {key:settings_menu} opens the settings; World rules there makes hunger, taming and damage easier or harder.",
+      "This book stays in your pack ({key:inventory}) and in your journal ({key:quest_log})."
+    ]
+  },
+  "guild": {
+    "title": "Handbook of the {guild}",
+    "text": [
+      "Welcome home, walker. You belong to the {guild}: {theme}.",
+      "WHERE THINGS ARE\n{square} is where you first arrive, and where you wake if you fall.\n{hall} is where the guild does its business, and {temple} is where it goes to be quiet.\nSeven shops trade in tallies: talk to the keeper ({key:interact}) and choose Trade.",
+      "WHO TO SEE\n{npc} speaks for the guild. Look for the yellow ! over their head, or follow the ! on the compass. If they are out, the board at their post takes and gives the same work. Begin with \"{first}\", then ask after {work}.",
+      "AROUND THE TOWN\nThe guild keeps the land round its town quiet for newcomers. You will meet: {beasts}. Walk ten minutes out, and that stops being true.",
+      "FURTHER\nThe road from the gate runs to the Tenth Plaza, where all ten guilds meet. Touch every waystone you pass: they carry you back in a moment."
+    ]
+  },
+  "advice": {
+    "azure_concord": "A WORD FROM THE CONCORD\nStand straight, speak plainly, and bring your own string.",
+    "thornwild_pact": "A WORD FROM THE PACT\nFeed the forest and the forest feeds you. Never run from something with longer legs.",
+    "skyforge": "A WORD FROM THE COLLECTIVE\nKeep your sleeves out of the gears. Metal is the answer; ask the question later.",
+    "rotbloom_circle": "A WORD FROM THE CIRCLE\nNothing is wasted here, and nobody. Mind the wet ground, and try the mushrooms.",
+    "gilded_accord": "A WORD FROM THE TALLY\nPay small debts quickly and large ones in person.",
+    "cinderhorde": "A WORD FROM THE HORDE\nDrink water before you are thirsty. Hit first, sing afterwards.",
+    "stormroot": "A WORD FROM THE ASSEMBLY\nEverybody gets a say. The lightning gets the last one, so stay off the ridges in a storm.",
+    "veilmind": "A WORD FROM THE SYNDICATE\nListen twice. If somebody tells you a secret, ask what they kept back.",
+    "verdant_wardens": "A WORD FROM THE WARDENS\nWalk softly among the herds. A gentle beast remembers a gentle hand.",
+    "quickgene_lab": "A WORD FROM THE LABORATORY\nWrite everything down. If it hatches, name it."
+  }
+}

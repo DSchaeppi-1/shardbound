@@ -106,6 +106,8 @@
 "ember_charm": {"name": "Ember Charm", "type": "armor", "slot": "neck", "armor": 0, "weight": 0.2, "bonus": {"damage": 1.1}, "icon_color": [1, 0.5, 0.2]},
 "shard_pendant": {"name": "Shard Pendant", "type": "armor", "slot": "neck", "armor": 0, "weight": 0.2, "bonus": {"mana": 1.15, "mana_regen": 1.12}, "icon_color": [0.4, 0.85, 1]},
 "bandit_crown": {"name": "Crown of the Bandit King", "type": "trophy", "weight": 1.0, "icon_color": [1, 0.8, 0.35]},
+"walker_handbook": {"name": "The Walker's Handbook", "type": "key", "weight": 0.0, "book": "walker", "icon_color": [0.78, 0.5, 0.3], "desc": "How to live out here, in plain words. Click to read."},
+"guild_handbook": {"name": "Guild Handbook", "type": "key", "weight": 0.0, "book": "guild", "icon_color": [0.35, 0.6, 0.85], "desc": "Your guild, its town and its people. Click to read."},
 "blank_page": {"name": "Gold Blank Page", "type": "key", "weight": 0.1, "icon_color": [1, 0.84, 0.42], "desc": "A ledger page of gold leaf with nothing on it. It smells of canal water."},
 "low_verse": {"name": "The Low Verse", "type": "key", "weight": 0.1, "icon_color": [0.64, 0.23, 0.13], "desc": "A strip of drumhide with two lines of a lullaby burned into it."},
 "high_verse": {"name": "The High Verse", "type": "key", "weight": 0.1, "icon_color": [0.5, 0.61, 0.38], "desc": "A braided-grass cord, knotted so the singer can't lose the two lines it holds."},
